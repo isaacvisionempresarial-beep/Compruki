@@ -615,6 +615,7 @@ export function InboxScreen({
   const [composerKey, setComposerKey] = useState(0);
   const [draft, setDraft] = useState("");
   const [showFailed, setShowFailed] = useState(false);
+  const [threadQuery, setThreadQuery] = useState("");
 
   const failedCount = useMemo(
     () =>
@@ -624,24 +625,37 @@ export function InboxScreen({
   );
 
   const threadMessages = useMemo(() => {
-    if (showFailed || failedCount === 0) return messages;
-    return messages.filter(
-      (msg) => !(msg.direction === "outbound" && msg.deliveryStatus === "failed"),
-    );
-  }, [messages, showFailed, failedCount]);
+    const base =
+      showFailed || failedCount === 0
+        ? messages
+        : messages.filter(
+            (msg) => !(msg.direction === "outbound" && msg.deliveryStatus === "failed"),
+          );
+    const q = threadQuery.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter((msg) => {
+      const media = inboxMediaLabel(msg.messageType)?.toLowerCase() || "";
+      return msg.body.toLowerCase().includes(q) || media.includes(q);
+    });
+  }, [messages, showFailed, failedCount, threadQuery]);
 
   useEffect(() => {
     setShowFailed(false);
     setPhoneCopied(false);
     setCopiedMsgId(null);
     setBrokenMediaIds({});
+    setThreadQuery("");
   }, [activeId]);
 
   useEffect(() => {
     const el = threadRef.current;
     if (!el) return;
+    if (threadQuery.trim()) {
+      el.scrollTop = 0;
+      return;
+    }
     el.scrollTop = el.scrollHeight;
-  }, [activeId, threadMessages]);
+  }, [activeId, threadMessages, threadQuery]);
 
   useEffect(() => {
     if (sendState.ok) setComposerKey((n) => n + 1);
@@ -1346,6 +1360,21 @@ export function InboxScreen({
                 ) : null}
               </div>
 
+              <div className="flex shrink-0 items-center gap-1 border-b border-line px-2 py-1">
+                <input
+                  value={threadQuery}
+                  onChange={(event) => setThreadQuery(event.target.value)}
+                  placeholder="Buscar en este hilo…"
+                  aria-label="Buscar en este hilo"
+                  className={cx(ctrl, "min-w-0 flex-1")}
+                />
+                {threadQuery.trim() ? (
+                  <span className="shrink-0 text-[10px] tabular-nums text-muted">
+                    {threadMessages.length}/{messages.length}
+                  </span>
+                ) : null}
+              </div>
+
               <div
                 ref={threadRef}
                 className="min-h-0 flex-1 space-y-1.5 overflow-y-auto bg-canvas/40 px-2.5 py-2.5"
@@ -1363,9 +1392,11 @@ export function InboxScreen({
                 ) : null}
                 {threadMessages.length === 0 ? (
                   <p className="text-xs text-muted">
-                    {messages.length > 0
-                      ? "Solo hay fallidos ocultos. Muestra fallidos o envía una plantilla."
-                      : "Sin mensajes. Escribe abajo o manda una plantilla."}
+                    {threadQuery.trim()
+                      ? "Nada coincide en este hilo."
+                      : messages.length > 0
+                        ? "Solo hay fallidos ocultos. Muestra fallidos o envía una plantilla."
+                        : "Sin mensajes. Escribe abajo o manda una plantilla."}
                   </p>
                 ) : (
                   threadMessages.map((msg) => {
@@ -1418,9 +1449,13 @@ export function InboxScreen({
                             <img
                               src={`/panel/inbox/media/${msg.id}`}
                               alt={msg.body || mediaLabel || "Media"}
-                              className="mb-1 max-h-56 w-full rounded-[8px] object-contain bg-black/10"
+                              className="mb-1 max-h-56 w-full cursor-zoom-in rounded-[8px] object-contain bg-black/10"
                               loading="lazy"
-                              onClick={(event) => event.stopPropagation()}
+                              title="Abrir tamaño completo"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                window.open(`/panel/inbox/media/${msg.id}`, "_blank", "noopener,noreferrer");
+                              }}
                               onError={() =>
                                 setBrokenMediaIds((prev) => ({ ...prev, [msg.id]: true }))
                               }
