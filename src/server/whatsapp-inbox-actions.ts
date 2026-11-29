@@ -195,6 +195,7 @@ export async function loadInboxPanelData(opts?: {
       templates: [] as InboxTemplateOption[],
       actorUserId: "",
       roleLabel: "",
+      businessPhoneLabel: "",
       bootError: null as string | null,
       activeOrders: [] as PhoneOrderChip[],
       activeOrderExtra: 0,
@@ -215,6 +216,7 @@ export async function loadInboxPanelData(opts?: {
       templates: [],
       actorUserId: access.user.id,
       roleLabel: access.roleLabel,
+      businessPhoneLabel: "",
       bootError: null,
       activeOrders: [],
       activeOrderExtra: 0,
@@ -240,10 +242,12 @@ export async function loadInboxPanelData(opts?: {
     }
   }
 
-  const [data, members, templates] = await Promise.all([
+  const { resolveBusinessPhoneLabel } = await import("@/server/whatsapp/connection");
+  const [data, members, templates, businessPhoneLabel] = await Promise.all([
     pack(access.tenantId, preferredId),
     listTeamMembers(access.tenantId).catch(() => []),
     loadApprovedTemplates(),
+    resolveBusinessPhoneLabel(access.tenantId).catch(() => ""),
   ]);
   const assignees: InboxAssignee[] = members.map((member) => ({
     userId: member.userId,
@@ -257,6 +261,7 @@ export async function loadInboxPanelData(opts?: {
     actorUserId: access.user.id,
     assignees,
     templates,
+    businessPhoneLabel,
     bootError,
     ...data,
   };

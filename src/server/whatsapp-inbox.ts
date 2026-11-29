@@ -9,6 +9,7 @@ import { syncOpenFollowupsFromConversation } from "@/server/followups";
 import {
   insertWhatsAppMessage,
   normalizeWaPhone,
+  resolveBusinessPhoneLabel,
   upsertWhatsAppConversation,
 } from "@/server/whatsapp/connection";
 import { requireMetaWaEnv, metaWaConfigured } from "@/server/whatsapp/env";
@@ -70,8 +71,12 @@ export async function assertCustomerServiceWindow(tenantId: string, conversation
   const messages = await listInboxMessages(tenantId, conversationId, 80);
   const lastInbound = [...messages].reverse().find((msg) => msg.direction === "inbound");
   if (!lastInbound) {
+    const phoneLabel = await resolveBusinessPhoneLabel(tenantId);
+    const helloHint = phoneLabel
+      ? `o pídele un «hola» al ${phoneLabel}`
+      : "o pídele un «hola» a tu WhatsApp Business";
     throw new Error(
-      "Este contacto aún no te escribió al WhatsApp de Compruki. Meta bloquea el texto libre: usa una plantilla aprobada (abajo) o pídele un «hola» al 301 123 4236.",
+      `Este contacto aún no te escribió al WhatsApp de la tienda. Meta bloquea el texto libre: usa una plantilla aprobada (abajo) ${helloHint}.`,
     );
   }
   const age = Date.now() - new Date(lastInbound.createdAt).getTime();

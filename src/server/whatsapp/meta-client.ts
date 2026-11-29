@@ -85,8 +85,8 @@ function formatMetaReject(error: MetaJson["error"] | undefined): string {
   ) {
     return (
       "El token no tiene acceso a la cuenta de mensajería de este número (error 10). " +
-      "En Meta Business → Usuarios del sistema → Conextalaatomyads → Asignar activos, " +
-      "agrega la cuenta de WhatsApp/mensajería del 301 1234236 con Control total, " +
+      "En Meta Business → Usuarios del sistema → Asignar activos, " +
+      "agrega la cuenta de WhatsApp/mensajería de tu número Business con Control total, " +
       "genera un token nuevo y actualízalo en Railway."
     );
   }

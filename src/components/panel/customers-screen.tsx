@@ -51,6 +51,7 @@ export function CustomersScreen({
   flash = null,
   error = null,
   policyError = null,
+  canOpenInbox = true,
 }: {
   accounts?: RegisteredStoreAccount[];
   contacts: CrmContact[];
@@ -66,6 +67,8 @@ export function CustomersScreen({
   flash?: string | null;
   error?: string | null;
   policyError?: string | null;
+  /** Quién tiene whatsapp_manage; sin eso el Inbox redirige y frustra. */
+  canOpenInbox?: boolean;
 }) {
   const [boardFilter, setBoardFilter] = useState<BoardFilter>(initialBoardFilter);
   const today = new Date().toISOString().slice(0, 10);
@@ -134,10 +137,15 @@ export function CustomersScreen({
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Operación</p>
           <h1 className="mt-0.5 text-xl leading-6 font-extrabold tracking-tight">CRM · Pipeline</h1>
           <p className="mt-0.5 text-[11px] text-muted">
-            {openTasks.length} abiertos · Lead → Postventa ·{" "}
-            <Link href="/panel/inbox" className="font-semibold text-accent-strong hover:underline">
-              Inbox
-            </Link>
+            {openTasks.length} abiertos · Lead → Postventa
+            {canOpenInbox ? (
+              <>
+                {" · "}
+                <Link href="/panel/inbox" className="font-semibold text-accent-strong hover:underline">
+                  Inbox
+                </Link>
+              </>
+            ) : null}
           </p>
         </div>
         <div className="flex flex-wrap gap-1" role="tablist" aria-label="Filtro del tablero">
@@ -245,6 +253,7 @@ export function CustomersScreen({
                           crmProReady={crmProReady}
                           assignees={assignees}
                           assigneeLabel={assigneeLabel(task.assignedTo)}
+                          canOpenInbox={canOpenInbox}
                         />
                       ))
                     )}
@@ -297,7 +306,7 @@ export function CustomersScreen({
                       <button type="submit" disabled={!tableReady} className={btn}>
                         Guardar en Lead
                       </button>
-                      {item.phone ? (
+                      {item.phone && canOpenInbox ? (
                         <Link
                           href={`/panel/inbox?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.customerName)}`}
                           className={btn}
@@ -391,12 +400,14 @@ export function CustomersScreen({
                     <button type="submit" disabled={!tableReady} className={btnPrimary}>
                       Crear
                     </button>
-                    <Link
-                      href={`/panel/inbox?phone=${encodeURIComponent(contact.phone)}&name=${encodeURIComponent(contact.customerName)}`}
-                      className={btn}
-                    >
-                      Inbox
-                    </Link>
+                    {canOpenInbox ? (
+                      <Link
+                        href={`/panel/inbox?phone=${encodeURIComponent(contact.phone)}&name=${encodeURIComponent(contact.customerName)}`}
+                        className={btn}
+                      >
+                        Inbox
+                      </Link>
+                    ) : null}
                     <Link href={orderFocusHref(contact.latestOrderNumber)} className={btn}>
                       Pedido
                     </Link>
@@ -453,12 +464,14 @@ function PipelineCard({
   crmProReady,
   assignees,
   assigneeLabel,
+  canOpenInbox,
 }: {
   task: FollowupTask;
   pipelineReady: boolean;
   crmProReady: boolean;
   assignees: CrmAssignee[];
   assigneeLabel: string;
+  canOpenInbox: boolean;
 }) {
   const due = dueLabel(task.dueAt);
   return (
@@ -614,7 +627,7 @@ function PipelineCard({
             ×
           </button>
         </form>
-        {task.phone ? (
+        {task.phone && canOpenInbox ? (
           <Link
             href={`/panel/inbox?phone=${encodeURIComponent(task.phone)}${
               task.customerName ? `&name=${encodeURIComponent(task.customerName)}` : ""

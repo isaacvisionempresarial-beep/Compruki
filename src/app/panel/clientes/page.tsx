@@ -12,7 +12,7 @@ import {
   probeFollowupsTable,
 } from "@/server/followups";
 import { listOrders } from "@/server/order-store";
-import { requirePanelAccess } from "@/server/panel-auth";
+import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 import { listTeamMembers } from "@/server/team";
 
 export const metadata: Metadata = {
@@ -95,6 +95,7 @@ export default async function ClientesPage({
       flash={flash}
       error={params.error?.trim() || null}
       policyError={params.agente === "AG-07" ? params.agenteError?.trim() || null : null}
+      canOpenInbox={hasPermission(access, "whatsapp_manage")}
     />
   );
 }

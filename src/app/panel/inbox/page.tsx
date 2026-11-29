@@ -57,6 +57,7 @@ export default async function InboxPage({
       actorUserId={data.actorUserId}
       roleLabel={data.roleLabel || access.roleLabel}
       bootError={data.bootError}
+      businessPhoneLabel={data.businessPhoneLabel}
       initialFilter={initialFilter}
     />
   );

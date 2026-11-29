@@ -179,6 +179,7 @@ export function InboxScreen({
   actorUserId,
   roleLabel,
   bootError,
+  businessPhoneLabel = "",
   initialFilter = "all",
 }: {
   tableReady: boolean;
@@ -195,6 +196,8 @@ export function InboxScreen({
   actorUserId: string;
   roleLabel: string;
   bootError: string | null;
+  /** WhatsApp Business del tenant (ej. "301 123 4236") para avisos de ventana. */
+  businessPhoneLabel?: string;
   initialFilter?: FilterId;
 }) {
   const [selectState, selectAction] = useActionState(selectInboxConversationAction, empty);
@@ -2493,8 +2496,10 @@ export function InboxScreen({
                 {!withinCustomerWindow ? (
                   <p className="mb-1.5 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] leading-4 text-warning">
                     Fuera de ventana 24 h (o aún no te escribió). El texto libre no llega: abre{" "}
-                    <span className="font-semibold">Plantilla Meta</span> abajo o pídele un hola al
-                    301 123 4236.
+                    <span className="font-semibold">Plantilla Meta</span> abajo
+                    {businessPhoneLabel
+                      ? ` o pídele un hola al ${businessPhoneLabel}.`
+                      : " o pídele un hola a tu WhatsApp Business."}
                   </p>
                 ) : (
                   <p
