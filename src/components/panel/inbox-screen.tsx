@@ -774,10 +774,17 @@ export function InboxScreen({
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (event.key === "Escape" && arrivalNotice) {
-        event.preventDefault();
-        setArrivalNotice(null);
-        return;
+      if (event.key === "Escape") {
+        if (threadQuery.trim()) {
+          event.preventDefault();
+          setThreadQuery("");
+          return;
+        }
+        if (arrivalNotice) {
+          event.preventDefault();
+          setArrivalNotice(null);
+          return;
+        }
       }
       const goNext = event.key === "]" || event.code === "BracketRight";
       const goPrev = event.key === "[" || event.code === "BracketLeft";
@@ -798,6 +805,7 @@ export function InboxScreen({
     return () => window.removeEventListener("keydown", onKey);
   }, [
     arrivalNotice,
+    threadQuery,
     nextReply,
     prevReply,
     replyFilter,
@@ -1605,6 +1613,7 @@ export function InboxScreen({
                         className="shrink-0 rounded-[6px] border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-ink hover:bg-subtle disabled:opacity-50"
                         title="Arma un borrador (IA si hay clave; si no, plantilla). No envía solo."
                         onClick={() => {
+                          maybeSignalTyping();
                           const fd = new FormData();
                           fd.set("conversationId", active.id);
                           startTransition(() => {
@@ -1619,9 +1628,10 @@ export function InboxScreen({
                           type="button"
                           className="shrink-0 rounded-[6px] border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-ink hover:bg-subtle"
                           title={orderStatusQuickReply(shownOrders[0], active.contactName || "")}
-                          onClick={() =>
-                            setDraft(orderStatusQuickReply(shownOrders[0]!, active.contactName || ""))
-                          }
+                          onClick={() => {
+                            setDraft(orderStatusQuickReply(shownOrders[0]!, active.contactName || ""));
+                            maybeSignalTyping();
+                          }}
                         >
                           Estado
                         </button>
@@ -1632,9 +1642,10 @@ export function InboxScreen({
                           type="button"
                           className="shrink-0 rounded-[6px] border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-ink hover:bg-subtle"
                           title={fillInboxQuickReply(item.text, active.contactName || "")}
-                          onClick={() =>
-                            setDraft(fillInboxQuickReply(item.text, active.contactName || ""))
-                          }
+                          onClick={() => {
+                            setDraft(fillInboxQuickReply(item.text, active.contactName || ""));
+                            maybeSignalTyping();
+                          }}
                         >
                           {item.label}
                         </button>
