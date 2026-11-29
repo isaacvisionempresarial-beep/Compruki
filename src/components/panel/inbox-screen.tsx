@@ -731,11 +731,20 @@ export function InboxScreen({
     openCrmQueue(next.id, navIsCrm ? filter : "crm");
   }
 
+  function noteFromLastInbound() {
+    const inbound = [...messages]
+      .reverse()
+      .find((msg) => msg.direction === "inbound" && msg.body.trim());
+    const raw = (inbound?.body || "").trim().replace(/\s+/g, " ");
+    if (raw.length >= 4) return raw.slice(0, 400);
+    return "Seguimiento tras respuesta por WhatsApp";
+  }
+
   function createCrmTomorrow() {
     if (!activeId || following) return;
     const fd = new FormData();
     fd.set("conversationId", activeId);
-    fd.set("note", "Seguimiento tras respuesta por WhatsApp");
+    fd.set("note", noteFromLastInbound());
     fd.set("priority", "normal");
     fd.set("assignSelf", "1");
     fd.set("duePreset", "tomorrow");
@@ -1082,14 +1091,14 @@ export function InboxScreen({
         createCrmTomorrow();
         return;
       }
-      if ((key === "h" || key === "m") && activeFollowup && active?.id) {
+      if ((key === "h" || key === "d" || key === "m") && activeFollowup && active?.id) {
         event.preventDefault();
-        if (key === "h") {
+        if (key === "h" || key === "d") {
           if (resolvingFollow) return;
           const fd = new FormData();
           fd.set("conversationId", active.id);
           fd.set("followupId", activeFollowup.id);
-          fd.set("status", "done");
+          fd.set("status", key === "d" ? "dismissed" : "done");
           startTransition(() => {
             resolveFollowAction(fd);
           });
@@ -1136,6 +1145,7 @@ export function InboxScreen({
     resolveFollowAction,
     crmMetaAction,
     followAction,
+    messages,
   ]);
 
   if (!tableReady) {
@@ -1156,7 +1166,11 @@ export function InboxScreen({
           <h1 className="text-xl leading-6 font-extrabold tracking-tight">Inbox WhatsApp</h1>
           <p className="text-xs text-muted">
             Meta · CRM · {roleLabel}
-            {activeFollowup ? " · H Hecho · M Mañana" : active ? " · N CRM mañana" : ""}
+            {activeFollowup
+              ? " · H Hecho · D Descarta · M Mañana"
+              : active
+                ? " · N CRM mañana"
+                : ""}
           </p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -1885,9 +1899,14 @@ export function InboxScreen({
                           maxLength={400}
                           placeholder="Nota CRM…"
                           aria-label="Nota del seguimiento"
-                          title="Edita y sal del campo para guardar"
+                          title="Enter o salir del campo para guardar"
                           disabled={savingCrmNote}
                           className={cx(ctrl, "w-full")}
+                          onKeyDown={(event) => {
+                            if (event.key !== "Enter") return;
+                            event.preventDefault();
+                            event.currentTarget.form?.requestSubmit();
+                          }}
                         />
                       </form>
                       {activeFollowup.orderNumber ? (
@@ -1939,7 +1958,7 @@ export function InboxScreen({
                           value="dismissed"
                           disabled={resolvingFollow}
                           className={btn}
-                          title="Descartar; si no quedan aquí, pasa al siguiente CRM"
+                          title="Descartar (tecla D); si no quedan aquí, pasa al siguiente CRM"
                           aria-label="Descartar seguimiento"
                         >
                           ×
