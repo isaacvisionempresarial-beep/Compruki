@@ -236,6 +236,11 @@ export function InboxScreen({
   const [nowTick, setNowTick] = useState(() => Date.now());
   const [phoneCopied, setPhoneCopied] = useState(false);
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
+  /** En móvil: lista o hilo a pantalla completa (en lg se ven ambos). */
+  const [mobilePane, setMobilePane] = useState<"list" | "thread">(
+    initialActiveId ? "thread" : "list",
+  );
+  const [queueNotice, setQueueNotice] = useState<string | null>(null);
   const [arrivalNotice, setArrivalNotice] = useState<{
     id: string;
     name: string;
@@ -390,6 +395,7 @@ export function InboxScreen({
   useEffect(() => {
     if (!openState.activeId && !openState.ok && !openState.error) return;
     setBundle((prev) => bundleFromAction(prev, openState, "always"));
+    if (openState.activeId) setMobilePane("thread");
   }, [openState]);
 
   useEffect(() => {
@@ -690,6 +696,8 @@ export function InboxScreen({
     const claim =
       Boolean(opts?.claimIfFree) &&
       !conversations.find((row) => row.id === conversationId)?.assignedTo;
+    setMobilePane("thread");
+    setQueueNotice(null);
     setBundle((prev) => ({
       ...prev,
       ...contextAfterSwitch(prev, conversationId),
@@ -874,10 +882,36 @@ export function InboxScreen({
         const fallback = sortConversationsByCrm(state.conversations, state.crmById).find(
           (row) => row.id !== state.activeId,
         );
-        if (fallback) openCrmQueue(fallback.id, "crm");
+        if (fallback) {
+          setQueueNotice(
+            prefer === "overdue"
+              ? "Fin de vencidos · siguiendo con CRM abiertos"
+              : prefer === "crmtoday"
+                ? "Fin de hoy · siguiendo con CRM abiertos"
+                : prefer === "crmhigh"
+                  ? "Fin de alta · siguiendo con CRM abiertos"
+                  : prefer === "crmmine"
+                    ? "Fin de míos · siguiendo con CRM abiertos"
+                    : "Fin de esta cola · siguiendo con CRM abiertos",
+          );
+          openCrmQueue(fallback.id, "crm");
+          return;
+        }
       }
+      setQueueNotice(
+        prefer === "overdue"
+          ? "No quedan CRM vencidos en la cola."
+          : prefer === "crmtoday"
+            ? "No quedan CRM de hoy en la cola."
+            : prefer === "crmhigh"
+              ? "No quedan CRM de alta en la cola."
+              : prefer === "crmmine"
+                ? "No quedan CRM míos en la cola."
+                : "No quedan seguimientos CRM en la cola.",
+      );
       return;
     }
+    setQueueNotice(null);
     openCrmQueue(next.id, prefer);
   };
 
@@ -1405,6 +1439,18 @@ export function InboxScreen({
         <p className="text-xs text-danger">{feedbackError}</p>
       ) : null}
       {feedbackOk && !sendState.ok ? <p className="text-xs text-success">{feedbackOk}</p> : null}
+      {queueNotice ? (
+        <p role="status" className="text-xs font-medium text-muted">
+          {queueNotice}
+          <button
+            type="button"
+            className="ml-2 font-semibold text-ink underline-offset-2 hover:underline"
+            onClick={() => setQueueNotice(null)}
+          >
+            Cerrar
+          </button>
+        </p>
+      ) : null}
 
       {arrivalNotice ? (
         <div
@@ -1443,7 +1489,12 @@ export function InboxScreen({
       ) : null}
 
       <div className="grid min-h-[min(78vh,42rem)] gap-2 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="elevate-1 flex min-h-0 flex-col overflow-hidden rounded-[12px] border border-line bg-card">
+        <aside
+          className={cx(
+            "elevate-1 min-h-0 flex-col overflow-hidden rounded-[12px] border border-line bg-card",
+            activeId && mobilePane === "thread" ? "hidden lg:flex" : "flex",
+          )}
+        >
           <div className="shrink-0 space-y-1 border-b border-line p-1.5">
             <form action={openAction} className="flex items-center gap-1">
               <input
@@ -1709,13 +1760,27 @@ export function InboxScreen({
           </ul>
         </aside>
 
-        <section className="elevate-1 flex min-h-0 flex-col overflow-hidden rounded-[12px] border border-line bg-card">
+        <section
+          className={cx(
+            "elevate-1 min-h-0 flex-col overflow-hidden rounded-[12px] border border-line bg-card",
+            !activeId || mobilePane === "list" ? "hidden lg:flex" : "flex",
+          )}
+        >
           {!active ? (
             <p className="m-auto px-4 text-sm text-muted">Elige un chat.</p>
           ) : (
             <>
               <header className="shrink-0 space-y-1 border-b border-line px-2 py-1.5">
                 <div className="flex min-w-0 flex-nowrap items-center gap-1 overflow-x-auto">
+                  <button
+                    type="button"
+                    className={cx(btn, "lg:hidden")}
+                    title="Volver a la lista"
+                    aria-label="Volver a la lista"
+                    onClick={() => setMobilePane("list")}
+                  >
+                    ←
+                  </button>
                   <form
                     action={renameAction}
                     className="flex shrink-0 items-center"
