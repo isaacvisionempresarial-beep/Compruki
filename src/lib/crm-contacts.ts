@@ -61,8 +61,11 @@ export function recentOrdersForPhone(
 export type PhoneFollowupChip = {
   id: string;
   note: string;
+  stage: FollowupStageId;
   stageLabel: string;
+  dueAt: string | null;
   dueLabel: string;
+  priority: "low" | "normal" | "high";
   overdue: boolean;
   high: boolean;
   openCount: number;
@@ -116,13 +119,18 @@ export function openFollowupChipForPhone(
   const overdue = Boolean(dueDay && dueDay < today);
   const stage = normalizeFollowupStage(top.stage) as FollowupStageId;
   const note = top.note.trim().replace(/\s+/g, " ");
+  const priority =
+    top.priority === "high" ? "high" : top.priority === "low" ? "low" : "normal";
   return {
     id: top.id,
     note: note.length > 72 ? `${note.slice(0, 71)}…` : note,
+    stage,
     stageLabel: followupStageLabel(stage),
+    dueAt: dueDay || null,
     dueLabel: followupDueLabel(top.dueAt, today, overdue),
+    priority,
     overdue,
-    high: top.priority === "high",
+    high: priority === "high",
     openCount: open.length,
   };
 }

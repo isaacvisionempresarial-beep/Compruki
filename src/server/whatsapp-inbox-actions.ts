@@ -33,7 +33,10 @@ import {
   advancePipelineOnOperatorOutbound,
   createFollowup,
   listOpenFollowups,
+  moveFollowupStage,
   resolveFollowup,
+  updateFollowupMeta,
+  type FollowupPriority,
 } from "@/server/followups";
 import { listTeamMembers } from "@/server/team";
 import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
@@ -341,6 +344,81 @@ export async function resolveInboxFollowupAction(
     return {
       ...data,
       error: error instanceof Error ? error.message : "No se pudo cerrar el seguimiento.",
+      ok: null,
+      draft: null,
+    };
+  }
+}
+
+function readInboxFollowupPriority(raw: string): FollowupPriority {
+  if (raw === "low" || raw === "high") return raw;
+  return "normal";
+}
+
+export async function moveInboxFollowupStageAction(
+  _state: InboxActionState,
+  formData: FormData,
+): Promise<InboxActionState> {
+  const access = await requireWhatsAppAccess();
+  if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
+  const conversationId = String(formData.get("conversationId") || "");
+  const followupId = String(formData.get("followupId") || "");
+  const stageRaw = String(formData.get("stage") || "").trim();
+  if (!followupId) return emptyInboxAction("Falta el seguimiento.");
+  if (!isFollowupStageId(stageRaw)) return emptyInboxAction("Etapa no válida.");
+  try {
+    const result = await moveFollowupStage({ id: followupId, stage: stageRaw });
+    if (result.error) {
+      const data = await pack(access.tenantId, conversationId || null);
+      return { ...data, error: result.error, ok: null, draft: null };
+    }
+    revalidatePath("/panel/inbox");
+    revalidatePath("/panel/clientes");
+    revalidatePath("/panel");
+    const data = await pack(access.tenantId, conversationId || null);
+    return { ...data, error: null, ok: "Etapa CRM actualizada.", draft: null };
+  } catch (error) {
+    const data = await pack(access.tenantId, conversationId || null);
+    return {
+      ...data,
+      error: error instanceof Error ? error.message : "No se pudo mover la etapa.",
+      ok: null,
+      draft: null,
+    };
+  }
+}
+
+export async function updateInboxFollowupMetaAction(
+  _state: InboxActionState,
+  formData: FormData,
+): Promise<InboxActionState> {
+  const access = await requireWhatsAppAccess();
+  if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
+  const conversationId = String(formData.get("conversationId") || "");
+  const followupId = String(formData.get("followupId") || "");
+  const dueAtRaw = String(formData.get("dueAt") || "").trim();
+  const priority = readInboxFollowupPriority(String(formData.get("priority") || "normal"));
+  if (!followupId) return emptyInboxAction("Falta el seguimiento.");
+  try {
+    const result = await updateFollowupMeta({
+      id: followupId,
+      dueAt: dueAtRaw || null,
+      priority,
+    });
+    if (result.error) {
+      const data = await pack(access.tenantId, conversationId || null);
+      return { ...data, error: result.error, ok: null, draft: null };
+    }
+    revalidatePath("/panel/inbox");
+    revalidatePath("/panel/clientes");
+    revalidatePath("/panel");
+    const data = await pack(access.tenantId, conversationId || null);
+    return { ...data, error: null, ok: "Vencimiento / prioridad actualizados.", draft: null };
+  } catch (error) {
+    const data = await pack(access.tenantId, conversationId || null);
+    return {
+      ...data,
+      error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento.",
       ok: null,
       draft: null,
     };

@@ -32,12 +32,14 @@ import {
   createFollowupFromInboxAction,
   draftInboxReplyAction,
   markAllInboxReadAction,
+  moveInboxFollowupStageAction,
   openInboxByPhoneAction,
   renameInboxContactAction,
   resolveInboxFollowupAction,
   selectInboxConversationAction,
   sendInboxMessageAction,
   signalInboxTypingAction,
+  updateInboxFollowupMetaAction,
   updateInboxStageAction,
   type InboxActionState,
   type InboxAssignee,
@@ -166,6 +168,14 @@ export function InboxScreen({
     resolveInboxFollowupAction,
     empty,
   );
+  const [crmStageState, crmStageAction, movingCrmStage] = useActionState(
+    moveInboxFollowupStageAction,
+    empty,
+  );
+  const [crmMetaState, crmMetaAction, savingCrmMeta] = useActionState(
+    updateInboxFollowupMetaAction,
+    empty,
+  );
   const [filter, setFilter] = useState<FilterId>(initialFilter);
   const [stageFilter, setStageFilter] = useState<StageFilter>("all");
   const [query, setQuery] = useState("");
@@ -277,6 +287,16 @@ export function InboxScreen({
     if (!resolveFollowState.activeId && !resolveFollowState.ok && !resolveFollowState.error) return;
     setBundle((prev) => bundleFromAction(prev, resolveFollowState, "keep"));
   }, [resolveFollowState]);
+
+  useEffect(() => {
+    if (!crmStageState.activeId && !crmStageState.ok && !crmStageState.error) return;
+    setBundle((prev) => bundleFromAction(prev, crmStageState, "keep"));
+  }, [crmStageState]);
+
+  useEffect(() => {
+    if (!crmMetaState.activeId && !crmMetaState.ok && !crmMetaState.error) return;
+    setBundle((prev) => bundleFromAction(prev, crmMetaState, "keep"));
+  }, [crmMetaState]);
 
   useEffect(() => {
     if (!renameState.activeId && !renameState.ok && !renameState.error) return;
@@ -761,6 +781,8 @@ export function InboxScreen({
     sendState.error ||
     draftState.error ||
     resolveFollowState.error ||
+    crmStageState.error ||
+    crmMetaState.error ||
     bootError ||
     openState.error ||
     stageState.error ||
@@ -773,6 +795,8 @@ export function InboxScreen({
     sendState.ok ||
     draftState.ok ||
     resolveFollowState.ok ||
+    crmStageState.ok ||
+    crmMetaState.ok ||
     openState.ok ||
     stageState.ok ||
     assignState.ok ||
@@ -1453,41 +1477,74 @@ export function InboxScreen({
                 {contextReady ? (
                   activeFollowup ? (
                     <div className="flex min-w-0 flex-wrap items-center gap-1">
+                      <span className="shrink-0 font-semibold text-ink">CRM</span>
+                      <form action={crmStageAction} className="shrink-0">
+                        <input type="hidden" name="conversationId" value={active?.id || ""} />
+                        <input type="hidden" name="followupId" value={activeFollowup.id} />
+                        <select
+                          name="stage"
+                          defaultValue={activeFollowup.stage}
+                          key={`${activeFollowup.id}-stage-${activeFollowup.stage}`}
+                          aria-label="Etapa CRM"
+                          title="Etapa del seguimiento (sincroniza chat)"
+                          disabled={movingCrmStage}
+                          className={cx(ctrl, "w-[6.5rem]")}
+                          onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                        >
+                          {FOLLOWUP_OPEN_STAGES.map((stage) => (
+                            <option key={stage.id} value={stage.id}>
+                              {stage.label}
+                            </option>
+                          ))}
+                        </select>
+                      </form>
+                      <form action={crmMetaAction} className="flex shrink-0 items-center gap-1">
+                        <input type="hidden" name="conversationId" value={active?.id || ""} />
+                        <input type="hidden" name="followupId" value={activeFollowup.id} />
+                        <select
+                          name="priority"
+                          defaultValue={activeFollowup.priority}
+                          key={`${activeFollowup.id}-pri-${activeFollowup.priority}`}
+                          aria-label="Prioridad CRM"
+                          title="Prioridad"
+                          disabled={savingCrmMeta}
+                          className={cx(ctrl, "w-[5.2rem]")}
+                          onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                        >
+                          <option value="low">Baja</option>
+                          <option value="normal">Normal</option>
+                          <option value="high">Alta</option>
+                        </select>
+                        <input
+                          type="date"
+                          name="dueAt"
+                          defaultValue={activeFollowup.dueAt || ""}
+                          key={`${activeFollowup.id}-due-${activeFollowup.dueAt || "none"}`}
+                          aria-label="Vence"
+                          title={
+                            activeFollowup.overdue
+                              ? `Vencido (${activeFollowup.dueLabel})`
+                              : activeFollowup.dueLabel
+                                ? `Vence ${activeFollowup.dueLabel}`
+                                : "Sin fecha"
+                          }
+                          disabled={savingCrmMeta}
+                          className={cx(
+                            ctrl,
+                            "w-[8.2rem]",
+                            activeFollowup.overdue ? "border-danger text-danger" : "",
+                          )}
+                          onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                        />
+                      </form>
                       <Link
                         href={`/panel/clientes?q=${encodeURIComponent(phoneKey)}`}
-                        className={cx(
-                          "inline-flex min-w-0 flex-1 items-baseline gap-1 truncate hover:underline",
-                          activeFollowup.overdue ? "text-danger" : "text-ink",
-                        )}
-                        title={[
-                          activeFollowup.stageLabel,
-                          activeFollowup.dueLabel,
-                          activeFollowup.high ? "alta" : "",
-                          activeFollowup.note,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")}
+                        className="min-w-0 flex-1 truncate text-muted hover:text-ink hover:underline"
+                        title={activeFollowup.note || "Ver en Clientes"}
                       >
-                        <span className="font-semibold">CRM</span>
-                        <span className="truncate text-muted">{activeFollowup.stageLabel}</span>
-                        {activeFollowup.dueLabel ? (
-                          <span
-                            className={cx(
-                              "shrink-0 font-semibold",
-                              activeFollowup.overdue ? "text-danger" : "text-muted",
-                            )}
-                          >
-                            {activeFollowup.dueLabel}
-                          </span>
-                        ) : null}
-                        {activeFollowup.high ? (
-                          <span className="shrink-0 font-semibold text-warning">alta</span>
-                        ) : null}
-                        {activeFollowup.note ? (
-                          <span className="truncate text-muted">{activeFollowup.note}</span>
-                        ) : null}
+                        {activeFollowup.note || "Sin nota"}
                         {activeFollowup.openCount > 1 ? (
-                          <span className="shrink-0 text-muted">+{activeFollowup.openCount - 1}</span>
+                          <span className="text-muted"> · +{activeFollowup.openCount - 1}</span>
                         ) : null}
                       </Link>
                       <form action={resolveFollowAction} className="flex shrink-0 items-center gap-1">

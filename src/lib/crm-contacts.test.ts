@@ -119,8 +119,11 @@ describe("openFollowupChipForPhone", () => {
     );
     expect(chip).toMatchObject({
       id: "f2",
+      stage: "postventa",
       stageLabel: "Postventa",
+      dueAt: "2026-11-01",
       dueLabel: "vencido",
+      priority: "high",
       overdue: true,
       high: true,
       openCount: 2,
