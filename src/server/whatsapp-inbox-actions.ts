@@ -643,6 +643,9 @@ export async function createFollowupFromInboxAction(
     return { error: "Conversación no encontrada.", ok: null, ...data };
   }
   const note = String(formData.get("note") || "").trim() || "Seguimiento desde Inbox WhatsApp";
+  const dueAtRaw = String(formData.get("dueAt") || "").trim();
+  const priority = readInboxFollowupPriority(String(formData.get("priority") || "normal"));
+  const assignSelf = String(formData.get("assignSelf") || "") === "1";
   const localPhone =
     conversation.phone.startsWith("57") && conversation.phone.length === 12
       ? conversation.phone.slice(2)
@@ -653,12 +656,15 @@ export async function createFollowupFromInboxAction(
     note,
     stage: conversation.pipelineStage,
     createdBy: access.actorName,
+    dueAt: dueAtRaw || null,
+    priority,
+    assignedTo: assignSelf ? access.user.id : "",
   });
   const data = await pack(access.tenantId, conversationId);
   if (result.error) return { error: result.error, ok: null, ...data };
   revalidatePath("/panel/inbox");
   revalidatePath("/panel/clientes");
-  return { error: null, ok: "Seguimiento creado en Clientes.", ...data };
+  return { error: null, ok: "Seguimiento creado.", ...data };
 }
 
 export async function openInboxByPhoneAction(

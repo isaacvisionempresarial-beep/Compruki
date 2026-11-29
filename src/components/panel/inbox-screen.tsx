@@ -1427,15 +1427,42 @@ export function InboxScreen({
                     </select>
                   </form>
 
-                  <form action={followAction} className="flex min-w-0 flex-1 items-center gap-1">
+                  <form action={followAction} className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
                     <input type="hidden" name="conversationId" value={active.id} />
+                    <input type="hidden" name="assignSelf" value="1" />
                     <input
                       name="note"
                       placeholder="Nota…"
                       aria-label="Nota para seguimiento"
+                      maxLength={400}
                       className={cx(ctrl, "min-w-[6rem] flex-1")}
                     />
-                    <button type="submit" disabled={following} className={btn} title="Crear seguimiento">
+                    <select
+                      name="priority"
+                      defaultValue="normal"
+                      aria-label="Prioridad del seguimiento"
+                      title="Prioridad"
+                      disabled={following}
+                      className={cx(ctrl, "w-[5.2rem]")}
+                    >
+                      <option value="low">Baja</option>
+                      <option value="normal">Normal</option>
+                      <option value="high">Alta</option>
+                    </select>
+                    <input
+                      type="date"
+                      name="dueAt"
+                      aria-label="Vence"
+                      title="Fecha de vencimiento"
+                      disabled={following}
+                      className={cx(ctrl, "w-[8.2rem]")}
+                    />
+                    <button
+                      type="submit"
+                      disabled={following}
+                      className={btn}
+                      title="Crear seguimiento (te asigna a ti)"
+                    >
                       {following ? "…" : "+"}
                     </button>
                   </form>
