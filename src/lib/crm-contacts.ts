@@ -216,6 +216,25 @@ export function shouldInheritConversationStage(
   );
 }
 
+/** CRM → Inbox: el chat hereda assignee solo si está libre o era del dueño previo del seguimiento. */
+export function shouldMirrorFollowupAssigneeToConversation(
+  conversationAssignee: string,
+  previousFollowupAssignee: string,
+) {
+  const chat = conversationAssignee.trim();
+  return !chat || chat === previousFollowupAssignee.trim();
+}
+
+/** CRM → Inbox: el chat hereda etapa solo si aún espejaba la etapa previa del seguimiento. */
+export function shouldMirrorFollowupStageToConversation(
+  conversationStage: string,
+  previousFollowupStage: string,
+) {
+  return (
+    normalizeFollowupStage(conversationStage) === normalizeFollowupStage(previousFollowupStage)
+  );
+}
+
 /**
  * Celulares con CRM abierto que no están en la lista actual del Inbox
  * (p. ej. cayeron fuera del top-80 por inactividad). Prioriza vencidos → hoy → alta.

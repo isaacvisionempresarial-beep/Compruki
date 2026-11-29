@@ -7,10 +7,14 @@ import {
   normalizeCrmPhone,
   shouldInheritConversationAssignee,
   shouldInheritConversationStage,
+  shouldMirrorFollowupAssigneeToConversation,
+  shouldMirrorFollowupStageToConversation,
 } from "@/lib/crm-contacts";
 export {
   shouldInheritConversationAssignee,
   shouldInheritConversationStage,
+  shouldMirrorFollowupAssigneeToConversation,
+  shouldMirrorFollowupStageToConversation,
 } from "@/lib/crm-contacts";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
@@ -323,32 +327,65 @@ function phoneCandidates(phoneRaw: string): string[] {
   return [...candidates];
 }
 
-async function syncInboxStageByPhone(tenantId: string, phoneRaw: string, stage: FollowupStageId) {
+async function syncInboxStageByPhone(
+  tenantId: string,
+  phoneRaw: string,
+  stage: FollowupStageId,
+  previousFollowupStage: FollowupStageId = "nuevo",
+) {
   const phones = phoneCandidates(phoneRaw);
   if (phones.length === 0) return;
   const supabase = createAdminSupabase();
   const now = new Date().toISOString();
-  for (const phone of phones) {
-    await supabase
-      .from("whatsapp_conversations")
-      .update({ pipeline_stage: stage, updated_at: now })
-      .eq("tenant_id", tenantId)
-      .eq("phone", phone);
-  }
+  const listed = await supabase
+    .from("whatsapp_conversations")
+    .select("id, pipeline_stage")
+    .eq("tenant_id", tenantId)
+    .in("phone", phones);
+  if (listed.error || !listed.data?.length) return;
+  const ids = listed.data
+    .filter((row) =>
+      shouldMirrorFollowupStageToConversation(String(row.pipeline_stage ?? ""), previousFollowupStage),
+    )
+    .map((row) => String(row.id))
+    .filter(Boolean);
+  if (ids.length === 0) return;
+  await supabase
+    .from("whatsapp_conversations")
+    .update({ pipeline_stage: stage, updated_at: now })
+    .in("id", ids);
 }
 
-async function syncInboxAssigneeByPhone(tenantId: string, phoneRaw: string, assignedTo: string) {
+async function syncInboxAssigneeByPhone(
+  tenantId: string,
+  phoneRaw: string,
+  assignedTo: string,
+  previousFollowupAssignee = "",
+) {
   const phones = phoneCandidates(phoneRaw);
   if (phones.length === 0) return;
   const supabase = createAdminSupabase();
   const now = new Date().toISOString();
-  for (const phone of phones) {
-    await supabase
-      .from("whatsapp_conversations")
-      .update({ assigned_to: assignedTo, updated_at: now })
-      .eq("tenant_id", tenantId)
-      .eq("phone", phone);
-  }
+  const listed = await supabase
+    .from("whatsapp_conversations")
+    .select("id, assigned_to")
+    .eq("tenant_id", tenantId)
+    .in("phone", phones);
+  if (listed.error || !listed.data?.length) return;
+  const ids = listed.data
+    .filter((row) =>
+      shouldMirrorFollowupAssigneeToConversation(
+        String(row.assigned_to ?? ""),
+        previousFollowupAssignee,
+      ),
+    )
+    .map((row) => String(row.id))
+    .filter(Boolean);
+  if (ids.length === 0) return;
+  await supabase
+    .from("whatsapp_conversations")
+    .update({ assigned_to: assignedTo, updated_at: now })
+    .in("id", ids);
 }
 
 /** Inbox → CRM: refleja responsable/etapa en seguimientos abiertos del mismo celular. */
@@ -543,14 +580,30 @@ export async function moveFollowupStage(input: {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { data, error } = await supabase
+    const existing = await supabase
+      .from("followup_tasks")
+      .select("phone, stage")
+      .eq("tenant_id", tenantId)
+      .eq("id", id)
+      .eq("status", "open")
+      .maybeSingle();
+    if (existing.error) {
+      return {
+        error: missingStageColumn(existing.error.message)
+          ? "Falta la columna stage. Ejecuta supabase/migrations/014_followup_pipeline.sql."
+          : missingTable(existing.error.message)
+            ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
+            : existing.error.message,
+      };
+    }
+    if (!existing.data) return { error: "Seguimiento no encontrado o ya cerrado." };
+    const previousStage = normalizeFollowupStage(String(existing.data.stage ?? "nuevo"));
+    const { error } = await supabase
       .from("followup_tasks")
       .update({ stage: input.stage })
       .eq("tenant_id", tenantId)
       .eq("id", id)
-      .eq("status", "open")
-      .select("phone")
-      .maybeSingle();
+      .eq("status", "open");
 
     if (error) {
       return {
@@ -561,8 +614,13 @@ export async function moveFollowupStage(input: {
             : error.message,
       };
     }
-    if (data?.phone) {
-      await syncInboxStageByPhone(tenantId, String(data.phone), input.stage).catch(() => undefined);
+    if (existing.data.phone) {
+      await syncInboxStageByPhone(
+        tenantId,
+        String(existing.data.phone),
+        input.stage,
+        previousStage,
+      ).catch(() => undefined);
     }
     return { error: null };
   } catch (error) {
@@ -604,6 +662,29 @@ export async function updateFollowupMeta(input: {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
+    let previousAssignee = "";
+    let phoneForSync = "";
+    if (input.assignedTo !== undefined) {
+      const existing = await supabase
+        .from("followup_tasks")
+        .select("phone, assigned_to")
+        .eq("tenant_id", tenantId)
+        .eq("id", id)
+        .eq("status", "open")
+        .maybeSingle();
+      if (existing.error) {
+        return {
+          error: missingCrmProColumn(existing.error.message)
+            ? "Falta la migración 022_crm_pipeline_pro.sql (asignación / vencimiento)."
+            : missingTable(existing.error.message)
+              ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
+              : existing.error.message,
+        };
+      }
+      if (!existing.data) return { error: "Seguimiento no encontrado o ya cerrado." };
+      previousAssignee = String(existing.data.assigned_to ?? "");
+      phoneForSync = String(existing.data.phone ?? "");
+    }
     const { data, error } = await supabase
       .from("followup_tasks")
       .update(patch)
@@ -622,10 +703,14 @@ export async function updateFollowupMeta(input: {
             : error.message,
       };
     }
-    if (data?.phone && input.assignedTo !== undefined) {
-      await syncInboxAssigneeByPhone(tenantId, String(data.phone), input.assignedTo.trim()).catch(
-        () => undefined,
-      );
+    const phone = phoneForSync || String(data?.phone ?? "");
+    if (phone && input.assignedTo !== undefined) {
+      await syncInboxAssigneeByPhone(
+        tenantId,
+        phone,
+        input.assignedTo.trim(),
+        previousAssignee,
+      ).catch(() => undefined);
     }
     return { error: null };
   } catch (error) {
