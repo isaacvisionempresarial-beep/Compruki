@@ -51,7 +51,7 @@ export default async function ClientesPage({
   const [orders, openTasks, openByPhone, tableReady, pipelineReady, crmProReady, policy, accounts, members] =
     await Promise.all([
       listOrders(),
-      listOpenFollowups(100),
+      listOpenFollowups(400),
       countOpenFollowupsByPhone(),
       probeFollowupsTable(),
       probeFollowupPipeline(),

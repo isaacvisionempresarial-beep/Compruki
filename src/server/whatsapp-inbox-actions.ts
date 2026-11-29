@@ -122,13 +122,13 @@ async function requireWhatsAppAccess() {
 async function pack(tenantId: string, activeId: string | null): Promise<Omit<InboxActionState, "error" | "ok">> {
   const [recentConversations, followups] = await Promise.all([
     listInboxConversations(tenantId),
-    listOpenFollowups(200).catch(() => []),
+    listOpenFollowups(400).catch(() => []),
   ]);
   const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
   const missingPhones = missingCrmPhonesNotInList(
     chipsByPhone,
     recentConversations.map((item) => item.phone),
-    40,
+    80,
   );
   const pinnedConversations =
     missingPhones.length > 0

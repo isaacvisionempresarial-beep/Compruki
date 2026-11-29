@@ -4,6 +4,7 @@ import {
   type FollowupStageId,
 } from "@/lib/crm-pipeline";
 import {
+  compareOpenFollowupsByUrgency,
   normalizeCrmPhone,
   shouldInheritConversationAssignee,
   shouldInheritConversationStage,
@@ -152,17 +153,23 @@ const SELECT_LEGACY =
   "id, phone, customer_name, order_number, note, status, created_by, resolved_by, resolved_at, created_at";
 
 /** Conteo ligero de seguimientos abiertos vencidos (badge del panel). */
-export async function countOverdueOpenFollowups(limit = 200): Promise<number> {
+export async function countOverdueOpenFollowups(limit = 400): Promise<number> {
   const today = new Date().toISOString().slice(0, 10);
   const rows = await listOpenFollowups(limit).catch(() => [] as FollowupTask[]);
   return rows.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length;
 }
 
-export async function listOpenFollowups(limit = 80): Promise<FollowupTask[]> {
+function sortOpenFollowups(rows: FollowupTask[]): FollowupTask[] {
+  const today = new Date().toISOString().slice(0, 10);
+  return [...rows].sort((a, b) => compareOpenFollowupsByUrgency(a, b, today));
+}
+
+/** Seguimientos abiertos ordenados por urgencia (vencido → hoy → alta). Tope operativo 400. */
+export async function listOpenFollowups(limit = 200): Promise<FollowupTask[]> {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const capped = Math.min(120, Math.max(1, limit));
+    const capped = Math.min(400, Math.max(1, limit));
 
     const withPro = await supabase
       .from("followup_tasks")
@@ -173,7 +180,7 @@ export async function listOpenFollowups(limit = 80): Promise<FollowupTask[]> {
       .limit(capped);
 
     if (!withPro.error && withPro.data) {
-      return withPro.data.map((row) => mapRow(row as Record<string, unknown>));
+      return sortOpenFollowups(withPro.data.map((row) => mapRow(row as Record<string, unknown>)));
     }
 
     if (withPro.error && missingCrmProColumn(withPro.error.message)) {
@@ -185,7 +192,7 @@ export async function listOpenFollowups(limit = 80): Promise<FollowupTask[]> {
         .order("created_at", { ascending: false })
         .limit(capped);
       if (!withStage.error && withStage.data) {
-        return withStage.data.map((row) => mapRow(row as Record<string, unknown>));
+        return sortOpenFollowups(withStage.data.map((row) => mapRow(row as Record<string, unknown>)));
       }
       if (withStage.error && missingStageColumn(withStage.error.message)) {
         const legacy = await supabase
@@ -196,7 +203,7 @@ export async function listOpenFollowups(limit = 80): Promise<FollowupTask[]> {
           .order("created_at", { ascending: false })
           .limit(capped);
         if (legacy.error || !legacy.data) return [];
-        return legacy.data.map((row) => mapRow(row as Record<string, unknown>));
+        return sortOpenFollowups(legacy.data.map((row) => mapRow(row as Record<string, unknown>)));
       }
     }
 
@@ -207,7 +214,7 @@ export async function listOpenFollowups(limit = 80): Promise<FollowupTask[]> {
 }
 
 export async function countOpenFollowupsByPhone(): Promise<Record<string, number>> {
-  const open = await listOpenFollowups(120);
+  const open = await listOpenFollowups(400);
   const counts: Record<string, number> = {};
   for (const task of open) {
     const phone = normalizeCrmPhone(task.phone);

@@ -115,7 +115,7 @@ export async function countInboxUnread(tenantId: string): Promise<number> {
       .select("unread_count")
       .eq("tenant_id", tenantId)
       .gt("unread_count", 0)
-      .limit(80);
+      .limit(500);
     if (error || !data) return 0;
     return data.reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
   } catch {
@@ -127,19 +127,26 @@ export async function countInboxUnread(tenantId: string): Promise<number> {
 export async function countInboxNavAttention(tenantId: string): Promise<number> {
   try {
     const supabase = createAdminSupabase();
-    const { data, error } = await supabase
-      .from("whatsapp_conversations")
-      .select("unread_count, last_direction, status")
-      .eq("tenant_id", tenantId)
-      .order("last_message_at", { ascending: false })
-      .limit(80);
-    if (error || !data) return 0;
-    let unread = 0;
-    let awaiting = 0;
-    for (const row of data) {
-      unread += Number(row.unread_count || 0);
-      if (row.last_direction === "inbound" && row.status !== "closed") awaiting += 1;
-    }
+    const [unreadRows, awaitingRows] = await Promise.all([
+      supabase
+        .from("whatsapp_conversations")
+        .select("unread_count")
+        .eq("tenant_id", tenantId)
+        .gt("unread_count", 0)
+        .limit(500),
+      supabase
+        .from("whatsapp_conversations")
+        .select("id", { count: "exact", head: true })
+        .eq("tenant_id", tenantId)
+        .eq("last_direction", "inbound")
+        .neq("status", "closed"),
+    ]);
+    if (unreadRows.error && awaitingRows.error) return 0;
+    const unread = (unreadRows.data ?? []).reduce(
+      (sum, row) => sum + Number(row.unread_count || 0),
+      0,
+    );
+    const awaiting = awaitingRows.count ?? 0;
     return Math.max(unread, awaiting);
   } catch {
     return 0;

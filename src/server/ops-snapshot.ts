@@ -28,7 +28,7 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
   const [unread, conversations, followups] = await Promise.all([
     inboxReady ? countInboxUnread(tenantId).catch(() => 0) : Promise.resolve(0),
     inboxReady ? listInboxConversations(tenantId, 80).catch(() => []) : Promise.resolve([]),
-    listOpenFollowups(100).catch(() => []),
+    listOpenFollowups(400).catch(() => []),
   ]);
 
   const awaiting = conversations.filter(
