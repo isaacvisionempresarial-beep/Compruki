@@ -1599,10 +1599,10 @@ export function InboxScreen({
           ) : (
             <>
               <header className="shrink-0 space-y-1 border-b border-line px-2 py-1.5">
-                <div className="flex flex-wrap items-center gap-1">
+                <div className="flex min-w-0 flex-nowrap items-center gap-1 overflow-x-auto">
                   <form
                     action={renameAction}
-                    className="flex min-w-0 items-center gap-1"
+                    className="flex shrink-0 items-center"
                     onBlur={(event) => {
                       if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
                         event.currentTarget.requestSubmit();
@@ -1618,43 +1618,21 @@ export function InboxScreen({
                       aria-label="Nombre del contacto"
                       maxLength={80}
                       disabled={renaming}
-                      className={cx(ctrl, "w-[9.5rem] font-semibold sm:w-[12rem]")}
+                      className={cx(ctrl, "w-[9rem] font-semibold")}
                     />
                   </form>
                   <button
                     type="button"
                     onClick={() => void copyActivePhone()}
                     title="Copiar celular"
-                    className="truncate text-[11px] text-muted tabular-nums hover:text-ink hover:underline"
+                    className="shrink-0 text-[11px] text-muted tabular-nums hover:text-ink hover:underline"
                   >
                     {active.phone}
                   </button>
                   {phoneCopied ? (
-                    <span className="text-[10px] font-semibold text-success">Copiado</span>
+                    <span className="shrink-0 text-[10px] font-semibold text-success">Copiado</span>
                   ) : null}
-                  {(assigning || staging || renaming) && (
-                    <span className="text-[10px] text-muted">Guardando…</span>
-                  )}
-                  <div className="ml-auto flex shrink-0 items-center gap-2">
-                    <Link
-                      href={`/panel/pedidos?q=${encodeURIComponent(phoneKey)}`}
-                      className="text-[11px] font-semibold text-accent-strong hover:underline"
-                      title="Ver pedidos de este celular"
-                    >
-                      Pedidos
-                    </Link>
-                    <Link
-                      href={`/panel/clientes?q=${encodeURIComponent(active.phone)}#contactos`}
-                      className="text-[11px] font-semibold text-accent-strong hover:underline"
-                      title="Ver contacto en CRM"
-                    >
-                      CRM
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1">
-                  <form action={assignAction} className="flex items-center gap-1">
+                  <form action={assignAction} className="flex shrink-0 items-center gap-1">
                     <input type="hidden" name="conversationId" value={active.id} />
                     <select
                       name="assignedTo"
@@ -1663,7 +1641,7 @@ export function InboxScreen({
                       aria-label="Responsable del chat"
                       title="Responsable del chat"
                       disabled={assigning}
-                      className={cx(ctrl, "w-[7.5rem]")}
+                      className={cx(ctrl, "max-w-[9.5rem]")}
                       onChange={(event) => event.currentTarget.form?.requestSubmit()}
                     >
                       <option value="">Sin asignar</option>
@@ -1676,7 +1654,7 @@ export function InboxScreen({
                     </select>
                   </form>
                   {active.assignedTo !== actorUserId ? (
-                    <form action={assignAction}>
+                    <form action={assignAction} className="shrink-0">
                       <input type="hidden" name="conversationId" value={active.id} />
                       <input type="hidden" name="assignedTo" value={actorUserId} />
                       <button
@@ -1689,8 +1667,7 @@ export function InboxScreen({
                       </button>
                     </form>
                   ) : null}
-
-                  <form action={stageAction} className="flex items-center gap-1">
+                  <form action={stageAction} className="flex shrink-0 items-center gap-1">
                     <input type="hidden" name="conversationId" value={active.id} />
                     {!activeFollowup ? (
                       <select
@@ -1700,7 +1677,7 @@ export function InboxScreen({
                         aria-label="Etapa"
                         title="Etapa CRM del chat"
                         disabled={staging}
-                        className={cx(ctrl, "w-[6.5rem]")}
+                        className={cx(ctrl, "w-[6rem]")}
                         onChange={(event) => event.currentTarget.form?.requestSubmit()}
                       >
                         {FOLLOWUP_OPEN_STAGES.map((stage) => (
@@ -1719,7 +1696,7 @@ export function InboxScreen({
                       aria-label="Estado"
                       title="Estado del chat"
                       disabled={staging}
-                      className={cx(ctrl, "w-[5.5rem]")}
+                      className={cx(ctrl, "w-[5.2rem]")}
                       onChange={(event) => event.currentTarget.form?.requestSubmit()}
                     >
                       <option value="open">Abierta</option>
@@ -1727,6 +1704,25 @@ export function InboxScreen({
                       <option value="closed">Cerrada</option>
                     </select>
                   </form>
+                  {(assigning || staging || renaming) && (
+                    <span className="shrink-0 text-[10px] text-muted">Guardando…</span>
+                  )}
+                  <div className="ml-auto flex shrink-0 items-center gap-2 pl-1">
+                    <Link
+                      href={`/panel/pedidos?q=${encodeURIComponent(phoneKey)}`}
+                      className="text-[11px] font-semibold text-accent-strong hover:underline"
+                      title="Ver pedidos de este celular"
+                    >
+                      Pedidos
+                    </Link>
+                    <Link
+                      href={`/panel/clientes?q=${encodeURIComponent(active.phone)}#contactos`}
+                      className="text-[11px] font-semibold text-accent-strong hover:underline"
+                      title="Ver contacto en CRM"
+                    >
+                      CRM
+                    </Link>
+                  </div>
                 </div>
 
                 {!activeFollowup ? (
