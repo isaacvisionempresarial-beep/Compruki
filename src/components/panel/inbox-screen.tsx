@@ -720,6 +720,19 @@ export function InboxScreen({
     openCrmQueue(next.id, navIsCrm ? filter : "crm");
   }
 
+  function createCrmTomorrow() {
+    if (!activeId || following) return;
+    const fd = new FormData();
+    fd.set("conversationId", activeId);
+    fd.set("note", "Seguimiento tras respuesta por WhatsApp");
+    fd.set("priority", "normal");
+    fd.set("assignSelf", "1");
+    fd.set("duePreset", "tomorrow");
+    startTransition(() => {
+      followAction(fd);
+    });
+  }
+
   crmResolveAdvanceRef.current = (state) => {
     if (!state.ok) return;
     if (state.activeFollowups.length > 0) {
@@ -2225,6 +2238,17 @@ export function InboxScreen({
                   {sendState.ok ? (
                     <div className="flex flex-wrap items-center gap-1.5">
                       <p className="text-[11px] leading-4 text-success">{sendState.ok}</p>
+                      {!activeFollowup ? (
+                        <button
+                          type="button"
+                          className={btn}
+                          title="Crear seguimiento CRM para mañana y asignártelo"
+                          disabled={following}
+                          onClick={createCrmTomorrow}
+                        >
+                          {following ? "…" : "CRM mañana"}
+                        </button>
+                      ) : null}
                       {nextReply && nextReply.id !== activeId ? (
                         <button
                           type="button"
