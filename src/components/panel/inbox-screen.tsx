@@ -811,6 +811,25 @@ export function InboxScreen({
     });
   }
 
+  function setActiveCrmPriority(priority: "low" | "normal" | "high") {
+    if (!active?.id || !activeFollowup || savingCrmMeta) return;
+    if (activeFollowup.priority === priority) return;
+    const fd = new FormData();
+    fd.set("conversationId", active.id);
+    fd.set("followupId", activeFollowup.id);
+    fd.set("priority", priority);
+    fd.set("assignedTo", activeFollowup.assignedTo);
+    fd.set("dueAt", activeFollowup.dueAt || "");
+    crmTriageAdvanceIntentRef.current = false;
+    startTransition(() => {
+      crmMetaAction(fd);
+    });
+  }
+
+  function markActiveCrmHigh() {
+    setActiveCrmPriority("high");
+  }
+
   function chipMatchesCrmFilter(
     chip: PhoneFollowupChip | undefined,
     prefer: FilterId,
@@ -1178,6 +1197,16 @@ export function InboxScreen({
       if (key === "s" && activeFollowup && active?.id) {
         event.preventDefault();
         advanceActiveCrmStage();
+        return;
+      }
+      if (key === "p" && activeFollowup && active?.id) {
+        event.preventDefault();
+        markActiveCrmHigh();
+        return;
+      }
+      if (key === "c" && activeFollowup && active?.id) {
+        event.preventDefault();
+        snoozeActiveCrm("clear");
         return;
       }
       if ((key === "h" || key === "d" || key === "m" || key === "t") && activeFollowup && active?.id) {
@@ -1967,14 +1996,14 @@ export function InboxScreen({
                             defaultValue={activeFollowup.priority}
                             key={`${activeFollowup.id}-pri-${activeFollowup.priority}`}
                             aria-label="Prioridad CRM"
-                            title="Prioridad"
+                            title="Prioridad (P = alta)"
                             disabled={savingCrmMeta}
                             className={cx(ctrl, "w-[5rem]")}
                             onChange={(event) => event.currentTarget.form?.requestSubmit()}
                           >
                             <option value="low">Baja</option>
                             <option value="normal">Normal</option>
-                            <option value="high">Alta</option>
+                            <option value="high">Alta (P)</option>
                           </select>
                           <input
                             type="date"
@@ -2002,7 +2031,7 @@ export function InboxScreen({
                             defaultValue=""
                             key={`${activeFollowup.id}-preset-${activeFollowup.dueAt || "none"}`}
                             aria-label="Atajo de vencimiento"
-                            title="Atajo de fecha (T = hoy · M = mañana)"
+                            title="Atajo de fecha (T = hoy · M = mañana · C = sin fecha)"
                             disabled={savingCrmMeta}
                             className={cx(ctrl, "w-[6.2rem]")}
                             onChange={(event) => {
@@ -2015,7 +2044,7 @@ export function InboxScreen({
                             <option value="tomorrow">Mañana (M)</option>
                             <option value="plus2">+2 días</option>
                             <option value="plus7">+7 días</option>
-                            <option value="clear">Sin fecha</option>
+                            <option value="clear">Sin fecha (C)</option>
                           </select>
                         </form>
                         <div className="ml-auto flex shrink-0 items-center gap-1">
@@ -2545,24 +2574,23 @@ export function InboxScreen({
                           <button
                             type="button"
                             className={btn}
-                            title="Marcar prioridad alta"
+                            title="Marcar prioridad alta (tecla P)"
                             disabled={savingCrmMeta || activeFollowup.high}
-                            onClick={() => {
-                              if (!active?.id || !activeFollowup || savingCrmMeta) return;
-                              const fd = new FormData();
-                              fd.set("conversationId", active.id);
-                              fd.set("followupId", activeFollowup.id);
-                              fd.set("priority", "high");
-                              fd.set("assignedTo", activeFollowup.assignedTo);
-                              fd.set("dueAt", activeFollowup.dueAt || "");
-                              crmTriageAdvanceIntentRef.current = false;
-                              startTransition(() => {
-                                crmMetaAction(fd);
-                              });
-                            }}
+                            onClick={markActiveCrmHigh}
                           >
                             {savingCrmMeta ? "…" : "Alta"}
                           </button>
+                          {activeFollowup.dueAt ? (
+                            <button
+                              type="button"
+                              className={btn}
+                              title="Quitar fecha de vencimiento (tecla C)"
+                              disabled={savingCrmMeta}
+                              onClick={() => snoozeActiveCrm("clear")}
+                            >
+                              {savingCrmMeta ? "…" : "Sin fecha"}
+                            </button>
+                          ) : null}
                         </>
                       )}
                       {nextReply && nextReply.id !== activeId ? (
