@@ -158,6 +158,111 @@ export async function countInboxNavAttention(tenantId: string): Promise<number> 
   }
 }
 
+const URGENT_WINDOW_LEFT_MS = 2 * 60 * 60 * 1000;
+
+export type InboxOpsPressure = {
+  unread: number;
+  openChats: number;
+  freeChats: number;
+  myChats: number;
+  awaitingReply: number;
+  urgentWindow: number;
+  needsTemplate: number;
+};
+
+/** Conteos WA del home: exactos en DB (no cortados al top-80 de la lista). */
+export async function countInboxOpsPressure(
+  tenantId: string,
+  actorUserId: string,
+  now = Date.now(),
+): Promise<InboxOpsPressure> {
+  const empty: InboxOpsPressure = {
+    unread: 0,
+    openChats: 0,
+    freeChats: 0,
+    myChats: 0,
+    awaitingReply: 0,
+    urgentWindow: 0,
+    needsTemplate: 0,
+  };
+  try {
+    const supabase = createAdminSupabase();
+    const openCount = () =>
+      supabase
+        .from("whatsapp_conversations")
+        .select("id", { count: "exact", head: true })
+        .eq("tenant_id", tenantId)
+        .neq("status", "closed");
+
+    const [unread, openChats, freeChats, myChats, awaitingExact, awaitingSample] = await Promise.all([
+      countInboxUnread(tenantId),
+      openCount(),
+      openCount().or("assigned_to.is.null,assigned_to.eq."),
+      actorUserId
+        ? openCount().eq("assigned_to", actorUserId)
+        : Promise.resolve({ count: 0, error: null as null }),
+      openCount().eq("last_direction", "inbound"),
+      supabase
+        .from("whatsapp_conversations")
+        .select("last_message_at")
+        .eq("tenant_id", tenantId)
+        .neq("status", "closed")
+        .eq("last_direction", "inbound")
+        .order("last_message_at", { ascending: false })
+        .limit(500),
+    ]);
+
+    if (
+      openChats.error &&
+      freeChats.error &&
+      myChats.error &&
+      awaitingExact.error &&
+      awaitingSample.error
+    ) {
+      return { ...empty, unread };
+    }
+
+    let urgentWindow = 0;
+    let needsTemplate = 0;
+    for (const row of awaitingSample.data ?? []) {
+      const raw = String((row as { last_message_at?: string }).last_message_at ?? "");
+      if (!raw) {
+        needsTemplate += 1;
+        continue;
+      }
+      const at = new Date(raw).getTime();
+      if (!Number.isFinite(at)) {
+        needsTemplate += 1;
+        continue;
+      }
+      const left = at + CUSTOMER_WINDOW_MS - now;
+      if (left <= 0) needsTemplate += 1;
+      else if (left < URGENT_WINDOW_LEFT_MS) urgentWindow += 1;
+    }
+
+    const awaitingReply = awaitingExact.count ?? 0;
+    // Si hay más awaiting que el sample, escala ventana/plantilla de forma proporcional.
+    const sampled = (awaitingSample.data ?? []).length;
+    if (awaitingReply > sampled && sampled > 0) {
+      const scale = awaitingReply / sampled;
+      urgentWindow = Math.round(urgentWindow * scale);
+      needsTemplate = Math.round(needsTemplate * scale);
+    }
+
+    return {
+      unread,
+      openChats: openChats.count ?? 0,
+      freeChats: freeChats.count ?? 0,
+      myChats: typeof myChats.count === "number" ? myChats.count : 0,
+      awaitingReply,
+      urgentWindow,
+      needsTemplate,
+    };
+  } catch {
+    return empty;
+  }
+}
+
 export async function listInboxConversations(tenantId: string, limit = 80): Promise<InboxConversation[]> {
   const supabase = createAdminSupabase();
   const { data, error } = await supabase
