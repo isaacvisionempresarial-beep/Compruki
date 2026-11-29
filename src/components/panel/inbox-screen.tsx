@@ -1174,16 +1174,10 @@ export function InboxScreen({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <h1 className="text-xl leading-6 font-extrabold tracking-tight">Inbox WhatsApp</h1>
-          <p className="text-xs text-muted">
-            Meta · CRM · {roleLabel}
-            {activeFollowup
-              ? " · H Hecho · D Descarta · M Mañana"
-              : active
-                ? " · N CRM mañana"
-                : ""}
-          </p>
+          <p className="text-xs text-muted">Meta · CRM · {roleLabel}</p>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          <div className="flex items-center gap-1">
           {!navIsCrm && crmQueue.length > 0 ? (
             <button
               type="button"
@@ -1263,6 +1257,8 @@ export function InboxScreen({
               </button>
             </div>
           ) : null}
+          </div>
+          <div className="flex items-center gap-1 border-l border-line pl-1.5">
           <button
             type="button"
             className={btn}
@@ -1278,7 +1274,7 @@ export function InboxScreen({
               setInboxArrivalChimeMuted(next);
             }}
           >
-            {chimeMuted ? "Sonido off" : "Sonido"}
+            {chimeMuted ? "Mute" : "Sonido"}
           </button>
           {notifyOffer ? (
             <button
@@ -1291,12 +1287,13 @@ export function InboxScreen({
                 });
               }}
             >
-              Activar avisos
+              Avisos
             </button>
           ) : null}
-          <Link href="/panel/whatsapp" className={btn}>
-            Conexión
+          <Link href="/panel/whatsapp" className={btn} title="Conexión Meta WhatsApp">
+            Meta
           </Link>
+          </div>
         </div>
       </div>
 
@@ -1375,73 +1372,88 @@ export function InboxScreen({
               }
               className={cx(ctrl, "w-full")}
             />
-            <div className="flex flex-wrap gap-0.5" role="tablist" aria-label="Filtro">
-              {(
-                [
-                  ["all", "Todos", "Todos"],
-                  ["mine", "Míos", "Míos"],
-                  ["unassigned", "Libres", "Sin asignar"],
-                  ["unread", "Nuevos", "No leídos"],
-                  ["awaiting", "Resp.", "Por responder"],
-                  ["urgent", "<2h", "Ventana por cerrar (<2 h)"],
-                  ["template", "Plant.", "Ventana cerrada — solo plantilla Meta"],
-                  ["crm", "CRM", "Con seguimiento CRM abierto"],
-                  ["overdue", "Venc.", "Seguimiento CRM vencido"],
-                  ["crmtoday", "Hoy", "Seguimiento CRM vence hoy"],
-                  ["crmhigh", "Alta", "Seguimiento CRM prioridad alta"],
-                  ["crmmine", "Míos CRM", "Seguimiento CRM asignado a mí"],
-                ] as const
-              ).map(([id, label, title]) => {
-                const count = filterCounts[id];
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    role="tab"
-                    aria-selected={filter === id}
-                    onClick={() => setFilter(id)}
-                    title={count > 0 ? `${title} (${count})` : title}
-                    className={cx(
-                      "flex h-6 min-w-[2.4rem] flex-1 flex-col items-center justify-center rounded-[5px] px-1 leading-none",
-                      filter === id
-                        ? id === "urgent" || id === "overdue"
-                          ? "bg-danger text-canvas"
-                          : id === "template" ||
-                              id === "crm" ||
-                              id === "crmhigh" ||
-                              id === "crmmine" ||
-                              id === "crmtoday"
-                            ? "bg-warning text-canvas"
-                            : "bg-ink text-canvas"
-                        : id === "urgent" && count > 0
-                          ? "bg-danger-tint text-danger"
-                          : id === "overdue" && count > 0
-                            ? "bg-danger-tint text-danger"
-                            : (id === "template" ||
-                                  id === "crm" ||
-                                  id === "crmhigh" ||
-                                  id === "crmmine" ||
-                                  id === "crmtoday") &&
-                                count > 0
-                              ? "bg-warning-tint text-warning"
-                              : "bg-subtle text-muted hover:text-ink",
-                    )}
-                  >
-                    <span className="text-[9px] font-semibold">{label}</span>
-                    {count > 0 ? (
-                      <span
+            {(
+              [
+                {
+                  label: "Chat",
+                  items: [
+                    ["all", "Todos", "Todos"],
+                    ["mine", "Míos", "Míos"],
+                    ["unassigned", "Libres", "Sin asignar"],
+                    ["unread", "Nuevos", "No leídos"],
+                    ["awaiting", "Resp.", "Por responder"],
+                    ["urgent", "<2h", "Ventana por cerrar (<2 h)"],
+                    ["template", "Plant.", "Ventana cerrada — solo plantilla Meta"],
+                  ],
+                },
+                {
+                  label: "CRM",
+                  items: [
+                    ["crm", "CRM", "Con seguimiento CRM abierto"],
+                    ["overdue", "Venc.", "Seguimiento CRM vencido"],
+                    ["crmtoday", "Hoy", "Seguimiento CRM vence hoy"],
+                    ["crmhigh", "Alta", "Seguimiento CRM prioridad alta"],
+                    ["crmmine", "Míos", "Seguimiento CRM asignado a mí"],
+                  ],
+                },
+              ] as const
+            ).map((group) => (
+              <div key={group.label} className="space-y-0.5">
+                <p className="px-0.5 text-[9px] font-bold tracking-wide text-muted uppercase">
+                  {group.label}
+                </p>
+                <div
+                  className={cx(
+                    "grid gap-0.5",
+                    group.label === "Chat" ? "grid-cols-4" : "grid-cols-5",
+                  )}
+                  role="tablist"
+                  aria-label={`Filtro ${group.label}`}
+                >
+                  {group.items.map(([id, label, title]) => {
+                    const count = filterCounts[id];
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={filter === id}
+                        onClick={() => setFilter(id)}
+                        title={count > 0 ? `${title} (${count})` : title}
                         className={cx(
-                          "text-[8px] font-bold tabular-nums",
-                          filter === id ? "text-canvas/80" : "opacity-80",
+                          "flex h-7 min-w-0 flex-col items-center justify-center rounded-[5px] px-0.5 leading-none",
+                          filter === id
+                            ? id === "urgent" || id === "overdue"
+                              ? "bg-danger text-canvas"
+                              : id === "template" || isCrmNavFilter(id)
+                                ? "bg-warning text-canvas"
+                                : "bg-ink text-canvas"
+                            : id === "urgent" && count > 0
+                              ? "bg-danger-tint text-danger"
+                              : id === "overdue" && count > 0
+                                ? "bg-danger-tint text-danger"
+                                : (id === "template" || isCrmNavFilter(id)) && count > 0
+                                  ? "bg-warning-tint text-warning"
+                                  : "bg-subtle text-muted hover:text-ink",
                         )}
                       >
-                        {count}
-                      </span>
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
+                        <span className="max-w-full truncate text-[9px] font-semibold">{label}</span>
+                        {count > 0 ? (
+                          <span
+                            className={cx(
+                              "text-[8px] font-bold tabular-nums",
+                              filter === id ? "text-canvas/80" : "opacity-80",
+                            )}
+                          >
+                            {count}
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
             <select
               aria-label="Filtrar por etapa"
               value={stageFilter}
@@ -1648,10 +1660,10 @@ export function InboxScreen({
                       name="assignedTo"
                       defaultValue={active.assignedTo}
                       key={`${active.id}-a-${active.assignedTo}`}
-                      aria-label="Responsable"
-                      title="Responsable"
+                      aria-label="Responsable del chat"
+                      title="Responsable del chat"
                       disabled={assigning}
-                      className={cx(ctrl, "w-[8.5rem]")}
+                      className={cx(ctrl, "w-[7.5rem]")}
                       onChange={(event) => event.currentTarget.form?.requestSubmit()}
                     >
                       <option value="">Sin asignar</option>
@@ -1680,22 +1692,26 @@ export function InboxScreen({
 
                   <form action={stageAction} className="flex items-center gap-1">
                     <input type="hidden" name="conversationId" value={active.id} />
-                    <select
-                      name="stage"
-                      defaultValue={active.pipelineStage}
-                      key={`${active.id}-s-${active.pipelineStage}`}
-                      aria-label="Etapa"
-                      title="Etapa CRM"
-                      disabled={staging}
-                      className={cx(ctrl, "w-[6.5rem]")}
-                      onChange={(event) => event.currentTarget.form?.requestSubmit()}
-                    >
-                      {FOLLOWUP_OPEN_STAGES.map((stage) => (
-                        <option key={stage.id} value={stage.id}>
-                          {stage.label}
-                        </option>
-                      ))}
-                    </select>
+                    {!activeFollowup ? (
+                      <select
+                        name="stage"
+                        defaultValue={active.pipelineStage}
+                        key={`${active.id}-s-${active.pipelineStage}`}
+                        aria-label="Etapa"
+                        title="Etapa CRM del chat"
+                        disabled={staging}
+                        className={cx(ctrl, "w-[6.5rem]")}
+                        onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                      >
+                        {FOLLOWUP_OPEN_STAGES.map((stage) => (
+                          <option key={stage.id} value={stage.id}>
+                            {stage.label}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input type="hidden" name="stage" value={active.pipelineStage} />
+                    )}
                     <select
                       name="status"
                       defaultValue={active.status}
@@ -1711,50 +1727,58 @@ export function InboxScreen({
                       <option value="closed">Cerrada</option>
                     </select>
                   </form>
-
-                  <form action={followAction} className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
-                    <input type="hidden" name="conversationId" value={active.id} />
-                    <input type="hidden" name="assignSelf" value="1" />
-                    <input
-                      name="note"
-                      placeholder="Nota…"
-                      aria-label="Nota para seguimiento"
-                      maxLength={400}
-                      className={cx(ctrl, "min-w-[6rem] flex-1")}
-                    />
-                    <select
-                      name="priority"
-                      defaultValue="normal"
-                      aria-label="Prioridad del seguimiento"
-                      title="Prioridad"
-                      disabled={following}
-                      className={cx(ctrl, "w-[5.2rem]")}
-                    >
-                      <option value="low">Baja</option>
-                      <option value="normal">Normal</option>
-                      <option value="high">Alta</option>
-                    </select>
-                    <input
-                      type="date"
-                      name="dueAt"
-                      aria-label="Vence"
-                      title="Fecha de vencimiento"
-                      disabled={following}
-                      className={cx(ctrl, "w-[8.2rem]")}
-                    />
-                    <button
-                      type="submit"
-                      disabled={following}
-                      className={btn}
-                      title="Crear seguimiento (te asigna a ti)"
-                    >
-                      {following ? "…" : "+"}
-                    </button>
-                  </form>
                 </div>
+
+                {!activeFollowup ? (
+                  <details className="rounded-[6px] border border-line/80 bg-subtle/40 px-1.5 py-1">
+                    <summary className="cursor-pointer text-[11px] font-semibold text-ink">
+                      + Seguimiento CRM
+                      <span className="ml-1 font-normal text-muted">(N = mañana)</span>
+                    </summary>
+                    <form action={followAction} className="mt-1 flex min-w-0 flex-wrap items-center gap-1">
+                      <input type="hidden" name="conversationId" value={active.id} />
+                      <input type="hidden" name="assignSelf" value="1" />
+                      <input
+                        name="note"
+                        placeholder="Nota…"
+                        aria-label="Nota para seguimiento"
+                        maxLength={400}
+                        className={cx(ctrl, "min-w-[8rem] flex-1")}
+                      />
+                      <select
+                        name="priority"
+                        defaultValue="normal"
+                        aria-label="Prioridad del seguimiento"
+                        title="Prioridad"
+                        disabled={following}
+                        className={cx(ctrl, "w-[5.2rem]")}
+                      >
+                        <option value="low">Baja</option>
+                        <option value="normal">Normal</option>
+                        <option value="high">Alta</option>
+                      </select>
+                      <input
+                        type="date"
+                        name="dueAt"
+                        aria-label="Vence"
+                        title="Fecha de vencimiento"
+                        disabled={following}
+                        className={cx(ctrl, "w-[8.2rem]")}
+                      />
+                      <button
+                        type="submit"
+                        disabled={following}
+                        className={btnDark}
+                        title="Crear seguimiento (te asigna a ti)"
+                      >
+                        {following ? "…" : "Crear"}
+                      </button>
+                    </form>
+                  </details>
+                ) : null}
               </header>
 
-              <div className="flex min-w-0 shrink-0 flex-col gap-0.5 border-b border-line px-2 py-1 text-[11px] leading-4">
+              <div className="flex min-w-0 shrink-0 flex-col gap-1 border-b border-line px-2 py-1.5 text-[11px] leading-4">
                 <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
                   {!contextReady ? (
                     <span className="text-muted">…</span>
@@ -1788,200 +1812,207 @@ export function InboxScreen({
                 </div>
                 {contextReady ? (
                   activeFollowup ? (
-                    <div className="flex min-w-0 flex-wrap items-center gap-1">
-                      <span className="shrink-0 font-semibold text-ink">CRM</span>
-                      <form action={crmStageAction} className="shrink-0">
-                        <input type="hidden" name="conversationId" value={active?.id || ""} />
-                        <input type="hidden" name="followupId" value={activeFollowup.id} />
-                        <select
-                          name="stage"
-                          defaultValue={activeFollowup.stage}
-                          key={`${activeFollowup.id}-stage-${activeFollowup.stage}`}
-                          aria-label="Etapa CRM"
-                          title="Etapa del seguimiento (sincroniza chat)"
-                          disabled={movingCrmStage}
-                          className={cx(ctrl, "w-[6.5rem]")}
-                          onChange={(event) => event.currentTarget.form?.requestSubmit()}
-                        >
-                          {FOLLOWUP_OPEN_STAGES.map((stage) => (
-                            <option key={stage.id} value={stage.id}>
-                              {stage.label}
-                            </option>
-                          ))}
-                        </select>
-                      </form>
-                      <form action={crmMetaAction} className="flex shrink-0 flex-wrap items-center gap-1">
-                        <input type="hidden" name="conversationId" value={active?.id || ""} />
-                        <input type="hidden" name="followupId" value={activeFollowup.id} />
-                        <select
-                          name="assignedTo"
-                          defaultValue={activeFollowup.assignedTo}
-                          key={`${activeFollowup.id}-asg-${activeFollowup.assignedTo || "none"}`}
-                          aria-label="Responsable CRM"
-                          title="Responsable del seguimiento (también asigna el chat)"
-                          disabled={savingCrmMeta}
-                          className={cx(ctrl, "max-w-[7.5rem]")}
-                          onChange={(event) => event.currentTarget.form?.requestSubmit()}
-                        >
-                          <option value="">Libre</option>
-                          {assignees.map((person) => (
-                            <option key={person.userId} value={person.userId}>
-                              {person.name || person.email}
-                            </option>
-                          ))}
-                        </select>
-                        <select
-                          name="priority"
-                          defaultValue={activeFollowup.priority}
-                          key={`${activeFollowup.id}-pri-${activeFollowup.priority}`}
-                          aria-label="Prioridad CRM"
-                          title="Prioridad"
-                          disabled={savingCrmMeta}
-                          className={cx(ctrl, "w-[5.2rem]")}
-                          onChange={(event) => event.currentTarget.form?.requestSubmit()}
-                        >
-                          <option value="low">Baja</option>
-                          <option value="normal">Normal</option>
-                          <option value="high">Alta</option>
-                        </select>
-                        <input
-                          type="date"
-                          name="dueAt"
-                          defaultValue={activeFollowup.dueAt || ""}
-                          key={`${activeFollowup.id}-due-${activeFollowup.dueAt || "none"}`}
-                          aria-label="Vence"
-                          title={
-                            activeFollowup.overdue
-                              ? `Vencido (${activeFollowup.dueLabel})`
-                              : activeFollowup.dueLabel
-                                ? `Vence ${activeFollowup.dueLabel}`
-                                : "Sin fecha"
-                          }
-                          disabled={savingCrmMeta}
-                          className={cx(
-                            ctrl,
-                            "w-[8.2rem]",
-                            activeFollowup.overdue ? "border-danger text-danger" : "",
-                          )}
-                          onChange={(event) => event.currentTarget.form?.requestSubmit()}
-                        />
-                        <button
-                          type="submit"
-                          name="duePreset"
-                          value="today"
-                          disabled={savingCrmMeta}
-                          className={btn}
-                          title="Vence hoy"
-                        >
-                          Hoy
-                        </button>
-                        <button
-                          type="submit"
-                          name="duePreset"
-                          value="tomorrow"
-                          disabled={savingCrmMeta}
-                          className={btn}
-                          title="Vence mañana (tecla M)"
-                        >
-                          Mañana
-                        </button>
-                        <button
-                          type="submit"
-                          name="duePreset"
-                          value="clear"
-                          disabled={savingCrmMeta}
-                          className={btn}
-                          title="Quitar fecha de vencimiento"
-                        >
-                          Sin fecha
-                        </button>
-                      </form>
-                      <form
-                        action={crmNoteAction}
-                        className="min-w-0 flex-1"
-                        onBlur={(event) => {
-                          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                            event.currentTarget.requestSubmit();
-                          }
-                        }}
-                      >
-                        <input type="hidden" name="conversationId" value={active?.id || ""} />
-                        <input type="hidden" name="followupId" value={activeFollowup.id} />
-                        <input
-                          name="note"
-                          defaultValue={activeFollowup.note}
-                          key={`${activeFollowup.id}-note-${activeFollowup.note}`}
-                          maxLength={400}
-                          placeholder="Nota CRM…"
-                          aria-label="Nota del seguimiento"
-                          title="Enter o salir del campo para guardar"
-                          disabled={savingCrmNote}
-                          className={cx(ctrl, "w-full")}
-                          onKeyDown={(event) => {
-                            if (event.key !== "Enter") return;
-                            event.preventDefault();
-                            event.currentTarget.form?.requestSubmit();
+                    <div className="space-y-1 rounded-[8px] border border-line bg-subtle/35 px-1.5 py-1">
+                      <div className="flex min-w-0 flex-wrap items-center gap-1">
+                        <span className="shrink-0 text-[10px] font-bold tracking-wide text-muted uppercase">
+                          Seguimiento
+                        </span>
+                        <form action={crmStageAction} className="shrink-0">
+                          <input type="hidden" name="conversationId" value={active?.id || ""} />
+                          <input type="hidden" name="followupId" value={activeFollowup.id} />
+                          <select
+                            name="stage"
+                            defaultValue={activeFollowup.stage}
+                            key={`${activeFollowup.id}-stage-${activeFollowup.stage}`}
+                            aria-label="Etapa CRM"
+                            title="Etapa del seguimiento (sincroniza chat)"
+                            disabled={movingCrmStage}
+                            className={cx(ctrl, "w-[6.5rem]")}
+                            onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                          >
+                            {FOLLOWUP_OPEN_STAGES.map((stage) => (
+                              <option key={stage.id} value={stage.id}>
+                                {stage.label}
+                              </option>
+                            ))}
+                          </select>
+                        </form>
+                        <form action={crmMetaAction} className="flex min-w-0 flex-wrap items-center gap-1">
+                          <input type="hidden" name="conversationId" value={active?.id || ""} />
+                          <input type="hidden" name="followupId" value={activeFollowup.id} />
+                          <select
+                            name="assignedTo"
+                            defaultValue={activeFollowup.assignedTo}
+                            key={`${activeFollowup.id}-asg-${activeFollowup.assignedTo || "none"}`}
+                            aria-label="Responsable CRM"
+                            title="Responsable del seguimiento (también asigna el chat)"
+                            disabled={savingCrmMeta}
+                            className={cx(ctrl, "max-w-[7rem]")}
+                            onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                          >
+                            <option value="">Libre</option>
+                            {assignees.map((person) => (
+                              <option key={person.userId} value={person.userId}>
+                                {person.name || person.email}
+                              </option>
+                            ))}
+                          </select>
+                          <select
+                            name="priority"
+                            defaultValue={activeFollowup.priority}
+                            key={`${activeFollowup.id}-pri-${activeFollowup.priority}`}
+                            aria-label="Prioridad CRM"
+                            title="Prioridad"
+                            disabled={savingCrmMeta}
+                            className={cx(ctrl, "w-[5rem]")}
+                            onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                          >
+                            <option value="low">Baja</option>
+                            <option value="normal">Normal</option>
+                            <option value="high">Alta</option>
+                          </select>
+                          <input
+                            type="date"
+                            name="dueAt"
+                            defaultValue={activeFollowup.dueAt || ""}
+                            key={`${activeFollowup.id}-due-${activeFollowup.dueAt || "none"}`}
+                            aria-label="Vence"
+                            title={
+                              activeFollowup.overdue
+                                ? `Vencido (${activeFollowup.dueLabel})`
+                                : activeFollowup.dueLabel
+                                  ? `Vence ${activeFollowup.dueLabel}`
+                                  : "Sin fecha"
+                            }
+                            disabled={savingCrmMeta}
+                            className={cx(
+                              ctrl,
+                              "w-[8rem]",
+                              activeFollowup.overdue ? "border-danger text-danger" : "",
+                            )}
+                            onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                          />
+                          <select
+                            name="duePreset"
+                            defaultValue=""
+                            key={`${activeFollowup.id}-preset-${activeFollowup.dueAt || "none"}`}
+                            aria-label="Atajo de vencimiento"
+                            title="Atajo de fecha (M = mañana)"
+                            disabled={savingCrmMeta}
+                            className={cx(ctrl, "w-[6.2rem]")}
+                            onChange={(event) => {
+                              if (!event.currentTarget.value) return;
+                              event.currentTarget.form?.requestSubmit();
+                            }}
+                          >
+                            <option value="">Atajo…</option>
+                            <option value="today">Hoy</option>
+                            <option value="tomorrow">Mañana</option>
+                            <option value="clear">Sin fecha</option>
+                          </select>
+                        </form>
+                        <div className="ml-auto flex shrink-0 items-center gap-1">
+                          {openFollowups.length > 1 ? (
+                            <button
+                              type="button"
+                              className={btn}
+                              title="Ver el siguiente seguimiento abierto de este celular"
+                              onClick={cycleCrmFollowup}
+                            >
+                              {Math.max(
+                                1,
+                                openFollowups.findIndex((item) => item.id === activeFollowup.id) + 1,
+                              )}
+                              /{openFollowups.length}
+                            </button>
+                          ) : null}
+                          <form action={resolveFollowAction} className="flex shrink-0 items-center gap-1">
+                            <input type="hidden" name="conversationId" value={active?.id || ""} />
+                            <input type="hidden" name="followupId" value={activeFollowup.id} />
+                            <button
+                              type="submit"
+                              name="status"
+                              value="done"
+                              disabled={resolvingFollow}
+                              className={btnDark}
+                              title="Marcar hecho (tecla H); si no quedan aquí, pasa al siguiente CRM"
+                            >
+                              {resolvingFollow ? "…" : "Hecho"}
+                            </button>
+                            <button
+                              type="submit"
+                              name="status"
+                              value="dismissed"
+                              disabled={resolvingFollow}
+                              className={btn}
+                              title="Descartar (tecla D); si no quedan aquí, pasa al siguiente CRM"
+                              aria-label="Descartar seguimiento"
+                            >
+                              ×
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                      <div className="flex min-w-0 items-center gap-1">
+                        <form
+                          action={crmNoteAction}
+                          className="min-w-0 flex-1"
+                          onBlur={(event) => {
+                            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                              event.currentTarget.requestSubmit();
+                            }
                           }}
-                        />
-                      </form>
-                      {activeFollowup.orderNumber ? (
+                        >
+                          <input type="hidden" name="conversationId" value={active?.id || ""} />
+                          <input type="hidden" name="followupId" value={activeFollowup.id} />
+                          <input
+                            name="note"
+                            defaultValue={activeFollowup.note}
+                            key={`${activeFollowup.id}-note-${activeFollowup.note}`}
+                            maxLength={400}
+                            placeholder="Nota CRM…"
+                            aria-label="Nota del seguimiento"
+                            title="Enter o salir del campo para guardar"
+                            disabled={savingCrmNote}
+                            className={cx(ctrl, "w-full")}
+                            onKeyDown={(event) => {
+                              if (event.key !== "Enter") return;
+                              event.preventDefault();
+                              event.currentTarget.form?.requestSubmit();
+                            }}
+                          />
+                        </form>
+                        {activeFollowup.orderNumber ? (
+                          <Link
+                            href={orderFocusHref(activeFollowup.orderNumber)}
+                            className="shrink-0 text-[10px] font-semibold text-ink hover:underline"
+                            title={`Pedido ${activeFollowup.orderNumber}`}
+                          >
+                            {activeFollowup.orderNumber}
+                          </Link>
+                        ) : null}
                         <Link
-                          href={orderFocusHref(activeFollowup.orderNumber)}
-                          className="shrink-0 text-[10px] font-semibold text-ink hover:underline"
-                          title={`Pedido ${activeFollowup.orderNumber}`}
+                          href={`/panel/clientes?q=${encodeURIComponent(phoneKey)}`}
+                          className="shrink-0 text-[10px] font-semibold text-muted hover:text-ink hover:underline"
+                          title="Ver contacto en Clientes"
                         >
-                          {activeFollowup.orderNumber}
+                          Clientes
                         </Link>
-                      ) : null}
-                      <Link
-                        href={`/panel/clientes?q=${encodeURIComponent(phoneKey)}`}
-                        className="shrink-0 text-[10px] font-semibold text-muted hover:text-ink hover:underline"
-                        title="Ver contacto en Clientes"
-                      >
-                        CRM
-                      </Link>
-                      {openFollowups.length > 1 ? (
-                        <button
-                          type="button"
-                          className={btn}
-                          title="Ver el siguiente seguimiento abierto de este celular"
-                          onClick={cycleCrmFollowup}
-                        >
-                          {Math.max(
-                            1,
-                            openFollowups.findIndex((item) => item.id === activeFollowup.id) + 1,
-                          )}
-                          /{openFollowups.length}
-                        </button>
-                      ) : null}
-                      <form action={resolveFollowAction} className="flex shrink-0 items-center gap-1">
-                        <input type="hidden" name="conversationId" value={active?.id || ""} />
-                        <input type="hidden" name="followupId" value={activeFollowup.id} />
-                        <button
-                          type="submit"
-                          name="status"
-                          value="done"
-                          disabled={resolvingFollow}
-                          className={btnDark}
-                          title="Marcar hecho (tecla H); si no quedan aquí, pasa al siguiente CRM"
-                        >
-                          {resolvingFollow ? "…" : "Hecho"}
-                        </button>
-                        <button
-                          type="submit"
-                          name="status"
-                          value="dismissed"
-                          disabled={resolvingFollow}
-                          className={btn}
-                          title="Descartar (tecla D); si no quedan aquí, pasa al siguiente CRM"
-                          aria-label="Descartar seguimiento"
-                        >
-                          ×
-                        </button>
-                      </form>
+                      </div>
                     </div>
                   ) : (
-                    <span className="text-muted">Sin seguimiento CRM abierto</span>
+                    <p className="text-muted">
+                      Sin seguimiento abierto
+                      <button
+                        type="button"
+                        className="ml-1 font-semibold text-ink underline-offset-2 hover:underline"
+                        title="Crear seguimiento para mañana (tecla N)"
+                        disabled={following}
+                        onClick={createCrmTomorrow}
+                      >
+                        {following ? "…" : "· CRM mañana"}
+                      </button>
+                    </p>
                   )
                 ) : null}
               </div>
