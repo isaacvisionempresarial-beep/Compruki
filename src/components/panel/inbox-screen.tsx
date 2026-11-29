@@ -317,7 +317,10 @@ export function InboxScreen({
   const [crmFocusId, setCrmFocusId] = useState<string | null>(
     initialActiveFollowup?.id ?? initialActiveFollowups[0]?.id ?? null,
   );
-  const crmResolveAdvanceRef = useRef<(state: InboxActionState) => void>(() => {});
+  const crmQueueAdvanceRef = useRef<(state: InboxActionState, mode: "resolve" | "triage") => void>(
+    () => {},
+  );
+  const crmTriageAdvanceIntentRef = useRef(false);
 
   useEffect(() => {
     if (!selectState.activeId && !selectState.conversations.length) return;
@@ -348,18 +351,30 @@ export function InboxScreen({
     if (!resolveFollowState.activeId && !resolveFollowState.ok && !resolveFollowState.error) return;
     setBundle((prev) => bundleFromAction(prev, resolveFollowState, "keep"));
     if (resolveFollowState.ok) {
-      crmResolveAdvanceRef.current(resolveFollowState);
+      crmQueueAdvanceRef.current(resolveFollowState, "resolve");
     }
   }, [resolveFollowState]);
 
   useEffect(() => {
     if (!crmStageState.activeId && !crmStageState.ok && !crmStageState.error) return;
     setBundle((prev) => bundleFromAction(prev, crmStageState, "keep"));
+    if (crmStageState.ok && crmTriageAdvanceIntentRef.current) {
+      crmTriageAdvanceIntentRef.current = false;
+      crmQueueAdvanceRef.current(crmStageState, "triage");
+    } else if (crmStageState.ok || crmStageState.error) {
+      crmTriageAdvanceIntentRef.current = false;
+    }
   }, [crmStageState]);
 
   useEffect(() => {
     if (!crmMetaState.activeId && !crmMetaState.ok && !crmMetaState.error) return;
     setBundle((prev) => bundleFromAction(prev, crmMetaState, "keep"));
+    if (crmMetaState.ok && crmTriageAdvanceIntentRef.current) {
+      crmTriageAdvanceIntentRef.current = false;
+      crmQueueAdvanceRef.current(crmMetaState, "triage");
+    } else if (crmMetaState.ok || crmMetaState.error) {
+      crmTriageAdvanceIntentRef.current = false;
+    }
   }, [crmMetaState]);
 
   useEffect(() => {
@@ -776,6 +791,7 @@ export function InboxScreen({
     fd.set("priority", activeFollowup.priority);
     fd.set("assignedTo", activeFollowup.assignedTo);
     fd.set("duePreset", duePreset);
+    crmTriageAdvanceIntentRef.current = true;
     startTransition(() => {
       crmMetaAction(fd);
     });
@@ -789,16 +805,37 @@ export function InboxScreen({
     fd.set("conversationId", active.id);
     fd.set("followupId", activeFollowup.id);
     fd.set("stage", next);
+    crmTriageAdvanceIntentRef.current = true;
     startTransition(() => {
       crmStageAction(fd);
     });
   }
 
-  crmResolveAdvanceRef.current = (state) => {
+  function chipMatchesCrmFilter(
+    chip: PhoneFollowupChip | undefined,
+    prefer: FilterId,
+    userId: string,
+  ) {
+    if (!chip) return false;
+    if (prefer === "overdue") return Boolean(chip.overdue);
+    if (prefer === "crmhigh") return Boolean(chip.high);
+    if (prefer === "crmmine") return chip.assignedTo === userId;
+    if (prefer === "crmtoday") return Boolean(chip.dueToday);
+    return true;
+  }
+
+  crmQueueAdvanceRef.current = (state, mode) => {
     if (!state.ok) return;
-    if (state.activeFollowups.length > 0) {
-      setCrmFocusId(state.activeFollowups[0]!.id);
-      return;
+    if (mode === "resolve") {
+      if (state.activeFollowups.length > 0) {
+        setCrmFocusId(state.activeFollowups[0]!.id);
+        return;
+      }
+    } else {
+      // Tras posponer/avanzar: solo salta si estamos en filtro CRM y el chat ya no califica.
+      if (!isCrmNavFilter(filter)) return;
+      const chip = state.activeId ? state.crmById[state.activeId] : undefined;
+      if (chipMatchesCrmFilter(chip, filter, actorUserId)) return;
     }
     const prefer = isCrmNavFilter(filter) ? filter : "crm";
     let queue = sortConversationsByCrm(state.conversations, state.crmById);
@@ -813,7 +850,7 @@ export function InboxScreen({
     }
     const next = queue.find((row) => row.id !== state.activeId) ?? null;
     if (!next) {
-      // Si se acabó Venc./Alta, sigue con el resto de CRM.
+      // Si se acabó Venc./Hoy/Alta, sigue con el resto de CRM.
       if (prefer !== "crm") {
         const fallback = sortConversationsByCrm(state.conversations, state.crmById).find(
           (row) => row.id !== state.activeId,
@@ -1156,16 +1193,7 @@ export function InboxScreen({
           });
           return;
         }
-        if (savingCrmMeta) return;
-        const fd = new FormData();
-        fd.set("conversationId", active.id);
-        fd.set("followupId", activeFollowup.id);
-        fd.set("priority", activeFollowup.priority);
-        fd.set("assignedTo", activeFollowup.assignedTo);
-        fd.set("duePreset", key === "t" ? "today" : "tomorrow");
-        startTransition(() => {
-          crmMetaAction(fd);
-        });
+        snoozeActiveCrm(key === "t" ? "today" : "tomorrow");
         return;
       }
       const goNext = event.key === "]" || event.code === "BracketRight";
@@ -1867,7 +1895,13 @@ export function InboxScreen({
                         <span className="shrink-0 text-[10px] font-bold tracking-wide text-muted uppercase">
                           Seguimiento
                         </span>
-                        <form action={crmStageAction} className="flex shrink-0 items-center gap-1">
+                        <form
+                          action={crmStageAction}
+                          className="flex shrink-0 items-center gap-1"
+                          onSubmit={() => {
+                            crmTriageAdvanceIntentRef.current = false;
+                          }}
+                        >
                           <input type="hidden" name="conversationId" value={active?.id || ""} />
                           <input type="hidden" name="followupId" value={activeFollowup.id} />
                           <select
@@ -1902,7 +1936,13 @@ export function InboxScreen({
                             );
                           })()}
                         </form>
-                        <form action={crmMetaAction} className="flex min-w-0 flex-wrap items-center gap-1">
+                        <form
+                          action={crmMetaAction}
+                          className="flex min-w-0 flex-wrap items-center gap-1"
+                          onSubmit={() => {
+                            crmTriageAdvanceIntentRef.current = false;
+                          }}
+                        >
                           <input type="hidden" name="conversationId" value={active?.id || ""} />
                           <input type="hidden" name="followupId" value={activeFollowup.id} />
                           <select
@@ -2515,6 +2555,7 @@ export function InboxScreen({
                               fd.set("priority", "high");
                               fd.set("assignedTo", activeFollowup.assignedTo);
                               fd.set("dueAt", activeFollowup.dueAt || "");
+                              crmTriageAdvanceIntentRef.current = false;
                               startTransition(() => {
                                 crmMetaAction(fd);
                               });
