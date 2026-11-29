@@ -1067,21 +1067,14 @@ export function InboxScreen({
                     : null;
                 return (
                   <li key={item.id} className="border-b border-line/80 last:border-0">
-                    <form action={selectAction}>
-                      <input type="hidden" name="conversationId" value={item.id} />
                       <button
-                        type="submit"
-                        onClick={() =>
-                          setBundle((prev) => ({
-                            ...prev,
-                            ...contextAfterSwitch(prev, item.id),
-                            activeId: item.id,
-                            messages: prev.activeId === item.id ? prev.messages : [],
-                            conversations: prev.conversations.map((row) =>
-                              row.id === item.id ? { ...row, unreadCount: 0 } : row,
-                            ),
-                          }))
+                        type="button"
+                        title={
+                          !item.assignedTo
+                            ? "Abrir y asignarme si está libre"
+                            : "Abrir conversación"
                         }
+                        onClick={() => openConversation(item.id, { claimIfFree: true })}
                         className={cx(
                           "w-full border-l-2 px-2.5 py-1.5 text-left hover:bg-subtle",
                           item.id === activeId
@@ -1137,7 +1130,6 @@ export function InboxScreen({
                           {followupStageLabel(item.pipelineStage)} · {assigneeName(item.assignedTo)}
                         </p>
                       </button>
-                    </form>
                   </li>
                 );
               })
