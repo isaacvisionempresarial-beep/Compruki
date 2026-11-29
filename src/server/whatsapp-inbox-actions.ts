@@ -7,9 +7,11 @@ import {
   assignConversation,
   getInboxConversation,
   listInboxConversations,
+  listInboxConversationsByPhones,
   listInboxMessages,
   markAllInboxRead,
   markConversationRead,
+  mergeInboxConversationLists,
   openConversationByPhone,
   probeInboxTables,
   sendInboxTemplate,
@@ -22,6 +24,7 @@ import {
 } from "@/server/whatsapp-inbox";
 import {
   indexOpenFollowupChipsByPhone,
+  missingCrmPhonesNotInList,
   normalizeCrmPhone,
   openFollowupChipsForPhone,
   recentOrdersForPhone,
@@ -117,11 +120,25 @@ async function requireWhatsAppAccess() {
 }
 
 async function pack(tenantId: string, activeId: string | null): Promise<Omit<InboxActionState, "error" | "ok">> {
-  const [conversations, followups] = await Promise.all([
+  const [recentConversations, followups] = await Promise.all([
     listInboxConversations(tenantId),
     listOpenFollowups(200).catch(() => []),
   ]);
   const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
+  const missingPhones = missingCrmPhonesNotInList(
+    chipsByPhone,
+    recentConversations.map((item) => item.phone),
+    40,
+  );
+  const pinnedConversations =
+    missingPhones.length > 0
+      ? await listInboxConversationsByPhones(tenantId, missingPhones).catch(() => [])
+      : [];
+  let conversations = mergeInboxConversationLists(recentConversations, pinnedConversations);
+  if (activeId && !conversations.some((item) => item.id === activeId)) {
+    const orphan = await getInboxConversation(tenantId, activeId).catch(() => null);
+    if (orphan) conversations = mergeInboxConversationLists([orphan], conversations);
+  }
   const crmById: Record<string, PhoneFollowupChip> = {};
   for (const item of conversations) {
     const chip = chipsByPhone[normalizeCrmPhone(item.phone)];

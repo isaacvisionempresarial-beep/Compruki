@@ -1,3 +1,4 @@
+import { normalizeCrmPhone } from "@/lib/crm-contacts";
 import {
   normalizeFollowupStage,
   type FollowupStageId,
@@ -160,6 +161,80 @@ export async function listInboxConversations(tenantId: string, limit = 80): Prom
     throw new Error(error.message);
   }
   return (data ?? []).map((row) => mapConversation(row as Record<string, unknown>));
+}
+
+/** Chats por celular (10 dígitos o 57…); sirve para anclar CRM frío fuera del top reciente. */
+export async function listInboxConversationsByPhones(
+  tenantId: string,
+  phones: string[],
+): Promise<InboxConversation[]> {
+  const variants = new Set<string>();
+  for (const raw of phones) {
+    const local = normalizeCrmPhone(raw);
+    if (local.length === 10) {
+      variants.add(local);
+      variants.add(`57${local}`);
+    }
+    const wa = normalizeWaPhone(raw);
+    if (wa) variants.add(wa);
+  }
+  const list = [...variants];
+  if (list.length === 0) return [];
+  const supabase = createAdminSupabase();
+  const { data, error } = await supabase
+    .from("whatsapp_conversations")
+    .select(
+      "id, phone, contact_name, status, pipeline_stage, last_message_at, last_message_preview, last_direction, unread_count, assigned_to",
+    )
+    .eq("tenant_id", tenantId)
+    .in("phone", list);
+  if (error) {
+    if (/whatsapp_conversations|schema cache|does not exist/i.test(error.message)) return [];
+    throw new Error(error.message);
+  }
+  return (data ?? []).map((row) => mapConversation(row as Record<string, unknown>));
+}
+
+/** Une listas sin duplicar id ni el mismo celular normalizado (gana el de más actividad). */
+export function mergeInboxConversationLists(
+  primary: InboxConversation[],
+  extra: InboxConversation[],
+): InboxConversation[] {
+  const bestByPhone = new Map<string, InboxConversation>();
+  const noPhone: InboxConversation[] = [];
+  for (const item of [...primary, ...extra]) {
+    const key = normalizeCrmPhone(item.phone);
+    if (key.length !== 10) {
+      if (!noPhone.some((row) => row.id === item.id)) noPhone.push(item);
+      continue;
+    }
+    const prev = bestByPhone.get(key);
+    if (!prev || (item.lastMessageAt || "") > (prev.lastMessageAt || "")) {
+      bestByPhone.set(key, item);
+    }
+  }
+  const seen = new Set<string>();
+  const out: InboxConversation[] = [];
+  for (const item of primary) {
+    const key = normalizeCrmPhone(item.phone);
+    const chosen = key.length === 10 ? bestByPhone.get(key) : item;
+    if (!chosen || seen.has(chosen.id)) continue;
+    seen.add(chosen.id);
+    out.push(chosen);
+  }
+  for (const item of extra) {
+    const key = normalizeCrmPhone(item.phone);
+    const chosen = key.length === 10 ? bestByPhone.get(key) : item;
+    if (!chosen || seen.has(chosen.id)) continue;
+    seen.add(chosen.id);
+    out.push(chosen);
+  }
+  for (const item of noPhone) {
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    out.push(item);
+  }
+  return out;
 }
 
 export async function getInboxConversation(tenantId: string, conversationId: string): Promise<InboxConversation | null> {

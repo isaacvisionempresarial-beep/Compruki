@@ -932,7 +932,10 @@ export function InboxScreen({
         const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, now) : null;
         if (!left || left.leftMs > 0) return false;
       }
-      if (stageFilter !== "all" && item.pipelineStage !== stageFilter) return false;
+      if (stageFilter !== "all") {
+        const stage = crmById[item.id]?.stage ?? item.pipelineStage;
+        if (stage !== stageFilter) return false;
+      }
       if (!q) return true;
       const crmNote = crmById[item.id]?.note || "";
       const hay = `${item.contactName} ${item.phone} ${item.lastMessagePreview} ${crmNote}`.toLowerCase();
@@ -1684,12 +1687,14 @@ export function InboxScreen({
                           title={
                             crmChip?.note?.trim()
                               ? `CRM: ${crmChip.note.trim()}`
-                              : item.lastMessagePreview || undefined
+                              : item.lastMessagePreview ||
+                                (crmChip ? "CRM · sin chat reciente" : undefined)
                           }
                         >
                           {crmChip?.note?.trim()
                             ? crmChip.note.trim()
-                            : item.lastMessagePreview || "—"}
+                            : item.lastMessagePreview ||
+                              (crmChip ? "CRM · sin chat reciente" : "—")}
                         </p>
                         <p className="truncate text-[9px] font-semibold tracking-wide text-muted uppercase">
                           {followupStageLabel(item.pipelineStage)} · {assigneeName(item.assignedTo)}
