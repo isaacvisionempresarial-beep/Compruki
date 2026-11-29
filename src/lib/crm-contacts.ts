@@ -59,6 +59,7 @@ export function recentOrdersForPhone(
 }
 
 export type PhoneFollowupChip = {
+  id: string;
   note: string;
   stageLabel: string;
   dueLabel: string;
@@ -68,6 +69,7 @@ export type PhoneFollowupChip = {
 };
 
 type FollowupChipSource = {
+  id: string;
   phone: string;
   note: string;
   stage: string;
@@ -115,6 +117,7 @@ export function openFollowupChipForPhone(
   const stage = normalizeFollowupStage(top.stage) as FollowupStageId;
   const note = top.note.trim().replace(/\s+/g, " ");
   return {
+    id: top.id,
     note: note.length > 72 ? `${note.slice(0, 71)}…` : note,
     stageLabel: followupStageLabel(stage),
     dueLabel: followupDueLabel(top.dueAt, today, overdue),

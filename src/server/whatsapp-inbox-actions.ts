@@ -32,6 +32,7 @@ import {
   advancePipelineOnOperatorOutbound,
   createFollowup,
   listOpenFollowups,
+  resolveFollowup,
 } from "@/server/followups";
 import { listTeamMembers } from "@/server/team";
 import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
@@ -285,6 +286,48 @@ export async function signalInboxTypingAction(
     activeOrderExtra: 0,
     activeFollowup: null,
   };
+}
+
+export async function resolveInboxFollowupAction(
+  _state: InboxActionState,
+  formData: FormData,
+): Promise<InboxActionState> {
+  const access = await requireWhatsAppAccess();
+  if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
+  const conversationId = String(formData.get("conversationId") || "");
+  const followupId = String(formData.get("followupId") || "");
+  const statusRaw = String(formData.get("status") || "done").trim();
+  const status = statusRaw === "dismissed" ? "dismissed" : "done";
+  if (!followupId) return emptyInboxAction("Falta el seguimiento.");
+  try {
+    const result = await resolveFollowup({
+      id: followupId,
+      status,
+      resolvedBy: access.actorName,
+    });
+    if (result.error) {
+      const data = await pack(access.tenantId, conversationId || null);
+      return { ...data, error: result.error, ok: null, draft: null };
+    }
+    revalidatePath("/panel/inbox");
+    revalidatePath("/panel/clientes");
+    revalidatePath("/panel");
+    const data = await pack(access.tenantId, conversationId || null);
+    return {
+      ...data,
+      error: null,
+      ok: status === "done" ? "Seguimiento marcado como hecho." : "Seguimiento descartado.",
+      draft: null,
+    };
+  } catch (error) {
+    const data = await pack(access.tenantId, conversationId || null);
+    return {
+      ...data,
+      error: error instanceof Error ? error.message : "No se pudo cerrar el seguimiento.",
+      ok: null,
+      draft: null,
+    };
+  }
 }
 
 export async function draftInboxReplyAction(

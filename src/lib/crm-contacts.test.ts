@@ -83,6 +83,7 @@ describe("openFollowupChipForPhone", () => {
     const chip = openFollowupChipForPhone(
       [
         {
+          id: "f1",
           phone: "3001234567",
           note: "Llamar mañana",
           stage: "espera",
@@ -92,6 +93,7 @@ describe("openFollowupChipForPhone", () => {
           createdAt: "2026-11-01T10:00:00.000Z",
         },
         {
+          id: "f2",
           phone: "573001234567",
           note: "Cliente molesto por demora del envío a Medellín y pide novedad urgente del pedido",
           stage: "postventa",
@@ -101,6 +103,7 @@ describe("openFollowupChipForPhone", () => {
           createdAt: "2026-11-20T10:00:00.000Z",
         },
         {
+          id: "f3",
           phone: "3019998877",
           note: "Otro",
           stage: "nuevo",
@@ -114,6 +117,7 @@ describe("openFollowupChipForPhone", () => {
       "2026-11-28",
     );
     expect(chip).toMatchObject({
+      id: "f2",
       stageLabel: "Postventa",
       dueLabel: "vencido",
       overdue: true,

@@ -34,6 +34,7 @@ import {
   markAllInboxReadAction,
   openInboxByPhoneAction,
   renameInboxContactAction,
+  resolveInboxFollowupAction,
   selectInboxConversationAction,
   sendInboxMessageAction,
   signalInboxTypingAction,
@@ -147,6 +148,10 @@ export function InboxScreen({
   const [renameState, renameAction, renaming] = useActionState(renameInboxContactAction, empty);
   const [, typingAction] = useActionState(signalInboxTypingAction, empty);
   const [draftState, draftAction, drafting] = useActionState(draftInboxReplyAction, empty);
+  const [resolveFollowState, resolveFollowAction, resolvingFollow] = useActionState(
+    resolveInboxFollowupAction,
+    empty,
+  );
   const [filter, setFilter] = useState<FilterId>(initialFilter);
   const [stageFilter, setStageFilter] = useState<StageFilter>("all");
   const [query, setQuery] = useState("");
@@ -252,6 +257,11 @@ export function InboxScreen({
     if (!followState.activeId && !followState.ok && !followState.error) return;
     setBundle((prev) => bundleFromAction(prev, followState, "keep"));
   }, [followState]);
+
+  useEffect(() => {
+    if (!resolveFollowState.activeId && !resolveFollowState.ok && !resolveFollowState.error) return;
+    setBundle((prev) => bundleFromAction(prev, resolveFollowState, "keep"));
+  }, [resolveFollowState]);
 
   useEffect(() => {
     if (!renameState.activeId && !renameState.ok && !renameState.error) return;
@@ -677,6 +687,7 @@ export function InboxScreen({
   const feedbackError =
     sendState.error ||
     draftState.error ||
+    resolveFollowState.error ||
     bootError ||
     openState.error ||
     stageState.error ||
@@ -688,6 +699,7 @@ export function InboxScreen({
   const feedbackOk =
     sendState.ok ||
     draftState.ok ||
+    resolveFollowState.ok ||
     openState.ok ||
     stageState.ok ||
     assignState.ok ||
@@ -1317,43 +1329,70 @@ export function InboxScreen({
                 </div>
                 {contextReady ? (
                   activeFollowup ? (
-                    <Link
-                      href={`/panel/clientes?q=${encodeURIComponent(phoneKey)}`}
-                      className={cx(
-                        "inline-flex min-w-0 items-baseline gap-1 truncate hover:underline",
-                        activeFollowup.overdue ? "text-danger" : "text-ink",
-                      )}
-                      title={[
-                        activeFollowup.stageLabel,
-                        activeFollowup.dueLabel,
-                        activeFollowup.high ? "alta" : "",
-                        activeFollowup.note,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    >
-                      <span className="font-semibold">CRM</span>
-                      <span className="truncate text-muted">{activeFollowup.stageLabel}</span>
-                      {activeFollowup.dueLabel ? (
-                        <span
-                          className={cx(
-                            "shrink-0 font-semibold",
-                            activeFollowup.overdue ? "text-danger" : "text-muted",
-                          )}
+                    <div className="flex min-w-0 flex-wrap items-center gap-1">
+                      <Link
+                        href={`/panel/clientes?q=${encodeURIComponent(phoneKey)}`}
+                        className={cx(
+                          "inline-flex min-w-0 flex-1 items-baseline gap-1 truncate hover:underline",
+                          activeFollowup.overdue ? "text-danger" : "text-ink",
+                        )}
+                        title={[
+                          activeFollowup.stageLabel,
+                          activeFollowup.dueLabel,
+                          activeFollowup.high ? "alta" : "",
+                          activeFollowup.note,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      >
+                        <span className="font-semibold">CRM</span>
+                        <span className="truncate text-muted">{activeFollowup.stageLabel}</span>
+                        {activeFollowup.dueLabel ? (
+                          <span
+                            className={cx(
+                              "shrink-0 font-semibold",
+                              activeFollowup.overdue ? "text-danger" : "text-muted",
+                            )}
+                          >
+                            {activeFollowup.dueLabel}
+                          </span>
+                        ) : null}
+                        {activeFollowup.high ? (
+                          <span className="shrink-0 font-semibold text-warning">alta</span>
+                        ) : null}
+                        {activeFollowup.note ? (
+                          <span className="truncate text-muted">{activeFollowup.note}</span>
+                        ) : null}
+                        {activeFollowup.openCount > 1 ? (
+                          <span className="shrink-0 text-muted">+{activeFollowup.openCount - 1}</span>
+                        ) : null}
+                      </Link>
+                      <form action={resolveFollowAction} className="flex shrink-0 items-center gap-1">
+                        <input type="hidden" name="conversationId" value={active?.id || ""} />
+                        <input type="hidden" name="followupId" value={activeFollowup.id} />
+                        <button
+                          type="submit"
+                          name="status"
+                          value="done"
+                          disabled={resolvingFollow}
+                          className={btnDark}
+                          title="Marcar este seguimiento como hecho"
                         >
-                          {activeFollowup.dueLabel}
-                        </span>
-                      ) : null}
-                      {activeFollowup.high ? (
-                        <span className="shrink-0 font-semibold text-warning">alta</span>
-                      ) : null}
-                      {activeFollowup.note ? (
-                        <span className="truncate text-muted">{activeFollowup.note}</span>
-                      ) : null}
-                      {activeFollowup.openCount > 1 ? (
-                        <span className="shrink-0 text-muted">+{activeFollowup.openCount - 1}</span>
-                      ) : null}
-                    </Link>
+                          {resolvingFollow ? "…" : "Hecho"}
+                        </button>
+                        <button
+                          type="submit"
+                          name="status"
+                          value="dismissed"
+                          disabled={resolvingFollow}
+                          className={btn}
+                          title="Descartar este seguimiento"
+                          aria-label="Descartar seguimiento"
+                        >
+                          ×
+                        </button>
+                      </form>
+                    </div>
                   ) : (
                     <span className="text-muted">Sin seguimiento CRM abierto</span>
                   )
