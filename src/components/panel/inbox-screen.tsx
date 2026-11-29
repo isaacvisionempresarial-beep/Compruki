@@ -119,6 +119,24 @@ type FilterId =
   | "crm";
 type StageFilter = "all" | FollowupStageId;
 
+function sortConversationsByCrm(
+  rows: InboxConversation[],
+  crmById: Record<string, PhoneFollowupChip>,
+) {
+  return [...rows]
+    .filter((item) => Boolean(crmById[item.id]))
+    .sort((a, b) => {
+      const left = crmById[a.id];
+      const right = crmById[b.id];
+      if (Boolean(left?.overdue) !== Boolean(right?.overdue)) return left?.overdue ? -1 : 1;
+      if (Boolean(left?.high) !== Boolean(right?.high)) return left?.high ? -1 : 1;
+      const leftDue = left?.dueLabel || "";
+      const rightDue = right?.dueLabel || "";
+      if (leftDue !== rightDue) return leftDue.localeCompare(rightDue);
+      return (a.lastMessageAt || "").localeCompare(b.lastMessageAt || "");
+    });
+}
+
 const ctrl =
   "h-7 rounded-[6px] border border-line bg-canvas px-1.5 text-[11px] text-ink outline-none focus:border-ink";
 const btn =
@@ -273,6 +291,7 @@ export function InboxScreen({
   const [crmFocusId, setCrmFocusId] = useState<string | null>(
     initialActiveFollowup?.id ?? initialActiveFollowups[0]?.id ?? null,
   );
+  const crmResolveAdvanceRef = useRef<(state: InboxActionState) => void>(() => {});
 
   useEffect(() => {
     if (!selectState.activeId && !selectState.conversations.length) return;
@@ -302,6 +321,9 @@ export function InboxScreen({
   useEffect(() => {
     if (!resolveFollowState.activeId && !resolveFollowState.ok && !resolveFollowState.error) return;
     setBundle((prev) => bundleFromAction(prev, resolveFollowState, "keep"));
+    if (resolveFollowState.ok) {
+      crmResolveAdvanceRef.current(resolveFollowState);
+    }
   }, [resolveFollowState]);
 
   useEffect(() => {
@@ -547,20 +569,10 @@ export function InboxScreen({
   const replyFilter: FilterId =
     filter === "urgent" ? "urgent" : filter === "template" ? "template" : "awaiting";
 
-  const crmQueue = useMemo(() => {
-    return [...conversations]
-      .filter((item) => Boolean(crmById[item.id]))
-      .sort((a, b) => {
-        const left = crmById[a.id];
-        const right = crmById[b.id];
-        if (Boolean(left?.overdue) !== Boolean(right?.overdue)) return left?.overdue ? -1 : 1;
-        if (Boolean(left?.high) !== Boolean(right?.high)) return left?.high ? -1 : 1;
-        const leftDue = left?.dueLabel || "";
-        const rightDue = right?.dueLabel || "";
-        if (leftDue !== rightDue) return leftDue.localeCompare(rightDue);
-        return (a.lastMessageAt || "").localeCompare(b.lastMessageAt || "");
-      });
-  }, [conversations, crmById]);
+  const crmQueue = useMemo(
+    () => sortConversationsByCrm(conversations, crmById),
+    [conversations, crmById],
+  );
 
   const navIsCrm = filter === "crm";
   const navQueue = navIsCrm ? crmQueue : replyQueue;
@@ -650,6 +662,18 @@ export function InboxScreen({
     if (!next) return;
     openCrmQueue(next.id);
   }
+
+  crmResolveAdvanceRef.current = (state) => {
+    if (!state.ok) return;
+    if (state.activeFollowups.length > 0) {
+      setCrmFocusId(state.activeFollowups[0]!.id);
+      return;
+    }
+    const queue = sortConversationsByCrm(state.conversations, state.crmById);
+    const next = queue.find((row) => row.id !== state.activeId) ?? null;
+    if (!next) return;
+    openCrmQueue(next.id);
+  };
 
   useEffect(() => {
     const refreshIfVisible = () => {
@@ -1684,7 +1708,7 @@ export function InboxScreen({
                           value="done"
                           disabled={resolvingFollow}
                           className={btnDark}
-                          title="Marcar este seguimiento como hecho"
+                          title="Marcar hecho; si no quedan aquí, pasa al siguiente CRM"
                         >
                           {resolvingFollow ? "…" : "Hecho"}
                         </button>
@@ -1694,7 +1718,7 @@ export function InboxScreen({
                           value="dismissed"
                           disabled={resolvingFollow}
                           className={btn}
-                          title="Descartar este seguimiento"
+                          title="Descartar; si no quedan aquí, pasa al siguiente CRM"
                           aria-label="Descartar seguimiento"
                         >
                           ×
