@@ -405,7 +405,12 @@ export async function moveInboxFollowupStageAction(
     revalidatePath("/panel/clientes");
     revalidatePath("/panel");
     const data = await pack(access.tenantId, conversationId || null);
-    return { ...data, error: null, ok: "Etapa CRM actualizada.", draft: null };
+    return {
+      ...data,
+      error: null,
+      ok: result.syncWarning || "Etapa CRM actualizada.",
+      draft: null,
+    };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
     return {
@@ -464,6 +469,9 @@ export async function updateInboxFollowupMetaAction(
     revalidatePath("/panel/clientes");
     revalidatePath("/panel");
     const data = await pack(access.tenantId, conversationId || null);
+    if (result.syncWarning) {
+      return { ...data, error: null, ok: result.syncWarning, draft: null };
+    }
     const ok =
       duePreset === "today"
         ? "Vence hoy."
@@ -624,13 +632,19 @@ export async function assignInboxConversationAction(
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");
   try {
-    await assignConversation(access.tenantId, conversationId, String(formData.get("assignedTo") || ""));
+    const assigned = await assignConversation(
+      access.tenantId,
+      conversationId,
+      String(formData.get("assignedTo") || ""),
+    );
     revalidatePath("/panel/inbox");
     revalidatePath("/panel/clientes");
     const data = await pack(access.tenantId, conversationId);
     return {
       error: null,
-      ok: "Responsable actualizado. En CRM solo se mueven seguimientos libres o del dueño anterior.",
+      ok:
+        assigned.syncWarning ||
+        "Responsable actualizado. En CRM solo se mueven seguimientos libres o del dueño anterior.",
       ...data,
     };
   } catch (error) {
@@ -709,7 +723,7 @@ export async function updateInboxStageAction(
     return { error: "Etapa no válida.", ok: null, ...data };
   }
   try {
-    await updateConversationPipeline(
+    const pipeline = await updateConversationPipeline(
       access.tenantId,
       conversationId,
       stage,
@@ -720,7 +734,9 @@ export async function updateInboxStageAction(
     const data = await pack(access.tenantId, conversationId);
     return {
       error: null,
-      ok: "Pipeline actualizado. En CRM solo se mueven seguimientos que estaban en la misma etapa del chat.",
+      ok:
+        pipeline.syncWarning ||
+        "Pipeline actualizado. En CRM solo se mueven seguimientos que estaban en la misma etapa del chat.",
       ...data,
     };
   } catch (error) {
@@ -782,6 +798,9 @@ export async function createFollowupFromInboxAction(
   if (result.error) return { error: result.error, ok: null, ...data };
   revalidatePath("/panel/inbox");
   revalidatePath("/panel/clientes");
+  if (result.syncWarning) {
+    return { error: null, ok: result.syncWarning, ...data };
+  }
   const ok =
     duePreset === "tomorrow"
       ? "Seguimiento creado · vence mañana."

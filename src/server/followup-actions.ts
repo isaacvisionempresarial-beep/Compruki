@@ -72,7 +72,12 @@ export async function createFollowupAction(formData: FormData) {
   if (result.error) {
     redirect(clientesRedirect({ error: result.error.slice(0, 200) }));
   }
-  redirect(clientesRedirect({ creado: "1" }));
+  redirect(
+    clientesRedirect({
+      creado: "1",
+      ...(result.syncWarning ? { aviso: "sync" } : {}),
+    }),
+  );
 }
 
 export async function resolveFollowupAction(formData: FormData) {
@@ -109,7 +114,12 @@ export async function moveFollowupStageAction(formData: FormData) {
   if (result.error) {
     redirect(clientesRedirect({ error: result.error.slice(0, 200) }));
   }
-  redirect(clientesRedirect({ movido: "1" }));
+  redirect(
+    clientesRedirect({
+      movido: "1",
+      ...(result.syncWarning ? { aviso: "sync" } : {}),
+    }),
+  );
 }
 
 export async function updateFollowupMetaAction(formData: FormData) {
@@ -143,7 +153,12 @@ export async function updateFollowupMetaAction(formData: FormData) {
   if (result.error) {
     redirect(clientesRedirect({ error: result.error.slice(0, 200) }));
   }
-  redirect(clientesRedirect({ movido: "1" }));
+  redirect(
+    clientesRedirect({
+      movido: "1",
+      ...(result.syncWarning ? { aviso: "sync" } : {}),
+    }),
+  );
 }
 
 export async function prioritizeFollowupsAction() {

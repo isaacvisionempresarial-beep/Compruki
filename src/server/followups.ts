@@ -334,33 +334,42 @@ function phoneCandidates(phoneRaw: string): string[] {
   return [...candidates];
 }
 
+type SyncResult = { error: string | null };
+
 async function syncInboxStageByPhone(
   tenantId: string,
   phoneRaw: string,
   stage: FollowupStageId,
   previousFollowupStage: FollowupStageId = "nuevo",
-) {
-  const phones = phoneCandidates(phoneRaw);
-  if (phones.length === 0) return;
-  const supabase = createAdminSupabase();
-  const now = new Date().toISOString();
-  const listed = await supabase
-    .from("whatsapp_conversations")
-    .select("id, pipeline_stage")
-    .eq("tenant_id", tenantId)
-    .in("phone", phones);
-  if (listed.error || !listed.data?.length) return;
-  const ids = listed.data
-    .filter((row) =>
-      shouldMirrorFollowupStageToConversation(String(row.pipeline_stage ?? ""), previousFollowupStage),
-    )
-    .map((row) => String(row.id))
-    .filter(Boolean);
-  if (ids.length === 0) return;
-  await supabase
-    .from("whatsapp_conversations")
-    .update({ pipeline_stage: stage, updated_at: now })
-    .in("id", ids);
+): Promise<SyncResult> {
+  try {
+    const phones = phoneCandidates(phoneRaw);
+    if (phones.length === 0) return { error: null };
+    const supabase = createAdminSupabase();
+    const now = new Date().toISOString();
+    const listed = await supabase
+      .from("whatsapp_conversations")
+      .select("id, pipeline_stage")
+      .eq("tenant_id", tenantId)
+      .in("phone", phones);
+    if (listed.error) return { error: listed.error.message };
+    if (!listed.data?.length) return { error: null };
+    const ids = listed.data
+      .filter((row) =>
+        shouldMirrorFollowupStageToConversation(String(row.pipeline_stage ?? ""), previousFollowupStage),
+      )
+      .map((row) => String(row.id))
+      .filter(Boolean);
+    if (ids.length === 0) return { error: null };
+    const updated = await supabase
+      .from("whatsapp_conversations")
+      .update({ pipeline_stage: stage, updated_at: now })
+      .in("id", ids);
+    if (updated.error) return { error: updated.error.message };
+    return { error: null };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "No se pudo espejar la etapa al Inbox." };
+  }
 }
 
 async function syncInboxAssigneeByPhone(
@@ -368,31 +377,40 @@ async function syncInboxAssigneeByPhone(
   phoneRaw: string,
   assignedTo: string,
   previousFollowupAssignee = "",
-) {
-  const phones = phoneCandidates(phoneRaw);
-  if (phones.length === 0) return;
-  const supabase = createAdminSupabase();
-  const now = new Date().toISOString();
-  const listed = await supabase
-    .from("whatsapp_conversations")
-    .select("id, assigned_to")
-    .eq("tenant_id", tenantId)
-    .in("phone", phones);
-  if (listed.error || !listed.data?.length) return;
-  const ids = listed.data
-    .filter((row) =>
-      shouldMirrorFollowupAssigneeToConversation(
-        String(row.assigned_to ?? ""),
-        previousFollowupAssignee,
-      ),
-    )
-    .map((row) => String(row.id))
-    .filter(Boolean);
-  if (ids.length === 0) return;
-  await supabase
-    .from("whatsapp_conversations")
-    .update({ assigned_to: assignedTo, updated_at: now })
-    .in("id", ids);
+): Promise<SyncResult> {
+  try {
+    const phones = phoneCandidates(phoneRaw);
+    if (phones.length === 0) return { error: null };
+    const supabase = createAdminSupabase();
+    const now = new Date().toISOString();
+    const listed = await supabase
+      .from("whatsapp_conversations")
+      .select("id, assigned_to")
+      .eq("tenant_id", tenantId)
+      .in("phone", phones);
+    if (listed.error) return { error: listed.error.message };
+    if (!listed.data?.length) return { error: null };
+    const ids = listed.data
+      .filter((row) =>
+        shouldMirrorFollowupAssigneeToConversation(
+          String(row.assigned_to ?? ""),
+          previousFollowupAssignee,
+        ),
+      )
+      .map((row) => String(row.id))
+      .filter(Boolean);
+    if (ids.length === 0) return { error: null };
+    const updated = await supabase
+      .from("whatsapp_conversations")
+      .update({ assigned_to: assignedTo, updated_at: now })
+      .in("id", ids);
+    if (updated.error) return { error: updated.error.message };
+    return { error: null };
+  } catch (error) {
+    return {
+      error: error instanceof Error ? error.message : "No se pudo espejar el responsable al Inbox.",
+    };
+  }
 }
 
 /** Inbox → CRM: refleja responsable/etapa en seguimientos abiertos del mismo celular. */
@@ -407,82 +425,100 @@ export async function syncOpenFollowupsFromConversation(input: {
   /** Etapa previa del chat; con stageScope soft solo se tocan seguimientos en esa etapa. */
   previousStage?: FollowupStageId;
   stageScope?: "all" | "soft";
-}) {
-  const phones = phoneCandidates(input.phone);
-  if (phones.length === 0) return;
+}): Promise<SyncResult> {
+  try {
+    const phones = phoneCandidates(input.phone);
+    if (phones.length === 0) return { error: null };
 
-  const patch: Record<string, unknown> = {};
-  if (input.assignedTo !== undefined) patch.assigned_to = input.assignedTo.trim().slice(0, 80);
-  if (input.stage && isFollowupStageId(input.stage)) patch.stage = input.stage;
-  if (Object.keys(patch).length === 0) return;
+    const patch: Record<string, unknown> = {};
+    if (input.assignedTo !== undefined) patch.assigned_to = input.assignedTo.trim().slice(0, 80);
+    if (input.stage && isFollowupStageId(input.stage)) patch.stage = input.stage;
+    if (Object.keys(patch).length === 0) return { error: null };
 
-  const supabase = createAdminSupabase();
-  const softAssign =
-    input.assignedTo !== undefined && (input.assignScope ?? "all") === "soft";
-  const softStage =
-    Boolean(input.stage && isFollowupStageId(input.stage)) &&
-    (input.stageScope ?? "all") === "soft";
+    const supabase = createAdminSupabase();
+    const softAssign =
+      input.assignedTo !== undefined && (input.assignScope ?? "all") === "soft";
+    const softStage =
+      Boolean(input.stage && isFollowupStageId(input.stage)) &&
+      (input.stageScope ?? "all") === "soft";
 
-  if (softAssign || softStage) {
-    const listed = await supabase
-      .from("followup_tasks")
-      .select("id, assigned_to, stage")
-      .eq("tenant_id", input.tenantId)
-      .eq("status", "open")
-      .in("phone", phones);
-    if (listed.error) {
-      if (missingCrmProColumn(listed.error.message) && patch.stage && !softStage) {
-        await supabase
+    if (softAssign || softStage) {
+      const listed = await supabase
+        .from("followup_tasks")
+        .select("id, assigned_to, stage")
+        .eq("tenant_id", input.tenantId)
+        .eq("status", "open")
+        .in("phone", phones);
+      if (listed.error) {
+        if (missingCrmProColumn(listed.error.message) && patch.stage && !softStage) {
+          const fallback = await supabase
+            .from("followup_tasks")
+            .update({ stage: patch.stage })
+            .eq("tenant_id", input.tenantId)
+            .eq("status", "open")
+            .in("phone", phones);
+          if (fallback.error) return { error: fallback.error.message };
+          return { error: null };
+        }
+        return { error: listed.error.message };
+      }
+      const prevAssignee = input.previousAssignedTo ?? "";
+      const prevStage = input.previousStage ?? "nuevo";
+      const ids = (listed.data ?? [])
+        .filter((row) => {
+          if (
+            softAssign &&
+            !shouldInheritConversationAssignee(String(row.assigned_to ?? ""), prevAssignee)
+          ) {
+            return false;
+          }
+          if (
+            softStage &&
+            !shouldInheritConversationStage(String(row.stage ?? ""), prevStage)
+          ) {
+            return false;
+          }
+          return true;
+        })
+        .map((row) => String(row.id))
+        .filter(Boolean);
+      if (ids.length === 0) return { error: null };
+      const withPro = await supabase.from("followup_tasks").update(patch).in("id", ids);
+      if (withPro.error && missingCrmProColumn(withPro.error.message) && patch.stage) {
+        const fallback = await supabase
           .from("followup_tasks")
           .update({ stage: patch.stage })
-          .eq("tenant_id", input.tenantId)
-          .eq("status", "open")
-          .in("phone", phones);
+          .in("id", ids);
+        if (fallback.error) return { error: fallback.error.message };
+        return { error: null };
       }
-      return;
+      if (withPro.error) return { error: withPro.error.message };
+      return { error: null };
     }
-    const prevAssignee = input.previousAssignedTo ?? "";
-    const prevStage = input.previousStage ?? "nuevo";
-    const ids = (listed.data ?? [])
-      .filter((row) => {
-        if (
-          softAssign &&
-          !shouldInheritConversationAssignee(String(row.assigned_to ?? ""), prevAssignee)
-        ) {
-          return false;
-        }
-        if (
-          softStage &&
-          !shouldInheritConversationStage(String(row.stage ?? ""), prevStage)
-        ) {
-          return false;
-        }
-        return true;
-      })
-      .map((row) => String(row.id))
-      .filter(Boolean);
-    if (ids.length === 0) return;
-    const withPro = await supabase.from("followup_tasks").update(patch).in("id", ids);
-    if (withPro.error && missingCrmProColumn(withPro.error.message) && patch.stage) {
-      await supabase.from("followup_tasks").update({ stage: patch.stage }).in("id", ids);
-    }
-    return;
-  }
 
-  const withPro = await supabase
-    .from("followup_tasks")
-    .update(patch)
-    .eq("tenant_id", input.tenantId)
-    .eq("status", "open")
-    .in("phone", phones);
-
-  if (withPro.error && missingCrmProColumn(withPro.error.message) && patch.stage) {
-    await supabase
+    const withPro = await supabase
       .from("followup_tasks")
-      .update({ stage: patch.stage })
+      .update(patch)
       .eq("tenant_id", input.tenantId)
       .eq("status", "open")
       .in("phone", phones);
+
+    if (withPro.error && missingCrmProColumn(withPro.error.message) && patch.stage) {
+      const fallback = await supabase
+        .from("followup_tasks")
+        .update({ stage: patch.stage })
+        .eq("tenant_id", input.tenantId)
+        .eq("status", "open")
+        .in("phone", phones);
+      if (fallback.error) return { error: fallback.error.message };
+      return { error: null };
+    }
+    if (withPro.error) return { error: withPro.error.message };
+    return { error: null };
+  } catch (error) {
+    return {
+      error: error instanceof Error ? error.message : "No se pudo espejar el chat al CRM.",
+    };
   }
 }
 
@@ -496,7 +532,7 @@ export async function createFollowup(input: {
   assignedTo?: string;
   dueAt?: string | null;
   priority?: FollowupPriority;
-}): Promise<{ error: string | null; id: string | null }> {
+}): Promise<{ error: string | null; id: string | null; syncWarning?: string | null }> {
   const phone = normalizeCrmPhone(input.phone);
   const note = input.note.trim().replace(/\s+/g, " ").slice(0, 400);
   const stage = normalizeFollowupStage(input.stage ?? "nuevo");
@@ -529,15 +565,27 @@ export async function createFollowup(input: {
 
     const proInsert = await supabase.from("followup_tasks").insert(withPro).select("id").single();
     if (!proInsert.error) {
-      await syncInboxStageByPhone(tenantId, phone, stage).catch(() => undefined);
-      return { error: null, id: proInsert.data?.id ? String(proInsert.data.id) : null };
+      const sync = await syncInboxStageByPhone(tenantId, phone, stage);
+      return {
+        error: null,
+        id: proInsert.data?.id ? String(proInsert.data.id) : null,
+        syncWarning: sync.error
+          ? "Seguimiento creado; no se pudo espejar la etapa al Inbox."
+          : null,
+      };
     }
 
     if (missingCrmProColumn(proInsert.error.message)) {
       const stageInsert = await supabase.from("followup_tasks").insert(base).select("id").single();
       if (!stageInsert.error) {
-        await syncInboxStageByPhone(tenantId, phone, stage).catch(() => undefined);
-        return { error: null, id: stageInsert.data?.id ? String(stageInsert.data.id) : null };
+        const sync = await syncInboxStageByPhone(tenantId, phone, stage);
+        return {
+          error: null,
+          id: stageInsert.data?.id ? String(stageInsert.data.id) : null,
+          syncWarning: sync.error
+            ? "Seguimiento creado; no se pudo espejar la etapa al Inbox."
+            : null,
+        };
       }
       if (missingStageColumn(stageInsert.error.message)) {
         const { stage: _stage, ...legacyPayload } = base;
@@ -579,7 +627,7 @@ export async function createFollowup(input: {
 export async function moveFollowupStage(input: {
   id: string;
   stage: FollowupStageId;
-}): Promise<{ error: string | null }> {
+}): Promise<{ error: string | null; syncWarning?: string | null }> {
   const id = input.id.trim();
   if (!id) return { error: "Falta el seguimiento." };
   if (!isFollowupStageId(input.stage)) return { error: "Etapa no válida." };
@@ -621,15 +669,19 @@ export async function moveFollowupStage(input: {
             : error.message,
       };
     }
+    let syncWarning: string | null = null;
     if (existing.data.phone) {
-      await syncInboxStageByPhone(
+      const sync = await syncInboxStageByPhone(
         tenantId,
         String(existing.data.phone),
         input.stage,
         previousStage,
-      ).catch(() => undefined);
+      );
+      if (sync.error) {
+        syncWarning = "Etapa CRM guardada; no se pudo espejar al Inbox.";
+      }
     }
-    return { error: null };
+    return { error: null, syncWarning };
   } catch (error) {
     return {
       error: error instanceof Error ? error.message : "No se pudo mover el seguimiento.",
@@ -643,7 +695,7 @@ export async function updateFollowupMeta(input: {
   dueAt?: string | null;
   priority?: FollowupPriority;
   note?: string;
-}): Promise<{ error: string | null }> {
+}): Promise<{ error: string | null; syncWarning?: string | null }> {
   const id = input.id.trim();
   if (!id) return { error: "Falta el seguimiento." };
 
@@ -711,15 +763,19 @@ export async function updateFollowupMeta(input: {
       };
     }
     const phone = phoneForSync || String(data?.phone ?? "");
+    let syncWarning: string | null = null;
     if (phone && input.assignedTo !== undefined) {
-      await syncInboxAssigneeByPhone(
+      const sync = await syncInboxAssigneeByPhone(
         tenantId,
         phone,
         input.assignedTo.trim(),
         previousAssignee,
-      ).catch(() => undefined);
+      );
+      if (sync.error) {
+        syncWarning = "CRM actualizado; no se pudo espejar el responsable al Inbox.";
+      }
     }
-    return { error: null };
+    return { error: null, syncWarning };
   } catch (error) {
     return {
       error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento.",

@@ -34,6 +34,7 @@ export default async function ClientesPage({
     agente?: string;
     agenteError?: string;
     f?: string;
+    aviso?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -65,13 +66,15 @@ export default async function ClientesPage({
   const priority = params.prioridad === "1" ? getFollowupPriorityPreview() : null;
 
   const flash =
-    params.creado === "1"
-      ? "Seguimiento guardado. No se envió mensaje."
-      : params.cerrado === "1"
-        ? "Seguimiento cerrado."
-        : params.movido === "1"
-          ? "Pipeline actualizado."
-          : null;
+    params.aviso === "sync"
+      ? "Guardado en CRM; no se pudo espejar al Inbox WhatsApp."
+      : params.creado === "1"
+        ? "Seguimiento guardado. No se envió mensaje."
+        : params.cerrado === "1"
+          ? "Seguimiento cerrado."
+          : params.movido === "1"
+            ? "Pipeline actualizado."
+            : null;
 
   return (
     <CustomersScreen

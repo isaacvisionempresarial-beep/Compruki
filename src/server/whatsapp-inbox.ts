@@ -351,7 +351,7 @@ export async function updateConversationPipeline(
   conversationId: string,
   stage: FollowupStageId,
   status?: "open" | "pending" | "closed",
-) {
+): Promise<{ syncWarning: string | null }> {
   const existing = await getInboxConversation(tenantId, conversationId);
   if (!existing) throw new Error("Conversación no encontrada.");
   const previousStage = existing.pipelineStage;
@@ -370,15 +370,20 @@ export async function updateConversationPipeline(
     .maybeSingle();
   if (error) throw new Error(error.message);
   // Status-only: no reescribe etapas CRM. Si cambió etapa: solo las que espejaban la anterior.
+  let syncWarning: string | null = null;
   if (stageChanged && data?.phone) {
-    await syncOpenFollowupsFromConversation({
+    const sync = await syncOpenFollowupsFromConversation({
       tenantId,
       phone: String(data.phone),
       stage,
       previousStage,
       stageScope: "soft",
-    }).catch(() => undefined);
+    });
+    if (sync.error) {
+      syncWarning = "Chat actualizado; no se pudo espejar la etapa al CRM.";
+    }
   }
+  return { syncWarning };
 }
 
 export async function updateConversationContactName(
@@ -403,7 +408,7 @@ export async function assignConversation(
   tenantId: string,
   conversationId: string,
   assignedTo: string,
-) {
+): Promise<{ syncWarning: string | null }> {
   const supabase = createAdminSupabase();
   const value = assignedTo.trim();
   const existing = await getInboxConversation(tenantId, conversationId);
@@ -420,15 +425,20 @@ export async function assignConversation(
     .select("phone")
     .maybeSingle();
   if (error) throw new Error(error.message);
+  let syncWarning: string | null = null;
   if (data?.phone) {
-    await syncOpenFollowupsFromConversation({
+    const sync = await syncOpenFollowupsFromConversation({
       tenantId,
       phone: String(data.phone),
       assignedTo: value,
       previousAssignedTo,
       assignScope: "soft",
-    }).catch(() => undefined);
+    });
+    if (sync.error) {
+      syncWarning = "Chat actualizado; no se pudo espejar el responsable al CRM.";
+    }
   }
+  return { syncWarning };
 }
 
 export async function sendInboxText(input: {
