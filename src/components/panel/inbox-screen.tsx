@@ -463,7 +463,7 @@ export function InboxScreen({
     } satisfies Record<FilterId, number>;
   }, [conversations, actorUserId, crmById]);
 
-  const busyQueue = filterCounts.awaiting > 0 || unreadTotal > 0;
+  const busyQueue = filterCounts.awaiting > 0 || unreadTotal > 0 || filterCounts.crm > 0;
 
   const awaitingQueue = useMemo(
     () =>
@@ -497,19 +497,41 @@ export function InboxScreen({
   const replyFilter: FilterId =
     filter === "urgent" ? "urgent" : filter === "template" ? "template" : "awaiting";
 
-  const nextReply = useMemo(() => {
-    if (!replyQueue.length) return null;
-    const currentIndex = replyQueue.findIndex((item) => item.id === activeId);
-    if (currentIndex < 0) return replyQueue[0];
-    return replyQueue[(currentIndex + 1) % replyQueue.length] ?? null;
-  }, [replyQueue, activeId]);
+  const crmQueue = useMemo(() => {
+    return [...conversations]
+      .filter((item) => Boolean(crmById[item.id]))
+      .sort((a, b) => {
+        const left = crmById[a.id];
+        const right = crmById[b.id];
+        if (Boolean(left?.overdue) !== Boolean(right?.overdue)) return left?.overdue ? -1 : 1;
+        if (Boolean(left?.high) !== Boolean(right?.high)) return left?.high ? -1 : 1;
+        const leftDue = left?.dueLabel || "";
+        const rightDue = right?.dueLabel || "";
+        if (leftDue !== rightDue) return leftDue.localeCompare(rightDue);
+        return (a.lastMessageAt || "").localeCompare(b.lastMessageAt || "");
+      });
+  }, [conversations, crmById]);
 
-  const prevReply = useMemo(() => {
-    if (!replyQueue.length) return null;
-    const currentIndex = replyQueue.findIndex((item) => item.id === activeId);
-    if (currentIndex < 0) return replyQueue[replyQueue.length - 1] ?? null;
-    return replyQueue[(currentIndex - 1 + replyQueue.length) % replyQueue.length] ?? null;
-  }, [replyQueue, activeId]);
+  const navIsCrm = filter === "crm";
+  const navQueue = navIsCrm ? crmQueue : replyQueue;
+
+  const nextNav = useMemo(() => {
+    if (!navQueue.length) return null;
+    const currentIndex = navQueue.findIndex((item) => item.id === activeId);
+    if (currentIndex < 0) return navQueue[0];
+    return navQueue[(currentIndex + 1) % navQueue.length] ?? null;
+  }, [navQueue, activeId]);
+
+  const prevNav = useMemo(() => {
+    if (!navQueue.length) return null;
+    const currentIndex = navQueue.findIndex((item) => item.id === activeId);
+    if (currentIndex < 0) return navQueue[navQueue.length - 1] ?? null;
+    return navQueue[(currentIndex - 1 + navQueue.length) % navQueue.length] ?? null;
+  }, [navQueue, activeId]);
+
+  const nextReply = nextNav;
+  const prevReply = prevNav;
+  const replyQueueForUi = navQueue;
 
   function openConversation(conversationId: string, opts?: { claimIfFree?: boolean }) {
     const claim =
@@ -543,7 +565,12 @@ export function InboxScreen({
   }
 
   function openReply(conversationId: string) {
-    setFilter(replyFilter);
+    setFilter(navIsCrm ? "crm" : replyFilter);
+    openConversation(conversationId, { claimIfFree: true });
+  }
+
+  function openCrmQueue(conversationId: string) {
+    setFilter("crm");
     openConversation(conversationId, { claimIfFree: true });
   }
 
@@ -554,13 +581,24 @@ export function InboxScreen({
   };
 
   function openNextReply() {
-    if (!nextReply) return;
-    openReply(nextReply.id);
+    if (!nextNav) return;
+    openReply(nextNav.id);
   }
 
   function openPrevReply() {
-    if (!prevReply) return;
-    openReply(prevReply.id);
+    if (!prevNav) return;
+    openReply(prevNav.id);
+  }
+
+  function openNextCrm() {
+    if (!crmQueue.length) return;
+    const currentIndex = crmQueue.findIndex((item) => item.id === activeId);
+    const next =
+      currentIndex < 0
+        ? crmQueue[0]
+        : crmQueue[(currentIndex + 1) % crmQueue.length];
+    if (!next) return;
+    openCrmQueue(next.id);
   }
 
   useEffect(() => {
@@ -856,6 +894,7 @@ export function InboxScreen({
     nextReply,
     prevReply,
     replyFilter,
+    navIsCrm,
     conversations,
     actorUserId,
     selectAction,
@@ -881,19 +920,32 @@ export function InboxScreen({
           <p className="text-xs text-muted">Meta · CRM · {roleLabel}</p>
         </div>
         <div className="flex items-center gap-1.5">
-          {replyQueue.length > 0 ? (
+          {!navIsCrm && crmQueue.length > 0 ? (
+            <button
+              type="button"
+              className={btn}
+              title="Cola de seguimientos CRM abiertos (vence → alta); te asigna si está libre"
+              onClick={openNextCrm}
+            >
+              Sig. CRM
+              {crmQueue.length > 1 ? ` (${crmQueue.length})` : ""}
+            </button>
+          ) : null}
+          {replyQueueForUi.length > 0 ? (
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 className={btn}
                 title={
-                  replyFilter === "urgent"
-                    ? "Anterior ventana <2 h (tecla [); te asigna si está libre"
-                    : replyFilter === "template"
-                      ? "Anterior que necesita plantilla (tecla [); te asigna si está libre"
-                      : "Anterior por responder (tecla [); te asigna si está libre"
+                  navIsCrm
+                    ? "Anterior seguimiento CRM (tecla [); te asigna si está libre"
+                    : replyFilter === "urgent"
+                      ? "Anterior ventana <2 h (tecla [); te asigna si está libre"
+                      : replyFilter === "template"
+                        ? "Anterior que necesita plantilla (tecla [); te asigna si está libre"
+                        : "Anterior por responder (tecla [); te asigna si está libre"
                 }
-                disabled={!prevReply || replyQueue.length < 2}
+                disabled={!prevReply || replyQueueForUi.length < 2}
                 onClick={openPrevReply}
               >
                 Ant.
@@ -902,20 +954,24 @@ export function InboxScreen({
                 type="button"
                 className={btnDark}
                 title={
-                  replyFilter === "urgent"
-                    ? "Siguiente ventana <2 h (tecla ]); te asigna si está libre"
-                    : replyFilter === "template"
-                      ? "Siguiente que necesita plantilla (tecla ]); te asigna si está libre"
-                      : "Siguiente por responder (tecla ]); te asigna si está libre"
+                  navIsCrm
+                    ? "Siguiente seguimiento CRM (tecla ]); te asigna si está libre"
+                    : replyFilter === "urgent"
+                      ? "Siguiente ventana <2 h (tecla ]); te asigna si está libre"
+                      : replyFilter === "template"
+                        ? "Siguiente que necesita plantilla (tecla ]); te asigna si está libre"
+                        : "Siguiente por responder (tecla ]); te asigna si está libre"
                 }
                 onClick={openNextReply}
               >
-                {replyFilter === "urgent"
-                  ? "Sig. <2h"
-                  : replyFilter === "template"
-                    ? "Sig. Plant."
-                    : "Sig. Resp."}
-                {replyQueue.length > 1 ? ` (${replyQueue.length})` : ""}
+                {navIsCrm
+                  ? "Sig. CRM"
+                  : replyFilter === "urgent"
+                    ? "Sig. <2h"
+                    : replyFilter === "template"
+                      ? "Sig. Plant."
+                      : "Sig. Resp."}
+                {replyQueueForUi.length > 1 ? ` (${replyQueueForUi.length})` : ""}
               </button>
             </div>
           ) : null}
@@ -1796,10 +1852,14 @@ export function InboxScreen({
                         <button
                           type="button"
                           className={btnDark}
-                          title="Abrir el siguiente de la cola (tecla ])"
+                          title={
+                            navIsCrm
+                              ? "Siguiente seguimiento CRM (tecla ])"
+                              : "Abrir el siguiente de la cola (tecla ])"
+                          }
                           onClick={openNextReply}
                         >
-                          Sig. en cola
+                          {navIsCrm ? "Sig. CRM" : "Sig. en cola"}
                         </button>
                       ) : null}
                     </div>
