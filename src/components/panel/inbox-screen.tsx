@@ -2389,7 +2389,68 @@ export function InboxScreen({
                             {following ? "…" : "CRM mañana"}
                           </button>
                         </>
-                      ) : null}
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            className={btnDark}
+                            title="Marcar seguimiento hecho (tecla H)"
+                            disabled={resolvingFollow}
+                            onClick={() => {
+                              if (!active?.id || !activeFollowup || resolvingFollow) return;
+                              const fd = new FormData();
+                              fd.set("conversationId", active.id);
+                              fd.set("followupId", activeFollowup.id);
+                              fd.set("status", "done");
+                              startTransition(() => {
+                                resolveFollowAction(fd);
+                              });
+                            }}
+                          >
+                            {resolvingFollow ? "…" : "Hecho"}
+                          </button>
+                          <button
+                            type="button"
+                            className={btn}
+                            title="Posponer a mañana (tecla M)"
+                            disabled={savingCrmMeta}
+                            onClick={() => {
+                              if (!active?.id || !activeFollowup || savingCrmMeta) return;
+                              const fd = new FormData();
+                              fd.set("conversationId", active.id);
+                              fd.set("followupId", activeFollowup.id);
+                              fd.set("priority", activeFollowup.priority);
+                              fd.set("assignedTo", activeFollowup.assignedTo);
+                              fd.set("duePreset", "tomorrow");
+                              startTransition(() => {
+                                crmMetaAction(fd);
+                              });
+                            }}
+                          >
+                            {savingCrmMeta ? "…" : "Mañana"}
+                          </button>
+                          <button
+                            type="button"
+                            className={btn}
+                            title="Marcar prioridad alta"
+                            disabled={savingCrmMeta || activeFollowup.high}
+                            onClick={() => {
+                              if (!active?.id || !activeFollowup || savingCrmMeta) return;
+                              const fd = new FormData();
+                              fd.set("conversationId", active.id);
+                              fd.set("followupId", activeFollowup.id);
+                              fd.set("priority", "high");
+                              fd.set("assignedTo", activeFollowup.assignedTo);
+                              fd.set("dueAt", activeFollowup.dueAt || "");
+                              startTransition(() => {
+                                crmMetaAction(fd);
+                              });
+                            }}
+                          >
+                            {savingCrmMeta ? "…" : "Alta"}
+                          </button>
+                        </>
+                      )}
                       {nextReply && nextReply.id !== activeId ? (
                         <button
                           type="button"
