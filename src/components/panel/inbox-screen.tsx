@@ -8,8 +8,10 @@ import {
   followupStageLabel,
   type FollowupStageId,
 } from "@/lib/crm-pipeline";
+import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
   normalizeCrmPhone,
+  phonesMatchLast10,
   type PhoneFollowupChip,
   type PhoneOrderChip,
 } from "@/lib/crm-contacts";
@@ -222,7 +224,11 @@ export function InboxScreen({
   );
   const [filter, setFilter] = useState<FilterId>(initialFilter);
   const [stageFilter, setStageFilter] = useState<StageFilter>("all");
+  const panelQuery = usePanelQuery();
   const [query, setQuery] = useState("");
+  useEffect(() => {
+    setQuery(panelQuery);
+  }, [panelQuery]);
   const defaultTemplateKey = templates[0] ? `${templates[0].name}::${templates[0].language}` : "";
   const [templateKey, setTemplateKey] = useState(defaultTemplateKey);
   const [templateVarValues, setTemplateVarValues] = useState<Record<string, string>>({});
@@ -811,7 +817,9 @@ export function InboxScreen({
   }, [unreadTotal]);
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase().replace(/\s+/g, "");
+    const qRaw = (query.trim() || panelQuery.trim()).toLowerCase();
+    const q = qRaw.replace(/\s+/g, "");
+    const qDigits = qRaw.replace(/\D/g, "");
     const now = nowTick;
     const list = conversations.filter((item) => {
       if (filter === "mine" && item.assignedTo !== actorUserId) return false;
@@ -836,7 +844,9 @@ export function InboxScreen({
       if (stageFilter !== "all" && item.pipelineStage !== stageFilter) return false;
       if (!q) return true;
       const hay = `${item.contactName} ${item.phone} ${item.lastMessagePreview}`.toLowerCase();
-      return hay.includes(q) || item.phone.replace(/\D/g, "").includes(q.replace(/\D/g, ""));
+      if (hay.includes(q)) return true;
+      if (qDigits && item.phone.replace(/\D/g, "").includes(qDigits)) return true;
+      return phonesMatchLast10(item.phone, qRaw);
     });
     if (isCrmNavFilter(filter)) {
       return sortConversationsByCrm(list, crmById);
@@ -844,7 +854,7 @@ export function InboxScreen({
     if (filter !== "awaiting" && filter !== "urgent" && filter !== "template") return list;
     // Más urgente primero: menos tiempo de ventana 24 h.
     return [...list].sort((a, b) => (a.lastMessageAt || "").localeCompare(b.lastMessageAt || ""));
-  }, [conversations, filter, stageFilter, actorUserId, query, nowTick, crmById]);
+  }, [conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById]);
 
   const active = useMemo(
     () => conversations.find((item) => item.id === activeId) ?? null,
@@ -1356,8 +1366,13 @@ export function InboxScreen({
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar…"
+              placeholder={panelQuery.trim() ? `Buscar… (${panelQuery.trim()})` : "Buscar…"}
               aria-label="Buscar conversaciones"
+              title={
+                panelQuery.trim()
+                  ? "Busca en esta lista; la búsqueda del panel también filtra"
+                  : "Buscar por nombre, celular o mensaje"
+              }
               className={cx(ctrl, "w-full")}
             />
             <div className="flex flex-wrap gap-0.5" role="tablist" aria-label="Filtro">

@@ -189,25 +189,25 @@ export function Dashboard({
         {
           label: "CRM abiertos",
           value: ops.openFollowups,
-          href: "/panel/clientes?f=all",
+          href: "/panel/inbox?f=crm",
           tone: "ok",
         },
         {
           label: "CRM vencidos",
           value: ops.overdueFollowups,
-          href: "/panel/clientes?f=overdue",
+          href: "/panel/inbox?f=overdue",
           tone: ops.overdueFollowups > 0 ? "danger" : "ok",
         },
         {
           label: "CRM alta",
           value: ops.highFollowups,
-          href: "/panel/clientes?f=high",
+          href: "/panel/inbox?f=crmhigh",
           tone: ops.highFollowups > 0 ? "warn" : "ok",
         },
         {
           label: "Míos CRM",
           value: ops.myFollowups,
-          href: "/panel/clientes?f=mine",
+          href: "/panel/inbox?f=crmmine",
           tone: "ok",
         },
       ]
