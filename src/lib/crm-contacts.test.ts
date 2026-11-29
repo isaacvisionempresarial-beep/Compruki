@@ -126,12 +126,42 @@ describe("openFollowupChipForPhone", () => {
       dueLabel: "vencido",
       priority: "high",
       assignedTo: "",
+      orderNumber: "",
       overdue: true,
+      dueToday: false,
       high: true,
       openCount: 2,
     });
     expect(chip?.note).toContain("Cliente molesto");
     expect(chip?.note.length).toBeGreaterThan(40);
+  });
+
+  it("marca dueToday y orderNumber", () => {
+    const chip = openFollowupChipForPhone(
+      [
+        {
+          id: "f-hoy",
+          phone: "3001234567",
+          note: "Llamar hoy",
+          stage: "contactar",
+          dueAt: "2026-11-28",
+          priority: "normal",
+          assignedTo: "u1",
+          orderNumber: "P-9001",
+          status: "open",
+          createdAt: "2026-11-20T10:00:00.000Z",
+        },
+      ],
+      "3001234567",
+      "2026-11-28",
+    );
+    expect(chip).toMatchObject({
+      id: "f-hoy",
+      dueToday: true,
+      dueLabel: "hoy",
+      orderNumber: "P-9001",
+      overdue: false,
+    });
   });
 
   it("lista todos los abiertos del celular en orden de urgencia", () => {
