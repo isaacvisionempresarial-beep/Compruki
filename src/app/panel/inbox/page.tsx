@@ -28,7 +28,8 @@ export default async function InboxPage({
     filterRaw === "unread" ||
     filterRaw === "awaiting" ||
     filterRaw === "urgent" ||
-    filterRaw === "template"
+    filterRaw === "template" ||
+    filterRaw === "crm"
       ? filterRaw
       : "all";
   const data = await loadInboxPanelData({
@@ -45,6 +46,7 @@ export default async function InboxPage({
       initialActiveOrders={data.activeOrders}
       initialActiveOrderExtra={data.activeOrderExtra}
       initialActiveFollowup={data.activeFollowup}
+      initialCrmById={data.crmById}
       assignees={data.assignees}
       templates={data.templates}
       actorUserId={data.actorUserId}

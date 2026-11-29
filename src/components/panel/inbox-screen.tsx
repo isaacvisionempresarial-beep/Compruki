@@ -55,6 +55,7 @@ const empty: InboxActionState = {
   activeOrders: [],
   activeOrderExtra: 0,
   activeFollowup: null,
+  crmById: {},
 };
 
 type InboxBundle = {
@@ -64,18 +65,21 @@ type InboxBundle = {
   activeOrders: PhoneOrderChip[];
   activeOrderExtra: number;
   activeFollowup: PhoneFollowupChip | null;
+  crmById: Record<string, PhoneFollowupChip>;
   ordersForId: string | null;
 };
 
 function bundleFromAction(prev: InboxBundle, state: InboxActionState, mode: "always" | "keep"): InboxBundle {
   const useThread = mode === "always" || Boolean(state.activeId);
+  const useList = state.conversations.length > 0;
   return {
-    conversations: state.conversations.length ? state.conversations : prev.conversations,
+    conversations: useList ? state.conversations : prev.conversations,
     activeId: mode === "always" ? state.activeId : state.activeId || prev.activeId,
     messages: useThread ? state.messages : prev.messages,
     activeOrders: useThread ? state.activeOrders : prev.activeOrders,
     activeOrderExtra: useThread ? state.activeOrderExtra : prev.activeOrderExtra,
     activeFollowup: useThread ? state.activeFollowup : prev.activeFollowup,
+    crmById: useList ? state.crmById : prev.crmById,
     ordersForId: useThread ? state.activeId : prev.ordersForId,
   };
 }
@@ -97,7 +101,15 @@ function contextAfterSwitch(prev: InboxBundle, conversationId: string) {
   };
 }
 
-type FilterId = "all" | "mine" | "unassigned" | "unread" | "awaiting" | "urgent" | "template";
+type FilterId =
+  | "all"
+  | "mine"
+  | "unassigned"
+  | "unread"
+  | "awaiting"
+  | "urgent"
+  | "template"
+  | "crm";
 type StageFilter = "all" | FollowupStageId;
 
 const ctrl =
@@ -117,6 +129,7 @@ export function InboxScreen({
   initialActiveOrders = [],
   initialActiveOrderExtra = 0,
   initialActiveFollowup = null,
+  initialCrmById = {},
   assignees,
   templates = [],
   actorUserId,
@@ -131,6 +144,7 @@ export function InboxScreen({
   initialActiveOrders?: PhoneOrderChip[];
   initialActiveOrderExtra?: number;
   initialActiveFollowup?: PhoneFollowupChip | null;
+  initialCrmById?: Record<string, PhoneFollowupChip>;
   assignees: InboxAssignee[];
   templates?: InboxTemplateOption[];
   actorUserId: string;
@@ -230,6 +244,7 @@ export function InboxScreen({
     activeOrders: initialActiveOrders,
     activeOrderExtra: initialActiveOrderExtra,
     activeFollowup: initialActiveFollowup,
+    crmById: initialCrmById,
     ordersForId: initialActiveId,
   });
 
@@ -303,6 +318,7 @@ export function InboxScreen({
           : keepLocal
             ? prev.activeFollowup
             : initialActiveFollowup,
+        crmById: initialCrmById,
         ordersForId: useServerThread ? initialActiveId : keepLocal ? prev.ordersForId : initialActiveId,
       };
     });
@@ -313,6 +329,7 @@ export function InboxScreen({
     initialActiveOrders,
     initialActiveOrderExtra,
     initialActiveFollowup,
+    initialCrmById,
   ]);
 
   // Si el chat abierto recibe algo nuevo en el poll, recarga el hilo.
@@ -411,6 +428,8 @@ export function InboxScreen({
     return () => window.clearTimeout(id);
   }, [arrivalNotice]);
 
+  const crmById = bundle.crmById;
+
   const filterCounts = useMemo(() => {
     let mine = 0;
     let unassigned = 0;
@@ -418,11 +437,13 @@ export function InboxScreen({
     let awaiting = 0;
     let urgent = 0;
     let template = 0;
+    let crm = 0;
     const now = Date.now();
     for (const item of conversations) {
       if (item.assignedTo === actorUserId) mine += 1;
       if (!item.assignedTo && item.status !== "closed") unassigned += 1;
       if (item.unreadCount > 0) unread += 1;
+      if (crmById[item.id]) crm += 1;
       if (item.lastDirection === "inbound" && item.status !== "closed") {
         awaiting += 1;
         const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, now) : null;
@@ -438,8 +459,9 @@ export function InboxScreen({
       awaiting,
       urgent,
       template,
+      crm,
     } satisfies Record<FilterId, number>;
-  }, [conversations, actorUserId]);
+  }, [conversations, actorUserId, crmById]);
 
   const busyQueue = filterCounts.awaiting > 0 || unreadTotal > 0;
 
@@ -574,6 +596,7 @@ export function InboxScreen({
       if (filter === "mine" && item.assignedTo !== actorUserId) return false;
       if (filter === "unassigned" && item.assignedTo) return false;
       if (filter === "unread" && item.unreadCount <= 0) return false;
+      if (filter === "crm" && !crmById[item.id]) return false;
       if (filter === "awaiting" && item.lastDirection !== "inbound") return false;
       if (filter === "urgent") {
         if (item.lastDirection !== "inbound" || item.status === "closed") return false;
@@ -590,10 +613,22 @@ export function InboxScreen({
       const hay = `${item.contactName} ${item.phone} ${item.lastMessagePreview}`.toLowerCase();
       return hay.includes(q) || item.phone.replace(/\D/g, "").includes(q.replace(/\D/g, ""));
     });
+    if (filter === "crm") {
+      return [...list].sort((a, b) => {
+        const left = crmById[a.id];
+        const right = crmById[b.id];
+        if (Boolean(left?.overdue) !== Boolean(right?.overdue)) return left?.overdue ? -1 : 1;
+        if (Boolean(left?.high) !== Boolean(right?.high)) return left?.high ? -1 : 1;
+        const leftDue = left?.dueLabel || "";
+        const rightDue = right?.dueLabel || "";
+        if (leftDue !== rightDue) return leftDue.localeCompare(rightDue);
+        return (a.lastMessageAt || "").localeCompare(b.lastMessageAt || "");
+      });
+    }
     if (filter !== "awaiting" && filter !== "urgent" && filter !== "template") return list;
     // Más urgente primero: menos tiempo de ventana 24 h.
     return [...list].sort((a, b) => (a.lastMessageAt || "").localeCompare(b.lastMessageAt || ""));
-  }, [conversations, filter, stageFilter, actorUserId, query, nowTick]);
+  }, [conversations, filter, stageFilter, actorUserId, query, nowTick, crmById]);
 
   const active = useMemo(
     () => conversations.find((item) => item.id === activeId) ?? null,
@@ -1001,6 +1036,7 @@ export function InboxScreen({
                   ["awaiting", "Resp.", "Por responder"],
                   ["urgent", "<2h", "Ventana por cerrar (<2 h)"],
                   ["template", "Plant.", "Ventana cerrada — solo plantilla Meta"],
+                  ["crm", "CRM", "Con seguimiento CRM abierto"],
                 ] as const
               ).map(([id, label, title]) => {
                 const count = filterCounts[id];
@@ -1017,12 +1053,12 @@ export function InboxScreen({
                       filter === id
                         ? id === "urgent"
                           ? "bg-danger text-canvas"
-                          : id === "template"
+                          : id === "template" || id === "crm"
                             ? "bg-warning text-canvas"
                             : "bg-ink text-canvas"
                         : id === "urgent" && count > 0
                           ? "bg-danger-tint text-danger"
-                          : id === "template" && count > 0
+                          : (id === "template" || id === "crm") && count > 0
                             ? "bg-warning-tint text-warning"
                             : "bg-subtle text-muted hover:text-ink",
                     )}
@@ -1077,6 +1113,7 @@ export function InboxScreen({
                   awaiting && item.lastMessageAt
                     ? formatWindowLeft(item.lastMessageAt, nowTick)
                     : null;
+                const crmChip = crmById[item.id];
                 return (
                   <li key={item.id} className="border-b border-line/80 last:border-0">
                       <button
@@ -1103,6 +1140,35 @@ export function InboxScreen({
                             {item.contactName || item.phone}
                           </span>
                           <span className="flex shrink-0 items-center gap-1">
+                            {crmChip ? (
+                              <span
+                                className={cx(
+                                  "rounded-[4px] px-1 text-[9px] font-bold",
+                                  crmChip.overdue
+                                    ? "bg-danger-tint text-danger"
+                                    : crmChip.high
+                                      ? "bg-warning-tint text-warning"
+                                      : "bg-subtle text-muted",
+                                )}
+                                title={[
+                                  "CRM",
+                                  crmChip.stageLabel,
+                                  crmChip.dueLabel,
+                                  crmChip.high ? "alta" : "",
+                                  crmChip.openCount > 1 ? `+${crmChip.openCount - 1}` : "",
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              >
+                                {crmChip.overdue
+                                  ? "vencido"
+                                  : crmChip.dueLabel === "hoy"
+                                    ? "hoy"
+                                    : crmChip.high
+                                      ? "alta"
+                                      : "CRM"}
+                              </span>
+                            ) : null}
                             {awaiting && item.id !== activeId ? (
                               <span
                                 className={cx(
@@ -1140,6 +1206,7 @@ export function InboxScreen({
                         </p>
                         <p className="truncate text-[9px] font-semibold tracking-wide text-muted uppercase">
                           {followupStageLabel(item.pipelineStage)} · {assigneeName(item.assignedTo)}
+                          {crmChip ? ` · ${crmChip.stageLabel}` : ""}
                         </p>
                       </button>
                   </li>

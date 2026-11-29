@@ -21,6 +21,7 @@ import {
   type InboxMessage,
 } from "@/server/whatsapp-inbox";
 import {
+  indexOpenFollowupChipsByPhone,
   normalizeCrmPhone,
   openFollowupChipForPhone,
   recentOrdersForPhone,
@@ -62,6 +63,8 @@ export type InboxActionState = {
   activeOrders: PhoneOrderChip[];
   activeOrderExtra: number;
   activeFollowup: PhoneFollowupChip | null;
+  /** Seguimiento CRM abierto por id de conversación (triage en lista). */
+  crmById: Record<string, PhoneFollowupChip>;
 };
 
 function emptyInboxAction(error: string): InboxActionState {
@@ -75,17 +78,18 @@ function emptyInboxAction(error: string): InboxActionState {
     activeOrders: [],
     activeOrderExtra: 0,
     activeFollowup: null,
+    crmById: {},
   };
 }
 
-async function contextForActivePhone(phone: string) {
+async function contextForActivePhone(
+  phone: string,
+  followups: Parameters<typeof openFollowupChipForPhone>[0],
+) {
   if (normalizeCrmPhone(phone).length !== 10) {
     return { shown: [] as PhoneOrderChip[], extra: 0, followup: null as PhoneFollowupChip | null };
   }
-  const [orders, followups] = await Promise.all([
-    listOrders(),
-    listOpenFollowups(120).catch(() => []),
-  ]);
+  const orders = await listOrders();
   const phoneOrders = recentOrdersForPhone(orders, phone);
   return {
     shown: phoneOrders.shown,
@@ -102,7 +106,16 @@ async function requireWhatsAppAccess() {
 }
 
 async function pack(tenantId: string, activeId: string | null): Promise<Omit<InboxActionState, "error" | "ok">> {
-  const conversations = await listInboxConversations(tenantId);
+  const [conversations, followups] = await Promise.all([
+    listInboxConversations(tenantId),
+    listOpenFollowups(200).catch(() => []),
+  ]);
+  const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
+  const crmById: Record<string, PhoneFollowupChip> = {};
+  for (const item of conversations) {
+    const chip = chipsByPhone[normalizeCrmPhone(item.phone)];
+    if (chip) crmById[item.id] = chip;
+  }
   const selected =
     (activeId && conversations.find((item) => item.id === activeId)?.id) ||
     conversations[0]?.id ||
@@ -111,7 +124,7 @@ async function pack(tenantId: string, activeId: string | null): Promise<Omit<Inb
   const [messages, phoneContext] = await Promise.all([
     selected ? listInboxMessages(tenantId, selected) : Promise.resolve([] as InboxMessage[]),
     activePhone
-      ? contextForActivePhone(activePhone)
+      ? contextForActivePhone(activePhone, followups)
       : Promise.resolve({
           shown: [] as PhoneOrderChip[],
           extra: 0,
@@ -131,6 +144,7 @@ async function pack(tenantId: string, activeId: string | null): Promise<Omit<Inb
     activeOrders: phoneContext.shown,
     activeOrderExtra: phoneContext.extra,
     activeFollowup: phoneContext.followup,
+    crmById,
     draft: null,
   };
 }
@@ -156,6 +170,7 @@ export async function loadInboxPanelData(opts?: {
       activeOrders: [] as PhoneOrderChip[],
       activeOrderExtra: 0,
       activeFollowup: null as PhoneFollowupChip | null,
+      crmById: {} as Record<string, PhoneFollowupChip>,
     };
   }
   const tableReady = await probeInboxTables();
@@ -174,6 +189,7 @@ export async function loadInboxPanelData(opts?: {
       activeOrders: [],
       activeOrderExtra: 0,
       activeFollowup: null,
+      crmById: {},
     };
   }
 
@@ -285,6 +301,7 @@ export async function signalInboxTypingAction(
     activeOrders: [],
     activeOrderExtra: 0,
     activeFollowup: null,
+    crmById: {},
   };
 }
 
@@ -343,7 +360,7 @@ export async function draftInboxReplyAction(
     if (!conversation) return emptyInboxAction("Conversación no encontrada.");
     const [messages, phoneOrders] = await Promise.all([
       listInboxMessages(access.tenantId, conversationId, 40),
-      contextForActivePhone(conversation.phone),
+      contextForActivePhone(conversation.phone, []),
     ]);
     const { generateInboxReplyDraft } = await import("@/server/agent-inbox-draft");
     const draft = await generateInboxReplyDraft({
@@ -561,6 +578,7 @@ export async function createFollowupFromInboxAction(
   });
   const data = await pack(access.tenantId, conversationId);
   if (result.error) return { error: result.error, ok: null, ...data };
+  revalidatePath("/panel/inbox");
   revalidatePath("/panel/clientes");
   return { error: null, ok: "Seguimiento creado en Clientes.", ...data };
 }
