@@ -125,6 +125,7 @@ describe("openFollowupChipForPhone", () => {
       dueAt: "2026-11-01",
       dueLabel: "vencido",
       priority: "high",
+      assignedTo: "",
       overdue: true,
       high: true,
       openCount: 2,

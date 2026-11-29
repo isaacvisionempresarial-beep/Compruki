@@ -1578,9 +1578,26 @@ export function InboxScreen({
                           ))}
                         </select>
                       </form>
-                      <form action={crmMetaAction} className="flex shrink-0 items-center gap-1">
+                      <form action={crmMetaAction} className="flex shrink-0 flex-wrap items-center gap-1">
                         <input type="hidden" name="conversationId" value={active?.id || ""} />
                         <input type="hidden" name="followupId" value={activeFollowup.id} />
+                        <select
+                          name="assignedTo"
+                          defaultValue={activeFollowup.assignedTo}
+                          key={`${activeFollowup.id}-asg-${activeFollowup.assignedTo || "none"}`}
+                          aria-label="Responsable CRM"
+                          title="Responsable del seguimiento (también asigna el chat)"
+                          disabled={savingCrmMeta}
+                          className={cx(ctrl, "max-w-[7.5rem]")}
+                          onChange={(event) => event.currentTarget.form?.requestSubmit()}
+                        >
+                          <option value="">Libre</option>
+                          {assignees.map((person) => (
+                            <option key={person.userId} value={person.userId}>
+                              {person.name || person.email}
+                            </option>
+                          ))}
+                        </select>
                         <select
                           name="priority"
                           defaultValue={activeFollowup.priority}
@@ -1616,6 +1633,26 @@ export function InboxScreen({
                           )}
                           onChange={(event) => event.currentTarget.form?.requestSubmit()}
                         />
+                        <button
+                          type="submit"
+                          name="duePreset"
+                          value="today"
+                          disabled={savingCrmMeta}
+                          className={btn}
+                          title="Vence hoy"
+                        >
+                          Hoy
+                        </button>
+                        <button
+                          type="submit"
+                          name="duePreset"
+                          value="tomorrow"
+                          disabled={savingCrmMeta}
+                          className={btn}
+                          title="Vence mañana"
+                        >
+                          Mañana
+                        </button>
                       </form>
                       <Link
                         href={`/panel/clientes?q=${encodeURIComponent(phoneKey)}`}

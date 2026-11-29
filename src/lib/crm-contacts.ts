@@ -66,6 +66,7 @@ export type PhoneFollowupChip = {
   dueAt: string | null;
   dueLabel: string;
   priority: "low" | "normal" | "high";
+  assignedTo: string;
   overdue: boolean;
   high: boolean;
   openCount: number;
@@ -78,6 +79,7 @@ type FollowupChipSource = {
   stage: string;
   dueAt: string | null;
   priority: string;
+  assignedTo?: string;
   status: string;
   createdAt: string;
 };
@@ -109,6 +111,7 @@ function chipFromFollowupTask(
     dueAt: dueDay || null,
     dueLabel: followupDueLabel(task.dueAt, today, overdue),
     priority,
+    assignedTo: typeof task.assignedTo === "string" ? task.assignedTo.trim() : "",
     overdue,
     high: priority === "high",
     openCount,

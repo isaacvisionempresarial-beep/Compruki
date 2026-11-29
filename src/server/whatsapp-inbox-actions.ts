@@ -400,6 +400,13 @@ export async function moveInboxFollowupStageAction(
   }
 }
 
+function localDayIso(offsetDays = 0) {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() + offsetDays);
+  return date.toISOString().slice(0, 10);
+}
+
 export async function updateInboxFollowupMetaAction(
   _state: InboxActionState,
   formData: FormData,
@@ -408,14 +415,25 @@ export async function updateInboxFollowupMetaAction(
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");
   const followupId = String(formData.get("followupId") || "");
+  const duePreset = String(formData.get("duePreset") || "").trim();
   const dueAtRaw = String(formData.get("dueAt") || "").trim();
   const priority = readInboxFollowupPriority(String(formData.get("priority") || "normal"));
+  const assignedTo = String(formData.get("assignedTo") || "");
   if (!followupId) return emptyInboxAction("Falta el seguimiento.");
+  const dueAt =
+    duePreset === "today"
+      ? localDayIso(0)
+      : duePreset === "tomorrow"
+        ? localDayIso(1)
+        : duePreset === "clear"
+          ? null
+          : dueAtRaw || null;
   try {
     const result = await updateFollowupMeta({
       id: followupId,
-      dueAt: dueAtRaw || null,
+      dueAt,
       priority,
+      assignedTo,
     });
     if (result.error) {
       const data = await pack(access.tenantId, conversationId || null);
@@ -425,7 +443,15 @@ export async function updateInboxFollowupMetaAction(
     revalidatePath("/panel/clientes");
     revalidatePath("/panel");
     const data = await pack(access.tenantId, conversationId || null);
-    return { ...data, error: null, ok: "Vencimiento / prioridad actualizados.", draft: null };
+    const ok =
+      duePreset === "today"
+        ? "Vence hoy."
+        : duePreset === "tomorrow"
+          ? "Vence mañana."
+          : duePreset === "clear"
+            ? "Sin fecha de vencimiento."
+            : "Seguimiento actualizado.";
+    return { ...data, error: null, ok, draft: null };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
     return {
