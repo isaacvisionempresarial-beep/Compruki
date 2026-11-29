@@ -29,7 +29,9 @@ export default async function InboxPage({
     filterRaw === "awaiting" ||
     filterRaw === "urgent" ||
     filterRaw === "template" ||
-    filterRaw === "crm"
+    filterRaw === "crm" ||
+    filterRaw === "overdue" ||
+    filterRaw === "crmhigh"
       ? filterRaw
       : "all";
   const data = await loadInboxPanelData({

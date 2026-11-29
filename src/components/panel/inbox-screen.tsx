@@ -116,8 +116,14 @@ type FilterId =
   | "awaiting"
   | "urgent"
   | "template"
-  | "crm";
+  | "crm"
+  | "overdue"
+  | "crmhigh";
 type StageFilter = "all" | FollowupStageId;
+
+function isCrmNavFilter(filter: FilterId) {
+  return filter === "crm" || filter === "overdue" || filter === "crmhigh";
+}
 
 function sortConversationsByCrm(
   rows: InboxConversation[],
@@ -510,12 +516,19 @@ export function InboxScreen({
     let urgent = 0;
     let template = 0;
     let crm = 0;
+    let overdue = 0;
+    let crmhigh = 0;
     const now = Date.now();
     for (const item of conversations) {
       if (item.assignedTo === actorUserId) mine += 1;
       if (!item.assignedTo && item.status !== "closed") unassigned += 1;
       if (item.unreadCount > 0) unread += 1;
-      if (crmById[item.id]) crm += 1;
+      const chip = crmById[item.id];
+      if (chip) {
+        crm += 1;
+        if (chip.overdue) overdue += 1;
+        if (chip.high) crmhigh += 1;
+      }
       if (item.lastDirection === "inbound" && item.status !== "closed") {
         awaiting += 1;
         const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, now) : null;
@@ -532,10 +545,16 @@ export function InboxScreen({
       urgent,
       template,
       crm,
+      overdue,
+      crmhigh,
     } satisfies Record<FilterId, number>;
   }, [conversations, actorUserId, crmById]);
 
-  const busyQueue = filterCounts.awaiting > 0 || unreadTotal > 0 || filterCounts.crm > 0;
+  const busyQueue =
+    filterCounts.awaiting > 0 ||
+    unreadTotal > 0 ||
+    filterCounts.crm > 0 ||
+    filterCounts.overdue > 0;
 
   const awaitingQueue = useMemo(
     () =>
@@ -573,9 +592,19 @@ export function InboxScreen({
     () => sortConversationsByCrm(conversations, crmById),
     [conversations, crmById],
   );
+  const overdueQueue = useMemo(
+    () => crmQueue.filter((item) => Boolean(crmById[item.id]?.overdue)),
+    [crmQueue, crmById],
+  );
+  const crmHighQueue = useMemo(
+    () => crmQueue.filter((item) => Boolean(crmById[item.id]?.high)),
+    [crmQueue, crmById],
+  );
 
-  const navIsCrm = filter === "crm";
-  const navQueue = navIsCrm ? crmQueue : replyQueue;
+  const navIsCrm = isCrmNavFilter(filter);
+  const crmNavQueue =
+    filter === "overdue" ? overdueQueue : filter === "crmhigh" ? crmHighQueue : crmQueue;
+  const navQueue = navIsCrm ? crmNavQueue : replyQueue;
 
   const nextNav = useMemo(() => {
     if (!navQueue.length) return null;
@@ -627,12 +656,12 @@ export function InboxScreen({
   }
 
   function openReply(conversationId: string) {
-    setFilter(navIsCrm ? "crm" : replyFilter);
+    setFilter(navIsCrm ? filter : replyFilter);
     openConversation(conversationId, { claimIfFree: true });
   }
 
-  function openCrmQueue(conversationId: string) {
-    setFilter("crm");
+  function openCrmQueue(conversationId: string, preferFilter: FilterId = "crm") {
+    setFilter(isCrmNavFilter(preferFilter) ? preferFilter : "crm");
     openConversation(conversationId, { claimIfFree: true });
   }
 
@@ -653,14 +682,13 @@ export function InboxScreen({
   }
 
   function openNextCrm() {
-    if (!crmQueue.length) return;
-    const currentIndex = crmQueue.findIndex((item) => item.id === activeId);
+    const queue = navIsCrm ? crmNavQueue : crmQueue;
+    if (!queue.length) return;
+    const currentIndex = queue.findIndex((item) => item.id === activeId);
     const next =
-      currentIndex < 0
-        ? crmQueue[0]
-        : crmQueue[(currentIndex + 1) % crmQueue.length];
+      currentIndex < 0 ? queue[0] : queue[(currentIndex + 1) % queue.length];
     if (!next) return;
-    openCrmQueue(next.id);
+    openCrmQueue(next.id, navIsCrm ? filter : "crm");
   }
 
   crmResolveAdvanceRef.current = (state) => {
@@ -669,10 +697,25 @@ export function InboxScreen({
       setCrmFocusId(state.activeFollowups[0]!.id);
       return;
     }
-    const queue = sortConversationsByCrm(state.conversations, state.crmById);
+    const prefer = isCrmNavFilter(filter) ? filter : "crm";
+    let queue = sortConversationsByCrm(state.conversations, state.crmById);
+    if (prefer === "overdue") {
+      queue = queue.filter((row) => Boolean(state.crmById[row.id]?.overdue));
+    } else if (prefer === "crmhigh") {
+      queue = queue.filter((row) => Boolean(state.crmById[row.id]?.high));
+    }
     const next = queue.find((row) => row.id !== state.activeId) ?? null;
-    if (!next) return;
-    openCrmQueue(next.id);
+    if (!next) {
+      // Si se acabó Venc./Alta, sigue con el resto de CRM.
+      if (prefer !== "crm") {
+        const fallback = sortConversationsByCrm(state.conversations, state.crmById).find(
+          (row) => row.id !== state.activeId,
+        );
+        if (fallback) openCrmQueue(fallback.id, "crm");
+      }
+      return;
+    }
+    openCrmQueue(next.id, prefer);
   };
 
   useEffect(() => {
@@ -709,6 +752,8 @@ export function InboxScreen({
       if (filter === "unassigned" && item.assignedTo) return false;
       if (filter === "unread" && item.unreadCount <= 0) return false;
       if (filter === "crm" && !crmById[item.id]) return false;
+      if (filter === "overdue" && !crmById[item.id]?.overdue) return false;
+      if (filter === "crmhigh" && !crmById[item.id]?.high) return false;
       if (filter === "awaiting" && item.lastDirection !== "inbound") return false;
       if (filter === "urgent") {
         if (item.lastDirection !== "inbound" || item.status === "closed") return false;
@@ -725,17 +770,8 @@ export function InboxScreen({
       const hay = `${item.contactName} ${item.phone} ${item.lastMessagePreview}`.toLowerCase();
       return hay.includes(q) || item.phone.replace(/\D/g, "").includes(q.replace(/\D/g, ""));
     });
-    if (filter === "crm") {
-      return [...list].sort((a, b) => {
-        const left = crmById[a.id];
-        const right = crmById[b.id];
-        if (Boolean(left?.overdue) !== Boolean(right?.overdue)) return left?.overdue ? -1 : 1;
-        if (Boolean(left?.high) !== Boolean(right?.high)) return left?.high ? -1 : 1;
-        const leftDue = left?.dueLabel || "";
-        const rightDue = right?.dueLabel || "";
-        if (leftDue !== rightDue) return leftDue.localeCompare(rightDue);
-        return (a.lastMessageAt || "").localeCompare(b.lastMessageAt || "");
-      });
+    if (isCrmNavFilter(filter)) {
+      return sortConversationsByCrm(list, crmById);
     }
     if (filter !== "awaiting" && filter !== "urgent" && filter !== "template") return list;
     // Más urgente primero: menos tiempo de ventana 24 h.
@@ -1038,13 +1074,17 @@ export function InboxScreen({
                 type="button"
                 className={btn}
                 title={
-                  navIsCrm
-                    ? "Anterior seguimiento CRM (tecla [); te asigna si está libre"
-                    : replyFilter === "urgent"
-                      ? "Anterior ventana <2 h (tecla [); te asigna si está libre"
-                      : replyFilter === "template"
-                        ? "Anterior que necesita plantilla (tecla [); te asigna si está libre"
-                        : "Anterior por responder (tecla [); te asigna si está libre"
+                  filter === "overdue"
+                    ? "Anterior CRM vencido (tecla [); te asigna si está libre"
+                    : filter === "crmhigh"
+                      ? "Anterior CRM alta (tecla [); te asigna si está libre"
+                      : navIsCrm
+                        ? "Anterior seguimiento CRM (tecla [); te asigna si está libre"
+                        : replyFilter === "urgent"
+                          ? "Anterior ventana <2 h (tecla [); te asigna si está libre"
+                          : replyFilter === "template"
+                            ? "Anterior que necesita plantilla (tecla [); te asigna si está libre"
+                            : "Anterior por responder (tecla [); te asigna si está libre"
                 }
                 disabled={!prevReply || replyQueueForUi.length < 2}
                 onClick={openPrevReply}
@@ -1055,23 +1095,31 @@ export function InboxScreen({
                 type="button"
                 className={btnDark}
                 title={
-                  navIsCrm
-                    ? "Siguiente seguimiento CRM (tecla ]); te asigna si está libre"
-                    : replyFilter === "urgent"
-                      ? "Siguiente ventana <2 h (tecla ]); te asigna si está libre"
-                      : replyFilter === "template"
-                        ? "Siguiente que necesita plantilla (tecla ]); te asigna si está libre"
-                        : "Siguiente por responder (tecla ]); te asigna si está libre"
+                  filter === "overdue"
+                    ? "Siguiente CRM vencido (tecla ]); te asigna si está libre"
+                    : filter === "crmhigh"
+                      ? "Siguiente CRM alta (tecla ]); te asigna si está libre"
+                      : navIsCrm
+                        ? "Siguiente seguimiento CRM (tecla ]); te asigna si está libre"
+                        : replyFilter === "urgent"
+                          ? "Siguiente ventana <2 h (tecla ]); te asigna si está libre"
+                          : replyFilter === "template"
+                            ? "Siguiente que necesita plantilla (tecla ]); te asigna si está libre"
+                            : "Siguiente por responder (tecla ]); te asigna si está libre"
                 }
                 onClick={openNextReply}
               >
-                {navIsCrm
-                  ? "Sig. CRM"
-                  : replyFilter === "urgent"
-                    ? "Sig. <2h"
-                    : replyFilter === "template"
-                      ? "Sig. Plant."
-                      : "Sig. Resp."}
+                {filter === "overdue"
+                  ? "Sig. Venc."
+                  : filter === "crmhigh"
+                    ? "Sig. Alta"
+                    : navIsCrm
+                      ? "Sig. CRM"
+                      : replyFilter === "urgent"
+                        ? "Sig. <2h"
+                        : replyFilter === "template"
+                          ? "Sig. Plant."
+                          : "Sig. Resp."}
                 {replyQueueForUi.length > 1 ? ` (${replyQueueForUi.length})` : ""}
               </button>
             </div>
@@ -1194,6 +1242,8 @@ export function InboxScreen({
                   ["urgent", "<2h", "Ventana por cerrar (<2 h)"],
                   ["template", "Plant.", "Ventana cerrada — solo plantilla Meta"],
                   ["crm", "CRM", "Con seguimiento CRM abierto"],
+                  ["overdue", "Venc.", "Seguimiento CRM vencido"],
+                  ["crmhigh", "Alta", "Seguimiento CRM prioridad alta"],
                 ] as const
               ).map(([id, label, title]) => {
                 const count = filterCounts[id];
@@ -1208,16 +1258,18 @@ export function InboxScreen({
                     className={cx(
                       "flex h-6 min-w-[2.4rem] flex-1 flex-col items-center justify-center rounded-[5px] px-1 leading-none",
                       filter === id
-                        ? id === "urgent"
+                        ? id === "urgent" || id === "overdue"
                           ? "bg-danger text-canvas"
-                          : id === "template" || id === "crm"
+                          : id === "template" || id === "crm" || id === "crmhigh"
                             ? "bg-warning text-canvas"
                             : "bg-ink text-canvas"
                         : id === "urgent" && count > 0
                           ? "bg-danger-tint text-danger"
-                          : (id === "template" || id === "crm") && count > 0
-                            ? "bg-warning-tint text-warning"
-                            : "bg-subtle text-muted hover:text-ink",
+                          : id === "overdue" && count > 0
+                            ? "bg-danger-tint text-danger"
+                            : (id === "template" || id === "crm" || id === "crmhigh") && count > 0
+                              ? "bg-warning-tint text-warning"
+                              : "bg-subtle text-muted hover:text-ink",
                     )}
                   >
                     <span className="text-[9px] font-semibold">{label}</span>
@@ -2062,13 +2114,23 @@ export function InboxScreen({
                           type="button"
                           className={btnDark}
                           title={
-                            navIsCrm
-                              ? "Siguiente seguimiento CRM (tecla ])"
-                              : "Abrir el siguiente de la cola (tecla ])"
+                            filter === "overdue"
+                              ? "Siguiente CRM vencido (tecla ])"
+                              : filter === "crmhigh"
+                                ? "Siguiente CRM alta (tecla ])"
+                                : navIsCrm
+                                  ? "Siguiente seguimiento CRM (tecla ])"
+                                  : "Abrir el siguiente de la cola (tecla ])"
                           }
                           onClick={openNextReply}
                         >
-                          {navIsCrm ? "Sig. CRM" : "Sig. en cola"}
+                          {filter === "overdue"
+                            ? "Sig. Venc."
+                            : filter === "crmhigh"
+                              ? "Sig. Alta"
+                              : navIsCrm
+                                ? "Sig. CRM"
+                                : "Sig. en cola"}
                         </button>
                       ) : null}
                     </div>
