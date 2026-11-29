@@ -1812,7 +1812,23 @@ export function InboxScreen({
                       </button>
                     </form>
                   ) : null}
-                  <form action={stageAction} className="flex shrink-0 items-center gap-1">
+                  <form
+                    action={stageAction}
+                    className="flex shrink-0 items-center gap-1"
+                    onSubmit={(event) => {
+                      // Con seguimiento abierto la etapa va oculta (solo status): el server no toca CRM.
+                      if (activeFollowup) return;
+                      const nextStage = String(new FormData(event.currentTarget).get("stage") || "");
+                      if (!nextStage || nextStage === active.pipelineStage) return;
+                      const crmOpen = crmById[active.id]?.openCount ?? 0;
+                      if (crmOpen <= 1) return;
+                      const from = followupStageLabel(active.pipelineStage);
+                      const ok = window.confirm(
+                        `¿Cambiar etapa de ${from}? Hay ${crmOpen} seguimientos abiertos: solo se actualizan los que estaban en ${from}.`,
+                      );
+                      if (!ok) event.preventDefault();
+                    }}
+                  >
                     <input type="hidden" name="conversationId" value={active.id} />
                     {!activeFollowup ? (
                       <select
@@ -1820,7 +1836,7 @@ export function InboxScreen({
                         defaultValue={active.pipelineStage}
                         key={`${active.id}-s-${active.pipelineStage}`}
                         aria-label="Etapa"
-                        title="Etapa CRM del chat"
+                        title="Etapa del chat (CRM: solo la misma etapa anterior)"
                         disabled={staging}
                         className={cx(ctrl, "w-[6rem]")}
                         onChange={(event) => event.currentTarget.form?.requestSubmit()}

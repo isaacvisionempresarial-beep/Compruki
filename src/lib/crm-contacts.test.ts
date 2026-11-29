@@ -9,6 +9,7 @@ import {
   phonesMatchLast10,
   recentOrdersForPhone,
   shouldInheritConversationAssignee,
+  shouldInheritConversationStage,
   type PhoneFollowupChip,
 } from "@/lib/crm-contacts";
 import type { StoreOrder } from "@/lib/store-order";
@@ -269,6 +270,14 @@ describe("shouldInheritConversationAssignee", () => {
     expect(shouldInheritConversationAssignee("user-a", "user-a")).toBe(true);
     expect(shouldInheritConversationAssignee("user-b", "user-a")).toBe(false);
     expect(shouldInheritConversationAssignee("user-b", "")).toBe(false);
+  });
+});
+
+describe("shouldInheritConversationStage", () => {
+  it("solo mueve seguimientos que espejaban la etapa anterior del chat", () => {
+    expect(shouldInheritConversationStage("contactar", "contactar")).toBe(true);
+    expect(shouldInheritConversationStage("espera", "contactar")).toBe(false);
+    expect(shouldInheritConversationStage("", "nuevo")).toBe(true);
   });
 });
 

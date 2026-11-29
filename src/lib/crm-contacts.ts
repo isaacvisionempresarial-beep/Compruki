@@ -206,6 +206,16 @@ export function shouldInheritConversationAssignee(
   return !current || current === previousConversationAssignee.trim();
 }
 
+/** Al cambiar etapa del chat: solo mueve CRM que seguía en la etapa anterior del chat. */
+export function shouldInheritConversationStage(
+  followupStage: string,
+  previousConversationStage: string,
+) {
+  return (
+    normalizeFollowupStage(followupStage) === normalizeFollowupStage(previousConversationStage)
+  );
+}
+
 /**
  * Celulares con CRM abierto que no están en la lista actual del Inbox
  * (p. ej. cayeron fuera del top-80 por inactividad). Prioriza vencidos → hoy → alta.

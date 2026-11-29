@@ -3,8 +3,15 @@ import {
   normalizeFollowupStage,
   type FollowupStageId,
 } from "@/lib/crm-pipeline";
-import { normalizeCrmPhone, shouldInheritConversationAssignee } from "@/lib/crm-contacts";
-export { shouldInheritConversationAssignee } from "@/lib/crm-contacts";
+import {
+  normalizeCrmPhone,
+  shouldInheritConversationAssignee,
+  shouldInheritConversationStage,
+} from "@/lib/crm-contacts";
+export {
+  shouldInheritConversationAssignee,
+  shouldInheritConversationStage,
+} from "@/lib/crm-contacts";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { normalizeWaPhone } from "@/server/whatsapp/connection";
@@ -353,6 +360,9 @@ export async function syncOpenFollowupsFromConversation(input: {
   /** Dueño previo del chat; con assignScope soft solo se tocan libres o de este dueño. */
   previousAssignedTo?: string;
   assignScope?: "all" | "soft";
+  /** Etapa previa del chat; con stageScope soft solo se tocan seguimientos en esa etapa. */
+  previousStage?: FollowupStageId;
+  stageScope?: "all" | "soft";
 }) {
   const phones = phoneCandidates(input.phone);
   if (phones.length === 0) return;
@@ -365,16 +375,19 @@ export async function syncOpenFollowupsFromConversation(input: {
   const supabase = createAdminSupabase();
   const softAssign =
     input.assignedTo !== undefined && (input.assignScope ?? "all") === "soft";
+  const softStage =
+    Boolean(input.stage && isFollowupStageId(input.stage)) &&
+    (input.stageScope ?? "all") === "soft";
 
-  if (softAssign) {
+  if (softAssign || softStage) {
     const listed = await supabase
       .from("followup_tasks")
-      .select("id, assigned_to")
+      .select("id, assigned_to, stage")
       .eq("tenant_id", input.tenantId)
       .eq("status", "open")
       .in("phone", phones);
     if (listed.error) {
-      if (missingCrmProColumn(listed.error.message) && patch.stage) {
+      if (missingCrmProColumn(listed.error.message) && patch.stage && !softStage) {
         await supabase
           .from("followup_tasks")
           .update({ stage: patch.stage })
@@ -384,11 +397,24 @@ export async function syncOpenFollowupsFromConversation(input: {
       }
       return;
     }
-    const prev = input.previousAssignedTo ?? "";
+    const prevAssignee = input.previousAssignedTo ?? "";
+    const prevStage = input.previousStage ?? "nuevo";
     const ids = (listed.data ?? [])
-      .filter((row) =>
-        shouldInheritConversationAssignee(String(row.assigned_to ?? ""), prev),
-      )
+      .filter((row) => {
+        if (
+          softAssign &&
+          !shouldInheritConversationAssignee(String(row.assigned_to ?? ""), prevAssignee)
+        ) {
+          return false;
+        }
+        if (
+          softStage &&
+          !shouldInheritConversationStage(String(row.stage ?? ""), prevStage)
+        ) {
+          return false;
+        }
+        return true;
+      })
       .map((row) => String(row.id))
       .filter(Boolean);
     if (ids.length === 0) return;

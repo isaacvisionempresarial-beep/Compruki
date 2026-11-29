@@ -718,7 +718,11 @@ export async function updateInboxStageAction(
     revalidatePath("/panel/inbox");
     revalidatePath("/panel/clientes");
     const data = await pack(access.tenantId, conversationId);
-    return { error: null, ok: "Pipeline actualizado.", ...data };
+    return {
+      error: null,
+      ok: "Pipeline actualizado. En CRM solo se mueven seguimientos que estaban en la misma etapa del chat.",
+      ...data,
+    };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
     return {
