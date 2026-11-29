@@ -504,6 +504,7 @@ export async function updateFollowupMeta(input: {
   assignedTo?: string;
   dueAt?: string | null;
   priority?: FollowupPriority;
+  note?: string;
 }): Promise<{ error: string | null }> {
   const id = input.id.trim();
   if (!id) return { error: "Falta el seguimiento." };
@@ -511,6 +512,11 @@ export async function updateFollowupMeta(input: {
   const patch: Record<string, unknown> = {};
   if (input.assignedTo !== undefined) patch.assigned_to = input.assignedTo.trim().slice(0, 80);
   if (input.priority !== undefined) patch.priority = normalizePriority(input.priority);
+  if (input.note !== undefined) {
+    const note = input.note.trim().replace(/\s+/g, " ").slice(0, 400);
+    if (note.length < 4) return { error: "Escribe una nota corta para el seguimiento." };
+    patch.note = note;
+  }
   if (input.dueAt !== undefined) {
     if (!input.dueAt || !input.dueAt.trim()) {
       patch.due_at = null;

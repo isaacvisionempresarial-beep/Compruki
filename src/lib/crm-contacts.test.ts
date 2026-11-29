@@ -130,7 +130,8 @@ describe("openFollowupChipForPhone", () => {
       high: true,
       openCount: 2,
     });
-    expect(chip?.note.endsWith("…")).toBe(true);
+    expect(chip?.note).toContain("Cliente molesto");
+    expect(chip?.note.length).toBeGreaterThan(40);
   });
 
   it("lista todos los abiertos del celular en orden de urgencia", () => {

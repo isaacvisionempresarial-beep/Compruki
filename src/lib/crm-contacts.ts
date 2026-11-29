@@ -100,12 +100,12 @@ function chipFromFollowupTask(
   const dueDay = task.dueAt?.slice(0, 10) || "";
   const overdue = Boolean(dueDay && dueDay < today);
   const stage = normalizeFollowupStage(task.stage) as FollowupStageId;
-  const note = task.note.trim().replace(/\s+/g, " ");
+  const note = task.note.trim().replace(/\s+/g, " ").slice(0, 400);
   const priority =
     task.priority === "high" ? "high" : task.priority === "low" ? "low" : "normal";
   return {
     id: task.id,
-    note: note.length > 72 ? `${note.slice(0, 71)}…` : note,
+    note,
     stage,
     stageLabel: followupStageLabel(stage),
     dueAt: dueDay || null,

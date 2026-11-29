@@ -40,6 +40,7 @@ import {
   sendInboxMessageAction,
   signalInboxTypingAction,
   updateInboxFollowupMetaAction,
+  updateInboxFollowupNoteAction,
   updateInboxStageAction,
   type InboxActionState,
   type InboxAssignee,
@@ -207,6 +208,10 @@ export function InboxScreen({
     updateInboxFollowupMetaAction,
     empty,
   );
+  const [crmNoteState, crmNoteAction, savingCrmNote] = useActionState(
+    updateInboxFollowupNoteAction,
+    empty,
+  );
   const [filter, setFilter] = useState<FilterId>(initialFilter);
   const [stageFilter, setStageFilter] = useState<StageFilter>("all");
   const [query, setQuery] = useState("");
@@ -341,6 +346,11 @@ export function InboxScreen({
     if (!crmMetaState.activeId && !crmMetaState.ok && !crmMetaState.error) return;
     setBundle((prev) => bundleFromAction(prev, crmMetaState, "keep"));
   }, [crmMetaState]);
+
+  useEffect(() => {
+    if (!crmNoteState.activeId && !crmNoteState.ok && !crmNoteState.error) return;
+    setBundle((prev) => bundleFromAction(prev, crmNoteState, "keep"));
+  }, [crmNoteState]);
 
   useEffect(() => {
     if (!renameState.activeId && !renameState.ok && !renameState.error) return;
@@ -896,6 +906,7 @@ export function InboxScreen({
     resolveFollowState.error ||
     crmStageState.error ||
     crmMetaState.error ||
+    crmNoteState.error ||
     bootError ||
     openState.error ||
     stageState.error ||
@@ -910,6 +921,7 @@ export function InboxScreen({
     resolveFollowState.ok ||
     crmStageState.ok ||
     crmMetaState.ok ||
+    crmNoteState.ok ||
     openState.ok ||
     stageState.ok ||
     assignState.ok ||
@@ -1730,12 +1742,35 @@ export function InboxScreen({
                           Mañana
                         </button>
                       </form>
+                      <form
+                        action={crmNoteAction}
+                        className="min-w-0 flex-1"
+                        onBlur={(event) => {
+                          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                            event.currentTarget.requestSubmit();
+                          }
+                        }}
+                      >
+                        <input type="hidden" name="conversationId" value={active?.id || ""} />
+                        <input type="hidden" name="followupId" value={activeFollowup.id} />
+                        <input
+                          name="note"
+                          defaultValue={activeFollowup.note}
+                          key={`${activeFollowup.id}-note-${activeFollowup.note}`}
+                          maxLength={400}
+                          placeholder="Nota CRM…"
+                          aria-label="Nota del seguimiento"
+                          title="Edita y sal del campo para guardar"
+                          disabled={savingCrmNote}
+                          className={cx(ctrl, "w-full")}
+                        />
+                      </form>
                       <Link
                         href={`/panel/clientes?q=${encodeURIComponent(phoneKey)}`}
-                        className="min-w-0 flex-1 truncate text-muted hover:text-ink hover:underline"
-                        title={activeFollowup.note || "Ver en Clientes"}
+                        className="shrink-0 text-[10px] font-semibold text-muted hover:text-ink hover:underline"
+                        title="Ver contacto en Clientes"
                       >
-                        {activeFollowup.note || "Sin nota"}
+                        CRM
                       </Link>
                       {openFollowups.length > 1 ? (
                         <button
