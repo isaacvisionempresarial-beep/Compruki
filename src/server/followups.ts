@@ -3,7 +3,8 @@ import {
   normalizeFollowupStage,
   type FollowupStageId,
 } from "@/lib/crm-pipeline";
-import { normalizeCrmPhone } from "@/lib/crm-contacts";
+import { normalizeCrmPhone, shouldInheritConversationAssignee } from "@/lib/crm-contacts";
+export { shouldInheritConversationAssignee } from "@/lib/crm-contacts";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { normalizeWaPhone } from "@/server/whatsapp/connection";
@@ -349,6 +350,9 @@ export async function syncOpenFollowupsFromConversation(input: {
   phone: string;
   assignedTo?: string;
   stage?: FollowupStageId;
+  /** Dueño previo del chat; con assignScope soft solo se tocan libres o de este dueño. */
+  previousAssignedTo?: string;
+  assignScope?: "all" | "soft";
 }) {
   const phones = phoneCandidates(input.phone);
   if (phones.length === 0) return;
@@ -359,6 +363,42 @@ export async function syncOpenFollowupsFromConversation(input: {
   if (Object.keys(patch).length === 0) return;
 
   const supabase = createAdminSupabase();
+  const softAssign =
+    input.assignedTo !== undefined && (input.assignScope ?? "all") === "soft";
+
+  if (softAssign) {
+    const listed = await supabase
+      .from("followup_tasks")
+      .select("id, assigned_to")
+      .eq("tenant_id", input.tenantId)
+      .eq("status", "open")
+      .in("phone", phones);
+    if (listed.error) {
+      if (missingCrmProColumn(listed.error.message) && patch.stage) {
+        await supabase
+          .from("followup_tasks")
+          .update({ stage: patch.stage })
+          .eq("tenant_id", input.tenantId)
+          .eq("status", "open")
+          .in("phone", phones);
+      }
+      return;
+    }
+    const prev = input.previousAssignedTo ?? "";
+    const ids = (listed.data ?? [])
+      .filter((row) =>
+        shouldInheritConversationAssignee(String(row.assigned_to ?? ""), prev),
+      )
+      .map((row) => String(row.id))
+      .filter(Boolean);
+    if (ids.length === 0) return;
+    const withPro = await supabase.from("followup_tasks").update(patch).in("id", ids);
+    if (withPro.error && missingCrmProColumn(withPro.error.message) && patch.stage) {
+      await supabase.from("followup_tasks").update({ stage: patch.stage }).in("id", ids);
+    }
+    return;
+  }
+
   const withPro = await supabase
     .from("followup_tasks")
     .update(patch)

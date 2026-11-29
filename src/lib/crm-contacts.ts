@@ -197,6 +197,15 @@ function pinRankForCrmChip(chip: PhoneFollowupChip) {
   return 4;
 }
 
+/** Al reasignar el chat: solo hereda CRM libre o del dueño anterior (no roba a otro). */
+export function shouldInheritConversationAssignee(
+  followupAssignedTo: string,
+  previousConversationAssignee: string,
+) {
+  const current = followupAssignedTo.trim();
+  return !current || current === previousConversationAssignee.trim();
+}
+
 /**
  * Celulares con CRM abierto que no están en la lista actual del Inbox
  * (p. ej. cayeron fuera del top-80 por inactividad). Prioriza vencidos → hoy → alta.

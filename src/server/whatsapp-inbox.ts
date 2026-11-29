@@ -392,6 +392,9 @@ export async function assignConversation(
 ) {
   const supabase = createAdminSupabase();
   const value = assignedTo.trim();
+  const existing = await getInboxConversation(tenantId, conversationId);
+  if (!existing) throw new Error("Conversación no encontrada.");
+  const previousAssignedTo = existing.assignedTo;
   const { data, error } = await supabase
     .from("whatsapp_conversations")
     .update({
@@ -408,6 +411,8 @@ export async function assignConversation(
       tenantId,
       phone: String(data.phone),
       assignedTo: value,
+      previousAssignedTo,
+      assignScope: "soft",
     }).catch(() => undefined);
   }
 }

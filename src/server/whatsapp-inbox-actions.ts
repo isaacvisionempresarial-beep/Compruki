@@ -628,7 +628,11 @@ export async function assignInboxConversationAction(
     revalidatePath("/panel/inbox");
     revalidatePath("/panel/clientes");
     const data = await pack(access.tenantId, conversationId);
-    return { error: null, ok: "Responsable actualizado en Inbox y CRM.", ...data };
+    return {
+      error: null,
+      ok: "Responsable actualizado. En CRM solo se mueven seguimientos libres o del dueño anterior.",
+      ...data,
+    };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
     return {

@@ -8,6 +8,7 @@ import {
   openFollowupChipsForPhone,
   phonesMatchLast10,
   recentOrdersForPhone,
+  shouldInheritConversationAssignee,
   type PhoneFollowupChip,
 } from "@/lib/crm-contacts";
 import type { StoreOrder } from "@/lib/store-order";
@@ -259,6 +260,15 @@ describe("indexOpenFollowupChipsByPhone", () => {
     expect(Object.keys(map).sort()).toEqual(["3001234567", "3019998877"]);
     expect(map["3001234567"]).toMatchObject({ id: "f2", overdue: true, high: true });
     expect(map["3019998877"]).toMatchObject({ id: "f3", overdue: false });
+  });
+});
+
+describe("shouldInheritConversationAssignee", () => {
+  it("mueve libres y del dueño anterior, no de otro compañero", () => {
+    expect(shouldInheritConversationAssignee("", "user-a")).toBe(true);
+    expect(shouldInheritConversationAssignee("user-a", "user-a")).toBe(true);
+    expect(shouldInheritConversationAssignee("user-b", "user-a")).toBe(false);
+    expect(shouldInheritConversationAssignee("user-b", "")).toBe(false);
   });
 });
 
