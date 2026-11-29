@@ -21,6 +21,13 @@ function readPriority(raw: string): FollowupPriority {
   return "normal";
 }
 
+function localDayIso(offsetDays = 0) {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() + offsetDays);
+  return date.toISOString().slice(0, 10);
+}
+
 function clientesRedirect(extra: Record<string, string> = {}) {
   const sp = new URLSearchParams(extra);
   const query = sp.toString();
@@ -112,12 +119,25 @@ export async function updateFollowupMetaAction(formData: FormData) {
   const id = String(formData.get("id") ?? "").trim();
   const assignedTo = String(formData.get("assignedTo") ?? "");
   const dueAtRaw = String(formData.get("dueAt") ?? "").trim();
+  const duePreset = String(formData.get("duePreset") ?? "").trim();
   const priority = readPriority(String(formData.get("priority") ?? "normal"));
+  const dueAt =
+    duePreset === "today"
+      ? localDayIso(0)
+      : duePreset === "tomorrow"
+        ? localDayIso(1)
+        : duePreset === "plus2"
+          ? localDayIso(2)
+          : duePreset === "plus7"
+            ? localDayIso(7)
+            : duePreset === "clear"
+              ? null
+              : dueAtRaw || null;
 
   const result = await updateFollowupMeta({
     id,
     assignedTo,
-    dueAt: dueAtRaw || null,
+    dueAt,
     priority,
   });
   if (result.error) {
