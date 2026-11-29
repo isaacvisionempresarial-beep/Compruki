@@ -1,5 +1,15 @@
+import {
+  indexOpenFollowupChipsByPhone,
+  missingCrmPhonesNotInList,
+} from "@/lib/crm-contacts";
 import { listOpenFollowups } from "@/server/followups";
-import { countInboxUnread, listInboxConversations, probeInboxTables } from "@/server/whatsapp-inbox";
+import {
+  countInboxUnread,
+  listInboxConversations,
+  listInboxConversationsByPhones,
+  mergeInboxConversationLists,
+  probeInboxTables,
+} from "@/server/whatsapp-inbox";
 
 export type OpsSnapshot = {
   inboxReady: boolean;
@@ -25,11 +35,23 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
   const now = Date.now();
   const inboxReady = await probeInboxTables();
 
-  const [unread, conversations, followups] = await Promise.all([
+  const [unread, recentConversations, followups] = await Promise.all([
     inboxReady ? countInboxUnread(tenantId).catch(() => 0) : Promise.resolve(0),
     inboxReady ? listInboxConversations(tenantId, 80).catch(() => []) : Promise.resolve([]),
     listOpenFollowups(400).catch(() => []),
   ]);
+
+  const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
+  const missingPhones = missingCrmPhonesNotInList(
+    chipsByPhone,
+    recentConversations.map((item) => item.phone),
+    80,
+  );
+  const pinned =
+    inboxReady && missingPhones.length > 0
+      ? await listInboxConversationsByPhones(tenantId, missingPhones).catch(() => [])
+      : [];
+  const conversations = mergeInboxConversationLists(recentConversations, pinned);
 
   const awaiting = conversations.filter(
     (item) => item.lastDirection === "inbound" && item.status !== "closed",

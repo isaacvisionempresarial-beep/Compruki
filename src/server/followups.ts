@@ -152,11 +152,21 @@ const SELECT_STAGE =
 const SELECT_LEGACY =
   "id, phone, customer_name, order_number, note, status, created_by, resolved_by, resolved_at, created_at";
 
-/** Conteo ligero de seguimientos abiertos vencidos (badge del panel). */
-export async function countOverdueOpenFollowups(limit = 400): Promise<number> {
-  const today = new Date().toISOString().slice(0, 10);
-  const rows = await listOpenFollowups(limit).catch(() => [] as FollowupTask[]);
-  return rows.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length;
+/** Une buckets (vencido / hoy / alta / reciente) sin duplicar y aplica el tope de urgencia. */
+export function mergeOpenFollowupBuckets(
+  buckets: FollowupTask[][],
+  limit: number,
+  today = new Date().toISOString().slice(0, 10),
+): FollowupTask[] {
+  const byId = new Map<string, FollowupTask>();
+  for (const bucket of buckets) {
+    for (const task of bucket) {
+      if (!byId.has(task.id)) byId.set(task.id, task);
+    }
+  }
+  return [...byId.values()]
+    .sort((a, b) => compareOpenFollowupsByUrgency(a, b, today))
+    .slice(0, Math.max(1, limit));
 }
 
 function sortOpenFollowups(rows: FollowupTask[]): FollowupTask[] {
@@ -164,26 +174,76 @@ function sortOpenFollowups(rows: FollowupTask[]): FollowupTask[] {
   return [...rows].sort((a, b) => compareOpenFollowupsByUrgency(a, b, today));
 }
 
-/** Seguimientos abiertos ordenados por urgencia (vencido → hoy → alta). Tope operativo 400. */
+function dayAfter(isoDay: string) {
+  const at = new Date(`${isoDay}T12:00:00.000Z`);
+  at.setUTCDate(at.getUTCDate() + 1);
+  return at.toISOString().slice(0, 10);
+}
+
+/** Conteo de abiertos vencidos; intenta count exacto en DB y cae al listado urgente. */
+export async function countOverdueOpenFollowups(limit = 400): Promise<number> {
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    const tenantId = await getPilotTenantId();
+    const supabase = createAdminSupabase();
+    const exact = await supabase
+      .from("followup_tasks")
+      .select("id", { count: "exact", head: true })
+      .eq("tenant_id", tenantId)
+      .eq("status", "open")
+      .not("due_at", "is", null)
+      .lt("due_at", today);
+    if (!exact.error && typeof exact.count === "number") return exact.count;
+  } catch {
+    /* listado urgente abajo */
+  }
+  const rows = await listOpenFollowups(limit).catch(() => [] as FollowupTask[]);
+  return rows.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length;
+}
+
+/** Seguimientos abiertos por urgencia (vencido → hoy → alta). Tope operativo 400. */
 export async function listOpenFollowups(limit = 200): Promise<FollowupTask[]> {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
     const capped = Math.min(400, Math.max(1, limit));
+    const today = new Date().toISOString().slice(0, 10);
+    const tomorrow = dayAfter(today);
 
-    const withPro = await supabase
-      .from("followup_tasks")
-      .select(SELECT_PRO)
-      .eq("tenant_id", tenantId)
-      .eq("status", "open")
-      .order("created_at", { ascending: false })
-      .limit(capped);
+    const openPro = () =>
+      supabase
+        .from("followup_tasks")
+        .select(SELECT_PRO)
+        .eq("tenant_id", tenantId)
+        .eq("status", "open");
 
-    if (!withPro.error && withPro.data) {
-      return sortOpenFollowups(withPro.data.map((row) => mapRow(row as Record<string, unknown>)));
+    const [overdue, dueToday, high, recent] = await Promise.all([
+      openPro().not("due_at", "is", null).lt("due_at", today).order("due_at", { ascending: true }).limit(capped),
+      openPro()
+        .gte("due_at", today)
+        .lt("due_at", tomorrow)
+        .order("due_at", { ascending: true })
+        .limit(capped),
+      openPro().eq("priority", "high").order("created_at", { ascending: false }).limit(capped),
+      openPro().order("created_at", { ascending: false }).limit(capped),
+    ]);
+
+    const proError =
+      overdue.error || dueToday.error || high.error || recent.error
+        ? overdue.error || dueToday.error || high.error || recent.error
+        : null;
+
+    if (!proError) {
+      const mapRows = (data: unknown[] | null) =>
+        (data ?? []).map((row) => mapRow(row as Record<string, unknown>));
+      return mergeOpenFollowupBuckets(
+        [mapRows(overdue.data), mapRows(dueToday.data), mapRows(high.data), mapRows(recent.data)],
+        capped,
+        today,
+      );
     }
 
-    if (withPro.error && missingCrmProColumn(withPro.error.message)) {
+    if (proError && missingCrmProColumn(proError.message)) {
       const withStage = await supabase
         .from("followup_tasks")
         .select(SELECT_STAGE)

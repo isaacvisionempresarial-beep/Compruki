@@ -60,6 +60,7 @@ export default async function PanelPage() {
       agentPendingSummary={pendingSummary}
       agentHome={agentHome}
       ops={ops}
+      canOpenInbox={hasPermission(access, "whatsapp_manage")}
     />
   );
 }

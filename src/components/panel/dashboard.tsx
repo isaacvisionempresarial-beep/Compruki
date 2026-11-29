@@ -64,6 +64,7 @@ export function Dashboard({
   agentPendingSummary = null,
   agentHome = null,
   ops = null,
+  canOpenInbox = true,
 }: {
   storeOrders: StoreOrder[];
   sizeGuides: SizeGuide[];
@@ -77,6 +78,8 @@ export function Dashboard({
   agentPendingSummary?: AgentPendingSummary | null;
   agentHome?: AgentHomeBriefView | null;
   ops?: OpsSnapshot | null;
+  /** Sin whatsapp_manage las tarjetas CRM van a Clientes, no a Inbox. */
+  canOpenInbox?: boolean;
 }) {
   const [storePeriod, setStorePeriod] = useState<Period>("7d");
   const [basis, setBasis] = useState<CloseBasis>("creados");
@@ -154,66 +157,77 @@ export function Dashboard({
     { label: "Cobrados", ...storeSummary.collected, hint: "Marcados cobrados. No es utilidad." },
   ];
 
+  const crmHref = (filter: "all" | "overdue" | "today" | "high" | "mine", inboxFilter: string) =>
+    canOpenInbox
+      ? `/panel/inbox?f=${inboxFilter}`
+      : filter === "all"
+        ? "/panel/clientes"
+        : `/panel/clientes?f=${filter}`;
+
   const opsCards = ops
     ? [
-        {
-          label: "WA sin leer",
-          value: ops.unread,
-          href: "/panel/inbox?f=unread",
-          tone: ops.unread > 0 ? "warn" : "ok",
-        },
-        {
-          label: "Chats libres",
-          value: ops.freeChats,
-          href: "/panel/inbox?f=unassigned",
-          tone: ops.freeChats > 0 ? "warn" : "ok",
-        },
-        {
-          label: "Por responder",
-          value: ops.awaitingReply,
-          href: "/panel/inbox?f=awaiting",
-          tone: ops.awaitingReply > 0 ? "warn" : "ok",
-        },
-        {
-          label: "Ventana <2h",
-          value: ops.urgentWindow,
-          href: "/panel/inbox?f=urgent",
-          tone: ops.urgentWindow > 0 ? "danger" : "ok",
-        },
-        {
-          label: "Necesita plantilla",
-          value: ops.needsTemplate,
-          href: "/panel/inbox?f=template",
-          tone: ops.needsTemplate > 0 ? "warn" : "ok",
-        },
+        ...(canOpenInbox
+          ? [
+              {
+                label: "WA sin leer",
+                value: ops.unread,
+                href: "/panel/inbox?f=unread",
+                tone: ops.unread > 0 ? "warn" : "ok",
+              },
+              {
+                label: "Chats libres",
+                value: ops.freeChats,
+                href: "/panel/inbox?f=unassigned",
+                tone: ops.freeChats > 0 ? "warn" : "ok",
+              },
+              {
+                label: "Por responder",
+                value: ops.awaitingReply,
+                href: "/panel/inbox?f=awaiting",
+                tone: ops.awaitingReply > 0 ? "warn" : "ok",
+              },
+              {
+                label: "Ventana <2h",
+                value: ops.urgentWindow,
+                href: "/panel/inbox?f=urgent",
+                tone: ops.urgentWindow > 0 ? "danger" : "ok",
+              },
+              {
+                label: "Necesita plantilla",
+                value: ops.needsTemplate,
+                href: "/panel/inbox?f=template",
+                tone: ops.needsTemplate > 0 ? "warn" : "ok",
+              },
+            ]
+          : []),
         {
           label: "CRM abiertos",
           value: ops.openFollowups,
-          href: "/panel/inbox?f=crm",
+          href: crmHref("all", "crm"),
           tone: "ok",
         },
         {
           label: "CRM vencidos",
           value: ops.overdueFollowups,
-          href: "/panel/inbox?f=overdue",
+          href: crmHref("overdue", "overdue"),
           tone: ops.overdueFollowups > 0 ? "danger" : "ok",
         },
         {
           label: "CRM hoy",
           value: ops.todayFollowups,
-          href: "/panel/inbox?f=crmtoday",
+          href: crmHref("today", "crmtoday"),
           tone: ops.todayFollowups > 0 ? "warn" : "ok",
         },
         {
           label: "CRM alta",
           value: ops.highFollowups,
-          href: "/panel/inbox?f=crmhigh",
+          href: crmHref("high", "crmhigh"),
           tone: ops.highFollowups > 0 ? "warn" : "ok",
         },
         {
           label: "Míos CRM",
           value: ops.myFollowups,
-          href: "/panel/inbox?f=crmmine",
+          href: crmHref("mine", "crmmine"),
           tone: "ok",
         },
       ]
@@ -242,17 +256,19 @@ export function Dashboard({
                   <span className="ml-2 rounded-[8px] bg-on-dark/15 px-1.5 py-0.5 text-xs font-bold tabular-nums">{orderWork.yours}</span>
                 ) : null}
               </Link>
-              <Link
-                href="/panel/inbox"
-                className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-              >
-                Inbox
-                {ops && ops.unread > 0 ? (
-                  <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">
-                    {ops.unread}
-                  </span>
-                ) : null}
-              </Link>
+              {canOpenInbox ? (
+                <Link
+                  href="/panel/inbox"
+                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
+                >
+                  Inbox
+                  {ops && ops.unread > 0 ? (
+                    <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">
+                      {ops.unread}
+                    </span>
+                  ) : null}
+                </Link>
+              ) : null}
               <Link
                 href="/panel/clientes"
                 className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"

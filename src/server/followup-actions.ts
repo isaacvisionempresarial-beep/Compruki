@@ -218,5 +218,11 @@ export async function createSuggestedFollowupAction(formData: FormData) {
   if (result.error) {
     redirect(clientesRedirect({ error: result.error.slice(0, 200), prioridad: "1" }));
   }
-  redirect(clientesRedirect({ creado: "1", prioridad: "1" }));
+  redirect(
+    clientesRedirect({
+      creado: "1",
+      prioridad: "1",
+      ...(result.syncWarning ? { aviso: "sync" } : {}),
+    }),
+  );
 }

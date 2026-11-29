@@ -76,14 +76,26 @@ type NavItem = {
   badge?: number;
 };
 
-function buildNavGroups(canManageUsers: boolean, inboxUnread: number, crmOverdue: number) {
-  const inboxHref =
-    inboxUnread > 0
+function buildNavGroups(
+  canManageUsers: boolean,
+  inboxUnread: number,
+  crmOverdue: number,
+  canOpenInbox: boolean,
+) {
+  const inboxHref = !canOpenInbox
+    ? "/panel/whatsapp"
+    : inboxUnread > 0
       ? "/panel/inbox?f=awaiting"
       : crmOverdue > 0
         ? "/panel/inbox?f=overdue"
         : "/panel/inbox";
-  const inboxBadge = inboxUnread > 0 ? inboxUnread : crmOverdue > 0 ? crmOverdue : 0;
+  const inboxBadge = !canOpenInbox
+    ? 0
+    : inboxUnread > 0
+      ? inboxUnread
+      : crmOverdue > 0
+        ? crmOverdue
+        : 0;
   const groups: Array<{ id: string; label: string; items: NavItem[] }> = [
     {
       id: "tienda",
@@ -143,6 +155,7 @@ type PanelShellProps = {
   roleLabel: string;
   initials: string;
   canManageUsers?: boolean;
+  canOpenInbox?: boolean;
   inboxUnread?: number;
   crmOverdue?: number;
 };
@@ -154,10 +167,11 @@ export function PanelShell({
   roleLabel,
   initials,
   canManageUsers = false,
+  canOpenInbox = true,
   inboxUnread = 0,
   crmOverdue = 0,
 }: PanelShellProps) {
-  const groups = buildNavGroups(canManageUsers, inboxUnread, crmOverdue);
+  const groups = buildNavGroups(canManageUsers, inboxUnread, crmOverdue, canOpenInbox);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
