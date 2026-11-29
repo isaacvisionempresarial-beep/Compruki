@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { phonesMatchLast10, type CrmContact } from "@/lib/crm-contacts";
-import { FOLLOWUP_OPEN_STAGES, groupFollowupsByStage } from "@/lib/crm-pipeline";
+import {
+  FOLLOWUP_OPEN_STAGES,
+  followupStageLabel,
+  forwardFollowupStage,
+  groupFollowupsByStage,
+} from "@/lib/crm-pipeline";
 import { cx } from "@/lib/cx";
 import { formatDay } from "@/lib/format";
 import { orderFocusHref } from "@/lib/store-order";
@@ -472,23 +477,42 @@ function PipelineCard({
       </div>
 
       {pipelineReady ? (
-        <form action={moveFollowupStageAction} className="mt-1">
-          <input type="hidden" name="id" value={task.id} />
-          <select
-            name="stage"
-            defaultValue={task.stage}
-            className={ctrl}
-            aria-label="Etapa"
-            title="Cambia etapa (sincroniza Inbox)"
-            onChange={(event) => event.currentTarget.form?.requestSubmit()}
-          >
-            {FOLLOWUP_OPEN_STAGES.map((stage) => (
-              <option key={stage.id} value={stage.id}>
-                {stage.label}
-              </option>
-            ))}
-          </select>
-        </form>
+        <div className="mt-1 flex items-center gap-1">
+          <form action={moveFollowupStageAction} className="min-w-0 flex-1">
+            <input type="hidden" name="id" value={task.id} />
+            <select
+              name="stage"
+              defaultValue={task.stage}
+              className={ctrl}
+              aria-label="Etapa"
+              title="Cambia etapa (sincroniza Inbox)"
+              onChange={(event) => event.currentTarget.form?.requestSubmit()}
+            >
+              {FOLLOWUP_OPEN_STAGES.map((stage) => (
+                <option key={stage.id} value={stage.id}>
+                  {stage.label}
+                </option>
+              ))}
+            </select>
+          </form>
+          {(() => {
+            const nextStage = forwardFollowupStage(task.stage);
+            if (!nextStage) return null;
+            return (
+              <form action={moveFollowupStageAction} className="shrink-0">
+                <input type="hidden" name="id" value={task.id} />
+                <input type="hidden" name="stage" value={nextStage} />
+                <button
+                  type="submit"
+                  className={btn}
+                  title={`Avanzar a ${followupStageLabel(nextStage)}`}
+                >
+                  → {followupStageLabel(nextStage)}
+                </button>
+              </form>
+            );
+          })()}
+        </div>
       ) : null}
 
       {crmProReady ? (
@@ -556,6 +580,17 @@ function PipelineCard({
       ) : null}
 
       <div className="mt-1 flex flex-wrap gap-1">
+        {crmProReady && task.priority !== "high" ? (
+          <form action={updateFollowupMetaAction}>
+            <input type="hidden" name="id" value={task.id} />
+            <input type="hidden" name="assignedTo" value={task.assignedTo} />
+            <input type="hidden" name="dueAt" value={task.dueAt ? task.dueAt.slice(0, 10) : ""} />
+            <input type="hidden" name="priority" value="high" />
+            <button type="submit" className={btn} title="Marcar prioridad alta">
+              Alta
+            </button>
+          </form>
+        ) : null}
         <form action={resolveFollowupAction}>
           <input type="hidden" name="id" value={task.id} />
           <input type="hidden" name="status" value="done" />
