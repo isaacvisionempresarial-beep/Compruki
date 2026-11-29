@@ -746,17 +746,25 @@ export function InboxScreen({
     return "Seguimiento tras respuesta por WhatsApp";
   }
 
-  function createCrmTomorrow() {
+  function createCrmFollowup(duePreset: "today" | "tomorrow") {
     if (!activeId || following) return;
     const fd = new FormData();
     fd.set("conversationId", activeId);
     fd.set("note", noteFromLastInbound());
     fd.set("priority", "normal");
     fd.set("assignSelf", "1");
-    fd.set("duePreset", "tomorrow");
+    fd.set("duePreset", duePreset);
     startTransition(() => {
       followAction(fd);
     });
+  }
+
+  function createCrmHoy() {
+    createCrmFollowup("today");
+  }
+
+  function createCrmTomorrow() {
+    createCrmFollowup("tomorrow");
   }
 
   crmResolveAdvanceRef.current = (state) => {
@@ -1096,12 +1104,13 @@ export function InboxScreen({
         }
       }
       const key = event.key.toLowerCase();
-      if (key === "n" && active?.id && !activeFollowup) {
+      if ((key === "n" || key === "t") && active?.id && !activeFollowup) {
         event.preventDefault();
-        createCrmTomorrow();
+        if (key === "t") createCrmHoy();
+        else createCrmTomorrow();
         return;
       }
-      if ((key === "h" || key === "d" || key === "m") && activeFollowup && active?.id) {
+      if ((key === "h" || key === "d" || key === "m" || key === "t") && activeFollowup && active?.id) {
         event.preventDefault();
         if (key === "h" || key === "d") {
           if (resolvingFollow) return;
@@ -1120,7 +1129,7 @@ export function InboxScreen({
         fd.set("followupId", activeFollowup.id);
         fd.set("priority", activeFollowup.priority);
         fd.set("assignedTo", activeFollowup.assignedTo);
-        fd.set("duePreset", "tomorrow");
+        fd.set("duePreset", key === "t" ? "today" : "tomorrow");
         startTransition(() => {
           crmMetaAction(fd);
         });
@@ -1729,7 +1738,7 @@ export function InboxScreen({
                   <details className="rounded-[6px] border border-line/80 bg-subtle/40 px-1.5 py-1">
                     <summary className="cursor-pointer text-[11px] font-semibold text-ink">
                       + Seguimiento CRM
-                      <span className="ml-1 font-normal text-muted">(N = mañana)</span>
+                      <span className="ml-1 font-normal text-muted">(T = hoy · N = mañana)</span>
                     </summary>
                     <form action={followAction} className="mt-1 flex min-w-0 flex-wrap items-center gap-1">
                       <input type="hidden" name="conversationId" value={active.id} />
@@ -1893,7 +1902,7 @@ export function InboxScreen({
                             defaultValue=""
                             key={`${activeFollowup.id}-preset-${activeFollowup.dueAt || "none"}`}
                             aria-label="Atajo de vencimiento"
-                            title="Atajo de fecha (M = mañana)"
+                            title="Atajo de fecha (T = hoy · M = mañana)"
                             disabled={savingCrmMeta}
                             className={cx(ctrl, "w-[6.2rem]")}
                             onChange={(event) => {
@@ -1902,8 +1911,8 @@ export function InboxScreen({
                             }}
                           >
                             <option value="">Atajo…</option>
-                            <option value="today">Hoy</option>
-                            <option value="tomorrow">Mañana</option>
+                            <option value="today">Hoy (T)</option>
+                            <option value="tomorrow">Mañana (M)</option>
                             <option value="clear">Sin fecha</option>
                           </select>
                         </form>
@@ -1997,11 +2006,20 @@ export function InboxScreen({
                       </div>
                     </div>
                   ) : (
-                    <p className="text-muted">
-                      Sin seguimiento abierto
+                    <p className="flex flex-wrap items-center gap-x-1 text-muted">
+                      <span>Sin seguimiento abierto</span>
                       <button
                         type="button"
-                        className="ml-1 font-semibold text-ink underline-offset-2 hover:underline"
+                        className="font-semibold text-ink underline-offset-2 hover:underline"
+                        title="Crear seguimiento para hoy (tecla T)"
+                        disabled={following}
+                        onClick={createCrmHoy}
+                      >
+                        {following ? "…" : "· CRM hoy"}
+                      </button>
+                      <button
+                        type="button"
+                        className="font-semibold text-ink underline-offset-2 hover:underline"
                         title="Crear seguimiento para mañana (tecla N)"
                         disabled={following}
                         onClick={createCrmTomorrow}
@@ -2340,15 +2358,26 @@ export function InboxScreen({
                     <div className="flex flex-wrap items-center gap-1.5">
                       <p className="text-[11px] leading-4 text-success">{sendState.ok}</p>
                       {!activeFollowup ? (
-                        <button
-                          type="button"
-                          className={btn}
-                          title="Crear seguimiento CRM para mañana y asignártelo (tecla N)"
-                          disabled={following}
-                          onClick={createCrmTomorrow}
-                        >
-                          {following ? "…" : "CRM mañana"}
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            className={btn}
+                            title="Crear seguimiento CRM para hoy y asignártelo (tecla T)"
+                            disabled={following}
+                            onClick={createCrmHoy}
+                          >
+                            {following ? "…" : "CRM hoy"}
+                          </button>
+                          <button
+                            type="button"
+                            className={btn}
+                            title="Crear seguimiento CRM para mañana y asignártelo (tecla N)"
+                            disabled={following}
+                            onClick={createCrmTomorrow}
+                          >
+                            {following ? "…" : "CRM mañana"}
+                          </button>
+                        </>
                       ) : null}
                       {nextReply && nextReply.id !== activeId ? (
                         <button
