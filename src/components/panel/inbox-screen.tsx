@@ -767,6 +767,19 @@ export function InboxScreen({
     createCrmFollowup("tomorrow");
   }
 
+  function snoozeActiveCrm(duePreset: "today" | "tomorrow" | "plus2" | "plus7" | "clear") {
+    if (!active?.id || !activeFollowup || savingCrmMeta) return;
+    const fd = new FormData();
+    fd.set("conversationId", active.id);
+    fd.set("followupId", activeFollowup.id);
+    fd.set("priority", activeFollowup.priority);
+    fd.set("assignedTo", activeFollowup.assignedTo);
+    fd.set("duePreset", duePreset);
+    startTransition(() => {
+      crmMetaAction(fd);
+    });
+  }
+
   crmResolveAdvanceRef.current = (state) => {
     if (!state.ok) return;
     if (state.activeFollowups.length > 0) {
@@ -1924,6 +1937,8 @@ export function InboxScreen({
                             <option value="">Atajo…</option>
                             <option value="today">Hoy (T)</option>
                             <option value="tomorrow">Mañana (M)</option>
+                            <option value="plus2">+2 días</option>
+                            <option value="plus7">+7 días</option>
                             <option value="clear">Sin fecha</option>
                           </select>
                         </form>
@@ -2414,20 +2429,27 @@ export function InboxScreen({
                             className={btn}
                             title="Posponer a mañana (tecla M)"
                             disabled={savingCrmMeta}
-                            onClick={() => {
-                              if (!active?.id || !activeFollowup || savingCrmMeta) return;
-                              const fd = new FormData();
-                              fd.set("conversationId", active.id);
-                              fd.set("followupId", activeFollowup.id);
-                              fd.set("priority", activeFollowup.priority);
-                              fd.set("assignedTo", activeFollowup.assignedTo);
-                              fd.set("duePreset", "tomorrow");
-                              startTransition(() => {
-                                crmMetaAction(fd);
-                              });
-                            }}
+                            onClick={() => snoozeActiveCrm("tomorrow")}
                           >
                             {savingCrmMeta ? "…" : "Mañana"}
+                          </button>
+                          <button
+                            type="button"
+                            className={btn}
+                            title="Posponer 2 días"
+                            disabled={savingCrmMeta}
+                            onClick={() => snoozeActiveCrm("plus2")}
+                          >
+                            {savingCrmMeta ? "…" : "+2d"}
+                          </button>
+                          <button
+                            type="button"
+                            className={btn}
+                            title="Posponer 7 días"
+                            disabled={savingCrmMeta}
+                            onClick={() => snoozeActiveCrm("plus7")}
+                          >
+                            {savingCrmMeta ? "…" : "+7d"}
                           </button>
                           <button
                             type="button"

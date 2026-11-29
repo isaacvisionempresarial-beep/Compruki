@@ -425,9 +425,13 @@ export async function updateInboxFollowupMetaAction(
       ? localDayIso(0)
       : duePreset === "tomorrow"
         ? localDayIso(1)
-        : duePreset === "clear"
-          ? null
-          : dueAtRaw || null;
+        : duePreset === "plus2"
+          ? localDayIso(2)
+          : duePreset === "plus7"
+            ? localDayIso(7)
+            : duePreset === "clear"
+              ? null
+              : dueAtRaw || null;
   try {
     const result = await updateFollowupMeta({
       id: followupId,
@@ -448,9 +452,13 @@ export async function updateInboxFollowupMetaAction(
         ? "Vence hoy."
         : duePreset === "tomorrow"
           ? "Vence mañana."
-          : duePreset === "clear"
-            ? "Sin fecha de vencimiento."
-            : "Seguimiento actualizado.";
+          : duePreset === "plus2"
+            ? "Vence en 2 días."
+            : duePreset === "plus7"
+              ? "Vence en 7 días."
+              : duePreset === "clear"
+                ? "Sin fecha de vencimiento."
+                : "Seguimiento actualizado.";
     return { ...data, error: null, ok, draft: null };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
@@ -720,7 +728,11 @@ export async function createFollowupFromInboxAction(
       ? localDayIso(0)
       : duePreset === "tomorrow"
         ? localDayIso(1)
-        : dueAtRaw || null;
+        : duePreset === "plus2"
+          ? localDayIso(2)
+          : duePreset === "plus7"
+            ? localDayIso(7)
+            : dueAtRaw || null;
   const priority = readInboxFollowupPriority(String(formData.get("priority") || "normal"));
   const assignSelf = String(formData.get("assignSelf") || "") === "1";
   const localPhone =
@@ -750,7 +762,11 @@ export async function createFollowupFromInboxAction(
       ? "Seguimiento creado · vence mañana."
       : duePreset === "today"
         ? "Seguimiento creado · vence hoy."
-        : "Seguimiento creado.";
+        : duePreset === "plus2"
+          ? "Seguimiento creado · vence en 2 días."
+          : duePreset === "plus7"
+            ? "Seguimiento creado · vence en 7 días."
+            : "Seguimiento creado.";
   return { error: null, ok, ...data };
 }
 
