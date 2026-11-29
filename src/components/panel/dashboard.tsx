@@ -199,6 +199,12 @@ export function Dashboard({
           tone: ops.overdueFollowups > 0 ? "danger" : "ok",
         },
         {
+          label: "CRM hoy",
+          value: ops.todayFollowups,
+          href: "/panel/inbox?f=crmtoday",
+          tone: ops.todayFollowups > 0 ? "warn" : "ok",
+        },
+        {
           label: "CRM alta",
           value: ops.highFollowups,
           href: "/panel/inbox?f=crmhigh",

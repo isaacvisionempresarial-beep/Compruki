@@ -12,6 +12,7 @@ export type OpsSnapshot = {
   needsTemplate: number;
   openFollowups: number;
   overdueFollowups: number;
+  todayFollowups: number;
   highFollowups: number;
   myFollowups: number;
 };
@@ -56,6 +57,7 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
     }).length,
     openFollowups: followups.length,
     overdueFollowups: followups.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length,
+    todayFollowups: followups.filter((task) => task.dueAt && task.dueAt.slice(0, 10) === today).length,
     highFollowups: followups.filter((task) => task.priority === "high").length,
     myFollowups: followups.filter((task) => task.assignedTo === actorUserId).length,
   };

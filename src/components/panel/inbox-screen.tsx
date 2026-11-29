@@ -851,7 +851,8 @@ export function InboxScreen({
       }
       if (stageFilter !== "all" && item.pipelineStage !== stageFilter) return false;
       if (!q) return true;
-      const hay = `${item.contactName} ${item.phone} ${item.lastMessagePreview}`.toLowerCase();
+      const crmNote = crmById[item.id]?.note || "";
+      const hay = `${item.contactName} ${item.phone} ${item.lastMessagePreview} ${crmNote}`.toLowerCase();
       if (hay.includes(q)) return true;
       if (qDigits && item.phone.replace(/\D/g, "").includes(qDigits)) return true;
       return phonesMatchLast10(item.phone, qRaw);
@@ -1587,12 +1588,22 @@ export function InboxScreen({
                             ) : null}
                           </span>
                         </div>
-                        <p className="truncate text-[11px] leading-4 text-muted">
-                          {item.lastMessagePreview || "—"}
+                        <p
+                          className="truncate text-[11px] leading-4 text-muted"
+                          title={
+                            crmChip?.note?.trim()
+                              ? `CRM: ${crmChip.note.trim()}`
+                              : item.lastMessagePreview || undefined
+                          }
+                        >
+                          {crmChip?.note?.trim()
+                            ? crmChip.note.trim()
+                            : item.lastMessagePreview || "—"}
                         </p>
                         <p className="truncate text-[9px] font-semibold tracking-wide text-muted uppercase">
                           {followupStageLabel(item.pipelineStage)} · {assigneeName(item.assignedTo)}
                           {crmChip ? ` · ${crmChip.stageLabel}` : ""}
+                          {crmChip?.dueLabel ? ` · ${crmChip.dueLabel}` : ""}
                         </p>
                       </button>
                   </li>
