@@ -22,7 +22,7 @@ import {
 
 export type CrmAssignee = { userId: string; name: string };
 
-type BoardFilter = "all" | "mine" | "overdue" | "high";
+type BoardFilter = "all" | "mine" | "overdue" | "today" | "high";
 
 const ctrl =
   "h-7 w-full rounded-[6px] border border-line bg-canvas px-1.5 text-[11px] text-ink outline-none focus:border-ink";
@@ -92,6 +92,8 @@ export function CustomersScreen({
       list = list.filter((task) => task.assignedTo && task.assignedTo === actorUserId);
     } else if (boardFilter === "overdue") {
       list = list.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today);
+    } else if (boardFilter === "today") {
+      list = list.filter((task) => task.dueAt && task.dueAt.slice(0, 10) === today);
     } else if (boardFilter === "high") {
       list = list.filter((task) => task.priority === "high");
     }
@@ -112,6 +114,7 @@ export function CustomersScreen({
       all: openTasks.length,
       mine: openTasks.filter((task) => task.assignedTo && task.assignedTo === actorUserId).length,
       overdue: openTasks.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length,
+      today: openTasks.filter((task) => task.dueAt && task.dueAt.slice(0, 10) === today).length,
       high: openTasks.filter((task) => task.priority === "high").length,
     }),
     [openTasks, actorUserId, today],
@@ -138,6 +141,7 @@ export function CustomersScreen({
               ["all", "Todos", filterCounts.all],
               ["mine", "Míos", filterCounts.mine],
               ["overdue", "Venc.", filterCounts.overdue],
+              ["today", "Hoy", filterCounts.today],
               ["high", "Alta", filterCounts.high],
             ] as const
           ).map(([id, label, count]) => (
@@ -149,7 +153,17 @@ export function CustomersScreen({
               onClick={() => setBoardFilter(id)}
               className={cx(
                 "inline-flex h-7 items-center gap-1 rounded-[6px] px-2 text-[11px] font-semibold",
-                boardFilter === id ? "bg-ink text-canvas" : "bg-subtle text-muted hover:text-ink",
+                boardFilter === id
+                  ? id === "overdue"
+                    ? "bg-danger text-canvas"
+                    : id === "today" || id === "high"
+                      ? "bg-warning text-canvas"
+                      : "bg-ink text-canvas"
+                  : id === "overdue" && count > 0
+                    ? "bg-danger-tint text-danger"
+                    : (id === "today" || id === "high") && count > 0
+                      ? "bg-warning-tint text-warning"
+                      : "bg-subtle text-muted hover:text-ink",
               )}
             >
               {label}

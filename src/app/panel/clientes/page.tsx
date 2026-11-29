@@ -40,7 +40,11 @@ export default async function ClientesPage({
   const access = await requirePanelAccess();
   const filterRaw = (params.f ?? "").trim().toLowerCase();
   const initialBoardFilter =
-    filterRaw === "mine" || filterRaw === "overdue" || filterRaw === "high" || filterRaw === "all"
+    filterRaw === "mine" ||
+    filterRaw === "overdue" ||
+    filterRaw === "today" ||
+    filterRaw === "high" ||
+    filterRaw === "all"
       ? filterRaw
       : "all";
 
