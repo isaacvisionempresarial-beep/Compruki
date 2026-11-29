@@ -76,7 +76,14 @@ type NavItem = {
   badge?: number;
 };
 
-function buildNavGroups(canManageUsers: boolean, inboxUnread: number) {
+function buildNavGroups(canManageUsers: boolean, inboxUnread: number, crmOverdue: number) {
+  const inboxHref =
+    inboxUnread > 0
+      ? "/panel/inbox?f=awaiting"
+      : crmOverdue > 0
+        ? "/panel/inbox?f=overdue"
+        : "/panel/inbox";
+  const inboxBadge = inboxUnread > 0 ? inboxUnread : crmOverdue > 0 ? crmOverdue : 0;
   const groups: Array<{ id: string; label: string; items: NavItem[] }> = [
     {
       id: "tienda",
@@ -84,7 +91,13 @@ function buildNavGroups(canManageUsers: boolean, inboxUnread: number) {
       items: [
         { id: "panel", label: "Panel principal", icon: "panel", href: "/panel" },
         { id: "pedidos", label: "Pedidos", icon: "orders", href: "/panel/pedidos" },
-        { id: "clientes", label: "Clientes", icon: "people", href: "/panel/clientes" },
+        {
+          id: "clientes",
+          label: "Clientes",
+          icon: "people",
+          href: crmOverdue > 0 ? "/panel/clientes?f=overdue" : "/panel/clientes",
+          badge: crmOverdue > 0 ? crmOverdue : undefined,
+        },
         { id: "catalogo", label: "Catálogo", icon: "catalog", href: "/panel/catalogo" },
         { id: "rentabilidad", label: "Rentabilidad", icon: "chart", href: "/panel/rentabilidad" },
       ],
@@ -98,8 +111,8 @@ function buildNavGroups(canManageUsers: boolean, inboxUnread: number) {
           id: "inbox",
           label: "Inbox",
           icon: "chat",
-          href: inboxUnread > 0 ? "/panel/inbox?f=awaiting" : "/panel/inbox",
-          badge: inboxUnread > 0 ? inboxUnread : undefined,
+          href: inboxHref,
+          badge: inboxBadge > 0 ? inboxBadge : undefined,
         },
         { id: "whatsapp", label: "WhatsApp", icon: "link", href: "/panel/whatsapp" },
         { id: "conexiones", label: "Conexiones", icon: "link", href: "/panel/conexiones" },
@@ -131,6 +144,7 @@ type PanelShellProps = {
   initials: string;
   canManageUsers?: boolean;
   inboxUnread?: number;
+  crmOverdue?: number;
 };
 
 export function PanelShell({
@@ -141,8 +155,9 @@ export function PanelShell({
   initials,
   canManageUsers = false,
   inboxUnread = 0,
+  crmOverdue = 0,
 }: PanelShellProps) {
-  const groups = buildNavGroups(canManageUsers, inboxUnread);
+  const groups = buildNavGroups(canManageUsers, inboxUnread, crmOverdue);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -346,7 +361,9 @@ function Sidebar({
             <p className="px-3 pb-0.5 text-[10px] font-bold tracking-[0.08em] text-on-dark-muted uppercase">{group.label}</p>
             <ul className="space-y-0.5">
               {group.items.map((item) => {
-                const active = item.href === "/panel" ? pathname === "/panel" : pathname.startsWith(item.href);
+                const itemPath = item.href.split("?")[0] || item.href;
+                const active =
+                  itemPath === "/panel" ? pathname === "/panel" : pathname.startsWith(itemPath);
                 return (
                   <li key={item.id}>
                     <PanelMenuLink

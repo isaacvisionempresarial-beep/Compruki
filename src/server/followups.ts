@@ -139,6 +139,13 @@ const SELECT_STAGE =
 const SELECT_LEGACY =
   "id, phone, customer_name, order_number, note, status, created_by, resolved_by, resolved_at, created_at";
 
+/** Conteo ligero de seguimientos abiertos vencidos (badge del panel). */
+export async function countOverdueOpenFollowups(limit = 200): Promise<number> {
+  const today = new Date().toISOString().slice(0, 10);
+  const rows = await listOpenFollowups(limit).catch(() => [] as FollowupTask[]);
+  return rows.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length;
+}
+
 export async function listOpenFollowups(limit = 80): Promise<FollowupTask[]> {
   try {
     const tenantId = await getPilotTenantId();

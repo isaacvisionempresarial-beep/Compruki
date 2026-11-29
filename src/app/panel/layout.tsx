@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PanelShell } from "@/components/panel/panel-shell";
+import { countOverdueOpenFollowups } from "@/server/followups";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 import { countInboxNavAttention } from "@/server/whatsapp-inbox";
 
@@ -28,9 +29,11 @@ export const metadata: Metadata = {
 
 export default async function PanelLayout({ children }: { children: ReactNode }) {
   const access = await requirePanelAccess();
-  const inboxUnread = hasPermission(access, "whatsapp_manage")
-    ? await countInboxNavAttention(access.tenantId).catch(() => 0)
-    : 0;
+  const canWa = hasPermission(access, "whatsapp_manage");
+  const [inboxUnread, crmOverdue] = await Promise.all([
+    canWa ? countInboxNavAttention(access.tenantId).catch(() => 0) : Promise.resolve(0),
+    countOverdueOpenFollowups().catch(() => 0),
+  ]);
   return (
     <PanelShell
       storeName={access.tenantName}
@@ -39,6 +42,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
       initials={access.initials}
       canManageUsers={hasPermission(access, "users_manage")}
       inboxUnread={inboxUnread}
+      crmOverdue={crmOverdue}
     >
       {children}
     </PanelShell>

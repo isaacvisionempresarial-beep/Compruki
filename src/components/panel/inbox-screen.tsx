@@ -119,11 +119,17 @@ type FilterId =
   | "template"
   | "crm"
   | "overdue"
-  | "crmhigh";
+  | "crmhigh"
+  | "crmmine";
 type StageFilter = "all" | FollowupStageId;
 
 function isCrmNavFilter(filter: FilterId) {
-  return filter === "crm" || filter === "overdue" || filter === "crmhigh";
+  return (
+    filter === "crm" ||
+    filter === "overdue" ||
+    filter === "crmhigh" ||
+    filter === "crmmine"
+  );
 }
 
 function sortConversationsByCrm(
@@ -528,6 +534,7 @@ export function InboxScreen({
     let crm = 0;
     let overdue = 0;
     let crmhigh = 0;
+    let crmmine = 0;
     const now = Date.now();
     for (const item of conversations) {
       if (item.assignedTo === actorUserId) mine += 1;
@@ -538,6 +545,7 @@ export function InboxScreen({
         crm += 1;
         if (chip.overdue) overdue += 1;
         if (chip.high) crmhigh += 1;
+        if (chip.assignedTo === actorUserId) crmmine += 1;
       }
       if (item.lastDirection === "inbound" && item.status !== "closed") {
         awaiting += 1;
@@ -557,6 +565,7 @@ export function InboxScreen({
       crm,
       overdue,
       crmhigh,
+      crmmine,
     } satisfies Record<FilterId, number>;
   }, [conversations, actorUserId, crmById]);
 
@@ -610,10 +619,20 @@ export function InboxScreen({
     () => crmQueue.filter((item) => Boolean(crmById[item.id]?.high)),
     [crmQueue, crmById],
   );
+  const crmMineQueue = useMemo(
+    () => crmQueue.filter((item) => crmById[item.id]?.assignedTo === actorUserId),
+    [crmQueue, crmById, actorUserId],
+  );
 
   const navIsCrm = isCrmNavFilter(filter);
   const crmNavQueue =
-    filter === "overdue" ? overdueQueue : filter === "crmhigh" ? crmHighQueue : crmQueue;
+    filter === "overdue"
+      ? overdueQueue
+      : filter === "crmhigh"
+        ? crmHighQueue
+        : filter === "crmmine"
+          ? crmMineQueue
+          : crmQueue;
   const navQueue = navIsCrm ? crmNavQueue : replyQueue;
 
   const nextNav = useMemo(() => {
@@ -713,6 +732,8 @@ export function InboxScreen({
       queue = queue.filter((row) => Boolean(state.crmById[row.id]?.overdue));
     } else if (prefer === "crmhigh") {
       queue = queue.filter((row) => Boolean(state.crmById[row.id]?.high));
+    } else if (prefer === "crmmine") {
+      queue = queue.filter((row) => state.crmById[row.id]?.assignedTo === actorUserId);
     }
     const next = queue.find((row) => row.id !== state.activeId) ?? null;
     if (!next) {
@@ -764,6 +785,7 @@ export function InboxScreen({
       if (filter === "crm" && !crmById[item.id]) return false;
       if (filter === "overdue" && !crmById[item.id]?.overdue) return false;
       if (filter === "crmhigh" && !crmById[item.id]?.high) return false;
+      if (filter === "crmmine" && crmById[item.id]?.assignedTo !== actorUserId) return false;
       if (filter === "awaiting" && item.lastDirection !== "inbound") return false;
       if (filter === "urgent") {
         if (item.lastDirection !== "inbound" || item.status === "closed") return false;
@@ -1020,9 +1042,6 @@ export function InboxScreen({
           return;
         }
       }
-      const goNext = event.key === "]" || event.code === "BracketRight";
-      const goPrev = event.key === "[" || event.code === "BracketLeft";
-      if (!goNext && !goPrev) return;
       const target = event.target as HTMLElement | null;
       if (target) {
         const tag = target.tagName;
@@ -1030,6 +1049,35 @@ export function InboxScreen({
           return;
         }
       }
+      const key = event.key.toLowerCase();
+      if ((key === "h" || key === "m") && activeFollowup && active?.id) {
+        event.preventDefault();
+        if (key === "h") {
+          if (resolvingFollow) return;
+          const fd = new FormData();
+          fd.set("conversationId", active.id);
+          fd.set("followupId", activeFollowup.id);
+          fd.set("status", "done");
+          startTransition(() => {
+            resolveFollowAction(fd);
+          });
+          return;
+        }
+        if (savingCrmMeta) return;
+        const fd = new FormData();
+        fd.set("conversationId", active.id);
+        fd.set("followupId", activeFollowup.id);
+        fd.set("priority", activeFollowup.priority);
+        fd.set("assignedTo", activeFollowup.assignedTo);
+        fd.set("duePreset", "tomorrow");
+        startTransition(() => {
+          crmMetaAction(fd);
+        });
+        return;
+      }
+      const goNext = event.key === "]" || event.code === "BracketRight";
+      const goPrev = event.key === "[" || event.code === "BracketLeft";
+      if (!goNext && !goPrev) return;
       if (!(goNext ? nextReply : prevReply)) return;
       event.preventDefault();
       if (goNext) openNextReply();
@@ -1048,6 +1096,12 @@ export function InboxScreen({
     actorUserId,
     selectAction,
     assignAction,
+    active,
+    activeFollowup,
+    resolvingFollow,
+    savingCrmMeta,
+    resolveFollowAction,
+    crmMetaAction,
   ]);
 
   if (!tableReady) {
@@ -1066,7 +1120,10 @@ export function InboxScreen({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <h1 className="text-xl leading-6 font-extrabold tracking-tight">Inbox WhatsApp</h1>
-          <p className="text-xs text-muted">Meta · CRM · {roleLabel}</p>
+          <p className="text-xs text-muted">
+            Meta · CRM · {roleLabel}
+            {activeFollowup ? " · H Hecho · M Mañana" : ""}
+          </p>
         </div>
         <div className="flex items-center gap-1.5">
           {!navIsCrm && crmQueue.length > 0 ? (
@@ -1090,13 +1147,15 @@ export function InboxScreen({
                     ? "Anterior CRM vencido (tecla [); te asigna si está libre"
                     : filter === "crmhigh"
                       ? "Anterior CRM alta (tecla [); te asigna si está libre"
-                      : navIsCrm
-                        ? "Anterior seguimiento CRM (tecla [); te asigna si está libre"
-                        : replyFilter === "urgent"
-                          ? "Anterior ventana <2 h (tecla [); te asigna si está libre"
-                          : replyFilter === "template"
-                            ? "Anterior que necesita plantilla (tecla [); te asigna si está libre"
-                            : "Anterior por responder (tecla [); te asigna si está libre"
+                      : filter === "crmmine"
+                        ? "Anterior CRM mío (tecla [); te asigna si está libre"
+                        : navIsCrm
+                          ? "Anterior seguimiento CRM (tecla [); te asigna si está libre"
+                          : replyFilter === "urgent"
+                            ? "Anterior ventana <2 h (tecla [); te asigna si está libre"
+                            : replyFilter === "template"
+                              ? "Anterior que necesita plantilla (tecla [); te asigna si está libre"
+                              : "Anterior por responder (tecla [); te asigna si está libre"
                 }
                 disabled={!prevReply || replyQueueForUi.length < 2}
                 onClick={openPrevReply}
@@ -1111,13 +1170,15 @@ export function InboxScreen({
                     ? "Siguiente CRM vencido (tecla ]); te asigna si está libre"
                     : filter === "crmhigh"
                       ? "Siguiente CRM alta (tecla ]); te asigna si está libre"
-                      : navIsCrm
-                        ? "Siguiente seguimiento CRM (tecla ]); te asigna si está libre"
-                        : replyFilter === "urgent"
-                          ? "Siguiente ventana <2 h (tecla ]); te asigna si está libre"
-                          : replyFilter === "template"
-                            ? "Siguiente que necesita plantilla (tecla ]); te asigna si está libre"
-                            : "Siguiente por responder (tecla ]); te asigna si está libre"
+                      : filter === "crmmine"
+                        ? "Siguiente CRM mío (tecla ]); te asigna si está libre"
+                        : navIsCrm
+                          ? "Siguiente seguimiento CRM (tecla ]); te asigna si está libre"
+                          : replyFilter === "urgent"
+                            ? "Siguiente ventana <2 h (tecla ]); te asigna si está libre"
+                            : replyFilter === "template"
+                              ? "Siguiente que necesita plantilla (tecla ]); te asigna si está libre"
+                              : "Siguiente por responder (tecla ]); te asigna si está libre"
                 }
                 onClick={openNextReply}
               >
@@ -1125,13 +1186,15 @@ export function InboxScreen({
                   ? "Sig. Venc."
                   : filter === "crmhigh"
                     ? "Sig. Alta"
-                    : navIsCrm
-                      ? "Sig. CRM"
-                      : replyFilter === "urgent"
-                        ? "Sig. <2h"
-                        : replyFilter === "template"
-                          ? "Sig. Plant."
-                          : "Sig. Resp."}
+                    : filter === "crmmine"
+                      ? "Sig. Míos"
+                      : navIsCrm
+                        ? "Sig. CRM"
+                        : replyFilter === "urgent"
+                          ? "Sig. <2h"
+                          : replyFilter === "template"
+                            ? "Sig. Plant."
+                            : "Sig. Resp."}
                 {replyQueueForUi.length > 1 ? ` (${replyQueueForUi.length})` : ""}
               </button>
             </div>
@@ -1256,6 +1319,7 @@ export function InboxScreen({
                   ["crm", "CRM", "Con seguimiento CRM abierto"],
                   ["overdue", "Venc.", "Seguimiento CRM vencido"],
                   ["crmhigh", "Alta", "Seguimiento CRM prioridad alta"],
+                  ["crmmine", "Míos CRM", "Seguimiento CRM asignado a mí"],
                 ] as const
               ).map(([id, label, title]) => {
                 const count = filterCounts[id];
@@ -1272,14 +1336,21 @@ export function InboxScreen({
                       filter === id
                         ? id === "urgent" || id === "overdue"
                           ? "bg-danger text-canvas"
-                          : id === "template" || id === "crm" || id === "crmhigh"
+                          : id === "template" ||
+                              id === "crm" ||
+                              id === "crmhigh" ||
+                              id === "crmmine"
                             ? "bg-warning text-canvas"
                             : "bg-ink text-canvas"
                         : id === "urgent" && count > 0
                           ? "bg-danger-tint text-danger"
                           : id === "overdue" && count > 0
                             ? "bg-danger-tint text-danger"
-                            : (id === "template" || id === "crm" || id === "crmhigh") && count > 0
+                            : (id === "template" ||
+                                  id === "crm" ||
+                                  id === "crmhigh" ||
+                                  id === "crmmine") &&
+                                count > 0
                               ? "bg-warning-tint text-warning"
                               : "bg-subtle text-muted hover:text-ink",
                     )}
@@ -1737,9 +1808,19 @@ export function InboxScreen({
                           value="tomorrow"
                           disabled={savingCrmMeta}
                           className={btn}
-                          title="Vence mañana"
+                          title="Vence mañana (tecla M)"
                         >
                           Mañana
+                        </button>
+                        <button
+                          type="submit"
+                          name="duePreset"
+                          value="clear"
+                          disabled={savingCrmMeta}
+                          className={btn}
+                          title="Quitar fecha de vencimiento"
+                        >
+                          Sin fecha
                         </button>
                       </form>
                       <form
@@ -1795,7 +1876,7 @@ export function InboxScreen({
                           value="done"
                           disabled={resolvingFollow}
                           className={btnDark}
-                          title="Marcar hecho; si no quedan aquí, pasa al siguiente CRM"
+                          title="Marcar hecho (tecla H); si no quedan aquí, pasa al siguiente CRM"
                         >
                           {resolvingFollow ? "…" : "Hecho"}
                         </button>
@@ -2153,9 +2234,11 @@ export function InboxScreen({
                               ? "Siguiente CRM vencido (tecla ])"
                               : filter === "crmhigh"
                                 ? "Siguiente CRM alta (tecla ])"
-                                : navIsCrm
-                                  ? "Siguiente seguimiento CRM (tecla ])"
-                                  : "Abrir el siguiente de la cola (tecla ])"
+                                : filter === "crmmine"
+                                  ? "Siguiente CRM mío (tecla ])"
+                                  : navIsCrm
+                                    ? "Siguiente seguimiento CRM (tecla ])"
+                                    : "Abrir el siguiente de la cola (tecla ])"
                           }
                           onClick={openNextReply}
                         >
@@ -2163,9 +2246,11 @@ export function InboxScreen({
                             ? "Sig. Venc."
                             : filter === "crmhigh"
                               ? "Sig. Alta"
-                              : navIsCrm
-                                ? "Sig. CRM"
-                                : "Sig. en cola"}
+                              : filter === "crmmine"
+                                ? "Sig. Míos"
+                                : navIsCrm
+                                  ? "Sig. CRM"
+                                  : "Sig. en cola"}
                         </button>
                       ) : null}
                     </div>
