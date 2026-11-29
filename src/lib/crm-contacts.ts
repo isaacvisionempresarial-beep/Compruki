@@ -90,18 +90,41 @@ function followupDueLabel(dueAt: string | null, today: string, overdue: boolean)
   return day.slice(5).replace("-", "/");
 }
 
-/** Seguimiento abierto más urgente del celular (vencido → alta → fecha). */
-export function openFollowupChipForPhone(
+function chipFromFollowupTask(
+  task: FollowupChipSource,
+  openCount: number,
+  today: string,
+): PhoneFollowupChip {
+  const dueDay = task.dueAt?.slice(0, 10) || "";
+  const overdue = Boolean(dueDay && dueDay < today);
+  const stage = normalizeFollowupStage(task.stage) as FollowupStageId;
+  const note = task.note.trim().replace(/\s+/g, " ");
+  const priority =
+    task.priority === "high" ? "high" : task.priority === "low" ? "low" : "normal";
+  return {
+    id: task.id,
+    note: note.length > 72 ? `${note.slice(0, 71)}…` : note,
+    stage,
+    stageLabel: followupStageLabel(stage),
+    dueAt: dueDay || null,
+    dueLabel: followupDueLabel(task.dueAt, today, overdue),
+    priority,
+    overdue,
+    high: priority === "high",
+    openCount,
+  };
+}
+
+function rankOpenFollowupsForPhone(
   tasks: FollowupChipSource[],
   phone: string,
-  today = new Date().toISOString().slice(0, 10),
-): PhoneFollowupChip | null {
-  if (normalizeCrmPhone(phone).length !== 10) return null;
+  today: string,
+): FollowupChipSource[] {
+  if (normalizeCrmPhone(phone).length !== 10) return [];
   const open = tasks.filter(
     (task) => task.status === "open" && phonesMatchLast10(task.phone, phone),
   );
-  if (!open.length) return null;
-  const ranked = [...open].sort((a, b) => {
+  return [...open].sort((a, b) => {
     const aDue = a.dueAt?.slice(0, 10) || "";
     const bDue = b.dueAt?.slice(0, 10) || "";
     const aOver = Boolean(aDue && aDue < today);
@@ -114,25 +137,29 @@ export function openFollowupChipForPhone(
     if (aDue !== bDue) return aDue ? -1 : 1;
     return b.createdAt.localeCompare(a.createdAt);
   });
-  const top = ranked[0]!;
-  const dueDay = top.dueAt?.slice(0, 10) || "";
-  const overdue = Boolean(dueDay && dueDay < today);
-  const stage = normalizeFollowupStage(top.stage) as FollowupStageId;
-  const note = top.note.trim().replace(/\s+/g, " ");
-  const priority =
-    top.priority === "high" ? "high" : top.priority === "low" ? "low" : "normal";
-  return {
-    id: top.id,
-    note: note.length > 72 ? `${note.slice(0, 71)}…` : note,
-    stage,
-    stageLabel: followupStageLabel(stage),
-    dueAt: dueDay || null,
-    dueLabel: followupDueLabel(top.dueAt, today, overdue),
-    priority,
-    overdue,
-    high: priority === "high",
-    openCount: open.length,
-  };
+}
+
+/** Seguimientos abiertos del celular, urgentes primero (tope opcional). */
+export function openFollowupChipsForPhone(
+  tasks: FollowupChipSource[],
+  phone: string,
+  today = new Date().toISOString().slice(0, 10),
+  limit = 8,
+): PhoneFollowupChip[] {
+  const ranked = rankOpenFollowupsForPhone(tasks, phone, today);
+  if (!ranked.length) return [];
+  const openCount = ranked.length;
+  const max = Math.max(1, limit);
+  return ranked.slice(0, max).map((task) => chipFromFollowupTask(task, openCount, today));
+}
+
+/** Seguimiento abierto más urgente del celular (vencido → alta → fecha). */
+export function openFollowupChipForPhone(
+  tasks: FollowupChipSource[],
+  phone: string,
+  today = new Date().toISOString().slice(0, 10),
+): PhoneFollowupChip | null {
+  return openFollowupChipsForPhone(tasks, phone, today, 1)[0] ?? null;
 }
 
 /** Índice teléfono (10 dígitos) → chip del seguimiento abierto más urgente. */

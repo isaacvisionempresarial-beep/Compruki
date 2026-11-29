@@ -57,6 +57,7 @@ const empty: InboxActionState = {
   activeOrders: [],
   activeOrderExtra: 0,
   activeFollowup: null,
+  activeFollowups: [],
   crmById: {},
 };
 
@@ -67,6 +68,7 @@ type InboxBundle = {
   activeOrders: PhoneOrderChip[];
   activeOrderExtra: number;
   activeFollowup: PhoneFollowupChip | null;
+  activeFollowups: PhoneFollowupChip[];
   crmById: Record<string, PhoneFollowupChip>;
   ordersForId: string | null;
 };
@@ -81,6 +83,7 @@ function bundleFromAction(prev: InboxBundle, state: InboxActionState, mode: "alw
     activeOrders: useThread ? state.activeOrders : prev.activeOrders,
     activeOrderExtra: useThread ? state.activeOrderExtra : prev.activeOrderExtra,
     activeFollowup: useThread ? state.activeFollowup : prev.activeFollowup,
+    activeFollowups: useThread ? state.activeFollowups : prev.activeFollowups,
     crmById: useList ? state.crmById : prev.crmById,
     ordersForId: useThread ? state.activeId : prev.ordersForId,
   };
@@ -92,6 +95,7 @@ function contextAfterSwitch(prev: InboxBundle, conversationId: string) {
       activeOrders: prev.activeOrders,
       activeOrderExtra: prev.activeOrderExtra,
       activeFollowup: prev.activeFollowup,
+      activeFollowups: prev.activeFollowups,
       ordersForId: prev.ordersForId,
     };
   }
@@ -99,6 +103,7 @@ function contextAfterSwitch(prev: InboxBundle, conversationId: string) {
     activeOrders: [] as PhoneOrderChip[],
     activeOrderExtra: 0,
     activeFollowup: null as PhoneFollowupChip | null,
+    activeFollowups: [] as PhoneFollowupChip[],
     ordersForId: null as string | null,
   };
 }
@@ -131,6 +136,7 @@ export function InboxScreen({
   initialActiveOrders = [],
   initialActiveOrderExtra = 0,
   initialActiveFollowup = null,
+  initialActiveFollowups = [],
   initialCrmById = {},
   assignees,
   templates = [],
@@ -146,6 +152,7 @@ export function InboxScreen({
   initialActiveOrders?: PhoneOrderChip[];
   initialActiveOrderExtra?: number;
   initialActiveFollowup?: PhoneFollowupChip | null;
+  initialActiveFollowups?: PhoneFollowupChip[];
   initialCrmById?: Record<string, PhoneFollowupChip>;
   assignees: InboxAssignee[];
   templates?: InboxTemplateOption[];
@@ -254,9 +261,18 @@ export function InboxScreen({
     activeOrders: initialActiveOrders,
     activeOrderExtra: initialActiveOrderExtra,
     activeFollowup: initialActiveFollowup,
+    activeFollowups:
+      initialActiveFollowups.length > 0
+        ? initialActiveFollowups
+        : initialActiveFollowup
+          ? [initialActiveFollowup]
+          : [],
     crmById: initialCrmById,
     ordersForId: initialActiveId,
   });
+  const [crmFocusId, setCrmFocusId] = useState<string | null>(
+    initialActiveFollowup?.id ?? initialActiveFollowups[0]?.id ?? null,
+  );
 
   useEffect(() => {
     if (!selectState.activeId && !selectState.conversations.length) return;
@@ -338,6 +354,19 @@ export function InboxScreen({
           : keepLocal
             ? prev.activeFollowup
             : initialActiveFollowup,
+        activeFollowups: useServerThread
+          ? initialActiveFollowups.length > 0
+            ? initialActiveFollowups
+            : initialActiveFollowup
+              ? [initialActiveFollowup]
+              : []
+          : keepLocal
+            ? prev.activeFollowups
+            : initialActiveFollowups.length > 0
+              ? initialActiveFollowups
+              : initialActiveFollowup
+                ? [initialActiveFollowup]
+                : [],
         crmById: initialCrmById,
         ordersForId: useServerThread ? initialActiveId : keepLocal ? prev.ordersForId : initialActiveId,
       };
@@ -349,6 +378,7 @@ export function InboxScreen({
     initialActiveOrders,
     initialActiveOrderExtra,
     initialActiveFollowup,
+    initialActiveFollowups,
     initialCrmById,
   ]);
 
@@ -696,7 +726,30 @@ export function InboxScreen({
   const contextReady = Boolean(active && bundle.ordersForId === active.id);
   const shownOrders = contextReady ? bundle.activeOrders : [];
   const extraOrders = contextReady ? bundle.activeOrderExtra : 0;
-  const activeFollowup = contextReady ? bundle.activeFollowup : null;
+  const openFollowups = contextReady ? bundle.activeFollowups : [];
+  const activeFollowup = useMemo(() => {
+    if (!contextReady || openFollowups.length === 0) return null;
+    return openFollowups.find((item) => item.id === crmFocusId) ?? openFollowups[0] ?? null;
+  }, [contextReady, openFollowups, crmFocusId]);
+
+  useEffect(() => {
+    if (!contextReady) return;
+    if (openFollowups.length === 0) {
+      if (crmFocusId) setCrmFocusId(null);
+      return;
+    }
+    if (!openFollowups.some((item) => item.id === crmFocusId)) {
+      setCrmFocusId(openFollowups[0]?.id ?? null);
+    }
+  }, [contextReady, openFollowups, crmFocusId]);
+
+  function cycleCrmFollowup() {
+    if (openFollowups.length < 2) return;
+    const currentIndex = openFollowups.findIndex((item) => item.id === activeFollowup?.id);
+    const next =
+      openFollowups[(currentIndex < 0 ? 0 : currentIndex + 1) % openFollowups.length] ?? null;
+    if (next) setCrmFocusId(next.id);
+  }
 
   useEffect(() => {
     const firstName =
@@ -1570,10 +1623,21 @@ export function InboxScreen({
                         title={activeFollowup.note || "Ver en Clientes"}
                       >
                         {activeFollowup.note || "Sin nota"}
-                        {activeFollowup.openCount > 1 ? (
-                          <span className="text-muted"> · +{activeFollowup.openCount - 1}</span>
-                        ) : null}
                       </Link>
+                      {openFollowups.length > 1 ? (
+                        <button
+                          type="button"
+                          className={btn}
+                          title="Ver el siguiente seguimiento abierto de este celular"
+                          onClick={cycleCrmFollowup}
+                        >
+                          {Math.max(
+                            1,
+                            openFollowups.findIndex((item) => item.id === activeFollowup.id) + 1,
+                          )}
+                          /{openFollowups.length}
+                        </button>
+                      ) : null}
                       <form action={resolveFollowAction} className="flex shrink-0 items-center gap-1">
                         <input type="hidden" name="conversationId" value={active?.id || ""} />
                         <input type="hidden" name="followupId" value={activeFollowup.id} />

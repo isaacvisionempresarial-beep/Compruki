@@ -23,7 +23,7 @@ import {
 import {
   indexOpenFollowupChipsByPhone,
   normalizeCrmPhone,
-  openFollowupChipForPhone,
+  openFollowupChipsForPhone,
   recentOrdersForPhone,
   type PhoneFollowupChip,
   type PhoneOrderChip,
@@ -66,6 +66,8 @@ export type InboxActionState = {
   activeOrders: PhoneOrderChip[];
   activeOrderExtra: number;
   activeFollowup: PhoneFollowupChip | null;
+  /** Abiertos del celular activo (urgentes primero) para ciclar en la franja. */
+  activeFollowups: PhoneFollowupChip[];
   /** Seguimiento CRM abierto por id de conversación (triage en lista). */
   crmById: Record<string, PhoneFollowupChip>;
 };
@@ -81,23 +83,29 @@ function emptyInboxAction(error: string): InboxActionState {
     activeOrders: [],
     activeOrderExtra: 0,
     activeFollowup: null,
+    activeFollowups: [],
     crmById: {},
   };
 }
 
 async function contextForActivePhone(
   phone: string,
-  followups: Parameters<typeof openFollowupChipForPhone>[0],
+  followups: Parameters<typeof openFollowupChipsForPhone>[0],
 ) {
   if (normalizeCrmPhone(phone).length !== 10) {
-    return { shown: [] as PhoneOrderChip[], extra: 0, followup: null as PhoneFollowupChip | null };
+    return {
+      shown: [] as PhoneOrderChip[],
+      extra: 0,
+      followups: [] as PhoneFollowupChip[],
+    };
   }
   const orders = await listOrders();
   const phoneOrders = recentOrdersForPhone(orders, phone);
+  const chips = openFollowupChipsForPhone(followups, phone);
   return {
     shown: phoneOrders.shown,
     extra: phoneOrders.extra,
-    followup: openFollowupChipForPhone(followups, phone),
+    followups: chips,
   };
 }
 
@@ -131,7 +139,7 @@ async function pack(tenantId: string, activeId: string | null): Promise<Omit<Inb
       : Promise.resolve({
           shown: [] as PhoneOrderChip[],
           extra: 0,
-          followup: null as PhoneFollowupChip | null,
+          followups: [] as PhoneFollowupChip[],
         }),
   ]);
   if (selected) await markConversationRead(tenantId, selected).catch(() => undefined);
@@ -146,7 +154,8 @@ async function pack(tenantId: string, activeId: string | null): Promise<Omit<Inb
     messages,
     activeOrders: phoneContext.shown,
     activeOrderExtra: phoneContext.extra,
-    activeFollowup: phoneContext.followup,
+    activeFollowup: phoneContext.followups[0] ?? null,
+    activeFollowups: phoneContext.followups,
     crmById,
     draft: null,
   };
@@ -173,6 +182,7 @@ export async function loadInboxPanelData(opts?: {
       activeOrders: [] as PhoneOrderChip[],
       activeOrderExtra: 0,
       activeFollowup: null as PhoneFollowupChip | null,
+      activeFollowups: [] as PhoneFollowupChip[],
       crmById: {} as Record<string, PhoneFollowupChip>,
     };
   }
@@ -192,6 +202,7 @@ export async function loadInboxPanelData(opts?: {
       activeOrders: [],
       activeOrderExtra: 0,
       activeFollowup: null,
+      activeFollowups: [],
       crmById: {},
     };
   }
@@ -304,6 +315,7 @@ export async function signalInboxTypingAction(
     activeOrders: [],
     activeOrderExtra: 0,
     activeFollowup: null,
+    activeFollowups: [],
     crmById: {},
   };
 }

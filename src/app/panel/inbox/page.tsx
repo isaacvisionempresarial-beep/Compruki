@@ -46,6 +46,7 @@ export default async function InboxPage({
       initialActiveOrders={data.activeOrders}
       initialActiveOrderExtra={data.activeOrderExtra}
       initialActiveFollowup={data.activeFollowup}
+      initialActiveFollowups={data.activeFollowups}
       initialCrmById={data.crmById}
       assignees={data.assignees}
       templates={data.templates}
