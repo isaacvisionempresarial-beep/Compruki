@@ -53,6 +53,14 @@ export function nextFollowupStages(stage: FollowupStageId): FollowupStageId[] {
   return [...options];
 }
 
+/** Siguiente etapa hacia adelante en el pipeline; null en la última. */
+export function forwardFollowupStage(stage: FollowupStageId): FollowupStageId | null {
+  const order = FOLLOWUP_OPEN_STAGES.map((item) => item.id);
+  const index = order.indexOf(stage);
+  if (index < 0) return "contactar";
+  return order[index + 1] ?? null;
+}
+
 export function groupFollowupsByStage<T extends { stage: FollowupStageId }>(tasks: T[]) {
   const buckets = Object.fromEntries(FOLLOWUP_OPEN_STAGES.map((stage) => [stage.id, [] as T[]])) as Record<
     FollowupStageId,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  forwardFollowupStage,
   groupFollowupsByStage,
   normalizeFollowupStage,
   nextFollowupStages,
@@ -16,6 +17,14 @@ describe("normalizeFollowupStage", () => {
 describe("nextFollowupStages", () => {
   it("ofrece avances desde nuevo", () => {
     expect(nextFollowupStages("nuevo")).toEqual(["contactar", "espera", "negociacion"]);
+  });
+});
+
+describe("forwardFollowupStage", () => {
+  it("avanza y se detiene en postventa", () => {
+    expect(forwardFollowupStage("nuevo")).toBe("contactar");
+    expect(forwardFollowupStage("pedido")).toBe("postventa");
+    expect(forwardFollowupStage("postventa")).toBeNull();
   });
 });
 

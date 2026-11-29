@@ -6,6 +6,7 @@ import { startTransition, useActionState, useEffect, useMemo, useRef, useState }
 import {
   FOLLOWUP_OPEN_STAGES,
   followupStageLabel,
+  forwardFollowupStage,
   type FollowupStageId,
 } from "@/lib/crm-pipeline";
 import { usePanelQuery } from "@/components/panel/panel-shell";
@@ -780,6 +781,19 @@ export function InboxScreen({
     });
   }
 
+  function advanceActiveCrmStage(stage?: FollowupStageId | null) {
+    if (!active?.id || !activeFollowup || movingCrmStage) return;
+    const next = stage ?? forwardFollowupStage(activeFollowup.stage);
+    if (!next) return;
+    const fd = new FormData();
+    fd.set("conversationId", active.id);
+    fd.set("followupId", activeFollowup.id);
+    fd.set("stage", next);
+    startTransition(() => {
+      crmStageAction(fd);
+    });
+  }
+
   crmResolveAdvanceRef.current = (state) => {
     if (!state.ok) return;
     if (state.activeFollowups.length > 0) {
@@ -1124,6 +1138,11 @@ export function InboxScreen({
         else createCrmTomorrow();
         return;
       }
+      if (key === "s" && activeFollowup && active?.id) {
+        event.preventDefault();
+        advanceActiveCrmStage();
+        return;
+      }
       if ((key === "h" || key === "d" || key === "m" || key === "t") && activeFollowup && active?.id) {
         event.preventDefault();
         if (key === "h" || key === "d") {
@@ -1174,9 +1193,11 @@ export function InboxScreen({
     activeFollowup,
     resolvingFollow,
     savingCrmMeta,
+    movingCrmStage,
     following,
     resolveFollowAction,
     crmMetaAction,
+    crmStageAction,
     followAction,
     messages,
   ]);
@@ -1846,7 +1867,7 @@ export function InboxScreen({
                         <span className="shrink-0 text-[10px] font-bold tracking-wide text-muted uppercase">
                           Seguimiento
                         </span>
-                        <form action={crmStageAction} className="shrink-0">
+                        <form action={crmStageAction} className="flex shrink-0 items-center gap-1">
                           <input type="hidden" name="conversationId" value={active?.id || ""} />
                           <input type="hidden" name="followupId" value={activeFollowup.id} />
                           <select
@@ -1865,6 +1886,21 @@ export function InboxScreen({
                               </option>
                             ))}
                           </select>
+                          {(() => {
+                            const nextStage = forwardFollowupStage(activeFollowup.stage);
+                            if (!nextStage) return null;
+                            return (
+                              <button
+                                type="button"
+                                className={btn}
+                                title={`Avanzar a ${followupStageLabel(nextStage)} (tecla S)`}
+                                disabled={movingCrmStage}
+                                onClick={() => advanceActiveCrmStage(nextStage)}
+                              >
+                                → {followupStageLabel(nextStage)}
+                              </button>
+                            );
+                          })()}
                         </form>
                         <form action={crmMetaAction} className="flex min-w-0 flex-wrap items-center gap-1">
                           <input type="hidden" name="conversationId" value={active?.id || ""} />
@@ -2424,6 +2460,21 @@ export function InboxScreen({
                           >
                             {resolvingFollow ? "…" : "Hecho"}
                           </button>
+                          {(() => {
+                            const nextStage = forwardFollowupStage(activeFollowup.stage);
+                            if (!nextStage) return null;
+                            return (
+                              <button
+                                type="button"
+                                className={btn}
+                                title={`Avanzar a ${followupStageLabel(nextStage)} (tecla S)`}
+                                disabled={movingCrmStage}
+                                onClick={() => advanceActiveCrmStage(nextStage)}
+                              >
+                                {movingCrmStage ? "…" : `→ ${followupStageLabel(nextStage)}`}
+                              </button>
+                            );
+                          })()}
                           <button
                             type="button"
                             className={btn}
