@@ -8,7 +8,7 @@ import {
   unsubscribePanelPush,
 } from "@/lib/panel-push";
 
-type Status = "loading" | "unsupported" | "off" | "on" | "busy" | "error";
+type Status = "loading" | "unsupported" | "off" | "on" | "busy";
 
 /** Activa/desactiva Web Push para el miembro del panel (este dispositivo). */
 export function PanelPushEnable({ compact = false }: { compact?: boolean }) {
@@ -21,10 +21,15 @@ export function PanelPushEnable({ compact = false }: { compact?: boolean }) {
       return;
     }
     let cancelled = false;
-    void panelPushIsSubscribed().then((on) => {
-      if (cancelled) return;
-      setStatus(on ? "on" : "off");
-    });
+    void panelPushIsSubscribed()
+      .then((on) => {
+        if (cancelled) return;
+        setStatus(on ? "on" : "off");
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setStatus("off");
+      });
     return () => {
       cancelled = true;
     };
@@ -51,23 +56,34 @@ export function PanelPushEnable({ compact = false }: { compact?: boolean }) {
   }
 
   if (status === "unsupported") {
-    if (compact) return null;
+    if (compact) {
+      return (
+        <a
+          href="/panel/ajustes#avisos"
+          className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-2.5 text-sm font-semibold text-muted hover:bg-subtle"
+          title="Este navegador no admite push. Abre Configuración para ver el detalle."
+        >
+          Avisos
+        </a>
+      );
+    }
     return (
       <p className="text-sm text-muted">
-        Este navegador no admite avisos push. Prueba Chrome o Edge en escritorio, o añade la app a la pantalla de inicio en el móvil.
+        Este navegador no admite avisos push. Prueba Chrome o Edge en escritorio, o añade la app a la
+        pantalla de inicio en el móvil.
       </p>
     );
   }
 
   const label =
     status === "loading" || status === "busy"
-      ? "…"
+      ? "Avisos…"
       : status === "on"
         ? compact
-          ? "Push on"
+          ? "Avisos on"
           : "Desactivar avisos push"
         : compact
-          ? "Push"
+          ? "Avisos"
           : "Activar avisos push";
 
   return (
@@ -84,7 +100,9 @@ export function PanelPushEnable({ compact = false }: { compact?: boolean }) {
         }
         className={
           compact
-            ? "inline-flex h-9 items-center rounded-[10px] px-2 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-50"
+            ? status === "on"
+              ? "inline-flex h-9 items-center rounded-[10px] border border-accent bg-card px-2.5 text-sm font-semibold text-accent-strong hover:bg-subtle disabled:opacity-50"
+              : "inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-2.5 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-50"
             : "inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-50"
         }
       >

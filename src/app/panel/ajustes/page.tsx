@@ -91,7 +91,23 @@ export default async function SettingsPage() {
         Datos de tu cuenta y de la tienda activa. Dropi no está conectado.
       </p>
 
-      <section className="elevate-1 mt-5 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="cuenta">
+      <section
+        id="avisos"
+        className="elevate-1 mt-5 scroll-mt-24 rounded-[14px] border border-accent/40 bg-card px-4 py-3"
+        aria-labelledby="avisos-push"
+      >
+        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Dispositivo</p>
+        <h2 id="avisos-push" className="mt-0.5 text-sm font-semibold">Avisos push</h2>
+        <p className="mt-1 text-sm text-muted">
+          Recibe WhatsApp entrante, pedidos nuevos e incidencias aunque el panel esté cerrado. Solo el equipo con sesión
+          en el panel; cada persona activa su propio dispositivo.
+        </p>
+        <div className="mt-3">
+          <PanelPushEnable />
+        </div>
+      </section>
+
+      <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="cuenta">
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Sesión</p>
         <h2 id="cuenta" className="mt-0.5 text-sm font-semibold">Cuenta</h2>
         <dl className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -119,18 +135,6 @@ export default async function SettingsPage() {
       </section>
 
       <StoreIdentityForm identity={identity} canEdit={hasPermission(access, "store_settings")} />
-
-      <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="avisos-push">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Dispositivo</p>
-        <h2 id="avisos-push" className="mt-0.5 text-sm font-semibold">Avisos push</h2>
-        <p className="mt-1 text-sm text-muted">
-          Recibe WhatsApp entrante, pedidos nuevos e incidencias aunque el panel esté cerrado. Solo el equipo con sesión
-          en el panel; cada persona activa su propio dispositivo.
-        </p>
-        <div className="mt-3">
-          <PanelPushEnable />
-        </div>
-      </section>
 
       <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="alcance">
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Permisos</p>

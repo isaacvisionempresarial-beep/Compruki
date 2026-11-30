@@ -302,6 +302,7 @@ export function PanelShell({
                 <span className="hidden text-[10px] font-bold tracking-[0.08em] text-muted uppercase min-[1200px]:inline">
                   Vista
                 </span>
+                <PanelPushEnable compact />
                 <PanelMenuLink
                   href="/ingresar?modo=nueva-clave"
                   className="inline-flex h-9 items-center rounded-[10px] px-2 text-sm font-semibold text-accent-strong hover:bg-subtle"
@@ -311,7 +312,6 @@ export function PanelShell({
               </nav>
               <nav aria-label="Herramientas" className="flex shrink-0 flex-wrap items-center gap-1">
                 <span className="sr-only">Herramientas</span>
-                <PanelPushEnable compact />
                 <form action={signOut} className="contents">
                   <button
                     type="submit"
