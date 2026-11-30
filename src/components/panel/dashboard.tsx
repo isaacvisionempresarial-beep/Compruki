@@ -1,34 +1,38 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
+import { DashboardAgentHomePanel } from "@/components/panel/dashboard-agent-home-panel";
+import { DashboardAgentPendingPanel } from "@/components/panel/dashboard-agent-pending-panel";
 import { DashboardAttentionSection } from "@/components/panel/dashboard-attention";
+import { DashboardEntradasPanel } from "@/components/panel/dashboard-entradas-panel";
+import { DashboardHeader } from "@/components/panel/dashboard-header";
+import { DashboardOpsPanel } from "@/components/panel/dashboard-ops-panel";
 import { DashboardProductSection, productSearchHaystack } from "@/components/panel/dashboard-products";
-import { CloseBasisControl, PeriodControl } from "@/components/panel/period-control";
+import {
+  type AgentHomeBriefView,
+  type AgentPendingSummary,
+  buildOpsCards,
+} from "@/components/panel/dashboard-shared";
+import { DashboardStorePanel } from "@/components/panel/dashboard-store-panel";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import { type Period } from "@/lib/demo-data";
-import { cx } from "@/lib/cx";
-import { formatCop } from "@/lib/format";
 import {
   accountHoldNote,
   attentionCostAside,
   attentionQueueIsOwnerMoney,
   attentionQueues,
   awaitsDropiNumber,
-  closePhrase,
-  needsClosedDropiNumber,
-  needsIncidenceDropiNumber,
-  orderFocusHref,
   costDrift,
   costDriftNote,
-  ordersInSpan,
-  priceDrift,
-  orderPriceStayNote,
-  resultsByProduct,
+  needsClosedDropiNumber,
+  needsIncidenceDropiNumber,
   orderCostCopyNote,
+  orderPriceStayNote,
+  ordersInSpan,
   periodCostShiftNote,
+  priceDrift,
+  resultsByProduct,
   summarizeStoreOrders,
-  syncSectionHref,
   widerPeriodWithResults,
   type CloseBasis,
   type CostGuide,
@@ -38,27 +42,7 @@ import {
 } from "@/lib/store-order";
 import type { OpsSnapshot } from "@/server/ops-snapshot";
 
-export type AgentPendingSummary = {
-  total: number;
-  pedidos: number;
-  borradores: number;
-  preguntas: number;
-  seguimientos: number;
-  preview: Array<{
-    id: string;
-    kind: "pedido" | "borrador" | "pregunta" | "seguimiento";
-    label: string;
-    detail: string;
-    href: string;
-  }>;
-};
-
-export type AgentHomeBriefView = {
-  openaiConnected: boolean;
-  periodLabel: string;
-  monthRuns: number;
-  monthCostEstimateCop: number;
-};
+export type { AgentPendingSummary, AgentHomeBriefView };
 
 export function Dashboard({
   storeOrders,
@@ -166,462 +150,46 @@ export function Dashboard({
     { label: "Cobrados", ...storeSummary.collected, hint: "Marcados cobrados. No es utilidad." },
   ];
 
-  const crmHref = (filter: "all" | "overdue" | "today" | "high" | "mine", inboxFilter: string) =>
-    canOpenInbox
-      ? `/panel/inbox?f=${inboxFilter}`
-      : filter === "all"
-        ? "/panel/clientes"
-        : `/panel/clientes?f=${filter}`;
-
-  const opsCards = ops
-    ? [
-        ...(canOpenInbox
-          ? [
-              {
-                label: "WA sin leer",
-                value: ops.unread,
-                href: "/panel/inbox?f=unread",
-                tone: ops.unread > 0 ? "warn" : "ok",
-              },
-              {
-                label: "Chats libres",
-                value: ops.freeChats,
-                href: "/panel/inbox?f=unassigned",
-                tone: ops.freeChats > 0 ? "warn" : "ok",
-              },
-              {
-                label: "Por responder",
-                value: ops.awaitingReply,
-                href: "/panel/inbox?f=awaiting",
-                tone: ops.awaitingReply > 0 ? "warn" : "ok",
-              },
-              {
-                label: "Ventana <2h",
-                value: ops.urgentWindow,
-                href: "/panel/inbox?f=urgent",
-                tone: ops.urgentWindow > 0 ? "danger" : "ok",
-              },
-              {
-                label: "Necesita plantilla",
-                value: ops.needsTemplate,
-                href: "/panel/inbox?f=template",
-                tone: ops.needsTemplate > 0 ? "warn" : "ok",
-              },
-              {
-                label: "Cola bot",
-                value: ops.botQueue,
-                href: "/panel/inbox?f=bot",
-                tone: ops.botQueue > 0 ? "warn" : "ok",
-              },
-            ]
-          : []),
-        {
-          label: "CRM abiertos",
-          value: ops.openFollowups,
-          href: crmHref("all", "crm"),
-          tone: "ok",
-        },
-        {
-          label: "CRM vencidos",
-          value: ops.overdueFollowups,
-          href: crmHref("overdue", "overdue"),
-          tone: ops.overdueFollowups > 0 ? "danger" : "ok",
-        },
-        {
-          label: "CRM hoy",
-          value: ops.todayFollowups,
-          href: crmHref("today", "crmtoday"),
-          tone: ops.todayFollowups > 0 ? "warn" : "ok",
-        },
-        {
-          label: "CRM alta",
-          value: ops.highFollowups,
-          href: crmHref("high", "crmhigh"),
-          tone: ops.highFollowups > 0 ? "warn" : "ok",
-        },
-        {
-          label: "Míos CRM",
-          value: ops.myFollowups,
-          href: crmHref("mine", "crmmine"),
-          tone: "ok",
-        },
-      ]
-    : [];
+  const opsCards = ops ? buildOpsCards(ops, canOpenInbox) : [];
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
-      <header className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-3 sm:px-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0">
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Panel</p>
-            <h1 className="mt-0.5 text-xl leading-6 font-extrabold tracking-tight sm:text-[22px]">Hola {greetingName}</h1>
-            <p className="mt-0.5 text-sm text-muted">
-              Atiende la cola, revisa cifras y cuentas de la tienda.
-              {canManageOrderMoney ? "" : " Flete, costo y cobro los guarda el propietario."}
-            </p>
-          </div>
-          <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto pb-0.5">
-            <nav aria-label="Accesos" className="flex shrink-0 items-center gap-2">
-              <Link
-                href="/panel/pedidos#por-atender"
-                className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3.5 text-sm font-semibold whitespace-nowrap text-on-dark hover:bg-primary-soft"
-              >
-                Atender
-                {orderWork.yours > 0 ? (
-                  <span className="ml-2 rounded-[8px] bg-on-dark/15 px-1.5 py-0.5 text-xs font-bold tabular-nums">{orderWork.yours}</span>
-                ) : null}
-              </Link>
-              {canOpenInbox ? (
-                <Link
-                  href="/panel/inbox"
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-                >
-                  Inbox
-                  {ops && ops.unread > 0 ? (
-                    <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">
-                      {ops.unread}
-                    </span>
-                  ) : null}
-                </Link>
-              ) : null}
-              <Link
-                href="/panel/clientes"
-                className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-              >
-                CRM
-                {ops && ops.overdueFollowups > 0 ? (
-                  <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">
-                    {ops.overdueFollowups}
-                  </span>
-                ) : agentPendingSummary && agentPendingSummary.seguimientos > 0 ? (
-                  <span className="ml-2 rounded-[8px] bg-accent-tint px-1.5 py-0.5 text-xs font-bold text-accent-strong tabular-nums">
-                    {agentPendingSummary.seguimientos}
-                  </span>
-                ) : null}
-              </Link>
-              <Link
-                href="/panel/catalogo"
-                className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-              >
-                Catálogo
-              </Link>
-              {agentPendingCount > 0 ? (
-                <Link
-                  href="/panel/agentes#pendientes-humanos"
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-                >
-                  Agentes
-                  <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">{agentPendingCount}</span>
-                </Link>
-              ) : null}
-              {syncWorkCount > 0 ? (
-                <Link
-                  href={syncSectionHref("sync-crear")}
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-                >
-                  Sync
-                  <span className="ml-2 rounded-[8px] bg-accent-tint px-1.5 py-0.5 text-xs font-bold text-accent-strong tabular-nums">{syncWorkCount}</span>
-                </Link>
-              ) : null}
-            </nav>
-          </div>
-        </div>
-      </header>
+      <DashboardHeader
+        greetingName={greetingName}
+        canManageOrderMoney={canManageOrderMoney}
+        orderWorkYours={orderWork.yours}
+        canOpenInbox={canOpenInbox}
+        ops={ops}
+        agentPendingSummary={agentPendingSummary}
+        agentPendingCount={agentPendingCount}
+        syncWorkCount={syncWorkCount}
+      />
 
-      {opsCards.length > 0 ? (
-        <section className="mt-3" aria-label="WhatsApp y CRM">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-            {opsCards.map((card) => (
-              <Link
-                key={card.label}
-                href={card.href}
-                className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5 hover:bg-subtle"
-              >
-                <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{card.label}</p>
-                <p
-                  className={cx(
-                    "mt-1 text-xl font-extrabold tabular-nums",
-                    card.tone === "danger"
-                      ? "text-danger"
-                      : card.tone === "warn"
-                        ? "text-warning"
-                        : "text-ink",
-                  )}
-                >
-                  {card.value}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
+      <DashboardOpsPanel cards={opsCards} />
+
+      {agentHome ? <DashboardAgentHomePanel agentHome={agentHome} /> : null}
+
+      {agentPendingSummary ? (
+        <DashboardAgentPendingPanel agentPendingSummary={agentPendingSummary} canApproveCatalog={canApproveCatalog} />
       ) : null}
 
-      {agentHome ? (
-        <section
-          className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2.5 sm:px-4"
-          aria-labelledby="uso-ia-home"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="min-w-0">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">IA</p>
-              <h2 id="uso-ia-home" className="text-sm font-semibold">
-                OpenAI {agentHome.openaiConnected ? "conectado" : "no conectado"}
-              </h2>
-              <p className="mt-0.5 text-xs text-muted">
-                {agentHome.periodLabel}: {agentHome.monthRuns} corrida{agentHome.monthRuns === 1 ? "" : "s"}
-                {" · "}
-                costo est. {formatCop(agentHome.monthCostEstimateCop)}. No es dinero cobrado. Dropi no está conectado.
-              </p>
-            </div>
-            <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-              <Link
-                href="/panel/agentes#corridas"
-                className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle"
-              >
-                Ver corridas
-              </Link>
-              <Link
-                href="/panel/agentes#presupuesto-ia"
-                className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle"
-              >
-                Presupuesto
-              </Link>
-            </nav>
-          </div>
-        </section>
-      ) : null}
+      <DashboardStorePanel
+        storePeriod={storePeriod}
+        basis={basis}
+        onPeriodChange={setStorePeriod}
+        onBasisChange={setBasis}
+        storeCards={storeCards}
+        storeSummary={storeSummary}
+        periodShift={periodShift}
+        canManageOrderMoney={canManageOrderMoney}
+      />
 
-      {agentPendingSummary && agentPendingSummary.total > 0 ? (
-        <section
-          className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2.5 sm:px-4"
-          aria-labelledby="pendientes-agentes-home"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="min-w-0">
-              <h2 id="pendientes-agentes-home" className="text-sm font-semibold">
-                Bandeja · {agentPendingSummary.total} pendiente{agentPendingSummary.total === 1 ? "" : "s"}
-              </h2>
-              <p className="mt-0.5 text-xs text-muted">
-                {agentPendingSummary.pedidos} pedido{agentPendingSummary.pedidos === 1 ? "" : "s"}
-                {" · "}
-                {agentPendingSummary.borradores} borrador{agentPendingSummary.borradores === 1 ? "" : "es"}
-                {" · "}
-                {agentPendingSummary.preguntas} pregunta{agentPendingSummary.preguntas === 1 ? "" : "s"}
-                {" · "}
-                {agentPendingSummary.seguimientos} seguimiento
-                {agentPendingSummary.seguimientos === 1 ? "" : "s"}
-                {canApproveCatalog ? "" : ". Aprobar lo guarda el propietario."}
-              </p>
-            </div>
-            <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-              <Link href="/panel/agentes#pendientes-humanos" className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle">
-                Abrir bandeja
-              </Link>
-              {agentPendingSummary.preguntas > 0 ? (
-                <Link
-                  href="/panel/catalogo?filtro=preguntas"
-                  className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle"
-                >
-                  Catálogo
-                </Link>
-              ) : null}
-              {agentPendingSummary.seguimientos > 0 ? (
-                <Link
-                  href="/panel/clientes"
-                  className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle"
-                >
-                  Clientes
-                </Link>
-              ) : null}
-            </nav>
-          </div>
-          <ul className="mt-2 space-y-1">
-            {agentPendingSummary.preview.map((item) => (
-              <li key={`${item.kind}-${item.id}`} className="truncate text-sm">
-                <span className="mr-2 rounded-[8px] border border-line px-1.5 py-0.5 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-                  {item.kind}
-                </span>
-                <Link href={item.href} className="font-semibold text-accent-strong">
-                  {item.label}
-                </Link>
-                <span className="text-muted"> · {item.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section className="mt-4" aria-labelledby="tienda-titulo">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda pública</p>
-            <h2 id="tienda-titulo" className="mt-0.5 text-base font-bold leading-6">Pedidos de la tienda</h2>
-            <p className="mt-0.5 max-w-2xl text-xs leading-5 text-muted">
-              {closePhrase(storePeriod, basis)}.
-              {basis === "movidos" ? " El total guardado es el del pedido, no lo cobrado ese día." : ""}
-            </p>
-          </div>
-        </div>
-        <div className="elevate-1 mt-2 grid gap-3 rounded-[14px] border border-line bg-card px-3 py-2.5 sm:grid-cols-2 sm:items-center sm:gap-x-5">
-          <div className="min-w-0">
-            <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Fecha</p>
-              <p className="text-[11px] leading-4 text-muted">Creados o movidos.</p>
-            </div>
-            <CloseBasisControl basis={basis} onChange={setBasis} name="base-tienda" wide />
-          </div>
-          <div className="min-w-0">
-            <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Período</p>
-              <p className="text-[11px] leading-4 text-muted">No recorta Por atender ni cobra.</p>
-            </div>
-            <PeriodControl
-              period={storePeriod}
-              onChange={setStorePeriod}
-              name="periodo-tienda"
-              legend="Período de los pedidos de la tienda"
-              wide
-            />
-          </div>
-        </div>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Totales</p>
-            <h3 className="mt-0.5 text-sm font-semibold">Totales guardados</h3>
-          </div>
-          <p className="text-xs text-muted">Suma del pedido. No es cobro en el sitio.</p>
-        </div>
-        <ul className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-          {storeCards.map((card) => (
-            <li key={card.label} className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2">
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{card.label}</p>
-                <p className="text-[11px] text-muted tabular-nums">
-                  {card.count} {card.count === 1 ? "pedido" : "pedidos"}
-                </p>
-              </div>
-              <p className="mt-1 text-lg leading-5 font-extrabold tracking-tight tabular-nums">{formatCop(card.amount)}</p>
-              <p className="mt-0.5 text-[11px] leading-4 text-muted">{card.hint}</p>
-              {card.numbers.length > 0 ? (
-                <ul className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-sm leading-5">
-                  {card.numbers.map((number) => (
-                    <li key={number}>
-                      <Link href={orderFocusHref(number)} className="font-semibold text-accent-strong">
-                        {number}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuenta</p>
-            <h3 className="mt-0.5 text-sm font-semibold">La cuenta</h3>
-          </div>
-          <p className="text-xs text-muted">Estimado ≠ utilidad ≠ cobro del sitio.</p>
-        </div>
-        <dl className="mt-2 grid gap-2 sm:grid-cols-3">
-          <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2">
-            <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Margen estimado</dt>
-            <dd className="mt-1 text-base font-extrabold tabular-nums">{formatCop(storeSummary.estimatedMargin.amount)}</dd>
-            <dd className="mt-0.5 text-[11px] leading-4 text-muted">
-              Confirmados
-              <OrderListPhrase numbers={storeSummary.estimatedMargin.numbers} lead=":" />
-            </dd>
-            {storeSummary.estimatedMargin.missingNumbers.length > 0 ? (
-              <dd className="mt-0.5 text-[11px] leading-4 text-muted">
-                Sin costo{canManageOrderMoney ? "" : " · propietario"}
-                <OrderListPhrase numbers={storeSummary.estimatedMargin.missingNumbers} lead=":" />
-              </dd>
-            ) : null}
-          </div>
-          <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2">
-            <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Utilidad realizada</dt>
-            <dd className="mt-1 text-base font-extrabold tabular-nums">{formatCop(storeSummary.realized.amount)}</dd>
-            <dd className="mt-0.5 text-[11px] leading-4 text-muted">
-              Entregados y cobrados
-              <OrderListPhrase numbers={storeSummary.realized.numbers} lead=":" />
-            </dd>
-            {storeSummary.realized.missingNumbers.length > 0 || storeSummary.returnFreight > 0 || storeSummary.collectionCost > 0 ? (
-              <dd className="mt-0.5 space-y-0.5 text-[11px] leading-4 text-muted">
-                {storeSummary.realized.missingNumbers.length > 0 ? (
-                  <span className="block">
-                    Cobrado sin costo{canManageOrderMoney ? "" : " · propietario"}
-                    <OrderListPhrase numbers={storeSummary.realized.missingNumbers} lead=":" />
-                  </span>
-                ) : null}
-                {storeSummary.returnFreight > 0 ? (
-                  <span className="block">
-                    Flete devolución {formatCop(storeSummary.returnFreight)}
-                    <OrderListPhrase numbers={storeSummary.returnFreightNumbers} lead="de" />
-                  </span>
-                ) : null}
-                {storeSummary.collectionCost > 0 ? (
-                  <span className="block">
-                    Recaudo real {formatCop(storeSummary.collectionCost)}
-                    <OrderListPhrase numbers={storeSummary.collectionCostNumbers} lead="de" />
-                  </span>
-                ) : null}
-              </dd>
-            ) : null}
-          </div>
-          <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2">
-            <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Devueltos</dt>
-            <dd className="mt-1 text-base font-extrabold tabular-nums">{formatCop(storeSummary.returned.amount)}</dd>
-            <dd className="mt-0.5 text-[11px] leading-4 text-muted">
-              No entra a la utilidad
-              <OrderListPhrase numbers={storeSummary.returned.numbers} lead=":" />
-            </dd>
-          </div>
-        </dl>
-        {periodShift ? <p className="mt-2 text-sm leading-5">{periodShift}</p> : null}
-      </section>
-
-      <section className="mt-4" aria-labelledby="entradas">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Entradas</p>
-            <h2 id="entradas" className="mt-0.5 text-base font-bold">Dónde se trabaja</h2>
-          </div>
-          <p className="text-xs text-muted">No cambian con el período.</p>
-        </div>
-        <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-          <li>
-            <Link href="/panel/pedidos#por-atender" className="elevate-1 block rounded-[12px] border border-line bg-card px-3 py-2.5 hover:bg-canvas">
-              <span className="flex items-baseline justify-between gap-2">
-                <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pedidos</span>
-                <span className="text-sm font-extrabold tabular-nums">{orderWork.yours}</span>
-              </span>
-              <span className="mt-1 block text-sm font-bold">Por atender</span>
-              <span className="mt-0.5 block text-[11px] leading-4 text-muted">
-                {canManageOrderMoney
-                  ? "Un pedido, un siguiente paso."
-                  : orderWork.ownerMoney > 0
-                    ? `${orderWork.ownerMoney} con flete/costo/recaudo lo guarda el propietario.`
-                    : "Estado, entrega, talla y aviso."}
-              </span>
-            </Link>
-          </li>
-          <li>
-            <Link href={syncSectionHref("sync-crear")} className="elevate-1 block rounded-[12px] border border-line bg-card px-3 py-2.5 hover:bg-canvas">
-              <span className="flex items-baseline justify-between gap-2">
-                <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Sincronización</span>
-                <span className="text-sm font-extrabold tabular-nums">{syncWorkCount}</span>
-              </span>
-              <span className="mt-1 block text-sm font-bold">Sin número Dropi</span>
-              <span className="mt-0.5 block text-[11px] leading-4 text-muted">
-                Anotar a mano. No se envía desde aquí.
-              </span>
-            </Link>
-          </li>
-        </ul>
-      </section>
+      <DashboardEntradasPanel
+        orderWorkYours={orderWork.yours}
+        orderWorkOwnerMoney={orderWork.ownerMoney}
+        syncWorkCount={syncWorkCount}
+        canManageOrderMoney={canManageOrderMoney}
+      />
 
       <DashboardProductSection
         productResults={productResults}
@@ -649,21 +217,3 @@ export function Dashboard({
     </div>
   );
 }
-
-function OrderListPhrase({ numbers, lead }: { numbers: string[]; lead: "de" | ":" }) {
-  if (numbers.length === 0) return null;
-  return (
-    <>
-      {lead === "de" ? " de " : ": "}
-      {numbers.map((number, index) => (
-        <span key={number}>
-          {index === 0 ? "" : index === numbers.length - 1 ? " y " : ", "}
-          <Link href={orderFocusHref(number)} className="font-semibold text-accent-strong">
-            {number}
-          </Link>
-        </span>
-      ))}
-    </>
-  );
-}
-
