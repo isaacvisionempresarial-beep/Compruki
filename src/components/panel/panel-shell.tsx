@@ -298,10 +298,7 @@ export function PanelShell({
                   <span className="block text-xs text-muted">{roleLabel}</span>
                 </span>
               </div>
-              <nav aria-label="Vista" className="flex shrink-0 flex-wrap items-center gap-1">
-                <span className="hidden text-[10px] font-bold tracking-[0.08em] text-muted uppercase min-[1200px]:inline">
-                  Vista
-                </span>
+              <nav aria-label="Cuenta" className="flex shrink-0 flex-wrap items-center gap-1">
                 <PanelPushEnable compact />
                 <PanelMenuLink
                   href="/ingresar?modo=nueva-clave"
