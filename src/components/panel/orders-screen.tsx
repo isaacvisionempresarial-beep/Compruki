@@ -1782,8 +1782,7 @@ function LinesForm({
         ...(typeof line.unitCommissions === "number" ? { unitCommissions: line.unitCommissions } : {}),
       }))
     : null;
-  const marginDraft =
-    draftLines && !sizeHold ? orderMargin({ ...order, lines: draftLines, total: preview }) : null;
+  const marginDraft = draftLines && !sizeHold ? orderMargin({ lines: draftLines }) : null;
   const currentMargin = orderMargin(order);
 
   return (
