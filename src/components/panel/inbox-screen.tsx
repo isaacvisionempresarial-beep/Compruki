@@ -10,29 +10,16 @@ import {
 } from "@/components/panel/inbox-screen-chrome";
 import { InboxThreadPanel } from "@/components/panel/inbox-thread";
 import { useInboxActions } from "@/components/panel/use-inbox-actions";
+import { useInboxArrival } from "@/components/panel/use-inbox-arrival";
 import { useInboxBundleSync } from "@/components/panel/use-inbox-bundle-sync";
+import { useInboxQueues } from "@/components/panel/use-inbox-queues";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
   normalizeCrmPhone,
   type PhoneFollowupChip,
   type PhoneOrderChip,
 } from "@/lib/crm-contacts";
-import {
-  claimInboxArrivalSignal,
-  isInboxArrivalChimeMuted,
-  unlockInboxArrivalChime,
-} from "@/lib/inbox-arrival-chime";
-import {
-  buildAwaitingQueue,
-  buildCrmNavQueues,
-  buildTemplateQueue,
-  buildUrgentQueue,
-  chipMatchesCrmFilter,
-  computeInboxFilterCounts,
-  filterVisibleConversations,
-  pickAdjacentInQueue,
-  pickNavQueue,
-} from "@/lib/inbox-queues";
+import { chipMatchesCrmFilter } from "@/lib/inbox-queues";
 import {
   inboxMediaLabel,
   INBOX_QUICK_REPLIES,
@@ -162,15 +149,7 @@ export function InboxScreen({
     initialActiveId ? "thread" : "list",
   );
   const [queueNotice, setQueueNotice] = useState<string | null>(null);
-  const [arrivalNotice, setArrivalNotice] = useState<{
-    id: string;
-    name: string;
-    preview: string;
-  } | null>(null);
-  const [notifyOffer, setNotifyOffer] = useState(false);
-  const [chimeMuted, setChimeMuted] = useState(false);
   const [brokenMediaIds, setBrokenMediaIds] = useState<Record<string, true>>({});
-  const prevUnreadRef = useRef<number | null>(null);
   const activeStampRef = useRef("");
   const prevActiveForStampRef = useRef<string | null>(null);
   const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
@@ -181,15 +160,6 @@ export function InboxScreen({
     if (!defaultTemplateKey) return;
     setTemplateKey((current) => current || defaultTemplateKey);
   }, [defaultTemplateKey]);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !("Notification" in window)) return;
-    setNotifyOffer(Notification.permission === "default");
-  }, []);
-
-  useEffect(() => {
-    setChimeMuted(isInboxArrivalChimeMuted());
-  }, []);
 
   useEffect(() => {
     const id = window.setInterval(() => setNowTick(Date.now()), 60_000);
@@ -325,115 +295,45 @@ export function InboxScreen({
     return (userId: string) => (userId ? map.get(userId) || "Asignado" : "Libre");
   }, [assignees]);
 
-  const unreadTotal = useMemo(
-    () => conversations.reduce((sum, item) => sum + (item.unreadCount > 0 ? item.unreadCount : 0), 0),
-    [conversations],
-  );
-
-  useEffect(() => {
-    unlockInboxArrivalChime();
-  }, []);
-
-  useEffect(() => {
-    const previous = prevUnreadRef.current;
-    prevUnreadRef.current = unreadTotal;
-    if (previous === null || unreadTotal <= previous) return;
-    // Incluye el chat abierto: si no, no suena cuando el cliente escribe en ese hilo.
-    const candidate = [...conversations]
-      .filter((item) => item.unreadCount > 0)
-      .sort((a, b) => (b.lastMessageAt || "").localeCompare(a.lastMessageAt || ""))[0];
-    if (!candidate) return;
-    const notice = {
-      id: candidate.id,
-      name: candidate.contactName || candidate.phone,
-      preview: candidate.lastMessagePreview || "Nuevo mensaje",
-    };
-    const key = `inbox:${candidate.id}:${candidate.lastMessageAt}:${unreadTotal}`;
-    if (!claimInboxArrivalSignal(key)) return;
-    setArrivalNotice(notice);
-    if (
-      typeof window !== "undefined" &&
-      "Notification" in window &&
-      Notification.permission === "granted" &&
-      document.visibilityState !== "visible"
-    ) {
-      try {
-        const desktop = new Notification(`Compruki · ${notice.name}`, {
-          body: notice.preview.slice(0, 120),
-          tag: `inbox-${notice.id}`,
-        });
-        desktop.onclick = () => {
-          window.focus();
-          desktop.close();
-          openFromNoticeRef.current(notice.id);
-        };
-      } catch {
-        // Algunos navegadores bloquean Notification sin gesto previo.
-      }
-    }
-  }, [unreadTotal, conversations, activeId]);
-
-  useEffect(() => {
-    if (!arrivalNotice) return;
-    const id = window.setTimeout(() => setArrivalNotice(null), 8_000);
-    return () => window.clearTimeout(id);
-  }, [arrivalNotice]);
-
   const crmById = bundle.crmById;
 
-  const filterCounts = useMemo(
-    () => computeInboxFilterCounts(conversations, actorUserId, crmById, filterBadges),
-    [conversations, actorUserId, crmById, filterBadges],
-  );
+  const {
+    unreadTotal,
+    filterCounts,
+    busyQueue,
+    crmQueue,
+    navIsCrm,
+    replyFilter,
+    navQueue,
+    nextReply,
+    prevReply,
+    replyQueueForUi,
+    visible,
+  } = useInboxQueues({
+    conversations,
+    actorUserId,
+    crmById,
+    filterBadges,
+    filter,
+    stageFilter,
+    query,
+    panelQuery,
+    nowTick,
+    activeId,
+  });
 
-  const busyQueue =
-    filterCounts.awaiting > 0 ||
-    unreadTotal > 0 ||
-    filterCounts.crm > 0 ||
-    filterCounts.overdue > 0;
-
-  const awaitingQueue = useMemo(() => buildAwaitingQueue(conversations), [conversations]);
-  const urgentQueue = useMemo(
-    () => buildUrgentQueue(awaitingQueue, nowTick),
-    [awaitingQueue, nowTick],
-  );
-  const templateQueue = useMemo(
-    () => buildTemplateQueue(awaitingQueue, nowTick),
-    [awaitingQueue, nowTick],
-  );
-  const { crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue } = useMemo(
-    () => buildCrmNavQueues(conversations, crmById, actorUserId),
-    [conversations, crmById, actorUserId],
-  );
-  const { navIsCrm, replyFilter, navQueue } = useMemo(
-    () =>
-      pickNavQueue(filter, {
-        awaitingQueue,
-        urgentQueue,
-        templateQueue,
-        crmQueue,
-        overdueQueue,
-        crmHighQueue,
-        crmMineQueue,
-        crmTodayQueue,
-      }),
-    [
-      filter,
-      awaitingQueue,
-      urgentQueue,
-      templateQueue,
-      crmQueue,
-      overdueQueue,
-      crmHighQueue,
-      crmMineQueue,
-      crmTodayQueue,
-    ],
-  );
-  const { next: nextReply, prev: prevReply } = useMemo(
-    () => pickAdjacentInQueue(navQueue, activeId),
-    [navQueue, activeId],
-  );
-  const replyQueueForUi = navQueue;
+  const {
+    arrivalNotice,
+    setArrivalNotice,
+    notifyOffer,
+    setNotifyOffer,
+    chimeMuted,
+    setChimeMuted,
+  } = useInboxArrival({
+    unreadTotal,
+    conversations,
+    openFromNoticeRef,
+  });
 
   function openConversation(conversationId: string, opts?: { claimIfFree?: boolean }) {
     const claim =
@@ -662,29 +562,6 @@ export function InboxScreen({
       window.clearInterval(id);
     };
   }, [router, busyQueue]);
-
-  useEffect(() => {
-    const base = "Inbox WhatsApp";
-    document.title = unreadTotal > 0 ? `(${unreadTotal}) ${base}` : base;
-    return () => {
-      document.title = base;
-    };
-  }, [unreadTotal]);
-
-  const visible = useMemo(
-    () =>
-      filterVisibleConversations({
-        conversations,
-        filter,
-        stageFilter,
-        actorUserId,
-        query,
-        panelQuery,
-        nowTick,
-        crmById,
-      }),
-    [conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById],
-  );
 
   const active = useMemo(
     () => conversations.find((item) => item.id === activeId) ?? null,
