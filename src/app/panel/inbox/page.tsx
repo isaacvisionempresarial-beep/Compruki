@@ -40,6 +40,7 @@ export default async function InboxPage({
     activeId: params.c ?? null,
     phone: params.phone ?? null,
     contactName: params.name ?? null,
+    filter: initialFilter,
   });
   return (
     <InboxScreen
@@ -59,6 +60,7 @@ export default async function InboxPage({
       bootError={data.bootError}
       businessPhoneLabel={data.businessPhoneLabel}
       initialFilter={initialFilter}
+      filterBadges={data.filterBadges}
     />
   );
 }

@@ -45,4 +45,9 @@ describe("inboxWindowBounds", () => {
     expect(inUrgentRange(fresh, now)).toBe(false);
     expect(needsTemplate(fresh, now)).toBe(false);
   });
+
+  it("expone bounds alineados con list/count de presión", () => {
+    const { windowClosedAt, urgentBefore } = inboxWindowBounds(now);
+    expect(Date.parse(urgentBefore) - Date.parse(windowClosedAt)).toBe(URGENT_LEFT_MS);
+  });
 });

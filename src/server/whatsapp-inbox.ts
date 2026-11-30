@@ -238,6 +238,81 @@ export async function countInboxOpsPressure(
   }
 }
 
+/** Chats con al menos 1 no leído (badge de filtro, no suma de mensajes). */
+export async function countInboxUnreadConversations(tenantId: string): Promise<number> {
+  try {
+    const supabase = createAdminSupabase();
+    const { count, error } = await supabase
+      .from("whatsapp_conversations")
+      .select("id", { count: "exact", head: true })
+      .eq("tenant_id", tenantId)
+      .gt("unread_count", 0);
+    if (error || typeof count !== "number") return 0;
+    return count;
+  } catch {
+    return 0;
+  }
+}
+
+export type InboxPressureFilter =
+  | "mine"
+  | "unassigned"
+  | "unread"
+  | "awaiting"
+  | "urgent"
+  | "template";
+
+/** Hidrata la lista Inbox para un filtro de presión WA (mismos predicados que los counts). */
+export async function listInboxConversationsForPressure(
+  tenantId: string,
+  filter: InboxPressureFilter,
+  actorUserId: string,
+  limit = 80,
+  now = Date.now(),
+): Promise<InboxConversation[]> {
+  const capped = Math.min(120, Math.max(1, limit));
+  const supabase = createAdminSupabase();
+  const selectCols =
+    "id, phone, contact_name, status, pipeline_stage, last_message_at, last_message_preview, last_direction, unread_count, assigned_to";
+  const base = () =>
+    supabase.from("whatsapp_conversations").select(selectCols).eq("tenant_id", tenantId);
+
+  const windowClosedAt = new Date(now - CUSTOMER_WINDOW_MS).toISOString();
+  const urgentBefore = new Date(now - (CUSTOMER_WINDOW_MS - URGENT_WINDOW_LEFT_MS)).toISOString();
+
+  let query = base();
+  if (filter === "mine") {
+    if (!actorUserId) return [];
+    query = query.eq("assigned_to", actorUserId).neq("status", "closed");
+  } else if (filter === "unassigned") {
+    query = query.neq("status", "closed").or("assigned_to.is.null,assigned_to.eq.");
+  } else if (filter === "unread") {
+    query = query.gt("unread_count", 0);
+  } else if (filter === "awaiting") {
+    query = query.eq("last_direction", "inbound").neq("status", "closed");
+  } else if (filter === "urgent") {
+    query = query
+      .eq("last_direction", "inbound")
+      .neq("status", "closed")
+      .gt("last_message_at", windowClosedAt)
+      .lt("last_message_at", urgentBefore);
+  } else if (filter === "template") {
+    query = query
+      .eq("last_direction", "inbound")
+      .neq("status", "closed")
+      .or(`last_message_at.is.null,last_message_at.lte."${windowClosedAt}"`);
+  }
+
+  // Awaiting/urgent/template: más viejo primero (menos ventana). Resto: más reciente.
+  const ascending = filter === "awaiting" || filter === "urgent" || filter === "template";
+  const { data, error } = await query.order("last_message_at", { ascending }).limit(capped);
+  if (error) {
+    if (/whatsapp_conversations|schema cache|does not exist/i.test(error.message)) return [];
+    throw new Error(error.message);
+  }
+  return (data ?? []).map((row) => mapConversation(row as Record<string, unknown>));
+}
+
 export async function listInboxConversations(tenantId: string, limit = 80): Promise<InboxConversation[]> {
   const supabase = createAdminSupabase();
   const { data, error } = await supabase

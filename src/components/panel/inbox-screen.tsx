@@ -37,6 +37,7 @@ import {
   markAllInboxReadAction,
   moveInboxFollowupStageAction,
   openInboxByPhoneAction,
+  type InboxFilterBadgeCounts,
   renameInboxContactAction,
   resolveInboxFollowupAction,
   selectInboxConversationAction,
@@ -181,6 +182,7 @@ export function InboxScreen({
   bootError,
   businessPhoneLabel = "",
   initialFilter = "all",
+  filterBadges = null,
 }: {
   tableReady: boolean;
   initialConversations: InboxConversation[];
@@ -199,6 +201,8 @@ export function InboxScreen({
   /** WhatsApp Business del tenant (ej. "301 123 4236") para avisos de ventana. */
   businessPhoneLabel?: string;
   initialFilter?: FilterId;
+  /** Conteos exactos de presión (home / deep-link); el listado local puede ser un subset. */
+  filterBadges?: InboxFilterBadgeCounts | null;
 }) {
   const [selectState, selectAction] = useActionState(selectInboxConversationAction, empty);
   const [sendState, sendAction, sending] = useActionState(sendInboxMessageAction, empty);
@@ -589,7 +593,7 @@ export function InboxScreen({
         else if (left?.urgent && left.leftMs > 0) urgent += 1;
       }
     }
-    return {
+    const local = {
       all: conversations.length,
       mine,
       unassigned,
@@ -603,7 +607,23 @@ export function InboxScreen({
       crmmine,
       crmtoday,
     } satisfies Record<FilterId, number>;
-  }, [conversations, actorUserId, crmById]);
+    if (!filterBadges) return local;
+    // Preferir el máximo: el servidor ve toda la bandeja; el local refleja acciones de esta sesión.
+    return {
+      all: local.all,
+      mine: Math.max(local.mine, filterBadges.mine),
+      unassigned: Math.max(local.unassigned, filterBadges.unassigned),
+      unread: Math.max(local.unread, filterBadges.unread),
+      awaiting: Math.max(local.awaiting, filterBadges.awaiting),
+      urgent: Math.max(local.urgent, filterBadges.urgent),
+      template: Math.max(local.template, filterBadges.template),
+      crm: Math.max(local.crm, filterBadges.crm),
+      overdue: Math.max(local.overdue, filterBadges.overdue),
+      crmhigh: Math.max(local.crmhigh, filterBadges.crmhigh),
+      crmmine: Math.max(local.crmmine, filterBadges.crmmine),
+      crmtoday: Math.max(local.crmtoday, filterBadges.crmtoday),
+    } satisfies Record<FilterId, number>;
+  }, [conversations, actorUserId, crmById, filterBadges]);
 
   const busyQueue =
     filterCounts.awaiting > 0 ||

@@ -5,9 +5,12 @@ import { isFollowupStageId } from "@/lib/crm-pipeline";
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 import {
   assignConversation,
+  countInboxOpsPressure,
+  countInboxUnreadConversations,
   getInboxConversation,
   listInboxConversations,
   listInboxConversationsByPhones,
+  listInboxConversationsForPressure,
   listInboxMessages,
   markAllInboxRead,
   markConversationRead,
@@ -21,6 +24,7 @@ import {
   updateConversationPipeline,
   type InboxConversation,
   type InboxMessage,
+  type InboxPressureFilter,
 } from "@/server/whatsapp-inbox";
 import {
   indexOpenFollowupChipsByPhone,
@@ -34,6 +38,7 @@ import {
 import { listOrders } from "@/server/order-store";
 import {
   advancePipelineOnOperatorOutbound,
+  countOpenFollowupOps,
   createFollowup,
   listOpenFollowups,
   moveFollowupStage,
@@ -58,6 +63,46 @@ export type InboxTemplateOption = {
   category: string;
   body: string;
 };
+
+/** Badges de filtros Inbox con verdad de servidor (home / deep-link). */
+export type InboxFilterBadgeCounts = {
+  mine: number;
+  unassigned: number;
+  unread: number;
+  awaiting: number;
+  urgent: number;
+  template: number;
+  crm: number;
+  overdue: number;
+  crmhigh: number;
+  crmmine: number;
+  crmtoday: number;
+};
+
+const PRESSURE_FILTERS = new Set<string>([
+  "mine",
+  "unassigned",
+  "unread",
+  "awaiting",
+  "urgent",
+  "template",
+]);
+
+function emptyFilterBadges(): InboxFilterBadgeCounts {
+  return {
+    mine: 0,
+    unassigned: 0,
+    unread: 0,
+    awaiting: 0,
+    urgent: 0,
+    template: 0,
+    crm: 0,
+    overdue: 0,
+    crmhigh: 0,
+    crmmine: 0,
+    crmtoday: 0,
+  };
+}
 
 export type InboxActionState = {
   error: string | null;
@@ -119,10 +164,19 @@ async function requireWhatsAppAccess() {
   return access;
 }
 
-async function pack(tenantId: string, activeId: string | null): Promise<Omit<InboxActionState, "error" | "ok">> {
-  const [recentConversations, followups] = await Promise.all([
+async function pack(
+  tenantId: string,
+  activeId: string | null,
+  opts?: { pressureFilter?: InboxPressureFilter | null; actorUserId?: string },
+): Promise<Omit<InboxActionState, "error" | "ok">> {
+  const pressureFilter = opts?.pressureFilter ?? null;
+  const actorUserId = opts?.actorUserId ?? "";
+  const [recentConversations, followups, pressureRows] = await Promise.all([
     listInboxConversations(tenantId),
     listOpenFollowups(400).catch(() => []),
+    pressureFilter
+      ? listInboxConversationsForPressure(tenantId, pressureFilter, actorUserId, 80).catch(() => [])
+      : Promise.resolve([] as InboxConversation[]),
   ]);
   const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
   const missingPhones = missingCrmPhonesNotInList(
@@ -134,7 +188,10 @@ async function pack(tenantId: string, activeId: string | null): Promise<Omit<Inb
     missingPhones.length > 0
       ? await listInboxConversationsByPhones(tenantId, missingPhones).catch(() => [])
       : [];
-  let conversations = mergeInboxConversationLists(recentConversations, pinnedConversations);
+  let conversations = mergeInboxConversationLists(
+    mergeInboxConversationLists(recentConversations, pressureRows),
+    pinnedConversations,
+  );
   if (activeId && !conversations.some((item) => item.id === activeId)) {
     const orphan = await getInboxConversation(tenantId, activeId).catch(() => null);
     if (orphan) conversations = mergeInboxConversationLists([orphan], conversations);
@@ -182,6 +239,7 @@ export async function loadInboxPanelData(opts?: {
   activeId?: string | null;
   phone?: string | null;
   contactName?: string | null;
+  filter?: string | null;
 }) {
   const access = await requireWhatsAppAccess();
   if (!access) {
@@ -202,6 +260,7 @@ export async function loadInboxPanelData(opts?: {
       activeFollowup: null as PhoneFollowupChip | null,
       activeFollowups: [] as PhoneFollowupChip[],
       crmById: {} as Record<string, PhoneFollowupChip>,
+      filterBadges: emptyFilterBadges(),
     };
   }
   const tableReady = await probeInboxTables();
@@ -223,6 +282,7 @@ export async function loadInboxPanelData(opts?: {
       activeFollowup: null,
       activeFollowups: [],
       crmById: {},
+      filterBadges: emptyFilterBadges(),
     };
   }
 
@@ -242,18 +302,43 @@ export async function loadInboxPanelData(opts?: {
     }
   }
 
+  const filterRaw = (opts?.filter ?? "").trim().toLowerCase();
+  const pressureFilter = PRESSURE_FILTERS.has(filterRaw)
+    ? (filterRaw as InboxPressureFilter)
+    : null;
+
   const { resolveBusinessPhoneLabel } = await import("@/server/whatsapp/connection");
-  const [data, members, templates, businessPhoneLabel] = await Promise.all([
-    pack(access.tenantId, preferredId),
-    listTeamMembers(access.tenantId).catch(() => []),
-    loadApprovedTemplates(),
-    resolveBusinessPhoneLabel(access.tenantId).catch(() => ""),
-  ]);
+  const [data, members, templates, businessPhoneLabel, waPressure, unreadChats, crmOps] =
+    await Promise.all([
+      pack(access.tenantId, preferredId, {
+        pressureFilter,
+        actorUserId: access.user.id,
+      }),
+      listTeamMembers(access.tenantId).catch(() => []),
+      loadApprovedTemplates(),
+      resolveBusinessPhoneLabel(access.tenantId).catch(() => ""),
+      countInboxOpsPressure(access.tenantId, access.user.id).catch(() => null),
+      countInboxUnreadConversations(access.tenantId).catch(() => 0),
+      countOpenFollowupOps(access.user.id).catch(() => null),
+    ]);
   const assignees: InboxAssignee[] = members.map((member) => ({
     userId: member.userId,
     name: member.name,
     email: member.email,
   }));
+  const filterBadges: InboxFilterBadgeCounts = {
+    mine: waPressure?.myChats ?? 0,
+    unassigned: waPressure?.freeChats ?? 0,
+    unread: unreadChats,
+    awaiting: waPressure?.awaitingReply ?? 0,
+    urgent: waPressure?.urgentWindow ?? 0,
+    template: waPressure?.needsTemplate ?? 0,
+    crm: crmOps?.open ?? 0,
+    overdue: crmOps?.overdue ?? 0,
+    crmhigh: crmOps?.high ?? 0,
+    crmmine: crmOps?.mine ?? 0,
+    crmtoday: crmOps?.today ?? 0,
+  };
   return {
     canManage: true,
     tableReady: true,
@@ -263,6 +348,7 @@ export async function loadInboxPanelData(opts?: {
     templates,
     businessPhoneLabel,
     bootError,
+    filterBadges,
     ...data,
   };
 }
