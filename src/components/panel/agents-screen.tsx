@@ -69,6 +69,7 @@ export function AgentsScreen({
   const ag08 = view.roles.find((role) => role.id === "AG-08");
   const ag09 = view.roles.find((role) => role.id === "AG-09");
   const ag10 = view.roles.find((role) => role.id === "AG-10");
+  const ag11 = view.roles.find((role) => role.id === "AG-11");
   const budgetRoles = [
     ...p0,
     ...(ag05 ? [ag05] : []),
@@ -77,6 +78,7 @@ export function AgentsScreen({
     ...(ag08 ? [ag08] : []),
     ...(ag09 ? [ag09] : []),
     ...(ag10 ? [ag10] : []),
+    ...(ag11 ? [ag11] : []),
   ];
   const later = view.roles.filter(
     (role) =>
@@ -86,7 +88,8 @@ export function AgentsScreen({
       role.id !== "AG-07" &&
       role.id !== "AG-08" &&
       role.id !== "AG-09" &&
-      role.id !== "AG-10",
+      role.id !== "AG-10" &&
+      role.id !== "AG-11",
   );
   usePanelSectionHash(["pendientes-humanos", "publicidad", "saas", "corridas"]);
   const ag01 = agentIsOn(view, "AG-01");
@@ -113,6 +116,18 @@ export function AgentsScreen({
         <StatusChip label="OpenAI" ok={view.status.openaiConnected} />
         <StatusChip label="Dropi" ok={view.status.dropiConnected} />
         <StatusChip label="Checkout independiente" ok={view.status.checkoutIndependent} positive />
+        <Link
+          href="/panel/whatsapp"
+          className="inline-flex h-7 items-center rounded-[8px] border border-line bg-canvas px-2 text-[11px] font-semibold text-ink hover:bg-subtle"
+        >
+          Bot WhatsApp (AG-11)
+        </Link>
+        <Link
+          href="/panel/inbox"
+          className="inline-flex h-7 items-center rounded-[8px] border border-line bg-canvas px-2 text-[11px] font-semibold text-ink hover:bg-subtle"
+        >
+          Inbox
+        </Link>
       </div>
 
       {policyError ? (
@@ -469,7 +484,7 @@ export function AgentsScreen({
         canEdit={canApproveCatalog}
       />
 
-      {ag05 || ag06 || ag07 || ag08 || ag09 || ag10 ? (
+      {ag05 || ag06 || ag07 || ag08 || ag09 || ag10 || ag11 ? (
         <section className="elevate-1 mt-4 space-y-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="en-uso-lite">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">En uso</p>
           <h2 id="en-uso-lite" className="sr-only">
@@ -481,8 +496,8 @@ export function AgentsScreen({
                 {ag05.id} · {ag05.name}
               </h3>
               <p className="mt-1 text-sm text-muted">
-                Responde con la ficha; si no alcanza, deriva a Pendientes humanos con borrador sugerido (OpenAI o
-                plantilla).
+                Responde con la ficha; si no alcanza, deriva a Pendientes. En la pregunta usa «Generar borrador»
+                (OpenAI o plantilla) antes de anotar.
               </p>
             </div>
           ) : null}
@@ -536,6 +551,24 @@ export function AgentsScreen({
               </h3>
               <p className="mt-1 text-sm text-muted">
                 Lite: «Generar guía» resume el alta y arma una nota de soporte. No abre tickets.
+              </p>
+            </div>
+          ) : null}
+          {ag11 ? (
+            <div>
+              <h3 className="text-sm font-bold">
+                {ag11.id} · {ag11.name}
+              </h3>
+              <p className="mt-1 text-sm text-muted">
+                Vivo en WhatsApp: FAQ, ficha, handoff a CRM y retoma 24 h. Configura FAQ y el interruptor en{" "}
+                <Link href="/panel/whatsapp" className="font-semibold text-accent-strong">
+                  WhatsApp
+                </Link>
+                ; la cola está en{" "}
+                <Link href="/panel/inbox?f=bot" className="font-semibold text-accent-strong">
+                  Inbox · Bot
+                </Link>
+                .
               </p>
             </div>
           ) : null}

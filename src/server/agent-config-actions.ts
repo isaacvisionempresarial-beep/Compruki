@@ -15,7 +15,8 @@ const editableIds = new Set(
       role.id === "AG-07" ||
       role.id === "AG-08" ||
       role.id === "AG-09" ||
-      role.id === "AG-10",
+      role.id === "AG-10" ||
+      role.id === "AG-11",
   ).map((role) => role.id),
 );
 
@@ -33,7 +34,7 @@ export async function saveAgentConfigAction(
 
   const agentId = String(formData.get("agentId") ?? "").trim().toUpperCase();
   if (!editableIds.has(agentId)) {
-    return { error: "Solo se puede editar presupuesto de P0-IA y AG-05…10 en este piloto.", message: null };
+    return { error: "Solo se puede editar presupuesto de P0-IA y AG-05…11 en este piloto.", message: null };
   }
 
   const enabled = formData.get("enabled") === "on" || formData.get("enabled") === "true";
