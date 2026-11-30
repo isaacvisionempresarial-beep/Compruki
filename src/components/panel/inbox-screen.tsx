@@ -1018,7 +1018,7 @@ export function InboxScreen({
     };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("focus", refreshIfVisible);
-    const intervalMs = busyQueue ? 10_000 : 25_000;
+    const intervalMs = busyQueue ? 6_000 : 12_000;
     const id = window.setInterval(refreshIfVisible, intervalMs);
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);

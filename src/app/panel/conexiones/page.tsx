@@ -6,7 +6,7 @@ import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 
 export const metadata: Metadata = {
   title: "Conexiones",
-  description: "Estado de Dropi, readiness y agentes. La tienda sigue sin marcarse como conectada a Dropi.",
+  description: "Conexiones del piloto. Dropi en pausa; readiness y OpenAI. WhatsApp se gestiona en su pantalla.",
 };
 
 export const dynamic = "force-dynamic";

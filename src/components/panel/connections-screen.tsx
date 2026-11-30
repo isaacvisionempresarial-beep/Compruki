@@ -44,14 +44,20 @@ export function ConnectionsScreen({
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Operación</p>
-      <h1 className="mt-0.5 text-[24px] leading-7 font-extrabold tracking-tight">Dropi</h1>
+      <h1 className="mt-0.5 text-[24px] leading-7 font-extrabold tracking-tight">Conexiones</h1>
       <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
-        Dropi no está conectado. Nada aquí consulta la cuenta; falta autorización oficial. El total guardado no cambia.
+        Dropi está en pausa a propósito: no hay envío automático ni OAuth. WhatsApp y OpenAI se gestionan en sus pantallas.
+        El total guardado no cambia.
       </p>
 
       <section className="elevate-1 mt-5 rounded-[14px] border border-line bg-card px-3 py-3" aria-labelledby="conexion-resumen">
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</p>
-        <h2 id="conexion-resumen" className="mt-0.5 text-sm font-semibold text-warning">Dropi no está conectado</h2>
+        <h2 id="conexion-resumen" className="mt-0.5 text-sm font-semibold">
+          Dropi en pausa
+        </h2>
+        <p className="mt-1 text-xs leading-5 text-muted">
+          No es un fallo de Railway ni de la tienda. Retomamos la integración cuando haya autorización oficial (client_id).
+        </p>
         <dl className="mt-3 grid gap-3 sm:grid-cols-3">
           <div>
             <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Servidor</dt>

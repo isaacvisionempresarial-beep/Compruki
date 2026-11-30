@@ -417,9 +417,9 @@ function Sidebar({
       <div
         className="shrink-0 border-t border-white/10 px-3 py-2"
       >
-        <p className="inline-flex max-w-full items-center gap-1.5 text-[10px] font-bold tracking-[0.06em] text-coral uppercase">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-coral" aria-hidden="true" />
-          <span className="truncate">Dropi no conectado</span>
+        <p className="inline-flex max-w-full items-center gap-1.5 text-[10px] font-bold tracking-[0.06em] text-muted uppercase">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-muted" aria-hidden="true" />
+          <span className="truncate">Dropi en pausa</span>
         </p>
         <div className="mt-1.5 flex items-center gap-2">
           <p className="min-w-0 flex-1 truncate text-xs font-semibold leading-4">{storeName}</p>

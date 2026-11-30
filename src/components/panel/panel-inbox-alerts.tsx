@@ -78,7 +78,7 @@ export function PanelInboxAlerts({ enabled }: { enabled: boolean }) {
     }
 
     void tick();
-    const id = window.setInterval(() => void tick(), 8_000);
+    const id = window.setInterval(() => void tick(), 4_000);
     const onVis = () => {
       if (document.visibilityState === "visible") void tick();
     };

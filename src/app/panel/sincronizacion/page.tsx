@@ -7,7 +7,7 @@ import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 export const metadata: Metadata = {
   title: "Sincronización",
   description:
-    "Dropi no está conectado. Copia la entrega y anota el número a mano. Anotarlo no crea el pedido en Dropi.",
+    "Sincronización manual con Dropi en pausa. Copia la entrega y anota el número a mano; no hay envío automático.",
 };
 export const dynamic = "force-dynamic";
 
