@@ -1,0 +1,1 @@
+export type InboxThreadActionFn = (payload: FormData) => void;
