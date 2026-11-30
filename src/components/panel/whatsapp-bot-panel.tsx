@@ -1,0 +1,247 @@
+"use client";
+
+import { useActionState } from "react";
+import { cx } from "@/lib/cx";
+import type { TenantFaqEntry } from "@/server/tenant-faq";
+import type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
+import {
+  deleteTenantFaqAction,
+  updateWhatsAppBotSettingsAction,
+  upsertTenantFaqAction,
+  type BotPanelState,
+} from "@/server/whatsapp-bot-actions";
+
+const empty: BotPanelState = { error: null, ok: null };
+const card = "elevate-1 mt-3 rounded-[12px] border border-line bg-card px-2.5 py-2";
+const ctrl =
+  "h-7 w-full rounded-[6px] border border-line bg-canvas px-2 text-[11px] text-ink outline-none focus:border-ink";
+const area =
+  "w-full rounded-[6px] border border-line bg-canvas px-2 py-1.5 text-[11px] text-ink outline-none focus:border-ink";
+const btn =
+  "inline-flex h-7 shrink-0 items-center justify-center rounded-[6px] border border-line bg-card px-2 text-[11px] font-semibold text-ink hover:bg-subtle disabled:opacity-50";
+const btnDark =
+  "inline-flex h-7 shrink-0 items-center justify-center rounded-[6px] bg-ink px-2.5 text-[11px] font-semibold text-canvas disabled:opacity-50";
+const labelCap = "text-[10px] font-bold tracking-[0.08em] text-muted uppercase";
+
+const CATEGORIES = [
+  ["pedidos", "Pedidos"],
+  ["envios", "Envíos"],
+  ["pagos", "Pagos"],
+  ["horarios", "Horarios"],
+  ["postventa", "Posventa"],
+  ["general", "General"],
+] as const;
+
+export function WhatsAppBotPanel({
+  settings,
+  faq,
+  faqReady,
+}: {
+  settings: WhatsAppBotSettings;
+  faq: TenantFaqEntry[];
+  faqReady: boolean;
+}) {
+  const [settingsState, settingsAction, savingSettings] = useActionState(
+    updateWhatsAppBotSettingsAction,
+    empty,
+  );
+  const [faqState, faqAction, savingFaq] = useActionState(upsertTenantFaqAction, empty);
+  const [deleteState, deleteAction, deleting] = useActionState(deleteTenantFaqAction, empty);
+
+  const flash = settingsState.ok || faqState.ok || deleteState.ok;
+  const error = settingsState.error || faqState.error || deleteState.error;
+
+  return (
+    <section className={card} aria-labelledby="bot-wa">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className={labelCap}>Agente AG-11</p>
+          <h2 id="bot-wa" className="text-sm font-bold text-ink">
+            Bot WhatsApp
+          </h2>
+          <p className="mt-0.5 text-[11px] text-muted">
+            Auto-responde con FAQ de operación y ficha de producto. Handoff temporizado a CRM y
+            retoma antes de cerrar la ventana 24 h.
+          </p>
+        </div>
+        <span
+          className={cx(
+            "rounded-[6px] px-2 py-0.5 text-[10px] font-bold uppercase",
+            !faqReady
+              ? "bg-warning-tint text-warning"
+              : settings.enabled
+                ? "bg-success-tint text-success"
+                : "bg-subtle text-muted",
+          )}
+        >
+          {!faqReady ? "Falta 024" : settings.enabled ? "Activo" : "Apagado"}
+        </span>
+      </div>
+
+      {!faqReady ? (
+        <p className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] text-warning">
+          Ejecuta <span className="font-semibold">supabase/migrations/024_whatsapp_bot_faq.sql</span>{" "}
+          en Supabase para activar bot + FAQ.
+        </p>
+      ) : null}
+
+      {error ? <p className="mt-2 text-[11px] text-danger">{error}</p> : null}
+      {flash ? <p className="mt-2 text-[11px] text-success">{flash}</p> : null}
+
+      <form action={settingsAction} className="mt-2 space-y-2">
+        <label className="flex items-center gap-2 text-[11px] font-semibold text-ink">
+          <input type="hidden" name="enabled" value="0" />
+          <input
+            type="checkbox"
+            name="enabled"
+            value="1"
+            defaultChecked={settings.enabled}
+            className="accent-ink"
+          />
+          Enviar solo a WhatsApp (piloto automático)
+        </label>
+        <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="block">
+            <span className={labelCap}>Reintentos handoff (min)</span>
+            <input
+              name="handoffRetryMinutes"
+              type="number"
+              min={1}
+              max={1440}
+              defaultValue={settings.handoffRetryMinutes}
+              className={cx(ctrl, "mt-0.5")}
+            />
+          </label>
+          <label className="block">
+            <span className={labelCap}>Escalar a CRM (min)</span>
+            <input
+              name="handoffEscalateMinutes"
+              type="number"
+              min={1}
+              max={1440}
+              defaultValue={settings.handoffEscalateMinutes}
+              className={cx(ctrl, "mt-0.5")}
+            />
+          </label>
+          <label className="block">
+            <span className={labelCap}>Tope envíos / día</span>
+            <input
+              name="dailySendCap"
+              type="number"
+              min={0}
+              max={5000}
+              defaultValue={settings.dailySendCap}
+              className={cx(ctrl, "mt-0.5")}
+            />
+          </label>
+          <label className="block">
+            <span className={labelCap}>Retoma 24 h (horas antes)</span>
+            <input
+              name="reengageHoursBeforeClose"
+              type="number"
+              min={0.5}
+              max={12}
+              step={0.5}
+              defaultValue={settings.reengageHoursBeforeClose}
+              className={cx(ctrl, "mt-0.5")}
+            />
+          </label>
+        </div>
+        <label className="flex items-center gap-2 text-[11px] font-semibold text-ink">
+          <input type="hidden" name="reengageEnabled" value="0" />
+          <input
+            type="checkbox"
+            name="reengageEnabled"
+            value="1"
+            defaultChecked={settings.reengageEnabled}
+            className="accent-ink"
+          />
+          Retomar chats antes de que cierre la ventana Meta
+        </label>
+        <button type="submit" disabled={savingSettings || !faqReady} className={btnDark}>
+          {savingSettings ? "Guardando…" : "Guardar bot"}
+        </button>
+      </form>
+
+      <div className="mt-4 border-t border-line pt-3">
+        <p className={labelCap}>FAQ de operación</p>
+        <h3 className="text-sm font-bold text-ink">Preguntas generales (no de ficha)</h3>
+        <p className="mt-0.5 text-[11px] text-muted">
+          Pedidos, envíos, pagos, horarios, posventa. El conocimiento de producto sigue en la ficha
+          (campo Respuestas).
+        </p>
+
+        <form action={faqAction} className="mt-2 space-y-1.5">
+          <div className="grid gap-1.5 sm:grid-cols-2">
+            <label className="block">
+              <span className={labelCap}>Categoría</span>
+              <select name="category" defaultValue="general" className={cx(ctrl, "mt-0.5")}>
+                {CATEGORIES.map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className={labelCap}>Orden</span>
+              <input name="sortOrder" type="number" defaultValue={100} className={cx(ctrl, "mt-0.5")} />
+            </label>
+          </div>
+          <label className="block">
+            <span className={labelCap}>Pregunta</span>
+            <input name="question" required maxLength={240} className={cx(ctrl, "mt-0.5")} />
+          </label>
+          <label className="block">
+            <span className={labelCap}>Respuesta</span>
+            <textarea name="answer" required maxLength={1200} rows={3} className={cx(area, "mt-0.5")} />
+          </label>
+          <label className="block">
+            <span className={labelCap}>Palabras clave (coma)</span>
+            <input
+              name="keywords"
+              placeholder="pedido, estado, envio"
+              maxLength={400}
+              className={cx(ctrl, "mt-0.5")}
+            />
+          </label>
+          <input type="hidden" name="enabled" value="1" />
+          <button type="submit" disabled={savingFaq || !faqReady} className={btnDark}>
+            {savingFaq ? "Guardando…" : "Agregar FAQ"}
+          </button>
+        </form>
+
+        {faq.length === 0 ? (
+          <p className="mt-2 text-[11px] text-muted">Aún no hay entradas FAQ.</p>
+        ) : (
+          <ul className="mt-2 space-y-1.5">
+            {faq.map((entry) => (
+              <li
+                key={entry.id}
+                className="rounded-[8px] border border-line bg-canvas px-2 py-1.5 text-[11px]"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-ink">
+                      <span className="text-muted uppercase">{entry.category}</span> · {entry.question}
+                    </p>
+                    <p className="mt-0.5 text-muted">{entry.answer}</p>
+                    {entry.keywords ? (
+                      <p className="mt-0.5 text-[10px] text-muted">Claves: {entry.keywords}</p>
+                    ) : null}
+                  </div>
+                  <form action={deleteAction}>
+                    <input type="hidden" name="id" value={entry.id} />
+                    <button type="submit" disabled={deleting || !faqReady} className={btn}>
+                      ×
+                    </button>
+                  </form>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -183,14 +183,15 @@ export async function processWhatsAppWebhook(payload: WebhookPayload): Promise<{
 
       for (const message of value.messages || []) {
         if (!message.id || !message.from) continue;
+        const fromPhone = message.from;
         const extracted = extractInboundBody(message);
         if (!extracted) continue;
         const contactName =
-          value.contacts?.find((c) => c.wa_id === message.from)?.profile?.name?.trim() || "";
+          value.contacts?.find((c) => c.wa_id === fromPhone)?.profile?.name?.trim() || "";
         const rowId = await insertWhatsAppMessage(tenantId, {
           waMessageId: message.id,
           direction: "inbound",
-          phone: message.from,
+          phone: fromPhone,
           contactName,
           body: extracted.body,
           messageType: extracted.messageType,
@@ -204,10 +205,32 @@ export async function processWhatsAppWebhook(payload: WebhookPayload): Promise<{
         }
         await ensureLeadFromInbound({
           tenantId,
-          phone: message.from,
+          phone: fromPhone,
           customerName: contactName,
           preview: extracted.body,
         }).catch(() => undefined);
+        // Bot AG-11: auto-respuesta sin bloquear el ACK a Meta.
+        void (async () => {
+          try {
+            const { handleWhatsAppBotInbound, reengageWhatsAppBotWindows } = await import(
+              "@/server/whatsapp-bot"
+            );
+            const { listInboxConversationsByPhones } = await import("@/server/whatsapp-inbox");
+            const found = await listInboxConversationsByPhones(tenantId, [fromPhone]).catch(
+              () => [],
+            );
+            await handleWhatsAppBotInbound({
+              tenantId,
+              conversationId: found[0]?.id ?? null,
+              phone: fromPhone,
+              contactName,
+              body: extracted.body,
+            });
+            await reengageWhatsAppBotWindows(tenantId, 3);
+          } catch {
+            /* no tumba el webhook */
+          }
+        })();
         inbound += 1;
       }
     }

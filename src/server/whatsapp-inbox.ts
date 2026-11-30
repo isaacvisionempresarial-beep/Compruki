@@ -626,6 +626,11 @@ export async function sendInboxText(input: {
     throw new Error(error instanceof Error ? error.message : "No se pudo enviar.");
   }
 
+  if (input.actorName.trim() && input.actorName.trim() !== "Bot Compruki") {
+    const { markHumanTookOverWhatsApp } = await import("@/server/whatsapp-bot");
+    await markHumanTookOverWhatsApp(input.tenantId, input.conversationId).catch(() => undefined);
+  }
+
   await insertWhatsAppMessage(input.tenantId, {
     waMessageId: messageId,
     direction: "outbound",

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { WhatsAppBotPanel } from "@/components/panel/whatsapp-bot-panel";
 import { WhatsAppScreen } from "@/components/panel/whatsapp-screen";
 import { requirePanelAccess } from "@/server/panel-auth";
+import { loadWhatsAppBotPanelData } from "@/server/whatsapp-bot-actions";
 import { loadWhatsAppPanelData } from "@/server/whatsapp-actions";
 
 export const metadata: Metadata = {
@@ -12,14 +14,25 @@ export const dynamic = "force-dynamic";
 
 export default async function WhatsAppPage() {
   const access = await requirePanelAccess();
-  const data = await loadWhatsAppPanelData();
+  const [data, bot] = await Promise.all([loadWhatsAppPanelData(), loadWhatsAppBotPanelData()]);
   return (
-    <WhatsAppScreen
-      connection={data.connection}
-      recent={data.recent}
-      templates={data.templates}
-      webhookUrl={data.webhookUrl}
-      roleLabel={access.roleLabel}
-    />
+    <>
+      <WhatsAppScreen
+        connection={data.connection}
+        recent={data.recent}
+        templates={data.templates}
+        webhookUrl={data.webhookUrl}
+        roleLabel={access.roleLabel}
+      />
+      {bot.canManage && bot.settings ? (
+        <div className="mx-auto max-w-[1600px] px-0 pb-6">
+          <WhatsAppBotPanel
+            settings={bot.settings}
+            faq={bot.faq}
+            faqReady={bot.faqReady}
+          />
+        </div>
+      ) : null}
+    </>
   );
 }
