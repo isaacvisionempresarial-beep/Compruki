@@ -8,7 +8,6 @@ import {
   readyToPrepare,
   type StoreOrder,
 } from "@/lib/store-order";
-import { createAdminSupabase } from "@/lib/supabase/admin";
 import { buildTemplateDrafts, listPendingContentDrafts } from "@/server/agent-content";
 import { searchLocalCatalog } from "@/server/agent-explorer";
 import { calculateMargin, comparePriceScenarios } from "@/server/agent-tools";
@@ -16,7 +15,6 @@ import { previewContentDraftsAgainstCatalog, type CatalogFieldDiff } from "@/ser
 import { listOrders } from "@/server/order-store";
 import { listOpenFollowups } from "@/server/followups";
 import { listOpenProductQuestions } from "@/server/product-questions";
-import { getPilotTenantId } from "@/server/tenant";
 
 export type RoutedAgent =
   | "AG-01"
@@ -30,7 +28,7 @@ export type RoutedAgent =
 
 export type PendingApproval = {
   id: string;
-  kind: "pedido" | "agente" | "borrador" | "pregunta" | "seguimiento";
+  kind: "pedido" | "borrador" | "pregunta" | "seguimiento";
   label: string;
   detail: string;
   href?: string;
@@ -202,17 +200,16 @@ export function pendingOrderApprovals(orders: StoreOrder[]): PendingApproval[] {
   return [...buyerNotes, ...attention, ...prepare, ...dispatch, ...deliver, ...collect];
 }
 
-/** AG-01 · list_pending_approvals (pedidos + borradores + corridas + preguntas + seguimientos). */
+/** AG-01 · list_pending_approvals (pedidos + borradores + preguntas + seguimientos). */
 export async function listPendingApprovals(): Promise<PendingApproval[]> {
-  const [orders, agentItems, draftItems, questionItems, followupItems] = await Promise.all([
+  const [orders, draftItems, questionItems, followupItems] = await Promise.all([
     listOrders(),
-    listAwaitingAgentApprovals(),
     listPendingDraftApprovals(),
     listPendingQuestionApprovals(),
     listPendingFollowupApprovals(),
   ]);
 
-  return [...pendingOrderApprovals(orders), ...draftItems, ...agentItems, ...questionItems, ...followupItems];
+  return [...pendingOrderApprovals(orders), ...draftItems, ...questionItems, ...followupItems];
 }
 
 async function listPendingFollowupApprovals(): Promise<PendingApproval[]> {
@@ -292,33 +289,6 @@ async function listPendingDraftApprovals(): Promise<PendingApproval[]> {
         },
     };
   });
-}
-
-async function listAwaitingAgentApprovals(): Promise<PendingApproval[]> {
-  try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const { data, error } = await supabase
-      .from("agent_runs")
-      .select("id, agent_id, summary, created_at")
-      .eq("tenant_id", tenantId)
-      .eq("status", "awaiting_approval")
-      .order("created_at", { ascending: false })
-      .limit(8);
-
-    if (error || !data) return [];
-
-    return data.map((row) => ({
-      id: String(row.id),
-      kind: "agente" as const,
-      label: String(row.agent_id),
-      detail: typeof row.summary === "string" && row.summary ? row.summary : "Corrida en espera de aprobación humana",
-      href: "/panel/agentes#corridas",
-      actionable: true,
-    }));
-  } catch {
-    return [];
-  }
 }
 
 function piece(count: number, one: string, many: string) {
@@ -623,19 +593,17 @@ export async function routeTask(rawIntent: string): Promise<CentralRouteResult> 
   if (pending.length > 0) {
     const pedidos = pending.filter((item) => item.kind === "pedido").length;
     const borradores = pending.filter((item) => item.kind === "borrador").length;
-    const corridas = pending.filter((item) => item.kind === "agente").length;
     const preguntas = pending.filter((item) => item.kind === "pregunta").length;
     const seguimientos = pending.filter((item) => item.kind === "seguimiento").length;
     const parts = [
       piece(pedidos, "pedido", "pedidos"),
       piece(borradores, "borrador", "borradores"),
-      piece(corridas, "corrida", "corridas"),
       piece(preguntas, "pregunta", "preguntas"),
       piece(seguimientos, "seguimiento", "seguimientos"),
     ].filter(Boolean);
     summary.push(`Pendientes humanos: ${parts.join(", ")}.`);
   } else {
-    summary.push("Pendientes humanos: no hay pedidos, borradores, corridas ni preguntas en espera.");
+    summary.push("Pendientes humanos: no hay pedidos, borradores, preguntas ni seguimientos en espera.");
   }
 
   const result: CentralRouteResult = {

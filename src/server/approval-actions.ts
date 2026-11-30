@@ -101,14 +101,11 @@ export async function resolvePendingApprovalAction(
   if (kind === "borrador") {
     return resolveDraft(id, decision, access.user.id, access.actorName, access.role, formData);
   }
-  if (kind === "agente") {
-    return resolveAgentRun(id, decision, access.user.id, access.actorName, access.role);
-  }
   if (kind === "pregunta") {
     return resolveQuestion(id, decision, access.user.id, access.actorName, access.role, formData);
   }
 
-  return { error: "Este pendiente se resuelve en Pedidos.", message: null };
+  return { error: "Este pendiente se resuelve en Pedidos o Clientes.", message: null };
 }
 
 async function resolveQuestion(
@@ -352,71 +349,6 @@ async function resolveDraft(
   } catch (error) {
     return {
       error: error instanceof Error ? error.message : "No se pudo resolver el borrador.",
-      message: null,
-    };
-  }
-}
-
-async function resolveAgentRun(
-  id: string,
-  decision: "approve" | "reject",
-  userId: string,
-  actorName: string,
-  role: "owner" | "operator",
-): Promise<ResolveApprovalState> {
-  if (decision === "approve" && role !== "owner") {
-    return { error: "Solo el propietario puede aprobar una corrida.", message: null };
-  }
-
-  try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const { data: current, error: loadError } = await supabase
-      .from("agent_runs")
-      .select("id, agent_id, summary")
-      .eq("tenant_id", tenantId)
-      .eq("id", id)
-      .eq("status", "awaiting_approval")
-      .maybeSingle();
-
-    if (loadError) return { error: loadError.message, message: null };
-    if (!current) return { error: "Esa corrida ya no está en espera de aprobación.", message: null };
-
-    const prefix = decision === "approve" ? "Aprobado humano" : "Rechazado humano";
-    const baseSummary = typeof current.summary === "string" ? current.summary : "";
-    const nextStatus = decision === "approve" ? "succeeded" : "cancelled";
-    const { error } = await supabase
-      .from("agent_runs")
-      .update({
-        status: nextStatus,
-        summary: `${prefix} · ${baseSummary}`.slice(0, 2000),
-      })
-      .eq("id", id)
-      .eq("tenant_id", tenantId)
-      .eq("status", "awaiting_approval");
-
-    if (error) return { error: error.message, message: null };
-
-    await recordAgentRun({
-      agentId: "AG-01",
-      status: decision === "approve" ? "succeeded" : "cancelled",
-      summary: `${prefix} · corrida ${current.agent_id} (${id.slice(0, 8)})`,
-      createdBy: userId,
-      actorName,
-    });
-
-    revalidatePath("/panel/agentes");
-    revalidatePath("/panel");
-    return {
-      error: null,
-      message:
-        decision === "approve"
-          ? `Corrida ${current.agent_id} aprobada.`
-          : `Corrida ${current.agent_id} rechazada.`,
-    };
-  } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo resolver la corrida.",
       message: null,
     };
   }

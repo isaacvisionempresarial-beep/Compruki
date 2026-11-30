@@ -34,7 +34,6 @@ export default async function PanelPage() {
     total: pendingApprovals.length,
     pedidos: pendingApprovals.filter((item) => item.kind === "pedido").length,
     borradores: pendingApprovals.filter((item) => item.kind === "borrador").length,
-    agentes: pendingApprovals.filter((item) => item.kind === "agente").length,
     preguntas: pendingApprovals.filter((item) => item.kind === "pregunta").length,
     seguimientos: pendingApprovals.filter((item) => item.kind === "seguimiento").length,
     preview: pendingApprovals.slice(0, 4).map((item) => ({

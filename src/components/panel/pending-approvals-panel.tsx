@@ -109,8 +109,6 @@ export function PendingApprovalsPanel({
                     Abrir Clientes
                   </Link>
                 </nav>
-              ) : item.actionable ? (
-                <ApprovalButtons kind={item.kind} id={item.id} canApproveCatalog={canApproveCatalog} />
               ) : null}
             </li>
           ))}
@@ -330,71 +328,3 @@ function DraftReviewForm({
   );
 }
 
-function ApprovalButtons({
-  kind,
-  id,
-  approveDisabled = false,
-  canApproveCatalog = false,
-}: {
-  kind: PendingApproval["kind"];
-  id: string;
-  approveDisabled?: boolean;
-  canApproveCatalog?: boolean;
-}) {
-  const [state, action, pending] = useActionState(resolvePendingApprovalAction, initial);
-  const approveBlocked = approveDisabled || !canApproveCatalog;
-
-  return (
-    <div className="mt-2">
-      {approveDisabled ? (
-        <p role="status" className="mb-2 text-sm font-medium text-coral">
-          No se puede aprobar: el SKU no está en el catálogo local. Puedes rechazar el borrador.
-        </p>
-      ) : null}
-      {!canApproveCatalog ? (
-        <p role="status" className="mb-2 text-sm font-medium text-coral">
-          Solo el propietario puede aprobar esta corrida. Puedes rechazarla.
-        </p>
-      ) : null}
-      <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        <form action={action} className="contents">
-          <input type="hidden" name="kind" value={kind} />
-          <input type="hidden" name="id" value={id} />
-          <input type="hidden" name="decision" value="approve" />
-          <button
-            type="submit"
-           
-            disabled={pending || approveBlocked}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55"
-          >
-            {pending ? "…" : "Aprobar"}
-          </button>
-        </form>
-        <form action={action} className="contents">
-          <input type="hidden" name="kind" value={kind} />
-          <input type="hidden" name="id" value={id} />
-          <input type="hidden" name="decision" value="reject" />
-          <button
-            type="submit"
-           
-            disabled={pending}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-55"
-          >
-            {pending ? "…" : "Rechazar"}
-          </button>
-        </form>
-      </nav>
-      {state.error ? (
-        <p role="alert" className="mt-2 text-sm font-medium text-danger">
-          {state.error}
-        </p>
-      ) : null}
-      {state.message ? (
-        <p role="status" className="mt-2 text-sm font-medium text-accent-strong">
-          {state.message}
-        </p>
-      ) : null}
-    </div>
-  );
-}

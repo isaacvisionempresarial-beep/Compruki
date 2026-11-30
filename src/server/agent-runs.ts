@@ -1,6 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 
+/** `awaiting_approval` queda en el enum de BD por compatibilidad; el piloto no crea ni lista esas corridas. */
 export type AgentRunStatus = "queued" | "running" | "succeeded" | "failed" | "cancelled" | "awaiting_approval";
 
 export type AgentRunExportRow = {

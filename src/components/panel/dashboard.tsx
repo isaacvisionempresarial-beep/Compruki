@@ -32,12 +32,11 @@ export type AgentPendingSummary = {
   total: number;
   pedidos: number;
   borradores: number;
-  agentes: number;
   preguntas: number;
   seguimientos: number;
   preview: Array<{
     id: string;
-    kind: "pedido" | "agente" | "borrador" | "pregunta" | "seguimiento";
+    kind: "pedido" | "borrador" | "pregunta" | "seguimiento";
     label: string;
     detail: string;
     href: string;
@@ -397,8 +396,6 @@ export function Dashboard({
                 {agentPendingSummary.pedidos} pedido{agentPendingSummary.pedidos === 1 ? "" : "s"}
                 {" · "}
                 {agentPendingSummary.borradores} borrador{agentPendingSummary.borradores === 1 ? "" : "es"}
-                {" · "}
-                {agentPendingSummary.agentes} corrida{agentPendingSummary.agentes === 1 ? "" : "s"}
                 {" · "}
                 {agentPendingSummary.preguntas} pregunta{agentPendingSummary.preguntas === 1 ? "" : "s"}
                 {" · "}
