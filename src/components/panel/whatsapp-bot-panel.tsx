@@ -6,6 +6,7 @@ import type { TenantFaqEntry } from "@/server/tenant-faq";
 import type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import {
   deleteTenantFaqAction,
+  seedDropiFaqAction,
   toggleTenantFaqAction,
   updateWhatsAppBotSettingsAction,
   upsertTenantFaqAction,
@@ -37,10 +38,12 @@ export function WhatsAppBotPanel({
   settings,
   faq,
   faqReady,
+  seedNote = null,
 }: {
   settings: WhatsAppBotSettings;
   faq: TenantFaqEntry[];
   faqReady: boolean;
+  seedNote?: string | null;
 }) {
   const [settingsState, settingsAction, savingSettings] = useActionState(
     updateWhatsAppBotSettingsAction,
@@ -49,10 +52,17 @@ export function WhatsAppBotPanel({
   const [faqState, faqAction, savingFaq] = useActionState(upsertTenantFaqAction, empty);
   const [deleteState, deleteAction, deleting] = useActionState(deleteTenantFaqAction, empty);
   const [toggleState, toggleAction, toggling] = useActionState(toggleTenantFaqAction, empty);
+  const [seedState, seedAction, seeding] = useActionState(seedDropiFaqAction, empty);
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  const flash = settingsState.ok || faqState.ok || deleteState.ok || toggleState.ok;
-  const error = settingsState.error || faqState.error || deleteState.error || toggleState.error;
+  const flash =
+    settingsState.ok || faqState.ok || deleteState.ok || toggleState.ok || seedState.ok || seedNote;
+  const error =
+    settingsState.error ||
+    faqState.error ||
+    deleteState.error ||
+    toggleState.error ||
+    seedState.error;
 
   return (
     <section className={card} aria-labelledby="bot-wa">
@@ -166,12 +176,23 @@ export function WhatsAppBotPanel({
       </form>
 
       <div className="mt-4 border-t border-line pt-3">
-        <p className={labelCap}>FAQ de operación</p>
-        <h3 className="text-sm font-bold text-ink">Preguntas generales (Dropi / logística)</h3>
-        <p className="mt-0.5 text-[11px] text-muted">
-          Edita, pausa o elimina. Al abrir esta página se agregan sugeridas Dropi si faltan. Producto
-          = ficha.
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className={labelCap}>FAQ de operación</p>
+            <h3 className="text-sm font-bold text-ink">
+              Preguntas generales (Dropi / logística) · {faq.length}
+            </h3>
+            <p className="mt-0.5 text-[11px] text-muted">
+              Edita, pausa o elimina. Si faltan las sugeridas Dropi, pulsa sincronizar. Producto =
+              ficha.
+            </p>
+          </div>
+          <form action={seedAction}>
+            <button type="submit" disabled={seeding || !faqReady} className={btn}>
+              {seeding ? "Sincronizando…" : "Sincronizar Dropi"}
+            </button>
+          </form>
+        </div>
 
         <form action={faqAction} className="mt-2 space-y-1.5 rounded-[8px] border border-line bg-canvas px-2 py-1.5">
           <p className="text-[10px] font-bold text-muted uppercase">Nueva FAQ</p>

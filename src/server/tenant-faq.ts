@@ -77,7 +77,7 @@ export async function listTenantFaq(tenantId?: string): Promise<TenantFaqEntry[]
       .select("id, category, question, answer, keywords, enabled, sort_order, updated_at")
       .eq("tenant_id", id)
       .order("sort_order", { ascending: true })
-      .order("created_at", { ascending: true });
+      .limit(500);
     if (error) {
       if (missingFaqTable(error.message)) return [];
       throw new Error(error.message);
@@ -90,6 +90,7 @@ export async function listTenantFaq(tenantId?: string): Promise<TenantFaqEntry[]
 
 export async function upsertTenantFaqEntry(input: {
   id?: string;
+  tenantId?: string;
   category: string;
   question: string;
   answer: string;
@@ -97,7 +98,7 @@ export async function upsertTenantFaqEntry(input: {
   enabled?: boolean;
   sortOrder?: number;
 }): Promise<{ error: string | null; id: string | null }> {
-  const tenantId = await getPilotTenantId();
+  const tenantId = input.tenantId ?? (await getPilotTenantId());
   const category = CATEGORIES.has(input.category as FaqCategory)
     ? (input.category as FaqCategory)
     : "general";
@@ -146,13 +147,16 @@ export async function upsertTenantFaqEntry(input: {
   return { error: null, id: data?.id ? String(data.id) : null };
 }
 
-export async function deleteTenantFaqEntry(id: string): Promise<{ error: string | null }> {
-  const tenantId = await getPilotTenantId();
+export async function deleteTenantFaqEntry(
+  id: string,
+  tenantId?: string,
+): Promise<{ error: string | null }> {
+  const tid = tenantId ?? (await getPilotTenantId());
   const supabase = createAdminSupabase();
   const { error } = await supabase
     .from("tenant_faq_entries")
     .delete()
-    .eq("tenant_id", tenantId)
+    .eq("tenant_id", tid)
     .eq("id", id);
   if (error) {
     if (missingFaqTable(error.message)) {
@@ -278,14 +282,18 @@ export const DROPI_FAQ_SEEDS: Array<{
 ];
 
 /** Inserta FAQ Dropi que aún no existan (por pregunta exacta). */
-export async function ensureDropiFaqSeeds(tenantId?: string): Promise<number> {
+export async function ensureDropiFaqSeeds(
+  tenantId?: string,
+): Promise<{ added: number; total: number; error: string | null }> {
   const id = tenantId ?? (await getPilotTenantId());
   const existing = await listTenantFaq(id);
   const known = new Set(existing.map((row) => row.question.trim().toLowerCase()));
   let added = 0;
+  let lastError: string | null = null;
   for (const seed of DROPI_FAQ_SEEDS) {
     if (known.has(seed.question.trim().toLowerCase())) continue;
     const result = await upsertTenantFaqEntry({
+      tenantId: id,
       category: seed.category,
       question: seed.question,
       answer: seed.answer,
@@ -293,14 +301,14 @@ export async function ensureDropiFaqSeeds(tenantId?: string): Promise<number> {
       enabled: true,
       sortOrder: seed.sortOrder,
     });
-    if (!result.error) {
-      added += 1;
-      known.add(seed.question.trim().toLowerCase());
+    if (result.error) {
+      lastError = result.error;
+      continue;
     }
+    added += 1;
+    known.add(seed.question.trim().toLowerCase());
   }
-  // upsertTenantFaqEntry uses getPilotTenantId — ensure it matches tenantId for multi-tenant later.
-  void id;
-  return added;
+  return { added, total: known.size, error: lastError };
 }
 
 /** Mejor FAQ habilitada para el texto del cliente (keywords + pregunta). */

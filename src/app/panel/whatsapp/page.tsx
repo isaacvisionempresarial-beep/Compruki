@@ -30,6 +30,7 @@ export default async function WhatsAppPage() {
             settings={bot.settings}
             faq={bot.faq}
             faqReady={bot.faqReady}
+            seedNote={bot.seedNote}
           />
         </div>
       ) : null}

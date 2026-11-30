@@ -35,17 +35,53 @@ export async function loadWhatsAppBotPanelData() {
       faqReady: false,
       settings: null as Awaited<ReturnType<typeof readWhatsAppBotSettings>> | null,
       faq: [] as Awaited<ReturnType<typeof listTenantFaq>>,
+      seedNote: null as string | null,
     };
   }
   const faqReady = await probeTenantFaqTable();
+  let seedNote: string | null = null;
   if (faqReady) {
-    await ensureDropiFaqSeeds(access.tenantId).catch(() => 0);
+    const seeded = await ensureDropiFaqSeeds(access.tenantId).catch((err: unknown) => ({
+      added: 0,
+      total: 0,
+      error: err instanceof Error ? err.message : "No se pudieron cargar FAQ Dropi.",
+    }));
+    if (seeded.added > 0) {
+      seedNote = `Se agregaron ${seeded.added} FAQ Dropi (total ${seeded.total}).`;
+    } else if (seeded.error) {
+      seedNote = seeded.error;
+    }
   }
   const [settings, faq] = await Promise.all([
     readWhatsAppBotSettings(access.tenantId),
     listTenantFaq(access.tenantId),
   ]);
-  return { canManage: true, faqReady, settings, faq };
+  return { canManage: true, faqReady, settings, faq, seedNote };
+}
+
+export async function seedDropiFaqAction(
+  _prev: BotPanelState,
+  _formData: FormData,
+): Promise<BotPanelState> {
+  const access = await requireWaManage();
+  if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
+  const ready = await probeTenantFaqTable();
+  if (!ready) return { error: "Falta la migración 024_whatsapp_bot_faq.sql.", ok: null };
+  const seeded = await ensureDropiFaqSeeds(access.tenantId);
+  revalidatePath("/panel/whatsapp");
+  if (seeded.error && seeded.added === 0) {
+    return { error: seeded.error, ok: null };
+  }
+  if (seeded.added === 0) {
+    return {
+      error: null,
+      ok: `FAQ Dropi al día (${seeded.total} en total).`,
+    };
+  }
+  return {
+    error: null,
+    ok: `Se agregaron ${seeded.added} FAQ Dropi (total ${seeded.total}).`,
+  };
 }
 
 export async function toggleTenantFaqAction(
@@ -61,6 +97,7 @@ export async function toggleTenantFaqAction(
   if (!current) return { error: "FAQ no encontrada.", ok: null };
   const result = await upsertTenantFaqEntry({
     id: current.id,
+    tenantId: access.tenantId,
     category: current.category,
     question: current.question,
     answer: current.answer,
@@ -101,6 +138,7 @@ export async function upsertTenantFaqAction(
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const result = await upsertTenantFaqEntry({
     id: String(formData.get("id") || "").trim() || undefined,
+    tenantId: access.tenantId,
     category: String(formData.get("category") || "general"),
     question: String(formData.get("question") || ""),
     answer: String(formData.get("answer") || ""),
@@ -121,7 +159,7 @@ export async function deleteTenantFaqAction(
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const id = String(formData.get("id") || "").trim();
   if (!id) return { error: "Falta el id.", ok: null };
-  const result = await deleteTenantFaqEntry(id);
+  const result = await deleteTenantFaqEntry(id, access.tenantId);
   if (result.error) return { error: result.error, ok: null };
   revalidatePath("/panel/whatsapp");
   return { error: null, ok: "FAQ eliminada." };
