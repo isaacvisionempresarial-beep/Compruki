@@ -1,30 +1,7 @@
 import { bogotaNow, sizeChoiceLabel, variantFits, type SizeKind } from "@/lib/catalog";
 import { STATUS_LABEL, type OrderStatus, type Period } from "@/lib/demo-data";
 import { formatCop } from "@/lib/format";
-import {
-  awaitsDropiNumber,
-  dispatchQueueNote,
-  needsLateDropiNumber,
-  normalizeProviderRef,
-  prepareQueueNote,
-  readyToCollect,
-  readyToDeliver,
-  readyToDispatch,
-  readyToPrepare,
-  readyToResolve,
-} from "@/lib/order-dropi-gates";
-import { canEditDelivery, canEditLines } from "@/lib/order-edit-gates";
-import {
-  confirmSizeError,
-  lineName,
-  missingSizeNote,
-  missingSizeQueueNote,
-  needsSize,
-  pendingSizeHoldPhrase,
-  pendingSizeHolds,
-  readyToConfirm,
-  type SizeGuide,
-} from "@/lib/order-size";
+import { normalizeProviderRef } from "@/lib/order-dropi-gates";
 
 export type OrderLine = {
   sku: string;
@@ -107,9 +84,16 @@ export {
   needsCustomerReason,
   ownerOnlyOrderIntent,
 } from "@/lib/order-actions";
-export { canEditDelivery, canEditLines } from "@/lib/order-edit-gates";
+export {
+  canEditDelivery,
+  canEditLines,
+  missingDepartmentNote,
+  needsClosedDepartment,
+  needsDepartment,
+} from "@/lib/order-edit-gates";
 export type { SizeGuide } from "@/lib/order-size";
 export {
+  confirmQueueNote,
   confirmSizeError,
   lineName,
   missingSizeNote,
@@ -147,8 +131,10 @@ export {
   collectionAmountSummary,
   collectionMarkSummary,
   costQueueWarning,
+  costShiftPhrase,
   lineMargin,
   needsCatalogCost,
+  orderCostCopyNote,
   orderMargin,
   orderRealizedMargin,
   previewMarginsWithCatalogCosts,
@@ -171,16 +157,35 @@ export {
   resultDriftNote,
   storedSkuLines,
 } from "@/lib/order-drift";
+export {
+  buyerNoteQueueNote,
+  cancelledByCustomer,
+  customerMissingReasonNote,
+  needsBuyerNoteReview,
+  needsCustomerNotice,
+  needsIncidenceReason,
+  needsReturnFreight,
+  needsReturnReason,
+} from "@/lib/order-flags";
+export type { AttentionRow } from "@/lib/order-attention";
+export {
+  attentionCostAside,
+  attentionQueueIsOwnerMoney,
+  attentionQueues,
+} from "@/lib/order-attention";
 import { listOrderActions, type OrderAction } from "@/lib/order-actions";
+import {
+  attentionCostAside,
+  attentionQueues,
+} from "@/lib/order-attention";
 import {
   accountHoldNote,
   adoptCatalogCosts,
   adoptSkuCosts,
   appliedCollectionCost,
   catalogCostMix,
-  costQueueWarning,
+  costShiftPhrase,
   lineMargin,
-  needsCatalogCost,
   orderMargin,
   orderRealizedMargin,
   readyCostGuide,
@@ -200,43 +205,18 @@ import {
   type PriceGuide,
   type StoredSkuLine,
 } from "@/lib/order-drift";
+import { canEditDelivery, canEditLines } from "@/lib/order-edit-gates";
+import { cancelledByCustomer } from "@/lib/order-flags";
+import {
+  confirmSizeError,
+  lineName,
+  type SizeGuide,
+} from "@/lib/order-size";
 
 export function samePhoneMatches<T extends { id: string; phone: string; number: string }>(order: Pick<StoreOrder, "id" | "phone">, orders: T[]) {
   return orders
     .filter((item) => item.id !== order.id && item.phone === order.phone)
     .sort((a, b) => b.number.localeCompare(a.number, "es"));
-}
-
-export function needsDepartment(order: Pick<StoreOrder, "department" | "status">) {
-  return !order.department?.trim() && canEditDelivery(order);
-}
-
-const CLOSED_DEPARTMENT: OrderStatus[] = ["en_transporte", "entregado", "devuelto"];
-
-export function needsClosedDepartment(order: { status: OrderStatus; department?: string }) {
-  return CLOSED_DEPARTMENT.includes(order.status) && !order.department?.trim();
-}
-
-export function missingDepartmentNote(order: Pick<StoreOrder, "department" | "status">) {
-  if (order.department?.trim()) return "";
-  if (canEditDelivery(order)) return "Falta el departamento. El texto para Dropi no lo lleva hasta que lo anotes. El total guardado no cambia.";
-  if (needsClosedDepartment(order)) {
-    return "Falta el departamento. La entrega ya no se corrige. El texto para Dropi no lo lleva hasta que lo anotes. El total guardado no cambia.";
-  }
-  return "Este pedido no tiene departamento. El texto para Dropi no lo lleva. El total guardado no cambia.";
-}
-
-export function confirmQueueNote(
-  order: Pick<StoreOrder, "status" | "department" | "lines">,
-  guides: SizeGuide[],
-) {
-  if (!readyToConfirm(order, guides)) return "";
-  const gaps: string[] = [];
-  if (needsDepartment(order)) gaps.push("el departamento");
-  if (needsCatalogCost(order)) gaps.push("el costo");
-  if (gaps.length === 0) return "Se puede confirmar desde la ficha. El total guardado no cambia.";
-  if (gaps.length === 1) return `Se puede confirmar. Falta ${gaps[0]}. El total guardado no cambia.`;
-  return `Se puede confirmar. Faltan ${gaps.join(" y ")}. El total guardado no cambia.`;
 }
 
 export {
@@ -334,12 +314,6 @@ export function skuCostGroups(
     if (line?.status === "entregado" && line.collected) collected.push(number);
   }
   return { counted, outside, collected };
-}
-
-export function costShiftPhrase(before: number | null, after: number) {
-  if (before === null) return `hoy no cierra y quedaría en ${formatCop(after)}`;
-  if (before === after) return `sigue en ${formatCop(after)}`;
-  return `pasa de ${formatCop(before)} a ${formatCop(after)}`;
 }
 
 function shiftList(rows: Array<{ number: string; before: number | null; after: number }>, bare: boolean) {
@@ -623,44 +597,6 @@ export function catalogDriftText(
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-}
-
-export function orderCostCopyNote(order: StoreOrder, guides: CostGuide[]) {
-  const adopted = adoptCatalogCosts(order, guides);
-  if (adopted.error || adopted.mode === "igual") return "";
-  const mix = catalogCostMix(order.lines, adopted.lines);
-  const mixed = mix.filled && mix.replaced;
-  const verb = mixed ? "Si las copias" : adopted.mode === "anotar" ? "Si las anotas" : "Si las usas";
-  const preface = mixed ? `${verb}, anotas lo que falta y reemplazas lo que ya no coincide. ${mix.detail}` : "";
-  const scope = skuCostScope(order.status);
-  if (scope === "fuera") {
-    const hold = accountHoldNote(order.status);
-    const body = mixed
-      ? `Este pedido sigue fuera. ${hold} El margen estimado y la utilidad no se mueven. El precio y el total guardado no cambian.`
-      : `${verb}, este pedido sigue fuera. ${hold} El margen estimado y la utilidad no se mueven. El precio y el total guardado no cambian.`;
-    return `${preface} ${body}`.replace(/ +/g, " ").trim();
-  }
-  if (scope !== "cuentan") return preface.trim();
-  const next = { ...order, lines: adopted.lines };
-  const after = orderMargin(next);
-  const parts: string[] = [];
-  if (preface) parts.push(preface);
-  if (after !== null) {
-    parts.push(
-      mixed
-        ? `El margen estimado de este pedido ${costShiftPhrase(orderMargin(order), after)}. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.`
-        : `${verb}, el margen estimado de este pedido ${costShiftPhrase(orderMargin(order), after)}. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.`,
-    );
-  }
-  if (order.status === "entregado" && order.collected) {
-    const profit = orderRealizedMargin(next);
-    if (profit !== null) {
-      parts.push(
-        `La utilidad realizada ${costShiftPhrase(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo. El total guardado no cambia.`,
-      );
-    }
-  }
-  return parts.join(" ").replace(/ +/g, " ").trim();
 }
 
 const CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
@@ -1048,265 +984,6 @@ export function closeSheetText(
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
-export type AttentionRow = {
-  order: StoreOrder;
-  note: string;
-  also: string[];
-  cta: string;
-};
-
-const OWNER_MONEY_QUEUE = new Set(["cola-cobro", "cola-flete-devolucion", "cola-costo", "cola-costo-hoy"]);
-
-export function attentionQueueIsOwnerMoney(id: string) {
-  return OWNER_MONEY_QUEUE.has(id);
-}
-
-export function attentionQueues(
-  orders: StoreOrder[],
-  guides: SizeGuide[] = [],
-  canManageOrderMoney = true,
-  costGuides: CostGuide[] = [],
-) {
-  const defs: Array<{
-    id: string;
-    title: string;
-    hint: string;
-    short: string;
-    cta: string;
-    match: (order: StoreOrder) => boolean;
-    note: (order: StoreOrder) => string;
-  }> = [
-    {
-      id: "cola-aviso-comprador",
-      title: "Aviso del comprador",
-      hint: "El cliente dejó un texto en el pedido. Léelo y márcalo. No envía mensaje ni cambia el estado. El total guardado no cambia.",
-      short: "aviso comprador",
-      cta: "Marqué leído",
-      match: needsBuyerNoteReview,
-      note: (order) => buyerNoteQueueNote(order),
-    },
-    {
-      id: "cola-confirmar",
-      title: "Se pueden confirmar",
-      hint: "Pendientes listos para confirmar. Puede faltar departamento o costo; no bloquean la confirmación. El total guardado no cambia.",
-      short: "confirmar",
-      cta: "Confirmar",
-      match: (order) => readyToConfirm(order, guides),
-      note: (order) => confirmQueueNote(order, guides) || "Listo para confirmar.",
-    },
-    {
-      id: "cola-talla",
-      title: "Falta la talla o el tamaño",
-      hint: "Pendientes que no se confirman hasta anotar la talla o el tamaño. El total guardado no cambia.",
-      short: "talla",
-      cta: "Anotar talla",
-      match: (order) => needsSize(order, guides),
-      note: (order) => missingSizeQueueNote(order, guides),
-    },
-    {
-      id: "cola-departamento",
-      title: "Falta el departamento",
-      hint: "Pedidos que todavía se pueden corregir y no tienen departamento. El total guardado no cambia.",
-      short: "departamento",
-      cta: "Anotar departamento",
-      match: needsDepartment,
-      note: () => "Falta el departamento. El total guardado no cambia.",
-    },
-    {
-      id: "cola-departamento-cerrado",
-      title: "Falta el departamento y la entrega ya no se corrige",
-      hint: "Están en transporte, entregados o devueltos. Anotar el departamento no cambia el estado ni el cobro. El total guardado no cambia.",
-      short: "departamento cerrado",
-      cta: "Anotar departamento",
-      match: needsClosedDepartment,
-      note: () => "Falta el departamento. La entrega ya no se corrige. El total guardado no cambia.",
-    },
-    {
-      id: "cola-preparacion",
-      title: "Listos para preparación",
-      hint: "Confirmados con número de Dropi anotado. Abre el paquete AG-06 o pásalos a preparación a mano. No los envía. El total guardado no cambia.",
-      short: "preparación",
-      cta: "Preparar paquete",
-      match: readyToPrepare,
-      note: (order) => prepareQueueNote(order),
-    },
-    {
-      id: "cola-despacho",
-      title: "Por anotar despacho",
-      hint: "Pedidos en preparación. El despacho se anota a mano. El total guardado no cambia.",
-      short: "despacho",
-      cta: "Anotar despacho",
-      match: readyToDispatch,
-      note: (order) => dispatchQueueNote(order),
-    },
-    {
-      id: "cola-entrega",
-      title: "Por marcar entregado",
-      hint: "Están en transporte. Marcarlos no cobra y el recaudo sigue pendiente. El total guardado no cambia.",
-      short: "entregado",
-      cta: "Marcar entregado",
-      match: readyToDeliver,
-      note: () => "Está en transporte. Marcarlo como entregado no cobra. El recaudo sigue pendiente. El total guardado no cambia.",
-    },
-    {
-      id: "cola-numero-dropi",
-      title: "Falta el número de Dropi",
-      hint: "En un confirmado, sin número no pasa a preparación. Anotarlo no lo envía ni crea el pedido. El total guardado no cambia.",
-      short: "número Dropi",
-      cta: "Anotar número",
-      match: awaitsDropiNumber,
-      note: (order) =>
-        order.status === "confirmado"
-          ? "Sin el número de Dropi no pasa a preparación. Anotarlo no lo envía ni crea el pedido. El total guardado no cambia."
-          : "Falta el número de Dropi. Anotarlo no lo envía ni crea el pedido. El total guardado no cambia.",
-    },
-    {
-      id: "cola-motivo",
-      title: "Falta el motivo de la incidencia",
-      hint: "Sin motivo no se resuelve. El cliente ve que se detuvo, sin la causa. El total guardado no cambia.",
-      short: "motivo incidencia",
-      cta: "Anotar motivo",
-      match: needsIncidenceReason,
-      note: () => "Falta el motivo. El cliente no ve la causa. Sin él no se resuelve. El total guardado no cambia.",
-    },
-    {
-      id: "cola-resolver",
-      title: "Lista para resolver la incidencia",
-      hint: "Ya tiene motivo. Resolverla la deja confirmada. No la envía a Dropi. El total guardado no cambia.",
-      short: "resolver",
-      cta: "Resolver",
-      match: readyToResolve,
-      note: () => "Ya tiene motivo. Resolverla la deja confirmada. No la envía a Dropi. El total guardado no cambia.",
-    },
-    {
-      id: "cola-devolucion",
-      title: "Falta el motivo de la devolución",
-      hint: "El cliente ve la devolución sin la causa. Anotarla no cambia el estado. El total guardado no cambia.",
-      short: "motivo devolución",
-      cta: "Anotar motivo",
-      match: needsReturnReason,
-      note: () => "Falta el motivo. El cliente no ve la causa. El total guardado no cambia.",
-    },
-    {
-      id: "cola-cobro",
-      title: "Falta anotar el recaudo",
-      hint: canManageOrderMoney
-        ? "Entregados sin la marca de cobro. Marcarla no es un cobro de este sitio. El total guardado no cambia."
-        : "Entregados sin la marca de cobro. La marca la guarda el propietario. El total guardado no cambia.",
-      short: "recaudo",
-      cta: canManageOrderMoney ? "Marcar cobrado" : "Ver pedido",
-      match: readyToCollect,
-      note: () =>
-        canManageOrderMoney
-          ? "Está entregado y el recaudo no está anotado. Marcarlo no es un cobro de este sitio. El total guardado no cambia."
-          : "Está entregado y el recaudo no está anotado. Lo marca el propietario. El total guardado no cambia.",
-    },
-    {
-      id: "cola-flete-devolucion",
-      title: "Falta anotar el flete de la devolución",
-      hint: canManageOrderMoney
-        ? "Vacío no resta. Si no hubo flete, anota 0; si lo hubo, anótalo. El total guardado no cambia."
-        : "Vacío no resta. Lo anota el propietario. El total guardado no cambia.",
-      short: "flete devolución",
-      cta: canManageOrderMoney ? "Anotar flete" : "Ver pedido",
-      match: needsReturnFreight,
-      note: () =>
-        canManageOrderMoney
-          ? "El flete no está anotado. Vacío no resta. El total guardado no cambia."
-          : "El flete no está anotado. Lo anota el propietario. El total guardado no cambia.",
-    },
-    {
-      id: "cola-costo",
-      title: "Sin costo en el pedido",
-      hint: canManageOrderMoney
-        ? "Sin costo, envío o comisiones de la ficha. Si otra cifra ya no coincide, la misma copia la reemplaza. Si ya está cobrado, falta para la utilidad realizada. Copiarlas no cambia el total guardado."
-        : "Sin costo, envío o comisiones de la ficha. Si otra cifra ya no coincide, la misma copia del propietario la reemplaza. El total guardado no cambia.",
-      short: "costo",
-      cta: canManageOrderMoney ? "Copiar costo" : "Ver pedido",
-      match: needsCatalogCost,
-      note: (order) => {
-        const warning = canManageOrderMoney
-          ? costQueueWarning(order)
-          : "Falta el costo en el pedido. Lo copia el propietario. El total guardado no cambia.";
-        const fill = orderCostCopyNote(order, costGuides);
-        return fill ? `${warning} ${fill}` : warning;
-      },
-    },
-    {
-      id: "cola-costo-hoy",
-      title: "La ficha de hoy tiene otro costo",
-      hint: canManageOrderMoney
-        ? "El pedido conserva el costo guardado. El botón del pedido copia las cifras de hoy. No cambia el precio ni el total guardado."
-        : "El pedido conserva el costo guardado. Lo copia el propietario. No cambia el precio ni el total guardado.",
-      short: "costo de hoy",
-      cta: canManageOrderMoney ? "Usar las cifras de hoy" : "Ver pedido",
-      match: (order) => costDrift(order, costGuides).length > 0,
-      note: (order) => {
-        const detail = [costDriftNote(costDrift(order, costGuides)), orderCostCopyNote(order, costGuides)].filter(Boolean).join(" ");
-        return canManageOrderMoney
-          ? `${detail} El botón del pedido copia esas cifras. Esta lista no las guarda.`
-          : `${detail} Lo copia el propietario.`;
-      },
-    },
-    {
-      id: "cola-aviso",
-      title: "Falta avisarle al cliente",
-      hint: "El estado ya cambió y todavía no marcaste que le avisaste. Esa marca no envía el mensaje. El total guardado no cambia.",
-      short: "aviso al cliente",
-      cta: "Marcar aviso",
-      match: needsCustomerNotice,
-      note: () => "Falta avisarle. El mensaje está en la ficha. El total guardado no cambia.",
-    },
-    {
-      id: "cola-numero-cerrado",
-      title: "Falta el número en un pedido ya cerrado",
-      hint: "Incidencia, entregado o devuelto. Anotarlo no resuelve, no crea otro pedido y no lo envía. El total guardado no cambia.",
-      short: "número Dropi",
-      cta: "Anotar número",
-      match: needsLateDropiNumber,
-      note: () => "Falta el número de Dropi. Anotarlo no crea otro pedido ni lo envía. El total guardado no cambia.",
-    },
-  ];
-
-  const claimed = new Set<string>();
-  const ordered = canManageOrderMoney
-    ? defs
-    : [
-        ...defs.filter((def) => !attentionQueueIsOwnerMoney(def.id)),
-        ...defs.filter((def) => attentionQueueIsOwnerMoney(def.id)),
-      ];
-  return ordered
-    .map((def) => {
-      const rows: AttentionRow[] = [];
-      for (const order of orders) {
-        if (!def.match(order) || claimed.has(order.id)) continue;
-        claimed.add(order.id);
-        const also = defs.filter((other) => other.id !== def.id && other.match(order)).map((other) => {
-          if (other.id !== "cola-costo" || !canManageOrderMoney) return other.short;
-          const adopted = adoptCatalogCosts(order, costGuides);
-          return !adopted.error && catalogCostMix(order.lines, adopted.lines).replaced ? "costo y cifras" : other.short;
-        });
-        let cta = def.cta;
-        if (def.id === "cola-costo" && canManageOrderMoney) {
-          const adopted = adoptCatalogCosts(order, costGuides);
-          if (!adopted.error && catalogCostMix(order.lines, adopted.lines).replaced) cta = "Copiar costo y cifras";
-        }
-        rows.push({ order, note: def.note(order), also, cta });
-      }
-      return { id: def.id, title: def.title, hint: def.hint, rows };
-    })
-    .filter((queue) => queue.rows.length > 0);
-}
-
-export function attentionCostAside(note: string, order: StoreOrder, guides: CostGuide[], canManageOrderMoney = true) {
-  const copy = orderCostCopyNote(order, guides);
-  if (!copy || note.includes(copy)) return "";
-  const who = canManageOrderMoney
-    ? "El botón del pedido lo copia. Esta lista no lo guarda."
-    : "Lo copia el propietario. Esta lista no lo guarda.";
-  return `Ese costo no es el siguiente paso. ${copy} ${who}`;
-}
-
 export function attentionSheetText(
   orders: StoreOrder[],
   guides: SizeGuide[] = [],
@@ -1370,7 +1047,7 @@ export function attentionRowCopyText(
   canManageOrderMoney = true,
   priceGuides: PriceGuide[] = [],
   costGuides: CostGuide[] = [],
-) {
+): string {
   const place = [row.order.city, row.order.department].filter(Boolean).join(" · ");
   const lines = [
     queueTitle,
@@ -1570,55 +1247,6 @@ export function validateCustomerReason(raw: string) {
   if (!value) return { value: null, error: "Escribe el motivo para el cliente, hasta 160 caracteres." };
   if (value.length > 160) return { value: null, error: "El motivo para el cliente puede tener hasta 160 caracteres." };
   return { value, error: null as string | null };
-}
-
-export function cancelledByCustomer(order: { status: OrderStatus; history?: OrderEvent[] }) {
-  return order.status === "cancelado" && (order.history ?? []).some((event) => event.summary.startsWith("Canceló su pedido"));
-}
-
-const NOTICE_STATUS: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado", "devuelto", "cancelado", "incidencia"];
-
-export function needsIncidenceReason(order: { status: OrderStatus; customerReason?: string }) {
-  return order.status === "incidencia" && !order.customerReason?.trim();
-}
-
-export function needsReturnReason(order: { status: OrderStatus; customerReason?: string }) {
-  return order.status === "devuelto" && !order.customerReason?.trim();
-}
-
-export function needsReturnFreight(order: { status: OrderStatus; returnFreight?: number }) {
-  return order.status === "devuelto" && typeof order.returnFreight !== "number";
-}
-
-export function customerMissingReasonNote(order: { status: OrderStatus; customerReason?: string }) {
-  if (order.customerReason?.trim()) return "";
-  if (order.status === "incidencia") return "Todavía no dejó el motivo de la incidencia.";
-  if (order.status === "devuelto") return "Todavía no dejó el motivo de la devolución.";
-  return "";
-}
-
-export function needsCustomerNotice(order: { status: OrderStatus; customerNotifiedAt?: string; history?: OrderEvent[] }) {
-  if (order.customerNotifiedAt) return false;
-  if (cancelledByCustomer(order)) return false;
-  return NOTICE_STATUS.includes(order.status);
-}
-
-/** Hay aviso del comprador sin marca de lectura en el panel. */
-export function needsBuyerNoteReview(
-  order: Pick<StoreOrder, "status" | "buyerNote" | "buyerNoteSeenAt" | "history">,
-) {
-  if (!order.buyerNote?.trim()) return false;
-  if (order.buyerNoteSeenAt) return false;
-  if (order.status === "cancelado") return false;
-  if (cancelledByCustomer(order)) return false;
-  return true;
-}
-
-export function buyerNoteQueueNote(order: Pick<StoreOrder, "buyerNote">) {
-  const text = order.buyerNote?.trim() ?? "";
-  if (!text) return "El cliente dejó un aviso. Léelo en el pedido. El total guardado no cambia.";
-  const clipped = text.length > 120 ? `${text.slice(0, 117).trimEnd()}…` : text;
-  return `${clipped} El total guardado no cambia.`;
 }
 
 const CUSTOMER_PATH: Array<{ status: OrderStatus; label: string }> = [

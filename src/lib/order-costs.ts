@@ -14,6 +14,8 @@ export type CostLine = {
   title: string;
   unitPrice: number;
   quantity: number;
+  variant?: string;
+  sizeKind?: import("@/lib/catalog").SizeKind;
   unitCost?: number;
   unitShipping?: number;
   unitCommissions?: number;
@@ -54,11 +56,15 @@ function lineNeedsCatalogCost(line: Pick<CostLine, "unitCost" | "unitShipping" |
   return typeof line.unitCost !== "number" || typeof line.unitShipping !== "number" || typeof line.unitCommissions !== "number";
 }
 
-export function needsCatalogCost(order: { lines: CostLine[] }) {
+export function needsCatalogCost(order: {
+  lines: Array<Pick<CostLine, "unitCost" | "unitShipping" | "unitCommissions"> & { title?: string }>;
+}) {
   return order.lines.some(lineNeedsCatalogCost);
 }
 
-export function catalogCostQueueNote(order: { lines: CostLine[] }) {
+export function catalogCostQueueNote(order: {
+  lines: Array<Pick<CostLine, "unitCost" | "unitShipping" | "unitCommissions" | "title">>;
+}) {
   const titles = order.lines.filter(lineNeedsCatalogCost).map((line) => line.title);
   if (titles.length === 0) return "";
   if (titles.length === 1) return `Falta el costo de ${titles[0]}.`;
@@ -428,4 +434,48 @@ export function previewMarginsWithFreight(
     realized: orderRealizedMargin(next),
     returnFreight: recordedReturnFreight(next),
   };
+}
+
+export function costShiftPhrase(before: number | null, after: number) {
+  if (before === null) return `hoy no cierra y quedaría en ${formatCop(after)}`;
+  if (before === after) return `sigue en ${formatCop(after)}`;
+  return `pasa de ${formatCop(before)} a ${formatCop(after)}`;
+}
+
+export function orderCostCopyNote(order: CostOrder, guides: CostGuide[]) {
+  const adopted = adoptCatalogCosts(order, guides);
+  if (adopted.error || adopted.mode === "igual") return "";
+  const mix = catalogCostMix(order.lines, adopted.lines);
+  const mixed = mix.filled && mix.replaced;
+  const verb = mixed ? "Si las copias" : adopted.mode === "anotar" ? "Si las anotas" : "Si las usas";
+  const preface = mixed ? `${verb}, anotas lo que falta y reemplazas lo que ya no coincide. ${mix.detail}` : "";
+  const scope = skuCostScope(order.status);
+  if (scope === "fuera") {
+    const hold = accountHoldNote(order.status);
+    const body = mixed
+      ? `Este pedido sigue fuera. ${hold} El margen estimado y la utilidad no se mueven. El precio y el total guardado no cambian.`
+      : `${verb}, este pedido sigue fuera. ${hold} El margen estimado y la utilidad no se mueven. El precio y el total guardado no cambian.`;
+    return `${preface} ${body}`.replace(/ +/g, " ").trim();
+  }
+  if (scope !== "cuentan") return preface.trim();
+  const next = { ...order, lines: adopted.lines };
+  const after = orderMargin(next);
+  const parts: string[] = [];
+  if (preface) parts.push(preface);
+  if (after !== null) {
+    parts.push(
+      mixed
+        ? `El margen estimado de este pedido ${costShiftPhrase(orderMargin(order), after)}. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.`
+        : `${verb}, el margen estimado de este pedido ${costShiftPhrase(orderMargin(order), after)}. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.`,
+    );
+  }
+  if (order.status === "entregado" && order.collected) {
+    const profit = orderRealizedMargin(next);
+    if (profit !== null) {
+      parts.push(
+        `La utilidad realizada ${costShiftPhrase(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo. El total guardado no cambia.`,
+      );
+    }
+  }
+  return parts.join(" ").replace(/ +/g, " ").trim();
 }

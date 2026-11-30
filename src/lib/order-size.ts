@@ -1,7 +1,8 @@
 /** Talla/tamaño pendiente y bloqueo de confirmación. */
 import { sizeChoiceLabel, variantFits, type SizeKind } from "@/lib/catalog";
 import type { OrderStatus } from "@/lib/demo-data";
-import { canEditLines } from "@/lib/order-edit-gates";
+import { needsCatalogCost } from "@/lib/order-costs";
+import { canEditLines, needsDepartment } from "@/lib/order-edit-gates";
 
 export type SizeGuide = {
   sku: string;
@@ -113,4 +114,29 @@ export function pendingSizeHoldPhrase(count: number, kind: SizeKind, place: "fic
 export function lineName(line: { title: string; variant?: string; sizeKind?: SizeKind }) {
   const choice = sizeChoiceLabel(line.sizeKind, line.variant ?? "");
   return choice ? `${line.title} · ${choice}` : line.title;
+}
+
+export function confirmQueueNote(
+  order: {
+    status: OrderStatus;
+    department?: string;
+    lines: Array<{
+      sku: string;
+      title: string;
+      variant?: string;
+      sizeKind?: SizeKind;
+      unitCost?: number;
+      unitShipping?: number;
+      unitCommissions?: number;
+    }>;
+  },
+  guides: SizeGuide[],
+) {
+  if (!readyToConfirm(order, guides)) return "";
+  const gaps: string[] = [];
+  if (needsDepartment(order)) gaps.push("el departamento");
+  if (needsCatalogCost(order)) gaps.push("el costo");
+  if (gaps.length === 0) return "Se puede confirmar desde la ficha. El total guardado no cambia.";
+  if (gaps.length === 1) return `Se puede confirmar. Falta ${gaps[0]}. El total guardado no cambia.`;
+  return `Se puede confirmar. Faltan ${gaps.join(" y ")}. El total guardado no cambia.`;
 }
