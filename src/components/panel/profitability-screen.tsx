@@ -26,7 +26,9 @@ import {
 } from "@/lib/store-order";
 import { CloseSheet } from "@/components/panel/close-sheet";
 import { CloseBasisControl, PeriodControl } from "@/components/panel/period-control";
+import { ProfitabilityAnalystPanel } from "@/components/panel/profitability-analyst-panel";
 import { usePanelQuery } from "@/components/panel/panel-shell";
+import type { AnalystReading } from "@/server/agent-tools";
 
 function outsideCopyNote(all: StoreOrder[], sku: string, guides: CostGuide[]) {
   const guide = guides.find((item) => item.sku === sku);
@@ -48,11 +50,24 @@ export function ProfitabilityScreen({
   orders,
   today,
   canManageOrderMoney = false,
+  analystReading = null,
+  analystMarginSku = "",
+  analystError = null,
+  analystOrders = null,
 }: {
   products: CatalogProduct[];
   orders: StoreOrder[];
   today: string;
   canManageOrderMoney?: boolean;
+  analystReading?: AnalystReading | null;
+  analystMarginSku?: string;
+  analystError?: string | null;
+  analystOrders?: {
+    revenue: number;
+    estimatedMargin: number;
+    orderCount: number;
+    missingCostLines: number;
+  } | null;
 }) {
   const [storePeriod, setStorePeriod] = useState<Period>("7d");
   const [basis, setBasis] = useState<CloseBasis>("creados");
@@ -94,6 +109,16 @@ export function ProfitabilityScreen({
           ? "Resultados. Lo que dejaron los pedidos. No es el margen del precio actual. Dropi no está conectado."
           : "Resultados. Lo que dejaron los pedidos. No es el margen del precio actual. Esta página solo lee. El flete, el costo y el cobro los guarda el propietario. Dropi no está conectado."}
       </p>
+
+      {analystOrders ? (
+        <ProfitabilityAnalystPanel
+          products={products.map((product) => ({ sku: product.sku, title: product.title }))}
+          reading={analystReading}
+          marginSku={analystMarginSku}
+          agentError={analystError}
+          ordersSummary={analystOrders}
+        />
+      ) : null}
 
       <section className="mt-5" aria-labelledby="resultados-reales">
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuenta</p>

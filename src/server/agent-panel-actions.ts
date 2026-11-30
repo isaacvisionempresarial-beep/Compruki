@@ -106,6 +106,16 @@ export async function generateContentDraftsAction(formData: FormData) {
   redirect(agentesRedirect({ q, categoria, sku }));
 }
 
+function rentabilidadRedirect(params: Record<string, string | undefined>) {
+  const sp = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    const trimmed = value?.trim();
+    if (trimmed) sp.set(key, trimmed);
+  }
+  const query = sp.toString();
+  return query ? `/panel/rentabilidad?${query}` : "/panel/rentabilidad";
+}
+
 export async function runAnalystAction(formData: FormData) {
   const access = await assertPanelAccess();
   if (!access) redirect("/ingresar");
@@ -114,6 +124,8 @@ export async function runAnalystAction(formData: FormData) {
   const q = String(formData.get("q") ?? "").trim();
   const categoria = String(formData.get("categoria") ?? "").trim();
   const sku = String(formData.get("sku") ?? "").trim();
+  const returnTo = String(formData.get("returnTo") ?? "").trim();
+  const toRentabilidad = returnTo === "rentabilidad";
 
   const policy = await evaluateAgentPolicy("AG-04");
   if (!policy.ok) {
@@ -124,6 +136,15 @@ export async function runAnalystAction(formData: FormData) {
       createdBy: access.user.id,
       actorName: access.actorName,
     });
+    if (toRentabilidad) {
+      redirect(
+        rentabilidadRedirect({
+          marginSku: focusSku || undefined,
+          agente: "AG-04",
+          agenteError: policy.reason.slice(0, 280),
+        }),
+      );
+    }
     redirect(agentDeniedRedirect("AG-04", policy.reason, { q, categoria, sku, marginSku: focusSku || undefined }));
   }
 
@@ -144,6 +165,9 @@ export async function runAnalystAction(formData: FormData) {
     actorName: access.actorName,
   });
 
+  if (toRentabilidad) {
+    redirect(rentabilidadRedirect({ marginSku: focusSku || undefined, lectura: "1" }));
+  }
   redirect(agentesRedirect({ q, categoria, sku, marginSku: focusSku || undefined, lectura: "1" }));
 }
 
