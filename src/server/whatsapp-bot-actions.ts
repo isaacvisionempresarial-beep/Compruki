@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 import {
   deleteTenantFaqEntry,
+  ensureDropiFaqSeeds,
   listTenantFaq,
   probeTenantFaqTable,
   upsertTenantFaqEntry,
@@ -36,12 +37,40 @@ export async function loadWhatsAppBotPanelData() {
       faq: [] as Awaited<ReturnType<typeof listTenantFaq>>,
     };
   }
-  const [settings, faqReady, faq] = await Promise.all([
+  const faqReady = await probeTenantFaqTable();
+  if (faqReady) {
+    await ensureDropiFaqSeeds(access.tenantId).catch(() => 0);
+  }
+  const [settings, faq] = await Promise.all([
     readWhatsAppBotSettings(access.tenantId),
-    probeTenantFaqTable(),
     listTenantFaq(access.tenantId),
   ]);
   return { canManage: true, faqReady, settings, faq };
+}
+
+export async function toggleTenantFaqAction(
+  _prev: BotPanelState,
+  formData: FormData,
+): Promise<BotPanelState> {
+  const access = await requireWaManage();
+  if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
+  const id = String(formData.get("id") || "").trim();
+  if (!id) return { error: "Falta el id.", ok: null };
+  const enabled = String(formData.get("enabled") || "") === "1";
+  const current = (await listTenantFaq(access.tenantId)).find((row) => row.id === id);
+  if (!current) return { error: "FAQ no encontrada.", ok: null };
+  const result = await upsertTenantFaqEntry({
+    id: current.id,
+    category: current.category,
+    question: current.question,
+    answer: current.answer,
+    keywords: current.keywords,
+    enabled,
+    sortOrder: current.sortOrder,
+  });
+  if (result.error) return { error: result.error, ok: null };
+  revalidatePath("/panel/whatsapp");
+  return { error: null, ok: enabled ? "FAQ activa." : "FAQ pausada." };
 }
 
 export async function updateWhatsAppBotSettingsAction(
@@ -76,12 +105,12 @@ export async function upsertTenantFaqAction(
     question: String(formData.get("question") || ""),
     answer: String(formData.get("answer") || ""),
     keywords: String(formData.get("keywords") || ""),
-    enabled: String(formData.get("enabled") || "1") !== "0",
+    enabled: formData.getAll("enabled").map(String).includes("1"),
     sortOrder: Number(formData.get("sortOrder") || 100),
   });
   if (result.error) return { error: result.error, ok: null };
   revalidatePath("/panel/whatsapp");
-  return { error: null, ok: result.id ? "FAQ guardada." : "FAQ creada." };
+  return { error: null, ok: "FAQ guardada." };
 }
 
 export async function deleteTenantFaqAction(

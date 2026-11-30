@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { cx } from "@/lib/cx";
 import type { TenantFaqEntry } from "@/server/tenant-faq";
 import type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import {
   deleteTenantFaqAction,
+  toggleTenantFaqAction,
   updateWhatsAppBotSettingsAction,
   upsertTenantFaqAction,
   type BotPanelState,
@@ -47,9 +48,11 @@ export function WhatsAppBotPanel({
   );
   const [faqState, faqAction, savingFaq] = useActionState(upsertTenantFaqAction, empty);
   const [deleteState, deleteAction, deleting] = useActionState(deleteTenantFaqAction, empty);
+  const [toggleState, toggleAction, toggling] = useActionState(toggleTenantFaqAction, empty);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
-  const flash = settingsState.ok || faqState.ok || deleteState.ok;
-  const error = settingsState.error || faqState.error || deleteState.error;
+  const flash = settingsState.ok || faqState.ok || deleteState.ok || toggleState.ok;
+  const error = settingsState.error || faqState.error || deleteState.error || toggleState.error;
 
   return (
     <section className={card} aria-labelledby="bot-wa">
@@ -60,8 +63,7 @@ export function WhatsAppBotPanel({
             Bot WhatsApp
           </h2>
           <p className="mt-0.5 text-[11px] text-muted">
-            Auto-responde con FAQ de operación y ficha de producto. Handoff temporizado a CRM y
-            retoma antes de cerrar la ventana 24 h.
+            Auto-responde con FAQ de operación y ficha de producto. Handoff a CRM y retoma 24 h.
           </p>
         </div>
         <span
@@ -81,7 +83,7 @@ export function WhatsAppBotPanel({
       {!faqReady ? (
         <p className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] text-warning">
           Ejecuta <span className="font-semibold">supabase/migrations/024_whatsapp_bot_faq.sql</span>{" "}
-          en Supabase para activar bot + FAQ.
+          en Supabase.
         </p>
       ) : null}
 
@@ -165,13 +167,14 @@ export function WhatsAppBotPanel({
 
       <div className="mt-4 border-t border-line pt-3">
         <p className={labelCap}>FAQ de operación</p>
-        <h3 className="text-sm font-bold text-ink">Preguntas generales (no de ficha)</h3>
+        <h3 className="text-sm font-bold text-ink">Preguntas generales (Dropi / logística)</h3>
         <p className="mt-0.5 text-[11px] text-muted">
-          Pedidos, envíos, pagos, horarios, posventa. El conocimiento de producto sigue en la ficha
-          (campo Respuestas).
+          Edita, pausa o elimina. Al abrir esta página se agregan sugeridas Dropi si faltan. Producto
+          = ficha.
         </p>
 
-        <form action={faqAction} className="mt-2 space-y-1.5">
+        <form action={faqAction} className="mt-2 space-y-1.5 rounded-[8px] border border-line bg-canvas px-2 py-1.5">
+          <p className="text-[10px] font-bold text-muted uppercase">Nueva FAQ</p>
           <div className="grid gap-1.5 sm:grid-cols-2">
             <label className="block">
               <span className={labelCap}>Categoría</span>
@@ -194,7 +197,7 @@ export function WhatsAppBotPanel({
           </label>
           <label className="block">
             <span className={labelCap}>Respuesta</span>
-            <textarea name="answer" required maxLength={1200} rows={3} className={cx(area, "mt-0.5")} />
+            <textarea name="answer" required maxLength={1200} rows={2} className={cx(area, "mt-0.5")} />
           </label>
           <label className="block">
             <span className={labelCap}>Palabras clave (coma)</span>
@@ -214,31 +217,116 @@ export function WhatsAppBotPanel({
         {faq.length === 0 ? (
           <p className="mt-2 text-[11px] text-muted">Aún no hay entradas FAQ.</p>
         ) : (
-          <ul className="mt-2 space-y-1.5">
-            {faq.map((entry) => (
-              <li
-                key={entry.id}
-                className="rounded-[8px] border border-line bg-canvas px-2 py-1.5 text-[11px]"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="font-semibold text-ink">
-                      <span className="text-muted uppercase">{entry.category}</span> · {entry.question}
-                    </p>
-                    <p className="mt-0.5 text-muted">{entry.answer}</p>
-                    {entry.keywords ? (
-                      <p className="mt-0.5 text-[10px] text-muted">Claves: {entry.keywords}</p>
-                    ) : null}
-                  </div>
-                  <form action={deleteAction}>
-                    <input type="hidden" name="id" value={entry.id} />
-                    <button type="submit" disabled={deleting || !faqReady} className={btn}>
-                      ×
-                    </button>
-                  </form>
-                </div>
-              </li>
-            ))}
+          <ul className="mt-2 space-y-1">
+            {faq.map((entry) => {
+              const editing = editingId === entry.id;
+              return (
+                <li
+                  key={entry.id}
+                  className={cx(
+                    "rounded-[8px] border px-2 py-1.5 text-[11px]",
+                    entry.enabled ? "border-line bg-canvas" : "border-line bg-subtle opacity-80",
+                  )}
+                >
+                  {editing ? (
+                    <form
+                      action={faqAction}
+                      className="space-y-1.5"
+                      onSubmit={() => setEditingId(null)}
+                    >
+                      <input type="hidden" name="id" value={entry.id} />
+                      <div className="grid gap-1.5 sm:grid-cols-2">
+                        <select name="category" defaultValue={entry.category} className={ctrl}>
+                          {CATEGORIES.map(([id, label]) => (
+                            <option key={id} value={id}>
+                              {label}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          name="sortOrder"
+                          type="number"
+                          defaultValue={entry.sortOrder}
+                          className={ctrl}
+                        />
+                      </div>
+                      <input
+                        name="question"
+                        required
+                        maxLength={240}
+                        defaultValue={entry.question}
+                        className={ctrl}
+                      />
+                      <textarea
+                        name="answer"
+                        required
+                        maxLength={1200}
+                        rows={2}
+                        defaultValue={entry.answer}
+                        className={area}
+                      />
+                      <input
+                        name="keywords"
+                        maxLength={400}
+                        defaultValue={entry.keywords}
+                        className={ctrl}
+                      />
+                      <input type="hidden" name="enabled" value={entry.enabled ? "1" : "0"} />
+                      <div className="flex flex-wrap gap-1">
+                        <button type="submit" disabled={savingFaq} className={btnDark}>
+                          Guardar
+                        </button>
+                        <button type="button" className={btn} onClick={() => setEditingId(null)}>
+                          Cancelar
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold leading-snug text-ink">
+                          <span className="text-muted uppercase">{entry.category}</span>
+                          {!entry.enabled ? (
+                            <span className="ml-1 rounded-[4px] bg-warning-tint px-1 text-[9px] font-bold text-warning uppercase">
+                              Pausada
+                            </span>
+                          ) : null}
+                          {" · "}
+                          {entry.question}
+                        </p>
+                        <p className="mt-0.5 line-clamp-2 leading-snug text-muted">{entry.answer}</p>
+                        {entry.keywords ? (
+                          <p className="mt-0.5 text-[10px] text-muted">Claves: {entry.keywords}</p>
+                        ) : null}
+                      </div>
+                      <div className="flex shrink-0 flex-wrap gap-1">
+                        <button type="button" className={btn} onClick={() => setEditingId(entry.id)}>
+                          Editar
+                        </button>
+                        <form action={toggleAction}>
+                          <input type="hidden" name="id" value={entry.id} />
+                          <input type="hidden" name="enabled" value={entry.enabled ? "0" : "1"} />
+                          <button type="submit" disabled={toggling || !faqReady} className={btn}>
+                            {entry.enabled ? "Pausar" : "Activar"}
+                          </button>
+                        </form>
+                        <form action={deleteAction}>
+                          <input type="hidden" name="id" value={entry.id} />
+                          <button
+                            type="submit"
+                            disabled={deleting || !faqReady}
+                            className={btn}
+                            aria-label="Eliminar FAQ"
+                          >
+                            Eliminar
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
