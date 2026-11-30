@@ -7,6 +7,7 @@ import { probeTenantFaqTable } from "@/server/tenant-faq";
 import { probeTenantQuickRepliesTable } from "@/server/tenant-quick-replies";
 import { probeWhatsAppTables } from "@/server/whatsapp/connection";
 import { metaWaConfigured } from "@/server/whatsapp/env";
+import { probeOrdersIndexedColumns } from "@/server/pg-persistence";
 import { pushVapidConfigured } from "@/server/push/env";
 import { probePushSubscriptionsTable } from "@/server/push/subscriptions";
 import { probeInboxTables } from "@/server/whatsapp-inbox";
@@ -39,6 +40,8 @@ export type HealthChecks = {
   pushVapid: boolean;
   /** Tabla panel_push_subscriptions (027). */
   pushSubscriptions: boolean;
+  /** Columnas status/customer_name/total/collected en orders (028). */
+  ordersIndexed: boolean;
   /** Clave presente; el probe vivo va en openaiConnected. No bloquea ok. */
   openaiKey: boolean;
 };
@@ -79,6 +82,7 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
     ),
     pushVapid: pushVapidConfigured(),
     pushSubscriptions: false,
+    ordersIndexed: false,
     openaiKey: openAIKeyConfigured(),
   };
 
@@ -99,6 +103,7 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
       whatsappBotFaq,
       quickReplies,
       pushSubscriptions,
+      ordersIndexed,
     ] = await Promise.all([
       probeProductQuestionsTable(),
       probeFollowupsTable(),
@@ -108,6 +113,7 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
       probeTenantFaqTable(),
       probeTenantQuickRepliesTable(),
       probePushSubscriptionsTable(),
+      probeOrdersIndexedColumns(),
     ]);
     checks.productQuestions = productQuestions;
     checks.followupTasks = followupTasks;
@@ -117,6 +123,7 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
     checks.whatsappBotFaq = whatsappBotFaq;
     checks.quickReplies = quickReplies;
     checks.pushSubscriptions = pushSubscriptions;
+    checks.ordersIndexed = ordersIndexed;
   }
 
   const openaiProbe = await probeOpenAI();

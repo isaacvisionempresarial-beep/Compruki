@@ -81,6 +81,11 @@ export default async function SettingsPage() {
       label: "panel_push_subscriptions (027)",
       hint: "Migración supabase/migrations/027_panel_push_subscriptions.sql. Sin ella no se guardan dispositivos.",
     },
+    {
+      key: "ordersIndexed",
+      label: "orders status/total (028)",
+      hint: "Migración supabase/migrations/028_orders_indexed_columns.sql. Indexa status, nombre, total y cobro.",
+    },
   ];
 
   return (

@@ -25,6 +25,7 @@ Ejecutar si el check correspondiente en `/panel/ajustes` está en rojo:
 | 024–025 | tenant_faq + seeds | Bot AG-11 |
 | 026 | tenant_quick_replies | Respuestas rápidas Inbox |
 | 027 | panel_push_subscriptions | Web Push equipo |
+| 028 | orders indexed columns | status, customer_name, total, collected |
 
 Auth → URL Configuration:
 
