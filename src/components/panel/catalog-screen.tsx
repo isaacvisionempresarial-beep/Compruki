@@ -1,47 +1,30 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { productMargin, type CatalogProduct } from "@/lib/catalog";
-import { campaignPath } from "@/lib/campaign";
-import { formatCop, formatDay } from "@/lib/format";
+import { type CatalogProduct } from "@/lib/catalog";
 import {
   catalogDriftText,
   fichaDrift,
   fichaDriftNote,
-  orderFocusHref,
+  outsideCostCopyNote,
   pendingSizeHoldPhrase,
   pendingSizeHolds,
-  outsideCostCopyNote,
   skuCostGroupNote,
   skuCostGroups,
   skuCostPreviewNote,
   storedSkuLines,
   type StoreOrder,
 } from "@/lib/store-order";
-import { cx } from "@/lib/cx";
 import { usePanelQuery } from "@/components/panel/panel-shell";
-import { ProductMarks, driftLinkTitle } from "@/components/panel/catalog-shared";
+import { CatalogListSection } from "@/components/panel/catalog-list-section";
 import {
-  deactivateProductAction,
-  deleteProductAction,
-  type ProductLifecycleState,
-} from "@/server/catalog-actions";
+  CATALOG_FILTERS,
+  matchesCatalogProduct,
+  type CatalogFilterId,
+} from "@/components/panel/catalog-screen-shared";
 
 export { ProductEditor, ProductDangerZone } from "@/components/panel/product-editor";
-
-const filters = [
-  { id: "todos", label: "Todos" },
-  { id: "diferencia", label: "Otra cifra" },
-  { id: "preguntas", label: "Preguntas abiertas" },
-  { id: "tienda", label: "En tienda" },
-  { id: "agotados", label: "Publicado no pedible" },
-  { id: "ocultos", label: "Borrador" },
-] as const;
-
-type FilterId = (typeof filters)[number]["id"];
-
-const lifecycleInitial: ProductLifecycleState = { error: null, message: null };
 
 export function CatalogScreen({
   products,
@@ -54,10 +37,10 @@ export function CatalogScreen({
   orders: StoreOrder[];
   canManageCommerce?: boolean;
   openQuestionCounts?: Record<string, number>;
-  initialFilter?: FilterId;
+  initialFilter?: CatalogFilterId;
 }) {
-  const [filter, setFilter] = useState<FilterId>(() =>
-    filters.some((item) => item.id === initialFilter) ? initialFilter : "todos",
+  const [filter, setFilter] = useState<CatalogFilterId>(() =>
+    CATALOG_FILTERS.some((item) => item.id === initialFilter) ? initialFilter : "todos",
   );
   const query = usePanelQuery().trim().toLocaleLowerCase("es");
   const skusInOrders = useMemo(() => {
@@ -151,7 +134,7 @@ export function CatalogScreen({
   const visible = useMemo(
     () =>
       searched.filter((product) =>
-        matches(product, filter, rowDrift.has(product.sku), openQuestionCounts[product.sku] ?? 0),
+        matchesCatalogProduct(product, filter, rowDrift.has(product.sku), openQuestionCounts[product.sku] ?? 0),
       ),
     [searched, filter, rowDrift, openQuestionCounts],
   );
@@ -194,410 +177,20 @@ export function CatalogScreen({
         </div>
       </div>
 
-      <div className="elevate-1 mt-3 rounded-[12px] border border-line bg-card px-3 py-2.5">
-        <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Filtrar productos">
-          {filters.map((item) => {
-            const count = searched.filter((product) =>
-              matches(product, item.id, rowDrift.has(product.sku), openQuestionCounts[product.sku] ?? 0),
-            ).length;
-            const selectedFilter = filter === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="radio"
-                aria-checked={selectedFilter}
-                className={cx(
-                  "min-h-8 rounded-[8px] px-2.5 text-[12px] font-semibold",
-                  selectedFilter ? "bg-primary text-on-dark" : "border border-line bg-canvas text-muted",
-                )}
-                onClick={() => setFilter(item.id)}
-              >
-                {item.label}
-                <span className="ml-1 tabular-nums">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {rowDrift.size > 0 ? (
-        <p className="mt-2 text-[11px] leading-4 text-warning">
-          Hay fichas con precio o costo distinto al de algunos pedidos.
-        </p>
-      ) : null}
-      <CatalogDriftSheet text={driftText} />
-
-      {visible.length === 0 ? (
-        <div className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
-          <p className="text-sm text-muted">
-            {catalogEmptyMessage(products.length, searched.length, filter, query, canManageCommerce)}
-          </p>
-          {products.length === 0 && canManageCommerce ? (
-            <Link
-              href="/panel/catalogo/nuevo"
-              className="mt-2 inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-            >
-              Nuevo producto
-            </Link>
-          ) : null}
-        </div>
-      ) : (
-        <ul className="elevate-1 mt-2 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-card">
-          {visible.map((product) => (
-            <CatalogProductRow
-              key={product.id}
-              product={product}
-              hasOrders={skusInOrders.has(product.sku)}
-              hold={holds.get(product.sku) ?? null}
-              drift={rowDrift.get(product.sku) ?? null}
-              openQuestionCount={openQuestionCounts[product.sku] ?? 0}
-              canManageCommerce={canManageCommerce}
-            />
-          ))}
-        </ul>
-      )}
+      <CatalogListSection
+        products={products}
+        searched={searched}
+        visible={visible}
+        filter={filter}
+        setFilter={setFilter}
+        rowDrift={rowDrift}
+        openQuestionCounts={openQuestionCounts}
+        query={query}
+        canManageCommerce={canManageCommerce}
+        driftText={driftText}
+        skusInOrders={skusInOrders}
+        holds={holds}
+      />
     </div>
   );
 }
-
-function CatalogProductRow({
-  product,
-  hasOrders,
-  hold,
-  drift,
-  openQuestionCount,
-  canManageCommerce,
-}: {
-  product: CatalogProduct;
-  hasOrders: boolean;
-  hold: { orders: number; kind: "talla" | "tamano" } | null;
-  drift: { note: string; plan: string; preview: string; outside: string; numbers: string[]; pending: string[]; cancel: string[]; incidence: string[]; returned: string[] } | null;
-  openQuestionCount: number;
-  canManageCommerce: boolean;
-}) {
-  const margin = productMargin(product);
-  const cover = product.assets.find((asset) => asset.kind === "image");
-  const sizeCount = product.variants.length;
-  const sizeWord =
-    product.sizeKind === "tamano"
-      ? sizeCount === 1
-        ? "tamaño"
-        : "tamaños"
-      : sizeCount === 1
-        ? "talla"
-        : "tallas";
-  const meta = [
-    `SKU ${product.sku}`,
-    product.category || "",
-    sizeCount > 0 ? `${sizeCount} ${sizeWord}` : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
-  return (
-    <li className="px-3 py-2">
-      <div className="flex items-start gap-3">
-        <div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-[10px] border border-line bg-subtle">
-          {cover || product.image ? (
-            // Miniatura local del panel; next/image no aporta en esta fila densa.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={cover ? `/panel/imagen/${product.sku}?m=${cover.id}` : `/panel/imagen/${product.sku}`}
-              alt=""
-              className="h-full w-full object-contain"
-            />
-          ) : (
-            <span className="px-1 text-center" title="El precio de la ficha no cambia.">
-              <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</span>
-              <span className="mt-0.5 block text-[10px] font-semibold text-muted">Sin foto</span>
-            </span>
-          )}
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="truncate text-sm font-bold tracking-tight">{product.title}</h2>
-                <ProductMarks product={product} inline />
-              </div>
-              <p className="mt-0.5 truncate text-xs text-muted" title={meta}>
-                {meta}
-              </p>
-              {hold ? (
-                <p className="mt-1 truncate text-xs font-semibold text-warning">
-                  {pendingSizeHoldPhrase(hold.orders, hold.kind, "ficha")}
-                </p>
-              ) : null}
-              {openQuestionCount > 0 ? (
-                <p className="mt-1 truncate text-xs font-semibold text-warning">
-                  {openQuestionCount === 1 ? "1 pregunta abierta" : `${openQuestionCount} preguntas abiertas`}
-                </p>
-              ) : null}
-            </div>
-
-            <nav aria-label="Línea" className="flex shrink-0 flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Línea</span>
-              {product.published ? (
-                <a
-                  href={campaignPath(product.sku)}
-                 
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-canvas"
-                >
-                  Visitar
-                </a>
-              ) : null}
-              <Link
-                href={
-                  openQuestionCount > 0
-                    ? `/panel/catalogo/${product.sku}#preguntas-abiertas`
-                    : `/panel/catalogo/${product.sku}`
-                }
-                title={
-                  openQuestionCount > 0
-                    ? ""
-                    : ""
-                }
-                className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-canvas"
-              >
-                {canManageCommerce ? "Editar" : "Editar textos"}
-              </Link>
-              <CatalogRowLifecycle product={product} hasOrders={hasOrders} canManageCommerce={canManageCommerce} />
-            </nav>
-          </div>
-
-          <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums">
-            <span>
-              <span className="text-muted">Precio de la ficha </span>
-              <span className="font-semibold">{formatCop(product.price)}</span>
-            </span>
-            <span className="text-muted">
-              Costo <span className="tabular-nums">{formatCop(product.cost)}</span>
-            </span>
-            <span>
-              <span className="text-muted">Margen estimado </span>
-              <span className={cx("font-bold", margin < 0 ? "text-warning" : "text-accent-strong")}>
-                {formatCop(margin)}
-              </span>
-            </span>
-          </p>
-          <p className="mt-1 text-xs leading-5 text-muted">El precio y el margen son de la ficha. No son dinero cobrado.</p>
-          {drift ? (
-            <div className="mt-1 text-xs leading-5 text-warning">
-              <p>{drift.note}</p>
-              {drift.plan ? <p className="mt-1">{drift.plan}</p> : null}
-              {drift.preview ? <p className="mt-1">{drift.preview}</p> : null}
-              {drift.outside ? <p className="mt-1">{drift.outside}</p> : null}
-              {drift.numbers.length > 0 ? (
-                <p className="mt-0.5">
-                  {drift.numbers.map((number) => (
-                    <Link
-                      key={number}
-                      href={orderFocusHref(number)}
-                      title={driftLinkTitle(number, drift)}
-                      className="mr-2 font-semibold text-accent-strong"
-                    >
-                      {number}
-                    </Link>
-                  ))}
-                </p>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </li>
-  );
-}
-
-function CatalogRowLifecycle({
-  product,
-  hasOrders,
-  canManageCommerce,
-}: {
-  product: CatalogProduct;
-  hasOrders: boolean;
-  canManageCommerce: boolean;
-}) {
-  const [deleteState, deleteAction, deletePending] = useActionState(deleteProductAction, lifecycleInitial);
-  const [deactivateState, deactivateAction, deactivatePending] = useActionState(
-    deactivateProductAction,
-    lifecycleInitial,
-  );
-  const [confirmDelete, setConfirmDelete] = useState(false);
-
-  if (!canManageCommerce) {
-    if (!product.available) {
-      return <span className="text-xs font-semibold text-muted">{deactivateState.message ?? "Inactivo"}</span>;
-    }
-    return (
-      <form action={deactivateAction} className="contents">
-        <input type="hidden" name="id" value={product.id} />
-        <button
-          type="submit"
-          disabled={deactivatePending}
-          title={
-            deactivateState.error
-              ? deactivateState.error
-              : "No se puede pedir. No cambia el precio ni la publicación."
-          }
-          className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-canvas ${
-            deactivatePending ? "cursor-wait opacity-70" : ""
-          }`}
-        >
-          {deactivatePending ? "…" : "Desactivar"}
-        </button>
-      </form>
-    );
-  }
-
-  if (!hasOrders) {
-    if (confirmDelete) {
-      return (
-        <form action={deleteAction} className="contents">
-          <input type="hidden" name="id" value={product.id} />
-          <button
-            type="submit"
-            title={
-              deleteState.error
-                ? deleteState.error
-                : "Quita el producto del catálogo. No cobra ni confirma un pedido."
-            }
-            disabled={deletePending}
-            className={`inline-flex h-9 items-center justify-center rounded-[10px] bg-danger px-3 text-sm font-semibold text-on-dark ${
-              deletePending ? "cursor-wait opacity-70" : ""
-            }`}
-          >
-            {deletePending ? "…" : "Confirmar"}
-          </button>
-          <button
-            type="button"
-            title="No lo quita ni cobra."
-            className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold"
-            onClick={() => setConfirmDelete(false)}
-          >
-            No
-          </button>
-        </form>
-      );
-    }
-    return (
-      <button
-        type="button"
-        title="Todavía no elimina. No cobra."
-        className="inline-flex h-9 items-center justify-center rounded-[10px] border border-danger bg-card px-3 text-sm font-semibold text-danger hover:bg-danger-tint"
-        onClick={() => setConfirmDelete(true)}
-      >
-        Eliminar
-      </button>
-    );
-  }
-
-  if (!product.available) {
-    return <span className="text-xs font-semibold text-muted">{deactivateState.message ?? "Inactivo"}</span>;
-  }
-
-  return (
-    <form action={deactivateAction} className="contents">
-      <input type="hidden" name="id" value={product.id} />
-      <button
-        type="submit"
-        disabled={deactivatePending}
-        title={
-          deactivateState.error
-            ? deactivateState.error
-            : "Hay pedidos con este producto; no se puede eliminar. Desactivar no cambia el precio ni la publicación."
-        }
-        className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-canvas ${
-          deactivatePending ? "cursor-wait opacity-70" : ""
-        }`}
-      >
-        {deactivatePending ? "…" : "Desactivar"}
-      </button>
-    </form>
-  );
-}
-
-function catalogEmptyMessage(total: number, searched: number, filter: FilterId, query: string, canManageCommerce: boolean) {
-  if (total === 0) {
-    return canManageCommerce
-      ? "Todavía no hay productos en el catálogo. Crea uno a mano. No cobra. Importar desde Dropi sigue pendiente de autorización."
-      : "Todavía no hay productos en el catálogo. Solo el propietario puede crear uno. No cobra. Importar desde Dropi sigue pendiente de autorización.";
-  }
-  if (query && searched === 0) return "Ningún producto coincide con la búsqueda.";
-  if (filter === "diferencia") return "Ninguna ficha tiene otro precio o costo guardado.";
-  if (filter === "preguntas") return "Ninguna ficha tiene preguntas abiertas.";
-  if (filter === "tienda") return "No hay productos en tienda.";
-  if (filter === "ocultos") return "No hay borradores.";
-  if (filter === "agotados") return "No hay publicados no pedibles.";
-  return "No hay productos en este grupo.";
-}
-
-function matches(product: CatalogProduct, filter: FilterId, drifted: boolean, openQuestionCount: number) {
-  if (filter === "diferencia") return drifted;
-  if (filter === "preguntas") return openQuestionCount > 0;
-  if (filter === "tienda") return product.published && product.available;
-  if (filter === "ocultos") return !product.published;
-  if (filter === "agotados") return product.published && !product.available;
-  return true;
-}
-
-function CatalogDriftSheet({ text }: { text: string }) {
-  const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
-  if (!text) return null;
-
-  function copy() {
-    const node = document.getElementById("catalogo-fichas-distintas");
-    if (!(node instanceof HTMLTextAreaElement)) return;
-    node.focus();
-    node.select();
-    let copiedByCommand = false;
-    try {
-      copiedByCommand = document.execCommand("copy");
-    } catch {
-      copiedByCommand = false;
-    }
-    if (copiedByCommand) {
-      setCopied("ok");
-      return;
-    }
-    void navigator.clipboard.writeText(text).then(
-      () => setCopied("ok"),
-      () => setCopied("fail"),
-    );
-  }
-
-  return (
-    <details className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
-      <summary id="catalogo-fichas-distintas-titulo" className="cursor-pointer text-[11px] font-semibold text-ink">
-        Copiar fichas con otra cifra
-      </summary>
-      <label className="mt-2 block text-[11px] font-semibold" htmlFor="catalogo-fichas-distintas">
-        Texto
-        <textarea
-          id="catalogo-fichas-distintas"
-          readOnly
-          rows={5}
-          value={text}
-          className="mt-1 min-h-24 w-full rounded-[8px] border border-line bg-canvas px-2.5 py-1.5 text-[12px] leading-5 font-normal text-ink focus:border-accent focus:outline-none"
-        />
-      </label>
-      <button
-        type="button"
-        className="mt-2 inline-flex h-8 items-center justify-center rounded-[8px] border border-line bg-canvas px-2.5 text-[12px] font-semibold text-ink hover:bg-subtle"
-        onClick={copy}
-      >
-        {copied === "ok" ? "Copiado" : "Copiar"}
-      </button>
-      {copied === "fail" ? (
-        <p role="alert" className="mt-1 text-[11px] font-semibold text-danger">
-          No se pudo copiar.
-        </p>
-      ) : null}
-    </details>
-  );
-}
-
