@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { InboxConversationAside } from "@/components/panel/inbox-aside";
 import { inboxDeliveryMark } from "@/components/panel/inbox-delivery-mark";
+import { inboxFeedback } from "@/components/panel/inbox-feedback";
 import {
   InboxScreenNotices,
   InboxScreenToolbar,
@@ -463,37 +464,23 @@ export function InboxScreen({
     setBrokenMediaIds,
   });
 
-  const feedbackError =
-    sendState.error ||
-    draftState.error ||
-    resolveFollowState.error ||
-    crmStageState.error ||
-    crmMetaState.error ||
-    crmNoteState.error ||
-    bootError ||
-    openState.error ||
-    stageState.error ||
-    assignState.error ||
-    takeOverState.error ||
-    renameState.error ||
-    followState.error ||
-    readState.error ||
-    selectState.error;
-  const feedbackOk =
-    sendState.ok ||
-    draftState.ok ||
-    resolveFollowState.ok ||
-    crmStageState.ok ||
-    crmMetaState.ok ||
-    crmNoteState.ok ||
-    openState.ok ||
-    stageState.ok ||
-    assignState.ok ||
-    takeOverState.ok ||
-    renameState.ok ||
-    followState.ok ||
-    readState.ok;
-  const feedbackOkIsWarn = Boolean(feedbackOk && /no se pudo/i.test(feedbackOk));
+  const { feedbackError, feedbackOk, feedbackOkIsWarn } = inboxFeedback({
+    bootError,
+    sendState,
+    draftState,
+    resolveFollowState,
+    crmStageState,
+    crmMetaState,
+    crmNoteState,
+    openState,
+    stageState,
+    assignState,
+    takeOverState,
+    renameState,
+    followState,
+    readState,
+    selectState,
+  });
 
   useInboxHotkeys({
     threadQuery,
