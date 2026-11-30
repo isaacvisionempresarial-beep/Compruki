@@ -1184,6 +1184,7 @@ export function InboxScreen({
     renameState.ok ||
     followState.ok ||
     readState.ok;
+  const feedbackOkIsWarn = Boolean(feedbackOk && /no se pudo/i.test(feedbackOk));
 
   function deliveryMark(status: string, outbound: boolean, detail = "") {
     if (!outbound) return null;
@@ -1497,7 +1498,11 @@ export function InboxScreen({
       {feedbackError && !sendState.error ? (
         <p className="text-xs text-danger">{feedbackError}</p>
       ) : null}
-      {feedbackOk && !sendState.ok ? <p className="text-xs text-success">{feedbackOk}</p> : null}
+      {feedbackOk && !sendState.ok ? (
+        <p className={cx("text-xs", feedbackOkIsWarn ? "text-warning" : "text-success")}>
+          {feedbackOk}
+        </p>
+      ) : null}
       {queueNotice ? (
         <p role="status" className="text-xs font-medium text-muted">
           {queueNotice}

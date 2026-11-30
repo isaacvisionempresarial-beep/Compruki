@@ -28,8 +28,16 @@ function localDayIso(offsetDays = 0) {
   return date.toISOString().slice(0, 10);
 }
 
-function clientesRedirect(extra: Record<string, string> = {}) {
+function readBoardFilter(formData?: FormData) {
+  const raw = String(formData?.get("f") ?? "").trim().toLowerCase();
+  if (raw === "mine" || raw === "overdue" || raw === "today" || raw === "high") return raw;
+  return "";
+}
+
+function clientesRedirect(extra: Record<string, string> = {}, formData?: FormData) {
   const sp = new URLSearchParams(extra);
+  const boardF = readBoardFilter(formData);
+  if (boardF && !sp.has("f")) sp.set("f", boardF);
   const query = sp.toString();
   return query ? `/panel/clientes?${query}` : "/panel/clientes";
 }
@@ -70,13 +78,16 @@ export async function createFollowupAction(formData: FormData) {
   }
 
   if (result.error) {
-    redirect(clientesRedirect({ error: result.error.slice(0, 200) }));
+    redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
   }
   redirect(
-    clientesRedirect({
-      creado: "1",
-      ...(result.syncWarning ? { aviso: "sync" } : {}),
-    }),
+    clientesRedirect(
+      {
+        creado: "1",
+        ...(result.syncWarning ? { aviso: "sync" } : {}),
+      },
+      formData,
+    ),
   );
 }
 
@@ -95,9 +106,9 @@ export async function resolveFollowupAction(formData: FormData) {
   });
 
   if (result.error) {
-    redirect(clientesRedirect({ error: result.error.slice(0, 200) }));
+    redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
   }
-  redirect(clientesRedirect({ cerrado: "1" }));
+  redirect(clientesRedirect({ cerrado: "1" }, formData));
 }
 
 export async function moveFollowupStageAction(formData: FormData) {
@@ -107,18 +118,21 @@ export async function moveFollowupStageAction(formData: FormData) {
   const id = String(formData.get("id") ?? "").trim();
   const stageRaw = String(formData.get("stage") ?? "").trim();
   if (!isFollowupStageId(stageRaw)) {
-    redirect(clientesRedirect({ error: "Etapa no válida." }));
+    redirect(clientesRedirect({ error: "Etapa no válida." }, formData));
   }
 
   const result = await moveFollowupStage({ id, stage: stageRaw });
   if (result.error) {
-    redirect(clientesRedirect({ error: result.error.slice(0, 200) }));
+    redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
   }
   redirect(
-    clientesRedirect({
-      movido: "1",
-      ...(result.syncWarning ? { aviso: "sync" } : {}),
-    }),
+    clientesRedirect(
+      {
+        movido: "1",
+        ...(result.syncWarning ? { aviso: "sync" } : {}),
+      },
+      formData,
+    ),
   );
 }
 
@@ -151,13 +165,16 @@ export async function updateFollowupMetaAction(formData: FormData) {
     priority,
   });
   if (result.error) {
-    redirect(clientesRedirect({ error: result.error.slice(0, 200) }));
+    redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
   }
   redirect(
-    clientesRedirect({
-      movido: "1",
-      ...(result.syncWarning ? { aviso: "sync" } : {}),
-    }),
+    clientesRedirect(
+      {
+        movido: "1",
+        ...(result.syncWarning ? { aviso: "sync" } : {}),
+      },
+      formData,
+    ),
   );
 }
 
@@ -216,13 +233,16 @@ export async function createSuggestedFollowupAction(formData: FormData) {
   });
 
   if (result.error) {
-    redirect(clientesRedirect({ error: result.error.slice(0, 200), prioridad: "1" }));
+    redirect(clientesRedirect({ error: result.error.slice(0, 200), prioridad: "1" }, formData));
   }
   redirect(
-    clientesRedirect({
-      creado: "1",
-      prioridad: "1",
-      ...(result.syncWarning ? { aviso: "sync" } : {}),
-    }),
+    clientesRedirect(
+      {
+        creado: "1",
+        prioridad: "1",
+        ...(result.syncWarning ? { aviso: "sync" } : {}),
+      },
+      formData,
+    ),
   );
 }

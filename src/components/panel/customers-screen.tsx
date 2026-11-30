@@ -270,6 +270,7 @@ export function CustomersScreen({
                           assignees={assignees}
                           assigneeLabel={assigneeLabel(task.assignedTo)}
                           canOpenInbox={canOpenInbox}
+                          boardFilter={boardFilter}
                         />
                       ))
                     )}
@@ -314,6 +315,7 @@ export function CustomersScreen({
                     </p>
                     <p className="mt-0.5 text-xs text-muted">{item.reason}</p>
                     <form action={createSuggestedFollowupAction} className="mt-2 flex flex-wrap gap-1.5">
+                      {boardFilter !== "all" ? <input type="hidden" name="f" value={boardFilter} /> : null}
                       <input type="hidden" name="phone" value={item.phone} />
                       <input type="hidden" name="customerName" value={item.customerName} />
                       <input type="hidden" name="orderNumber" value={item.orderNumber} />
@@ -363,6 +365,7 @@ export function CustomersScreen({
                   {contact.latestOrderNumber}
                 </p>
                 <form action={createFollowupAction} className="mt-1.5 space-y-1">
+                  {boardFilter !== "all" ? <input type="hidden" name="f" value={boardFilter} /> : null}
                   <input type="hidden" name="phone" value={contact.phone} />
                   <input type="hidden" name="customerName" value={contact.customerName} />
                   <input type="hidden" name="orderNumber" value={contact.latestOrderNumber} />
@@ -481,6 +484,7 @@ function PipelineCard({
   assignees,
   assigneeLabel,
   canOpenInbox,
+  boardFilter,
 }: {
   task: FollowupTask;
   pipelineReady: boolean;
@@ -488,7 +492,10 @@ function PipelineCard({
   assignees: CrmAssignee[];
   assigneeLabel: string;
   canOpenInbox: boolean;
+  boardFilter: BoardFilter;
 }) {
+  const boardFilterField =
+    boardFilter !== "all" ? <input type="hidden" name="f" value={boardFilter} /> : null;
   const due = dueLabel(task.dueAt);
   return (
     <li className="rounded-[8px] border border-line bg-canvas px-1.5 py-1.5">
@@ -517,6 +524,7 @@ function PipelineCard({
       {pipelineReady ? (
         <div className="mt-1 flex items-center gap-1">
           <form action={moveFollowupStageAction} className="min-w-0 flex-1">
+            {boardFilterField}
             <input type="hidden" name="id" value={task.id} />
             <select
               name="stage"
@@ -538,6 +546,7 @@ function PipelineCard({
             if (!nextStage) return null;
             return (
               <form action={moveFollowupStageAction} className="shrink-0">
+                {boardFilterField}
                 <input type="hidden" name="id" value={task.id} />
                 <input type="hidden" name="stage" value={nextStage} />
                 <button
@@ -555,6 +564,7 @@ function PipelineCard({
 
       {crmProReady ? (
         <form action={updateFollowupMetaAction} className="mt-1 space-y-1">
+          {boardFilterField}
           <input type="hidden" name="id" value={task.id} />
           <select
             name="assignedTo"
@@ -620,6 +630,7 @@ function PipelineCard({
       <div className="mt-1 flex flex-wrap gap-1">
         {crmProReady && task.priority !== "high" ? (
           <form action={updateFollowupMetaAction}>
+            {boardFilterField}
             <input type="hidden" name="id" value={task.id} />
             <input type="hidden" name="assignedTo" value={task.assignedTo} />
             <input type="hidden" name="dueAt" value={task.dueAt ? task.dueAt.slice(0, 10) : ""} />
@@ -630,6 +641,7 @@ function PipelineCard({
           </form>
         ) : null}
         <form action={resolveFollowupAction}>
+          {boardFilterField}
           <input type="hidden" name="id" value={task.id} />
           <input type="hidden" name="status" value="done" />
           <button type="submit" className={btnPrimary}>
@@ -637,6 +649,7 @@ function PipelineCard({
           </button>
         </form>
         <form action={resolveFollowupAction}>
+          {boardFilterField}
           <input type="hidden" name="id" value={task.id} />
           <input type="hidden" name="status" value="dismissed" />
           <button type="submit" className={btn} aria-label="Descartar">
