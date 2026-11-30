@@ -170,7 +170,7 @@ export type InboxOpsPressure = {
   needsTemplate: number;
 };
 
-/** Conteos WA del home: exactos en DB (no cortados al top-80 de la lista). */
+/** Conteos WA del home: exactos en DB (no cortados al top-80 ni a un sample). */
 export async function countInboxOpsPressure(
   tenantId: string,
   actorUserId: string,
@@ -193,60 +193,35 @@ export async function countInboxOpsPressure(
         .select("id", { count: "exact", head: true })
         .eq("tenant_id", tenantId)
         .neq("status", "closed");
+    const awaitingCount = () => openCount().eq("last_direction", "inbound");
+    // Ventana Meta: left = last_message_at + 24h − now.
+    // Urgente: 0 < left < 2h → (now−24h) < last_message_at < (now−22h).
+    // Plantilla: left ≤ 0 → last_message_at ≤ now−24h (o vacío).
+    const windowClosedAt = new Date(now - CUSTOMER_WINDOW_MS).toISOString();
+    const urgentBefore = new Date(now - (CUSTOMER_WINDOW_MS - URGENT_WINDOW_LEFT_MS)).toISOString();
 
-    const [unread, openChats, freeChats, myChats, awaitingExact, awaitingSample] = await Promise.all([
-      countInboxUnread(tenantId),
-      openCount(),
-      openCount().or("assigned_to.is.null,assigned_to.eq."),
-      actorUserId
-        ? openCount().eq("assigned_to", actorUserId)
-        : Promise.resolve({ count: 0, error: null as null }),
-      openCount().eq("last_direction", "inbound"),
-      supabase
-        .from("whatsapp_conversations")
-        .select("last_message_at")
-        .eq("tenant_id", tenantId)
-        .neq("status", "closed")
-        .eq("last_direction", "inbound")
-        .order("last_message_at", { ascending: false })
-        .limit(500),
-    ]);
+    const [unread, openChats, freeChats, myChats, awaitingExact, urgentExact, templateExact] =
+      await Promise.all([
+        countInboxUnread(tenantId),
+        openCount(),
+        openCount().or("assigned_to.is.null,assigned_to.eq."),
+        actorUserId
+          ? openCount().eq("assigned_to", actorUserId)
+          : Promise.resolve({ count: 0, error: null as null }),
+        awaitingCount(),
+        awaitingCount().gt("last_message_at", windowClosedAt).lt("last_message_at", urgentBefore),
+        awaitingCount().or(`last_message_at.is.null,last_message_at.lte."${windowClosedAt}"`),
+      ]);
 
     if (
       openChats.error &&
       freeChats.error &&
       myChats.error &&
       awaitingExact.error &&
-      awaitingSample.error
+      urgentExact.error &&
+      templateExact.error
     ) {
       return { ...empty, unread };
-    }
-
-    let urgentWindow = 0;
-    let needsTemplate = 0;
-    for (const row of awaitingSample.data ?? []) {
-      const raw = String((row as { last_message_at?: string }).last_message_at ?? "");
-      if (!raw) {
-        needsTemplate += 1;
-        continue;
-      }
-      const at = new Date(raw).getTime();
-      if (!Number.isFinite(at)) {
-        needsTemplate += 1;
-        continue;
-      }
-      const left = at + CUSTOMER_WINDOW_MS - now;
-      if (left <= 0) needsTemplate += 1;
-      else if (left < URGENT_WINDOW_LEFT_MS) urgentWindow += 1;
-    }
-
-    const awaitingReply = awaitingExact.count ?? 0;
-    // Si hay más awaiting que el sample, escala ventana/plantilla de forma proporcional.
-    const sampled = (awaitingSample.data ?? []).length;
-    if (awaitingReply > sampled && sampled > 0) {
-      const scale = awaitingReply / sampled;
-      urgentWindow = Math.round(urgentWindow * scale);
-      needsTemplate = Math.round(needsTemplate * scale);
     }
 
     return {
@@ -254,9 +229,9 @@ export async function countInboxOpsPressure(
       openChats: openChats.count ?? 0,
       freeChats: freeChats.count ?? 0,
       myChats: typeof myChats.count === "number" ? myChats.count : 0,
-      awaitingReply,
-      urgentWindow,
-      needsTemplate,
+      awaitingReply: awaitingExact.count ?? 0,
+      urgentWindow: urgentExact.count ?? 0,
+      needsTemplate: templateExact.count ?? 0,
     };
   } catch {
     return empty;

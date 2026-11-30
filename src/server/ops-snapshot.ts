@@ -1,4 +1,4 @@
-import { listOpenFollowups } from "@/server/followups";
+import { countOpenFollowupOps } from "@/server/followups";
 import { countInboxOpsPressure, probeInboxTables } from "@/server/whatsapp-inbox";
 
 export type OpsSnapshot = {
@@ -18,10 +18,9 @@ export type OpsSnapshot = {
 };
 
 export async function getOpsSnapshot(tenantId: string, actorUserId: string): Promise<OpsSnapshot> {
-  const today = new Date().toISOString().slice(0, 10);
   const inboxReady = await probeInboxTables();
 
-  const [wa, followups] = await Promise.all([
+  const [wa, crm] = await Promise.all([
     inboxReady
       ? countInboxOpsPressure(tenantId, actorUserId).catch(() => ({
           unread: 0,
@@ -41,7 +40,13 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
           urgentWindow: 0,
           needsTemplate: 0,
         }),
-    listOpenFollowups(400).catch(() => []),
+    countOpenFollowupOps(actorUserId).catch(() => ({
+      open: 0,
+      overdue: 0,
+      today: 0,
+      high: 0,
+      mine: 0,
+    })),
   ]);
 
   return {
@@ -53,10 +58,10 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
     awaitingReply: wa.awaitingReply,
     urgentWindow: wa.urgentWindow,
     needsTemplate: wa.needsTemplate,
-    openFollowups: followups.length,
-    overdueFollowups: followups.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length,
-    todayFollowups: followups.filter((task) => task.dueAt && task.dueAt.slice(0, 10) === today).length,
-    highFollowups: followups.filter((task) => task.priority === "high").length,
-    myFollowups: followups.filter((task) => task.assignedTo === actorUserId).length,
+    openFollowups: crm.open,
+    overdueFollowups: crm.overdue,
+    todayFollowups: crm.today,
+    highFollowups: crm.high,
+    myFollowups: crm.mine,
   };
 }

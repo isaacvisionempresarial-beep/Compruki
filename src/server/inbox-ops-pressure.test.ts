@@ -3,52 +3,46 @@ import { describe, expect, it } from "vitest";
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 const URGENT_LEFT_MS = 2 * 60 * 60 * 1000;
 
-/** Mismo criterio que countInboxOpsPressure sobre un sample de last_message_at. */
-function classifyAwaitingWindows(lastMessageAts: string[], now: number) {
-  let urgentWindow = 0;
-  let needsTemplate = 0;
-  for (const raw of lastMessageAts) {
-    if (!raw) {
-      needsTemplate += 1;
-      continue;
-    }
-    const at = new Date(raw).getTime();
-    if (!Number.isFinite(at)) {
-      needsTemplate += 1;
-      continue;
-    }
-    const left = at + WINDOW_MS - now;
-    if (left <= 0) needsTemplate += 1;
-    else if (left < URGENT_LEFT_MS) urgentWindow += 1;
-  }
-  return { urgentWindow, needsTemplate };
+/** Rangos ISO que usa countInboxOpsPressure para filtros exactos en DB. */
+export function inboxWindowBounds(now: number) {
+  return {
+    windowClosedAt: new Date(now - WINDOW_MS).toISOString(),
+    urgentBefore: new Date(now - (WINDOW_MS - URGENT_LEFT_MS)).toISOString(),
+  };
 }
 
-describe("classifyAwaitingWindows", () => {
+function inUrgentRange(lastMessageAt: string, now: number) {
+  const { windowClosedAt, urgentBefore } = inboxWindowBounds(now);
+  return lastMessageAt > windowClosedAt && lastMessageAt < urgentBefore;
+}
+
+function needsTemplate(lastMessageAt: string | null, now: number) {
+  if (!lastMessageAt) return true;
+  return lastMessageAt <= inboxWindowBounds(now).windowClosedAt;
+}
+
+describe("inboxWindowBounds", () => {
   const now = Date.parse("2026-11-29T18:00:00.000Z");
 
-  it("cuenta plantilla cuando la ventana ya cerró", () => {
-    const closed = new Date(now - WINDOW_MS - 60_000).toISOString();
-    expect(classifyAwaitingWindows([closed], now)).toEqual({
-      urgentWindow: 0,
-      needsTemplate: 1,
-    });
-  });
-
-  it("cuenta urgente cuando quedan menos de 2 h", () => {
+  it("marca urgente cuando quedan menos de 2 h", () => {
     const soon = new Date(now - WINDOW_MS + 90 * 60_000).toISOString();
-    expect(classifyAwaitingWindows([soon], now)).toEqual({
-      urgentWindow: 1,
-      needsTemplate: 0,
-    });
+    expect(inUrgentRange(soon, now)).toBe(true);
+    expect(needsTemplate(soon, now)).toBe(false);
   });
 
-  it("escala si el total awaiting supera el sample", () => {
+  it("marca plantilla cuando la ventana ya cerró", () => {
     const closed = new Date(now - WINDOW_MS - 60_000).toISOString();
-    const sample = classifyAwaitingWindows([closed, closed], now);
-    const awaitingReply = 10;
-    const sampled = 2;
-    const scale = awaitingReply / sampled;
-    expect(Math.round(sample.needsTemplate * scale)).toBe(10);
+    expect(inUrgentRange(closed, now)).toBe(false);
+    expect(needsTemplate(closed, now)).toBe(true);
+  });
+
+  it("marca plantilla si no hay last_message_at", () => {
+    expect(needsTemplate(null, now)).toBe(true);
+  });
+
+  it("no marca urgente con ventana holgada", () => {
+    const fresh = new Date(now - 60 * 60_000).toISOString();
+    expect(inUrgentRange(fresh, now)).toBe(false);
+    expect(needsTemplate(fresh, now)).toBe(false);
   });
 });
