@@ -3,6 +3,8 @@ import { probeCustomerProfilesTable } from "@/server/customer-auth";
 import { probeFollowupsTable } from "@/server/followups";
 import { openAIKeyConfigured, probeOpenAI } from "@/server/openai-client";
 import { probeProductQuestionsTable } from "@/server/product-questions";
+import { probeTenantFaqTable } from "@/server/tenant-faq";
+import { probeTenantQuickRepliesTable } from "@/server/tenant-quick-replies";
 import { probeWhatsAppTables } from "@/server/whatsapp/connection";
 import { metaWaConfigured } from "@/server/whatsapp/env";
 import { probeInboxTables } from "@/server/whatsapp-inbox";
@@ -15,7 +17,7 @@ export type HealthChecks = {
   tenantPilot: boolean;
   /** Tabla AG-05; no bloquea ok del deploy. */
   productQuestions: boolean;
-  /** Tabla AG-07 CRM; no bloquea ok del deploy. */
+  /** Tabla AG-07 CRM; no bloquea ok. */
   followupTasks: boolean;
   /** Perfiles de comprador (017); no bloquea ok. */
   customerProfiles: boolean;
@@ -23,8 +25,14 @@ export type HealthChecks = {
   whatsappTables: boolean;
   /** Conversaciones inbox + CRM (021); no bloquea ok. */
   whatsappInbox: boolean;
+  /** FAQ bot (024); no bloquea ok. */
+  whatsappBotFaq: boolean;
+  /** Respuestas rápidas Inbox (026); no bloquea ok. */
+  quickReplies: boolean;
   /** Credenciales META_WA_* presentes; no bloquea ok. */
   whatsappMetaEnv: boolean;
+  /** CRON_SECRET o META_WA_VERIFY_TOKEN para /api/cron/whatsapp-bot. */
+  cronSecret: boolean;
   /** Clave presente; el probe vivo va en openaiConnected. No bloquea ok. */
   openaiKey: boolean;
 };
@@ -54,7 +62,12 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
     customerProfiles: false,
     whatsappTables: false,
     whatsappInbox: false,
+    whatsappBotFaq: false,
+    quickReplies: false,
     whatsappMetaEnv: metaWaConfigured(),
+    cronSecret: Boolean(
+      process.env.CRON_SECRET?.trim() || process.env.META_WA_VERIFY_TOKEN?.trim(),
+    ),
     openaiKey: openAIKeyConfigured(),
   };
 
@@ -66,19 +79,30 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
     } catch {
       checks.tenantPilot = false;
     }
-    const [productQuestions, followupTasks, customerProfiles, whatsappTables, whatsappInbox] =
-      await Promise.all([
-        probeProductQuestionsTable(),
-        probeFollowupsTable(),
-        probeCustomerProfilesTable(),
-        probeWhatsAppTables(),
-        probeInboxTables(),
-      ]);
+    const [
+      productQuestions,
+      followupTasks,
+      customerProfiles,
+      whatsappTables,
+      whatsappInbox,
+      whatsappBotFaq,
+      quickReplies,
+    ] = await Promise.all([
+      probeProductQuestionsTable(),
+      probeFollowupsTable(),
+      probeCustomerProfilesTable(),
+      probeWhatsAppTables(),
+      probeInboxTables(),
+      probeTenantFaqTable(),
+      probeTenantQuickRepliesTable(),
+    ]);
     checks.productQuestions = productQuestions;
     checks.followupTasks = followupTasks;
     checks.customerProfiles = customerProfiles;
     checks.whatsappTables = whatsappTables;
     checks.whatsappInbox = whatsappInbox;
+    checks.whatsappBotFaq = whatsappBotFaq;
+    checks.quickReplies = quickReplies;
   }
 
   const openaiProbe = await probeOpenAI();
