@@ -1,12 +1,11 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import Link from "next/link";
 import { MAX_PRODUCT_IMAGES, parsePesos, parseVariants, productMargin, type CatalogProduct } from "@/lib/catalog";
 import { prepareProductImage } from "@/lib/prepare-image";
 import { cx } from "@/lib/cx";
 import { formatCop, formatDay } from "@/lib/format";
-import { formatAnswersForDisplay } from "@/lib/product-answers";
 import { type StoredSkuLine } from "@/lib/store-order";
 import { PhotoCarousel } from "@/components/photo-carousel";
 import {
@@ -16,14 +15,13 @@ import {
   SkuCostApply,
 } from "@/components/panel/catalog-shared";
 import {
-  deactivateProductAction,
-  deleteProductAction,
-  type ProductLifecycleState,
-} from "@/server/catalog-actions";
+  AnswersBuyerPreview,
+  Field,
+  inputClass,
+  MoneyField,
+} from "@/components/panel/product-editor-shared";
 
-const lifecycleInitial: ProductLifecycleState = { error: null, message: null };
-const inputClass =
-  "h-8 w-full rounded-[8px] border border-line bg-canvas px-2 text-[12px] text-ink focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none";
+export { ProductDangerZone } from "@/components/panel/product-danger-zone";
 
 export function ProductEditor({
   product,
@@ -572,204 +570,6 @@ export function ProductEditor({
         </div>
       </form>
     </div>
-  );
-}
-
-function AnswersBuyerPreview({ answers }: { answers: string }) {
-  const display = formatAnswersForDisplay(answers);
-  if (!display.prose && display.pairs.length === 0) return null;
-
-  return (
-    <div className="mt-1.5 rounded-[8px] border border-line bg-canvas px-2 py-1.5">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista comprador</p>
-      {display.prose ? (
-        <p className="mt-1 text-[11px] leading-snug whitespace-pre-line text-ink">{display.prose}</p>
-      ) : null}
-      {display.pairs.length > 0 ? (
-        <ul className="mt-1 divide-y divide-line overflow-hidden rounded-[6px] border border-line bg-card">
-          {display.pairs.map((pair) => (
-            <li key={`${pair.question}-${pair.answer}`} className="px-2 py-1">
-              <p className="text-[11px] font-bold text-ink">{pair.question}</p>
-              <p className="text-[11px] leading-snug text-muted">{pair.answer}</p>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  );
-}
-
-function Field({
-  label,
-  htmlFor,
-  hint,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  hint?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="min-w-0">
-      <label htmlFor={htmlFor} className="mb-0.5 block text-[11px] font-semibold text-ink">
-        {label}
-      </label>
-      {children}
-      {hint ? <p className="mt-0.5 text-[10px] leading-tight text-muted">{hint}</p> : null}
-    </div>
-  );
-}
-
-function MoneyField({
-  label,
-  name,
-  value,
-  onValue,
-  readOnly = false,
-  title,
-}: {
-  label: string;
-  name: string;
-  value: string;
-  onValue: (value: string) => void;
-  readOnly?: boolean;
-  title: string;
-}) {
-  return (
-    <Field label={label} htmlFor={name}>
-      <input
-        id={name}
-        name={name}
-        title={title}
-        inputMode="numeric"
-        required
-        readOnly={readOnly}
-        value={value}
-        onChange={(event) => onValue(event.target.value)}
-        className={readOnly ? `${inputClass} bg-subtle` : inputClass}
-      />
-    </Field>
-  );
-}
-
-export function ProductDangerZone({
-  product,
-  relatedOrderCount,
-  canManageCommerce = false,
-}: {
-  product: CatalogProduct;
-  relatedOrderCount: number;
-  canManageCommerce?: boolean;
-}) {
-  const canDelete = relatedOrderCount === 0;
-  const [deleteState, deleteAction, deletePending] = useActionState(deleteProductAction, lifecycleInitial);
-  const [deactivateState, deactivateAction, deactivatePending] = useActionState(
-    deactivateProductAction,
-    lifecycleInitial,
-  );
-  const [confirmDelete, setConfirmDelete] = useState(false);
-
-  return (
-    <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="peligro-titulo">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuidado</p>
-      <h2 id="peligro-titulo" className="mt-0.5 text-sm font-semibold">
-        Eliminar o desactivar
-      </h2>
-      {canDelete && canManageCommerce ? (
-        <p className="mt-1.5 max-w-2xl text-xs leading-5 text-muted">
-          No hay pedidos con este SKU. Puedes eliminarlo del catálogo. Esto no se puede deshacer. No cobra ni confirma un pedido.
-        </p>
-      ) : canDelete ? (
-        <p className="mt-1.5 max-w-2xl text-xs leading-5 text-muted">
-          No hay pedidos con este SKU. Solo el propietario puede eliminarlo. Puedes marcarlo como no disponible. No cobra ni confirma un pedido.
-        </p>
-      ) : (
-        <p className="mt-1.5 max-w-2xl text-xs leading-5 text-muted">
-          Hay {relatedOrderCount === 1 ? "1 pedido" : `${relatedOrderCount} pedidos`} con este producto. No se puede
-          eliminar; solo puedes marcarlo como no disponible para que no se pida. No cobra ni confirma un pedido.
-        </p>
-      )}
-
-      {deleteState.error || deactivateState.error ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          {deleteState.error ?? deactivateState.error}
-        </p>
-      ) : null}
-      {deactivateState.message ? (
-        <p role="status" className="mt-2 text-sm font-semibold text-accent-strong">
-          {deactivateState.message}
-        </p>
-      ) : null}
-
-      {canDelete && canManageCommerce && confirmDelete ? (
-        <p className="mt-2 text-sm font-semibold text-danger">¿Eliminar {product.title}?</p>
-      ) : null}
-      {!canDelete || !canManageCommerce ? (
-        product.available ? (
-          <p className="mt-2 max-w-2xl text-xs leading-5 text-muted">
-            Marcarlo como no disponible no cambia el precio ni la publicación. No cobra.
-            {product.published ? " Sigue publicado, pero no se puede pedir." : " Sigue sin publicar."}
-          </p>
-        ) : (
-          <p className="mt-2 text-sm font-semibold text-muted">
-            Ya está marcado como no disponible. No cambia el precio ni la publicación. No cobra.
-          </p>
-        )
-      ) : null}
-
-      <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        {canDelete && canManageCommerce ? (
-          confirmDelete ? (
-            <form action={deleteAction} className="contents">
-              <input type="hidden" name="id" value={product.id} />
-              <button
-                type="submit"
-                title="Eliminarlo quita la ficha. No cobra."
-                disabled={deletePending}
-                className={`inline-flex h-9 items-center justify-center rounded-[10px] bg-danger px-3 text-sm font-semibold text-on-dark ${
-                  deletePending ? "cursor-wait opacity-70" : ""
-                }`}
-              >
-                {deletePending ? "Eliminando…" : "Sí, eliminar"}
-              </button>
-              <button
-                type="button"
-                title="Cancelar no elimina el producto ni cobra."
-                className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold"
-                onClick={() => setConfirmDelete(false)}
-              >
-                Cancelar
-              </button>
-            </form>
-          ) : (
-            <button
-              type="button"
-              title="Todavía no elimina. No cobra."
-              className="inline-flex h-9 items-center justify-center rounded-[10px] border border-danger bg-card px-3 text-sm font-semibold text-danger"
-              onClick={() => setConfirmDelete(true)}
-            >
-              Eliminar producto
-            </button>
-          )
-        ) : product.available ? (
-          <form action={deactivateAction} className="contents">
-            <input type="hidden" name="id" value={product.id} />
-            <button
-              type="submit"
-              title="No cambia el precio ni la publicación. No cobra."
-              disabled={deactivatePending}
-              className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold ${
-                deactivatePending ? "cursor-wait opacity-70" : ""
-              }`}
-            >
-              {deactivatePending ? "Guardando…" : "Marcar como no disponible"}
-            </button>
-          </form>
-        ) : null}
-      </nav>
-    </section>
   );
 }
 
