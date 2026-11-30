@@ -62,6 +62,7 @@ export default async function InboxPage({
       businessPhoneLabel={data.businessPhoneLabel}
       initialFilter={initialFilter}
       filterBadges={data.filterBadges}
+      quickReplies={data.quickReplies}
     />
   );
 }

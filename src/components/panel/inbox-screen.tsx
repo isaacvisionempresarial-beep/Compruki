@@ -29,6 +29,9 @@ import {
   inboxMediaLabel,
   INBOX_QUICK_REPLIES,
   orderStatusQuickReply,
+  QUICK_REPLY_CATEGORIES,
+  type InboxQuickReply,
+  type QuickReplyCategory,
 } from "@/lib/inbox-quick-replies";
 import {
   assignInboxConversationAction,
@@ -207,6 +210,7 @@ export function InboxScreen({
   businessPhoneLabel = "",
   initialFilter = "all",
   filterBadges = null,
+  quickReplies = INBOX_QUICK_REPLIES,
 }: {
   tableReady: boolean;
   initialConversations: InboxConversation[];
@@ -227,6 +231,7 @@ export function InboxScreen({
   initialFilter?: FilterId;
   /** Conteos exactos de presión (home / deep-link); el listado local puede ser un subset. */
   filterBadges?: InboxFilterBadgeCounts | null;
+  quickReplies?: InboxQuickReply[];
 }) {
   const [selectState, selectAction] = useActionState(selectInboxConversationAction, empty);
   const [sendState, sendAction, sending] = useActionState(sendInboxMessageAction, empty);
@@ -1128,6 +1133,8 @@ export function InboxScreen({
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const [composerKey, setComposerKey] = useState(0);
   const [draft, setDraft] = useState("");
+  const [quickCategory, setQuickCategory] = useState<QuickReplyCategory | "">("");
+  const [quickReplyId, setQuickReplyId] = useState("");
   const [showFailed, setShowFailed] = useState(false);
   const [threadQuery, setThreadQuery] = useState("");
 
@@ -2695,11 +2702,11 @@ export function InboxScreen({
                 <form action={sendAction} className="flex flex-col gap-1.5">
                   <input type="hidden" name="conversationId" value={active.id} />
                   {withinCustomerWindow ? (
-                    <div className="flex gap-1 overflow-x-auto pb-0.5">
+                    <div className="flex min-w-0 flex-wrap items-center gap-1">
                       <button
                         type="button"
                         disabled={drafting}
-                        className="shrink-0 rounded-[6px] border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-ink hover:bg-subtle disabled:opacity-50"
+                        className={btn}
                         title="Arma un borrador (IA si hay clave; si no, plantilla). No envía solo."
                         onClick={() => {
                           maybeSignalTyping();
@@ -2710,43 +2717,74 @@ export function InboxScreen({
                           });
                         }}
                       >
-                        {drafting ? "…" : "Borrador"}
+                        {drafting ? "…" : "Borrador IA"}
                       </button>
                       {shownOrders[0] ? (
                         <button
                           type="button"
-                          className="shrink-0 rounded-[6px] border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-ink hover:bg-subtle"
+                          className={btn}
                           title={orderStatusQuickReply(shownOrders[0], active.contactName || "")}
                           onClick={() => {
                             setDraft(orderStatusQuickReply(shownOrders[0]!, active.contactName || ""));
                             maybeSignalTyping();
                           }}
                         >
-                          Estado
+                          Estado pedido
                         </button>
                       ) : null}
-                      {INBOX_QUICK_REPLIES.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          className="shrink-0 rounded-[6px] border border-line bg-canvas px-2 py-1 text-[11px] font-semibold text-ink hover:bg-subtle"
-                          title={fillInboxQuickReply(item.text, active.contactName || "")}
-                          onClick={() => {
-                            setDraft(fillInboxQuickReply(item.text, active.contactName || ""));
-                            maybeSignalTyping();
-                          }}
-                        >
-                          {item.label}
-                        </button>
-                      ))}
+                      <select
+                        value={quickCategory}
+                        aria-label="Categoría de respuesta rápida"
+                        title="Filtrar respuestas por categoría"
+                        className={cx(ctrl, "w-[7.5rem]")}
+                        onChange={(event) => {
+                          setQuickCategory(event.target.value as QuickReplyCategory | "");
+                          setQuickReplyId("");
+                        }}
+                      >
+                        <option value="">Categoría…</option>
+                        {QUICK_REPLY_CATEGORIES.filter((cat) =>
+                          quickReplies.some((item) => item.category === cat.id),
+                        ).map((cat) => (
+                          <option key={cat.id} value={cat.id}>
+                            {cat.label}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        value={quickReplyId}
+                        aria-label="Respuesta rápida"
+                        title="Elige una respuesta para pegarla en el mensaje"
+                        disabled={!quickCategory}
+                        className={cx(ctrl, "min-w-0 flex-1 basis-[10rem]")}
+                        onChange={(event) => {
+                          const id = event.target.value;
+                          setQuickReplyId(id);
+                          const item = quickReplies.find((row) => row.id === id);
+                          if (!item) return;
+                          setDraft(fillInboxQuickReply(item.text, active.contactName || ""));
+                          maybeSignalTyping();
+                        }}
+                      >
+                        <option value="">
+                          {quickCategory ? "Respuesta…" : "Elige categoría"}
+                        </option>
+                        {quickReplies
+                          .filter((item) => !quickCategory || item.category === quickCategory)
+                          .map((item) => (
+                            <option key={item.id} value={item.id}>
+                              {item.label}
+                            </option>
+                          ))}
+                      </select>
                     </div>
                   ) : null}
-                  <div className="flex gap-1.5">
+                  <div className="flex items-stretch gap-1.5">
                     <textarea
                       key={`body-${active.id}-${composerKey}`}
                       ref={composerRef}
                       name="body"
-                      rows={1}
+                      rows={4}
                       value={draft}
                       onChange={(event) => {
                         setDraft(event.target.value);
@@ -2755,7 +2793,7 @@ export function InboxScreen({
                       onFocus={() => maybeSignalTyping()}
                       placeholder={
                         withinCustomerWindow
-                          ? "Mensaje… (Enter envía, Shift+Enter salto)"
+                          ? "Escribe el mensaje… (Enter envía, Shift+Enter salto de línea)"
                           : "Texto libre bloqueado — usa plantilla Meta"
                       }
                       disabled={!withinCustomerWindow}
@@ -2765,14 +2803,14 @@ export function InboxScreen({
                         event.preventDefault();
                         event.currentTarget.form?.requestSubmit();
                       }}
-                      className="min-h-8 max-h-24 flex-1 resize-y rounded-[8px] border border-line bg-canvas px-2.5 py-1.5 text-sm outline-none focus:border-ink disabled:opacity-60"
+                      className="min-h-[5.5rem] max-h-48 flex-1 resize-y rounded-[8px] border border-line bg-canvas px-2.5 py-2 text-sm leading-snug outline-none focus:border-ink disabled:opacity-60"
                     />
                     <button
                       type="submit"
                       name="mode"
                       value="text"
                       disabled={sending || !withinCustomerWindow || !draft.trim()}
-                      className={btnDark}
+                      className={cx(btnDark, "self-end")}
                     >
                       {sending ? "…" : "Enviar"}
                     </button>

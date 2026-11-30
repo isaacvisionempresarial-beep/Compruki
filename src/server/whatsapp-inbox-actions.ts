@@ -27,6 +27,10 @@ import {
   type InboxPressureFilter,
 } from "@/server/whatsapp-inbox";
 import {
+  ensureQuickReplySeeds,
+  listTenantQuickReplies,
+} from "@/server/tenant-quick-replies";
+import {
   indexOpenFollowupChipsByPhone,
   missingCrmPhonesNotInList,
   normalizeCrmPhone,
@@ -264,6 +268,7 @@ export async function loadInboxPanelData(opts?: {
       activeFollowups: [] as PhoneFollowupChip[],
       crmById: {} as Record<string, PhoneFollowupChip>,
       filterBadges: emptyFilterBadges(),
+      quickReplies: [] as Awaited<ReturnType<typeof listTenantQuickReplies>>,
     };
   }
   const tableReady = await probeInboxTables();
@@ -286,6 +291,7 @@ export async function loadInboxPanelData(opts?: {
       activeFollowups: [],
       crmById: {},
       filterBadges: emptyFilterBadges(),
+      quickReplies: [],
     };
   }
 
@@ -311,7 +317,8 @@ export async function loadInboxPanelData(opts?: {
     : null;
 
   const { resolveBusinessPhoneLabel } = await import("@/server/whatsapp/connection");
-  const [data, members, templates, businessPhoneLabel, waPressure, unreadChats, crmOps] =
+  await ensureQuickReplySeeds(access.tenantId).catch(() => 0);
+  const [data, members, templates, businessPhoneLabel, waPressure, unreadChats, crmOps, quickReplies] =
     await Promise.all([
       pack(access.tenantId, preferredId, {
         pressureFilter,
@@ -323,6 +330,7 @@ export async function loadInboxPanelData(opts?: {
       countInboxOpsPressure(access.tenantId, access.user.id).catch(() => null),
       countInboxUnreadConversations(access.tenantId).catch(() => 0),
       countOpenFollowupOps(access.user.id).catch(() => null),
+      listTenantQuickReplies(access.tenantId).catch(() => []),
     ]);
   const assignees: InboxAssignee[] = members.map((member) => ({
     userId: member.userId,
@@ -353,6 +361,7 @@ export async function loadInboxPanelData(opts?: {
     businessPhoneLabel,
     bootError,
     filterBadges,
+    quickReplies,
     ...data,
   };
 }

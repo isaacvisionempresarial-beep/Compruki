@@ -9,6 +9,13 @@ import {
   probeTenantFaqTable,
   upsertTenantFaqEntry,
 } from "@/server/tenant-faq";
+import {
+  deleteTenantQuickReply,
+  ensureQuickReplySeeds,
+  listTenantQuickRepliesAll,
+  probeTenantQuickRepliesTable,
+  upsertTenantQuickReply,
+} from "@/server/tenant-quick-replies";
 import { runWhatsAppBotMaintenance } from "@/server/whatsapp-bot";
 import {
   readWhatsAppBotSettings,
@@ -34,12 +41,17 @@ export async function loadWhatsAppBotPanelData() {
     return {
       canManage: false,
       faqReady: false,
+      quickReady: false,
       settings: null as Awaited<ReturnType<typeof readWhatsAppBotSettings>> | null,
       faq: [] as Awaited<ReturnType<typeof listTenantFaq>>,
+      quickReplies: [] as Awaited<ReturnType<typeof listTenantQuickRepliesAll>>,
       seedNote: null as string | null,
     };
   }
-  const faqReady = await probeTenantFaqTable();
+  const [faqReady, quickReady] = await Promise.all([
+    probeTenantFaqTable(),
+    probeTenantQuickRepliesTable(),
+  ]);
   let seedNote: string | null = null;
   if (faqReady) {
     const seeded = await ensureDropiFaqSeeds(access.tenantId).catch((err: unknown) => ({
@@ -53,11 +65,15 @@ export async function loadWhatsAppBotPanelData() {
       seedNote = seeded.error;
     }
   }
-  const [settings, faq] = await Promise.all([
+  if (quickReady) {
+    await ensureQuickReplySeeds(access.tenantId).catch(() => 0);
+  }
+  const [settings, faq, quickReplies] = await Promise.all([
     readWhatsAppBotSettings(access.tenantId),
     listTenantFaq(access.tenantId),
+    listTenantQuickRepliesAll(access.tenantId),
   ]);
-  return { canManage: true, faqReady, settings, faq, seedNote };
+  return { canManage: true, faqReady, quickReady, settings, faq, quickReplies, seedNote };
 }
 
 export async function seedDropiFaqAction(
@@ -189,4 +205,40 @@ export async function deleteTenantFaqAction(
   if (result.error) return { error: result.error, ok: null };
   revalidatePath("/panel/whatsapp");
   return { error: null, ok: "FAQ eliminada." };
+}
+
+export async function upsertTenantQuickReplyAction(
+  _prev: BotPanelState,
+  formData: FormData,
+): Promise<BotPanelState> {
+  const access = await requireWaManage();
+  if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
+  const result = await upsertTenantQuickReply({
+    id: String(formData.get("id") || "").trim() || undefined,
+    tenantId: access.tenantId,
+    category: String(formData.get("category") || "general"),
+    label: String(formData.get("label") || ""),
+    body: String(formData.get("body") || ""),
+    enabled: formData.getAll("enabled").map(String).includes("1"),
+    sortOrder: Number(formData.get("sortOrder") || 100),
+  });
+  if (result.error) return { error: result.error, ok: null };
+  revalidatePath("/panel/whatsapp");
+  revalidatePath("/panel/inbox");
+  return { error: null, ok: "Respuesta rápida guardada." };
+}
+
+export async function deleteTenantQuickReplyAction(
+  _prev: BotPanelState,
+  formData: FormData,
+): Promise<BotPanelState> {
+  const access = await requireWaManage();
+  if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
+  const id = String(formData.get("id") || "").trim();
+  if (!id) return { error: "Falta el id.", ok: null };
+  const result = await deleteTenantQuickReply(id, access.tenantId);
+  if (result.error) return { error: result.error, ok: null };
+  revalidatePath("/panel/whatsapp");
+  revalidatePath("/panel/inbox");
+  return { error: null, ok: "Respuesta rápida eliminada." };
 }
