@@ -13,6 +13,18 @@ import {
   readyToPrepare,
   readyToResolve,
 } from "@/lib/order-dropi-gates";
+import { canEditDelivery, canEditLines } from "@/lib/order-edit-gates";
+import {
+  confirmSizeError,
+  lineName,
+  missingSizeNote,
+  missingSizeQueueNote,
+  needsSize,
+  pendingSizeHoldPhrase,
+  pendingSizeHolds,
+  readyToConfirm,
+  type SizeGuide,
+} from "@/lib/order-size";
 
 export type OrderLine = {
   sku: string;
@@ -95,6 +107,18 @@ export {
   needsCustomerReason,
   ownerOnlyOrderIntent,
 } from "@/lib/order-actions";
+export { canEditDelivery, canEditLines } from "@/lib/order-edit-gates";
+export type { SizeGuide } from "@/lib/order-size";
+export {
+  confirmSizeError,
+  lineName,
+  missingSizeNote,
+  missingSizeQueueNote,
+  needsSize,
+  pendingSizeHoldPhrase,
+  pendingSizeHolds,
+  readyToConfirm,
+} from "@/lib/order-size";
 import { listOrderActions, type OrderAction } from "@/lib/order-actions";
 
 export type CheckoutInput = {
@@ -135,12 +159,6 @@ export function missingDepartmentNote(order: Pick<StoreOrder, "department" | "st
   }
   return "Este pedido no tiene departamento. El texto para Dropi no lo lleva. El total guardado no cambia.";
 }
-
-export type SizeGuide = {
-  sku: string;
-  variants: string[];
-  sizeKind: SizeKind | null;
-};
 
 export type CostGuide = {
   sku: string;
@@ -477,23 +495,6 @@ export function previewMarginsWithFreight(
   };
 }
 
-function sizeGaps(order: Pick<StoreOrder, "lines">, guides: SizeGuide[]) {
-  return order.lines.flatMap((line) => {
-    const guide = guides.find((item) => item.sku === line.sku);
-    if (!guide?.sizeKind || guide.variants.length === 0) return [];
-    if (variantFits(guide.variants, line.variant ?? "")) return [];
-    return [{ kind: guide.sizeKind, title: line.title, chosen: (line.variant ?? "").trim() }];
-  });
-}
-
-export function needsSize(order: Pick<StoreOrder, "status" | "lines">, guides: SizeGuide[]) {
-  return canEditLines(order) && sizeGaps(order, guides).length > 0;
-}
-
-export function readyToConfirm(order: Pick<StoreOrder, "status" | "lines">, guides: SizeGuide[]) {
-  return order.status === "pendiente_confirmacion" && !needsSize(order, guides);
-}
-
 export function confirmQueueNote(
   order: Pick<StoreOrder, "status" | "department" | "lines">,
   guides: SizeGuide[],
@@ -505,83 +506,6 @@ export function confirmQueueNote(
   if (gaps.length === 0) return "Se puede confirmar desde la ficha. El total guardado no cambia.";
   if (gaps.length === 1) return `Se puede confirmar. Falta ${gaps[0]}. El total guardado no cambia.`;
   return `Se puede confirmar. Faltan ${gaps.join(" y ")}. El total guardado no cambia.`;
-}
-
-export function missingSizeQueueNote(order: Pick<StoreOrder, "status" | "lines">, guides: SizeGuide[]) {
-  if (!canEditLines(order)) return "";
-  const notes = sizeGaps(order, guides)
-    .map((gap) => {
-      const noun = gap.kind === "tamano" ? "tamaño" : "talla";
-      const article = gap.kind === "tamano" ? "el" : "la";
-      return gap.chosen ? `${gap.title}: ese ${noun} ya no está.` : `Falta ${article} ${noun} de ${gap.title}.`;
-    })
-    .join(" ");
-  return notes ? `${notes} Confirmar queda bloqueado. El total guardado no cambia.` : "";
-}
-
-export function missingSizeNote(order: Pick<StoreOrder, "status" | "lines">, guides: SizeGuide[]) {
-  return sizeGaps(order, guides)
-    .map((gap) => {
-      const noun = gap.kind === "tamano" ? "tamaño" : "talla";
-      const article = gap.kind === "tamano" ? "el" : "la";
-      if (gap.chosen) {
-        const lead = `${article === "el" ? "El" : "La"} ${noun} ${gap.chosen} de ${gap.title} ya no está en la ficha.`;
-        const change = article === "el" ? "Cámbialo" : "Cámbiala";
-        return canEditLines(order)
-          ? `${lead} ${change} antes de confirmar: el texto para Dropi sigue con el anterior.`
-          : `${lead} El texto para Dropi sigue con ese nombre.`;
-      }
-      return canEditLines(order)
-        ? `Falta ${article} ${noun} de ${gap.title}. El texto para Dropi no lo lleva y el pedido no se confirma hasta que lo anotes.`
-        : `Este pedido no tiene ${article} ${noun} de ${gap.title}. El texto para Dropi no lo lleva.`;
-    })
-    .join(" ");
-}
-
-export function confirmSizeError(order: Pick<StoreOrder, "lines">, guides: SizeGuide[]) {
-  const notes = sizeGaps(order, guides).map((gap) => {
-    const noun = gap.kind === "tamano" ? "tamaño" : "talla";
-    const article = gap.kind === "tamano" ? "el" : "la";
-    if (gap.chosen) {
-      const lead = `${article === "el" ? "El" : "La"} ${noun} ${gap.chosen} de ${gap.title} ya no está en la ficha.`;
-      return `${lead} Elige otro antes de confirmar.`;
-    }
-    return `Elige ${article} ${noun} de ${gap.title} antes de confirmar.`;
-  });
-  return notes.length > 0 ? notes.join(" ") : null;
-}
-
-export function pendingSizeHolds(orders: StoreOrder[], guides: SizeGuide[]) {
-  const counts = new Map<string, { orders: number; kind: SizeKind }>();
-  for (const order of orders) {
-    if (!canEditLines(order)) continue;
-    const seen = new Set<string>();
-    for (const line of order.lines) {
-      const guide = guides.find((item) => item.sku === line.sku);
-      if (!guide?.sizeKind || guide.variants.length === 0 || seen.has(line.sku)) continue;
-      if (variantFits(guide.variants, line.variant ?? "")) continue;
-      seen.add(line.sku);
-      const current = counts.get(line.sku) ?? { orders: 0, kind: guide.sizeKind };
-      current.orders += 1;
-      counts.set(line.sku, current);
-    }
-  }
-  return counts;
-}
-
-export function pendingSizeHoldPhrase(count: number, kind: SizeKind, place: "ficha" | "resultado" = "resultado") {
-  const noun = kind === "tamano" ? "el tamaño" : "la talla";
-  const lead =
-    count === 1
-      ? `1 pedido pendiente no se confirma: falta ${noun}.`
-      : `${count} pedidos pendientes no se confirman: falta ${noun}.`;
-  const tail = place === "ficha" ? "Hasta anotarlo no entra en Rentabilidad." : "Queda fuera de estas cifras.";
-  return `${lead} ${tail}`;
-}
-
-export function lineName(line: { title: string; variant?: string; sizeKind?: SizeKind }) {
-  const choice = sizeChoiceLabel(line.sizeKind, line.variant ?? "");
-  return choice ? `${line.title} · ${choice}` : line.title;
 }
 
 export {
@@ -2247,16 +2171,6 @@ export {
   readyToResolve,
   resolveIncidenceError,
 } from "@/lib/order-dropi-gates";
-
-const EDITABLE_DELIVERY: OrderStatus[] = ["pendiente_confirmacion", "confirmado", "en_preparacion", "incidencia"];
-
-export function canEditDelivery(order: Pick<StoreOrder, "status">) {
-  return EDITABLE_DELIVERY.includes(order.status);
-}
-
-export function canEditLines(order: Pick<StoreOrder, "status">) {
-  return order.status === "pendiente_confirmacion";
-}
 
 export function payableTotalLabel(status: OrderStatus) {
   if (status === "cancelado" || status === "devuelto" || status === "entregado" || status === "incidencia") {
