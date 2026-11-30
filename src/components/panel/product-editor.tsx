@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MAX_PRODUCT_IMAGES, parsePesos, parseVariants, productMargin, type CatalogProduct } from "@/lib/catalog";
-import { prepareProductImage } from "@/lib/prepare-image";
+import { parsePesos, parseVariants, productMargin, type CatalogProduct } from "@/lib/catalog";
 import { cx } from "@/lib/cx";
 import { formatCop, formatDay } from "@/lib/format";
 import { type StoredSkuLine } from "@/lib/store-order";
-import { PhotoCarousel } from "@/components/photo-carousel";
 import {
   CampaignLink,
   FichaDriftNotice,
@@ -20,6 +18,8 @@ import {
   inputClass,
   MoneyField,
 } from "@/components/panel/product-editor-shared";
+import { ProductEditorMediaSection } from "@/components/panel/product-editor-media";
+import { useProductEditorMedia } from "@/components/panel/use-product-editor-media";
 
 export { ProductDangerZone } from "@/components/panel/product-danger-zone";
 
@@ -62,89 +62,8 @@ export function ProductEditor({
     shipping: product?.shipping.toString() ?? "",
     commissions: product?.commissions.toString() ?? "",
   });
-  const imagesRef = useRef<HTMLInputElement>(null);
-  const imagePickerRef = useRef<HTMLInputElement>(null);
-  const videoRef = useRef<HTMLInputElement>(null);
-  const videoPickerRef = useRef<HTMLInputElement>(null);
-  const previewsRef = useRef<string[]>([]);
-  const [pendingPreviews, setPendingPreviews] = useState<string[]>([]);
-  const [videoPreview, setVideoPreview] = useState<string | null>(null);
-  const [imageNote, setImageNote] = useState<string | null>(null);
-  const [imageError, setImageError] = useState<string | null>(null);
-  const [removed, setRemoved] = useState<string[]>([]);
-  const [photoIndex, setPhotoIndex] = useState(0);
-  const [clearVideo, setClearVideo] = useState(false);
-  const videoUrlRef = useRef<string | null>(null);
-  useEffect(() => {
-    const previews = previewsRef;
-    const videoUrl = videoUrlRef;
-    return () => {
-      for (const url of previews.current) URL.revokeObjectURL(url);
-      if (videoUrl.current) URL.revokeObjectURL(videoUrl.current);
-    };
-  }, []);
-
-  const savedImages = product?.assets.filter((asset) => asset.kind === "image") ?? [];
-  const savedVideo = product?.assets.some((asset) => asset.kind === "video") ?? false;
-
-  async function onPickImages(event: ChangeEvent<HTMLInputElement>) {
-    const picked = [...(event.target.files ?? [])];
-    event.target.value = "";
-    if (picked.length === 0) return;
-    const kept = savedImages.filter((asset) => !removed.includes(asset.id)).length;
-    const queued = imagesRef.current?.files?.length ?? 0;
-    if (kept + queued + picked.length > MAX_PRODUCT_IMAGES) {
-      setImageError(`Puedes guardar hasta ${MAX_PRODUCT_IMAGES} fotos.`);
-      return;
-    }
-    const prepared: File[] = [];
-    let reduced = false;
-    for (const file of picked) {
-      const result = await prepareProductImage(file);
-      if ("error" in result) {
-        setImageError(result.error);
-        return;
-      }
-      prepared.push(result.file);
-      reduced = reduced || result.reduced;
-    }
-    const transfer = new DataTransfer();
-    if (imagesRef.current?.files) {
-      for (const file of imagesRef.current.files) transfer.items.add(file);
-    }
-    for (const file of prepared) transfer.items.add(file);
-    if (imagesRef.current) imagesRef.current.files = transfer.files;
-    const urls = prepared.map((file) => URL.createObjectURL(file));
-    previewsRef.current.push(...urls);
-    setPhotoIndex(savedImages.length + pendingPreviews.length);
-    setPendingPreviews((current) => [...current, ...urls]);
-    setImageError(null);
-    setImageNote(savedMediaNote("fotos", reduced));
-  }
-
-  function onPickVideo(event: ChangeEvent<HTMLInputElement>) {
-    const picked = event.target.files?.[0];
-    event.target.value = "";
-    if (!picked) return;
-    if (picked.size > 8_000_000) {
-      setImageError("El video puede pesar hasta 8 MB.");
-      return;
-    }
-    if (picked.type && picked.type !== "video/mp4") {
-      setImageError("El video tiene que ser MP4.");
-      return;
-    }
-    const transfer = new DataTransfer();
-    transfer.items.add(picked);
-    if (videoRef.current) videoRef.current.files = transfer.files;
-    if (videoUrlRef.current) URL.revokeObjectURL(videoUrlRef.current);
-    const url = URL.createObjectURL(picked);
-    videoUrlRef.current = url;
-    setVideoPreview(url);
-    setClearVideo(false);
-    setImageError(null);
-    setImageNote(savedMediaNote("video", false));
-  }
+  const media = useProductEditorMedia(product);
+  const { pendingPreviews, videoPreview, removed, clearVideo } = media;
 
   const price = parsePesos(amounts.price);
   const cost = parsePesos(amounts.cost);
@@ -179,13 +98,6 @@ export function ProductEditor({
       commissions === product.commissions,
   );
   const canSave = fieldsReady && !unchanged;
-
-  function savedMediaNote(kind: "fotos" | "video", reduced: boolean) {
-    if (kind === "fotos" && reduced) return "Fotos listas (alguna se redujo). Guarda para aplicar.";
-    return kind === "fotos" ? "Fotos listas. Guarda para aplicar." : "Video listo. Guarda para aplicar.";
-  }
-  const photoCount = savedImages.length + pendingPreviews.length;
-  const shownPhoto = photoCount === 0 ? 0 : ((photoIndex % photoCount) + photoCount) % photoCount;
 
   return (
     <div ref={panelRef} className="scroll-mt-16">
@@ -410,116 +322,7 @@ export function ProductEditor({
           ) : null}
         </div>
 
-        <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-              Fotos · hasta {MAX_PRODUCT_IMAGES} · video MP4
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className="inline-flex h-8 items-center rounded-[8px] border border-line bg-canvas px-2.5 text-[12px] font-semibold hover:bg-subtle"
-                onClick={() => imagePickerRef.current?.click()}
-              >
-                Agregar fotos
-              </button>
-              <button
-                type="button"
-                className="inline-flex h-8 items-center rounded-[8px] border border-line bg-canvas px-2.5 text-[12px] font-semibold hover:bg-subtle"
-                onClick={() => videoPickerRef.current?.click()}
-              >
-                {savedVideo || videoPreview ? "Cambiar video" : "Agregar video"}
-              </button>
-            </div>
-          </div>
-          <input
-            ref={imagePickerRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-            multiple
-            className="sr-only"
-            onChange={onPickImages}
-          />
-          <input ref={imagesRef} name="images" type="file" multiple className="hidden" tabIndex={-1} aria-hidden="true" />
-          <input ref={videoPickerRef} type="file" accept="video/mp4,.mp4" className="sr-only" onChange={onPickVideo} />
-          <input ref={videoRef} name="video" type="file" accept="video/mp4,.mp4" className="hidden" tabIndex={-1} aria-hidden="true" />
-
-          {savedImages.length === 0 && pendingPreviews.length === 0 ? (
-            <p className="mt-2 text-[11px] text-muted">Sin fotos todavía.</p>
-          ) : (
-            <div className="mt-2">
-              <PhotoCarousel
-                slides={[
-                  ...savedImages.map((asset) => ({
-                    key: asset.id,
-                    src: `/panel/imagen/${product?.sku}?m=${asset.id}`,
-                    alt: "",
-                  })),
-                  ...pendingPreviews.map((url) => ({
-                    key: url,
-                    src: url,
-                    alt: "Vista previa de una foto nueva",
-                  })),
-                ]}
-                label="Fotos del producto"
-                photoTitle="Foto del producto"
-                moveTitle="Pasar foto"
-                brokenNote="No se pudo cargar"
-                frameClassName="h-[min(16rem,40vh)] w-full max-w-md"
-                singleClassName="max-h-[16rem] w-full object-contain"
-                roundedClassName="rounded-[10px]"
-                index={shownPhoto}
-                onIndexChange={setPhotoIndex}
-              />
-              {savedImages.map((asset) => (
-                <label
-                  key={asset.id}
-                  className={savedImages[shownPhoto]?.id === asset.id ? "mt-1.5 flex items-center gap-2 text-[11px]" : "hidden"}
-                >
-                  <input
-                    type="checkbox"
-                    name="removeAsset"
-                    value={asset.id}
-                    checked={removed.includes(asset.id)}
-                    className="h-3.5 w-3.5"
-                    onChange={(event) =>
-                      setRemoved((current) =>
-                        event.target.checked ? [...current, asset.id] : current.filter((id) => id !== asset.id),
-                      )
-                    }
-                  />
-                  Quitar esta foto al guardar
-                </label>
-              ))}
-            </div>
-          )}
-
-          {videoPreview || (savedVideo && !clearVideo) ? (
-            <video
-              src={videoPreview ?? `/panel/video/${product?.sku}`}
-              controls
-              className="mt-2 max-h-48 w-full max-w-md rounded-[10px] bg-canvas"
-            />
-          ) : null}
-          {savedVideo ? (
-            <label className="mt-1.5 flex items-center gap-2 text-[11px]">
-              <input
-                type="checkbox"
-                name="clearVideo"
-                checked={clearVideo}
-                className="h-3.5 w-3.5"
-                onChange={(event) => setClearVideo(event.target.checked)}
-              />
-              Quitar video al guardar
-            </label>
-          ) : null}
-          {imageNote ? <p className="mt-1.5 text-[11px] text-ink">{imageNote}</p> : null}
-          {imageError ? (
-            <p role="alert" className="mt-1.5 text-[11px] font-medium text-danger">
-              {imageError}
-            </p>
-          ) : null}
-        </div>
+        <ProductEditorMediaSection product={product} media={media} />
 
         {error ? (
           <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
