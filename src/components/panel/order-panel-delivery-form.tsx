@@ -4,7 +4,8 @@ import { useActionState, useMemo, useState } from "react";
 import { citiesForDepartment, listColombiaDepartments } from "@/lib/colombia-places";
 import { dropiHandoffText, validateDelivery, type StoreOrder } from "@/lib/store-order";
 import { saveDeliveryAction } from "@/server/store-actions";
-import { FormTools, freightInput, initialState } from "@/components/panel/order-panel-shared";
+import { FormTools, initialState } from "@/components/panel/order-panel-shared";
+import { DeliveryFields } from "@/components/panel/order-panel-delivery-fields";
 
 const colombiaDepartments = listColombiaDepartments();
 
@@ -79,94 +80,26 @@ export function DeliveryForm({ order }: { order: StoreOrder }) {
       <input type="hidden" name="orderId" value={order.id} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Corrección</p>
       <p className="mt-0.5 text-sm font-semibold">Corregir entrega</p>
-      <label className="text-sm font-semibold" htmlFor={`entrega-nombre-${order.id}`}>
-        Nombre de quien recibe
-        <input id={`entrega-nombre-${order.id}`} name="customerName" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" className={freightInput} />
-        <span className="mt-1 block font-normal leading-5 text-muted"></span>
-      </label>
-      <label className="text-sm font-semibold" htmlFor={`entrega-celular-${order.id}`}>
-        Celular
-        <input id={`entrega-celular-${order.id}`} name="phone" inputMode="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className={freightInput} />
-        <span className="mt-1 block font-normal leading-5 text-muted"></span>
-      </label>
-      <label className="text-sm font-semibold" htmlFor={`entrega-cedula-${order.id}`}>
-        Cédula de quien recibe
-        <input id={`entrega-cedula-${order.id}`} name="document" inputMode="numeric" autoComplete="off" value={documentId} onChange={(event) => setDocumentId(event.target.value)} className={freightInput} />
-        <span className="mt-1 block font-normal leading-5 text-muted">
-          Opcional. De 6 a 10 dígitos, sin puntos. Vacío: se quita. Sale en el texto para Dropi y en la confirmación. No va en el mensaje de estado. El total guardado no cambia.
-        </span>
-      </label>
-      <label className="text-sm font-semibold" htmlFor={`entrega-departamento-${order.id}`}>
-        Departamento
-        <select
-          id={`entrega-departamento-${order.id}`}
-          name="department"
-          autoComplete="address-level1"
-          value={department}
-          onChange={(event) => {
-            setDepartment(event.target.value);
-            setCity("");
-          }}
-          className={freightInput}
-        >
-          <option value="">Sin departamento</option>
-          {departments.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <span className="mt-1 block font-normal leading-5 text-muted">
-          Lista de Colombia. Opcional si el pedido entró sin él. Vacío: no se agrega. El total guardado no cambia.
-        </span>
-      </label>
-      <label className="text-sm font-semibold" htmlFor={`entrega-ciudad-${order.id}`}>
-        Ciudad
-        {department && cities.length > 0 ? (
-          <select
-            id={`entrega-ciudad-${order.id}`}
-            name="city"
-            autoComplete="address-level2"
-            value={city}
-            onChange={(event) => setCity(event.target.value)}
-            className={freightInput}
-          >
-            <option value="">Elegir</option>
-            {cities.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <input
-            id={`entrega-ciudad-${order.id}`}
-            name="city"
-            autoComplete="address-level2"
-            value={city}
-            onChange={(event) => setCity(event.target.value)}
-            className={freightInput}
-          />
-        )}
-        <span className="mt-1 block font-normal leading-5 text-muted">
-          {department ? "Municipios del departamento. El total guardado no cambia." : "Con departamento, la lista se filtra."}
-        </span>
-      </label>
-      <label className="text-sm font-semibold" htmlFor={`entrega-direccion-${order.id}`}>
-        Dirección
-        <input id={`entrega-direccion-${order.id}`} name="address" autoComplete="street-address" value={address} onChange={(event) => setAddress(event.target.value)} className={freightInput} />
-        <span className="mt-1 block font-normal leading-5 text-muted"></span>
-      </label>
-      <label className="text-sm font-semibold" htmlFor={`entrega-referencia-${order.id}`}>
-        Barrio o referencia
-        <input id={`entrega-referencia-${order.id}`} name="reference" autoComplete="off" value={reference} onChange={(event) => setReference(event.target.value)} className={freightInput} />
-        <span className="mt-1 block font-normal leading-5 text-muted">
-          Opcional. Vacío: se quita. El cliente ve estos datos en su confirmación. Guardar aquí no cambia nada en Dropi.
-          El total guardado no cambia.
-          {order.providerRef ? " Si ya lo creaste allá, corrige también esa orden." : ""} Sin un cambio válido el botón
-          queda bloqueado.
-        </span>
-      </label>
+      <DeliveryFields
+        orderId={order.id}
+        name={name}
+        phone={phone}
+        documentId={documentId}
+        department={department}
+        city={city}
+        address={address}
+        reference={reference}
+        departments={departments}
+        cities={cities}
+        setName={setName}
+        setPhone={setPhone}
+        setDocumentId={setDocumentId}
+        setDepartment={setDepartment}
+        setCity={setCity}
+        setAddress={setAddress}
+        setReference={setReference}
+        providerRef={order.providerRef}
+      />
       {previewText ? (
         <p className="text-sm leading-5 text-ink">
           Si guardas, el texto para Dropi queda así. Dropi no está conectado: no crea el pedido ahí. El total guardado no cambia.
