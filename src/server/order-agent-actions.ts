@@ -8,7 +8,14 @@ import { generateOrderReading } from "@/server/agent-order-reading";
 import { generateSupportDraft } from "@/server/agent-support-draft";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
-import { assertPanelAccess } from "@/server/panel-auth";
+import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
+
+async function requireAgentsAccess() {
+  const access = await assertPanelAccess();
+  if (!access) return null;
+  if (!hasPermission(access, "agents_manage")) return null;
+  return access;
+}
 
 function orderSectionHref(number: string, section: string, extra: Record<string, string> = {}) {
   const sp = new URLSearchParams(extra);
@@ -21,8 +28,8 @@ function orderReadingHref(number: string, extra: Record<string, string> = {}) {
 }
 
 export async function runOrderReadingAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const number = String(formData.get("orderNumber") ?? "").trim();
   if (!number) redirect("/panel/pedidos");
@@ -62,8 +69,8 @@ export async function runOrderReadingAction(formData: FormData) {
 }
 
 export async function runOrderPrepareAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const number = String(formData.get("orderNumber") ?? "").trim();
   if (!number) redirect("/panel/pedidos");
@@ -108,8 +115,8 @@ export async function runOrderPrepareAction(formData: FormData) {
 }
 
 export async function runCustomerDraftAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const number = String(formData.get("orderNumber") ?? "").trim();
   if (!number) redirect("/panel/pedidos");
@@ -149,8 +156,8 @@ export async function runCustomerDraftAction(formData: FormData) {
 }
 
 export async function runSupportDraftAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const number = String(formData.get("orderNumber") ?? "").trim();
   if (!number) redirect("/panel/pedidos");

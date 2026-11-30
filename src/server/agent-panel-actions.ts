@@ -8,7 +8,14 @@ import { agentDeniedRedirect, evaluateAgentPolicy } from "@/server/agent-policy"
 import { recordAgentRun } from "@/server/agent-runs";
 import { generateSaasGuide } from "@/server/agent-saas-guide";
 import { generateAnalystReading } from "@/server/agent-tools";
-import { assertPanelAccess } from "@/server/panel-auth";
+import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
+
+async function requireAgentsAccess() {
+  const access = await assertPanelAccess();
+  if (!access) return null;
+  if (!hasPermission(access, "agents_manage")) return null;
+  return access;
+}
 
 function agentesRedirect(params: Record<string, string | undefined>) {
   const sp = new URLSearchParams();
@@ -25,8 +32,8 @@ function countWord(count: number, one: string, many: string) {
 }
 
 export async function searchExplorerAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const q = String(formData.get("q") ?? "").trim();
   const categoria = String(formData.get("categoria") ?? "").trim();
@@ -67,8 +74,8 @@ export async function searchExplorerAction(formData: FormData) {
 }
 
 export async function generateContentDraftsAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const sku = String(formData.get("sku") ?? "").trim().toUpperCase();
   const q = String(formData.get("q") ?? "").trim();
@@ -117,8 +124,8 @@ function rentabilidadRedirect(params: Record<string, string | undefined>) {
 }
 
 export async function runAnalystAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const focusSku = String(formData.get("marginSku") ?? "").trim().toUpperCase();
   const q = String(formData.get("q") ?? "").trim();
@@ -172,8 +179,8 @@ export async function runAnalystAction(formData: FormData) {
 }
 
 export async function generateCampaignDraftAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const campanaSku = String(formData.get("campanaSku") ?? "").trim().toUpperCase();
   const q = String(formData.get("q") ?? "").trim();
@@ -212,8 +219,8 @@ export async function generateCampaignDraftAction(formData: FormData) {
 }
 
 export async function generateSaasGuideAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireAgentsAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const q = String(formData.get("q") ?? "").trim();
   const categoria = String(formData.get("categoria") ?? "").trim();

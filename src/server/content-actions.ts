@@ -4,13 +4,16 @@ import { revalidatePath } from "next/cache";
 import { saveContentDraft, type ContentChannel } from "@/server/agent-content";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
-import { assertPanelAccess } from "@/server/panel-auth";
+import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 
 export type SaveDraftState = { error: string | null; message: string | null };
 
 export async function saveContentDraftAction(_state: SaveDraftState, formData: FormData): Promise<SaveDraftState> {
   const access = await assertPanelAccess();
   if (!access) return { error: "Tu sesión no permite guardar borradores.", message: null };
+  if (!hasPermission(access, "agents_manage")) {
+    return { error: "Tu rol no permite guardar borradores de contenido.", message: null };
+  }
 
   const channel = String(formData.get("channel") ?? "") as ContentChannel;
   const sku = String(formData.get("sku") ?? "");

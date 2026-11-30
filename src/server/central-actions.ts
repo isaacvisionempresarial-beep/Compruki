@@ -4,11 +4,12 @@ import { redirect } from "next/navigation";
 import { routeTask } from "@/server/agent-central";
 import { agentDeniedRedirect, evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
-import { assertPanelAccess } from "@/server/panel-auth";
+import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 
 export async function routeCentralAction(formData: FormData) {
   const access = await assertPanelAccess();
   if (!access) redirect("/ingresar");
+  if (!hasPermission(access, "agents_manage")) redirect("/panel/agentes?error=sin-permiso");
 
   const intent = String(formData.get("intent") ?? "").trim();
   if (!intent) redirect("/panel/agentes");

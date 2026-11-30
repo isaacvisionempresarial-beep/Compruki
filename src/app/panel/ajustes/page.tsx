@@ -69,7 +69,7 @@ export default async function SettingsPage() {
     {
       key: "cronSecret",
       label: "CRON_SECRET (retoma bot)",
-      hint: "Variable en Railway. Cron cada 10–15 min: GET {SITE}/api/cron/whatsapp-bot con Authorization: Bearer $CRON_SECRET (o META_WA_VERIFY_TOKEN).",
+      hint: "En producción solo CRON_SECRET + Bearer. Guía: docs/OPS_PILOTO.md. Cron cada 10–15 min → /api/cron/whatsapp-bot.",
     },
     {
       key: "pushVapid",

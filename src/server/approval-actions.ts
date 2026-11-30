@@ -6,7 +6,7 @@ import { draftOwnerProductAnswer } from "@/server/agent-product-questions";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { appendProductAnswerLine, applyApprovedContentDraft, getProductBySku } from "@/server/catalog-store";
-import { assertPanelAccess } from "@/server/panel-auth";
+import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 import { getOpenProductQuestion, resolveProductQuestion } from "@/server/product-questions";
 import { getPilotTenantId } from "@/server/tenant";
 
@@ -33,6 +33,9 @@ export async function draftOwnerQuestionAnswerAction(
 ): Promise<DraftQuestionAnswerState> {
   const access = await assertPanelAccess();
   if (!access) return { ...draftQuestionInitial, error: "Tu sesión no permite generar borradores." };
+  if (!hasPermission(access, "agents_manage")) {
+    return { ...draftQuestionInitial, error: "Tu rol no permite generar borradores de agentes." };
+  }
 
   const id = String(formData.get("id") ?? "").trim();
   if (!id) return { ...draftQuestionInitial, error: "Falta la pregunta." };
@@ -89,6 +92,9 @@ export async function resolvePendingApprovalAction(
 ): Promise<ResolveApprovalState> {
   const access = await assertPanelAccess();
   if (!access) return { error: "Tu sesión no permite resolver pendientes.", message: null };
+  if (!hasPermission(access, "agents_manage")) {
+    return { error: "Tu rol no permite aprobar o rechazar pendientes de agentes.", message: null };
+  }
 
   const kind = String(formData.get("kind") ?? "").trim();
   const id = String(formData.get("id") ?? "").trim();

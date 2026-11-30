@@ -133,6 +133,10 @@ export async function deactivateProductAction(
       return { error: "Tu sesión no permite cambiar el catálogo.", message: null };
     }
 
+  if (!hasPermission(access, "catalog_manage")) {
+    return { error: "Tu rol no permite desactivar productos.", message: null };
+  }
+
   const id = String(formData.get("id") ?? "").trim();
   if (!id) return { error: "No encontré ese producto.", message: null };
 

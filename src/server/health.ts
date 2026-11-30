@@ -71,8 +71,11 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
     whatsappBotFaq: false,
     quickReplies: false,
     whatsappMetaEnv: metaWaConfigured(),
+    // Producción debe usar CRON_SECRET dedicado (no el verify token de Meta).
     cronSecret: Boolean(
-      process.env.CRON_SECRET?.trim() || process.env.META_WA_VERIFY_TOKEN?.trim(),
+      process.env.CRON_SECRET?.trim() ||
+        (!(process.env.NEXT_PUBLIC_SITE_URL || "").includes("compruki.com") &&
+          process.env.META_WA_VERIFY_TOKEN?.trim()),
     ),
     pushVapid: pushVapidConfigured(),
     pushSubscriptions: false,

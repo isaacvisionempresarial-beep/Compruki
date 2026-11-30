@@ -13,7 +13,15 @@ import {
   updateFollowupMeta,
   type FollowupPriority,
 } from "@/server/followups";
-import { assertPanelAccess } from "@/server/panel-auth";
+import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
+
+function requireCrmAccess() {
+  return assertPanelAccess().then((access) => {
+    if (!access) return null;
+    if (!hasPermission(access, "whatsapp_manage")) return null;
+    return access;
+  });
+}
 
 function readPriority(raw: string): FollowupPriority {
   const value = raw.trim().toLowerCase();
@@ -43,8 +51,8 @@ function clientesRedirect(extra: Record<string, string> = {}, formData?: FormDat
 }
 
 export async function createFollowupAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireCrmAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const phone = String(formData.get("phone") ?? "").trim();
   const customerName = String(formData.get("customerName") ?? "").trim();
@@ -92,8 +100,8 @@ export async function createFollowupAction(formData: FormData) {
 }
 
 export async function resolveFollowupAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireCrmAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const id = String(formData.get("id") ?? "").trim();
   const statusRaw = String(formData.get("status") ?? "done").trim();
@@ -112,8 +120,8 @@ export async function resolveFollowupAction(formData: FormData) {
 }
 
 export async function moveFollowupStageAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireCrmAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const id = String(formData.get("id") ?? "").trim();
   const stageRaw = String(formData.get("stage") ?? "").trim();
@@ -137,8 +145,8 @@ export async function moveFollowupStageAction(formData: FormData) {
 }
 
 export async function updateFollowupMetaAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireCrmAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const id = String(formData.get("id") ?? "").trim();
   const assignedTo = String(formData.get("assignedTo") ?? "");
@@ -179,8 +187,8 @@ export async function updateFollowupMetaAction(formData: FormData) {
 }
 
 export async function prioritizeFollowupsAction() {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireCrmAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const policy = await evaluateAgentPolicy("AG-07");
   if (!policy.ok) {
@@ -214,8 +222,8 @@ export async function prioritizeFollowupsAction() {
 }
 
 export async function createSuggestedFollowupAction(formData: FormData) {
-  const access = await assertPanelAccess();
-  if (!access) redirect("/ingresar");
+  const access = await requireCrmAccess();
+  if (!access) redirect("/ingresar?error=sin-acceso");
 
   const phone = String(formData.get("phone") ?? "").trim();
   const customerName = String(formData.get("customerName") ?? "").trim();
