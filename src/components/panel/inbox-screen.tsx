@@ -2183,7 +2183,13 @@ export function InboxScreen({
                         <input type="hidden" name="followupId" value={activeFollowup.id} />
                         <input
                           name="note"
-                          defaultValue={activeFollowup.note}
+                          defaultValue={
+                            /^(seguimiento whatsapp|mensaje entrante por whatsapp|hola|hols)[\s!.?]*$/i.test(
+                              activeFollowup.note.trim(),
+                            )
+                              ? ""
+                              : activeFollowup.note
+                          }
                           key={`${activeFollowup.id}-note-${activeFollowup.note}`}
                           maxLength={400}
                           placeholder="Nota…"
