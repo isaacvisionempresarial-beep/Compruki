@@ -10,6 +10,7 @@ export type OpsSnapshot = {
   awaitingReply: number;
   urgentWindow: number;
   needsTemplate: number;
+  botQueue: number;
   openFollowups: number;
   overdueFollowups: number;
   todayFollowups: number;
@@ -55,6 +56,7 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
           awaitingReply: 0,
           urgentWindow: 0,
           needsTemplate: 0,
+          botQueue: 0,
         }))
       : Promise.resolve({
           unread: 0,
@@ -64,6 +66,7 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
           awaitingReply: 0,
           urgentWindow: 0,
           needsTemplate: 0,
+          botQueue: 0,
         }),
     countOpenFollowupOps(actorUserId).catch(() => ({
       open: 0,
@@ -83,6 +86,7 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
     awaitingReply: wa.awaitingReply,
     urgentWindow: wa.urgentWindow,
     needsTemplate: wa.needsTemplate,
+    botQueue: wa.botQueue,
     openFollowups: crm.open,
     overdueFollowups: crm.overdue,
     todayFollowups: crm.today,

@@ -121,6 +121,7 @@ type FilterId =
   | "awaiting"
   | "urgent"
   | "template"
+  | "bot"
   | "crm"
   | "overdue"
   | "crmhigh"
@@ -146,7 +147,8 @@ function isPressureFilter(filter: FilterId) {
     filter === "unread" ||
     filter === "awaiting" ||
     filter === "urgent" ||
-    filter === "template"
+    filter === "template" ||
+    filter === "bot"
   );
 }
 
@@ -604,6 +606,7 @@ export function InboxScreen({
     let awaiting = 0;
     let urgent = 0;
     let template = 0;
+    let bot = 0;
     let crm = 0;
     let overdue = 0;
     let crmhigh = 0;
@@ -621,6 +624,8 @@ export function InboxScreen({
         if (chip.high) crmhigh += 1;
         if (chip.assignedTo === actorUserId) crmmine += 1;
         if (chip.dueToday) crmtoday += 1;
+        // Aprox local: CRM creado por bot cuenta en cola bot hasta que humano tome.
+        if (chip.note?.includes("Bot WA") && item.status !== "closed") bot += 1;
       }
       if (item.lastDirection === "inbound" && item.status !== "closed") {
         awaiting += 1;
@@ -637,6 +642,7 @@ export function InboxScreen({
       awaiting,
       urgent,
       template,
+      bot,
       crm,
       overdue,
       crmhigh,
@@ -653,6 +659,7 @@ export function InboxScreen({
       awaiting: Math.max(local.awaiting, filterBadges.awaiting),
       urgent: Math.max(local.urgent, filterBadges.urgent),
       template: Math.max(local.template, filterBadges.template),
+      bot: Math.max(local.bot, filterBadges.bot),
       crm: Math.max(local.crm, filterBadges.crm),
       overdue: Math.max(local.overdue, filterBadges.overdue),
       crmhigh: Math.max(local.crmhigh, filterBadges.crmhigh),
@@ -1603,6 +1610,7 @@ export function InboxScreen({
                     ["awaiting", "Resp.", "Por responder"],
                     ["urgent", "<2h", "Ventana por cerrar (<2 h)"],
                     ["template", "Plant.", "Ventana cerrada — solo plantilla Meta"],
+                    ["bot", "Bot", "Handoff bot o escalado a CRM (sin humano)"],
                   ],
                 },
                 {
@@ -1644,14 +1652,15 @@ export function InboxScreen({
                           filter === id
                             ? id === "urgent" || id === "overdue"
                               ? "bg-danger text-canvas"
-                              : id === "template" || isCrmNavFilter(id)
+                              : id === "template" || id === "bot" || isCrmNavFilter(id)
                                 ? "bg-warning text-canvas"
                                 : "bg-ink text-canvas"
                             : id === "urgent" && count > 0
                               ? "bg-danger-tint text-danger"
                               : id === "overdue" && count > 0
                                 ? "bg-danger-tint text-danger"
-                                : (id === "template" || isCrmNavFilter(id)) && count > 0
+                                : (id === "template" || id === "bot" || isCrmNavFilter(id)) &&
+                                    count > 0
                                   ? "bg-warning-tint text-warning"
                                   : "bg-subtle text-muted hover:text-ink",
                         )}

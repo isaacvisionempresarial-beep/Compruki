@@ -6,6 +6,7 @@ import type { TenantFaqEntry } from "@/server/tenant-faq";
 import type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import {
   deleteTenantFaqAction,
+  runBotMaintenanceAction,
   seedDropiFaqAction,
   toggleTenantFaqAction,
   updateWhatsAppBotSettingsAction,
@@ -53,16 +54,24 @@ export function WhatsAppBotPanel({
   const [deleteState, deleteAction, deleting] = useActionState(deleteTenantFaqAction, empty);
   const [toggleState, toggleAction, toggling] = useActionState(toggleTenantFaqAction, empty);
   const [seedState, seedAction, seeding] = useActionState(seedDropiFaqAction, empty);
+  const [maintState, maintAction, runningMaint] = useActionState(runBotMaintenanceAction, empty);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const flash =
-    settingsState.ok || faqState.ok || deleteState.ok || toggleState.ok || seedState.ok || seedNote;
+    settingsState.ok ||
+    faqState.ok ||
+    deleteState.ok ||
+    toggleState.ok ||
+    seedState.ok ||
+    maintState.ok ||
+    seedNote;
   const error =
     settingsState.error ||
     faqState.error ||
     deleteState.error ||
     toggleState.error ||
-    seedState.error;
+    seedState.error ||
+    maintState.error;
 
   return (
     <section className={card} aria-labelledby="bot-wa">
@@ -170,9 +179,26 @@ export function WhatsAppBotPanel({
           />
           Retomar chats antes de que cierre la ventana Meta
         </label>
-        <button type="submit" disabled={savingSettings || !faqReady} className={btnDark}>
-          {savingSettings ? "Guardando…" : "Guardar bot"}
-        </button>
+        <div className="flex flex-wrap gap-1.5">
+          <button type="submit" disabled={savingSettings || !faqReady} className={btnDark}>
+            {savingSettings ? "Guardando…" : "Guardar bot"}
+          </button>
+          <button
+            type="submit"
+            formAction={maintAction}
+            disabled={runningMaint || !faqReady || !settings.enabled}
+            className={btn}
+            title="Retoma ventanas <N h y escala handoffs vencidos a CRM"
+          >
+            {runningMaint ? "Ejecutando…" : "Ejecutar retoma / handoff"}
+          </button>
+        </div>
+        <p className="text-[10px] text-muted">
+          Cron:{" "}
+          <span className="font-semibold text-ink">GET /api/cron/whatsapp-bot</span> con{" "}
+          <span className="font-semibold text-ink">CRON_SECRET</span> (o META_WA_VERIFY_TOKEN). Cola
+          Inbox: filtro <span className="font-semibold text-ink">Bot</span>.
+        </p>
       </form>
 
       <div className="mt-4 border-t border-line pt-3">

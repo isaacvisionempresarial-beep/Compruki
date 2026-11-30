@@ -168,6 +168,8 @@ export type InboxOpsPressure = {
   awaitingReply: number;
   urgentWindow: number;
   needsTemplate: number;
+  /** Handoff bot en curso o escalado a CRM (sin humano). */
+  botQueue: number;
 };
 
 /** Conteos WA del home: exactos en DB (no cortados al top-80 ni a un sample). */
@@ -184,6 +186,7 @@ export async function countInboxOpsPressure(
     awaitingReply: 0,
     urgentWindow: 0,
     needsTemplate: 0,
+    botQueue: 0,
   };
   try {
     const supabase = createAdminSupabase();
@@ -200,18 +203,29 @@ export async function countInboxOpsPressure(
     const windowClosedAt = new Date(now - CUSTOMER_WINDOW_MS).toISOString();
     const urgentBefore = new Date(now - (CUSTOMER_WINDOW_MS - URGENT_WINDOW_LEFT_MS)).toISOString();
 
-    const [unread, openChats, freeChats, myChats, awaitingExact, urgentExact, templateExact] =
-      await Promise.all([
-        countInboxUnread(tenantId),
-        openCount(),
-        openCount().or("assigned_to.is.null,assigned_to.eq."),
-        actorUserId
-          ? openCount().eq("assigned_to", actorUserId)
-          : Promise.resolve({ count: 0, error: null as null }),
-        awaitingCount(),
-        awaitingCount().gt("last_message_at", windowClosedAt).lt("last_message_at", urgentBefore),
-        awaitingCount().or(`last_message_at.is.null,last_message_at.lte."${windowClosedAt}"`),
-      ]);
+    const [
+      unread,
+      openChats,
+      freeChats,
+      myChats,
+      awaitingExact,
+      urgentExact,
+      templateExact,
+      botExact,
+    ] = await Promise.all([
+      countInboxUnread(tenantId),
+      openCount(),
+      openCount().or("assigned_to.is.null,assigned_to.eq."),
+      actorUserId
+        ? openCount().eq("assigned_to", actorUserId)
+        : Promise.resolve({ count: 0, error: null as null }),
+      awaitingCount(),
+      awaitingCount().gt("last_message_at", windowClosedAt).lt("last_message_at", urgentBefore),
+      awaitingCount().or(`last_message_at.is.null,last_message_at.lte."${windowClosedAt}"`),
+      openCount()
+        .neq("bot_mode", "human")
+        .or("bot_mode.eq.paused,bot_handoff_started_at.not.is.null"),
+    ]);
 
     if (
       openChats.error &&
@@ -232,6 +246,7 @@ export async function countInboxOpsPressure(
       awaitingReply: awaitingExact.count ?? 0,
       urgentWindow: urgentExact.count ?? 0,
       needsTemplate: templateExact.count ?? 0,
+      botQueue: botExact.error ? 0 : (botExact.count ?? 0),
     };
   } catch {
     return empty;
@@ -260,7 +275,8 @@ export type InboxPressureFilter =
   | "unread"
   | "awaiting"
   | "urgent"
-  | "template";
+  | "template"
+  | "bot";
 
 /** Hidrata la lista Inbox para un filtro de presión WA (mismos predicados que los counts). */
 export async function listInboxConversationsForPressure(
@@ -301,13 +317,21 @@ export async function listInboxConversationsForPressure(
       .eq("last_direction", "inbound")
       .neq("status", "closed")
       .or(`last_message_at.is.null,last_message_at.lte."${windowClosedAt}"`);
+  } else if (filter === "bot") {
+    query = query
+      .neq("status", "closed")
+      .neq("bot_mode", "human")
+      .or("bot_mode.eq.paused,bot_handoff_started_at.not.is.null");
   }
 
-  // Awaiting/urgent/template: más viejo primero (menos ventana). Resto: más reciente.
-  const ascending = filter === "awaiting" || filter === "urgent" || filter === "template";
+  // Awaiting/urgent/template/bot: más viejo primero (menos ventana / más espera).
+  const ascending =
+    filter === "awaiting" || filter === "urgent" || filter === "template" || filter === "bot";
   const { data, error } = await query.order("last_message_at", { ascending }).limit(capped);
   if (error) {
-    if (/whatsapp_conversations|schema cache|does not exist/i.test(error.message)) return [];
+    if (/whatsapp_conversations|schema cache|does not exist|bot_mode|bot_handoff/i.test(error.message)) {
+      return [];
+    }
     throw new Error(error.message);
   }
   return (data ?? []).map((row) => mapConversation(row as Record<string, unknown>));

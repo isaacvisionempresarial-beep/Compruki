@@ -72,6 +72,7 @@ export type InboxFilterBadgeCounts = {
   awaiting: number;
   urgent: number;
   template: number;
+  bot: number;
   crm: number;
   overdue: number;
   crmhigh: number;
@@ -86,6 +87,7 @@ const PRESSURE_FILTERS = new Set<string>([
   "awaiting",
   "urgent",
   "template",
+  "bot",
 ]);
 
 function emptyFilterBadges(): InboxFilterBadgeCounts {
@@ -96,6 +98,7 @@ function emptyFilterBadges(): InboxFilterBadgeCounts {
     awaiting: 0,
     urgent: 0,
     template: 0,
+    bot: 0,
     crm: 0,
     overdue: 0,
     crmhigh: 0,
@@ -333,6 +336,7 @@ export async function loadInboxPanelData(opts?: {
     awaiting: waPressure?.awaitingReply ?? 0,
     urgent: waPressure?.urgentWindow ?? 0,
     template: waPressure?.needsTemplate ?? 0,
+    bot: waPressure?.botQueue ?? 0,
     crm: crmOps?.open ?? 0,
     overdue: crmOps?.overdue ?? 0,
     crmhigh: crmOps?.high ?? 0,

@@ -212,7 +212,7 @@ export async function processWhatsAppWebhook(payload: WebhookPayload): Promise<{
         // Bot AG-11: auto-respuesta sin bloquear el ACK a Meta.
         void (async () => {
           try {
-            const { handleWhatsAppBotInbound, reengageWhatsAppBotWindows } = await import(
+            const { handleWhatsAppBotInbound, runWhatsAppBotMaintenance } = await import(
               "@/server/whatsapp-bot"
             );
             const { listInboxConversationsByPhones } = await import("@/server/whatsapp-inbox");
@@ -226,7 +226,10 @@ export async function processWhatsAppWebhook(payload: WebhookPayload): Promise<{
               contactName,
               body: extracted.body,
             });
-            await reengageWhatsAppBotWindows(tenantId, 3);
+            await runWhatsAppBotMaintenance(tenantId, {
+              reengageLimit: 5,
+              handoffLimit: 8,
+            });
           } catch {
             /* no tumba el webhook */
           }

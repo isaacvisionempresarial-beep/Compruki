@@ -29,6 +29,7 @@ export default async function InboxPage({
     filterRaw === "awaiting" ||
     filterRaw === "urgent" ||
     filterRaw === "template" ||
+    filterRaw === "bot" ||
     filterRaw === "crm" ||
     filterRaw === "overdue" ||
     filterRaw === "crmhigh" ||
