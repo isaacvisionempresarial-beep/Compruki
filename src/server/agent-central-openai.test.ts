@@ -19,9 +19,26 @@ describe("planRouteFromRules", () => {
   });
 
   it("detecta borrador de contenido", () => {
-    const plan = planRouteFromRules("borrador whatsapp faja");
+    const plan = planRouteFromRules("borrador anuncio faja");
     expect(plan.wantsContent).toBe(true);
     expect(plan.wantsMargin).toBe(false);
+  });
+
+  it("enruta Inbox y bot sin activar solo catálogo", () => {
+    const plan = planRouteFromRules("revisa inbox whatsapp bot handoff");
+    expect(plan.wantsInbox).toBe(true);
+    expect(plan.wantsExplore).toBe(false);
+  });
+
+  it("enruta pedido por número", () => {
+    const plan = planRouteFromRules("preparar pedido PED-120");
+    expect(plan.wantsOrders).toBe(true);
+    expect(plan.orderNumber).toMatch(/PED-?120/i);
+  });
+
+  it("enruta preguntas de ficha", () => {
+    const plan = planRouteFromRules("pregunta abierta asesor AG-05");
+    expect(plan.wantsQuestions).toBe(true);
   });
 });
 
@@ -32,7 +49,12 @@ describe("parseOpenAIRoutePlan", () => {
         explore: true,
         margin: false,
         content: true,
+        inbox: false,
+        crm: true,
+        orders: false,
+        questions: false,
         sku: "CAM-BAS-01",
+        order: "",
         focus: "Quiere copy y shortlist Dropi con OpenAI",
       }),
       "",
@@ -41,14 +63,30 @@ describe("parseOpenAIRoutePlan", () => {
       wantsExplore: true,
       wantsMargin: false,
       wantsContent: true,
+      wantsInbox: false,
+      wantsCrm: true,
+      wantsOrders: false,
+      wantsQuestions: false,
       sku: "CAM-BAS-01",
+      orderNumber: "",
       focus: "Quiere copy y shortlist con",
     });
   });
 
   it("usa SKU de respaldo si el modelo no manda uno válido", () => {
     const parsed = parseOpenAIRoutePlan(
-      JSON.stringify({ explore: true, margin: true, content: false, sku: "", focus: "Revisa precio" }),
+      JSON.stringify({
+        explore: true,
+        margin: true,
+        content: false,
+        inbox: false,
+        crm: false,
+        orders: false,
+        questions: false,
+        sku: "",
+        order: "",
+        focus: "Revisa precio",
+      }),
       "FAJ-MOL-02",
     );
     expect(parsed?.sku).toBe("FAJ-MOL-02");

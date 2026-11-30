@@ -18,7 +18,15 @@ import { listOpenFollowups } from "@/server/followups";
 import { listOpenProductQuestions } from "@/server/product-questions";
 import { getPilotTenantId } from "@/server/tenant";
 
-export type RoutedAgent = "AG-01" | "AG-02" | "AG-03" | "AG-04";
+export type RoutedAgent =
+  | "AG-01"
+  | "AG-02"
+  | "AG-03"
+  | "AG-04"
+  | "AG-05"
+  | "AG-06"
+  | "AG-07"
+  | "AG-11";
 
 export type PendingApproval = {
   id: string;
@@ -65,7 +73,12 @@ type RoutePlan = {
   wantsExplore: boolean;
   wantsMargin: boolean;
   wantsContent: boolean;
+  wantsInbox: boolean;
+  wantsCrm: boolean;
+  wantsOrders: boolean;
+  wantsQuestions: boolean;
   sku: string;
+  orderNumber: string;
   focus: string;
   via: CentralRouteVia;
   costEstimateCop: number;
@@ -100,6 +113,10 @@ const AGENT_LABEL: Record<RoutedAgent, string> = {
   "AG-02": "Explorador",
   "AG-03": "Creador",
   "AG-04": "Analista",
+  "AG-05": "Asesor",
+  "AG-06": "Pedidos",
+  "AG-07": "Clientes",
+  "AG-11": "Bot WA",
 };
 
 /** Pedidos que AG-01 muestra en la bandeja (atención + colas de operación). */
@@ -313,21 +330,43 @@ function extractSku(intent: string) {
   return intent.toUpperCase().match(/\b[A-Z0-9]+(?:-[A-Z0-9]+)+\b/)?.[0] ?? "";
 }
 
+function extractOrderNumber(intent: string) {
+  const match = intent.toUpperCase().match(/\b(?:PED|P|ORD)[- ]?\d{1,8}\b/);
+  return match?.[0]?.replace(/\s+/g, "") ?? "";
+}
+
 /** Plan por palabras clave. Sin OpenAI. */
 export function planRouteFromRules(rawIntent: string): RoutePlan {
   const intent = rawIntent.trim();
   const lower = intent.toLocaleLowerCase("es");
   const sku = extractSku(intent);
+  const orderNumber = extractOrderNumber(intent);
+  const wantsInbox =
+    /\b(inbox|chat|conversa|whatsapp|mensaje|bot\b|ag-?11|retoma|handoff)\b/i.test(lower);
+  const wantsCrm =
+    /\b(cliente|crm|seguimiento|pipeline|ag-?07|follow.?up)\b/i.test(lower);
+  const wantsOrders =
+    /\b(pedido|preparar|paquete|despacho|entrega|ag-?06)\b/i.test(lower) || Boolean(orderNumber);
+  const wantsQuestions =
+    /\b(pregunta|duda|asesor|ag-?05|anotar.*(ficha|respuesta))\b/i.test(lower);
+  const opsOnly = wantsInbox || wantsCrm || wantsOrders || wantsQuestions;
   return {
     wantsExplore:
-      !intent ||
+      (!intent && !opsOnly) ||
       /\b(busca|buscar|explora|producto|cat[aá]logo|shortlist|categor[ií]a)\b/i.test(lower) ||
-      Boolean(sku),
+      (Boolean(sku) && !opsOnly),
     wantsMargin:
-      /\b(margen|rentab|precio|escenario|analista|costo|ganancia)\b/i.test(lower) || Boolean(sku),
+      /\b(margen|rentab|precio|escenario|analista|costo|ganancia)\b/i.test(lower) ||
+      (Boolean(sku) && !opsOnly && !wantsQuestions),
     wantsContent:
-      /\b(contenido|borrador|anuncio|copy|whatsapp|ficha|creador|texto)\b/i.test(lower) || Boolean(sku),
+      /\b(contenido|borrador|anuncio|copy|creador|plantilla|texto\s+ficha)\b/i.test(lower) &&
+      !/\b(inbox|chat|conversa)\b/i.test(lower),
+    wantsInbox,
+    wantsCrm,
+    wantsOrders,
+    wantsQuestions,
     sku,
+    orderNumber,
     focus: "",
     via: "reglas",
     costEstimateCop: 0,
@@ -335,17 +374,28 @@ export function planRouteFromRules(rawIntent: string): RoutePlan {
 }
 
 /** Interpreta JSON de OpenAI para el plan de enrutado. */
-export function parseOpenAIRoutePlan(raw: string, fallbackSku: string): Omit<RoutePlan, "via" | "costEstimateCop"> | null {
+export function parseOpenAIRoutePlan(
+  raw: string,
+  fallbackSku: string,
+  fallbackOrder = "",
+): Omit<RoutePlan, "via" | "costEstimateCop"> | null {
   try {
     const data = JSON.parse(raw) as Record<string, unknown>;
     const skuRaw = typeof data.sku === "string" ? data.sku.trim().toUpperCase() : "";
     const sku = extractSku(skuRaw) || (skuRaw.match(/^[A-Z0-9]+(?:-[A-Z0-9]+)+$/) ? skuRaw : "") || fallbackSku;
+    const orderRaw = typeof data.order === "string" ? data.order.trim().toUpperCase() : "";
+    const orderNumber = extractOrderNumber(orderRaw) || extractOrderNumber(fallbackOrder) || fallbackOrder;
     const focus = scrubRouteFocus(typeof data.focus === "string" ? data.focus : "").slice(0, 160);
     return {
       wantsExplore: Boolean(data.explore),
       wantsMargin: Boolean(data.margin),
       wantsContent: Boolean(data.content),
+      wantsInbox: Boolean(data.inbox),
+      wantsCrm: Boolean(data.crm),
+      wantsOrders: Boolean(data.orders),
+      wantsQuestions: Boolean(data.questions),
       sku,
+      orderNumber,
       focus,
     };
   } catch {
@@ -361,6 +411,27 @@ function scrubRouteFocus(text: string) {
     .trim();
 }
 
+function planHasWork(plan: Pick<
+  RoutePlan,
+  | "wantsExplore"
+  | "wantsMargin"
+  | "wantsContent"
+  | "wantsInbox"
+  | "wantsCrm"
+  | "wantsOrders"
+  | "wantsQuestions"
+>) {
+  return (
+    plan.wantsExplore ||
+    plan.wantsMargin ||
+    plan.wantsContent ||
+    plan.wantsInbox ||
+    plan.wantsCrm ||
+    plan.wantsOrders ||
+    plan.wantsQuestions
+  );
+}
+
 async function resolveRoutePlan(rawIntent: string): Promise<RoutePlan> {
   const rules = planRouteFromRules(rawIntent);
   const { openAIKeyConfigured } = await import("@/server/openai-client");
@@ -370,22 +441,23 @@ async function resolveRoutePlan(rawIntent: string): Promise<RoutePlan> {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const system = [
       "Eres COMPRUKI Central (panel dueño, Colombia).",
-      "Devuelve SOLO JSON: {explore:boolean, margin:boolean, content:boolean, sku:string, focus:string}.",
-      "explore=buscar catálogo local; margin=rentabilidad/precios; content=borradores ficha/anuncio/whatsapp.",
-      "sku solo si aparece un código tipo ABC-DEF-01; si no, \"\".",
-      "focus: una frase corta en español colombiano sobre lo que pidió el dueño. Sin Dropi ni OpenAI.",
-      "Si la consulta es vaga, activa explore. Puedes activar varias banderas.",
+      "Devuelve SOLO JSON: {explore:boolean, margin:boolean, content:boolean, inbox:boolean, crm:boolean, orders:boolean, questions:boolean, sku:string, order:string, focus:string}.",
+      "explore=catálogo local; margin=rentabilidad; content=borradores ficha/anuncio/copy.",
+      "inbox=Inbox/WhatsApp/bot; crm=clientes/seguimientos; orders=pedidos/preparar; questions=preguntas de ficha AG-05.",
+      "sku solo si aparece un código tipo ABC-DEF-01; order solo si hay PED-… o P-…; si no, \"\".",
+      "focus: una frase corta en español colombiano. Sin Dropi ni OpenAI.",
+      "Si la consulta es vaga, activa explore. Puedes activar varias banderas. No ejecutes acciones: solo enruta.",
     ].join(" ");
     const completion = await chatJsonCompletion({
       system,
       user: JSON.stringify({ intent: rawIntent.trim() || "(resumen general)" }),
-      maxTokens: 220,
+      maxTokens: 280,
     });
     if (!completion.ok) return rules;
-    const parsed = parseOpenAIRoutePlan(completion.text, rules.sku);
+    const parsed = parseOpenAIRoutePlan(completion.text, rules.sku, rules.orderNumber);
     if (!parsed) return rules;
-    // Si el modelo apaga todo, al menos exploramos con reglas.
-    if (!parsed.wantsExplore && !parsed.wantsMargin && !parsed.wantsContent) {
+    // Si el modelo apaga todo, caemos a reglas (con el focus del modelo).
+    if (!planHasWork(parsed)) {
       return { ...rules, via: "openai", costEstimateCop: completion.costEstimateCop, focus: parsed.focus };
     }
     return { ...parsed, via: "openai", costEstimateCop: completion.costEstimateCop };
@@ -405,18 +477,23 @@ export async function routeTask(rawIntent: string): Promise<CentralRouteResult> 
 
   const plan = await resolveRoutePlan(intent);
   const sku = plan.sku;
+  const orderNumber = plan.orderNumber;
 
   const agents: RoutedAgent[] = ["AG-01"];
   if (plan.wantsExplore) agents.push("AG-02");
   if (plan.wantsMargin) agents.push("AG-04");
   if (plan.wantsContent) agents.push("AG-03");
+  if (plan.wantsQuestions) agents.push("AG-05");
+  if (plan.wantsOrders) agents.push("AG-06");
+  if (plan.wantsCrm || plan.wantsInbox) agents.push("AG-07");
+  if (plan.wantsInbox) agents.push("AG-11");
 
   const uniqueAgents = [...new Set(agents)];
   const summary: string[] = [
     plan.via === "openai"
       ? "OpenAI interpretó la intención; datos y tools son locales (sin Dropi en vivo)."
       : "Recorrido con reglas y datos locales (OpenAI no respondió o no hay clave).",
-    `Agentes llamados: ${uniqueAgents.map((id) => AGENT_LABEL[id]).join(", ")}.`,
+    `Agentes señalados: ${uniqueAgents.map((id) => AGENT_LABEL[id]).join(", ")}.`,
   ];
   if (plan.focus) summary.push(`Lectura Central: ${plan.focus}`);
 
@@ -490,17 +567,71 @@ export async function routeTask(rawIntent: string): Promise<CentralRouteResult> 
     }
   }
 
+  if (plan.wantsInbox) {
+    summary.push("Inbox/WhatsApp: abre el chat o el bot; Central no envía mensajes solo.");
+    suggestedLinks.push({ label: "Abrir Inbox", href: "/panel/inbox" });
+    suggestedLinks.push({ label: "Cola Bot", href: "/panel/inbox?f=bot" });
+    suggestedLinks.push({ label: "WhatsApp / bot", href: "/panel/whatsapp" });
+  }
+
+  if (plan.wantsCrm) {
+    summary.push("CRM: seguimientos en Clientes. Central no crea tareas solo.");
+    suggestedLinks.push({ label: "Abrir Clientes", href: "/panel/clientes" });
+  }
+
+  if (plan.wantsOrders) {
+    summary.push(
+      orderNumber
+        ? `Pedidos: revisa ${orderNumber} (preparar/lectura). Central no cambia el estado solo.`
+        : "Pedidos: abre la lista o un pedido concreto. Central no despacha solo.",
+    );
+    if (orderNumber) {
+      suggestedLinks.push({
+        label: `Pedido ${orderNumber}`,
+        href: orderDetailSectionHref(orderNumber, "pedido-preparar"),
+      });
+    } else {
+      suggestedLinks.push({ label: "Abrir Pedidos", href: "/panel/pedidos" });
+    }
+  }
+
+  if (plan.wantsQuestions) {
+    const openQuestions = await listOpenProductQuestions(8);
+    const forSku = sku ? openQuestions.filter((item) => item.productSku === sku) : openQuestions;
+    summary.push(
+      forSku.length > 0
+        ? `Preguntas de ficha: ${forSku.length} abiertas${sku ? ` en ${sku}` : ""}. Usa Generar borrador IA (AG-05).`
+        : sku
+          ? `Preguntas de ficha: no hay abiertas en ${sku}.`
+          : "Preguntas de ficha: revisa Pendientes humanos o la ficha del SKU.",
+    );
+    suggestedLinks.push({ label: "Pendientes humanos", href: "/panel/agentes#pendientes-humanos" });
+    if (sku) {
+      suggestedLinks.push({
+        label: `Ficha ${sku}`,
+        href: `/panel/catalogo/${encodeURIComponent(sku)}#preguntas-abiertas`,
+      });
+    } else if (forSku[0]) {
+      suggestedLinks.push({
+        label: `Ficha ${forSku[0].productSku}`,
+        href: `/panel/catalogo/${encodeURIComponent(forSku[0].productSku)}#preguntas-abiertas`,
+      });
+    }
+  }
+
   const pending = await listPendingApprovals();
   if (pending.length > 0) {
     const pedidos = pending.filter((item) => item.kind === "pedido").length;
     const borradores = pending.filter((item) => item.kind === "borrador").length;
     const corridas = pending.filter((item) => item.kind === "agente").length;
     const preguntas = pending.filter((item) => item.kind === "pregunta").length;
+    const seguimientos = pending.filter((item) => item.kind === "seguimiento").length;
     const parts = [
       piece(pedidos, "pedido", "pedidos"),
       piece(borradores, "borrador", "borradores"),
       piece(corridas, "corrida", "corridas"),
       piece(preguntas, "pregunta", "preguntas"),
+      piece(seguimientos, "seguimiento", "seguimientos"),
     ].filter(Boolean);
     summary.push(`Pendientes humanos: ${parts.join(", ")}.`);
   } else {
