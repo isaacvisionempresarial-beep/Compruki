@@ -46,6 +46,8 @@ export type AttentionOrder = {
   customerName: string;
   phone: string;
   city: string;
+  address: string;
+  reference: string;
   createdAt: string;
   department?: string;
   providerRef?: string;
@@ -63,8 +65,6 @@ export type AttentionOrder = {
   idempotencyKey?: string;
   viewToken?: string;
   document?: string;
-  address?: string;
-  reference?: string;
   payment?: "contra_entrega";
   internalNote?: string;
 };
