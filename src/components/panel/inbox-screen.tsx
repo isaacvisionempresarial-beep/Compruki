@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { InboxConversationAside } from "@/components/panel/inbox-aside";
+import { inboxDeliveryMark } from "@/components/panel/inbox-delivery-mark";
 import {
   InboxScreenNotices,
   InboxScreenToolbar,
@@ -12,6 +13,7 @@ import { useInboxActions } from "@/components/panel/use-inbox-actions";
 import { useInboxArrival } from "@/components/panel/use-inbox-arrival";
 import { useInboxBundleSync } from "@/components/panel/use-inbox-bundle-sync";
 import { useInboxCrm } from "@/components/panel/use-inbox-crm";
+import { useInboxHotkeys } from "@/components/panel/use-inbox-hotkeys";
 import { useInboxQueues } from "@/components/panel/use-inbox-queues";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
@@ -593,22 +595,6 @@ export function InboxScreen({
     readState.ok;
   const feedbackOkIsWarn = Boolean(feedbackOk && /no se pudo/i.test(feedbackOk));
 
-  function deliveryMark(status: string, outbound: boolean, detail = "") {
-    if (!outbound) return null;
-    const s = status.toLowerCase();
-    if (s === "failed") {
-      return {
-        text: "!",
-        title: detail || "Falló el envío",
-        className: "text-[#fecaca]",
-      };
-    }
-    if (s === "read") return { text: "✓✓", title: "Leído", className: "text-[#7dd3fc]" };
-    if (s === "delivered") return { text: "✓✓", title: "Entregado", className: "text-on-dark/70" };
-    if (s === "sent") return { text: "✓", title: "Enviado a Meta…", className: "text-on-dark/55" };
-    return status ? { text: status, title: status, className: "text-on-dark/55" } : null;
-  }
-
   const customerWindow = useMemo(() => {
     const lastInbound = [...messages].reverse().find((msg) => msg.direction === "inbound");
     if (!lastInbound) return { open: false, leftLabel: "", urgent: false };
@@ -669,99 +655,25 @@ export function InboxScreen({
     }
   }
 
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (event.key === "Escape") {
-        if (threadQuery.trim()) {
-          event.preventDefault();
-          setThreadQuery("");
-          return;
-        }
-        if (arrivalNotice) {
-          event.preventDefault();
-          setArrivalNotice(null);
-          return;
-        }
-      }
-      const target = event.target as HTMLElement | null;
-      if (target) {
-        const tag = target.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) {
-          return;
-        }
-      }
-      const key = event.key.toLowerCase();
-      if ((key === "n" || key === "t") && active?.id && !activeFollowup) {
-        event.preventDefault();
-        if (key === "t") createCrmHoy();
-        else createCrmTomorrow();
-        return;
-      }
-      if (key === "s" && activeFollowup && active?.id) {
-        event.preventDefault();
-        advanceActiveCrmStage();
-        return;
-      }
-      if (key === "p" && activeFollowup && active?.id) {
-        event.preventDefault();
-        markActiveCrmHigh();
-        return;
-      }
-      if (key === "c" && activeFollowup && active?.id) {
-        event.preventDefault();
-        snoozeActiveCrm("clear");
-        return;
-      }
-      if ((key === "h" || key === "d" || key === "m" || key === "t") && activeFollowup && active?.id) {
-        event.preventDefault();
-        if (key === "h" || key === "d") {
-          if (resolvingFollow) return;
-          const fd = new FormData();
-          fd.set("conversationId", active.id);
-          fd.set("followupId", activeFollowup.id);
-          fd.set("status", key === "d" ? "dismissed" : "done");
-          startTransition(() => {
-            resolveFollowAction(fd);
-          });
-          return;
-        }
-        snoozeActiveCrm(key === "t" ? "today" : "tomorrow");
-        return;
-      }
-      const goNext = event.key === "]" || event.code === "BracketRight";
-      const goPrev = event.key === "[" || event.code === "BracketLeft";
-      if (!goNext && !goPrev) return;
-      if (!(goNext ? nextReply : prevReply)) return;
-      event.preventDefault();
-      if (goNext) openNextReply();
-      else openPrevReply();
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [
-    arrivalNotice,
+  useInboxHotkeys({
     threadQuery,
-    nextReply,
-    prevReply,
-    replyFilter,
-    navIsCrm,
-    conversations,
-    actorUserId,
-    selectAction,
-    assignAction,
+    setThreadQuery,
+    arrivalNotice,
+    setArrivalNotice,
     active,
     activeFollowup,
     resolvingFollow,
-    savingCrmMeta,
-    movingCrmStage,
-    following,
     resolveFollowAction,
-    crmMetaAction,
-    crmStageAction,
-    followAction,
-    messages,
-  ]);
+    createCrmHoy,
+    createCrmTomorrow,
+    advanceActiveCrmStage,
+    markActiveCrmHigh,
+    snoozeActiveCrm,
+    nextReply,
+    prevReply,
+    openNextReply,
+    openPrevReply,
+  });
 
   if (!tableReady) {
     return (
@@ -886,7 +798,7 @@ export function InboxScreen({
           setBrokenMediaIds={setBrokenMediaIds}
           copyMessageBody={copyMessageBody}
           copiedMsgId={copiedMsgId}
-          deliveryMark={deliveryMark}
+          deliveryMark={inboxDeliveryMark}
           withinCustomerWindow={withinCustomerWindow}
           customerWindow={customerWindow}
           sendAction={sendAction}
