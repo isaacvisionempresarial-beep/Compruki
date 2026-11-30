@@ -1,16 +1,10 @@
 "use client";
 
-import { useActionState, useMemo, useState, type ReactNode } from "react";
-import { citiesForDepartment, listColombiaDepartments } from "@/lib/colombia-places";
+import { useActionState, useState } from "react";
 import { customerDeliveryPreviewText, validateDelivery, type CustomerOrder } from "@/lib/store-order";
 import { correctCustomerDeliveryAction } from "@/server/customer-lookup";
-import {
-  deliveryInitial,
-  fieldClass,
-  selectClass,
-} from "@/components/store/confirmation-shared";
-
-const colombiaDepartments = listColombiaDepartments();
+import { deliveryInitial } from "@/components/store/confirmation-shared";
+import { ConfirmationDeliveryAddress } from "@/components/store/confirmation-delivery-address";
 
 export function CustomerDelivery({ order, token }: { order: CustomerOrder; token: string }) {
   const [state, action, pending] = useActionState(correctCustomerDeliveryAction, deliveryInitial);
@@ -21,16 +15,6 @@ export function CustomerDelivery({ order, token }: { order: CustomerOrder; token
   const [city, setCity] = useState(order.city);
   const [address, setAddress] = useState(order.address);
   const [reference, setReference] = useState(order.reference);
-  const departments = useMemo(() => {
-    const listed = [...colombiaDepartments];
-    if (department && !listed.includes(department)) listed.unshift(department);
-    return listed;
-  }, [department]);
-  const cities = useMemo(() => {
-    const listed = [...citiesForDepartment(department)];
-    if (city && !listed.includes(city)) listed.unshift(city);
-    return listed;
-  }, [department, city]);
 
   const checked = validateDelivery({
     customerName,
@@ -74,95 +58,22 @@ export function CustomerDelivery({ order, token }: { order: CustomerOrder; token
       <input type="hidden" name="token" value={token} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Destino</p>
       <h2 className="mt-0.5 text-sm font-semibold">Entrega</h2>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="sm:col-span-2">
-          <Field label="Nombre de quien recibe" htmlFor="customerName" hint="">
-            <input id="customerName" name="customerName" required autoComplete="name" value={customerName} onChange={(event) => setCustomerName(event.target.value)} className={fieldClass} />
-          </Field>
-        </div>
-        <Field label="Celular" htmlFor="phone" hint="10 dígitos, empieza por 3. El total guardado no cambia.">
-          <input id="phone" name="phone" required inputMode="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className={fieldClass} />
-        </Field>
-        <Field label="Cédula de quien recibe" htmlFor="document" hint="Opcional. De 6 a 10 dígitos, sin puntos. Vacío: se quita. El total guardado no cambia.">
-          <input id="document" name="document" inputMode="numeric" autoComplete="off" value={documentId} onChange={(event) => setDocumentId(event.target.value)} className={fieldClass} />
-        </Field>
-        <Field
-          label="Departamento"
-          htmlFor="department"
-          hint={
-            department.trim()
-              ? "Lista de Colombia. No es la ciudad. El total guardado no cambia."
-              : "Opcional. Lista de Colombia. La tienda puede confirmar sin él. El total guardado no cambia."
-          }
-        >
-          <select
-            id="department"
-            name="department"
-            autoComplete="address-level1"
-            value={department}
-            onChange={(event) => {
-              setDepartment(event.target.value);
-              setCity("");
-            }}
-            className={selectClass}
-          >
-            <option value="">Sin departamento</option>
-            {departments.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field
-          label="Ciudad"
-          htmlFor="city"
-          hint={department ? "Municipios del departamento. El total guardado no cambia." : "Con departamento, la lista se filtra."}
-        >
-          {department && cities.length > 0 ? (
-            <select
-              id="city"
-              name="city"
-              required
-              autoComplete="address-level2"
-              value={city}
-              onChange={(event) => setCity(event.target.value)}
-              className={selectClass}
-            >
-              <option value="">Elegir</option>
-              {cities.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          ) : (
-            <input
-              id="city"
-              name="city"
-              required
-              autoComplete="address-level2"
-              value={city}
-              onChange={(event) => setCity(event.target.value)}
-              className={fieldClass}
-            />
-          )}
-        </Field>
-        <div className="sm:col-span-2">
-          <Field label="Dirección" htmlFor="address" hint="">
-            <input id="address" name="address" required autoComplete="street-address" value={address} onChange={(event) => setAddress(event.target.value)} className={fieldClass} />
-          </Field>
-        </div>
-        <div className="sm:col-span-2">
-          <Field
-            label="Barrio o referencia"
-            htmlFor="reference"
-            hint="Opcional. Vacío: se quita. Sin un cambio válido el botón queda bloqueado. El total guardado no cambia."
-          >
-            <input id="reference" name="reference" autoComplete="off" value={reference} onChange={(event) => setReference(event.target.value)} className={fieldClass} />
-          </Field>
-        </div>
-      </div>
+      <ConfirmationDeliveryAddress
+        customerName={customerName}
+        setCustomerName={setCustomerName}
+        phone={phone}
+        setPhone={setPhone}
+        documentId={documentId}
+        setDocumentId={setDocumentId}
+        department={department}
+        setDepartment={setDepartment}
+        city={city}
+        setCity={setCity}
+        address={address}
+        setAddress={setAddress}
+        reference={reference}
+        setReference={setReference}
+      />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pago</p>
       <p className="mt-0.5 text-sm font-semibold">Pago contra entrega</p>
       <p className="mt-0.5 text-xs leading-5 text-muted">Guardar la entrega no cobra. El total guardado no cambia. Pagas al recibir.</p>
@@ -195,17 +106,5 @@ export function CustomerDelivery({ order, token }: { order: CustomerOrder; token
         </button>
       </nav>
     </form>
-  );
-}
-
-function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: ReactNode }) {
-  return (
-    <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold">
-        {label}
-      </label>
-      {children}
-      {hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
-    </div>
   );
 }

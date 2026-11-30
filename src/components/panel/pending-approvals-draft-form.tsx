@@ -3,54 +3,10 @@
 import { useActionState, useState } from "react";
 import type { PendingApproval } from "@/server/agent-central";
 import { resolvePendingApprovalAction, type ResolveApprovalState } from "@/server/approval-actions";
+import { PendingApprovalsDraftComparison } from "@/components/panel/pending-approvals-draft-form-comparison";
+import { liveDiffs } from "@/components/panel/pending-approvals-draft-form-helpers";
 
 const initial: ResolveApprovalState = { error: null, message: null };
-
-function liveDiffs(
-  preview: NonNullable<PendingApproval["preview"]>,
-  title: string,
-  body: string,
-  cta: string,
-) {
-  const resolvedTitle = title.trim().slice(0, 200) || preview.fallbackTitle;
-  const resolvedBody = body.trim().slice(0, 4000);
-  const resolvedCta = cta.trim().slice(0, 120);
-  const ctaLine = resolvedCta ? `Invitación: ${resolvedCta}` : "";
-  const before = new Map(preview.diffs.map((diff) => [diff.field, diff.before]));
-
-  const rows: Array<{ field: string; before: string; after: string }> = [];
-  if (before.has("Título")) {
-    rows.push(
-      { field: "Título", before: before.get("Título") ?? "(vacío)", after: show(resolvedTitle) },
-      {
-        field: "Descripción",
-        before: before.get("Descripción") ?? "(vacío)",
-        after: show([resolvedBody, ctaLine].filter(Boolean).join("\n\n")),
-      },
-    );
-  } else if (before.has("Destacados")) {
-    rows.push({
-      field: "Destacados",
-      before: before.get("Destacados") ?? "(vacío)",
-      after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n")),
-    });
-  } else if (before.has("Respuestas / WhatsApp")) {
-    rows.push({
-      field: "Respuestas / WhatsApp",
-      before: before.get("Respuestas / WhatsApp") ?? "(vacío)",
-      after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n\n")),
-    });
-  }
-  return rows.map((row) => ({ ...row, changed: row.before !== row.after }));
-}
-
-function show(value: string) {
-  return value.trim() || "(vacío)";
-}
-
-function clip(text: string, max = 280) {
-  return text.length > max ? `${text.slice(0, max)}…` : text;
-}
 
 export function PendingApprovalsDraftForm({
   id,
@@ -67,61 +23,11 @@ export function PendingApprovalsDraftForm({
   const [title, setTitle] = useState(preview.title === "(sin título)" ? "" : preview.title);
   const [body, setBody] = useState(preview.body === "(sin cuerpo)" ? "" : preview.body);
   const [cta, setCta] = useState(preview.cta);
-  const [open, setOpen] = useState(true);
   const diffs = liveDiffs(preview, title, body, cta);
 
   return (
     <form action={action} className="mt-2 grid gap-2">
-      <div className="rounded-[10px] border border-line bg-canvas px-3 py-2">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Comparación</p>
-            <p className="mt-0.5 text-sm font-semibold">Antes / después → {preview.applyTarget || "catálogo"}</p>
-          </div>
-          <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-            <button
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle"
-            >
-              {open ? "Ocultar" : "Ver comparación"}
-            </button>
-          </nav>
-        </div>
-        {open ? (
-          <div className="mt-2 space-y-3">
-            {preview.catalogError ? (
-              <p role="alert" className="font-medium text-danger">
-                {preview.catalogError}
-              </p>
-            ) : (
-              diffs.map((diff) => (
-                <div key={diff.field} className="grid gap-2 sm:grid-cols-2">
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{diff.field} · ahora</p>
-                    <p className="mt-1 whitespace-pre-wrap text-muted">{clip(diff.before)}</p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-                      {diff.field} · {canApproveCatalog ? "si apruebas" : "si el propietario aprueba"}
-                      {diff.changed ? "" : " · igual"}
-                    </p>
-                    <p className={`mt-1 whitespace-pre-wrap ${diff.changed ? "font-medium text-ink" : "text-muted"}`}>
-                      {clip(diff.after)}
-                    </p>
-                  </div>
-                </div>
-              ))
-            )}
-            <p className="border-t border-line pt-2 text-xs text-muted">
-              {canApproveCatalog
-                ? "«Si apruebas» sigue el texto de este formulario. Un título vacío conserva el del catálogo."
-                : "El texto queda como está. Solo el propietario lo aprueba y lo escribe. Un título vacío conserva el del catálogo."}
-            </p>
-          </div>
-        ) : null}
-      </div>
+      <PendingApprovalsDraftComparison preview={preview} canApproveCatalog={canApproveCatalog} diffs={diffs} />
       <input type="hidden" name="kind" value="borrador" />
       <input type="hidden" name="id" value={id} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Edición</p>

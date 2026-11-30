@@ -7,12 +7,17 @@ import { inboxFeedback } from "@/components/panel/inbox-feedback";
 import { InboxScreenLayout } from "@/components/panel/inbox-screen-layout";
 import { useInboxActions } from "@/components/panel/use-inbox-actions";
 import { useInboxArrival } from "@/components/panel/use-inbox-arrival";
+import { useInboxAssigneeName } from "@/components/panel/use-inbox-assignee-name";
 import { useInboxBundleSync } from "@/components/panel/use-inbox-bundle-sync";
 import { useInboxCrm } from "@/components/panel/use-inbox-crm";
+import { useInboxCrmFocus } from "@/components/panel/use-inbox-crm-focus";
 import { useInboxHotkeys } from "@/components/panel/use-inbox-hotkeys";
 import { useInboxOpen } from "@/components/panel/use-inbox-open";
 import { useInboxQueues } from "@/components/panel/use-inbox-queues";
+import { useInboxNowTick, useInboxPollRefresh } from "@/components/panel/use-inbox-refresh";
+import { useInboxTemplateState } from "@/components/panel/use-inbox-template-state";
 import { useInboxThreadState } from "@/components/panel/use-inbox-thread-state";
+import { useInboxUrlSync } from "@/components/panel/use-inbox-url-sync";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
   normalizeCrmPhone,
@@ -128,10 +133,6 @@ export function InboxScreen({
   useEffect(() => {
     setFilter(initialFilter);
   }, [initialFilter]);
-  const defaultTemplateKey = templates[0] ? `${templates[0].name}::${templates[0].language}` : "";
-  const [templateKey, setTemplateKey] = useState(defaultTemplateKey);
-  const [templateVarValues, setTemplateVarValues] = useState<Record<string, string>>({});
-  const [nowTick, setNowTick] = useState(() => Date.now());
   const [phoneCopied, setPhoneCopied] = useState(false);
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   /** En móvil: lista o hilo a pantalla completa (en lg se ven ambos). */
@@ -144,43 +145,6 @@ export function InboxScreen({
   const prevActiveForStampRef = useRef<string | null>(null);
   const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
   const router = useRouter();
-
-  useEffect(() => {
-    if (!defaultTemplateKey) return;
-    setTemplateKey((current) => current || defaultTemplateKey);
-  }, [defaultTemplateKey]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNowTick(Date.now()), 60_000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  // Tras enviar, refresca seguido para ver ✓✓ entregado/leído.
-  useEffect(() => {
-    if (!sendState.ok) return;
-    const timers = [2_000, 5_000, 10_000, 18_000].map((ms) =>
-      window.setTimeout(() => router.refresh(), ms),
-    );
-    return () => timers.forEach((id) => window.clearTimeout(id));
-  }, [sendState.ok, sendState.messages.length, router]);
-
-  const selectedTemplate = useMemo(() => {
-    if (!templateKey) return null;
-    const [name, language] = templateKey.split("::");
-    return templates.find((item) => item.name === name && item.language === language) ?? null;
-  }, [templateKey, templates]);
-
-  const templatePositions = useMemo(() => {
-    const body = selectedTemplate?.body || "";
-    return [
-      ...new Set([...body.matchAll(/{{(\d+)}}/g)].map((match) => Number(match[1]))),
-    ].sort((a, b) => a - b);
-  }, [selectedTemplate]);
-
-  const templateValuesJoined = useMemo(() => {
-    if (!templatePositions.length) return "";
-    return templatePositions.map((position) => templateVarValues[String(position)]?.trim() || "").join("|");
-  }, [templatePositions, templateVarValues]);
 
   // Última acción gana: antes sendState “pegaba” el hilo y no dejaba cambiar de chat.
   const [bundle, setBundle] = useState<InboxBundle>({
@@ -243,27 +207,8 @@ export function InboxScreen({
   const activeId = bundle.activeId;
   const messages = bundle.messages;
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const url = new URL(window.location.href);
-    if (filter === "all") url.searchParams.delete("f");
-    else url.searchParams.set("f", filter);
-    if (activeId) url.searchParams.set("c", activeId);
-    else url.searchParams.delete("c");
-    // phone/name solo sirven para deep-link de entrada.
-    url.searchParams.delete("phone");
-    url.searchParams.delete("name");
-    const next = `${url.pathname}${url.search}${url.hash}`;
-    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    if (next !== current) window.history.replaceState(null, "", next);
-  }, [activeId]);
-
-  const assigneeName = useMemo(() => {
-    const map = new Map(assignees.map((item) => [item.userId, item.name || item.email]));
-    return (userId: string) => (userId ? map.get(userId) || "Asignado" : "Libre");
-  }, [assignees]);
-
   const crmById = bundle.crmById;
+  const nowTick = useInboxNowTick();
 
   const {
     unreadTotal,
@@ -289,6 +234,10 @@ export function InboxScreen({
     nowTick,
     activeId,
   });
+
+  useInboxPollRefresh({ router, sendState, busyQueue });
+  useInboxUrlSync(activeId, filter);
+  const assigneeName = useInboxAssigneeName(assignees);
 
   const {
     arrivalNotice,
@@ -332,24 +281,6 @@ export function InboxScreen({
     router,
   });
 
-  useEffect(() => {
-    const refreshIfVisible = () => {
-      if (document.visibilityState === "visible") router.refresh();
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") router.refresh();
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("focus", refreshIfVisible);
-    const intervalMs = busyQueue ? 6_000 : 12_000;
-    const id = window.setInterval(refreshIfVisible, intervalMs);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("focus", refreshIfVisible);
-      window.clearInterval(id);
-    };
-  }, [router, busyQueue]);
-
   const active = useMemo(
     () => conversations.find((item) => item.id === activeId) ?? null,
     [conversations, activeId],
@@ -363,6 +294,27 @@ export function InboxScreen({
     if (!contextReady || openFollowups.length === 0) return null;
     return openFollowups.find((item) => item.id === crmFocusId) ?? openFollowups[0] ?? null;
   }, [contextReady, openFollowups, crmFocusId]);
+
+  const {
+    templateKey,
+    setTemplateKey,
+    templateVarValues,
+    setTemplateVarValues,
+    selectedTemplate,
+    templatePositions,
+    templateValuesJoined,
+  } = useInboxTemplateState({
+    templates,
+    activeContactName: active?.contactName,
+  });
+
+  const cycleCrmFollowup = useInboxCrmFocus({
+    contextReady,
+    openFollowups,
+    activeFollowupId: activeFollowup?.id,
+    crmFocusId,
+    setCrmFocusId,
+  });
 
   const {
     createCrmHoy,
@@ -390,40 +342,6 @@ export function InboxScreen({
     setQueueNotice,
     openCrmQueue,
   });
-
-  useEffect(() => {
-    if (!contextReady) return;
-    if (openFollowups.length === 0) {
-      if (crmFocusId) setCrmFocusId(null);
-      return;
-    }
-    if (!openFollowups.some((item) => item.id === crmFocusId)) {
-      setCrmFocusId(openFollowups[0]?.id ?? null);
-    }
-  }, [contextReady, openFollowups, crmFocusId]);
-
-  function cycleCrmFollowup() {
-    if (openFollowups.length < 2) return;
-    const currentIndex = openFollowups.findIndex((item) => item.id === activeFollowup?.id);
-    const next =
-      openFollowups[(currentIndex < 0 ? 0 : currentIndex + 1) % openFollowups.length] ?? null;
-    if (next) setCrmFocusId(next.id);
-  }
-
-  useEffect(() => {
-    const firstName =
-      (active?.contactName || "").trim().split(/\s+/).filter(Boolean)[0] || "";
-    setTemplateVarValues((prev) => {
-      const next: Record<string, string> = {};
-      for (const position of templatePositions) {
-        const key = String(position);
-        if (prev[key]?.trim()) next[key] = prev[key];
-        else if (position === 1 && firstName && !/^\d+$/.test(firstName)) next[key] = firstName;
-        else next[key] = "";
-      }
-      return next;
-    });
-  }, [templateKey, selectedTemplate?.body, active?.contactName, templatePositions]);
 
   const {
     threadRef,
