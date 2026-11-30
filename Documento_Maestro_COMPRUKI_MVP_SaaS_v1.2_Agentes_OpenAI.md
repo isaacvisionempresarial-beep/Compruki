@@ -678,7 +678,7 @@ El contrato es preliminar. Las rutas públicas de checkout exigen medidas de ant
 - [ ] Desarrollar adaptador Dropi autorizado con pruebas de contrato.
 - [ ] Implementar trabajos idempotentes, reintentos y conciliación.
 - [ ] Habilitar gestión manual como fallback.
-- [ ] Registrar incidencias y notificaciones operativas.
+- [x] Registrar incidencias y notificaciones operativas. (Web Push panel: WA inbound + pedidos + incidencias; migración 027.)
 - [ ] Validar el acceso de los agentes a las consultas de Dropi de modo mediado y con permisos mínimos (sin ejecución libre del MCP).
 
 ### Etapa 4 — Piloto y salida
