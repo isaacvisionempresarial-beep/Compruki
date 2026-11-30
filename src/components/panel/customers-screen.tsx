@@ -3,38 +3,25 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { phonesMatchLast10, type CrmContact } from "@/lib/crm-contacts";
-import {
-  FOLLOWUP_OPEN_STAGES,
-  followupStageLabel,
-  forwardFollowupStage,
-  groupFollowupsByStage,
-} from "@/lib/crm-pipeline";
+import { FOLLOWUP_OPEN_STAGES, groupFollowupsByStage } from "@/lib/crm-pipeline";
 import { cx } from "@/lib/cx";
-import { formatDay } from "@/lib/format";
-import { orderFocusHref } from "@/lib/store-order";
 import { usePanelQuery } from "@/components/panel/panel-shell";
+import {
+  CustomersAccountsPanel,
+  CustomersContactsPanel,
+} from "@/components/panel/customers-contacts-panel";
+import { PipelineCard } from "@/components/panel/customers-pipeline-card";
+import { CustomersPriorityPanel } from "@/components/panel/customers-priority-panel";
+import {
+  computeCrmBoardCounts,
+  type BoardFilter,
+  type CrmAssignee,
+} from "@/components/panel/customers-screen-shared";
 import type { FollowupPriority as AgentPriority } from "@/server/agent-followup-priority";
 import type { RegisteredStoreAccount } from "@/server/customer-auth";
 import type { FollowupTask } from "@/server/followups";
-import {
-  createFollowupAction,
-  createSuggestedFollowupAction,
-  moveFollowupStageAction,
-  prioritizeFollowupsAction,
-  resolveFollowupAction,
-  updateFollowupMetaAction,
-} from "@/server/followup-actions";
 
-export type CrmAssignee = { userId: string; name: string };
-
-type BoardFilter = "all" | "mine" | "overdue" | "today" | "high";
-
-const ctrl =
-  "h-7 w-full rounded-[6px] border border-line bg-canvas px-1.5 text-[11px] text-ink outline-none focus:border-ink";
-const btn =
-  "inline-flex h-7 shrink-0 items-center justify-center rounded-[6px] border border-line bg-card px-2 text-[11px] font-semibold text-ink hover:bg-subtle disabled:opacity-50";
-const btnPrimary =
-  "inline-flex h-7 shrink-0 items-center justify-center rounded-[6px] bg-primary px-2 text-[11px] font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-50";
+export type { CrmAssignee } from "@/components/panel/customers-screen-shared";
 
 export function CustomersScreen({
   accounts = [],
@@ -126,23 +113,10 @@ export function CustomersScreen({
   }, [contacts, panelQuery, panelDigits]);
 
   const byStage = groupFollowupsByStage(filteredTasks);
-  const filterCounts = useMemo(() => {
-    const local = {
-      all: openTasks.length,
-      mine: openTasks.filter((task) => task.assignedTo && task.assignedTo === actorUserId).length,
-      overdue: openTasks.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length,
-      today: openTasks.filter((task) => task.dueAt && task.dueAt.slice(0, 10) === today).length,
-      high: openTasks.filter((task) => task.priority === "high").length,
-    };
-    if (!boardBadges) return local;
-    return {
-      all: Math.max(local.all, boardBadges.all),
-      mine: Math.max(local.mine, boardBadges.mine),
-      overdue: Math.max(local.overdue, boardBadges.overdue),
-      today: Math.max(local.today, boardBadges.today),
-      high: Math.max(local.high, boardBadges.high),
-    };
-  }, [openTasks, actorUserId, today, boardBadges]);
+  const filterCounts = useMemo(
+    () => computeCrmBoardCounts(openTasks, actorUserId, today, boardBadges),
+    [openTasks, actorUserId, today, boardBadges],
+  );
   const assigneeLabel = (userId: string) =>
     userId ? assignees.find((item) => item.userId === userId)?.name || "Asignado" : "Libre";
 
@@ -282,396 +256,25 @@ export function CustomersScreen({
         )}
       </section>
 
-      <section className="mt-4" aria-labelledby="prioridad">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">AG-07</p>
-            <h2 id="prioridad" className="mt-0.5 text-sm font-bold">
-              Priorizar
-            </h2>
-          </div>
-          <form action={prioritizeFollowupsAction}>
-            <button type="submit" disabled={!ag07Enabled} className={btnPrimary}>
-              Priorizar
-            </button>
-          </form>
-        </div>
-        {priority ? (
-          <div className="elevate-1 mt-3 rounded-[12px] border border-line bg-card px-3 py-3">
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-              Fuente: {priority.via === "openai" ? "OpenAI" : "plantilla"}
-            </p>
-            {priority.suggestions.length === 0 ? (
-              <p className="mt-2 text-sm text-muted">Sin sugerencias.</p>
-            ) : (
-              <ul className="mt-2 space-y-2">
-                {priority.suggestions.map((item) => (
-                  <li
-                    key={`${item.orderNumber}-${item.reason}`}
-                    className="rounded-[10px] border border-line bg-canvas px-3 py-2"
-                  >
-                    <p className="text-sm font-semibold">
-                      {item.customerName} · {item.orderNumber}
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted">{item.reason}</p>
-                    <form action={createSuggestedFollowupAction} className="mt-2 flex flex-wrap gap-1.5">
-                      {boardFilter !== "all" ? <input type="hidden" name="f" value={boardFilter} /> : null}
-                      <input type="hidden" name="phone" value={item.phone} />
-                      <input type="hidden" name="customerName" value={item.customerName} />
-                      <input type="hidden" name="orderNumber" value={item.orderNumber} />
-                      <input type="hidden" name="note" value={item.reason} />
-                      <input type="hidden" name="stage" value="nuevo" />
-                      <button type="submit" disabled={!tableReady} className={btn}>
-                        Guardar en Lead
-                      </button>
-                      {item.phone && canOpenInbox ? (
-                        <Link
-                          href={`/panel/inbox?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.customerName)}`}
-                          className={btn}
-                        >
-                          Inbox
-                        </Link>
-                      ) : null}
-                      <Link href={orderFocusHref(item.orderNumber)} className={btn}>
-                        Pedido
-                      </Link>
-                    </form>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ) : null}
-      </section>
+      <CustomersPriorityPanel
+        priority={priority}
+        ag07Enabled={ag07Enabled}
+        tableReady={tableReady}
+        boardFilter={boardFilter}
+        canOpenInbox={canOpenInbox}
+      />
 
-      <section className="mt-4" aria-labelledby="contactos">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Agenda</p>
-        <h2 id="contactos" className="mt-0.5 text-sm font-bold">
-          Contactos de pedidos
-        </h2>
-        {contacts.length === 0 ? (
-          <p className="mt-1.5 text-[11px] text-muted">Aún no hay pedidos con teléfono.</p>
-        ) : visibleContacts.length === 0 ? (
-          <p className="mt-1.5 text-[11px] text-muted">Ningún contacto coincide con la búsqueda.</p>
-        ) : (
-          <ul className="mt-2 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3">
-            {visibleContacts.map((contact) => (
-              <li key={contact.phone} className="elevate-1 rounded-[10px] border border-line bg-card px-2.5 py-2">
-                <p className="text-[13px] font-semibold">{contact.customerName}</p>
-                <p className="mt-0.5 text-[10px] text-muted">
-                  {contact.phone}
-                  {contact.openFollowups > 0 ? ` · ${contact.openFollowups} ab.` : ""}
-                  {" · "}
-                  {contact.latestOrderNumber}
-                </p>
-                <form action={createFollowupAction} className="mt-1.5 space-y-1">
-                  {boardFilter !== "all" ? <input type="hidden" name="f" value={boardFilter} /> : null}
-                  <input type="hidden" name="phone" value={contact.phone} />
-                  <input type="hidden" name="customerName" value={contact.customerName} />
-                  <input type="hidden" name="orderNumber" value={contact.latestOrderNumber} />
-                  <div className="grid grid-cols-2 gap-1.5">
-                    <select name="stage" defaultValue="nuevo" disabled={!tableReady} className={ctrl}>
-                      {FOLLOWUP_OPEN_STAGES.map((stage) => (
-                        <option key={stage.id} value={stage.id}>
-                          {stage.label}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      name="priority"
-                      defaultValue="normal"
-                      disabled={!tableReady || !crmProReady}
-                      className={ctrl}
-                    >
-                      <option value="low">Baja</option>
-                      <option value="normal">Normal</option>
-                      <option value="high">Alta</option>
-                    </select>
-                  </div>
-                  {crmProReady ? (
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <select name="assignedTo" defaultValue="" disabled={!tableReady} className={ctrl}>
-                        <option value="">Sin asignar</option>
-                        {assignees.map((person) => (
-                          <option key={person.userId} value={person.userId}>
-                            {person.name}
-                          </option>
-                        ))}
-                      </select>
-                      <input
-                        type="date"
-                        name="dueAt"
-                        disabled={!tableReady}
-                        className={ctrl}
-                        title="Vence"
-                      />
-                    </div>
-                  ) : null}
-                  <input
-                    name="note"
-                    required
-                    maxLength={400}
-                    placeholder="Nota del seguimiento"
-                    disabled={!tableReady}
-                    className={ctrl}
-                  />
-                  <div className="flex flex-wrap gap-1.5">
-                    <button type="submit" disabled={!tableReady} className={btnPrimary}>
-                      Crear
-                    </button>
-                    {canOpenInbox ? (
-                      <Link
-                        href={`/panel/inbox?phone=${encodeURIComponent(contact.phone)}&name=${encodeURIComponent(contact.customerName)}`}
-                        className={btn}
-                      >
-                        Inbox
-                      </Link>
-                    ) : null}
-                    <Link href={orderFocusHref(contact.latestOrderNumber)} className={btn}>
-                      Pedido
-                    </Link>
-                  </div>
-                </form>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <CustomersContactsPanel
+        contacts={visibleContacts}
+        allContactsEmpty={contacts.length === 0}
+        assignees={assignees}
+        tableReady={tableReady}
+        crmProReady={crmProReady}
+        boardFilter={boardFilter}
+        canOpenInbox={canOpenInbox}
+      />
 
-      <details className="mt-6">
-        <summary className="cursor-pointer text-sm font-semibold text-muted hover:text-ink">
-          Cuentas registradas ({accounts.length})
-        </summary>
-        {accounts.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">Sin compradores registrados.</p>
-        ) : (
-          <ul className="mt-2 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-card">
-            {accounts.map((account) => (
-              <li key={account.userId} className="flex flex-wrap justify-between gap-2 px-3 py-2">
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold">{account.displayName}</p>
-                  <p className="truncate text-[11px] text-muted">{account.email}</p>
-                </div>
-                <span className="text-[10px] font-bold tracking-wide text-muted uppercase">
-                  {account.orderCount > 0 ? `${account.orderCount} pedido(s)` : "Solo cuenta"}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </details>
+      <CustomersAccountsPanel accounts={accounts} />
     </div>
-  );
-}
-
-function dueLabel(dueAt: string | null) {
-  if (!dueAt) return null;
-  const day = dueAt.slice(0, 10);
-  const overdue = day < new Date().toISOString().slice(0, 10);
-  return { day: formatDay(day), overdue };
-}
-
-function priorityDot(priority: FollowupTask["priority"]) {
-  if (priority === "high") return "bg-danger";
-  if (priority === "low") return "bg-muted";
-  return "bg-accent";
-}
-
-function PipelineCard({
-  task,
-  pipelineReady,
-  crmProReady,
-  assignees,
-  assigneeLabel,
-  canOpenInbox,
-  boardFilter,
-}: {
-  task: FollowupTask;
-  pipelineReady: boolean;
-  crmProReady: boolean;
-  assignees: CrmAssignee[];
-  assigneeLabel: string;
-  canOpenInbox: boolean;
-  boardFilter: BoardFilter;
-}) {
-  const boardFilterField =
-    boardFilter !== "all" ? <input type="hidden" name="f" value={boardFilter} /> : null;
-  const due = dueLabel(task.dueAt);
-  return (
-    <li className="rounded-[8px] border border-line bg-canvas px-1.5 py-1.5">
-      <div className="flex items-start gap-1">
-        <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${priorityDot(task.priority)}`} />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[12px] font-semibold text-ink">
-            {task.customerName || "Sin nombre"}
-            {task.orderNumber ? (
-              <span className="font-normal text-muted"> · {task.orderNumber}</span>
-            ) : null}
-          </p>
-          <p className="mt-0.5 line-clamp-2 text-[10px] leading-tight text-muted">{task.note || "—"}</p>
-          <p className="mt-0.5 text-[9px] text-muted">
-            {assigneeLabel}
-            {due ? (
-              <span className={due.overdue ? " text-danger font-semibold" : ""}>
-                {" · "}
-                {due.day}
-              </span>
-            ) : null}
-          </p>
-        </div>
-      </div>
-
-      {pipelineReady ? (
-        <div className="mt-1 flex items-center gap-1">
-          <form action={moveFollowupStageAction} className="min-w-0 flex-1">
-            {boardFilterField}
-            <input type="hidden" name="id" value={task.id} />
-            <select
-              name="stage"
-              defaultValue={task.stage}
-              className={ctrl}
-              aria-label="Etapa"
-              title="Cambia etapa (sincroniza Inbox)"
-              onChange={(event) => event.currentTarget.form?.requestSubmit()}
-            >
-              {FOLLOWUP_OPEN_STAGES.map((stage) => (
-                <option key={stage.id} value={stage.id}>
-                  {stage.label}
-                </option>
-              ))}
-            </select>
-          </form>
-          {(() => {
-            const nextStage = forwardFollowupStage(task.stage);
-            if (!nextStage) return null;
-            return (
-              <form action={moveFollowupStageAction} className="shrink-0">
-                {boardFilterField}
-                <input type="hidden" name="id" value={task.id} />
-                <input type="hidden" name="stage" value={nextStage} />
-                <button
-                  type="submit"
-                  className={btn}
-                  title={`Avanzar a ${followupStageLabel(nextStage)}`}
-                >
-                  → {followupStageLabel(nextStage)}
-                </button>
-              </form>
-            );
-          })()}
-        </div>
-      ) : null}
-
-      {crmProReady ? (
-        <form action={updateFollowupMetaAction} className="mt-1 space-y-1">
-          {boardFilterField}
-          <input type="hidden" name="id" value={task.id} />
-          <select
-            name="assignedTo"
-            defaultValue={task.assignedTo}
-            className={ctrl}
-            onChange={(event) => event.currentTarget.form?.requestSubmit()}
-          >
-            <option value="">Sin asignar</option>
-            {assignees.map((person) => (
-              <option key={person.userId} value={person.userId}>
-                {person.name}
-              </option>
-            ))}
-          </select>
-          <div className="grid grid-cols-2 gap-1">
-            <select
-              name="priority"
-              defaultValue={task.priority}
-              className={ctrl}
-              title="Prioridad"
-              onChange={(event) => event.currentTarget.form?.requestSubmit()}
-            >
-              <option value="low">Baja</option>
-              <option value="normal">Normal</option>
-              <option value="high">Alta</option>
-            </select>
-            <input
-              type="date"
-              name="dueAt"
-              defaultValue={task.dueAt ? task.dueAt.slice(0, 10) : ""}
-              className={ctrl}
-              onChange={(event) => event.currentTarget.form?.requestSubmit()}
-            />
-          </div>
-          <div className="flex flex-wrap gap-1">
-            <button type="submit" name="duePreset" value="today" className={btn} title="Vence hoy">
-              Hoy
-            </button>
-            <button type="submit" name="duePreset" value="tomorrow" className={btn} title="Vence mañana">
-              Mañana
-            </button>
-            <button type="submit" name="duePreset" value="plus2" className={btn} title="Vence en 2 días">
-              +2d
-            </button>
-            <button type="submit" name="duePreset" value="plus7" className={btn} title="Vence en 7 días">
-              +7d
-            </button>
-            {task.dueAt ? (
-              <button
-                type="submit"
-                name="duePreset"
-                value="clear"
-                className={btn}
-                title="Quitar fecha"
-              >
-                Sin fecha
-              </button>
-            ) : null}
-          </div>
-        </form>
-      ) : null}
-
-      <div className="mt-1 flex flex-wrap gap-1">
-        {crmProReady && task.priority !== "high" ? (
-          <form action={updateFollowupMetaAction}>
-            {boardFilterField}
-            <input type="hidden" name="id" value={task.id} />
-            <input type="hidden" name="assignedTo" value={task.assignedTo} />
-            <input type="hidden" name="dueAt" value={task.dueAt ? task.dueAt.slice(0, 10) : ""} />
-            <input type="hidden" name="priority" value="high" />
-            <button type="submit" className={btn} title="Marcar prioridad alta">
-              Alta
-            </button>
-          </form>
-        ) : null}
-        <form action={resolveFollowupAction}>
-          {boardFilterField}
-          <input type="hidden" name="id" value={task.id} />
-          <input type="hidden" name="status" value="done" />
-          <button type="submit" className={btnPrimary}>
-            Hecho
-          </button>
-        </form>
-        <form action={resolveFollowupAction}>
-          {boardFilterField}
-          <input type="hidden" name="id" value={task.id} />
-          <input type="hidden" name="status" value="dismissed" />
-          <button type="submit" className={btn} aria-label="Descartar">
-            ×
-          </button>
-        </form>
-        {task.phone && canOpenInbox ? (
-          <Link
-            href={`/panel/inbox?phone=${encodeURIComponent(task.phone)}${
-              task.customerName ? `&name=${encodeURIComponent(task.customerName)}` : ""
-            }`}
-            className={btn}
-          >
-            Inbox
-          </Link>
-        ) : null}
-        {task.orderNumber ? (
-          <Link href={orderFocusHref(task.orderNumber)} className={btn}>
-            Pedido
-          </Link>
-        ) : null}
-      </div>
-    </li>
   );
 }
