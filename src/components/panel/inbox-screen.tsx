@@ -9,6 +9,7 @@ import {
   forwardFollowupStage,
   type FollowupStageId,
 } from "@/lib/crm-pipeline";
+import { InboxConversationAside } from "@/components/panel/inbox-aside";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
   normalizeCrmPhone,
@@ -57,142 +58,22 @@ import {
   type InboxTemplateOption,
 } from "@/server/whatsapp-inbox-actions";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
-
-const empty: InboxActionState = {
-  error: null,
-  ok: null,
-  draft: null,
-  conversations: [],
-  activeId: null,
-  messages: [],
-  activeOrders: [],
-  activeOrderExtra: 0,
-  activeFollowup: null,
-  activeFollowups: [],
-  crmById: {},
-};
-
-type InboxBundle = {
-  conversations: InboxConversation[];
-  activeId: string | null;
-  messages: InboxMessage[];
-  activeOrders: PhoneOrderChip[];
-  activeOrderExtra: number;
-  activeFollowup: PhoneFollowupChip | null;
-  activeFollowups: PhoneFollowupChip[];
-  crmById: Record<string, PhoneFollowupChip>;
-  ordersForId: string | null;
-};
-
-function bundleFromAction(prev: InboxBundle, state: InboxActionState, mode: "always" | "keep"): InboxBundle {
-  const useThread = mode === "always" || Boolean(state.activeId);
-  const useList = state.conversations.length > 0;
-  return {
-    conversations: useList ? state.conversations : prev.conversations,
-    activeId: mode === "always" ? state.activeId : state.activeId || prev.activeId,
-    messages: useThread ? state.messages : prev.messages,
-    activeOrders: useThread ? state.activeOrders : prev.activeOrders,
-    activeOrderExtra: useThread ? state.activeOrderExtra : prev.activeOrderExtra,
-    activeFollowup: useThread ? state.activeFollowup : prev.activeFollowup,
-    activeFollowups: useThread ? state.activeFollowups : prev.activeFollowups,
-    crmById: useList ? state.crmById : prev.crmById,
-    ordersForId: useThread ? state.activeId : prev.ordersForId,
-  };
-}
-
-function contextAfterSwitch(prev: InboxBundle, conversationId: string) {
-  if (prev.activeId === conversationId) {
-    return {
-      activeOrders: prev.activeOrders,
-      activeOrderExtra: prev.activeOrderExtra,
-      activeFollowup: prev.activeFollowup,
-      activeFollowups: prev.activeFollowups,
-      ordersForId: prev.ordersForId,
-    };
-  }
-  return {
-    activeOrders: [] as PhoneOrderChip[],
-    activeOrderExtra: 0,
-    activeFollowup: null as PhoneFollowupChip | null,
-    activeFollowups: [] as PhoneFollowupChip[],
-    ordersForId: null as string | null,
-  };
-}
-
-type FilterId =
-  | "all"
-  | "mine"
-  | "unassigned"
-  | "unread"
-  | "awaiting"
-  | "urgent"
-  | "template"
-  | "bot"
-  | "crm"
-  | "overdue"
-  | "crmhigh"
-  | "crmmine"
-  | "crmtoday";
-type StageFilter = "all" | FollowupStageId;
-
-function isCrmNavFilter(filter: FilterId) {
-  return (
-    filter === "crm" ||
-    filter === "overdue" ||
-    filter === "crmhigh" ||
-    filter === "crmmine" ||
-    filter === "crmtoday"
-  );
-}
-
-/** Filtros que pack() hidrata desde DB; al cambiarlos hay que remount con ?f=. */
-function isPressureFilter(filter: FilterId) {
-  return (
-    filter === "mine" ||
-    filter === "unassigned" ||
-    filter === "unread" ||
-    filter === "awaiting" ||
-    filter === "urgent" ||
-    filter === "template" ||
-    filter === "bot"
-  );
-}
-
-function sortConversationsByCrm(
-  rows: InboxConversation[],
-  crmById: Record<string, PhoneFollowupChip>,
-) {
-  return [...rows]
-    .filter((item) => Boolean(crmById[item.id]))
-    .sort((a, b) => {
-      const left = crmById[a.id];
-      const right = crmById[b.id];
-      if (Boolean(left?.overdue) !== Boolean(right?.overdue)) return left?.overdue ? -1 : 1;
-      if (Boolean(left?.high) !== Boolean(right?.high)) return left?.high ? -1 : 1;
-      const leftDue = left?.dueLabel || "";
-      const rightDue = right?.dueLabel || "";
-      if (leftDue !== rightDue) return leftDue.localeCompare(rightDue);
-      return (a.lastMessageAt || "").localeCompare(b.lastMessageAt || "");
-    });
-}
-
-const ctrl =
-  "h-7 rounded-[6px] border border-line bg-canvas px-1.5 text-[11px] text-ink outline-none focus:border-ink";
-const btn =
-  "inline-flex h-7 shrink-0 items-center justify-center rounded-[6px] border border-line bg-card px-2 text-[11px] font-semibold text-ink hover:bg-subtle disabled:opacity-50";
-const btnDark =
-  "inline-flex h-7 shrink-0 items-center justify-center rounded-[6px] bg-ink px-2 text-[11px] font-semibold text-canvas disabled:opacity-50";
-const btnIconDark =
-  "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-ink text-[12px] font-bold text-canvas disabled:opacity-50";
-
-/** Quién envió un mensaje saliente (bot AG-11 vs asesor humano). */
-function outboundAuthor(createdBy: string): { kind: "bot" | "human" | "team"; label: string } {
-  const raw = createdBy.trim();
-  if (!raw) return { kind: "team", label: "Equipo" };
-  if (/^bot\b/i.test(raw) || raw === "Bot Compruki") return { kind: "bot", label: "Bot" };
-  const short = raw.includes("@") ? raw.split("@")[0]! : raw.split(/\s+/).filter(Boolean)[0]!;
-  return { kind: "human", label: (short || raw).slice(0, 20) };
-}
+import {
+  bundleFromAction,
+  contextAfterSwitch,
+  inboxBtn as btn,
+  inboxBtnDark as btnDark,
+  inboxBtnIconDark as btnIconDark,
+  inboxCtrl as ctrl,
+  inboxEmptyState as empty,
+  isCrmNavFilter,
+  isPressureFilter,
+  outboundAuthor,
+  sortConversationsByCrm,
+  type InboxBundle,
+  type InboxFilterId as FilterId,
+  type InboxStageFilter as StageFilter,
+} from "@/lib/inbox-shared";
 
 export function InboxScreen({
   tableReady,
@@ -1607,290 +1488,29 @@ export function InboxScreen({
       ) : null}
 
       <div className="grid min-h-[min(78vh,42rem)] gap-2 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside
-          className={cx(
-            "elevate-1 min-h-0 flex-col overflow-hidden rounded-[12px] border border-line bg-card",
-            activeId && mobilePane === "thread" ? "hidden lg:flex" : "flex",
-          )}
-        >
-          <div className="shrink-0 space-y-1 border-b border-line p-1.5">
-            <form action={openAction} className="flex items-center gap-1">
-              <input
-                name="phone"
-                required
-                placeholder="Celular"
-                aria-label="Celular"
-                className={cx(ctrl, "min-w-0 flex-1")}
-              />
-              <input type="hidden" name="contactName" value="" />
-              <button
-                type="submit"
-                disabled={opening}
-                className={btnIconDark}
-                title="Abrir chat"
-                aria-label="Abrir chat"
-              >
-                {opening ? "…" : "+"}
-              </button>
-            </form>
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={panelQuery.trim() ? `Buscar… (${panelQuery.trim()})` : "Buscar…"}
-              aria-label="Buscar conversaciones"
-              title={
-                panelQuery.trim()
-                  ? "Busca en esta lista; la búsqueda del panel también filtra"
-                  : "Buscar por nombre, celular o mensaje"
-              }
-              className={cx(ctrl, "w-full")}
-            />
-            {(
-              [
-                {
-                  label: "Chat",
-                  items: [
-                    ["all", "Todos", "Todos"],
-                    ["mine", "Míos", "Míos"],
-                    ["unassigned", "Libres", "Sin asignar"],
-                    ["unread", "Nuevos", "No leídos"],
-                    ["awaiting", "Resp.", "Por responder"],
-                    ["urgent", "<2h", "Ventana por cerrar (<2 h)"],
-                    ["template", "Plant.", "Ventana cerrada — solo plantilla Meta"],
-                    ["bot", "Bot", "Handoff bot o escalado a CRM (sin humano)"],
-                  ],
-                },
-                {
-                  label: "CRM",
-                  items: [
-                    ["crm", "CRM", "Con seguimiento CRM abierto"],
-                    ["overdue", "Venc.", "Seguimiento CRM vencido"],
-                    ["crmtoday", "Hoy", "Seguimiento CRM vence hoy"],
-                    ["crmhigh", "Alta", "Seguimiento CRM prioridad alta"],
-                    ["crmmine", "Míos", "Seguimiento CRM asignado a mí"],
-                  ],
-                },
-              ] as const
-            ).map((group) => (
-              <div key={group.label} className="space-y-0.5">
-                <p className="px-0.5 text-[9px] font-bold tracking-wide text-muted uppercase">
-                  {group.label}
-                </p>
-                <div
-                  className={cx(
-                    "grid gap-0.5",
-                    group.label === "Chat" ? "grid-cols-4" : "grid-cols-5",
-                  )}
-                  role="tablist"
-                  aria-label={`Filtro ${group.label}`}
-                >
-                  {group.items.map(([id, label, title]) => {
-                    const count = filterCounts[id];
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        role="tab"
-                        aria-selected={filter === id}
-                        onClick={() => navigateInboxFilter(id)}
-                        title={count > 0 ? `${title} (${count})` : title}
-                        className={cx(
-                          "flex h-7 min-w-0 flex-col items-center justify-center rounded-[5px] px-0.5 leading-none",
-                          filter === id
-                            ? id === "urgent" || id === "overdue"
-                              ? "bg-danger text-canvas"
-                              : id === "template" || id === "bot" || isCrmNavFilter(id)
-                                ? "bg-warning text-canvas"
-                                : "bg-ink text-canvas"
-                            : id === "urgent" && count > 0
-                              ? "bg-danger-tint text-danger"
-                              : id === "overdue" && count > 0
-                                ? "bg-danger-tint text-danger"
-                                : (id === "template" || id === "bot" || isCrmNavFilter(id)) &&
-                                    count > 0
-                                  ? "bg-warning-tint text-warning"
-                                  : "bg-subtle text-muted hover:text-ink",
-                        )}
-                      >
-                        <span className="max-w-full truncate text-[9px] font-semibold">{label}</span>
-                        {count > 0 ? (
-                          <span
-                            className={cx(
-                              "text-[8px] font-bold tabular-nums",
-                              filter === id ? "text-canvas/80" : "opacity-80",
-                            )}
-                          >
-                            {count}
-                          </span>
-                        ) : null}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-            <select
-              aria-label="Filtrar por etapa"
-              value={stageFilter}
-              onChange={(event) => setStageFilter(event.target.value as StageFilter)}
-              className={cx(ctrl, "w-full")}
-            >
-              <option value="all">Todas las etapas</option>
-              {FOLLOWUP_OPEN_STAGES.map((stage) => (
-                <option key={stage.id} value={stage.id}>
-                  {stage.label}
-                </option>
-              ))}
-            </select>
-            {unreadTotal > 0 ? (
-              <form action={readAction}>
-                <button type="submit" disabled={markingRead} className={cx(btn, "w-full")}>
-                  {markingRead ? "…" : `Leídos (${unreadTotal})`}
-                </button>
-              </form>
-            ) : null}
-          </div>
-
-          <ul className="min-h-0 flex-1 overflow-y-auto">
-            {visible.length === 0 ? (
-              <li className="px-2.5 py-3 text-[11px] text-muted">
-                {conversations.length === 0 ? "Sin chats." : "Nada con esa búsqueda/filtro."}
-              </li>
-            ) : (
-              visible.map((item) => {
-                const awaiting =
-                  item.lastDirection === "inbound" && item.status !== "closed";
-                const windowLeft =
-                  awaiting && item.lastMessageAt
-                    ? formatWindowLeft(item.lastMessageAt, nowTick)
-                    : null;
-                const crmChip = crmById[item.id];
-                return (
-                  <li key={item.id} className="border-b border-line/80 last:border-0">
-                      <button
-                        type="button"
-                        title={
-                          !item.assignedTo
-                            ? "Abrir y asignarme si está libre"
-                            : "Abrir conversación"
-                        }
-                        onClick={() => openConversation(item.id, { claimIfFree: true })}
-                        className={cx(
-                          "w-full border-l-2 px-2.5 py-1.5 text-left hover:bg-subtle",
-                          item.id === activeId
-                            ? "border-l-accent bg-accent-tint/45"
-                            : awaiting
-                              ? windowLeft?.urgent
-                                ? "border-l-danger bg-danger-tint/30"
-                                : "border-l-warning bg-warning-tint/40"
-                              : "border-l-transparent",
-                        )}
-                      >
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="truncate text-[13px] font-semibold text-ink">
-                            {item.contactName || item.phone}
-                          </span>
-                          <span className="flex shrink-0 items-center gap-1">
-                            {item.botQueue ? (
-                              <span
-                                className="rounded-[4px] bg-warning-tint px-1 text-[9px] font-bold text-warning"
-                                title={
-                                  item.botQueue === "escalated"
-                                    ? "Bot escaló a CRM — tomar chat"
-                                    : "Bot en handoff — tomar chat"
-                                }
-                              >
-                                {item.botQueue === "escalated" ? "Escalado" : "Handoff"}
-                              </span>
-                            ) : null}
-                            {crmChip ? (
-                              <span
-                                className={cx(
-                                  "rounded-[4px] px-1 text-[9px] font-bold",
-                                  crmChip.overdue
-                                    ? "bg-danger-tint text-danger"
-                                    : crmChip.high
-                                      ? "bg-warning-tint text-warning"
-                                      : "bg-subtle text-muted",
-                                )}
-                                title={[
-                                  "CRM",
-                                  crmChip.stageLabel,
-                                  crmChip.dueLabel,
-                                  crmChip.high ? "alta" : "",
-                                  crmChip.orderNumber,
-                                  crmChip.openCount > 1 ? `+${crmChip.openCount - 1}` : "",
-                                ]
-                                  .filter(Boolean)
-                                  .join(" · ")}
-                              >
-                                {crmChip.overdue
-                                  ? "vencido"
-                                  : crmChip.dueToday
-                                    ? "hoy"
-                                    : crmChip.high
-                                      ? "alta"
-                                      : "CRM"}
-                              </span>
-                            ) : null}
-                            {awaiting && item.id !== activeId ? (
-                              <span
-                                className={cx(
-                                  "rounded-[4px] px-1 text-[9px] font-bold",
-                                  windowLeft?.urgent
-                                    ? "bg-danger-tint text-danger"
-                                    : "bg-warning-tint text-warning",
-                                )}
-                                title={
-                                  windowLeft
-                                    ? `Ventana 24 h: ${windowLeft.label}`
-                                    : "Por responder"
-                                }
-                              >
-                                {windowLeft ? windowLeft.label : "Resp."}
-                              </span>
-                            ) : null}
-                            {item.unreadCount > 0 ? (
-                              <span className="rounded-full bg-accent px-1 text-[10px] font-bold text-primary-dark">
-                                {item.unreadCount}
-                              </span>
-                            ) : null}
-                            {item.lastMessageAt ? (
-                              <span
-                                className="text-[9px] font-semibold text-muted tabular-nums"
-                                title={item.lastMessageAt}
-                              >
-                                {formatRelativeShort(item.lastMessageAt, nowTick)}
-                              </span>
-                            ) : null}
-                          </span>
-                        </div>
-                        <p
-                          className="truncate text-[11px] leading-4 text-muted"
-                          title={
-                            crmChip?.note?.trim()
-                              ? `CRM: ${crmChip.note.trim()}`
-                              : item.lastMessagePreview ||
-                                (crmChip ? "CRM · sin chat reciente" : undefined)
-                          }
-                        >
-                          {crmChip?.note?.trim()
-                            ? crmChip.note.trim()
-                            : item.lastMessagePreview ||
-                              (crmChip ? "CRM · sin chat reciente" : "—")}
-                        </p>
-                        <p className="truncate text-[9px] font-semibold tracking-wide text-muted uppercase">
-                          {followupStageLabel(item.pipelineStage)} · {assigneeName(item.assignedTo)}
-                          {crmChip ? ` · ${crmChip.stageLabel}` : ""}
-                          {crmChip?.dueLabel ? ` · ${crmChip.dueLabel}` : ""}
-                        </p>
-                      </button>
-                  </li>
-                );
-              })
-            )}
-          </ul>
-        </aside>
+        <InboxConversationAside
+          activeId={activeId}
+          mobilePane={mobilePane}
+          openAction={openAction}
+          opening={opening}
+          query={query}
+          setQuery={setQuery}
+          panelQuery={panelQuery}
+          filter={filter}
+          navigateInboxFilter={navigateInboxFilter}
+          filterCounts={filterCounts}
+          stageFilter={stageFilter}
+          setStageFilter={setStageFilter}
+          unreadTotal={unreadTotal}
+          readAction={readAction}
+          markingRead={markingRead}
+          visible={visible}
+          conversations={conversations}
+          crmById={crmById}
+          nowTick={nowTick}
+          openConversation={openConversation}
+          assigneeName={assigneeName}
+        />
 
         <section
           className={cx(
