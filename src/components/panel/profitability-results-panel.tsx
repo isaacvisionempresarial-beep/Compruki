@@ -1,28 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { STATUS_LABEL, type Period } from "@/lib/demo-data";
+import { type Period } from "@/lib/demo-data";
 import { cx } from "@/lib/cx";
-import { formatCop } from "@/lib/format";
 import {
   closePhrase,
-  orderFocusHref,
-  pendingSizeHoldPhrase,
-  resultDriftNote,
   type CloseBasis,
   type CostGuide,
   type PriceGuide,
   type ProductResult,
-  type ProductSource,
-  type SizeCount,
   type SizeGuide,
   type StoreOrder,
 } from "@/lib/store-order";
 import type { SizeKind } from "@/lib/catalog";
 import { CloseSheet } from "@/components/panel/close-sheet";
-import { outsideCopyNote, periodCostPreview } from "@/components/panel/profitability-screen-shared";
-
-const resultGrid = "md:grid-cols-[minmax(0,1.5fr)_8.75rem_8.75rem_8.75rem]";
+import { profitabilityResultGrid } from "@/components/panel/profitability-results-copy";
+import { ProfitabilityResultRow } from "@/components/panel/profitability-results-row";
 
 export function ProfitabilityResultsPanel({
   results,
@@ -86,7 +79,7 @@ export function ProfitabilityResultsPanel({
           <div
             className={cx(
               "hidden items-end gap-4 border-b border-line bg-canvas px-3 py-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase md:grid",
-              resultGrid,
+              profitabilityResultGrid,
             )}
           >
             <span>Producto</span>
@@ -96,79 +89,15 @@ export function ProfitabilityResultsPanel({
           </div>
           <ul className="divide-y divide-line">
             {visible.map((row) => (
-              <li key={row.sku} className={cx("grid items-start gap-3 px-3 py-2 md:gap-4", resultGrid)}>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold">{row.title}</h3>
-                  <p className="mt-0.5 text-xs text-muted">{row.sku}</p>
-                  {resultDriftNote(spanOrders, row.sku, priceGuides, costGuides) ? (
-                    <p className="mt-1 text-xs leading-5 text-warning">{resultDriftNote(spanOrders, row.sku, priceGuides, costGuides)}</p>
-                  ) : null}
-                  {periodCostPreview(spanOrders, orders, row.sku, costGuides) ? (
-                    <p className="mt-1 text-xs leading-5">{periodCostPreview(spanOrders, orders, row.sku, costGuides)}</p>
-                  ) : null}
-                  {outsideCopyNote(orders, row.sku, costGuides) ? (
-                    <p className="mt-1 text-xs leading-5">{outsideCopyNote(orders, row.sku, costGuides)}</p>
-                  ) : null}
-                  {row.sizes.length > 0 ? (
-                    <ul className="mt-2 grid gap-1 text-sm leading-5" aria-label={`Tallas o tamaños de ${row.title}`}>
-                      {row.sizes.map((size) => (
-                        <li key={size.label}>
-                          <span className="font-semibold">{size.label}.</span> {sizeCountPhrase(size)}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  {holds.get(row.sku) ? (
-                    <p className="mt-2 text-sm leading-5 text-warning">
-                      {pendingSizeHoldPhrase(holds.get(row.sku)!.orders, holds.get(row.sku)!.kind)}
-                    </p>
-                  ) : null}
-                  {row.sources.length > 0 ? (
-                    <details className="mt-3">
-                      <summary className="cursor-pointer">
-                        <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Fuentes</span>
-                        <span className="mt-0.5 block text-sm font-semibold text-accent-strong">Ver pedidos ({row.sources.length})</span>
-                      </summary>
-                      <ul className="mt-2 space-y-1 text-sm leading-5">
-                        {row.sources.map((source) => (
-                          <li key={source.number}>
-                            <a href={orderFocusHref(source.number)} className="font-semibold text-accent-strong">
-                              {source.number}
-                            </a>
-                            <span className="text-muted">
-                              {" "}
-                              · {STATUS_LABEL[source.status]}. {sourceNote(source)}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  ) : null}
-                </div>
-                <ResultFigure
-                  label="Estimado"
-                  value={figureValue(row.confirmedUnits, row.estimatedMissingUnits, row.estimatedMargin)}
-                  detail={`${confirmedLabel(row.confirmedUnits)}. Total guardado ${formatCop(row.confirmedAmount)}.`}
-                />
-                <ResultFigure
-                  label="Utilidad"
-                  value={figureValue(row.realizedUnits, row.realizedMissingUnits, row.realizedMargin)}
-                  detail={
-                    row.realizedUnits > 0 && row.realizedMissingUnits === row.realizedUnits
-                      ? `Utilidad realizada · ${realizedLabel(row.realizedUnits)}. Sin costo, no entra. No es el total guardado.`
-                      : `Utilidad realizada · ${realizedLabel(row.realizedUnits)}. No es el total guardado.`
-                  }
-                />
-                <ResultFigure
-                  label="Devuelto"
-                  value={formatCop(row.returnedAmount)}
-                  detail={
-                    row.returnFreight > 0
-                      ? `${unitLabel(row.returnedUnits)}. Total guardado. Flete ${formatCop(row.returnFreight)} resta de la utilidad.`
-                      : `${unitLabel(row.returnedUnits)}. Total guardado. No entra a la utilidad.`
-                  }
-                />
-              </li>
+              <ProfitabilityResultRow
+                key={row.sku}
+                row={row}
+                spanOrders={spanOrders}
+                orders={orders}
+                priceGuides={priceGuides}
+                costGuides={costGuides}
+                holds={holds}
+              />
             ))}
           </ul>
         </div>
@@ -184,54 +113,5 @@ export function ProfitabilityResultsPanel({
         fieldId="cierre-resultados"
       />
     </>
-  );
-}
-
-function sourceNote(source: ProductSource) {
-  const base = source.returned
-    ? "Sale del margen y de la utilidad."
-    : source.realized && source.missingCost
-      ? "Sin costo guardado, no entra el monto en la utilidad."
-      : source.realized
-        ? "Entra en el margen estimado y en la utilidad realizada."
-        : source.missingCost
-          ? "Sin costo guardado, no suma margen."
-          : "Entra en el margen estimado. Todavía no está en la utilidad realizada.";
-  return `${base} No es dinero cobrado ni el total guardado.`;
-}
-
-function sizeCountPhrase(size: SizeCount) {
-  const parts: string[] = [];
-  if (size.confirmedUnits === 1) parts.push("1 confirmada");
-  else if (size.confirmedUnits > 1) parts.push(`${size.confirmedUnits} confirmadas`);
-  if (size.returnedUnits === 1) parts.push("1 devuelta");
-  else if (size.returnedUnits > 1) parts.push(`${size.returnedUnits} devueltas`);
-  return parts.join(" · ");
-}
-
-function unitLabel(count: number) {
-  return count === 1 ? "1 unidad" : `${count} unidades`;
-}
-
-function confirmedLabel(count: number) {
-  return count === 1 ? "1 unidad confirmada" : `${count} unidades confirmadas`;
-}
-
-function realizedLabel(count: number) {
-  return count === 1 ? "1 unidad entregada y cobrada" : `${count} unidades entregadas y cobradas`;
-}
-
-function figureValue(units: number, missing: number, amount: number) {
-  if (units > 0 && missing === units) return "Sin costo guardado";
-  return formatCop(amount);
-}
-
-function ResultFigure({ label, value, detail }: { label: string; value: string; detail: string }) {
-  return (
-    <div className="md:pt-0.5 md:text-right">
-      <p className="mb-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:sr-only">{label}</p>
-      <p className="text-base font-extrabold tabular-nums">{value}</p>
-      <p className="mt-1 text-xs leading-5 text-muted">{detail}</p>
-    </div>
   );
 }

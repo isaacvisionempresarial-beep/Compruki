@@ -2,72 +2,12 @@
 
 import Link from "next/link";
 import { CloseSheet } from "@/components/panel/close-sheet";
-import { STATUS_LABEL, type Period } from "@/lib/demo-data";
+import { type Period } from "@/lib/demo-data";
 import { cx } from "@/lib/cx";
-import { formatCop } from "@/lib/format";
-import {
-  closePhrase,
-  orderFocusHref,
-  outsideCostCopyNote,
-  resultDriftNote,
-  skuCostPreviewNote,
-  storedSkuLines,
-  type CloseBasis,
-  type CostGuide,
-  type PriceGuide,
-  type ProductResult,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
-
-const homeProductGrid = "md:grid-cols-[minmax(0,1.4fr)_minmax(7.5rem,1fr)_minmax(7.5rem,1fr)_minmax(7.5rem,1fr)]";
-
-function outsideCopyNote(all: StoreOrder[], sku: string, guides: CostGuide[]) {
-  const guide = guides.find((item) => item.sku === sku);
-  if (!guide) return "";
-  return outsideCostCopyNote(storedSkuLines(all, sku), guide);
-}
-
-function periodCostPreview(shown: StoreOrder[], all: StoreOrder[], sku: string, guides: CostGuide[]) {
-  const guide = guides.find((item) => item.sku === sku);
-  if (!guide) return "";
-  const seen = new Set(shown.map((order) => order.number));
-  return skuCostPreviewNote(shown, sku, guide, "este período", all.filter((order) => !seen.has(order.number)));
-}
-
-export function productSearchHaystack(
-  row: ProductResult,
-  storeInPeriod: StoreOrder[],
-  storeOrders: StoreOrder[],
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
-) {
-  return [
-    row.title,
-    row.sku,
-    resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides),
-    periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides),
-    outsideCopyNote(storeOrders, row.sku, costGuides),
-    ...row.sizes.map((size) => size.label),
-    ...row.sources.map((source) => source.number),
-  ];
-}
-
-function HomeProductFigure({ label, value, detail }: { label: string; value: string; detail: string }) {
-  return (
-    <div className="md:pt-0.5 md:text-right">
-      <p className="mb-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:sr-only">{label}</p>
-      <p className="text-base font-extrabold tabular-nums">{value}</p>
-      <p className="mt-1 text-xs leading-5 text-muted">{detail}</p>
-    </div>
-  );
-}
-
-function productFigure(units: number, missing: number, amount: number) {
-  if (units === 0) return formatCop(0);
-  if (missing === units) return "sin costo guardado";
-  return formatCop(amount);
-}
+import { closePhrase, type CloseBasis, type CostGuide, type PriceGuide, type ProductResult, type SizeGuide, type StoreOrder } from "@/lib/store-order";
+import { homeProductGrid } from "@/components/panel/dashboard-product-helpers";
+export { productSearchHaystack } from "@/components/panel/dashboard-product-helpers";
+import { DashboardProductRow } from "@/components/panel/dashboard-product-row";
 
 export function DashboardProductSection({
   productResults,
@@ -138,68 +78,15 @@ export function DashboardProductSection({
           </div>
           <ul className="divide-y divide-line">
             {productResults.map((row) => (
-              <li key={row.sku} className={cx("grid items-start gap-3 px-3 py-2 md:gap-4", homeProductGrid)}>
-                <div className="min-w-0">
-                  <p className="text-base font-bold">{row.title}</p>
-                  <p className="mt-1 text-xs text-muted">{row.sku}</p>
-                  {resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides) ? (
-                    <p className="mt-1 text-xs leading-5 text-warning">
-                      {resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides)}
-                    </p>
-                  ) : null}
-                  {periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides) ? (
-                    <p className="mt-1 text-xs leading-5">
-                      {periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides)}
-                    </p>
-                  ) : null}
-                  {outsideCopyNote(storeOrders, row.sku, costGuides) ? (
-                    <p className="mt-1 text-xs leading-5">{outsideCopyNote(storeOrders, row.sku, costGuides)}</p>
-                  ) : null}
-                  {row.sources.length > 0 ? (
-                    <ul className="mt-2 space-y-1 text-sm leading-5">
-                      {row.sources.map((source) => (
-                        <li key={source.number}>
-                          <Link href={orderFocusHref(source.number)} className="font-semibold text-accent-strong">
-                            {source.number}
-                          </Link>
-                          <span className="text-muted"> · {STATUS_LABEL[source.status]}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-                <HomeProductFigure
-                  label="Margen estimado"
-                  value={productFigure(row.confirmedUnits, row.estimatedMissingUnits, row.estimatedMargin)}
-                  detail={
-                    row.confirmedUnits > 0
-                      ? `${row.confirmedUnits === 1 ? "1 unidad confirmada" : `${row.confirmedUnits} unidades confirmadas`}. Total guardado ${formatCop(row.confirmedAmount)}.`
-                      : "Sin unidades confirmadas en este período."
-                  }
-                />
-                <HomeProductFigure
-                  label="Utilidad realizada"
-                  value={productFigure(row.realizedUnits, row.realizedMissingUnits, row.realizedMargin)}
-                  detail={
-                    row.realizedUnits > 0 && row.realizedMissingUnits === row.realizedUnits
-                      ? canManageOrderMoney
-                        ? "Sin costo, no entra en la utilidad."
-                        : "Sin costo, no entra en la utilidad. Lo copia el propietario."
-                      : row.realizedUnits > 0
-                        ? `${row.realizedUnits === 1 ? "1 unidad entregada y cobrada" : `${row.realizedUnits} unidades entregadas y cobradas`}`
-                        : "Todavía no entra en la utilidad."
-                  }
-                />
-                <HomeProductFigure
-                  label="Devuelto"
-                  value={formatCop(row.returnedAmount)}
-                  detail={
-                    row.returnFreight > 0
-                      ? `Total guardado. Flete de devolución ${formatCop(row.returnFreight)} que resta de la utilidad.`
-                      : "Total guardado. No entra a la utilidad."
-                  }
-                />
-              </li>
+              <DashboardProductRow
+                key={row.sku}
+                row={row}
+                storeInPeriod={storeInPeriod}
+                storeOrders={storeOrders}
+                priceGuides={priceGuides}
+                costGuides={costGuides}
+                canManageOrderMoney={canManageOrderMoney}
+              />
             ))}
           </ul>
         </div>
