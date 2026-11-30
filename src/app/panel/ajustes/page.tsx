@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PanelPushEnable } from "@/components/panel/panel-push-enable";
 import { StoreIdentityForm } from "@/components/panel/store-identity-form";
 import { getHealthSnapshot } from "@/server/health";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
@@ -70,6 +71,16 @@ export default async function SettingsPage() {
       label: "CRON_SECRET (retoma bot)",
       hint: "Variable en Railway. Cron cada 10–15 min: GET {SITE}/api/cron/whatsapp-bot con Authorization: Bearer $CRON_SECRET (o META_WA_VERIFY_TOKEN).",
     },
+    {
+      key: "pushVapid",
+      label: "VAPID (Web Push)",
+      hint: "NEXT_PUBLIC_VAPID_PUBLIC_KEY + VAPID_PRIVATE_KEY. Generar: npx web-push generate-vapid-keys.",
+    },
+    {
+      key: "pushSubscriptions",
+      label: "panel_push_subscriptions (027)",
+      hint: "Migración supabase/migrations/027_panel_push_subscriptions.sql. Sin ella no se guardan dispositivos.",
+    },
   ];
 
   return (
@@ -109,6 +120,18 @@ export default async function SettingsPage() {
 
       <StoreIdentityForm identity={identity} canEdit={hasPermission(access, "store_settings")} />
 
+      <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="avisos-push">
+        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Dispositivo</p>
+        <h2 id="avisos-push" className="mt-0.5 text-sm font-semibold">Avisos push</h2>
+        <p className="mt-1 text-sm text-muted">
+          Recibe WhatsApp entrante, pedidos nuevos e incidencias aunque el panel esté cerrado. Solo el equipo con sesión
+          en el panel; cada persona activa su propio dispositivo.
+        </p>
+        <div className="mt-3">
+          <PanelPushEnable />
+        </div>
+      </section>
+
       <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="alcance">
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Permisos</p>
         <h2 id="alcance" className="mt-0.5 text-sm font-semibold">Qué puede esta sesión</h2>
@@ -147,11 +170,13 @@ export default async function SettingsPage() {
 
       {!health.checks.whatsappBotFaq ||
       !health.checks.quickReplies ||
-      !health.checks.cronSecret ? (
+      !health.checks.cronSecret ||
+      !health.checks.pushVapid ||
+      !health.checks.pushSubscriptions ? (
         <section className="elevate-1 mt-4 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="ops-pendiente">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Ops</p>
           <h2 id="ops-pendiente" className="mt-0.5 text-sm font-semibold">
-            Cerrar bot e Inbox
+            Cerrar bot, Inbox y push
           </h2>
           <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-sm text-muted">
             {!health.checks.whatsappBotFaq ? (
@@ -179,6 +204,19 @@ export default async function SettingsPage() {
                 manual en WhatsApp.
               </li>
             )}
+            {!health.checks.pushSubscriptions ? (
+              <li>
+                Supabase SQL Editor → ejecuta{" "}
+                <span className="font-semibold text-ink">027_panel_push_subscriptions.sql</span>.
+              </li>
+            ) : null}
+            {!health.checks.pushVapid ? (
+              <li>
+                Railway → <span className="font-semibold text-ink">NEXT_PUBLIC_VAPID_PUBLIC_KEY</span>,{" "}
+                <span className="font-semibold text-ink">VAPID_PRIVATE_KEY</span> (
+                <span className="font-semibold text-ink">npx web-push generate-vapid-keys</span>).
+              </li>
+            ) : null}
           </ol>
           <nav aria-label="Atajos" className="mt-3 flex flex-wrap gap-2">
             <Link href="/panel/whatsapp" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">

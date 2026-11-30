@@ -13,6 +13,7 @@ import {
 } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Icon, type IconName } from "@/components/icons";
+import { PanelPushEnable } from "@/components/panel/panel-push-enable";
 import { cx } from "@/lib/cx";
 import { useRouteFocus } from "@/lib/use-route-focus";
 import { signOut } from "@/server/auth";
@@ -310,6 +311,7 @@ export function PanelShell({
               </nav>
               <nav aria-label="Herramientas" className="flex shrink-0 flex-wrap items-center gap-1">
                 <span className="sr-only">Herramientas</span>
+                <PanelPushEnable compact />
                 <form action={signOut} className="contents">
                   <button
                     type="submit"

@@ -209,6 +209,16 @@ export async function processWhatsAppWebhook(payload: WebhookPayload): Promise<{
           customerName: contactName,
           preview: extracted.body,
         }).catch(() => undefined);
+        void import("@/server/push/send")
+          .then(({ notifyWhatsAppInboundPush }) =>
+            notifyWhatsAppInboundPush({
+              tenantId,
+              phone: fromPhone,
+              contactName,
+              preview: extracted.body,
+            }),
+          )
+          .catch(() => undefined);
         // Bot AG-11: auto-respuesta sin bloquear el ACK a Meta.
         void (async () => {
           try {

@@ -7,6 +7,8 @@ import { probeTenantFaqTable } from "@/server/tenant-faq";
 import { probeTenantQuickRepliesTable } from "@/server/tenant-quick-replies";
 import { probeWhatsAppTables } from "@/server/whatsapp/connection";
 import { metaWaConfigured } from "@/server/whatsapp/env";
+import { pushVapidConfigured } from "@/server/push/env";
+import { probePushSubscriptionsTable } from "@/server/push/subscriptions";
 import { probeInboxTables } from "@/server/whatsapp-inbox";
 
 export type HealthChecks = {
@@ -33,6 +35,10 @@ export type HealthChecks = {
   whatsappMetaEnv: boolean;
   /** CRON_SECRET o META_WA_VERIFY_TOKEN para /api/cron/whatsapp-bot. */
   cronSecret: boolean;
+  /** VAPID keys para Web Push del panel. */
+  pushVapid: boolean;
+  /** Tabla panel_push_subscriptions (027). */
+  pushSubscriptions: boolean;
   /** Clave presente; el probe vivo va en openaiConnected. No bloquea ok. */
   openaiKey: boolean;
 };
@@ -68,6 +74,8 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
     cronSecret: Boolean(
       process.env.CRON_SECRET?.trim() || process.env.META_WA_VERIFY_TOKEN?.trim(),
     ),
+    pushVapid: pushVapidConfigured(),
+    pushSubscriptions: false,
     openaiKey: openAIKeyConfigured(),
   };
 
@@ -87,6 +95,7 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
       whatsappInbox,
       whatsappBotFaq,
       quickReplies,
+      pushSubscriptions,
     ] = await Promise.all([
       probeProductQuestionsTable(),
       probeFollowupsTable(),
@@ -95,6 +104,7 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
       probeInboxTables(),
       probeTenantFaqTable(),
       probeTenantQuickRepliesTable(),
+      probePushSubscriptionsTable(),
     ]);
     checks.productQuestions = productQuestions;
     checks.followupTasks = followupTasks;
@@ -103,6 +113,7 @@ export async function getHealthSnapshot(): Promise<HealthSnapshot> {
     checks.whatsappInbox = whatsappInbox;
     checks.whatsappBotFaq = whatsappBotFaq;
     checks.quickReplies = quickReplies;
+    checks.pushSubscriptions = pushSubscriptions;
   }
 
   const openaiProbe = await probeOpenAI();

@@ -220,6 +220,22 @@ export async function placeOrder(
   }
 
   await writeOrders([order, ...orders]);
+
+  void import("@/server/tenant")
+    .then(async ({ getPilotTenantId }) => {
+      const { notifyNewOrderPush } = await import("@/server/push/send");
+      const { formatCop } = await import("@/lib/format");
+      const tenantId = await getPilotTenantId();
+      await notifyNewOrderPush({
+        tenantId,
+        orderNumber: order.number,
+        customerName: order.customerName,
+        totalLabel: formatCop(order.total),
+        orderId: order.id,
+      });
+    })
+    .catch(() => undefined);
+
   return { error: null, order, repeated: false };
 }
 
@@ -284,6 +300,21 @@ export async function updateOrder(id: string, action: OrderAction, actorName: st
   if (order.status !== current.status) {
     void import("@/server/customer-mail")
       .then(({ notifyCustomerOrderStatus }) => notifyCustomerOrderStatus(order, current.status))
+      .catch(() => undefined);
+  }
+
+  if (action === "incidencia" && order.status === "incidencia") {
+    void import("@/server/tenant")
+      .then(async ({ getPilotTenantId }) => {
+        const { notifyOrderIncidenciaPush } = await import("@/server/push/send");
+        const tenantId = await getPilotTenantId();
+        await notifyOrderIncidenciaPush({
+          tenantId,
+          orderNumber: order.number,
+          customerName: order.customerName,
+          orderId: order.id,
+        });
+      })
       .catch(() => undefined);
   }
 

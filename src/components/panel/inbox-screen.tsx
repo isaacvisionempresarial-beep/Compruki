@@ -24,6 +24,7 @@ import {
   playInboxArrivalChime,
   setInboxArrivalChimeMuted,
 } from "@/lib/inbox-arrival-chime";
+import { subscribePanelPush } from "@/lib/panel-push";
 import {
   fillInboxQuickReply,
   inboxMediaLabel,
@@ -1519,10 +1520,15 @@ export function InboxScreen({
             <button
               type="button"
               className={btn}
-              title="Avisos del sistema cuando llegue un mensaje y esta pestaña esté oculta"
+              title="Activar avisos push (WhatsApp, pedidos, incidencias) aunque el panel esté cerrado"
               onClick={() => {
-                void Notification.requestPermission().then((result) => {
-                  setNotifyOffer(result === "default");
+                void subscribePanelPush().then((result) => {
+                  setNotifyOffer(
+                    typeof Notification !== "undefined" && Notification.permission === "default",
+                  );
+                  if (!result.ok && typeof Notification !== "undefined") {
+                    setNotifyOffer(Notification.permission === "default");
+                  }
                 });
               }}
             >
