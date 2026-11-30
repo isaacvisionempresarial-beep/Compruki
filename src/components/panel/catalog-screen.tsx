@@ -147,122 +147,105 @@ export function CatalogScreen({
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
-      <div className="min-w-0">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda</p>
-        <h1 className="mt-0.5 text-[24px] leading-7 font-extrabold tracking-tight">Catálogo</h1>
-        <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
-          Catálogo interno. Precio y margen de la ficha. No son el total de un pedido ni dinero cobrado. Desactivar no cambia el precio ni la publicación. Dropi no está conectado.
-        </p>
-      </div>
-      {!canManageCommerce ? (
-        <p className="mt-2 text-sm text-muted">Solo el propietario crea productos. No cobra.</p>
-      ) : null}
-      <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        {canManageCommerce ? (
-          <Link
-            href="/panel/catalogo/nuevo"
-           
-            className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle"
-          >
-            Nuevo producto
-          </Link>
-        ) : null}
-        <button
-          type="button"
-          disabled
-          title="Disponible cuando Dropi esté autorizado. No cobra."
-          className="inline-flex h-9 cursor-not-allowed items-center justify-center rounded-[10px] bg-subtle px-3 text-sm font-semibold text-muted"
-        >
-          Importar desde Dropi
-          <span className="sr-only">, pendiente de autorización</span>
-        </button>
-      </nav>
-
-      <section className="mt-5" aria-labelledby="fichas-titulo">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Inventario</p>
-        <h2 id="fichas-titulo" className="mt-0.5 text-base font-bold">Fichas</h2>
-        <p className="mt-0.5 max-w-2xl text-xs leading-5 text-muted">
-          {canManageCommerce
-            ? "Cada ficha guarda precio, costo, publicación y fotos. Se edita en su página."
-            : "Textos, fotos y disponibilidad se editan en su página. Precio, publicación y alta los guarda el propietario."}{" "}
-          Lo publicado se ve en la tienda. Copiar el enlace no cambia el precio ni crea una campaña. Lo vendido está en Rentabilidad.
-        </p>
-        <nav aria-label="Vista" className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-          <Link href="/panel/rentabilidad" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">
-            Ver rentabilidad
-          </Link>
-        </nav>
-        <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-3">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Lista</p>
-          <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Filtrar productos">
-            {filters.map((item) => {
-              const count = searched.filter((product) =>
-                matches(product, item.id, rowDrift.has(product.sku), openQuestionCounts[product.sku] ?? 0),
-              ).length;
-              const selectedFilter = filter === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={selectedFilter}
-                  className={cx(
-                    "min-h-9 rounded-[10px] px-2.5 text-sm font-semibold",
-                    selectedFilter ? "bg-primary text-on-dark" : "border border-line bg-canvas text-muted",
-                  )}
-                  onClick={() => setFilter(item.id)}
-                >
-                  {item.label}
-                  <span className="ml-1 tabular-nums">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        {rowDrift.size > 0 ? (
-          <p className="mt-3 text-xs leading-5 text-warning">
-            Si la ficha de hoy no es el precio o el costo guardado, va en esa fila. Pendiente o cancelado no entra al margen ni a la utilidad. En incidencia no suma como venta confirmada. Devuelto, el total no entra a la utilidad. Abrir el pedido no reescribe el total ni cobra.
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda</p>
+          <h1 className="mt-0.5 text-[22px] leading-7 font-extrabold tracking-tight">Catálogo</h1>
+          <p className="mt-0.5 text-xs text-muted">
+            {products.length === 1 ? "1 ficha" : `${products.length} fichas`}
+            {" · "}precio y margen de cada producto
+            {!canManageCommerce ? " · alta solo propietario" : null}
           </p>
-        ) : null}
-        <CatalogDriftSheet text={driftText} />
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {canManageCommerce ? (
+            <Link
+              href="/panel/catalogo/nuevo"
+              className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle"
+            >
+              Nuevo producto
+            </Link>
+          ) : null}
+          <Link
+            href="/panel/rentabilidad"
+            className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle"
+          >
+            Rentabilidad
+          </Link>
+          <button
+            type="button"
+            disabled
+            title="Cuando Dropi esté autorizado"
+            className="inline-flex h-9 cursor-not-allowed items-center justify-center rounded-[10px] bg-subtle px-3 text-sm font-semibold text-muted"
+          >
+            Importar Dropi
+          </button>
+        </div>
+      </div>
 
-          {visible.length === 0 ? (
-            <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-              <p className="mt-0.5 text-sm leading-5 text-muted">
-                {catalogEmptyMessage(products.length, searched.length, filter, query, canManageCommerce)}
-              </p>
-              {products.length === 0 && canManageCommerce ? (
-                <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-                  <Link
-                    href="/panel/catalogo/nuevo"
-                   
-                    className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-                  >
-                    Nuevo producto
-                  </Link>
-                </nav>
-              ) : null}
-            </div>
-          ) : (
-            <ul className="elevate-1 mt-3 divide-y divide-line overflow-hidden rounded-[14px] border border-line bg-card">
-              {visible.map((product) => (
-                <CatalogProductRow
-                  key={product.id}
-                  product={product}
-                  hasOrders={skusInOrders.has(product.sku)}
-                  hold={holds.get(product.sku) ?? null}
-                  drift={rowDrift.get(product.sku) ?? null}
-                  openQuestionCount={openQuestionCounts[product.sku] ?? 0}
-                  canManageCommerce={canManageCommerce}
-                />
-              ))}
-            </ul>
-          )}
-      </section>
+      <div className="elevate-1 mt-3 rounded-[12px] border border-line bg-card px-3 py-2.5">
+        <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Filtrar productos">
+          {filters.map((item) => {
+            const count = searched.filter((product) =>
+              matches(product, item.id, rowDrift.has(product.sku), openQuestionCounts[product.sku] ?? 0),
+            ).length;
+            const selectedFilter = filter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="radio"
+                aria-checked={selectedFilter}
+                className={cx(
+                  "min-h-8 rounded-[8px] px-2.5 text-[12px] font-semibold",
+                  selectedFilter ? "bg-primary text-on-dark" : "border border-line bg-canvas text-muted",
+                )}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+                <span className="ml-1 tabular-nums">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {rowDrift.size > 0 ? (
+        <p className="mt-2 text-[11px] leading-4 text-warning">
+          Hay fichas con precio o costo distinto al de algunos pedidos.
+        </p>
+      ) : null}
+      <CatalogDriftSheet text={driftText} />
+
+      {visible.length === 0 ? (
+        <div className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
+          <p className="text-sm text-muted">
+            {catalogEmptyMessage(products.length, searched.length, filter, query, canManageCommerce)}
+          </p>
+          {products.length === 0 && canManageCommerce ? (
+            <Link
+              href="/panel/catalogo/nuevo"
+              className="mt-2 inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
+            >
+              Nuevo producto
+            </Link>
+          ) : null}
+        </div>
+      ) : (
+        <ul className="elevate-1 mt-2 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-card">
+          {visible.map((product) => (
+            <CatalogProductRow
+              key={product.id}
+              product={product}
+              hasOrders={skusInOrders.has(product.sku)}
+              hold={holds.get(product.sku) ?? null}
+              drift={rowDrift.get(product.sku) ?? null}
+              openQuestionCount={openQuestionCounts[product.sku] ?? 0}
+              canManageCommerce={canManageCommerce}
+            />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -731,49 +714,33 @@ function CatalogDriftSheet({ text }: { text: string }) {
   }
 
   return (
-    <section className="mt-3" aria-labelledby="catalogo-fichas-distintas-titulo">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Copia</p>
-      <h2 id="catalogo-fichas-distintas-titulo" className="mt-0.5 text-base font-bold">
-        Fichas para copiar
-      </h2>
-      <p className="mt-0.5 text-xs leading-5 text-muted">
-        El catálogo completo, no el filtro de la pantalla. Van el precio, el costo, el envío y las comisiones de hoy junto a lo guardado, y el número del pedido. Si sigue pendiente o está cancelado, no entra al margen ni a la utilidad. En incidencia no suma como venta confirmada. Devuelto, el total guardado no entra a la utilidad. En la ficha, un botón anota el costo en los que ya cuentan y otro en los que siguen fuera. Si aparece un margen, es el que quedaría en los que ya cuentan. Copiar esta lista no lo guarda ni cambia el total.
-      </p>
-      <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2">
-        <label className="text-sm font-semibold" htmlFor="catalogo-fichas-distintas">
-          Texto de las fichas
-          <textarea
-            id="catalogo-fichas-distintas"
-           
-            readOnly
-            rows={8}
-            value={text}
-            className="mt-1 min-h-32 w-full rounded-[10px] border border-line bg-canvas px-3 py-2 text-sm leading-5 font-normal text-ink focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none"
-          />
-        </label>
-        <nav aria-label="Consulta" className="mt-2 flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
-          <button
-            type="button"
-           
-            className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-            onClick={copy}
-          >
-            {copied === "ok" ? "Fichas copiadas" : "Copiar fichas"}
-          </button>
-        </nav>
-        {copied === "ok" ? (
-          <p role="status" className="mt-2 text-sm text-accent-strong">
-            Listo para pegarlo a mano. No reescribe los pedidos. El total guardado no cambia.
-          </p>
-        ) : null}
-        {copied === "fail" ? (
-          <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-            No se pudo copiar. El texto queda seleccionado. No cobra. El total guardado no cambia.
-          </p>
-        ) : null}
-      </div>
-    </section>
+    <details className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
+      <summary id="catalogo-fichas-distintas-titulo" className="cursor-pointer text-[11px] font-semibold text-ink">
+        Copiar fichas con otra cifra
+      </summary>
+      <label className="mt-2 block text-[11px] font-semibold" htmlFor="catalogo-fichas-distintas">
+        Texto
+        <textarea
+          id="catalogo-fichas-distintas"
+          readOnly
+          rows={5}
+          value={text}
+          className="mt-1 min-h-24 w-full rounded-[8px] border border-line bg-canvas px-2.5 py-1.5 text-[12px] leading-5 font-normal text-ink focus:border-accent focus:outline-none"
+        />
+      </label>
+      <button
+        type="button"
+        className="mt-2 inline-flex h-8 items-center justify-center rounded-[8px] border border-line bg-canvas px-2.5 text-[12px] font-semibold text-ink hover:bg-subtle"
+        onClick={copy}
+      >
+        {copied === "ok" ? "Copiado" : "Copiar"}
+      </button>
+      {copied === "fail" ? (
+        <p role="alert" className="mt-1 text-[11px] font-semibold text-danger">
+          No se pudo copiar.
+        </p>
+      ) : null}
+    </details>
   );
 }
 
