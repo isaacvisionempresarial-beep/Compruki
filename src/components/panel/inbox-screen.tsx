@@ -180,6 +180,15 @@ const btnDark =
 const btnIconDark =
   "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-ink text-[12px] font-bold text-canvas disabled:opacity-50";
 
+/** Quién envió un mensaje saliente (bot AG-11 vs asesor humano). */
+function outboundAuthor(createdBy: string): { kind: "bot" | "human" | "team"; label: string } {
+  const raw = createdBy.trim();
+  if (!raw) return { kind: "team", label: "Equipo" };
+  if (/^bot\b/i.test(raw) || raw === "Bot Compruki") return { kind: "bot", label: "Bot" };
+  const short = raw.includes("@") ? raw.split("@")[0]! : raw.split(/\s+/).filter(Boolean)[0]!;
+  return { kind: "human", label: (short || raw).slice(0, 20) };
+}
+
 export function InboxScreen({
   tableReady,
   initialConversations,
@@ -2456,6 +2465,8 @@ export function InboxScreen({
                 ) : (
                   threadMessages.map((msg) => {
                     const failed = msg.direction === "outbound" && msg.deliveryStatus === "failed";
+                    const author =
+                      msg.direction === "outbound" ? outboundAuthor(msg.createdBy) : null;
                     const mark = deliveryMark(
                       msg.deliveryStatus,
                       msg.direction === "outbound",
@@ -2471,17 +2482,44 @@ export function InboxScreen({
                           msg.direction === "outbound"
                             ? failed
                               ? "bg-[#7f1d1d] text-on-dark"
-                              : "bg-primary text-on-dark"
+                              : author?.kind === "bot"
+                                ? "bg-ink text-canvas"
+                                : "bg-primary text-on-dark"
                             : "bg-card text-ink shadow-[0_0_0_1px_var(--color-line)]",
                         )}
                         title={copied ? "Copiado" : "Clic para copiar"}
                         onClick={() => void copyMessageBody(msg.id, msg.body)}
                       >
+                        {author ? (
+                          <p
+                            className={cx(
+                              "mb-0.5 text-[9px] font-bold tracking-wide uppercase",
+                              failed ? "text-on-dark/70" : "text-canvas/70",
+                            )}
+                            title={
+                              author.kind === "bot"
+                                ? "Respuesta automática del bot"
+                                : author.kind === "human"
+                                  ? `Enviado por ${msg.createdBy.trim()}`
+                                  : "Enviado desde el panel"
+                            }
+                          >
+                            {author.kind === "bot"
+                              ? "Bot"
+                              : author.kind === "human"
+                                ? `Humano · ${author.label}`
+                                : "Equipo"}
+                          </p>
+                        ) : null}
                         {mediaLabel ? (
                           <p
                             className={cx(
                               "mb-0.5 text-[10px] font-bold tracking-wide uppercase",
-                              msg.direction === "outbound" ? "text-on-dark/70" : "text-muted",
+                              msg.direction === "outbound"
+                                ? author?.kind === "bot"
+                                  ? "text-canvas/65"
+                                  : "text-on-dark/70"
+                                : "text-muted",
                             )}
                           >
                             {mediaLabel}
@@ -2561,7 +2599,9 @@ export function InboxScreen({
                           className={cx(
                             "mt-0.5 flex items-center gap-1 text-[9px]",
                             msg.direction === "outbound"
-                              ? "justify-end text-on-dark/65"
+                              ? author?.kind === "bot"
+                                ? "justify-end text-canvas/60"
+                                : "justify-end text-on-dark/65"
                               : "text-muted",
                           )}
                         >
