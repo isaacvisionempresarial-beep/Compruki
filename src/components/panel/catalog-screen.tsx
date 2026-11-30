@@ -195,7 +195,7 @@ export function CatalogScreen({
           </Link>
         </nav>
         <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-3">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Lista</p>
+          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Lista</p>
           <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Filtrar productos">
             {filters.map((item) => {
               const count = searched.filter((product) =>
@@ -1145,7 +1145,7 @@ export function ProductEditor({
             >
               Volver al catálogo
             </Link>
-          </nav>
+          </nav>
         </div>
       </div>
 
@@ -1440,149 +1440,147 @@ export function ProductEditor({
             </div>
 
           <div className="contents">
-            <div className="elevate-1 rounded-[14px] border border-line bg-card p-3">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Identidad</p>
-              <p className="mt-0.5 text-sm font-semibold">Nombre y referencia</p>
-              <div className="mt-3 grid gap-3 lg:grid-cols-2">
-            <div className="lg:col-span-2">
-            <Field label="Nombre" htmlFor="title" hint="Lo ve el comprador en la ficha. No es el precio ni la publicación.">
-              <input
-                id="title"
-                title="Escribirlo no es el precio ni la publicación."
-                name="title"
-                required
-                value={title}
-                maxLength={120}
-                className={inputClass}
-                onChange={(event) => setTitle(event.target.value)}
-              />
-            </Field>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-2">
-              <Field label="SKU interno" htmlFor="sku" hint={canManageCommerce ? undefined : "Lo cambia el propietario."}>
-                <input
-                  id="sku"
-                  title="Escribirlo no es el precio ni la publicación."
-                  name="sku"
-                  required
-                  readOnly={!canManageCommerce}
-                  value={sku}
-                  autoCapitalize="characters"
-                  className={canManageCommerce ? inputClass : `${inputClass} bg-subtle`}
-                  onChange={(event) => setSku(event.target.value)}
-                />
-              </Field>
-              <Field label="Referencia del proveedor" htmlFor="externalRef" hint="Opcional. Dropi no está conectado. No es el precio ni la publicación.">
-                <input
-                  id="externalRef"
-                  title="Escribirlo no es el precio ni la publicación."
-                  name="externalRef"
-                  value={externalRef}
-                  className={inputClass}
-                  onChange={(event) => setExternalRef(event.target.value)}
-                />
-              </Field>
-            </div>
-            <div className="lg:col-span-2">
-            <Field label="Categoría" htmlFor="category" hint="Opcional. Agrupa el producto en la tienda. No viene de Dropi. No es el precio ni la publicación.">
-              <input
-                id="category"
-                title="Escribirlo no es el precio ni la publicación."
-                name="category"
-                value={category}
-                maxLength={40}
-                className={inputClass}
-                onChange={(event) => setCategory(event.target.value)}
-              />
-            </Field>
-            </div>
+            <div className="elevate-1 rounded-[12px] border border-line bg-card px-2.5 py-2">
+              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
+                Identidad · nombre y referencia
+              </p>
+              <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="sm:col-span-2 lg:col-span-2">
+                  <Field label="Nombre" htmlFor="title" hint="Visible en la ficha.">
+                    <input
+                      id="title"
+                      title="Escribirlo no es el precio ni la publicación."
+                      name="title"
+                      required
+                      value={title}
+                      maxLength={120}
+                      className={inputClass}
+                      onChange={(event) => setTitle(event.target.value)}
+                    />
+                  </Field>
+                </div>
+                <Field label="SKU interno" htmlFor="sku" hint={canManageCommerce ? undefined : "Lo cambia el propietario."}>
+                  <input
+                    id="sku"
+                    title="Escribirlo no es el precio ni la publicación."
+                    name="sku"
+                    required
+                    readOnly={!canManageCommerce}
+                    value={sku}
+                    autoCapitalize="characters"
+                    className={canManageCommerce ? inputClass : `${inputClass} bg-subtle`}
+                    onChange={(event) => setSku(event.target.value)}
+                  />
+                </Field>
+                <Field label="Ref. proveedor" htmlFor="externalRef" hint="Opcional. Dropi pendiente.">
+                  <input
+                    id="externalRef"
+                    title="Escribirlo no es el precio ni la publicación."
+                    name="externalRef"
+                    value={externalRef}
+                    className={inputClass}
+                    onChange={(event) => setExternalRef(event.target.value)}
+                  />
+                </Field>
+                <div className="sm:col-span-2 lg:col-span-4">
+                  <Field label="Categoría" htmlFor="category" hint="Opcional. Agrupa en la tienda.">
+                    <input
+                      id="category"
+                      title="Escribirlo no es el precio ni la publicación."
+                      name="category"
+                      value={category}
+                      maxLength={40}
+                      className={inputClass}
+                      onChange={(event) => setCategory(event.target.value)}
+                    />
+                  </Field>
+                </div>
               </div>
             </div>
 
-            <div className="elevate-1 rounded-[14px] border border-line bg-card p-3">
+            <div className="elevate-1 rounded-[12px] border border-line bg-card px-2.5 py-2">
               <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Texto</p>
-              <div className="mt-3 grid gap-3 xl:grid-cols-2">
-              <Field label="Descripción" htmlFor="description" hint="La ve el comprador en la ficha. No es el precio ni la publicación.">
-                <textarea
-                  id="description"
-                  title="Escribirla no es el precio ni la publicación."
-                  name="description"
-                  rows={6}
-                  value={description}
-                  maxLength={2000}
-                  className={`${inputClass} h-auto py-2`}
-                  onChange={(event) => setDescription(event.target.value)}
-                />
-              </Field>
-              <Field
-                label="Características y beneficios"
-                htmlFor="highlights"
-                hint="Opcional. Una idea por línea. El comprador las ve en la página del producto. No vienen de Dropi. No es el precio ni la publicación."
-              >
-                <textarea
-                  id="highlights"
-                  title="Escribirlas no es el precio ni la publicación."
-                  name="highlights"
-                  rows={6}
-                  value={highlights}
-                  maxLength={2000}
-                  className={`${inputClass} h-auto py-2`}
-                  onChange={(event) => setHighlights(event.target.value)}
-                />
-              </Field>
+              <div className="mt-1.5 grid gap-1.5 xl:grid-cols-2">
+                <Field label="Descripción" htmlFor="description" hint="Visible en la ficha.">
+                  <textarea
+                    id="description"
+                    title="Escribirla no es el precio ni la publicación."
+                    name="description"
+                    rows={3}
+                    value={description}
+                    maxLength={2000}
+                    className={`${inputClass} h-auto min-h-[4.5rem] py-1.5`}
+                    onChange={(event) => setDescription(event.target.value)}
+                  />
+                </Field>
+                <Field
+                  label="Características y beneficios"
+                  htmlFor="highlights"
+                  hint="Opcional. Una idea por línea."
+                >
+                  <textarea
+                    id="highlights"
+                    title="Escribirlas no es el precio ni la publicación."
+                    name="highlights"
+                    rows={3}
+                    value={highlights}
+                    maxLength={2000}
+                    className={`${inputClass} h-auto min-h-[4.5rem] py-1.5`}
+                    onChange={(event) => setHighlights(event.target.value)}
+                  />
+                </Field>
               </div>
-              <div className="mt-3">
-            <Field
-              label="Respuestas para el comprador"
-              htmlFor="answers"
-              hint="Opcional. Escribe solo lo que se puede afirmar: medidas, material, qué incluye y qué no. El comprador lo ve en la ficha y la pregunta automática lo usa. Si no alcanza, el comprador puede enviarla a Pendientes humanos para que anotes aquí. No escribas el costo ni las comisiones. No es el precio ni la publicación."
-            >
-              <textarea
-                id="answers"
-                title="Escribirlas no es el precio ni la publicación."
-                name="answers"
-                rows={3}
-                value={answers}
-                maxLength={2000}
-                className={`${inputClass} h-auto py-2`}
-                onChange={(event) => setAnswers(event.target.value)}
-              />
-            </Field>
-            <AnswersBuyerPreview answers={answers} />
+              <div className="mt-1.5">
+                <Field
+                  label="Respuestas para el comprador (bot + ficha)"
+                  htmlFor="answers"
+                  hint="P: pregunta / R: respuesta. Sin costo ni comisiones. Alimenta el bot WA."
+                >
+                  <textarea
+                    id="answers"
+                    title="Escribirlas no es el precio ni la publicación."
+                    name="answers"
+                    rows={4}
+                    value={answers}
+                    maxLength={2000}
+                    className={`${inputClass} h-auto min-h-[5rem] py-1.5`}
+                    onChange={(event) => setAnswers(event.target.value)}
+                  />
+                </Field>
+                <AnswersBuyerPreview answers={answers} />
               </div>
             </div>
 
-            <div className="elevate-1 rounded-[14px] border border-line bg-card p-3">
-              <p className="mb-3 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Elección</p>
-              <Field
-                label="Tallas o tamaños"
-                htmlFor="variants"
-                hint="Opcional. Una por línea, hasta 12. Por ejemplo S, M, 38 o 50 cm. Si escribes alguna, elige el criterio: el comprador tiene que escoger una antes de pedir. La talla o el tamaño no cambian el precio ni la publicación."
-              >
-                <textarea
-                  id="variants"
-                  title="Escribirlas no cambia el precio ni la publicación."
-                  name="variants"
-                  rows={3}
-                  value={variantsText}
-                  className={`${inputClass} h-auto py-2`}
-                  onChange={(event) => setVariantsText(event.target.value)}
-                />
-              </Field>
+            <div className="elevate-1 rounded-[12px] border border-line bg-card px-2.5 py-2">
+              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Elección</p>
+              <div className="mt-1.5">
+                <Field
+                  label="Tallas o tamaños"
+                  htmlFor="variants"
+                  hint="Opcional. Una por línea (máx. 12). No cambia el precio."
+                >
+                  <textarea
+                    id="variants"
+                    title="Escribirlas no cambia el precio ni la publicación."
+                    name="variants"
+                    rows={2}
+                    value={variantsText}
+                    className={`${inputClass} h-auto min-h-[2.75rem] py-1.5`}
+                    onChange={(event) => setVariantsText(event.target.value)}
+                  />
+                </Field>
+              </div>
               {variantsText.trim() ? (
-                <fieldset className="mt-3">
-                  <legend>
-                    <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Criterio</span>
-                    <span className="mt-0.5 block text-sm font-semibold text-ink">Qué va a elegir el comprador</span>
-                  </legend>
-                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                    <label className="flex items-center gap-3 rounded-[10px] border border-line bg-card px-3 py-2 text-sm">
+                <fieldset className="mt-1.5">
+                  <legend className="text-[11px] font-semibold text-ink">Criterio del comprador</legend>
+                  <div className="mt-1 grid gap-1 sm:grid-cols-2">
+                    <label className="flex items-center gap-2 rounded-[6px] border border-line bg-card px-2 py-1.5 text-[11px]">
                       <input type="radio" name="sizeKind" value="talla" title="Elegirlas no es el precio ni la publicación." checked={sizeKind === "talla"} onChange={() => setSizeKind("talla")} />
-                      Tallas, como S, M o 38
+                      Tallas (S, M, 38…)
                     </label>
-                    <label className="flex items-center gap-3 rounded-[10px] border border-line bg-card px-3 py-2 text-sm">
+                    <label className="flex items-center gap-2 rounded-[6px] border border-line bg-card px-2 py-1.5 text-[11px]">
                       <input type="radio" name="sizeKind" value="tamano" title="Elegirlos no es el precio ni la publicación." checked={sizeKind === "tamano"} onChange={() => setSizeKind("tamano")} />
-                      Tamaños, como 50 cm o 1.5 m
+                      Tamaños (50 cm…)
                     </label>
                   </div>
                 </fieldset>
@@ -1690,20 +1688,17 @@ function AnswersBuyerPreview({ answers }: { answers: string }) {
   if (!display.prose && display.pairs.length === 0) return null;
 
   return (
-    <div className="mt-3 rounded-[10px] border border-line bg-canvas px-3 py-2">
+    <div className="mt-1.5 rounded-[8px] border border-line bg-canvas px-2 py-1.5">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista comprador</p>
-      <p className="mt-0.5 text-xs leading-5 text-muted">
-        Así se ve en la ficha pública. Los pares P:/R: salen como pregunta y respuesta.
-      </p>
       {display.prose ? (
-        <p className="mt-2 text-xs leading-5 whitespace-pre-line text-ink">{display.prose}</p>
+        <p className="mt-1 text-[11px] leading-snug whitespace-pre-line text-ink">{display.prose}</p>
       ) : null}
       {display.pairs.length > 0 ? (
-        <ul className="mt-2 divide-y divide-line overflow-hidden rounded-[10px] border border-line bg-card">
+        <ul className="mt-1 divide-y divide-line overflow-hidden rounded-[6px] border border-line bg-card">
           {display.pairs.map((pair) => (
-            <li key={`${pair.question}-${pair.answer}`} className="px-3 py-2">
-              <p className="text-sm font-bold text-ink">{pair.question}</p>
-              <p className="mt-0.5 text-sm leading-5 text-muted">{pair.answer}</p>
+            <li key={`${pair.question}-${pair.answer}`} className="px-2 py-1">
+              <p className="text-[11px] font-bold text-ink">{pair.question}</p>
+              <p className="text-[11px] leading-snug text-muted">{pair.answer}</p>
             </li>
           ))}
         </ul>
@@ -1724,12 +1719,12 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold">
+    <div className="min-w-0">
+      <label htmlFor={htmlFor} className="mb-0.5 block text-[11px] font-semibold text-ink">
         {label}
       </label>
       {children}
-      {hint ? <p className="mt-1 text-xs leading-5 text-muted">{hint}</p> : null}
+      {hint ? <p className="mt-0.5 text-[10px] leading-tight text-muted">{hint}</p> : null}
     </div>
   );
 }
@@ -1767,7 +1762,7 @@ function MoneyField({
 }
 
 const inputClass =
-  "h-10 w-full rounded-[10px] border border-line bg-canvas px-3 text-sm text-ink focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none";
+  "h-8 w-full rounded-[8px] border border-line bg-canvas px-2 text-[12px] text-ink focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none";
 
 export function ProductDangerZone({
   product,
