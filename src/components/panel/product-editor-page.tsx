@@ -44,7 +44,7 @@ export function ProductEditorPage({
             <Link href="/panel/catalogo" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">
               Volver al catálogo
             </Link>
-          </nav>
+          </nav>
         </section>
       </div>
     );
@@ -56,8 +56,7 @@ export function ProductEditorPage({
         <div className="elevate-1 mb-3 rounded-[14px] border border-line bg-card px-3 py-2">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Permiso</p>
           <p className="mt-0.5 text-sm text-muted">
-            Solo el propietario cambia precio, costo, envío, comisiones, publicación, SKU, alta y eliminación.
-            Puedes editar textos, fotos y disponibilidad. No es el precio ni la publicación. No cobra.
+            Solo el propietario cambia precio, publicación y SKU. Puedes editar textos, fotos y disponibilidad.
           </p>
         </div>
       ) : null}
@@ -75,7 +74,6 @@ export function ProductEditorPage({
         formAction={formAction}
         pending={pending}
         error={state.error}
-        relatedOrderCount={relatedOrderCount}
         storedLines={storedLines}
         costPreview={costPreview}
         canManageCommerce={canManageCommerce}

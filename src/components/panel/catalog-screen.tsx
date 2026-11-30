@@ -808,19 +808,18 @@ function SkuCostApply({
   const countedLabel = groups.counted.length === 1 ? "1 pedido que ya cuenta" : `${groups.counted.length} pedidos que ya cuentan`;
   const outsideLabel = groups.outside.length === 1 ? "1 pedido que sigue fuera" : `${groups.outside.length} pedidos que siguen fuera`;
   return (
-    <div className="mt-3 rounded-[10px] border border-line bg-card px-3 py-2">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pedidos</p>
-      <p className="mt-0.5 text-sm font-semibold">Costo de hoy en los pedidos</p>
-      <p className="mt-1 text-sm leading-5 text-muted">
+    <div className="mt-2 rounded-[8px] border border-line bg-canvas px-2.5 py-2">
+      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pedidos con otra cifra</p>
+      <p className="mt-0.5 text-[11px] text-muted">
         {canManageCommerce
-          ? "Cada botón copia un grupo. El de los que ya cuentan no toca a los que siguen fuera. No usa lo que está escrito y todavía no guardaste. El precio de cada pedido no cambia. El total guardado no cambia. No es dinero cobrado."
-          : "Solo el propietario copia estas cifras a los pedidos. El precio y el total guardado no cambian."}
+          ? "Copia el costo guardado a pedidos. No cambia el precio de cada pedido."
+          : "Solo el propietario puede copiar estas cifras a los pedidos."}
       </p>
-      {plan ? <p className="mt-1 text-sm leading-5 text-warning">{plan}</p> : null}
-      {outsideCopy ? <p className="mt-1 text-sm leading-5">{outsideCopy}</p> : null}
-      {costPreview ? <p className="mt-1 text-sm leading-5">{costPreview}</p> : null}
+      {plan ? <p className="mt-1 text-[11px] text-warning">{plan}</p> : null}
+      {outsideCopy ? <p className="mt-1 text-[11px]">{outsideCopy}</p> : null}
+      {costPreview ? <p className="mt-1 text-[11px]">{costPreview}</p> : null}
       {dirty ? (
-        <p className="mt-1 text-sm leading-5 text-warning">Guarda la ficha primero. Este botón usa lo ya guardado, no lo que está escrito.</p>
+        <p className="mt-1 text-[11px] text-warning">Guarda la ficha primero; usa lo ya guardado.</p>
       ) : null}
       {saved.costNumbers.length > 0 ? (
         <p className="mt-1 text-sm leading-5">
@@ -931,7 +930,6 @@ export function ProductEditor({
   formAction,
   pending,
   error,
-  relatedOrderCount = 0,
   storedLines = [],
   costPreview = "",
   canManageCommerce = false,
@@ -940,7 +938,6 @@ export function ProductEditor({
   formAction: (formData: FormData) => void;
   pending: boolean;
   error: string | null;
-  relatedOrderCount?: number;
   storedLines?: StoredSkuLine[];
   costPreview?: string;
   canManageCommerce?: boolean;
@@ -1086,598 +1083,393 @@ export function ProductEditor({
   const canSave = fieldsReady && !unchanged;
 
   function savedMediaNote(kind: "fotos" | "video", reduced: boolean) {
-    const ready =
-      kind === "fotos" && reduced
-        ? "Alguna foto pesaba demasiado y quedó reducida."
-        : kind === "fotos"
-          ? "Fotos listas."
-          : "Video listo.";
-    if (!published) {
-      return canManageCommerce
-        ? `${ready} Pulsa Guardar producto. Sigue oculto hasta que lo publiques. El precio no cambia.`
-        : `${ready} Pulsa Guardar producto. Sigue oculto: la publicación la cambia el propietario. El precio no cambia.`;
-    }
-    if (unavailable) {
-      return `${ready} Pulsa Guardar producto. Sigue publicado, pero no se puede pedir. El precio y la publicación no cambian.`;
-    }
-    return `${ready} Pulsa Guardar producto. El producto ya está publicado: estas fotos se verán en la tienda. El precio y la publicación no cambian.`;
-  }
-  function mediaPickNote(noun: "fotos" | "video") {
-    const lead = noun === "fotos" ? "Elegirlas no las publica solas." : "Elegirlo no lo publica solo.";
-    if (!published) {
-      return canManageCommerce
-        ? `${lead} El precio no cambia.`
-        : `${lead} El precio no cambia. La publicación la cambia el propietario.`;
-    }
-    return `${lead} No cambia el precio ni la publicación.`;
-  }
-  function mediaRemovalNote(noun: "foto" | "video") {
-    const lead = noun === "foto" ? "Quitar esta foto al guardar." : "Quitar el video al guardar.";
-    if (!published) {
-      return canManageCommerce
-        ? `${lead} El precio no cambia.`
-        : `${lead} El precio no cambia. La publicación la cambia el propietario.`;
-    }
-    return `${lead} No cambia el precio ni la publicación.`;
+    if (kind === "fotos" && reduced) return "Fotos listas (alguna se redujo). Guarda para aplicar.";
+    return kind === "fotos" ? "Fotos listas. Guarda para aplicar." : "Video listo. Guarda para aplicar.";
   }
   const photoCount = savedImages.length + pendingPreviews.length;
   const shownPhoto = photoCount === 0 ? 0 : ((photoIndex % photoCount) + photoCount) % photoCount;
 
   return (
     <div ref={panelRef} className="scroll-mt-16">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda</p>
-          <h1 id="ficha-titulo" className="mt-0.5 text-[24px] leading-7 font-extrabold tracking-tight">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda</p>
+            <ProductMarks product={{ published, available: !unavailable }} inline />
+          </div>
+          <h1 id="ficha-titulo" className="mt-0.5 text-[22px] leading-7 font-extrabold tracking-tight">
             {product ? product.title : "Nuevo producto"}
           </h1>
           <p className="mt-0.5 text-xs text-muted">
-            {product ? `SKU ${product.sku}. ` : "Nuevo. "}
-            Margen estimado de la ficha · no es dinero cobrado de pedidos
+            {product ? `SKU ${product.sku}` : "Alta de producto"}
+            {margin !== null ? (
+              <>
+                {" · "}
+                <span className={cx("font-semibold tabular-nums", margin < 0 ? "text-warning" : "text-accent-strong")}>
+                  margen {formatCop(margin)}
+                </span>
+              </>
+            ) : null}
           </p>
+          {product ? <CampaignLink product={product} compact /> : null}
         </div>
-        <div className="shrink-0">
-          <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-            <Link
-              href="/panel/catalogo"
-              className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle"
-            >
-              Volver al catálogo
-            </Link>
-          </nav>
-        </div>
+        <Link
+          href="/panel/catalogo"
+          className="inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle"
+        >
+          Volver al catálogo
+        </Link>
       </div>
 
-      <section className="elevate-1 mt-5 rounded-[14px] border border-line bg-card px-3 py-3" aria-labelledby="ficha-resumen">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</p>
-        <h2 id="ficha-resumen" className="mt-0.5 text-sm font-semibold">Resumen de la ficha</h2>
-        <dl className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <div>
-            <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Margen</dt>
-            <dd className={cx("mt-0.5 text-lg font-extrabold tabular-nums", margin !== null && margin < 0 ? "text-warning" : "text-accent-strong")}>
-              {margin === null ? "—" : formatCop(margin)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Precio</dt>
-            <dd className="mt-0.5 text-sm font-semibold tabular-nums">{price === null ? "—" : formatCop(price)}</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Costo</dt>
-            <dd className="mt-0.5 text-sm font-semibold tabular-nums">{cost === null ? "—" : formatCop(cost)}</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Envío</dt>
-            <dd className="mt-0.5 text-sm font-semibold tabular-nums">{shipping === null ? "—" : formatCop(shipping)}</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Comisiones</dt>
-            <dd className="mt-0.5 text-sm font-semibold tabular-nums">{commissions === null ? "—" : formatCop(commissions)}</dd>
-          </div>
-        </dl>
-        <p className="mt-2 text-xs leading-5 text-muted">Precio − costo − envío − comisiones. Es el margen de la ficha, no dinero cobrado.</p>
-        <dl className="mt-3 grid gap-3 border-t border-line pt-3 sm:grid-cols-2">
-          <div>
-            <dt className="text-sm font-semibold">{published ? "Publicado" : "Sin publicar"}</dt>
-            <dd className="mt-0.5 text-xs leading-5 text-muted">{published ? "Se ve si está disponible." : "Oculto en la tienda."}</dd>
-          </div>
-          <div>
-            <dt className="text-sm font-semibold">{unavailable ? "No disponible" : "Disponible"}</dt>
-            <dd className="mt-0.5 text-xs leading-5 text-muted">{unavailable ? "Se abre, pero no se pide." : "Se puede agregar al carrito."}</dd>
-          </div>
-        </dl>
-        <p className="mt-3 text-xs leading-5 text-muted">Dropi no está conectado. Las fotos se suben aquí.</p>
-      </section>
+      <form action={formAction} className="mt-3 space-y-2.5">
+        {product ? <input type="hidden" name="id" value={product.id} /> : null}
+        {product ? <input type="hidden" name="previousSku" value={product.sku} /> : null}
 
-      <form action={formAction} className="mt-3 space-y-3">
-          {product ? <input type="hidden" name="id" value={product.id} /> : null}
-          {product ? <input type="hidden" name="previousSku" value={product.sku} /> : null}
-          <div className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-3">
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Marcas</p>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-              <ProductMarks product={{ published, available: !unavailable }} />
-            </div>
-            {product ? <CampaignLink product={product} compact /> : null}
-          </div>
-            <div className="elevate-1 rounded-[14px] border border-line bg-card p-3">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Medios</p>
-              <p className="mt-0.5 text-sm font-semibold">Fotos y video</p>
-              <p className="mt-1 text-xs leading-5 text-muted">
-                Hasta {MAX_PRODUCT_IMAGES} fotos (1,5 MB) y 1 video MP4 (8 MB). Completas, sin recorte. Con derechos de
-                uso. No viene de Dropi.
-              </p>
-              {savedImages.length === 0 && pendingPreviews.length === 0 ? (
-                <div className="mt-2">
-                  <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-                  <p className="mt-0.5 text-sm leading-5 text-muted">
-                    {published && !unavailable
-                      ? "Todavía no hay fotos. Agrega una o varias para verlas aquí y en la tienda. El producto ya está publicado. Guardarlas no cambia el precio ni la publicación."
-                      : published
-                        ? "Todavía no hay fotos. Agrega una o varias para verlas aquí. En la tienda no se puede pedir mientras esté no disponible. Guardarlas no cambia el precio ni la publicación."
-                        : canManageCommerce
-                          ? "Todavía no hay fotos. Agrega una o varias para verlas aquí. Siguen ocultas hasta que publiques. El precio no cambia."
-                          : "Todavía no hay fotos. Agrega una o varias para verlas aquí. Siguen ocultas: la publicación la cambia el propietario. El precio no cambia."}
-                  </p>
-                </div>
-              ) : (
-                <div className="mt-3">
-                  <PhotoCarousel
-                    slides={[
-                      ...savedImages.map((asset) => ({
-                        key: asset.id,
-                        src: `/panel/imagen/${product?.sku}?m=${asset.id}`,
-                        alt: "",
-                      })),
-                      ...pendingPreviews.map((url) => ({
-                        key: url,
-                        src: url,
-                        alt: "Vista previa de una foto nueva",
-                      })),
-                    ]}
-                    label="Fotos del producto"
-                    photoTitle="Foto del producto"
-                    moveTitle="Pasarla no cambia el precio ni la publicación."
-                    brokenNote="El precio de la ficha no cambia."
-                    frameClassName="h-[min(28rem,56vh)] w-full max-w-xl"
-                    singleClassName="max-h-[28rem] w-full object-contain"
-                    roundedClassName="rounded-[10px]"
-                    index={shownPhoto}
-                    onIndexChange={setPhotoIndex}
-                  />
-                  {savedImages.map((asset) => (
-                    <label
-                      key={asset.id}
-                      className={
-                        savedImages[shownPhoto]?.id === asset.id
-                          ? "mt-2 flex items-start gap-3 text-sm leading-5"
-                          : "hidden"
-                      }
-                    >
-                      <input
-                        type="checkbox"
-                        name="removeAsset"
-                        title="Marcarla no quita la foto hasta guardar. No es el precio ni la publicación."
-                        value={asset.id}
-                        checked={removed.includes(asset.id)}
-                        className="mt-1 h-4 w-4"
-                        onChange={(event) =>
-                          setRemoved((current) =>
-                            event.target.checked ? [...current, asset.id] : current.filter((id) => id !== asset.id),
-                          )
-                        }
-                      />
-                      <span>{mediaRemovalNote("foto")}</span>
-                    </label>
-                  ))}
-                </div>
-              )}
-              <input
-                ref={imagePickerRef}
-                type="file"
-                title="Elegirlas no las publica solas. El precio no cambia."
-                accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-                multiple
-                className="sr-only"
-                onChange={onPickImages}
-              />
-              <input ref={imagesRef} name="images" type="file" multiple className="hidden" tabIndex={-1} aria-hidden="true" />
-              <nav aria-label="Medios" className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Medios</span>
-                <button
-                  type="button"
-                  title="Elegirlas no las publica solas. El precio no cambia."
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-canvas"
-                  onClick={() => imagePickerRef.current?.click()}
-                >
-                  Agregar fotos
-                </button>
-              </nav>
-              <p className="mt-1 text-xs leading-5 text-muted">{mediaPickNote("fotos")}</p>
-              <div className="mt-3 border-t border-line pt-2.5">
-                <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Clip</p>
-                <p className="mt-0.5 text-sm font-semibold">Video</p>
-                {videoPreview ? (
-                  <video src={videoPreview} controls className="mt-3 max-h-[32rem] w-full rounded-[10px] bg-card" />
-                ) : savedVideo && !clearVideo ? (
-                  <video src={`/panel/video/${product?.sku}`} controls className="mt-3 max-h-[32rem] w-full rounded-[10px] bg-card" />
-                ) : (
-                  <div className="mt-2">
-                    <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-                    <p className="mt-0.5 text-sm leading-5 text-muted">
-                      Todavía no hay video. Agregarlo no cambia el precio ni la publicación.
-                    </p>
-                  </div>
-                )}
-                <input ref={videoPickerRef} type="file" accept="video/mp4,.mp4" title="Elegirlo no lo publica solo. El precio no cambia." className="sr-only" onChange={onPickVideo} />
-                <input ref={videoRef} name="video" type="file" accept="video/mp4,.mp4" className="hidden" tabIndex={-1} aria-hidden="true" />
-                <nav aria-label="Medios" className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Medios</span>
-                  <button
-                    type="button"
-                    title="Elegirlo no lo publica solo. El precio no cambia."
-                    className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-canvas"
-                    onClick={() => videoPickerRef.current?.click()}
-                  >
-                    {savedVideo || videoPreview ? "Cambiar video" : "Agregar video"}
-                  </button>
-                </nav>
-                <p className="mt-1 text-xs leading-5 text-muted">{mediaPickNote("video")}</p>
-                {savedVideo ? (
-                  <label className="mt-2 flex items-start gap-3 text-sm leading-5">
-                    <input
-                      type="checkbox"
-                      name="clearVideo"
-                      title="Marcarla no quita el video hasta guardar. No es el precio ni la publicación."
-                      checked={clearVideo}
-                      className="mt-1 h-4 w-4"
-                      onChange={(event) => setClearVideo(event.target.checked)}
-                    />
-                    <span>{mediaRemovalNote("video")}</span>
-                  </label>
-                ) : null}
-              </div>
-              {imageNote ? <p className="mt-3 text-sm text-ink">{imageNote}</p> : null}
-              {imageError ? (
-                <p role="alert" className="mt-2 text-sm font-medium text-danger">
-                  {imageError}
-                </p>
-              ) : null}
-            </div>
-            <div className="elevate-1 rounded-[14px] border border-line bg-card p-3">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cifras</p>
-              <p className="mt-0.5 text-sm font-semibold">Cifras y estado</p>
-              <p className="mt-1 text-xs leading-5 text-muted">
-                {canManageCommerce
-                  ? "El precio, el costo y el margen son de esta ficha. Publicar y poder pedirlo son dos decisiones distintas."
-                  : "Precio, costo, envío y comisiones los guarda el propietario. Puedes cambiar la disponibilidad."}
-              </p>
-              <FichaDriftNotice
-                lines={storedLines}
-                amounts={{
-                  price: parsePesos(amounts.price),
-                  cost: parsePesos(amounts.cost),
-                  shipping: parsePesos(amounts.shipping),
-                  commissions: parsePesos(amounts.commissions),
-                }}
-              />
-              {product ? (
-                <SkuCostApply
-                  product={product}
-                  lines={storedLines}
-                  amounts={amounts}
-                  costPreview={costPreview}
-                  canManageCommerce={canManageCommerce}
+        <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
+          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Producto</p>
+          <div className="mt-1.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="sm:col-span-2">
+              <Field label="Nombre" htmlFor="title">
+                <input
+                  id="title"
+                  name="title"
+                  required
+                  value={title}
+                  maxLength={120}
+                  className={inputClass}
+                  onChange={(event) => setTitle(event.target.value)}
                 />
-              ) : null}
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <MoneyField label="Precio de venta" name="price" title="Es el precio de la ficha. No es dinero cobrado." value={amounts.price} readOnly={!canManageCommerce} onValue={(price) => setAmounts((current) => ({ ...current, price }))} />
-                <MoneyField label="Costo del producto" name="cost" title="Es el costo de la ficha. No es dinero cobrado." value={amounts.cost} readOnly={!canManageCommerce} onValue={(cost) => setAmounts((current) => ({ ...current, cost }))} />
-                <MoneyField label="Envío estimado" name="shipping" title="Es el envío estimado de la ficha. No es dinero cobrado." value={amounts.shipping} readOnly={!canManageCommerce} onValue={(shipping) => setAmounts((current) => ({ ...current, shipping }))} />
-                <MoneyField label="Comisiones estimadas" name="commissions" title="Son las comisiones estimadas de la ficha. No es dinero cobrado." value={amounts.commissions} readOnly={!canManageCommerce} onValue={(commissions) => setAmounts((current) => ({ ...current, commissions }))} />
-              </div>
-              <div className="mt-3 rounded-[10px] bg-card px-3 py-2 text-sm leading-5">
-                <p className="font-semibold">Margen estimado</p>
-                <p className={cx("mt-1 text-base font-bold tabular-nums", margin !== null && margin < 0 ? "text-warning" : "text-accent-strong")}>
-                  {margin === null ? "—" : formatCop(margin)}
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  {margin === null
-                    ? "Se calcula con precio de venta, costo, envío y comisiones."
-                    : "Precio de venta menos costo, envío y comisiones. No es dinero cobrado."}
-                </p>
-                {margin !== null && margin < 0 ? (
-                  <p className="mt-1 text-warning">
-                    {canManageCommerce
-                      ? "El margen estimado es negativo. Revísalo antes de publicarlo."
-                      : "El margen estimado es negativo. El precio y la publicación los guarda el propietario."}
-                  </p>
-                ) : null}
-              </div>
-              <fieldset className="mt-3 space-y-2">
-                <legend>
-                  <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</span>
-                  <span className="mt-0.5 block text-sm font-semibold text-ink">Publicación y disponibilidad</span>
-                </legend>
-                {canManageCommerce ? (
-                  <label className="flex items-start gap-3 text-sm leading-5">
-                    <input
-                      type="checkbox"
-                      name="published"
-                     
-                      checked={published}
-                      className="mt-1 h-4 w-4"
-                      onChange={(event) => setPublished(event.target.checked)}
-                    />
-                    <span>
-                      <b className="font-semibold">Publicación.</b> Publicar en la tienda. Si queda sin marcar, el producto se guarda oculto.
-                    </span>
+              </Field>
+            </div>
+            <Field label="SKU" htmlFor="sku" hint={canManageCommerce ? undefined : "Solo propietario"}>
+              <input
+                id="sku"
+                name="sku"
+                required
+                readOnly={!canManageCommerce}
+                value={sku}
+                autoCapitalize="characters"
+                className={canManageCommerce ? inputClass : `${inputClass} bg-subtle`}
+                onChange={(event) => setSku(event.target.value)}
+              />
+            </Field>
+            <Field label="Categoría" htmlFor="category">
+              <input
+                id="category"
+                name="category"
+                value={category}
+                maxLength={40}
+                className={inputClass}
+                onChange={(event) => setCategory(event.target.value)}
+              />
+            </Field>
+            <Field label="Ref. proveedor" htmlFor="externalRef">
+              <input
+                id="externalRef"
+                name="externalRef"
+                value={externalRef}
+                className={inputClass}
+                onChange={(event) => setExternalRef(event.target.value)}
+              />
+            </Field>
+            <div className="sm:col-span-2 lg:col-span-3">
+              <Field label="Tallas o tamaños" htmlFor="variants" hint="Opcional · una por línea">
+                <input
+                  id="variants"
+                  name="variants"
+                  value={variantsText.replace(/\n/g, ", ")}
+                  className={inputClass}
+                  placeholder="S, M, L…"
+                  onChange={(event) =>
+                    setVariantsText(
+                      event.target.value
+                        .split(",")
+                        .map((part) => part.trim())
+                        .filter(Boolean)
+                        .join("\n"),
+                    )
+                  }
+                />
+              </Field>
+              {variantsText.trim() ? (
+                <div className="mt-1 flex flex-wrap gap-3 text-[11px]">
+                  <label className="inline-flex items-center gap-1.5">
+                    <input type="radio" name="sizeKind" value="talla" checked={sizeKind === "talla"} onChange={() => setSizeKind("talla")} />
+                    Tallas
                   </label>
-                ) : (
-                  <p className="text-sm leading-5">
-                    {published ? <input type="hidden" name="published" value="on" /> : null}
-                    <b className="font-semibold">Publicación.</b>{" "}
-                    {published ? "Publicado en la tienda." : "Sin publicar."} Lo cambia el propietario.
-                  </p>
-                )}
-                <label className="flex items-start gap-3 text-sm leading-5">
+                  <label className="inline-flex items-center gap-1.5">
+                    <input type="radio" name="sizeKind" value="tamano" checked={sizeKind === "tamano"} onChange={() => setSizeKind("tamano")} />
+                    Tamaños
+                  </label>
+                </div>
+              ) : null}
+            </div>
+          </div>
+          <div className="mt-2 grid gap-2 xl:grid-cols-2">
+            <Field label="Descripción" htmlFor="description">
+              <textarea
+                id="description"
+                name="description"
+                rows={3}
+                value={description}
+                maxLength={2000}
+                className={`${inputClass} h-auto min-h-[4rem] py-1.5`}
+                onChange={(event) => setDescription(event.target.value)}
+              />
+            </Field>
+            <Field label="Beneficios" htmlFor="highlights" hint="Una idea por línea">
+              <textarea
+                id="highlights"
+                name="highlights"
+                rows={3}
+                value={highlights}
+                maxLength={2000}
+                className={`${inputClass} h-auto min-h-[4rem] py-1.5`}
+                onChange={(event) => setHighlights(event.target.value)}
+              />
+            </Field>
+          </div>
+          <details className="mt-2 rounded-[8px] border border-line bg-canvas px-2.5 py-1.5">
+            <summary className="cursor-pointer text-[11px] font-semibold text-ink">
+              Respuestas para comprador / bot
+            </summary>
+            <div className="mt-1.5 pb-1">
+              <Field label="P: pregunta · R: respuesta" htmlFor="answers">
+                <textarea
+                  id="answers"
+                  name="answers"
+                  rows={3}
+                  value={answers}
+                  maxLength={2000}
+                  className={`${inputClass} h-auto min-h-[4rem] py-1.5`}
+                  onChange={(event) => setAnswers(event.target.value)}
+                />
+              </Field>
+              <AnswersBuyerPreview answers={answers} />
+            </div>
+          </details>
+        </div>
+
+        <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Precio y estado</p>
+            <p className={cx("text-sm font-bold tabular-nums", margin !== null && margin < 0 ? "text-warning" : "text-accent-strong")}>
+              Margen {margin === null ? "—" : formatCop(margin)}
+            </p>
+          </div>
+          {!canManageCommerce ? (
+            <p className="mt-1 text-[11px] text-muted">Precio y publicación: solo propietario. Puedes cambiar disponibilidad.</p>
+          ) : null}
+          <div className="mt-1.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <MoneyField label="Precio" name="price" title="Precio de venta" value={amounts.price} readOnly={!canManageCommerce} onValue={(price) => setAmounts((current) => ({ ...current, price }))} />
+            <MoneyField label="Costo" name="cost" title="Costo del producto" value={amounts.cost} readOnly={!canManageCommerce} onValue={(cost) => setAmounts((current) => ({ ...current, cost }))} />
+            <MoneyField label="Envío" name="shipping" title="Envío estimado" value={amounts.shipping} readOnly={!canManageCommerce} onValue={(shipping) => setAmounts((current) => ({ ...current, shipping }))} />
+            <MoneyField label="Comisiones" name="commissions" title="Comisiones estimadas" value={amounts.commissions} readOnly={!canManageCommerce} onValue={(commissions) => setAmounts((current) => ({ ...current, commissions }))} />
+          </div>
+          {margin !== null && margin < 0 ? (
+            <p className="mt-1.5 text-[11px] text-warning">Margen negativo: revísalo antes de publicar.</p>
+          ) : null}
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-2 text-sm">
+            {canManageCommerce ? (
+              <label className="inline-flex items-center gap-2">
+                <input type="checkbox" name="published" checked={published} className="h-4 w-4" onChange={(event) => setPublished(event.target.checked)} />
+                Publicado en tienda
+              </label>
+            ) : (
+              <span className="text-muted">
+                {published ? <input type="hidden" name="published" value="on" /> : null}
+                {published ? "Publicado" : "Sin publicar"}
+              </span>
+            )}
+            <label className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                name="unavailable"
+                checked={unavailable}
+                className="h-4 w-4"
+                onChange={(event) => setUnavailable(event.target.checked)}
+              />
+              No disponible para pedir
+            </label>
+          </div>
+          <FichaDriftNotice
+            lines={storedLines}
+            amounts={{
+              price: parsePesos(amounts.price),
+              cost: parsePesos(amounts.cost),
+              shipping: parsePesos(amounts.shipping),
+              commissions: parsePesos(amounts.commissions),
+            }}
+          />
+          {product ? (
+            <SkuCostApply
+              product={product}
+              lines={storedLines}
+              amounts={amounts}
+              costPreview={costPreview}
+              canManageCommerce={canManageCommerce}
+            />
+          ) : null}
+        </div>
+
+        <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
+              Fotos · hasta {MAX_PRODUCT_IMAGES} · video MP4
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="inline-flex h-8 items-center rounded-[8px] border border-line bg-canvas px-2.5 text-[12px] font-semibold hover:bg-subtle"
+                onClick={() => imagePickerRef.current?.click()}
+              >
+                Agregar fotos
+              </button>
+              <button
+                type="button"
+                className="inline-flex h-8 items-center rounded-[8px] border border-line bg-canvas px-2.5 text-[12px] font-semibold hover:bg-subtle"
+                onClick={() => videoPickerRef.current?.click()}
+              >
+                {savedVideo || videoPreview ? "Cambiar video" : "Agregar video"}
+              </button>
+            </div>
+          </div>
+          <input
+            ref={imagePickerRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+            multiple
+            className="sr-only"
+            onChange={onPickImages}
+          />
+          <input ref={imagesRef} name="images" type="file" multiple className="hidden" tabIndex={-1} aria-hidden="true" />
+          <input ref={videoPickerRef} type="file" accept="video/mp4,.mp4" className="sr-only" onChange={onPickVideo} />
+          <input ref={videoRef} name="video" type="file" accept="video/mp4,.mp4" className="hidden" tabIndex={-1} aria-hidden="true" />
+
+          {savedImages.length === 0 && pendingPreviews.length === 0 ? (
+            <p className="mt-2 text-[11px] text-muted">Sin fotos todavía.</p>
+          ) : (
+            <div className="mt-2">
+              <PhotoCarousel
+                slides={[
+                  ...savedImages.map((asset) => ({
+                    key: asset.id,
+                    src: `/panel/imagen/${product?.sku}?m=${asset.id}`,
+                    alt: "",
+                  })),
+                  ...pendingPreviews.map((url) => ({
+                    key: url,
+                    src: url,
+                    alt: "Vista previa de una foto nueva",
+                  })),
+                ]}
+                label="Fotos del producto"
+                photoTitle="Foto del producto"
+                moveTitle="Pasar foto"
+                brokenNote="No se pudo cargar"
+                frameClassName="h-[min(16rem,40vh)] w-full max-w-md"
+                singleClassName="max-h-[16rem] w-full object-contain"
+                roundedClassName="rounded-[10px]"
+                index={shownPhoto}
+                onIndexChange={setPhotoIndex}
+              />
+              {savedImages.map((asset) => (
+                <label
+                  key={asset.id}
+                  className={savedImages[shownPhoto]?.id === asset.id ? "mt-1.5 flex items-center gap-2 text-[11px]" : "hidden"}
+                >
                   <input
                     type="checkbox"
-                    name="unavailable"
-                    title="Marcarla no cambia el precio ni la publicación. No cobra."
-                    checked={unavailable}
-                    className="mt-1 h-4 w-4"
-                    onChange={(event) => setUnavailable(event.target.checked)}
+                    name="removeAsset"
+                    value={asset.id}
+                    checked={removed.includes(asset.id)}
+                    className="h-3.5 w-3.5"
+                    onChange={(event) =>
+                      setRemoved((current) =>
+                        event.target.checked ? [...current, asset.id] : current.filter((id) => id !== asset.id),
+                      )
+                    }
                   />
-                  <span>
-                    <b className="font-semibold">Disponibilidad.</b> Marcar como no disponible. Sigue en el catálogo, pero no se puede pedir. No cambia el precio ni la publicación.
-                    {product && relatedOrderCount > 0
-                      ? ` Este producto tiene ${relatedOrderCount === 1 ? "1 pedido" : `${relatedOrderCount} pedidos`}: no se puede eliminar.`
-                      : ""}
-                  </span>
+                  Quitar esta foto al guardar
                 </label>
-              </fieldset>
+              ))}
             </div>
+          )}
 
-          <div className="contents">
-            <div className="elevate-1 rounded-[12px] border border-line bg-card px-2.5 py-2">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-                Identidad · nombre y referencia
-              </p>
-              <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="sm:col-span-2 lg:col-span-2">
-                  <Field label="Nombre" htmlFor="title" hint="Visible en la ficha.">
-                    <input
-                      id="title"
-                      title="Escribirlo no es el precio ni la publicación."
-                      name="title"
-                      required
-                      value={title}
-                      maxLength={120}
-                      className={inputClass}
-                      onChange={(event) => setTitle(event.target.value)}
-                    />
-                  </Field>
-                </div>
-                <Field label="SKU interno" htmlFor="sku" hint={canManageCommerce ? undefined : "Lo cambia el propietario."}>
-                  <input
-                    id="sku"
-                    title="Escribirlo no es el precio ni la publicación."
-                    name="sku"
-                    required
-                    readOnly={!canManageCommerce}
-                    value={sku}
-                    autoCapitalize="characters"
-                    className={canManageCommerce ? inputClass : `${inputClass} bg-subtle`}
-                    onChange={(event) => setSku(event.target.value)}
-                  />
-                </Field>
-                <Field label="Ref. proveedor" htmlFor="externalRef" hint="Opcional. Dropi pendiente.">
-                  <input
-                    id="externalRef"
-                    title="Escribirlo no es el precio ni la publicación."
-                    name="externalRef"
-                    value={externalRef}
-                    className={inputClass}
-                    onChange={(event) => setExternalRef(event.target.value)}
-                  />
-                </Field>
-                <div className="sm:col-span-2 lg:col-span-4">
-                  <Field label="Categoría" htmlFor="category" hint="Opcional. Agrupa en la tienda.">
-                    <input
-                      id="category"
-                      title="Escribirlo no es el precio ni la publicación."
-                      name="category"
-                      value={category}
-                      maxLength={40}
-                      className={inputClass}
-                      onChange={(event) => setCategory(event.target.value)}
-                    />
-                  </Field>
-                </div>
-              </div>
-            </div>
+          {videoPreview || (savedVideo && !clearVideo) ? (
+            <video
+              src={videoPreview ?? `/panel/video/${product?.sku}`}
+              controls
+              className="mt-2 max-h-48 w-full max-w-md rounded-[10px] bg-canvas"
+            />
+          ) : null}
+          {savedVideo ? (
+            <label className="mt-1.5 flex items-center gap-2 text-[11px]">
+              <input
+                type="checkbox"
+                name="clearVideo"
+                checked={clearVideo}
+                className="h-3.5 w-3.5"
+                onChange={(event) => setClearVideo(event.target.checked)}
+              />
+              Quitar video al guardar
+            </label>
+          ) : null}
+          {imageNote ? <p className="mt-1.5 text-[11px] text-ink">{imageNote}</p> : null}
+          {imageError ? (
+            <p role="alert" className="mt-1.5 text-[11px] font-medium text-danger">
+              {imageError}
+            </p>
+          ) : null}
+        </div>
 
-            <div className="elevate-1 rounded-[12px] border border-line bg-card px-2.5 py-2">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Texto</p>
-              <div className="mt-1.5 grid gap-1.5 xl:grid-cols-2">
-                <Field label="Descripción" htmlFor="description" hint="Visible en la ficha.">
-                  <textarea
-                    id="description"
-                    title="Escribirla no es el precio ni la publicación."
-                    name="description"
-                    rows={3}
-                    value={description}
-                    maxLength={2000}
-                    className={`${inputClass} h-auto min-h-[4.5rem] py-1.5`}
-                    onChange={(event) => setDescription(event.target.value)}
-                  />
-                </Field>
-                <Field
-                  label="Características y beneficios"
-                  htmlFor="highlights"
-                  hint="Opcional. Una idea por línea."
-                >
-                  <textarea
-                    id="highlights"
-                    title="Escribirlas no es el precio ni la publicación."
-                    name="highlights"
-                    rows={3}
-                    value={highlights}
-                    maxLength={2000}
-                    className={`${inputClass} h-auto min-h-[4.5rem] py-1.5`}
-                    onChange={(event) => setHighlights(event.target.value)}
-                  />
-                </Field>
-              </div>
-              <div className="mt-1.5">
-                <Field
-                  label="Respuestas para el comprador (bot + ficha)"
-                  htmlFor="answers"
-                  hint="P: pregunta / R: respuesta. Sin costo ni comisiones. Alimenta el bot WA."
-                >
-                  <textarea
-                    id="answers"
-                    title="Escribirlas no es el precio ni la publicación."
-                    name="answers"
-                    rows={4}
-                    value={answers}
-                    maxLength={2000}
-                    className={`${inputClass} h-auto min-h-[5rem] py-1.5`}
-                    onChange={(event) => setAnswers(event.target.value)}
-                  />
-                </Field>
-                <AnswersBuyerPreview answers={answers} />
-              </div>
-            </div>
+        {error ? (
+          <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
+            {error}
+          </p>
+        ) : null}
 
-            <div className="elevate-1 rounded-[12px] border border-line bg-card px-2.5 py-2">
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Elección</p>
-              <div className="mt-1.5">
-                <Field
-                  label="Tallas o tamaños"
-                  htmlFor="variants"
-                  hint="Opcional. Una por línea (máx. 12). No cambia el precio."
-                >
-                  <textarea
-                    id="variants"
-                    title="Escribirlas no cambia el precio ni la publicación."
-                    name="variants"
-                    rows={2}
-                    value={variantsText}
-                    className={`${inputClass} h-auto min-h-[2.75rem] py-1.5`}
-                    onChange={(event) => setVariantsText(event.target.value)}
-                  />
-                </Field>
-              </div>
-              {variantsText.trim() ? (
-                <fieldset className="mt-1.5">
-                  <legend className="text-[11px] font-semibold text-ink">Criterio del comprador</legend>
-                  <div className="mt-1 grid gap-1 sm:grid-cols-2">
-                    <label className="flex items-center gap-2 rounded-[6px] border border-line bg-card px-2 py-1.5 text-[11px]">
-                      <input type="radio" name="sizeKind" value="talla" title="Elegirlas no es el precio ni la publicación." checked={sizeKind === "talla"} onChange={() => setSizeKind("talla")} />
-                      Tallas (S, M, 38…)
-                    </label>
-                    <label className="flex items-center gap-2 rounded-[6px] border border-line bg-card px-2 py-1.5 text-[11px]">
-                      <input type="radio" name="sizeKind" value="tamano" title="Elegirlos no es el precio ni la publicación." checked={sizeKind === "tamano"} onChange={() => setSizeKind("tamano")} />
-                      Tamaños (50 cm…)
-                    </label>
-                  </div>
-                </fieldset>
-              ) : null}
-            </div>
+        {product && product.history.length > 0 ? (
+          <details className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2">
+            <summary className="cursor-pointer text-[11px] font-semibold text-ink">
+              Historial ({product.history.length})
+            </summary>
+            <ol className="mt-2">
+              {[...product.history].reverse().map((entry) => {
+                const entryMargin = entry.price - entry.cost - entry.shipping - entry.commissions;
+                return (
+                  <li key={entry.id} className="grid gap-0.5 border-t border-line py-1.5 text-[12px] sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
+                    <span className="text-muted">{formatDay(entry.changedAt.slice(0, 10))}</span>
+                    <span>
+                      <span className="font-medium">{entry.summary}</span>
+                      <span className="text-muted"> · {entry.actorName}</span>
+                    </span>
+                    <span className={cx("tabular-nums", entryMargin < 0 ? "text-warning" : "text-accent-strong")}>
+                      {formatCop(entry.price)} · {formatCop(entryMargin)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        ) : null}
 
-            {error ? (
-              <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-                {error}
-              </p>
-            ) : null}
-
-            {product && product.history.length > 0 ? (
-              <section aria-labelledby="historial-titulo" className="elevate-1 rounded-[14px] border border-line bg-card p-3">
-                <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Registro</p>
-                <h3 id="historial-titulo" className="mt-0.5 text-sm font-semibold">
-                  Historial de la ficha
-                </h3>
-                <p className="mt-0.5 text-xs leading-5 text-muted">
-                  {canManageCommerce
-                    ? "Cada guardado deja el precio y la publicación de ese momento. El precio y el margen de la tabla son de la ficha. No son un pedido ni dinero cobrado."
-                    : "Un guardado de textos también queda aquí. El precio y la publicación los guarda el propietario. El precio y el margen de la tabla son de la ficha, no de un pedido."}
-                </p>
-                <div className="mt-2 hidden grid-cols-[7rem_minmax(0,1.4fr)_6.5rem_6.5rem_6.5rem] gap-3 border-b border-line pb-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase md:grid">
-                  <span>Fecha</span>
-                  <span>Cambio</span>
-                  <span className="text-right">Precio</span>
-                  <span className="text-right">Costo</span>
-                  <span className="text-right">Margen est.</span>
-                </div>
-                <ol>
-                  {[...product.history].reverse().map((entry) => {
-                    const entryMargin = entry.price - entry.cost - entry.shipping - entry.commissions;
-                    return (
-                      <li key={entry.id} className="grid gap-1 border-t border-line py-2 text-sm md:grid-cols-[7rem_minmax(0,1.4fr)_6.5rem_6.5rem_6.5rem] md:items-center md:gap-3">
-                        <p className="text-muted">
-                          {formatDay(entry.changedAt.slice(0, 10))}
-                          <span className="md:hidden"> · {entry.actorName}</span>
-                        </p>
-                        <p>
-                          <span className="font-medium">{entry.summary}</span>
-                          <span className="mt-0.5 hidden text-xs text-muted md:block">{entry.actorName}</span>
-                        </p>
-                        <p className="tabular-nums md:text-right">
-                          <span className="mr-2 text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Precio</span>
-                          {formatCop(entry.price)}
-                        </p>
-                        <p className="tabular-nums text-muted md:text-right">
-                          <span className="mr-2 text-[10px] font-bold tracking-[0.08em] uppercase md:hidden">Costo</span>
-                          {formatCop(entry.cost)}
-                        </p>
-                        <p className={cx("font-semibold tabular-nums md:text-right", entryMargin < 0 ? "text-warning" : "text-accent-strong")}>
-                          <span className="mr-2 text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Margen est.</span>
-                          {formatCop(entryMargin)}
-                        </p>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </section>
-            ) : null}
-          </div>
-
-          <div className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-3">
-            {canSave && margin !== null ? (
-              <p className="mb-2 text-sm leading-5 text-ink">
-                {canManageCommerce
-                  ? `Si guardas, el margen estimado de este producto queda en ${formatCop(margin)}. No es dinero cobrado. Los pedidos ya anotados siguen con sus cifras.`
-                  : `Si guardas, el margen estimado sigue en ${formatCop(margin)}. El precio lo guarda el propietario. No es dinero cobrado.`}
-              </p>
-            ) : null}
-            {product ? (
-              <p className="mb-2 text-xs leading-5 text-muted">
-                {canManageCommerce
-                  ? "Precio, costo, envío y comisiones entran al margen estimado. Sin un cambio válido el botón queda bloqueado."
-                  : "Puedes guardar textos, fotos y disponibilidad. Precio, publicación y SKU quedan como están."}
-              </p>
-            ) : (
-              <p className="mb-2 text-xs leading-5 text-muted">
-                Precio, costo, envío y comisiones entran al margen estimado. Completa nombre, SKU y las cifras para
-                guardar.
-              </p>
-            )}
-            <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-              <button
-                type="submit"
-               
-                disabled={pending || !canSave}
-                className={`inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft sm:min-w-56 ${
-                  pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed disabled:opacity-55"
-                }`}
-              >
-                {pending ? "Guardando…" : "Guardar producto"}
-              </button>
-            </nav>
-          </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="submit"
+            disabled={pending || !canSave}
+            className={`inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft sm:min-w-48 ${
+              pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed disabled:opacity-55"
+            }`}
+          >
+            {pending ? "Guardando…" : "Guardar producto"}
+          </button>
+          {!canSave && !pending ? (
+            <span className="text-[11px] text-muted">
+              {!fieldsReady ? "Completa nombre, SKU y cifras." : "Sin cambios."}
+            </span>
+          ) : null}
+        </div>
       </form>
     </div>
   );
@@ -1745,7 +1537,7 @@ function MoneyField({
   title: string;
 }) {
   return (
-    <Field label={label} htmlFor={name} hint={readOnly ? "Lo guarda el propietario." : "Pesos, sin centavos."}>
+    <Field label={label} htmlFor={name}>
       <input
         id={name}
         name={name}
