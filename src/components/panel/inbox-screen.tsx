@@ -3,37 +3,37 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react";
-import {
-  FOLLOWUP_OPEN_STAGES,
-  followupStageLabel,
-  forwardFollowupStage,
-  type FollowupStageId,
-} from "@/lib/crm-pipeline";
+import { forwardFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import { InboxConversationAside } from "@/components/panel/inbox-aside";
 import { InboxThreadPanel } from "@/components/panel/inbox-thread";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
   normalizeCrmPhone,
-  phonesMatchLast10,
   type PhoneFollowupChip,
   type PhoneOrderChip,
 } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
-import { formatRelativeShort, formatWindowLeft } from "@/lib/format";
-import { orderFocusHref } from "@/lib/store-order";
 import {
   claimInboxArrivalSignal,
   isInboxArrivalChimeMuted,
   setInboxArrivalChimeMuted,
   unlockInboxArrivalChime,
 } from "@/lib/inbox-arrival-chime";
+import {
+  buildAwaitingQueue,
+  buildCrmNavQueues,
+  buildTemplateQueue,
+  buildUrgentQueue,
+  chipMatchesCrmFilter,
+  computeInboxFilterCounts,
+  filterVisibleConversations,
+  pickAdjacentInQueue,
+  pickNavQueue,
+} from "@/lib/inbox-queues";
 import { subscribePanelPush } from "@/lib/panel-push";
 import {
-  fillInboxQuickReply,
   inboxMediaLabel,
   INBOX_QUICK_REPLIES,
-  orderStatusQuickReply,
-  QUICK_REPLY_CATEGORIES,
   type InboxQuickReply,
   type QuickReplyCategory,
 } from "@/lib/inbox-quick-replies";
@@ -64,12 +64,9 @@ import {
   contextAfterSwitch,
   inboxBtn as btn,
   inboxBtnDark as btnDark,
-  inboxBtnIconDark as btnIconDark,
-  inboxCtrl as ctrl,
   inboxEmptyState as empty,
   isCrmNavFilter,
   isPressureFilter,
-  outboundAuthor,
   sortConversationsByCrm,
   type InboxBundle,
   type InboxFilterId as FilterId,
@@ -510,73 +507,10 @@ export function InboxScreen({
 
   const crmById = bundle.crmById;
 
-  const filterCounts = useMemo(() => {
-    let mine = 0;
-    let unassigned = 0;
-    let unread = 0;
-    let awaiting = 0;
-    let urgent = 0;
-    let template = 0;
-    let bot = 0;
-    let crm = 0;
-    let overdue = 0;
-    let crmhigh = 0;
-    let crmmine = 0;
-    let crmtoday = 0;
-    const now = Date.now();
-    for (const item of conversations) {
-      if (item.assignedTo === actorUserId) mine += 1;
-      if (!item.assignedTo && item.status !== "closed") unassigned += 1;
-      if (item.unreadCount > 0) unread += 1;
-      const chip = crmById[item.id];
-      if (chip) {
-        crm += 1;
-        if (chip.overdue) overdue += 1;
-        if (chip.high) crmhigh += 1;
-        if (chip.assignedTo === actorUserId) crmmine += 1;
-        if (chip.dueToday) crmtoday += 1;
-      }
-      if (item.botQueue && item.status !== "closed") bot += 1;
-      if (item.lastDirection === "inbound" && item.status !== "closed") {
-        awaiting += 1;
-        const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, now) : null;
-        if (left && left.leftMs <= 0) template += 1;
-        else if (left?.urgent && left.leftMs > 0) urgent += 1;
-      }
-    }
-    const local = {
-      all: conversations.length,
-      mine,
-      unassigned,
-      unread,
-      awaiting,
-      urgent,
-      template,
-      bot,
-      crm,
-      overdue,
-      crmhigh,
-      crmmine,
-      crmtoday,
-    } satisfies Record<FilterId, number>;
-    if (!filterBadges) return local;
-    // Preferir el máximo: el servidor ve toda la bandeja; el local refleja acciones de esta sesión.
-    return {
-      all: local.all,
-      mine: Math.max(local.mine, filterBadges.mine),
-      unassigned: Math.max(local.unassigned, filterBadges.unassigned),
-      unread: Math.max(local.unread, filterBadges.unread),
-      awaiting: Math.max(local.awaiting, filterBadges.awaiting),
-      urgent: Math.max(local.urgent, filterBadges.urgent),
-      template: Math.max(local.template, filterBadges.template),
-      bot: Math.max(local.bot, filterBadges.bot),
-      crm: Math.max(local.crm, filterBadges.crm),
-      overdue: Math.max(local.overdue, filterBadges.overdue),
-      crmhigh: Math.max(local.crmhigh, filterBadges.crmhigh),
-      crmmine: Math.max(local.crmmine, filterBadges.crmmine),
-      crmtoday: Math.max(local.crmtoday, filterBadges.crmtoday),
-    } satisfies Record<FilterId, number>;
-  }, [conversations, actorUserId, crmById, filterBadges]);
+  const filterCounts = useMemo(
+    () => computeInboxFilterCounts(conversations, actorUserId, crmById, filterBadges),
+    [conversations, actorUserId, crmById, filterBadges],
+  );
 
   const busyQueue =
     filterCounts.awaiting > 0 ||
@@ -584,88 +518,47 @@ export function InboxScreen({
     filterCounts.crm > 0 ||
     filterCounts.overdue > 0;
 
-  const awaitingQueue = useMemo(
-    () =>
-      [...conversations]
-        .filter((item) => item.lastDirection === "inbound" && item.status !== "closed")
-        // Más urgente primero (menos tiempo de ventana).
-        .sort((a, b) => (a.lastMessageAt || "").localeCompare(b.lastMessageAt || "")),
-    [conversations],
-  );
-
+  const awaitingQueue = useMemo(() => buildAwaitingQueue(conversations), [conversations]);
   const urgentQueue = useMemo(
-    () =>
-      awaitingQueue.filter((item) => {
-        const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, nowTick) : null;
-        return Boolean(left?.urgent && left.leftMs > 0);
-      }),
+    () => buildUrgentQueue(awaitingQueue, nowTick),
     [awaitingQueue, nowTick],
   );
-
   const templateQueue = useMemo(
-    () =>
-      awaitingQueue.filter((item) => {
-        const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, nowTick) : null;
-        return Boolean(left && left.leftMs <= 0);
-      }),
+    () => buildTemplateQueue(awaitingQueue, nowTick),
     [awaitingQueue, nowTick],
   );
-
-  const replyQueue =
-    filter === "urgent" ? urgentQueue : filter === "template" ? templateQueue : awaitingQueue;
-  const replyFilter: FilterId =
-    filter === "urgent" ? "urgent" : filter === "template" ? "template" : "awaiting";
-
-  const crmQueue = useMemo(
-    () => sortConversationsByCrm(conversations, crmById),
-    [conversations, crmById],
+  const { crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue } = useMemo(
+    () => buildCrmNavQueues(conversations, crmById, actorUserId),
+    [conversations, crmById, actorUserId],
   );
-  const overdueQueue = useMemo(
-    () => crmQueue.filter((item) => Boolean(crmById[item.id]?.overdue)),
-    [crmQueue, crmById],
+  const { navIsCrm, replyFilter, navQueue } = useMemo(
+    () =>
+      pickNavQueue(filter, {
+        awaitingQueue,
+        urgentQueue,
+        templateQueue,
+        crmQueue,
+        overdueQueue,
+        crmHighQueue,
+        crmMineQueue,
+        crmTodayQueue,
+      }),
+    [
+      filter,
+      awaitingQueue,
+      urgentQueue,
+      templateQueue,
+      crmQueue,
+      overdueQueue,
+      crmHighQueue,
+      crmMineQueue,
+      crmTodayQueue,
+    ],
   );
-  const crmHighQueue = useMemo(
-    () => crmQueue.filter((item) => Boolean(crmById[item.id]?.high)),
-    [crmQueue, crmById],
+  const { next: nextReply, prev: prevReply } = useMemo(
+    () => pickAdjacentInQueue(navQueue, activeId),
+    [navQueue, activeId],
   );
-  const crmMineQueue = useMemo(
-    () => crmQueue.filter((item) => crmById[item.id]?.assignedTo === actorUserId),
-    [crmQueue, crmById, actorUserId],
-  );
-  const crmTodayQueue = useMemo(
-    () => crmQueue.filter((item) => Boolean(crmById[item.id]?.dueToday)),
-    [crmQueue, crmById],
-  );
-
-  const navIsCrm = isCrmNavFilter(filter);
-  const crmNavQueue =
-    filter === "overdue"
-      ? overdueQueue
-      : filter === "crmhigh"
-        ? crmHighQueue
-        : filter === "crmmine"
-          ? crmMineQueue
-          : filter === "crmtoday"
-            ? crmTodayQueue
-            : crmQueue;
-  const navQueue = navIsCrm ? crmNavQueue : replyQueue;
-
-  const nextNav = useMemo(() => {
-    if (!navQueue.length) return null;
-    const currentIndex = navQueue.findIndex((item) => item.id === activeId);
-    if (currentIndex < 0) return navQueue[0];
-    return navQueue[(currentIndex + 1) % navQueue.length] ?? null;
-  }, [navQueue, activeId]);
-
-  const prevNav = useMemo(() => {
-    if (!navQueue.length) return null;
-    const currentIndex = navQueue.findIndex((item) => item.id === activeId);
-    if (currentIndex < 0) return navQueue[navQueue.length - 1] ?? null;
-    return navQueue[(currentIndex - 1 + navQueue.length) % navQueue.length] ?? null;
-  }, [navQueue, activeId]);
-
-  const nextReply = nextNav;
-  const prevReply = prevNav;
   const replyQueueForUi = navQueue;
 
   function openConversation(conversationId: string, opts?: { claimIfFree?: boolean }) {
@@ -718,17 +611,17 @@ export function InboxScreen({
   };
 
   function openNextReply() {
-    if (!nextNav) return;
-    openReply(nextNav.id);
+    if (!nextReply) return;
+    openReply(nextReply.id);
   }
 
   function openPrevReply() {
-    if (!prevNav) return;
-    openReply(prevNav.id);
+    if (!prevReply) return;
+    openReply(prevReply.id);
   }
 
   function openNextCrm() {
-    const queue = navIsCrm ? crmNavQueue : crmQueue;
+    const queue = navIsCrm ? navQueue : crmQueue;
     if (!queue.length) return;
     const currentIndex = queue.findIndex((item) => item.id === activeId);
     const next =
@@ -812,19 +705,6 @@ export function InboxScreen({
 
   function markActiveCrmHigh() {
     setActiveCrmPriority("high");
-  }
-
-  function chipMatchesCrmFilter(
-    chip: PhoneFollowupChip | undefined,
-    prefer: FilterId,
-    userId: string,
-  ) {
-    if (!chip) return false;
-    if (prefer === "overdue") return Boolean(chip.overdue);
-    if (prefer === "crmhigh") return Boolean(chip.high);
-    if (prefer === "crmmine") return chip.assignedTo === userId;
-    if (prefer === "crmtoday") return Boolean(chip.dueToday);
-    return true;
   }
 
   crmQueueAdvanceRef.current = (state, mode) => {
@@ -917,59 +797,20 @@ export function InboxScreen({
     };
   }, [unreadTotal]);
 
-  const visible = useMemo(() => {
-    const qRaw = (query.trim() || panelQuery.trim()).toLowerCase();
-    const q = qRaw.replace(/\s+/g, "");
-    const qDigits = qRaw.replace(/\D/g, "");
-    const now = nowTick;
-    const list = conversations.filter((item) => {
-      if (filter === "mine" && item.assignedTo !== actorUserId) return false;
-      if (filter === "unassigned" && item.assignedTo) return false;
-      if (filter === "unread" && item.unreadCount <= 0) return false;
-      if (filter === "crm" && !crmById[item.id]) return false;
-      if (filter === "overdue" && !crmById[item.id]?.overdue) return false;
-      if (filter === "crmhigh" && !crmById[item.id]?.high) return false;
-      if (filter === "crmmine" && crmById[item.id]?.assignedTo !== actorUserId) return false;
-      if (filter === "crmtoday" && !crmById[item.id]?.dueToday) return false;
-      if (filter === "awaiting" && item.lastDirection !== "inbound") return false;
-      if (filter === "urgent") {
-        if (item.lastDirection !== "inbound" || item.status === "closed") return false;
-        const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, now) : null;
-        if (!left?.urgent || left.leftMs <= 0) return false;
-      }
-      if (filter === "template") {
-        if (item.lastDirection !== "inbound" || item.status === "closed") return false;
-        const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, now) : null;
-        if (!left || left.leftMs > 0) return false;
-      }
-      if (filter === "bot") {
-        if (item.status === "closed" || !item.botQueue) return false;
-      }
-      if (stageFilter !== "all") {
-        const stage = crmById[item.id]?.stage ?? item.pipelineStage;
-        if (stage !== stageFilter) return false;
-      }
-      if (!q) return true;
-      const crmNote = crmById[item.id]?.note || "";
-      const hay = `${item.contactName} ${item.phone} ${item.lastMessagePreview} ${crmNote}`.toLowerCase();
-      if (hay.includes(q)) return true;
-      if (qDigits && item.phone.replace(/\D/g, "").includes(qDigits)) return true;
-      return phonesMatchLast10(item.phone, qRaw);
-    });
-    if (isCrmNavFilter(filter)) {
-      return sortConversationsByCrm(list, crmById);
-    }
-    if (
-      filter !== "awaiting" &&
-      filter !== "urgent" &&
-      filter !== "template" &&
-      filter !== "bot"
-    ) {
-      return list;
-    }
-    // Más urgente primero: menos tiempo de ventana 24 h / más espera bot.
-    return [...list].sort((a, b) => (a.lastMessageAt || "").localeCompare(b.lastMessageAt || ""));
-  }, [conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById]);
+  const visible = useMemo(
+    () =>
+      filterVisibleConversations({
+        conversations,
+        filter,
+        stageFilter,
+        actorUserId,
+        query,
+        panelQuery,
+        nowTick,
+        crmById,
+      }),
+    [conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById],
+  );
 
   const active = useMemo(
     () => conversations.find((item) => item.id === activeId) ?? null,
