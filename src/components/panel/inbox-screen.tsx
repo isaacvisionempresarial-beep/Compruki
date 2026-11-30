@@ -1,10 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { forwardFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import { InboxConversationAside } from "@/components/panel/inbox-aside";
+import {
+  InboxScreenNotices,
+  InboxScreenToolbar,
+} from "@/components/panel/inbox-screen-chrome";
 import { InboxThreadPanel } from "@/components/panel/inbox-thread";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
@@ -12,11 +15,9 @@ import {
   type PhoneFollowupChip,
   type PhoneOrderChip,
 } from "@/lib/crm-contacts";
-import { cx } from "@/lib/cx";
 import {
   claimInboxArrivalSignal,
   isInboxArrivalChimeMuted,
-  setInboxArrivalChimeMuted,
   unlockInboxArrivalChime,
 } from "@/lib/inbox-arrival-chime";
 import {
@@ -30,7 +31,6 @@ import {
   pickAdjacentInQueue,
   pickNavQueue,
 } from "@/lib/inbox-queues";
-import { subscribePanelPush } from "@/lib/panel-push";
 import {
   inboxMediaLabel,
   INBOX_QUICK_REPLIES,
@@ -62,8 +62,6 @@ import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import {
   bundleFromAction,
   contextAfterSwitch,
-  inboxBtn as btn,
-  inboxBtnDark as btnDark,
   inboxEmptyState as empty,
   isCrmNavFilter,
   isPressureFilter,
@@ -1141,193 +1139,35 @@ export function InboxScreen({
 
   return (
     <div className="mx-auto flex max-w-[1240px] flex-col gap-2 pb-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h1 className="text-xl leading-6 font-extrabold tracking-tight">Inbox WhatsApp</h1>
-          <p className="text-xs text-muted">Meta · CRM · {roleLabel}</p>
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
-          <div className="flex items-center gap-1">
-          {!navIsCrm && crmQueue.length > 0 ? (
-            <button
-              type="button"
-              className={btn}
-              title="Cola de seguimientos CRM abiertos (vence → alta); te asigna si está libre"
-              onClick={openNextCrm}
-            >
-              Sig. CRM
-              {crmQueue.length > 1 ? ` (${crmQueue.length})` : ""}
-            </button>
-          ) : null}
-          {replyQueueForUi.length > 0 ? (
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                className={btn}
-                title={
-                  filter === "overdue"
-                    ? "Anterior CRM vencido (tecla [); te asigna si está libre"
-                    : filter === "crmtoday"
-                      ? "Anterior CRM de hoy (tecla [); te asigna si está libre"
-                      : filter === "crmhigh"
-                        ? "Anterior CRM alta (tecla [); te asigna si está libre"
-                        : filter === "crmmine"
-                          ? "Anterior CRM mío (tecla [); te asigna si está libre"
-                          : navIsCrm
-                            ? "Anterior seguimiento CRM (tecla [); te asigna si está libre"
-                            : replyFilter === "urgent"
-                              ? "Anterior ventana <2 h (tecla [); te asigna si está libre"
-                              : replyFilter === "template"
-                                ? "Anterior que necesita plantilla (tecla [); te asigna si está libre"
-                                : "Anterior por responder (tecla [); te asigna si está libre"
-                }
-                disabled={!prevReply || replyQueueForUi.length < 2}
-                onClick={openPrevReply}
-              >
-                Ant.
-              </button>
-              <button
-                type="button"
-                className={btnDark}
-                title={
-                  filter === "overdue"
-                    ? "Siguiente CRM vencido (tecla ]); te asigna si está libre"
-                    : filter === "crmtoday"
-                      ? "Siguiente CRM de hoy (tecla ]); te asigna si está libre"
-                      : filter === "crmhigh"
-                        ? "Siguiente CRM alta (tecla ]); te asigna si está libre"
-                        : filter === "crmmine"
-                          ? "Siguiente CRM mío (tecla ]); te asigna si está libre"
-                          : navIsCrm
-                            ? "Siguiente seguimiento CRM (tecla ]); te asigna si está libre"
-                            : replyFilter === "urgent"
-                              ? "Siguiente ventana <2 h (tecla ]); te asigna si está libre"
-                              : replyFilter === "template"
-                                ? "Siguiente que necesita plantilla (tecla ]); te asigna si está libre"
-                                : "Siguiente por responder (tecla ]); te asigna si está libre"
-                }
-                onClick={openNextReply}
-              >
-                {filter === "overdue"
-                  ? "Sig. Venc."
-                  : filter === "crmtoday"
-                    ? "Sig. Hoy"
-                    : filter === "crmhigh"
-                      ? "Sig. Alta"
-                      : filter === "crmmine"
-                        ? "Sig. Míos"
-                        : navIsCrm
-                          ? "Sig. CRM"
-                          : replyFilter === "urgent"
-                            ? "Sig. <2h"
-                            : replyFilter === "template"
-                              ? "Sig. Plant."
-                              : "Sig. Resp."}
-                {replyQueueForUi.length > 1 ? ` (${replyQueueForUi.length})` : ""}
-              </button>
-            </div>
-          ) : null}
-          </div>
-          <div className="flex items-center gap-1 border-l border-line pl-1.5">
-          <button
-            type="button"
-            className={btn}
-            title={
-              chimeMuted
-                ? "Activar pitido al llegar un mensaje"
-                : "Silenciar pitido al llegar un mensaje"
-            }
-            aria-pressed={chimeMuted}
-            onClick={() => {
-              const next = !chimeMuted;
-              setChimeMuted(next);
-              setInboxArrivalChimeMuted(next);
-            }}
-          >
-            {chimeMuted ? "Mute" : "Sonido"}
-          </button>
-          {notifyOffer ? (
-            <button
-              type="button"
-              className={btn}
-              title="Activar avisos push (WhatsApp, pedidos, incidencias) aunque el panel esté cerrado"
-              onClick={() => {
-                void subscribePanelPush().then((result) => {
-                  setNotifyOffer(
-                    typeof Notification !== "undefined" && Notification.permission === "default",
-                  );
-                  if (!result.ok && typeof Notification !== "undefined") {
-                    setNotifyOffer(Notification.permission === "default");
-                  }
-                });
-              }}
-            >
-              Avisos
-            </button>
-          ) : null}
-          <Link href="/panel/whatsapp" className={btn} title="Conexión Meta WhatsApp">
-            Meta
-          </Link>
-          </div>
-        </div>
-      </div>
-
-      {feedbackError && !sendState.error ? (
-        <p className="text-xs text-danger">{feedbackError}</p>
-      ) : null}
-      {feedbackOk && !sendState.ok ? (
-        <p className={cx("text-xs", feedbackOkIsWarn ? "text-warning" : "text-success")}>
-          {feedbackOk}
-        </p>
-      ) : null}
-      {queueNotice ? (
-        <p role="status" className="text-xs font-medium text-muted">
-          {queueNotice}
-          <button
-            type="button"
-            className="ml-2 font-semibold text-ink underline-offset-2 hover:underline"
-            onClick={() => setQueueNotice(null)}
-          >
-            Cerrar
-          </button>
-        </p>
-      ) : null}
-
-      {arrivalNotice ? (
-        <div
-          role="status"
-          className="elevate-1 flex items-center gap-2 rounded-[10px] border border-line bg-card px-2.5 py-2"
-        >
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] font-semibold text-ink">
-              Nuevo · {arrivalNotice.name}
-            </p>
-            <p className="truncate text-[11px] text-muted">{arrivalNotice.preview}</p>
-          </div>
-          <button
-            type="button"
-            className={btnDark}
-            title="Abrir y asignarme si está libre"
-            onClick={() => {
-              const id = arrivalNotice.id;
-              setArrivalNotice(null);
-              setFilter("awaiting");
-              openConversation(id, { claimIfFree: true });
-            }}
-          >
-            Abrir
-          </button>
-          <button
-            type="button"
-            className={btn}
-            aria-label="Cerrar aviso (Esc)"
-            title="Cerrar (Esc)"
-            onClick={() => setArrivalNotice(null)}
-          >
-            ×
-          </button>
-        </div>
-      ) : null}
+      <InboxScreenToolbar
+        roleLabel={roleLabel}
+        navIsCrm={navIsCrm}
+        crmQueue={crmQueue}
+        replyQueueForUi={replyQueueForUi}
+        filter={filter}
+        replyFilter={replyFilter}
+        prevReply={prevReply}
+        openPrevReply={openPrevReply}
+        openNextReply={openNextReply}
+        openNextCrm={openNextCrm}
+        chimeMuted={chimeMuted}
+        setChimeMuted={setChimeMuted}
+        notifyOffer={notifyOffer}
+        setNotifyOffer={setNotifyOffer}
+      />
+      <InboxScreenNotices
+        feedbackError={feedbackError}
+        feedbackOk={feedbackOk}
+        feedbackOkIsWarn={feedbackOkIsWarn}
+        sendHasError={Boolean(sendState.error)}
+        sendHasOk={Boolean(sendState.ok)}
+        queueNotice={queueNotice}
+        setQueueNotice={setQueueNotice}
+        arrivalNotice={arrivalNotice}
+        setArrivalNotice={setArrivalNotice}
+        setFilter={setFilter}
+        openConversation={openConversation}
+      />
 
       <div className="grid min-h-[min(78vh,42rem)] gap-2 lg:grid-cols-[220px_minmax(0,1fr)]">
         <InboxConversationAside
