@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { InboxConversationAside } from "@/components/panel/inbox-aside";
 import { inboxDeliveryMark } from "@/components/panel/inbox-delivery-mark";
 import {
@@ -16,18 +16,14 @@ import { useInboxCrm } from "@/components/panel/use-inbox-crm";
 import { useInboxHotkeys } from "@/components/panel/use-inbox-hotkeys";
 import { useInboxOpen } from "@/components/panel/use-inbox-open";
 import { useInboxQueues } from "@/components/panel/use-inbox-queues";
+import { useInboxThreadState } from "@/components/panel/use-inbox-thread-state";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
   normalizeCrmPhone,
   type PhoneFollowupChip,
   type PhoneOrderChip,
 } from "@/lib/crm-contacts";
-import {
-  inboxMediaLabel,
-  INBOX_QUICK_REPLIES,
-  type InboxQuickReply,
-  type QuickReplyCategory,
-} from "@/lib/inbox-quick-replies";
+import { INBOX_QUICK_REPLIES, type InboxQuickReply } from "@/lib/inbox-quick-replies";
 import {
   type InboxFilterBadgeCounts,
   type InboxActionState,
@@ -151,7 +147,6 @@ export function InboxScreen({
   const activeStampRef = useRef("");
   const prevActiveForStampRef = useRef<string | null>(null);
   const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
-  const typingSentAtRef = useRef<{ id: string; at: number } | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -434,71 +429,39 @@ export function InboxScreen({
     });
   }, [templateKey, selectedTemplate?.body, active?.contactName, templatePositions]);
 
-  const threadRef = useRef<HTMLDivElement>(null);
-  const composerRef = useRef<HTMLTextAreaElement>(null);
-  const [composerKey, setComposerKey] = useState(0);
-  const [draft, setDraft] = useState("");
-  const [quickCategory, setQuickCategory] = useState<QuickReplyCategory | "">("");
-  const [quickReplyId, setQuickReplyId] = useState("");
-  const [showFailed, setShowFailed] = useState(false);
-  const [threadQuery, setThreadQuery] = useState("");
-
-  const failedCount = useMemo(
-    () =>
-      messages.filter((msg) => msg.direction === "outbound" && msg.deliveryStatus === "failed")
-        .length,
-    [messages],
-  );
-
-  const threadMessages = useMemo(() => {
-    const base =
-      showFailed || failedCount === 0
-        ? messages
-        : messages.filter(
-            (msg) => !(msg.direction === "outbound" && msg.deliveryStatus === "failed"),
-          );
-    const q = threadQuery.trim().toLowerCase();
-    if (!q) return base;
-    return base.filter((msg) => {
-      const media = inboxMediaLabel(msg.messageType)?.toLowerCase() || "";
-      return msg.body.toLowerCase().includes(q) || media.includes(q);
-    });
-  }, [messages, showFailed, failedCount, threadQuery]);
-
-  useEffect(() => {
-    setShowFailed(false);
-    setPhoneCopied(false);
-    setCopiedMsgId(null);
-    setBrokenMediaIds({});
-    setThreadQuery("");
-  }, [activeId]);
-
-  useEffect(() => {
-    const el = threadRef.current;
-    if (!el) return;
-    if (threadQuery.trim()) {
-      el.scrollTop = 0;
-      return;
-    }
-    el.scrollTop = el.scrollHeight;
-  }, [activeId, threadMessages, threadQuery]);
-
-  useEffect(() => {
-    if (sendState.ok) setComposerKey((n) => n + 1);
-  }, [sendState.ok, sendState.messages.length]);
-
-  useEffect(() => {
-    const text = draftState.draft?.trim();
-    if (!text) return;
-    setDraft(text);
-    window.requestAnimationFrame(() => {
-      composerRef.current?.focus({ preventScroll: true });
-    });
-  }, [draftState.draft, draftState.ok]);
-
-  useEffect(() => {
-    setDraft("");
-  }, [activeId, composerKey]);
+  const {
+    threadRef,
+    composerRef,
+    composerKey,
+    draft,
+    setDraft,
+    quickCategory,
+    setQuickCategory,
+    quickReplyId,
+    setQuickReplyId,
+    showFailed,
+    setShowFailed,
+    threadQuery,
+    setThreadQuery,
+    failedCount,
+    threadMessages,
+    customerWindow,
+    withinCustomerWindow,
+    maybeSignalTyping,
+    copyActivePhone,
+    copyMessageBody,
+  } = useInboxThreadState({
+    activeId,
+    active,
+    messages,
+    nowTick,
+    sendState,
+    draftState,
+    typingAction,
+    setPhoneCopied,
+    setCopiedMsgId,
+    setBrokenMediaIds,
+  });
 
   const feedbackError =
     sendState.error ||
@@ -531,66 +494,6 @@ export function InboxScreen({
     followState.ok ||
     readState.ok;
   const feedbackOkIsWarn = Boolean(feedbackOk && /no se pudo/i.test(feedbackOk));
-
-  const customerWindow = useMemo(() => {
-    const lastInbound = [...messages].reverse().find((msg) => msg.direction === "inbound");
-    if (!lastInbound) return { open: false, leftLabel: "", urgent: false };
-    const endsAt = new Date(lastInbound.createdAt).getTime() + 24 * 60 * 60 * 1000;
-    const leftMs = endsAt - nowTick;
-    if (!Number.isFinite(leftMs) || leftMs <= 0) {
-      return { open: false, leftLabel: "", urgent: false };
-    }
-    const hours = Math.floor(leftMs / 3_600_000);
-    const mins = Math.floor((leftMs % 3_600_000) / 60_000);
-    const leftLabel = hours > 0 ? `${hours}h ${mins}m` : `${Math.max(1, mins)}m`;
-    return { open: true, leftLabel, urgent: leftMs < 2 * 3_600_000 };
-  }, [messages, nowTick]);
-  const withinCustomerWindow = customerWindow.open;
-
-  useEffect(() => {
-    if (!withinCustomerWindow) return;
-    const el = composerRef.current;
-    if (!el || el.disabled) return;
-    el.focus({ preventScroll: true });
-  }, [activeId, composerKey, withinCustomerWindow]);
-
-  function maybeSignalTyping() {
-    if (!activeId || !withinCustomerWindow) return;
-    const now = Date.now();
-    const prev = typingSentAtRef.current;
-    if (prev?.id === activeId && now - prev.at < 20_000) return;
-    typingSentAtRef.current = { id: activeId, at: now };
-    const fd = new FormData();
-    fd.set("conversationId", activeId);
-    startTransition(() => {
-      typingAction(fd);
-    });
-  }
-
-  async function copyActivePhone() {
-    if (!active?.phone) return;
-    try {
-      await navigator.clipboard.writeText(active.phone);
-      setPhoneCopied(true);
-      window.setTimeout(() => setPhoneCopied(false), 1600);
-    } catch {
-      setPhoneCopied(false);
-    }
-  }
-
-  async function copyMessageBody(messageId: string, body: string) {
-    const text = body.trim();
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedMsgId(messageId);
-      window.setTimeout(() => {
-        setCopiedMsgId((current) => (current === messageId ? null : current));
-      }, 1400);
-    } catch {
-      setCopiedMsgId(null);
-    }
-  }
 
   useInboxHotkeys({
     threadQuery,
