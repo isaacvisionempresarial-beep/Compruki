@@ -1,4 +1,4 @@
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push";
 import {
   pushVapidConfigured,
   pushVapidPrivateKey,
@@ -39,7 +39,7 @@ function shouldThrottleWhatsApp(tenantId: string, phone: string) {
 
 function ensureVapid() {
   if (!pushVapidConfigured()) return false;
-  webpush.setVapidDetails(pushVapidSubject(), pushVapidPublicKey(), pushVapidPrivateKey());
+  setVapidDetails(pushVapidSubject(), pushVapidPublicKey(), pushVapidPrivateKey());
   return true;
 }
 
@@ -68,7 +68,7 @@ async function deliverToTenant(
   await Promise.all(
     targets.map(async (row) => {
       try {
-        await webpush.sendNotification(
+        await sendNotification(
           {
             endpoint: row.endpoint,
             keys: { p256dh: row.p256dh, auth: row.auth },
