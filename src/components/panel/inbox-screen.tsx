@@ -2279,52 +2279,25 @@ export function InboxScreen({
                             <option value="clear">Sin fecha (C)</option>
                           </select>
                         </form>
-                        <div className="ml-auto flex shrink-0 items-center gap-1">
-                          {openFollowups.length > 1 ? (
-                            <button
-                              type="button"
-                              className={btn}
-                              title="Ver el siguiente seguimiento abierto de este celular"
-                              onClick={cycleCrmFollowup}
-                            >
-                              {Math.max(
-                                1,
-                                openFollowups.findIndex((item) => item.id === activeFollowup.id) + 1,
-                              )}
-                              /{openFollowups.length}
-                            </button>
-                          ) : null}
-                          <form action={resolveFollowAction} className="flex shrink-0 items-center gap-1">
-                            <input type="hidden" name="conversationId" value={active?.id || ""} />
-                            <input type="hidden" name="followupId" value={activeFollowup.id} />
-                            <button
-                              type="submit"
-                              name="status"
-                              value="done"
-                              disabled={resolvingFollow}
-                              className={btnDark}
-                              title="Marcar hecho (tecla H); si no quedan aquí, pasa al siguiente CRM"
-                            >
-                              {resolvingFollow ? "…" : "Hecho"}
-                            </button>
-                            <button
-                              type="submit"
-                              name="status"
-                              value="dismissed"
-                              disabled={resolvingFollow}
-                              className={btn}
-                              title="Descartar (tecla D); si no quedan aquí, pasa al siguiente CRM"
-                              aria-label="Descartar seguimiento"
-                            >
-                              ×
-                            </button>
-                          </form>
-                        </div>
+                        {openFollowups.length > 1 ? (
+                          <button
+                            type="button"
+                            className={cx(btn, "ml-auto")}
+                            title="Ver el siguiente seguimiento abierto de este celular"
+                            onClick={cycleCrmFollowup}
+                          >
+                            {Math.max(
+                              1,
+                              openFollowups.findIndex((item) => item.id === activeFollowup.id) + 1,
+                            )}
+                            /{openFollowups.length}
+                          </button>
+                        ) : null}
                       </div>
-                      <div className="flex min-w-0 items-center gap-1">
+                      <div className="flex min-w-0 flex-wrap items-center gap-1">
                         <form
                           action={crmNoteAction}
-                          className="min-w-0 flex-1"
+                          className="min-w-0 w-full max-w-[14rem] sm:max-w-[16rem]"
                           onBlur={(event) => {
                             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
                               event.currentTarget.requestSubmit();
@@ -2340,7 +2313,7 @@ export function InboxScreen({
                             maxLength={400}
                             placeholder="Nota CRM…"
                             aria-label="Nota del seguimiento"
-                            title="Enter o salir del campo para guardar"
+                            title="Nota guardada del seguimiento. Enter o salir del campo para guardar."
                             disabled={savingCrmNote}
                             className={cx(ctrl, "w-full")}
                             onKeyDown={(event) => {
@@ -2366,6 +2339,34 @@ export function InboxScreen({
                         >
                           Clientes
                         </Link>
+                        <form
+                          action={resolveFollowAction}
+                          className="ml-auto flex shrink-0 items-center gap-1"
+                        >
+                          <input type="hidden" name="conversationId" value={active?.id || ""} />
+                          <input type="hidden" name="followupId" value={activeFollowup.id} />
+                          <button
+                            type="submit"
+                            name="status"
+                            value="done"
+                            disabled={resolvingFollow}
+                            className={btnDark}
+                            title="Marcar hecho (tecla H); si no quedan aquí, pasa al siguiente CRM"
+                          >
+                            {resolvingFollow ? "…" : "Hecho"}
+                          </button>
+                          <button
+                            type="submit"
+                            name="status"
+                            value="dismissed"
+                            disabled={resolvingFollow}
+                            className={btn}
+                            title="Descartar (tecla D); si no quedan aquí, pasa al siguiente CRM"
+                            aria-label="Descartar seguimiento"
+                          >
+                            ×
+                          </button>
+                        </form>
                       </div>
                     </div>
                   ) : (

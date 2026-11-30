@@ -421,11 +421,19 @@ export async function ensureLeadFromInbound(input: {
 
     if (existing && existing.length > 0) return { created: false };
 
-    const note = (input.preview?.trim() || "Mensaje entrante por WhatsApp").slice(0, 400);
+    // No usar saludos cortos ("Hola", "Hols", etc.) como nota CRM permanente.
+    const preview = (input.preview?.trim() || "").replace(/\s+/g, " ").slice(0, 400);
+    const greetingOnly = /^(hola|hols|buenas|buen[oa]s?\s+d[ií]as?|hey|hi|ok|listo|si|sí)[\s!.?]*$/i.test(
+      preview,
+    );
+    const note =
+      !preview || preview.length < 8 || greetingOnly
+        ? "Mensaje entrante por WhatsApp"
+        : preview;
     const result = await createFollowup({
       phone: phone.length >= 7 ? phone : waPhone!,
       customerName: (input.customerName || "").trim().slice(0, 120),
-      note: note.length >= 4 ? note : "Mensaje entrante por WhatsApp",
+      note,
       stage: "nuevo",
       priority: "normal",
       createdBy: "whatsapp-inbound",
