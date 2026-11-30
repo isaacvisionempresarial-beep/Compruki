@@ -6,19 +6,10 @@ import { parsePesos, parseVariants, productMargin, type CatalogProduct } from "@
 import { cx } from "@/lib/cx";
 import { formatCop, formatDay } from "@/lib/format";
 import { type StoredSkuLine } from "@/lib/store-order";
-import {
-  CampaignLink,
-  FichaDriftNotice,
-  ProductMarks,
-  SkuCostApply,
-} from "@/components/panel/catalog-shared";
-import {
-  AnswersBuyerPreview,
-  Field,
-  inputClass,
-  MoneyField,
-} from "@/components/panel/product-editor-shared";
+import { CampaignLink, ProductMarks } from "@/components/panel/catalog-shared";
 import { ProductEditorMediaSection } from "@/components/panel/product-editor-media";
+import { ProductEditorPricingFields } from "@/components/panel/product-editor-pricing-fields";
+import { ProductEditorProductFields } from "@/components/panel/product-editor-product-fields";
 import { useProductEditorMedia } from "@/components/panel/use-product-editor-media";
 
 export { ProductDangerZone } from "@/components/panel/product-danger-zone";
@@ -70,7 +61,9 @@ export function ProductEditor({
   const shipping = parsePesos(amounts.shipping);
   const commissions = parsePesos(amounts.commissions);
   const amountsReady = price !== null && cost !== null && shipping !== null && commissions !== null;
-  const margin = amountsReady ? productMargin({ price: price!, cost: cost!, shipping: shipping!, commissions: commissions! }) : null;
+  const margin = amountsReady
+    ? productMargin({ price: price!, cost: cost!, shipping: shipping!, commissions: commissions! })
+    : null;
   const draftVariants = parseVariants(variantsText);
   const draftSizeKind = draftVariants.length > 0 ? sizeKind : "";
   const fieldsReady = Boolean(title.trim() && sku.trim() && amountsReady && (draftVariants.length === 0 || draftSizeKind));
@@ -135,192 +128,41 @@ export function ProductEditor({
         {product ? <input type="hidden" name="id" value={product.id} /> : null}
         {product ? <input type="hidden" name="previousSku" value={product.sku} /> : null}
 
-        <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Producto</p>
-          <div className="mt-1.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="sm:col-span-2">
-              <Field label="Nombre" htmlFor="title">
-                <input
-                  id="title"
-                  name="title"
-                  required
-                  value={title}
-                  maxLength={120}
-                  className={inputClass}
-                  onChange={(event) => setTitle(event.target.value)}
-                />
-              </Field>
-            </div>
-            <Field label="SKU" htmlFor="sku" hint={canManageCommerce ? undefined : "Solo propietario"}>
-              <input
-                id="sku"
-                name="sku"
-                required
-                readOnly={!canManageCommerce}
-                value={sku}
-                autoCapitalize="characters"
-                className={canManageCommerce ? inputClass : `${inputClass} bg-subtle`}
-                onChange={(event) => setSku(event.target.value)}
-              />
-            </Field>
-            <Field label="Categoría" htmlFor="category">
-              <input
-                id="category"
-                name="category"
-                value={category}
-                maxLength={40}
-                className={inputClass}
-                onChange={(event) => setCategory(event.target.value)}
-              />
-            </Field>
-            <Field label="Ref. proveedor" htmlFor="externalRef">
-              <input
-                id="externalRef"
-                name="externalRef"
-                value={externalRef}
-                className={inputClass}
-                onChange={(event) => setExternalRef(event.target.value)}
-              />
-            </Field>
-            <div className="sm:col-span-2 lg:col-span-3">
-              <Field label="Tallas o tamaños" htmlFor="variants" hint="Opcional · una por línea">
-                <input
-                  id="variants"
-                  name="variants"
-                  value={variantsText.replace(/\n/g, ", ")}
-                  className={inputClass}
-                  placeholder="S, M, L…"
-                  onChange={(event) =>
-                    setVariantsText(
-                      event.target.value
-                        .split(",")
-                        .map((part) => part.trim())
-                        .filter(Boolean)
-                        .join("\n"),
-                    )
-                  }
-                />
-              </Field>
-              {variantsText.trim() ? (
-                <div className="mt-1 flex flex-wrap gap-3 text-[11px]">
-                  <label className="inline-flex items-center gap-1.5">
-                    <input type="radio" name="sizeKind" value="talla" checked={sizeKind === "talla"} onChange={() => setSizeKind("talla")} />
-                    Tallas
-                  </label>
-                  <label className="inline-flex items-center gap-1.5">
-                    <input type="radio" name="sizeKind" value="tamano" checked={sizeKind === "tamano"} onChange={() => setSizeKind("tamano")} />
-                    Tamaños
-                  </label>
-                </div>
-              ) : null}
-            </div>
-          </div>
-          <div className="mt-2 grid gap-2 xl:grid-cols-2">
-            <Field label="Descripción" htmlFor="description">
-              <textarea
-                id="description"
-                name="description"
-                rows={3}
-                value={description}
-                maxLength={2000}
-                className={`${inputClass} h-auto min-h-[4rem] py-1.5`}
-                onChange={(event) => setDescription(event.target.value)}
-              />
-            </Field>
-            <Field label="Beneficios" htmlFor="highlights" hint="Una idea por línea">
-              <textarea
-                id="highlights"
-                name="highlights"
-                rows={3}
-                value={highlights}
-                maxLength={2000}
-                className={`${inputClass} h-auto min-h-[4rem] py-1.5`}
-                onChange={(event) => setHighlights(event.target.value)}
-              />
-            </Field>
-          </div>
-          <details className="mt-2 rounded-[8px] border border-line bg-canvas px-2.5 py-1.5">
-            <summary className="cursor-pointer text-[11px] font-semibold text-ink">
-              Respuestas para comprador / bot
-            </summary>
-            <div className="mt-1.5 pb-1">
-              <Field label="P: pregunta · R: respuesta" htmlFor="answers">
-                <textarea
-                  id="answers"
-                  name="answers"
-                  rows={3}
-                  value={answers}
-                  maxLength={2000}
-                  className={`${inputClass} h-auto min-h-[4rem] py-1.5`}
-                  onChange={(event) => setAnswers(event.target.value)}
-                />
-              </Field>
-              <AnswersBuyerPreview answers={answers} />
-            </div>
-          </details>
-        </div>
+        <ProductEditorProductFields
+          title={title}
+          setTitle={setTitle}
+          description={description}
+          setDescription={setDescription}
+          highlights={highlights}
+          setHighlights={setHighlights}
+          answers={answers}
+          setAnswers={setAnswers}
+          sku={sku}
+          setSku={setSku}
+          externalRef={externalRef}
+          setExternalRef={setExternalRef}
+          category={category}
+          setCategory={setCategory}
+          variantsText={variantsText}
+          setVariantsText={setVariantsText}
+          sizeKind={sizeKind}
+          setSizeKind={setSizeKind}
+          canManageCommerce={canManageCommerce}
+        />
 
-        <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Precio y estado</p>
-            <p className={cx("text-sm font-bold tabular-nums", margin !== null && margin < 0 ? "text-warning" : "text-accent-strong")}>
-              Margen {margin === null ? "—" : formatCop(margin)}
-            </p>
-          </div>
-          {!canManageCommerce ? (
-            <p className="mt-1 text-[11px] text-muted">Precio y publicación: solo propietario. Puedes cambiar disponibilidad.</p>
-          ) : null}
-          <div className="mt-1.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            <MoneyField label="Precio" name="price" title="Precio de venta" value={amounts.price} readOnly={!canManageCommerce} onValue={(price) => setAmounts((current) => ({ ...current, price }))} />
-            <MoneyField label="Costo" name="cost" title="Costo del producto" value={amounts.cost} readOnly={!canManageCommerce} onValue={(cost) => setAmounts((current) => ({ ...current, cost }))} />
-            <MoneyField label="Envío" name="shipping" title="Envío estimado" value={amounts.shipping} readOnly={!canManageCommerce} onValue={(shipping) => setAmounts((current) => ({ ...current, shipping }))} />
-            <MoneyField label="Comisiones" name="commissions" title="Comisiones estimadas" value={amounts.commissions} readOnly={!canManageCommerce} onValue={(commissions) => setAmounts((current) => ({ ...current, commissions }))} />
-          </div>
-          {margin !== null && margin < 0 ? (
-            <p className="mt-1.5 text-[11px] text-warning">Margen negativo: revísalo antes de publicar.</p>
-          ) : null}
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-2 text-sm">
-            {canManageCommerce ? (
-              <label className="inline-flex items-center gap-2">
-                <input type="checkbox" name="published" checked={published} className="h-4 w-4" onChange={(event) => setPublished(event.target.checked)} />
-                Publicado en tienda
-              </label>
-            ) : (
-              <span className="text-muted">
-                {published ? <input type="hidden" name="published" value="on" /> : null}
-                {published ? "Publicado" : "Sin publicar"}
-              </span>
-            )}
-            <label className="inline-flex items-center gap-2">
-              <input
-                type="checkbox"
-                name="unavailable"
-                checked={unavailable}
-                className="h-4 w-4"
-                onChange={(event) => setUnavailable(event.target.checked)}
-              />
-              No disponible para pedir
-            </label>
-          </div>
-          <FichaDriftNotice
-            lines={storedLines}
-            amounts={{
-              price: parsePesos(amounts.price),
-              cost: parsePesos(amounts.cost),
-              shipping: parsePesos(amounts.shipping),
-              commissions: parsePesos(amounts.commissions),
-            }}
-          />
-          {product ? (
-            <SkuCostApply
-              product={product}
-              lines={storedLines}
-              amounts={amounts}
-              costPreview={costPreview}
-              canManageCommerce={canManageCommerce}
-            />
-          ) : null}
-        </div>
+        <ProductEditorPricingFields
+          amounts={amounts}
+          setAmounts={setAmounts}
+          margin={margin}
+          published={published}
+          setPublished={setPublished}
+          unavailable={unavailable}
+          setUnavailable={setUnavailable}
+          canManageCommerce={canManageCommerce}
+          storedLines={storedLines}
+          product={product}
+          costPreview={costPreview}
+        />
 
         <ProductEditorMediaSection product={product} media={media} />
 
@@ -339,7 +181,10 @@ export function ProductEditor({
               {[...product.history].reverse().map((entry) => {
                 const entryMargin = entry.price - entry.cost - entry.shipping - entry.commissions;
                 return (
-                  <li key={entry.id} className="grid gap-0.5 border-t border-line py-1.5 text-[12px] sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
+                  <li
+                    key={entry.id}
+                    className="grid gap-0.5 border-t border-line py-1.5 text-[12px] sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3"
+                  >
                     <span className="text-muted">{formatDay(entry.changedAt.slice(0, 10))}</span>
                     <span>
                       <span className="font-medium">{entry.summary}</span>
@@ -375,4 +220,3 @@ export function ProductEditor({
     </div>
   );
 }
-
