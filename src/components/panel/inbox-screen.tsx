@@ -20,9 +20,10 @@ import { cx } from "@/lib/cx";
 import { formatRelativeShort, formatWindowLeft } from "@/lib/format";
 import { orderFocusHref } from "@/lib/store-order";
 import {
+  claimInboxArrivalSignal,
   isInboxArrivalChimeMuted,
-  playInboxArrivalChime,
   setInboxArrivalChimeMuted,
+  unlockInboxArrivalChime,
 } from "@/lib/inbox-arrival-chime";
 import { subscribePanelPush } from "@/lib/panel-push";
 import {
@@ -577,11 +578,16 @@ export function InboxScreen({
   );
 
   useEffect(() => {
+    unlockInboxArrivalChime();
+  }, []);
+
+  useEffect(() => {
     const previous = prevUnreadRef.current;
     prevUnreadRef.current = unreadTotal;
     if (previous === null || unreadTotal <= previous) return;
+    // Incluye el chat abierto: si no, no suena cuando el cliente escribe en ese hilo.
     const candidate = [...conversations]
-      .filter((item) => item.unreadCount > 0 && item.id !== activeId)
+      .filter((item) => item.unreadCount > 0)
       .sort((a, b) => (b.lastMessageAt || "").localeCompare(a.lastMessageAt || ""))[0];
     if (!candidate) return;
     const notice = {
@@ -589,8 +595,9 @@ export function InboxScreen({
       name: candidate.contactName || candidate.phone,
       preview: candidate.lastMessagePreview || "Nuevo mensaje",
     };
+    const key = `inbox:${candidate.id}:${candidate.lastMessageAt}:${unreadTotal}`;
+    if (!claimInboxArrivalSignal(key)) return;
     setArrivalNotice(notice);
-    playInboxArrivalChime();
     if (
       typeof window !== "undefined" &&
       "Notification" in window &&

@@ -13,6 +13,7 @@ import {
 } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Icon, type IconName } from "@/components/icons";
+import { PanelInboxAlerts } from "@/components/panel/panel-inbox-alerts";
 import { PanelPushEnable } from "@/components/panel/panel-push-enable";
 import { cx } from "@/lib/cx";
 import { useRouteFocus } from "@/lib/use-route-focus";
@@ -236,6 +237,7 @@ export function PanelShell({
   return (
     <PanelQueryContext.Provider value={query}>
       <div className="min-h-dvh bg-canvas">
+        <PanelInboxAlerts enabled={canOpenInbox} />
         <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] lg:block">
           <Sidebar storeName={storeName} groups={groups} />
         </aside>
