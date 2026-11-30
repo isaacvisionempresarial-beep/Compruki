@@ -2,31 +2,41 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { AttentionSheet } from "@/components/panel/attention-sheet";
-import { CloseSheet } from "@/components/panel/close-sheet";
+import { DashboardAttentionSection } from "@/components/panel/dashboard-attention";
+import { DashboardProductSection, productSearchHaystack } from "@/components/panel/dashboard-products";
 import { CloseBasisControl, PeriodControl } from "@/components/panel/period-control";
 import { usePanelQuery } from "@/components/panel/panel-shell";
-import { CollectedPill, StatusPill } from "@/components/panel/status-pill";
-import { STATUS_LABEL, type Period } from "@/lib/demo-data";
+import { type Period } from "@/lib/demo-data";
 import { cx } from "@/lib/cx";
-import { formatCop, formatDay } from "@/lib/format";
-import { accountHoldNote, attentionCostAside, attentionQueueIsOwnerMoney, attentionQueues, awaitsDropiNumber, closePhrase, lineName, needsClosedDropiNumber, needsIncidenceDropiNumber, orderFocusHref, costDrift, costDriftNote, ordersInSpan, priceDrift, orderPriceStayNote, resultDriftNote, resultsByProduct, samePhoneMatches, orderCostCopyNote, outsideCostCopyNote, periodCostShiftNote, skuCostPreviewNote, storedSkuLines, summarizeStoreOrders, syncSectionHref, widerPeriodWithResults, type CloseBasis, type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
+import { formatCop } from "@/lib/format";
+import {
+  accountHoldNote,
+  attentionCostAside,
+  attentionQueueIsOwnerMoney,
+  attentionQueues,
+  awaitsDropiNumber,
+  closePhrase,
+  needsClosedDropiNumber,
+  needsIncidenceDropiNumber,
+  orderFocusHref,
+  costDrift,
+  costDriftNote,
+  ordersInSpan,
+  priceDrift,
+  orderPriceStayNote,
+  resultsByProduct,
+  orderCostCopyNote,
+  periodCostShiftNote,
+  summarizeStoreOrders,
+  syncSectionHref,
+  widerPeriodWithResults,
+  type CloseBasis,
+  type CostGuide,
+  type PriceGuide,
+  type SizeGuide,
+  type StoreOrder,
+} from "@/lib/store-order";
 import type { OpsSnapshot } from "@/server/ops-snapshot";
-
-function outsideCopyNote(all: StoreOrder[], sku: string, guides: CostGuide[]) {
-  const guide = guides.find((item) => item.sku === sku);
-  if (!guide) return "";
-  return outsideCostCopyNote(storedSkuLines(all, sku), guide);
-}
-
-function periodCostPreview(shown: StoreOrder[], all: StoreOrder[], sku: string, guides: CostGuide[]) {
-  const guide = guides.find((item) => item.sku === sku);
-  if (!guide) return "";
-  const seen = new Set(shown.map((order) => order.number));
-  return skuCostPreviewNote(shown, sku, guide, "este período", all.filter((order) => !seen.has(order.number)));
-}
-
-const homeProductGrid = "md:grid-cols-[minmax(0,1.4fr)_minmax(7.5rem,1fr)_minmax(7.5rem,1fr)_minmax(7.5rem,1fr)]";
 
 export type AgentPendingSummary = {
   total: number;
@@ -99,7 +109,7 @@ export function Dashboard({
   const productResults = useMemo(() => {
     if (!query) return productRows;
     return productRows.filter((row) =>
-      [row.title, row.sku, resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides), periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides), outsideCopyNote(storeOrders, row.sku, costGuides), ...row.sizes.map((size) => size.label), ...row.sources.map((source) => source.number)].some((value) => value.toLocaleLowerCase("es").includes(query)),
+      productSearchHaystack(row, storeInPeriod, storeOrders, priceGuides, costGuides).some((value) => value.toLocaleLowerCase("es").includes(query)),
     );
   }, [costGuides, priceGuides, productRows, query, storeInPeriod]);
   const attention = useMemo(
@@ -613,228 +623,31 @@ export function Dashboard({
         </ul>
       </section>
 
-      <section className="mt-4" aria-labelledby="por-producto">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Productos</p>
-            <h2 id="por-producto" className="mt-0.5 text-base font-bold">Por producto ({productResults.length})</h2>
-            <p className="mt-0.5 text-xs text-muted">Mismo período y fecha que las cifras de arriba.</p>
-          </div>
-          <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-            <Link href="/panel/rentabilidad" className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle">
-              Rentabilidad
-            </Link>
-          </nav>
-        </div>
-        {productResults.length === 0 ? (
-          <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2">
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-            <p className="mt-0.5 text-sm text-muted">
-              {productRows.length > 0
-                ? "Ningún producto coincide con la búsqueda."
-                : `En este período no hay pedidos confirmados ni devueltos.${widerStorePeriod ? ` En ${closePhrase(widerStorePeriod, basis)} sí hay.` : ""}`}
-            </p>
-          </div>
-        ) : (
-          <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
-            <div
-              className={cx(
-                "hidden items-end gap-4 border-b border-line bg-canvas px-3 py-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase md:grid",
-                homeProductGrid,
-              )}
-            >
-              <span>Producto</span>
-              <span className="text-right">Margen estimado</span>
-              <span className="text-right">Utilidad realizada</span>
-              <span className="text-right">Devuelto</span>
-            </div>
-            <ul className="divide-y divide-line">
-              {productResults.map((row) => (
-                <li key={row.sku} className={cx("grid items-start gap-3 px-3 py-2 md:gap-4", homeProductGrid)}>
-                  <div className="min-w-0">
-                    <p className="text-base font-bold">{row.title}</p>
-                    <p className="mt-1 text-xs text-muted">{row.sku}</p>
-                    {resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides) ? (
-                      <p className="mt-1 text-xs leading-5 text-warning">{resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides)}</p>
-                    ) : null}
-                    {periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides) ? (
-                      <p className="mt-1 text-xs leading-5">{periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides)}</p>
-                    ) : null}
-                    {outsideCopyNote(storeOrders, row.sku, costGuides) ? (
-                      <p className="mt-1 text-xs leading-5">{outsideCopyNote(storeOrders, row.sku, costGuides)}</p>
-                    ) : null}
-                    {row.sources.length > 0 ? (
-                      <ul className="mt-2 space-y-1 text-sm leading-5">
-                        {row.sources.map((source) => (
-                          <li key={source.number}>
-                            <Link href={orderFocusHref(source.number)} className="font-semibold text-accent-strong">
-                              {source.number}
-                            </Link>
-                            <span className="text-muted"> · {STATUS_LABEL[source.status]}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                  <HomeProductFigure
-                    label="Margen estimado"
-                    value={productFigure(row.confirmedUnits, row.estimatedMissingUnits, row.estimatedMargin)}
-                    detail={
-                      row.confirmedUnits > 0
-                        ? `${row.confirmedUnits === 1 ? "1 unidad confirmada" : `${row.confirmedUnits} unidades confirmadas`}. Total guardado ${formatCop(row.confirmedAmount)}.`
-                        : "Sin unidades confirmadas en este período."
-                    }
-                  />
-                  <HomeProductFigure
-                    label="Utilidad realizada"
-                    value={productFigure(row.realizedUnits, row.realizedMissingUnits, row.realizedMargin)}
-                    detail={
-                      row.realizedUnits > 0 && row.realizedMissingUnits === row.realizedUnits
-                        ? canManageOrderMoney
-                          ? "Sin costo, no entra en la utilidad."
-                          : "Sin costo, no entra en la utilidad. Lo copia el propietario."
-                        : row.realizedUnits > 0
-                          ? `${row.realizedUnits === 1 ? "1 unidad entregada y cobrada" : `${row.realizedUnits} unidades entregadas y cobradas`}`
-                          : "Todavía no entra en la utilidad."
-                    }
-                  />
-                  <HomeProductFigure
-                    label="Devuelto"
-                    value={formatCop(row.returnedAmount)}
-                    detail={
-                      row.returnFreight > 0
-                        ? `Total guardado. Flete de devolución ${formatCop(row.returnFreight)} que resta de la utilidad.`
-                        : "Total guardado. No entra a la utilidad."
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <CloseSheet orders={storeInPeriod} rest={storeOrders.filter((order) => !storeInPeriod.some((shown) => shown.number === order.number))} period={storePeriod} basis={basis} guides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} fieldId="cierre-tienda" />
-      </section>
+      <DashboardProductSection
+        productResults={productResults}
+        productRows={productRows}
+        widerStorePeriod={widerStorePeriod}
+        storePeriod={storePeriod}
+        basis={basis}
+        storeInPeriod={storeInPeriod}
+        storeOrders={storeOrders}
+        sizeGuides={sizeGuides}
+        priceGuides={priceGuides}
+        costGuides={costGuides}
+        canManageOrderMoney={canManageOrderMoney}
+      />
 
-      <section className="mt-4" aria-labelledby="por-atender">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cola</p>
-            <h2 id="por-atender" className="mt-0.5 text-base font-bold">Por atender ({waiting.length})</h2>
-          </div>
-          <p className="max-w-xl text-xs text-muted">
-            {canManageOrderMoney
-              ? "Misma cola que Pedidos. No se recorta por período. Copiarla no envía."
-              : "Misma cola que Pedidos. Flete y costo los guarda el propietario. No se recorta por período."}
-          </p>
-        </div>
-        {waiting.length === 0 ? (
-          <div className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
-            <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-            <p className="mt-0.5 text-sm text-muted">
-              {attention.length === 0
-                ? "No hay pedidos esperando un dato o una herramienta."
-                : "Ningún pedido de la cola coincide con la búsqueda."}
-            </p>
-          </div>
-        ) : (
-          <ul className="elevate-1 mt-2 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-card">
-            {waiting.map((row) => {
-              const order = row.order;
-              const phoneCount = samePhoneMatches(order, storeOrders).length;
-              const place = [order.city, order.department].filter(Boolean).join(" · ");
-              const products = order.lines.map((line) => `${line.quantity} × ${lineName(line)}`).join(", ");
-              const driftNote = orderPriceStayNote(order, priceGuides);
-              const costNote = costDriftNote(costDrift(order, costGuides));
-              const copyNote = orderCostCopyNote(order, costGuides);
-              const costAside = attentionCostAside(row.note, order, costGuides, canManageOrderMoney);
-              const hold = driftNote || costNote ? accountHoldNote(order.status) : "";
-              const meta = [
-                place,
-                products,
-                order.campaignEntry ? "Campaña" : "",
-                phoneCount === 1 ? "mismo celular en otro" : phoneCount > 1 ? `mismo celular en ${phoneCount} más` : "",
-                row.also.length > 0 ? `También: ${row.also.join(", ")}` : "",
-              ]
-                .filter(Boolean)
-                .join(" · ");
-              return (
-                <li key={order.id}>
-                  <Link
-                    href={orderFocusHref(order.number)}
-                    className="flex flex-col gap-2 px-3 py-2 hover:bg-canvas sm:flex-row sm:items-center sm:gap-3"
-                  >
-                    <span className="w-[4.75rem] shrink-0">
-                      <span className="block text-sm font-bold">{order.number}</span>
-                      <span className="block text-xs text-muted">{formatDay(order.createdAt.slice(0, 10))}</span>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold">{order.customerName}</span>
-                      <span className="mt-0.5 block truncate text-xs text-muted" title={meta}>
-                        {meta}
-                      </span>
-                      <span className="mt-0.5 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{row.queueTitle}</span>
-                      <span className="block truncate text-sm font-semibold text-warning" title={row.note}>
-                        {row.note}
-                      </span>
-                      {driftNote ? (
-                        <span className="mt-0.5 block text-xs leading-5 text-warning" title={driftNote}>
-                          {driftNote}
-                        </span>
-                      ) : null}
-                      {costNote ? (
-                        <span className="mt-0.5 block text-xs leading-5 text-warning" title={costNote}>
-                          {costNote}
-                        </span>
-                      ) : null}
-                      {costAside ? (
-                        <span className="mt-0.5 block text-xs leading-5">{costAside}</span>
-                      ) : copyNote ? (
-                        <span className="mt-0.5 block text-xs leading-5">{copyNote}</span>
-                      ) : null}
-                      {hold ? (
-                        <span className="mt-0.5 block text-xs leading-5 text-warning" title={hold}>
-                          {hold}
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
-                      <span className="text-right">
-                        <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Total guardado</span>
-                        <span className="text-sm font-semibold tabular-nums whitespace-nowrap">{formatCop(order.total)}</span>
-                      </span>
-                      <span className="inline-flex flex-wrap items-center gap-1.5">
-                        <StatusPill status={order.status} />
-                        {order.collected ? <CollectedPill /> : null}
-                      </span>
-                      <span className="text-sm font-semibold whitespace-nowrap text-primary">{row.cta}</span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        <AttentionSheet orders={storeOrders} guides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
-      </section>
+      <DashboardAttentionSection
+        waiting={waiting}
+        attentionEmpty={attention.length === 0}
+        storeOrders={storeOrders}
+        sizeGuides={sizeGuides}
+        priceGuides={priceGuides}
+        costGuides={costGuides}
+        canManageOrderMoney={canManageOrderMoney}
+      />
     </div>
   );
-}
-
-function HomeProductFigure({ label, value, detail }: { label: string; value: string; detail: string }) {
-  return (
-    <div className="md:pt-0.5 md:text-right">
-      <p className="mb-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:sr-only">{label}</p>
-      <p className="text-base font-extrabold tabular-nums">{value}</p>
-      <p className="mt-1 text-xs leading-5 text-muted">{detail}</p>
-    </div>
-  );
-}
-
-function productFigure(units: number, missing: number, amount: number) {
-  if (units === 0) return formatCop(0);
-  if (missing === units) return "sin costo guardado";
-  return formatCop(amount);
 }
 
 function OrderListPhrase({ numbers, lead }: { numbers: string[]; lead: "de" | ":" }) {
