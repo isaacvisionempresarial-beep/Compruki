@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import { forwardFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import { InboxConversationAside } from "@/components/panel/inbox-aside";
 import {
@@ -9,6 +9,8 @@ import {
   InboxScreenToolbar,
 } from "@/components/panel/inbox-screen-chrome";
 import { InboxThreadPanel } from "@/components/panel/inbox-thread";
+import { useInboxActions } from "@/components/panel/use-inbox-actions";
+import { useInboxBundleSync } from "@/components/panel/use-inbox-bundle-sync";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import {
   normalizeCrmPhone,
@@ -38,31 +40,14 @@ import {
   type QuickReplyCategory,
 } from "@/lib/inbox-quick-replies";
 import {
-  assignInboxConversationAction,
-  createFollowupFromInboxAction,
-  draftInboxReplyAction,
-  markAllInboxReadAction,
-  moveInboxFollowupStageAction,
-  openInboxByPhoneAction,
   type InboxFilterBadgeCounts,
-  renameInboxContactAction,
-  resolveInboxFollowupAction,
-  selectInboxConversationAction,
-  sendInboxMessageAction,
-  signalInboxTypingAction,
-  takeOverInboxBotAction,
-  updateInboxFollowupMetaAction,
-  updateInboxFollowupNoteAction,
-  updateInboxStageAction,
   type InboxActionState,
   type InboxAssignee,
   type InboxTemplateOption,
 } from "@/server/whatsapp-inbox-actions";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import {
-  bundleFromAction,
   contextAfterSwitch,
-  inboxEmptyState as empty,
   isCrmNavFilter,
   isPressureFilter,
   sortConversationsByCrm,
@@ -112,34 +97,51 @@ export function InboxScreen({
   filterBadges?: InboxFilterBadgeCounts | null;
   quickReplies?: InboxQuickReply[];
 }) {
-  const [selectState, selectAction] = useActionState(selectInboxConversationAction, empty);
-  const [sendState, sendAction, sending] = useActionState(sendInboxMessageAction, empty);
-  const [stageState, stageAction, staging] = useActionState(updateInboxStageAction, empty);
-  const [assignState, assignAction, assigning] = useActionState(assignInboxConversationAction, empty);
-  const [takeOverState, takeOverAction, takingOver] = useActionState(takeOverInboxBotAction, empty);
-  const [followState, followAction, following] = useActionState(createFollowupFromInboxAction, empty);
-  const [openState, openAction, opening] = useActionState(openInboxByPhoneAction, empty);
-  const [readState, readAction, markingRead] = useActionState(markAllInboxReadAction, empty);
-  const [renameState, renameAction, renaming] = useActionState(renameInboxContactAction, empty);
-  const [, typingAction] = useActionState(signalInboxTypingAction, empty);
-  const [draftState, draftAction, drafting] = useActionState(draftInboxReplyAction, empty);
-  const [resolveFollowState, resolveFollowAction, resolvingFollow] = useActionState(
-    resolveInboxFollowupAction,
-    empty,
-  );
-  const [crmStageState, crmStageAction, movingCrmStage] = useActionState(
-    moveInboxFollowupStageAction,
-    empty,
-  );
-  const [crmMetaState, crmMetaAction, savingCrmMeta] = useActionState(
-    updateInboxFollowupMetaAction,
-    empty,
-  );
-  const [crmNoteState, crmNoteAction, savingCrmNote] = useActionState(
-    updateInboxFollowupNoteAction,
-    empty,
-  );
-  const [filter, setFilter] = useState<FilterId>(initialFilter);
+  const {
+    selectState,
+    selectAction,
+    sendState,
+    sendAction,
+    sending,
+    stageState,
+    stageAction,
+    staging,
+    assignState,
+    assignAction,
+    assigning,
+    takeOverState,
+    takeOverAction,
+    takingOver,
+    followState,
+    followAction,
+    following,
+    openState,
+    openAction,
+    opening,
+    readState,
+    readAction,
+    markingRead,
+    renameState,
+    renameAction,
+    renaming,
+    typingAction,
+    draftState,
+    draftAction,
+    drafting,
+    resolveFollowState,
+    resolveFollowAction,
+    resolvingFollow,
+    crmStageState,
+    crmStageAction,
+    movingCrmStage,
+    crmMetaState,
+    crmMetaAction,
+    savingCrmMeta,
+    crmNoteState,
+    crmNoteAction,
+    savingCrmNote,
+  } = useInboxActions();
+    const [filter, setFilter] = useState<FilterId>(initialFilter);
   const [stageFilter, setStageFilter] = useState<StageFilter>("all");
   const panelQuery = usePanelQuery();
   const [query, setQuery] = useState("");
@@ -246,130 +248,24 @@ export function InboxScreen({
   );
   const crmTriageAdvanceIntentRef = useRef(false);
 
-  useEffect(() => {
-    if (!selectState.activeId && !selectState.conversations.length) return;
-    setBundle((prev) => bundleFromAction(prev, selectState, "always"));
-  }, [selectState]);
-
-  useEffect(() => {
-    if (!sendState.activeId && !sendState.ok && !sendState.error) return;
-    setBundle((prev) => bundleFromAction(prev, sendState, "keep"));
-  }, [sendState]);
-
-  useEffect(() => {
-    if (!stageState.activeId && !stageState.ok && !stageState.error) return;
-    setBundle((prev) => bundleFromAction(prev, stageState, "keep"));
-  }, [stageState]);
-
-  useEffect(() => {
-    if (!assignState.activeId && !assignState.ok && !assignState.error) return;
-    setBundle((prev) => bundleFromAction(prev, assignState, "keep"));
-  }, [assignState]);
-
-  useEffect(() => {
-    if (!takeOverState.activeId && !takeOverState.ok && !takeOverState.error) return;
-    setBundle((prev) => bundleFromAction(prev, takeOverState, "keep"));
-  }, [takeOverState]);
-
-  useEffect(() => {
-    if (!followState.activeId && !followState.ok && !followState.error) return;
-    setBundle((prev) => bundleFromAction(prev, followState, "keep"));
-  }, [followState]);
-
-  useEffect(() => {
-    if (!resolveFollowState.activeId && !resolveFollowState.ok && !resolveFollowState.error) return;
-    setBundle((prev) => bundleFromAction(prev, resolveFollowState, "keep"));
-    if (resolveFollowState.ok) {
-      crmQueueAdvanceRef.current(resolveFollowState, "resolve");
-    }
-  }, [resolveFollowState]);
-
-  useEffect(() => {
-    if (!crmStageState.activeId && !crmStageState.ok && !crmStageState.error) return;
-    setBundle((prev) => bundleFromAction(prev, crmStageState, "keep"));
-    if (crmStageState.ok && crmTriageAdvanceIntentRef.current) {
-      crmTriageAdvanceIntentRef.current = false;
-      crmQueueAdvanceRef.current(crmStageState, "triage");
-    } else if (crmStageState.ok || crmStageState.error) {
-      crmTriageAdvanceIntentRef.current = false;
-    }
-  }, [crmStageState]);
-
-  useEffect(() => {
-    if (!crmMetaState.activeId && !crmMetaState.ok && !crmMetaState.error) return;
-    setBundle((prev) => bundleFromAction(prev, crmMetaState, "keep"));
-    if (crmMetaState.ok && crmTriageAdvanceIntentRef.current) {
-      crmTriageAdvanceIntentRef.current = false;
-      crmQueueAdvanceRef.current(crmMetaState, "triage");
-    } else if (crmMetaState.ok || crmMetaState.error) {
-      crmTriageAdvanceIntentRef.current = false;
-    }
-  }, [crmMetaState]);
-
-  useEffect(() => {
-    if (!crmNoteState.activeId && !crmNoteState.ok && !crmNoteState.error) return;
-    setBundle((prev) => bundleFromAction(prev, crmNoteState, "keep"));
-  }, [crmNoteState]);
-
-  useEffect(() => {
-    if (!renameState.activeId && !renameState.ok && !renameState.error) return;
-    setBundle((prev) => bundleFromAction(prev, renameState, "keep"));
-  }, [renameState]);
-
-  useEffect(() => {
-    if (!openState.activeId && !openState.ok && !openState.error) return;
-    setBundle((prev) => bundleFromAction(prev, openState, "always"));
-    if (openState.activeId) setMobilePane("thread");
-  }, [openState]);
-
-  useEffect(() => {
-    if (!readState.ok && !readState.error && !readState.conversations.length) return;
-    setBundle((prev) => bundleFromAction(prev, readState, "keep"));
-  }, [readState]);
-
-  useEffect(() => {
-    setBundle((prev) => {
-      const nextActive = prev.activeId || initialActiveId;
-      const serverHasActive =
-        Boolean(nextActive) &&
-        (nextActive === initialActiveId ||
-          initialConversations.some((item) => item.id === nextActive));
-      const useServerThread = Boolean(serverHasActive && nextActive === initialActiveId);
-      const keepLocal = !useServerThread && prev.activeId === nextActive;
-      return {
-        conversations: initialConversations,
-        activeId: nextActive,
-        // Con ?c= en URL, el refresh trae mensajes del hilo abierto.
-        messages: useServerThread ? initialMessages : keepLocal ? prev.messages : initialMessages,
-        activeOrders: useServerThread ? initialActiveOrders : keepLocal ? prev.activeOrders : initialActiveOrders,
-        activeOrderExtra: useServerThread
-          ? initialActiveOrderExtra
-          : keepLocal
-            ? prev.activeOrderExtra
-            : initialActiveOrderExtra,
-        activeFollowup: useServerThread
-          ? initialActiveFollowup
-          : keepLocal
-            ? prev.activeFollowup
-            : initialActiveFollowup,
-        activeFollowups: useServerThread
-          ? initialActiveFollowups.length > 0
-            ? initialActiveFollowups
-            : initialActiveFollowup
-              ? [initialActiveFollowup]
-              : []
-          : keepLocal
-            ? prev.activeFollowups
-            : initialActiveFollowups.length > 0
-              ? initialActiveFollowups
-              : initialActiveFollowup
-                ? [initialActiveFollowup]
-                : [],
-        crmById: initialCrmById,
-        ordersForId: useServerThread ? initialActiveId : keepLocal ? prev.ordersForId : initialActiveId,
-      };
-    });
-  }, [
+  useInboxBundleSync({
+    setBundle,
+    setMobilePane,
+    crmQueueAdvanceRef,
+    crmTriageAdvanceIntentRef,
+    selectState,
+    sendState,
+    stageState,
+    assignState,
+    takeOverState,
+    followState,
+    resolveFollowState,
+    crmStageState,
+    crmMetaState,
+    crmNoteState,
+    renameState,
+    openState,
+    readState,
     initialConversations,
     initialMessages,
     initialActiveId,
@@ -378,33 +274,13 @@ export function InboxScreen({
     initialActiveFollowup,
     initialActiveFollowups,
     initialCrmById,
-  ]);
+    activeId: bundle.activeId,
+    selectAction,
+    activeStampRef,
+    prevActiveForStampRef,
+  });
 
-  // Si el chat abierto recibe algo nuevo en el poll, recarga el hilo.
-  useEffect(() => {
-    const currentId = bundle.activeId;
-    if (!currentId) return;
-    if (prevActiveForStampRef.current !== currentId) {
-      prevActiveForStampRef.current = currentId;
-      activeStampRef.current = "";
-    }
-    const row = initialConversations.find((item) => item.id === currentId);
-    if (!row) return;
-    const stamp = `${row.id}|${row.lastMessageAt}|${row.lastMessagePreview}|${row.unreadCount}`;
-    if (!activeStampRef.current) {
-      activeStampRef.current = stamp;
-      return;
-    }
-    if (stamp === activeStampRef.current) return;
-    activeStampRef.current = stamp;
-    const fd = new FormData();
-    fd.set("conversationId", currentId);
-    startTransition(() => {
-      selectAction(fd);
-    });
-  }, [initialConversations, bundle.activeId, selectAction]);
-
-  const conversations = bundle.conversations;
+    const conversations = bundle.conversations;
   const activeId = bundle.activeId;
   const messages = bundle.messages;
 
