@@ -9,6 +9,7 @@ import {
   deletePushSubscriptionByEndpoint,
   listTenantPushSubscriptions,
 } from "@/server/push/subscriptions";
+import { takePublicAttempt } from "@/server/public-guard";
 
 export type PanelPushKind = "whatsapp_inbound" | "order_new" | "order_incidencia";
 
@@ -20,21 +21,15 @@ export type PanelPushPayload = {
   kind: PanelPushKind;
 };
 
-const recentWaByPhone = new Map<string, number>();
 const WA_THROTTLE_MS = 45_000;
 
-function shouldThrottleWhatsApp(tenantId: string, phone: string) {
-  const key = `${tenantId}:${phone}`;
-  const now = Date.now();
-  const prev = recentWaByPhone.get(key) ?? 0;
-  if (now - prev < WA_THROTTLE_MS) return true;
-  recentWaByPhone.set(key, now);
-  if (recentWaByPhone.size > 500) {
-    for (const [k, at] of recentWaByPhone) {
-      if (now - at > WA_THROTTLE_MS * 4) recentWaByPhone.delete(k);
-    }
-  }
-  return false;
+/** true = no enviar (ya hubo aviso reciente). Usa rate compartido 016 si está disponible. */
+async function shouldThrottleWhatsApp(tenantId: string, phone: string) {
+  const allowed = await takePublicAttempt("panel-push-wa", `${tenantId}:${phone}`, {
+    limit: 1,
+    windowMs: WA_THROTTLE_MS,
+  });
+  return !allowed;
 }
 
 function ensureVapid() {
@@ -105,14 +100,14 @@ export async function notifyPanelPush(
   }
 }
 
-export function notifyWhatsAppInboundPush(input: {
+export async function notifyWhatsAppInboundPush(input: {
   tenantId: string;
   phone: string;
   contactName?: string;
   preview: string;
 }) {
-  if (shouldThrottleWhatsApp(input.tenantId, input.phone)) {
-    return Promise.resolve({ sent: 0, skipped: true as const });
+  if (await shouldThrottleWhatsApp(input.tenantId, input.phone)) {
+    return { sent: 0, skipped: true as const };
   }
   const name = (input.contactName || "").trim() || input.phone;
   const preview = input.preview.trim().slice(0, 120) || "Mensaje nuevo";

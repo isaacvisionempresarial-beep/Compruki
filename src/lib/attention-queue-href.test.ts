@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attentionQueueOrderHref } from "@/lib/store-order";
+import { attentionQueueOrderHref } from "@/lib/order-nav";
 
 describe("attentionQueueOrderHref", () => {
   it("manda Dropi a Sincronización", () => {
