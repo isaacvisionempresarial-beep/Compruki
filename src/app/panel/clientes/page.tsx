@@ -5,6 +5,7 @@ import { getFollowupPriorityPreview } from "@/server/agent-followup-priority";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { listRegisteredStoreAccounts } from "@/server/customer-auth";
 import {
+  countOpenFollowupOps,
   countOpenFollowupsByPhone,
   listOpenFollowups,
   probeFollowupCrmPro,
@@ -49,7 +50,7 @@ export default async function ClientesPage({
       ? filterRaw
       : "all";
 
-  const [orders, openTasks, openByPhone, tableReady, pipelineReady, crmProReady, policy, accounts, members] =
+  const [orders, openTasks, openByPhone, tableReady, pipelineReady, crmProReady, policy, accounts, members, boardBadges] =
     await Promise.all([
       listOrders(),
       listOpenFollowups(400),
@@ -60,6 +61,7 @@ export default async function ClientesPage({
       evaluateAgentPolicy("AG-07"),
       listRegisteredStoreAccounts(),
       listTeamMembers(access.tenantId).catch(() => []),
+      countOpenFollowupOps(access.user.id).catch(() => null),
     ]);
 
   const contacts = buildCrmContacts(orders, openByPhone);
@@ -96,6 +98,17 @@ export default async function ClientesPage({
       error={params.error?.trim() || null}
       policyError={params.agente === "AG-07" ? params.agenteError?.trim() || null : null}
       canOpenInbox={hasPermission(access, "whatsapp_manage")}
+      boardBadges={
+        boardBadges
+          ? {
+              all: boardBadges.open,
+              mine: boardBadges.mine,
+              overdue: boardBadges.overdue,
+              today: boardBadges.today,
+              high: boardBadges.high,
+            }
+          : null
+      }
     />
   );
 }

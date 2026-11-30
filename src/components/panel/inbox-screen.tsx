@@ -138,6 +138,18 @@ function isCrmNavFilter(filter: FilterId) {
   );
 }
 
+/** Filtros que pack() hidrata desde DB; al cambiarlos hay que remount con ?f=. */
+function isPressureFilter(filter: FilterId) {
+  return (
+    filter === "mine" ||
+    filter === "unassigned" ||
+    filter === "unread" ||
+    filter === "awaiting" ||
+    filter === "urgent" ||
+    filter === "template"
+  );
+}
+
 function sortConversationsByCrm(
   rows: InboxConversation[],
   crmById: Record<string, PhoneFollowupChip>,
@@ -237,6 +249,9 @@ export function InboxScreen({
   useEffect(() => {
     setQuery(panelQuery);
   }, [panelQuery]);
+  useEffect(() => {
+    setFilter(initialFilter);
+  }, [initialFilter]);
   const defaultTemplateKey = templates[0] ? `${templates[0].name}::${templates[0].language}` : "";
   const [templateKey, setTemplateKey] = useState(defaultTemplateKey);
   const [templateVarValues, setTemplateVarValues] = useState<Record<string, string>>({});
@@ -491,6 +506,27 @@ export function InboxScreen({
   const activeId = bundle.activeId;
   const messages = bundle.messages;
 
+  function navigateInboxFilter(nextFilter: FilterId) {
+    setFilter(nextFilter);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (nextFilter === "all") url.searchParams.delete("f");
+    else url.searchParams.set("f", nextFilter);
+    if (activeId) url.searchParams.set("c", activeId);
+    else url.searchParams.delete("c");
+    url.searchParams.delete("phone");
+    url.searchParams.delete("name");
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next === current) return;
+    // Presión WA: remount RSC para hidratar la cola; resto: solo URL.
+    if (isPressureFilter(nextFilter) || isPressureFilter(filter)) {
+      router.replace(next);
+    } else {
+      window.history.replaceState(null, "", next);
+    }
+  }
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
@@ -504,7 +540,7 @@ export function InboxScreen({
     const next = `${url.pathname}${url.search}${url.hash}`;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (next !== current) window.history.replaceState(null, "", next);
-  }, [filter, activeId]);
+  }, [activeId]);
 
   const assigneeName = useMemo(() => {
     const map = new Map(assignees.map((item) => [item.userId, item.name || item.email]));
@@ -1596,7 +1632,7 @@ export function InboxScreen({
                         type="button"
                         role="tab"
                         aria-selected={filter === id}
-                        onClick={() => setFilter(id)}
+                        onClick={() => navigateInboxFilter(id)}
                         title={count > 0 ? `${title} (${count})` : title}
                         className={cx(
                           "flex h-7 min-w-0 flex-col items-center justify-center rounded-[5px] px-0.5 leading-none",

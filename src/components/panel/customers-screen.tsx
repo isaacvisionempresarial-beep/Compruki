@@ -52,6 +52,7 @@ export function CustomersScreen({
   error = null,
   policyError = null,
   canOpenInbox = true,
+  boardBadges = null,
 }: {
   accounts?: RegisteredStoreAccount[];
   contacts: CrmContact[];
@@ -69,6 +70,14 @@ export function CustomersScreen({
   policyError?: string | null;
   /** Quién tiene whatsapp_manage; sin eso el Inbox redirige y frustra. */
   canOpenInbox?: boolean;
+  /** Conteos exactos del tablero (DB); el listado local puede ser un subset del tope 400. */
+  boardBadges?: {
+    all: number;
+    mine: number;
+    overdue: number;
+    today: number;
+    high: number;
+  } | null;
 }) {
   const [boardFilter, setBoardFilter] = useState<BoardFilter>(initialBoardFilter);
   const today = new Date().toISOString().slice(0, 10);
@@ -117,16 +126,23 @@ export function CustomersScreen({
   }, [contacts, panelQuery, panelDigits]);
 
   const byStage = groupFollowupsByStage(filteredTasks);
-  const filterCounts = useMemo(
-    () => ({
+  const filterCounts = useMemo(() => {
+    const local = {
       all: openTasks.length,
       mine: openTasks.filter((task) => task.assignedTo && task.assignedTo === actorUserId).length,
       overdue: openTasks.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length,
       today: openTasks.filter((task) => task.dueAt && task.dueAt.slice(0, 10) === today).length,
       high: openTasks.filter((task) => task.priority === "high").length,
-    }),
-    [openTasks, actorUserId, today],
-  );
+    };
+    if (!boardBadges) return local;
+    return {
+      all: Math.max(local.all, boardBadges.all),
+      mine: Math.max(local.mine, boardBadges.mine),
+      overdue: Math.max(local.overdue, boardBadges.overdue),
+      today: Math.max(local.today, boardBadges.today),
+      high: Math.max(local.high, boardBadges.high),
+    };
+  }, [openTasks, actorUserId, today, boardBadges]);
   const assigneeLabel = (userId: string) =>
     userId ? assignees.find((item) => item.userId === userId)?.name || "Asignado" : "Libre";
 
@@ -137,7 +153,7 @@ export function CustomersScreen({
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Operación</p>
           <h1 className="mt-0.5 text-xl leading-6 font-extrabold tracking-tight">CRM · Pipeline</h1>
           <p className="mt-0.5 text-[11px] text-muted">
-            {openTasks.length} abiertos · Lead → Postventa
+            {filterCounts.all} abiertos · Lead → Postventa
             {canOpenInbox ? (
               <>
                 {" · "}
