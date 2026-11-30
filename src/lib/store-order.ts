@@ -1,6 +1,20 @@
 import { bogotaNow, sizeChoiceLabel, validSizeName, variantFits, type SizeKind } from "@/lib/catalog";
 import { STATUS_LABEL, type OrderStatus, type Period } from "@/lib/demo-data";
 import { formatCop } from "@/lib/format";
+import {
+  awaitsDropiNumber,
+  dispatchQueueNote,
+  needsLateDropiNumber,
+  normalizeProviderRef,
+  prepareDropiError,
+  prepareQueueNote,
+  readyToCollect,
+  readyToDeliver,
+  readyToDispatch,
+  readyToPrepare,
+  readyToResolve,
+  resolveIncidenceError,
+} from "@/lib/order-dropi-gates";
 
 export type OrderLine = {
   sku: string;
@@ -2234,7 +2248,7 @@ const ACTIONS: ActionSpec[] = [
     id: "confirmar",
     label: "Confirmar pedido",
     tone: "primary",
-    summary: "Confirmó el pedido. El total guardado no cambió. Nadie cobra en el sitio. Dropi no está conectado: no se envió.",
+    summary: "Confirmó el pedido. El total guardado no cambió. Nadie cobra en el sitio. Dropi está en pausa: no se envió.",
     status: "confirmado",
   },
   {
@@ -2248,7 +2262,7 @@ const ACTIONS: ActionSpec[] = [
     id: "despachar",
     label: "Anotar despacho",
     tone: "primary",
-    summary: "Anotó el despacho a mano. El total guardado no cambió. Nadie cobra en el sitio. Dropi no está conectado: sin guía.",
+    summary: "Anotó el despacho a mano. El total guardado no cambió. Nadie cobra en el sitio. Dropi está en pausa: sin guía automática.",
     status: "en_transporte",
   },
   {
@@ -2338,110 +2352,25 @@ function actionAllowed(order: StoreOrder, action: OrderAction) {
   }
 }
 
-const DROPI_QUEUE: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte"];
-const DROPI_NOTE: OrderStatus[] = [...DROPI_QUEUE, "entregado", "incidencia", "devuelto"];
-
-export function awaitsDropiNumber(order: Pick<StoreOrder, "status" | "providerRef">) {
-  return DROPI_QUEUE.includes(order.status) && !normalizeProviderRef(order.providerRef ?? "");
-}
-
-const CLOSED_DROPI_NUMBER: OrderStatus[] = ["en_transporte", "entregado", "devuelto"];
-
-export function needsClosedDropiNumber(order: { status: OrderStatus; providerRef?: string }) {
-  return CLOSED_DROPI_NUMBER.includes(order.status) && !normalizeProviderRef(order.providerRef ?? "");
-}
-
-export function needsIncidenceDropiNumber(order: { status: OrderStatus; providerRef?: string }) {
-  return order.status === "incidencia" && !normalizeProviderRef(order.providerRef ?? "");
-}
-
-export function prepareDropiError(order: { status: OrderStatus; providerRef?: string }) {
-  if (order.status !== "confirmado" || normalizeProviderRef(order.providerRef ?? "")) return null;
-  return "Anota el número de Dropi antes de pasarlo a preparación. Dropi no está conectado: anotarlo no lo envía.";
-}
-
-export function readyToPrepare(order: { status: OrderStatus; providerRef?: string }) {
-  return order.status === "confirmado" && Boolean(normalizeProviderRef(order.providerRef ?? ""));
-}
-
-export function readyToDispatch(order: { status: OrderStatus }) {
-  return order.status === "en_preparacion";
-}
-
-export function readyToDeliver(order: { status: OrderStatus }) {
-  return order.status === "en_transporte";
-}
-
-export function readyToCollect(order: { status: OrderStatus; collected: boolean }) {
-  return order.status === "entregado" && !order.collected;
-}
-
-export function prepareQueueNote(order: { status: OrderStatus; providerRef?: string }) {
-  if (!readyToPrepare(order)) return "";
-  return "Ya tiene el número de Dropi. Se puede pasar a preparación. Dropi no está conectado: eso no lo envía. El total guardado no cambia.";
-}
-
-export function dispatchQueueNote(order: { status: OrderStatus }) {
-  if (!readyToDispatch(order)) return "";
-  return "Está en preparación. Anota el despacho a mano. Dropi no está conectado: sin guía. El total guardado no cambia.";
-}
-
-export function resolveIncidenceError(order: { status: OrderStatus; customerReason?: string }) {
-  if (order.status !== "incidencia" || order.customerReason?.trim()) return null;
-  return "Anota el motivo de la incidencia antes de resolverla. Anotarlo no la resuelve.";
-}
-
-export function readyToResolve(order: { status: OrderStatus; customerReason?: string }) {
-  return order.status === "incidencia" && !resolveIncidenceError(order);
-}
-
-export function needsLateDropiNumber(order: { status: OrderStatus; providerRef?: string }) {
-  if (awaitsDropiNumber(order)) return false;
-  return needsIncidenceDropiNumber(order) || needsClosedDropiNumber(order);
-}
-
-export function canNoteDropiNumber(order: Pick<StoreOrder, "status">) {
-  return DROPI_NOTE.includes(order.status);
-}
-
-export function dropiCopyHint(order: { status: OrderStatus; department?: string }) {
-  const missing = order.department?.trim() ? "" : "Falta el departamento. Este texto no lo lleva. ";
-  let body: string;
-  switch (order.status) {
-    case "incidencia":
-      body = `${missing}El pedido está detenido. Dropi no está conectado: estos datos no lo resuelven ni lo crean ahí.`;
-      break;
-    case "entregado":
-      body = `${missing}Ya está entregado. Dropi no está conectado: estos datos no crean otro pedido ahí.`;
-      break;
-    case "devuelto":
-      body = `${missing}Ya está devuelto. Dropi no está conectado: estos datos no crean otro pedido ahí.`;
-      break;
-    default:
-      body = `${missing}Nombre, celular, dirección y productos. Sin costos. Dropi no está conectado: pégalo ahí a mano; desde aquí no se crea el pedido.`;
-  }
-  return `${body} El total guardado no cambia.`;
-}
-
-export function dropiNumberHint(order: { status: OrderStatus; providerRef?: string }) {
-  if (prepareDropiError(order)) {
-    return "Sin este número el pedido no pasa a preparación. Dropi no está conectado: no es una guía y desde aquí no se envía.";
-  }
-  switch (order.status) {
-    case "incidencia":
-      return "El pedido está detenido. Dropi no está conectado: anotar el número no lo resuelve ni lo envía.";
-    case "entregado":
-      return "Ya está entregado. Dropi no está conectado: anotar el número no crea otro pedido ni lo envía.";
-    case "devuelto":
-      return "Ya está devuelto. Dropi no está conectado: anotar el número no crea otro pedido ni lo envía.";
-    default:
-      return "El que te muestra Dropi cuando lo creas tú. Dropi no está conectado: no es una guía y desde aquí no se envía.";
-  }
-}
-
-export function normalizeProviderRef(raw: string) {
-  return raw.trim().replace(/\s+/g, "");
-}
+export {
+  awaitsDropiNumber,
+  canNoteDropiNumber,
+  dispatchQueueNote,
+  dropiCopyHint,
+  dropiNumberHint,
+  needsClosedDropiNumber,
+  needsIncidenceDropiNumber,
+  needsLateDropiNumber,
+  normalizeProviderRef,
+  prepareDropiError,
+  prepareQueueNote,
+  readyToCollect,
+  readyToDeliver,
+  readyToDispatch,
+  readyToPrepare,
+  readyToResolve,
+  resolveIncidenceError,
+} from "@/lib/order-dropi-gates";
 
 const EDITABLE_DELIVERY: OrderStatus[] = ["pendiente_confirmacion", "confirmado", "en_preparacion", "incidencia"];
 
