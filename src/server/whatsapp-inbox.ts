@@ -33,6 +33,8 @@ export type InboxConversation = {
   lastDirection: "inbound" | "outbound";
   unreadCount: number;
   assignedTo: string;
+  /** null = bot no pide atención; handoff = espera; escalated = CRM creado / bot pausado. */
+  botQueue: null | "handoff" | "escalated";
 };
 
 export type InboxMessage = {
@@ -87,7 +89,19 @@ export async function assertCustomerServiceWindow(tenantId: string, conversation
   }
 }
 
+const CONVERSATION_SELECT =
+  "id, phone, contact_name, status, pipeline_stage, last_message_at, last_message_preview, last_direction, unread_count, assigned_to, bot_mode, bot_handoff_started_at, bot_escalated_at, human_took_over_at";
+const CONVERSATION_SELECT_BASIC =
+  "id, phone, contact_name, status, pipeline_stage, last_message_at, last_message_preview, last_direction, unread_count, assigned_to";
+
 function mapConversation(row: Record<string, unknown>): InboxConversation {
+  const botMode = String(row.bot_mode ?? "auto");
+  const human = Boolean(row.human_took_over_at) || botMode === "human";
+  let botQueue: InboxConversation["botQueue"] = null;
+  if (!human && row.status !== "closed") {
+    if (row.bot_escalated_at || botMode === "paused") botQueue = "escalated";
+    else if (row.bot_handoff_started_at) botQueue = "handoff";
+  }
   return {
     id: String(row.id),
     phone: String(row.phone ?? ""),
@@ -99,6 +113,7 @@ function mapConversation(row: Record<string, unknown>): InboxConversation {
     lastDirection: row.last_direction === "outbound" ? "outbound" : "inbound",
     unreadCount: Number(row.unread_count ?? 0),
     assignedTo: String(row.assigned_to ?? ""),
+    botQueue,
   };
 }
 
@@ -288,10 +303,8 @@ export async function listInboxConversationsForPressure(
 ): Promise<InboxConversation[]> {
   const capped = Math.min(120, Math.max(1, limit));
   const supabase = createAdminSupabase();
-  const selectCols =
-    "id, phone, contact_name, status, pipeline_stage, last_message_at, last_message_preview, last_direction, unread_count, assigned_to";
-  const base = () =>
-    supabase.from("whatsapp_conversations").select(selectCols).eq("tenant_id", tenantId);
+  const base = (cols = CONVERSATION_SELECT) =>
+    supabase.from("whatsapp_conversations").select(cols).eq("tenant_id", tenantId);
 
   const windowClosedAt = new Date(now - CUSTOMER_WINDOW_MS).toISOString();
   const urgentBefore = new Date(now - (CUSTOMER_WINDOW_MS - URGENT_WINDOW_LEFT_MS)).toISOString();
@@ -327,31 +340,83 @@ export async function listInboxConversationsForPressure(
   // Awaiting/urgent/template/bot: más viejo primero (menos ventana / más espera).
   const ascending =
     filter === "awaiting" || filter === "urgent" || filter === "template" || filter === "bot";
-  const { data, error } = await query.order("last_message_at", { ascending }).limit(capped);
-  if (error) {
-    if (/whatsapp_conversations|schema cache|does not exist|bot_mode|bot_handoff/i.test(error.message)) {
+  const first = await query.order("last_message_at", { ascending }).limit(capped);
+  if (
+    first.error &&
+    /bot_mode|bot_handoff|bot_escalat|human_took_over|schema cache/i.test(first.error.message)
+  ) {
+    if (filter === "bot") return [];
+    let fallback = base(CONVERSATION_SELECT_BASIC);
+    if (filter === "mine") {
+      if (!actorUserId) return [];
+      fallback = fallback.eq("assigned_to", actorUserId).neq("status", "closed");
+    } else if (filter === "unassigned") {
+      fallback = fallback.neq("status", "closed").or("assigned_to.is.null,assigned_to.eq.");
+    } else if (filter === "unread") {
+      fallback = fallback.gt("unread_count", 0);
+    } else if (filter === "awaiting") {
+      fallback = fallback.eq("last_direction", "inbound").neq("status", "closed");
+    } else if (filter === "urgent") {
+      fallback = fallback
+        .eq("last_direction", "inbound")
+        .neq("status", "closed")
+        .gt("last_message_at", windowClosedAt)
+        .lt("last_message_at", urgentBefore);
+    } else if (filter === "template") {
+      fallback = fallback
+        .eq("last_direction", "inbound")
+        .neq("status", "closed")
+        .or(`last_message_at.is.null,last_message_at.lte."${windowClosedAt}"`);
+    }
+    const retry = await fallback.order("last_message_at", { ascending }).limit(capped);
+    if (retry.error) {
+      if (/whatsapp_conversations|schema cache|does not exist/i.test(retry.error.message)) return [];
+      throw new Error(retry.error.message);
+    }
+    return ((retry.data ?? []) as unknown as Record<string, unknown>[]).map(mapConversation);
+  }
+  if (first.error) {
+    if (
+      /whatsapp_conversations|schema cache|does not exist|bot_mode|bot_handoff/i.test(
+        first.error.message,
+      )
+    ) {
       return [];
     }
-    throw new Error(error.message);
+    throw new Error(first.error.message);
   }
-  return (data ?? []).map((row) => mapConversation(row as Record<string, unknown>));
+  return ((first.data ?? []) as unknown as Record<string, unknown>[]).map(mapConversation);
 }
 
 export async function listInboxConversations(tenantId: string, limit = 80): Promise<InboxConversation[]> {
   const supabase = createAdminSupabase();
-  const { data, error } = await supabase
+  const first = await supabase
     .from("whatsapp_conversations")
-    .select(
-      "id, phone, contact_name, status, pipeline_stage, last_message_at, last_message_preview, last_direction, unread_count, assigned_to",
-    )
+    .select(CONVERSATION_SELECT)
     .eq("tenant_id", tenantId)
     .order("last_message_at", { ascending: false })
     .limit(limit);
-  if (error) {
-    if (/whatsapp_conversations|schema cache|does not exist/i.test(error.message)) return [];
-    throw new Error(error.message);
+  if (
+    first.error &&
+    /bot_mode|bot_handoff|bot_escalat|human_took_over|schema cache/i.test(first.error.message)
+  ) {
+    const retry = await supabase
+      .from("whatsapp_conversations")
+      .select(CONVERSATION_SELECT_BASIC)
+      .eq("tenant_id", tenantId)
+      .order("last_message_at", { ascending: false })
+      .limit(limit);
+    if (retry.error) {
+      if (/whatsapp_conversations|schema cache|does not exist/i.test(retry.error.message)) return [];
+      throw new Error(retry.error.message);
+    }
+    return ((retry.data ?? []) as unknown as Record<string, unknown>[]).map(mapConversation);
   }
-  return (data ?? []).map((row) => mapConversation(row as Record<string, unknown>));
+  if (first.error) {
+    if (/whatsapp_conversations|schema cache|does not exist/i.test(first.error.message)) return [];
+    throw new Error(first.error.message);
+  }
+  return ((first.data ?? []) as unknown as Record<string, unknown>[]).map(mapConversation);
 }
 
 /** Chats por celular (10 dígitos o 57…); sirve para anclar CRM frío fuera del top reciente. */
@@ -372,18 +437,31 @@ export async function listInboxConversationsByPhones(
   const list = [...variants];
   if (list.length === 0) return [];
   const supabase = createAdminSupabase();
-  const { data, error } = await supabase
+  const first = await supabase
     .from("whatsapp_conversations")
-    .select(
-      "id, phone, contact_name, status, pipeline_stage, last_message_at, last_message_preview, last_direction, unread_count, assigned_to",
-    )
+    .select(CONVERSATION_SELECT)
     .eq("tenant_id", tenantId)
     .in("phone", list);
-  if (error) {
-    if (/whatsapp_conversations|schema cache|does not exist/i.test(error.message)) return [];
-    throw new Error(error.message);
+  if (
+    first.error &&
+    /bot_mode|bot_handoff|bot_escalat|human_took_over|schema cache/i.test(first.error.message)
+  ) {
+    const retry = await supabase
+      .from("whatsapp_conversations")
+      .select(CONVERSATION_SELECT_BASIC)
+      .eq("tenant_id", tenantId)
+      .in("phone", list);
+    if (retry.error) {
+      if (/whatsapp_conversations|schema cache|does not exist/i.test(retry.error.message)) return [];
+      throw new Error(retry.error.message);
+    }
+    return ((retry.data ?? []) as unknown as Record<string, unknown>[]).map(mapConversation);
   }
-  return (data ?? []).map((row) => mapConversation(row as Record<string, unknown>));
+  if (first.error) {
+    if (/whatsapp_conversations|schema cache|does not exist/i.test(first.error.message)) return [];
+    throw new Error(first.error.message);
+  }
+  return ((first.data ?? []) as unknown as Record<string, unknown>[]).map(mapConversation);
 }
 
 /** Une listas sin duplicar id ni el mismo celular normalizado (gana el de más actividad). */
@@ -430,16 +508,27 @@ export function mergeInboxConversationLists(
 
 export async function getInboxConversation(tenantId: string, conversationId: string): Promise<InboxConversation | null> {
   const supabase = createAdminSupabase();
-  const { data, error } = await supabase
+  const first = await supabase
     .from("whatsapp_conversations")
-    .select(
-      "id, phone, contact_name, status, pipeline_stage, last_message_at, last_message_preview, last_direction, unread_count, assigned_to",
-    )
+    .select(CONVERSATION_SELECT)
     .eq("tenant_id", tenantId)
     .eq("id", conversationId)
     .maybeSingle();
-  if (error || !data) return null;
-  return mapConversation(data as Record<string, unknown>);
+  if (
+    first.error &&
+    /bot_mode|bot_handoff|bot_escalat|human_took_over|schema cache/i.test(first.error.message)
+  ) {
+    const retry = await supabase
+      .from("whatsapp_conversations")
+      .select(CONVERSATION_SELECT_BASIC)
+      .eq("tenant_id", tenantId)
+      .eq("id", conversationId)
+      .maybeSingle();
+    if (retry.error || !retry.data) return null;
+    return mapConversation(retry.data as unknown as Record<string, unknown>);
+  }
+  if (first.error || !first.data) return null;
+  return mapConversation(first.data as unknown as Record<string, unknown>);
 }
 
 export async function listInboxMessages(tenantId: string, conversationId: string, limit = 120): Promise<InboxMessage[]> {

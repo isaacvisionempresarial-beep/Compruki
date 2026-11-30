@@ -43,6 +43,7 @@ import {
   selectInboxConversationAction,
   sendInboxMessageAction,
   signalInboxTypingAction,
+  takeOverInboxBotAction,
   updateInboxFollowupMetaAction,
   updateInboxFollowupNoteAction,
   updateInboxStageAction,
@@ -222,6 +223,7 @@ export function InboxScreen({
   const [sendState, sendAction, sending] = useActionState(sendInboxMessageAction, empty);
   const [stageState, stageAction, staging] = useActionState(updateInboxStageAction, empty);
   const [assignState, assignAction, assigning] = useActionState(assignInboxConversationAction, empty);
+  const [takeOverState, takeOverAction, takingOver] = useActionState(takeOverInboxBotAction, empty);
   const [followState, followAction, following] = useActionState(createFollowupFromInboxAction, empty);
   const [openState, openAction, opening] = useActionState(openInboxByPhoneAction, empty);
   const [readState, readAction, markingRead] = useActionState(markAllInboxReadAction, empty);
@@ -370,6 +372,11 @@ export function InboxScreen({
     if (!assignState.activeId && !assignState.ok && !assignState.error) return;
     setBundle((prev) => bundleFromAction(prev, assignState, "keep"));
   }, [assignState]);
+
+  useEffect(() => {
+    if (!takeOverState.activeId && !takeOverState.ok && !takeOverState.error) return;
+    setBundle((prev) => bundleFromAction(prev, takeOverState, "keep"));
+  }, [takeOverState]);
 
   useEffect(() => {
     if (!followState.activeId && !followState.ok && !followState.error) return;
@@ -624,9 +631,8 @@ export function InboxScreen({
         if (chip.high) crmhigh += 1;
         if (chip.assignedTo === actorUserId) crmmine += 1;
         if (chip.dueToday) crmtoday += 1;
-        // Aprox local: CRM creado por bot cuenta en cola bot hasta que humano tome.
-        if (chip.note?.includes("Bot WA") && item.status !== "closed") bot += 1;
       }
+      if (item.botQueue && item.status !== "closed") bot += 1;
       if (item.lastDirection === "inbound" && item.status !== "closed") {
         awaiting += 1;
         const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, now) : null;
@@ -1032,6 +1038,9 @@ export function InboxScreen({
         const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, now) : null;
         if (!left || left.leftMs > 0) return false;
       }
+      if (filter === "bot") {
+        if (item.status === "closed" || !item.botQueue) return false;
+      }
       if (stageFilter !== "all") {
         const stage = crmById[item.id]?.stage ?? item.pipelineStage;
         if (stage !== stageFilter) return false;
@@ -1046,8 +1055,15 @@ export function InboxScreen({
     if (isCrmNavFilter(filter)) {
       return sortConversationsByCrm(list, crmById);
     }
-    if (filter !== "awaiting" && filter !== "urgent" && filter !== "template") return list;
-    // Más urgente primero: menos tiempo de ventana 24 h.
+    if (
+      filter !== "awaiting" &&
+      filter !== "urgent" &&
+      filter !== "template" &&
+      filter !== "bot"
+    ) {
+      return list;
+    }
+    // Más urgente primero: menos tiempo de ventana 24 h / más espera bot.
     return [...list].sort((a, b) => (a.lastMessageAt || "").localeCompare(b.lastMessageAt || ""));
   }, [conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById]);
 
@@ -1174,6 +1190,7 @@ export function InboxScreen({
     openState.error ||
     stageState.error ||
     assignState.error ||
+    takeOverState.error ||
     renameState.error ||
     followState.error ||
     readState.error ||
@@ -1188,6 +1205,7 @@ export function InboxScreen({
     openState.ok ||
     stageState.ok ||
     assignState.ok ||
+    takeOverState.ok ||
     renameState.ok ||
     followState.ok ||
     readState.ok;
@@ -1744,6 +1762,18 @@ export function InboxScreen({
                             {item.contactName || item.phone}
                           </span>
                           <span className="flex shrink-0 items-center gap-1">
+                            {item.botQueue ? (
+                              <span
+                                className="rounded-[4px] bg-warning-tint px-1 text-[9px] font-bold text-warning"
+                                title={
+                                  item.botQueue === "escalated"
+                                    ? "Bot escaló a CRM — tomar chat"
+                                    : "Bot en handoff — tomar chat"
+                                }
+                              >
+                                {item.botQueue === "escalated" ? "Escalado" : "Handoff"}
+                              </span>
+                            ) : null}
                             {crmChip ? (
                               <span
                                 className={cx(
@@ -1947,6 +1977,20 @@ export function InboxScreen({
                         title="Asignarme este chat; CRM solo libres o del dueño anterior"
                       >
                         Mío
+                      </button>
+                    </form>
+                  ) : null}
+                  {active.botQueue ? (
+                    <form action={takeOverAction} className="shrink-0">
+                      <input type="hidden" name="conversationId" value={active.id} />
+                      <input type="hidden" name="filter" value={filter} />
+                      <button
+                        type="submit"
+                        disabled={takingOver}
+                        className={btnDark}
+                        title="Pausa el bot sin enviar mensaje y te asigna el chat"
+                      >
+                        {takingOver ? "…" : "Tomar bot"}
                       </button>
                     </form>
                   ) : null}

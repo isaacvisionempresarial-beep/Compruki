@@ -337,6 +337,18 @@ export async function handleWhatsAppBotInbound(input: {
       }
       return { handled: true, reason: "handoff-espera" };
     }
+    // Zona entre retry y escalate: no reiniciar el timer ni re-clasificar.
+    try {
+      await sendInboxText({
+        tenantId: input.tenantId,
+        conversationId: input.conversationId,
+        body: "Un asesor te atenderá en breve. Si puedes, deja el número de pedido o el producto en una frase.",
+        actorName: BOT_ACTOR,
+      });
+    } catch {
+      /* ignore */
+    }
+    return { handled: true, reason: "handoff-en-espera" };
   }
 
   const built = await buildReply(input);
