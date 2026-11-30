@@ -55,8 +55,15 @@ export const AGENT_ROLES: AgentRoleDefinition[] = [
   {
     id: "AG-07",
     name: "Gestor de Clientes",
-    job: "Borradores desde el pedido; priorizar y mover seguimientos en el pipeline CRM. WhatsApp manual más adelante.",
-    tools: ["draft_customer_message", "list_order_contacts", "prioritize_followups", "create_followup_task", "move_followup_stage"],
+    job: "Borradores en Inbox WhatsApp y desde el pedido; priorizar y mover seguimientos CRM. Un humano revisa y envía.",
+    tools: [
+      "draft_inbox_reply",
+      "draft_customer_message",
+      "list_order_contacts",
+      "prioritize_followups",
+      "create_followup_task",
+      "move_followup_stage",
+    ],
     priority: "P1",
   },
   {

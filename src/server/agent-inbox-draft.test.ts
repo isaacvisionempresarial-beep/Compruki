@@ -37,5 +37,17 @@ describe("buildInboxReplyTemplate", () => {
       orders: [],
     });
     expect(draft.text.startsWith("Hola.")).toBe(true);
+    expect(draft.costEstimateCop).toBe(0);
+  });
+
+  it("habla como asesor si el bot escaló", () => {
+    const draft = buildInboxReplyTemplate({
+      contactName: "Ana",
+      messages: [msg({ direction: "inbound", body: "¿Cuándo llega?" })],
+      orders: [],
+      botQueue: "escalated",
+    });
+    expect(draft.text).toContain("asesor");
+    expect(draft.text).toContain("Cuándo llega");
   });
 });

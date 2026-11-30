@@ -2707,7 +2707,7 @@ export function InboxScreen({
                         type="button"
                         disabled={drafting}
                         className={btn}
-                        title="Arma un borrador (IA si hay clave; si no, plantilla). No envía solo."
+                        title="AG-07: arma un borrador (IA o plantilla). No envía solo."
                         onClick={() => {
                           maybeSignalTyping();
                           const fd = new FormData();
@@ -2717,7 +2717,7 @@ export function InboxScreen({
                           });
                         }}
                       >
-                        {drafting ? "…" : "Borrador IA"}
+                        {drafting ? "…" : "Borrador AG-07"}
                       </button>
                       {shownOrders[0] ? (
                         <button

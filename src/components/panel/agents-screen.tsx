@@ -518,8 +518,12 @@ export function AgentsScreen({
                 {ag07.id} · {ag07.name}
               </h3>
               <p className="mt-1 text-sm text-muted">
-                Lite: borrador en el pedido (copiar o Abrir WhatsApp a mano) y pipeline CRM en Clientes. Compruki no
-                envía WhatsApp.
+                Lite: «Borrador IA» en{" "}
+                <Link href="/panel/inbox" className="font-semibold text-accent-strong">
+                  Inbox
+                </Link>
+                {" "}
+                (política + corrida), borrador en el pedido y CRM en Clientes. No envía WhatsApp solo.
               </p>
             </div>
           ) : null}
