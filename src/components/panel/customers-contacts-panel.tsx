@@ -1,6 +1,6 @@
 import { CustomersContactsPanelCard } from "@/components/panel/customers-contacts-panel-card";
-export { CustomersAccountsPanel } from "@/components/panel/customers-accounts-panel";
 import type { CrmContact } from "@/lib/crm-contacts";
+export { CustomersAccountsPanel } from "@/components/panel/customers-accounts-panel";
 import {
   type BoardFilter,
   type CrmAssignee,
