@@ -56,7 +56,8 @@ export {
   validateDepartment,
   validateDocument,
 } from "@/lib/order-checkout";
-export type { CostGuide, SkuCostScope } from "@/lib/order-costs";
+
+export type { CostGuide, PriceGuide, SkuCostScope, StoredSkuLine } from "@/lib/store-order-billing";
 export {
   accountHoldNote,
   adoptCatalogCosts,
@@ -66,36 +67,40 @@ export {
   catalogCostMix,
   catalogCostQueueNote,
   catalogCostSummary,
+  catalogDriftText,
   collectedWithoutCost,
   collectionAmountSummary,
   collectionMarkSummary,
+  costDrift,
+  costDriftNote,
   costQueueWarning,
   costShiftPhrase,
+  fichaDrift,
+  fichaDriftNote,
   lineMargin,
   needsCatalogCost,
   orderCostCopyNote,
   orderMargin,
+  orderPriceStayNote,
   orderRealizedMargin,
+  outsideCostCopyNote,
+  periodCostShiftNote,
   previewMarginsWithCatalogCosts,
   previewMarginsWithFreight,
-  readyCostGuide,
-  recordedReturnFreight,
-  shippingClearedSummary,
-  skuCostScope,
-  storedUtilityCaveat,
-} from "@/lib/order-costs";
-export type { PriceGuide, StoredSkuLine } from "@/lib/order-drift";
-export {
-  costDrift,
-  costDriftNote,
-  fichaDrift,
-  fichaDriftNote,
-  orderPriceStayNote,
   priceDrift,
   priceDriftNote,
+  readyCostGuide,
+  recordedReturnFreight,
   resultDriftNote,
+  shippingClearedSummary,
+  skuCostGroupNote,
+  skuCostGroups,
+  skuCostPreviewNote,
+  skuCostScope,
   storedSkuLines,
-} from "@/lib/order-drift";
+  storedUtilityCaveat,
+} from "@/lib/store-order-billing";
+
 export {
   buyerNoteQueueNote,
   cancelledByCustomer,
@@ -112,60 +117,53 @@ export {
   attentionQueueIsOwnerMoney,
   attentionQueues,
 } from "@/lib/order-attention";
-export type { CloseBasis, OrderSpan, ProductResult, ProductSource, SizeCount } from "@/lib/order-close";
+
+export type {
+  CloseBasis,
+  LineEdit,
+  OrderDetailSectionId,
+  OrderSpan,
+  ProductResult,
+  ProductSource,
+  SizeCatalog,
+  SizeCount,
+  SyncSectionId,
+} from "@/lib/store-order-fulfillment";
 export {
+  actionsFor,
+  attentionQueueOpensSync,
+  attentionQueueOrderHref,
+  attentionRowCopyText,
+  attentionSheetText,
   closePhrase,
+  closeSheetText,
   closeSpanPhrase,
-  ordersInSpan,
-  orderTouchedInSpan,
-  periodPhrase,
-  resultsByProduct,
-  spanPhrase,
-  storeOrdersInPeriod,
-  summarizeStoreOrders,
-  widerPeriodWithResults,
-} from "@/lib/order-close";
-export {
-  catalogDriftText,
-  outsideCostCopyNote,
-  periodCostShiftNote,
-  skuCostGroupNote,
-  skuCostGroups,
-  skuCostPreviewNote,
-} from "@/lib/order-sku-cost";
-export {
   customerDeliveryPreviewText,
   dispatchSheetOrders,
   dispatchSheetText,
   dropiHandoffText,
-  orderTotal,
-} from "@/lib/order-copy";
-export {
-  attentionRowCopyText,
-  attentionSheetText,
-  closeSheetText,
-} from "@/lib/order-sheets";
-export type { LineEdit, SizeCatalog } from "@/lib/order-line-edits";
-export {
-  actionsFor,
-  samePhoneMatches,
-  validateInternalNote,
-  validateLineEdits,
-  validateProviderRef,
-} from "@/lib/order-line-edits";
-export {
-  attentionQueueOpensSync,
-  attentionQueueOrderHref,
   ORDER_DETAIL_SECTION_IDS,
   orderDetailSectionHref,
   orderFocusHref,
   orderFocusId,
+  ordersInSpan,
+  orderTouchedInSpan,
+  orderTotal,
+  periodPhrase,
+  resultsByProduct,
+  samePhoneMatches,
+  spanPhrase,
+  storeOrdersInPeriod,
+  summarizeStoreOrders,
   SYNC_SECTION_IDS,
   syncFocusHref,
   syncSectionHref,
-  type OrderDetailSectionId,
-  type SyncSectionId,
-} from "@/lib/order-nav";
+  validateInternalNote,
+  validateLineEdits,
+  validateProviderRef,
+  widerPeriodWithResults,
+} from "@/lib/store-order-fulfillment";
+
 export {
   awaitsDropiNumber,
   canNoteDropiNumber,
