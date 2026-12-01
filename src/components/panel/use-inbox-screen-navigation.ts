@@ -1,12 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useInboxArrival } from "@/components/panel/use-inbox-arrival";
-import { useInboxAssigneeName } from "@/components/panel/use-inbox-assignee-name";
-import { useInboxOpen } from "@/components/panel/use-inbox-open";
-import { useInboxQueues } from "@/components/panel/use-inbox-queues";
-import { useInboxNowTick, useInboxPollRefresh } from "@/components/panel/use-inbox-refresh";
-import { useInboxUrlSync } from "@/components/panel/use-inbox-url-sync";
+import { useInboxScreenNavigationOpenArrival } from "@/components/panel/use-inbox-screen-navigation-open-arrival";
+import { useInboxScreenNavigationQueues } from "@/components/panel/use-inbox-screen-navigation-queues";
 import { type PhoneFollowupChip } from "@/lib/crm-contacts";
 import {
   type InboxFilterBadgeCounts,
@@ -20,7 +15,6 @@ import {
 } from "@/lib/inbox-shared";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
-import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival";
 
 export type UseInboxScreenNavigationInput = {
   conversations: InboxConversation[];
@@ -35,133 +29,64 @@ export type UseInboxScreenNavigationInput = {
   query: string;
   panelQuery: string;
   assignees: InboxAssignee[];
-  setBundle: React.Dispatch<React.SetStateAction<InboxBundle>>;
-  setMobilePane: React.Dispatch<React.SetStateAction<"list" | "thread">>;
-  setQueueNotice: React.Dispatch<React.SetStateAction<string | null>>;
+  setBundle: Dispatch<SetStateAction<InboxBundle>>;
+  setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;
+  setQueueNotice: Dispatch<SetStateAction<string | null>>;
   selectAction: (formData: FormData) => void;
   assignAction: (formData: FormData) => void;
   sendState: InboxActionState;
   openFromNoticeRef: MutableRefObject<(conversationId: string) => void>;
 };
 
-export function useInboxScreenNavigation({
-  conversations,
-  activeId,
-  actorUserId,
-  crmById,
-  filterBadges = null,
-  filter,
-  setFilter,
-  stageFilter,
-  setStageFilter,
-  query,
-  panelQuery,
-  assignees,
-  setBundle,
-  setMobilePane,
-  setQueueNotice,
-  selectAction,
-  assignAction,
-  sendState,
-  openFromNoticeRef,
-}: UseInboxScreenNavigationInput) {
-  const router = useRouter();
-  const nowTick = useInboxNowTick();
-
-  const {
-    unreadTotal,
-    filterCounts,
-    busyQueue,
-    crmQueue,
-    navIsCrm,
-    replyFilter,
-    navQueue,
-    nextReply,
-    prevReply,
-    replyQueueForUi,
-    visible,
-  } = useInboxQueues({
-    conversations,
-    actorUserId,
-    crmById,
-    filterBadges,
-    filter,
-    stageFilter,
-    query,
-    panelQuery,
-    nowTick,
-    activeId,
+export function useInboxScreenNavigation(input: UseInboxScreenNavigationInput) {
+  const queues = useInboxScreenNavigationQueues({
+    conversations: input.conversations,
+    activeId: input.activeId,
+    actorUserId: input.actorUserId,
+    crmById: input.crmById,
+    filterBadges: input.filterBadges,
+    filter: input.filter,
+    stageFilter: input.stageFilter,
+    query: input.query,
+    panelQuery: input.panelQuery,
+    assignees: input.assignees,
+    sendState: input.sendState,
   });
 
-  useInboxPollRefresh({ router, sendState, busyQueue });
-  useInboxUrlSync(activeId, filter);
-  const assigneeName = useInboxAssigneeName(assignees);
-
-  const {
-    arrivalNotice,
-    setArrivalNotice,
-    notifyOffer,
-    setNotifyOffer,
-    chimeMuted,
-    setChimeMuted,
-  } = useInboxArrival({
-    unreadTotal,
-    conversations,
-    openFromNoticeRef,
-  });
-
-  const {
-    navigateInboxFilter,
-    openConversation,
-    openCrmQueue,
-    openNextReply,
-    openPrevReply,
-    openNextCrm,
-  } = useInboxOpen({
-    conversations,
-    actorUserId,
-    filter,
-    setFilter,
-    navIsCrm,
-    replyFilter,
-    navQueue,
-    crmQueue,
-    nextReply,
-    prevReply,
-    activeId,
-    setBundle,
-    setMobilePane,
-    setQueueNotice,
-    setArrivalNotice,
-    selectAction,
-    assignAction,
-    openFromNoticeRef,
-    router,
+  const openArrival = useInboxScreenNavigationOpenArrival({
+    router: queues.router,
+    conversations: input.conversations,
+    actorUserId: input.actorUserId,
+    filter: input.filter,
+    setFilter: input.setFilter,
+    navIsCrm: queues.navIsCrm,
+    replyFilter: queues.replyFilter,
+    navQueue: queues.navQueue,
+    crmQueue: queues.crmQueue,
+    nextReply: queues.nextReply,
+    prevReply: queues.prevReply,
+    activeId: input.activeId,
+    setBundle: input.setBundle,
+    setMobilePane: input.setMobilePane,
+    setQueueNotice: input.setQueueNotice,
+    selectAction: input.selectAction,
+    assignAction: input.assignAction,
+    openFromNoticeRef: input.openFromNoticeRef,
+    unreadTotal: queues.unreadTotal,
   });
 
   return {
-    nowTick,
-    unreadTotal,
-    filterCounts,
-    crmQueue,
-    navIsCrm,
-    replyFilter,
-    nextReply,
-    prevReply,
-    replyQueueForUi,
-    visible,
-    assigneeName,
-    arrivalNotice,
-    setArrivalNotice,
-    notifyOffer,
-    setNotifyOffer,
-    chimeMuted,
-    setChimeMuted,
-    navigateInboxFilter,
-    openConversation,
-    openCrmQueue,
-    openNextReply,
-    openPrevReply,
-    openNextCrm,
+    nowTick: queues.nowTick,
+    unreadTotal: queues.unreadTotal,
+    filterCounts: queues.filterCounts,
+    crmQueue: queues.crmQueue,
+    navIsCrm: queues.navIsCrm,
+    replyFilter: queues.replyFilter,
+    nextReply: queues.nextReply,
+    prevReply: queues.prevReply,
+    replyQueueForUi: queues.replyQueueForUi,
+    visible: queues.visible,
+    assigneeName: queues.assigneeName,
+    ...openArrival,
   };
 }

@@ -1,20 +1,11 @@
-import { isFollowupStageId, normalizeFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import { normalizeCrmPhone } from "@/lib/crm-contacts";
-import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import { normalizeWaPhone } from "@/server/whatsapp/connection";
+import { normalizeFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import {
-  mapRow,
-  missingCrmProColumn,
-  missingStageColumn,
-  missingTable,
   normalizePriority,
-  syncInboxAssigneeByPhone,
-  syncInboxStageByPhone,
   type FollowupPriority,
-  type FollowupStatus,
-  type FollowupTask,
 } from "@/server/followups-core";
+import { insertFollowupWithFallback } from "@/server/followups-mutate-create-insert";
 
 export async function createFollowup(input: {
   phone: string;
@@ -39,77 +30,18 @@ export async function createFollowup(input: {
 
   try {
     const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const base = {
-      tenant_id: tenantId,
+    return insertFollowupWithFallback({
+      tenantId,
       phone,
-      customer_name: input.customerName.trim().slice(0, 120),
-      order_number: (input.orderNumber ?? "").trim().slice(0, 40),
+      customerName: input.customerName.trim().slice(0, 120),
+      orderNumber: (input.orderNumber ?? "").trim().slice(0, 40),
       note,
       stage,
-      status: "open",
-      created_by: input.createdBy.trim().slice(0, 80),
-    };
-    const withPro = {
-      ...base,
-      assigned_to: assignedTo,
-      due_at: dueAt,
+      createdBy: input.createdBy.trim().slice(0, 80),
+      assignedTo,
+      dueAt,
       priority,
-    };
-
-    const proInsert = await supabase.from("followup_tasks").insert(withPro).select("id").single();
-    if (!proInsert.error) {
-      const sync = await syncInboxStageByPhone(tenantId, phone, stage);
-      return {
-        error: null,
-        id: proInsert.data?.id ? String(proInsert.data.id) : null,
-        syncWarning: sync.error
-          ? "Seguimiento creado; no se pudo espejar la etapa al Inbox."
-          : null,
-      };
-    }
-
-    if (missingCrmProColumn(proInsert.error.message)) {
-      const stageInsert = await supabase.from("followup_tasks").insert(base).select("id").single();
-      if (!stageInsert.error) {
-        const sync = await syncInboxStageByPhone(tenantId, phone, stage);
-        return {
-          error: null,
-          id: stageInsert.data?.id ? String(stageInsert.data.id) : null,
-          syncWarning: sync.error
-            ? "Seguimiento creado; no se pudo espejar la etapa al Inbox."
-            : null,
-        };
-      }
-      if (missingStageColumn(stageInsert.error.message)) {
-        const { stage: _stage, ...legacyPayload } = base;
-        const legacy = await supabase.from("followup_tasks").insert(legacyPayload).select("id").single();
-        if (legacy.error) {
-          return {
-            error: missingTable(legacy.error.message)
-              ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-              : legacy.error.message,
-            id: null,
-          };
-        }
-        return { error: null, id: legacy.data?.id ? String(legacy.data.id) : null };
-      }
-      return {
-        error: missingTable(stageInsert.error.message)
-          ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-          : stageInsert.error.message,
-        id: null,
-      };
-    }
-
-    return {
-      error: missingTable(proInsert.error.message)
-        ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-        : /stage/i.test(proInsert.error.message)
-          ? "Falta la columna stage. Ejecuta supabase/migrations/014_followup_pipeline.sql (o 021/022)."
-          : proInsert.error.message,
-      id: null,
-    };
+    });
   } catch (error) {
     return {
       error: error instanceof Error ? error.message : "No se pudo guardar el seguimiento.",
@@ -117,5 +49,3 @@ export async function createFollowup(input: {
     };
   }
 }
-
-
