@@ -13,12 +13,12 @@ import {
   type AgentPendingSummary,
   buildOpsCards,
 } from "@/components/panel/dashboard-shared";
+import type { DashboardProps } from "@/components/panel/dashboard-screen-props";
 import { DashboardStorePanel } from "@/components/panel/dashboard-store-panel";
 import { useDashboardData } from "@/components/panel/use-dashboard-data";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import { type Period } from "@/lib/demo-data";
-import { type CloseBasis, type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
-import type { OpsSnapshot } from "@/server/ops-snapshot";
+import { type CloseBasis } from "@/lib/store-order";
 
 export type { AgentPendingSummary, AgentHomeBriefView };
 
@@ -36,22 +36,7 @@ export function Dashboard({
   agentHome = null,
   ops = null,
   canOpenInbox = true,
-}: {
-  storeOrders: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides?: PriceGuide[];
-  costGuides?: CostGuide[];
-  today: string;
-  greetingName: string;
-  canManageOrderMoney?: boolean;
-  canApproveCatalog?: boolean;
-  agentPendingCount?: number;
-  agentPendingSummary?: AgentPendingSummary | null;
-  agentHome?: AgentHomeBriefView | null;
-  ops?: OpsSnapshot | null;
-  /** Sin whatsapp_manage las tarjetas CRM van a Clientes, no a Inbox. */
-  canOpenInbox?: boolean;
-}) {
+}: DashboardProps) {
   const [storePeriod, setStorePeriod] = useState<Period>("7d");
   const [basis, setBasis] = useState<CloseBasis>("creados");
   const query = usePanelQuery().trim().toLocaleLowerCase("es");

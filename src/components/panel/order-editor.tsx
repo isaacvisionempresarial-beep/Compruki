@@ -4,29 +4,15 @@ import { useActionState } from "react";
 import { OrderEditorDelivery } from "@/components/panel/order-editor-delivery";
 import { OrderEditorAgentPanels } from "@/components/panel/order-editor-agent-panels";
 import { OrderEditorHeaderBar, OrderEditorScopeBanner } from "@/components/panel/order-editor-header";
-import {
-  OrderEditorDropi,
-  OrderEditorHistory,
-  OrderEditorNotes,
-} from "@/components/panel/order-editor-meta";
+import { OrderEditorDropi, OrderEditorHistory, OrderEditorNotes } from "@/components/panel/order-editor-meta";
 import { OrderEditorProducts } from "@/components/panel/order-editor-products";
+import type { OrderEditorProps } from "@/components/panel/order-editor-screen-props";
 import { orderEditorInitialState } from "@/components/panel/order-editor-shared";
 import { OrderEditorStatus } from "@/components/panel/order-editor-status";
 import { OrderEditorTools } from "@/components/panel/order-editor-tools";
 import { usePanelSectionHash } from "@/lib/use-panel-section-hash";
-import {
-  ORDER_DETAIL_SECTION_IDS,
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
-import type { OrderableProduct } from "@/server/catalog-store";
+import { ORDER_DETAIL_SECTION_IDS } from "@/lib/store-order";
 import { updateOrderAction } from "@/server/store-actions";
-import type { CustomerMessageDraft } from "@/server/agent-customer-draft";
-import type { OrderPreparePack } from "@/server/agent-order-prepare";
-import type { OrderReading } from "@/server/agent-order-reading";
-import type { SupportResolutionDraft } from "@/server/agent-support-draft";
 
 export function OrderEditor({
   order,
@@ -50,29 +36,7 @@ export function OrderEditor({
   supportDraftError = null,
   followupFlash = false,
   followupError = null,
-}: {
-  order: StoreOrder;
-  orders: StoreOrder[];
-  products: OrderableProduct[];
-  sizeGuides: SizeGuide[];
-  priceGuides?: PriceGuide[];
-  costGuides: CostGuide[];
-  canManageOrderMoney?: boolean;
-  orderReading?: OrderReading | null;
-  orderReadingEnabled?: boolean;
-  orderReadingError?: string | null;
-  orderPrepare?: OrderPreparePack | null;
-  orderPrepareEnabled?: boolean;
-  orderPrepareError?: string | null;
-  customerDraft?: CustomerMessageDraft | null;
-  customerDraftEnabled?: boolean;
-  customerDraftError?: string | null;
-  supportDraft?: SupportResolutionDraft | null;
-  supportDraftEnabled?: boolean;
-  supportDraftError?: string | null;
-  followupFlash?: boolean;
-  followupError?: string | null;
-}) {
+}: OrderEditorProps) {
   const [state, action, pending] = useActionState(updateOrderAction, orderEditorInitialState);
   usePanelSectionHash(ORDER_DETAIL_SECTION_IDS);
 
