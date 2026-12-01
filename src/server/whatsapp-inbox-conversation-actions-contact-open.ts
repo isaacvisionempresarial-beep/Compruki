@@ -2,16 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 import { isFollowupStageId } from "@/lib/crm-pipeline";
-import {
-  openConversationByPhone,
-  updateConversationPipeline,
-} from "@/server/whatsapp-inbox";
+import { updateConversationPipeline } from "@/server/whatsapp-inbox";
 import {
   emptyInboxAction,
   pack,
   requireWhatsAppAccess,
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
+
+export { openInboxByPhoneAction } from "@/server/whatsapp-inbox-conversation-actions-contact-open-phone";
 
 export async function updateInboxStageAction(
   _state: InboxActionState,
@@ -47,31 +46,6 @@ export async function updateInboxStageAction(
     const data = await pack(access.tenantId, conversationId || null);
     return {
       error: error instanceof Error ? error.message : "No se pudo actualizar.",
-      ok: null,
-      ...data,
-    };
-  }
-}
-
-export async function openInboxByPhoneAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
-  const access = await requireWhatsAppAccess();
-  if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
-  try {
-    const conversation = await openConversationByPhone(
-      access.tenantId,
-      String(formData.get("phone") || ""),
-      String(formData.get("contactName") || ""),
-    );
-    revalidatePath("/panel/inbox");
-    const data = await pack(access.tenantId, conversation.id);
-    return { error: null, ok: "Conversación lista.", ...data };
-  } catch (error) {
-    const data = await pack(access.tenantId, null);
-    return {
-      error: error instanceof Error ? error.message : "No se pudo abrir.",
       ok: null,
       ...data,
     };

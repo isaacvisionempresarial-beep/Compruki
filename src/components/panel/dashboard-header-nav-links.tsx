@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { syncSectionHref } from "@/lib/store-order";
 import type { AgentPendingSummary } from "@/components/panel/dashboard-shared";
 import type { OpsSnapshot } from "@/server/ops-snapshot";
+import { DashboardHeaderNavLinksMore } from "@/components/panel/dashboard-header-nav-links-more";
 
 export function DashboardHeaderNavLinks({
   canOpenInbox,
@@ -54,24 +54,7 @@ export function DashboardHeaderNavLinks({
       >
         Catálogo
       </Link>
-      {agentPendingCount > 0 ? (
-        <Link
-          href="/panel/agentes#pendientes-humanos"
-          className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-        >
-          Agentes
-          <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">{agentPendingCount}</span>
-        </Link>
-      ) : null}
-      {syncWorkCount > 0 ? (
-        <Link
-          href={syncSectionHref("sync-crear")}
-          className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-        >
-          Sync
-          <span className="ml-2 rounded-[8px] bg-accent-tint px-1.5 py-0.5 text-xs font-bold text-accent-strong tabular-nums">{syncWorkCount}</span>
-        </Link>
-      ) : null}
+      <DashboardHeaderNavLinksMore agentPendingCount={agentPendingCount} syncWorkCount={syncWorkCount} />
     </>
   );
 }

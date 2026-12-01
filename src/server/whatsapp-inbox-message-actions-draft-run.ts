@@ -1,15 +1,7 @@
 "use server";
 
-import {
-  getInboxConversation,
-  listInboxMessages,
-} from "@/server/whatsapp-inbox";
-import {
-  contextForActivePhone,
-  emptyInboxAction,
-  pack,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { pack, type InboxActionState } from "@/server/whatsapp-inbox-pack";
+import { draftInboxReplyAfterPolicy } from "@/server/whatsapp-inbox-message-actions-draft-run-record";
 
 type Access = {
   tenantId: string;
@@ -36,40 +28,5 @@ export async function runDraftInboxReply(
     return { ...data, error: policy.reason, ok: null, draft: null };
   }
 
-  const conversation = await getInboxConversation(access.tenantId, conversationId);
-  if (!conversation) return emptyInboxAction("Conversación no encontrada.");
-  const [messages, phoneOrders] = await Promise.all([
-    listInboxMessages(access.tenantId, conversationId, 40),
-    contextForActivePhone(conversation.phone, []),
-  ]);
-  const { generateInboxReplyDraft } = await import("@/server/agent-inbox-draft");
-  const draft = await generateInboxReplyDraft({
-    contactName: conversation.contactName,
-    messages,
-    orders: phoneOrders.shown,
-    botQueue: conversation.botQueue,
-  });
-  await recordAgentRun({
-    agentId: "AG-07",
-    status: "succeeded",
-    costEstimateCop: draft.costEstimateCop,
-    summary: [
-      `Inbox borrador (${draft.via})`,
-      conversation.phone.slice(-4),
-      draft.text.slice(0, 100),
-      "no se envió",
-    ].join(" · "),
-    createdBy: access.user.id,
-    actorName: access.actorName,
-  });
-  const data = await pack(access.tenantId, conversationId);
-  return {
-    ...data,
-    error: null,
-    ok:
-      draft.via === "openai"
-        ? "Borrador AG-07 listo (revisa antes de enviar)."
-        : "Borrador AG-07 (plantilla). Revisa antes de enviar.",
-    draft: draft.text,
-  };
+  return draftInboxReplyAfterPolicy(access, conversationId);
 }

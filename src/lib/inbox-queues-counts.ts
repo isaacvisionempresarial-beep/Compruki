@@ -2,6 +2,7 @@ import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { formatWindowLeft } from "@/lib/format";
 import type { InboxFilterId } from "@/lib/inbox-shared";
 import type { InboxFilterBadgeCountsLike } from "@/lib/inbox-queues-types";
+import { mergeInboxFilterCounts } from "@/lib/inbox-queues-counts-merge";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 export function computeInboxFilterCounts(
@@ -59,19 +60,5 @@ export function computeInboxFilterCounts(
     crmtoday,
   } satisfies Record<InboxFilterId, number>;
   if (!filterBadges) return local;
-  return {
-    all: local.all,
-    mine: Math.max(local.mine, filterBadges.mine),
-    unassigned: Math.max(local.unassigned, filterBadges.unassigned),
-    unread: Math.max(local.unread, filterBadges.unread),
-    awaiting: Math.max(local.awaiting, filterBadges.awaiting),
-    urgent: Math.max(local.urgent, filterBadges.urgent),
-    template: Math.max(local.template, filterBadges.template),
-    bot: Math.max(local.bot, filterBadges.bot),
-    crm: Math.max(local.crm, filterBadges.crm),
-    overdue: Math.max(local.overdue, filterBadges.overdue),
-    crmhigh: Math.max(local.crmhigh, filterBadges.crmhigh),
-    crmmine: Math.max(local.crmmine, filterBadges.crmmine),
-    crmtoday: Math.max(local.crmtoday, filterBadges.crmtoday),
-  } satisfies Record<InboxFilterId, number>;
+  return mergeInboxFilterCounts(local, filterBadges as InboxFilterBadgeCountsLike);
 }

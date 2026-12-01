@@ -6,7 +6,7 @@ import {
   returnFreightHint,
   shippingFreightHint,
 } from "@/components/panel/order-panel-money-freight-hints";
-import type { StoreOrder } from "@/lib/store-order";
+import type { FreightFormFieldsProps } from "@/components/panel/order-panel-money-freight-fields-props";
 
 export function FreightFormFields({
   order,
@@ -23,22 +23,7 @@ export function FreightFormFields({
   setCollection,
   returning,
   setReturning,
-}: {
-  order: StoreOrder;
-  showShipping: boolean;
-  showCollection: boolean;
-  showReturn: boolean;
-  canManageOrderMoney: boolean;
-  withoutCost: boolean;
-  canSaveReturn: boolean;
-  returnReady: boolean;
-  shipping: string;
-  setShipping: (value: string) => void;
-  collection: string;
-  setCollection: (value: string) => void;
-  returning: string;
-  setReturning: (value: string) => void;
-}) {
+}: FreightFormFieldsProps) {
   return (
     <>
       <FreightMoneyField

@@ -4,6 +4,7 @@ import { CustomersScreenBody } from "@/components/panel/customers-screen-body";
 import { CustomersScreenHeader } from "@/components/panel/customers-screen-header";
 import type { CustomersScreenProps } from "@/components/panel/customers-screen-props";
 import { useCustomersScreenState } from "@/components/panel/customers-screen-state";
+import { customersAssigneeLabel } from "@/components/panel/customers-screen-assignee";
 
 export type { CrmAssignee } from "@/components/panel/customers-screen-shared";
 
@@ -34,9 +35,6 @@ export function CustomersScreen({
       boardBadges,
     });
 
-  const assigneeLabel = (userId: string) =>
-    userId ? assignees.find((item) => item.userId === userId)?.name || "Asignado" : "Libre";
-
   return (
     <div className="mx-auto max-w-[1600px] pb-6">
       <CustomersScreenHeader
@@ -51,7 +49,6 @@ export function CustomersScreen({
         error={error}
         policyError={policyError}
       />
-
       <CustomersScreenBody
         accounts={accounts}
         openTasks={openTasks}
@@ -62,7 +59,7 @@ export function CustomersScreen({
         pipelineReady={pipelineReady}
         crmProReady={crmProReady}
         assignees={assignees}
-        assigneeLabel={assigneeLabel}
+        assigneeLabel={(userId) => customersAssigneeLabel(assignees, userId)}
         canOpenInbox={canOpenInbox}
         boardFilter={boardFilter}
         tableReady={tableReady}

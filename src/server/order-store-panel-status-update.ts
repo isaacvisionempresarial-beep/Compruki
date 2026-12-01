@@ -2,55 +2,24 @@ import { bogotaNow } from "@/lib/catalog";
 import {
   applyOrderAction,
   collectionMarkSummary,
-  confirmSizeError,
-  needsCustomerReason,
-  prepareDropiError,
-  resolveIncidenceError,
-  validateCustomerReason,
   type OrderAction,
   type StoreOrder,
 } from "@/lib/store-order";
-import { listProducts } from "@/server/catalog-store";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 import { saleStopSummary } from "@/server/order-store-panel-status-update-helpers";
 import { notifyOrderStatusSideEffects } from "@/server/order-store-panel-status-update-notify";
+import { validateOrderUpdate } from "@/server/order-store-panel-status-update-validate";
 
 export async function updateOrder(id: string, action: OrderAction, actorName: string, rawReason = "") {
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
 
-  if (action === "preparar") {
-    const dropiError = prepareDropiError(current);
-    if (dropiError) return { error: dropiError, order: null };
-  }
-
-  if (action === "resolver") {
-    const reasonError = resolveIncidenceError(current);
-    if (reasonError) return { error: reasonError, order: null };
-  }
+  const checked = await validateOrderUpdate(current, action, rawReason);
+  if (checked.error) return { error: checked.error, order: null };
 
   const result = applyOrderAction(current, action);
   if (result.error || !result.order) return { error: result.error ?? "No se pudo actualizar el pedido.", order: null };
-
-  if (action === "confirmar") {
-    const sizeError = confirmSizeError(
-      current,
-      (await listProducts()).map((product) => ({
-        sku: product.sku,
-        variants: product.variants,
-        sizeKind: product.sizeKind ?? null,
-      })),
-    );
-    if (sizeError) return { error: sizeError, order: null };
-  }
-
-  let customerReason: string | undefined;
-  if (needsCustomerReason(action)) {
-    const checked = validateCustomerReason(rawReason);
-    if (checked.error || !checked.value) return { error: checked.error ?? "Escribe el motivo para el cliente.", order: null };
-    customerReason = checked.value;
-  }
 
   const order: StoreOrder = {
     ...result.order,
@@ -67,7 +36,7 @@ export async function updateOrder(id: string, action: OrderAction, actorName: st
       ...current.history,
     ],
   };
-  if (customerReason) order.customerReason = customerReason;
+  if (checked.customerReason) order.customerReason = checked.customerReason;
   else if (action !== "resolver") delete order.customerReason;
   if (order.status !== current.status || order.collected !== current.collected) delete order.customerNotifiedAt;
 

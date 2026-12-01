@@ -3,7 +3,7 @@ import type { StoreIdentity } from "@/lib/store-identity";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 
-function missingIdentityColumns(message: string) {
+export function missingIdentityColumns(message: string) {
   return (
     message.includes("public_tagline") ||
     message.includes("public_whatsapp") ||

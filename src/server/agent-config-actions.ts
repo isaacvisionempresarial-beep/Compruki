@@ -1,13 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAdminSupabase } from "@/lib/supabase/admin";
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
-import { getPilotTenantId } from "@/server/tenant";
 import {
   editableAgentConfigIds,
   type SaveAgentConfigState,
 } from "@/server/agent-config-actions-ids";
+import { upsertAgentConfig } from "@/server/agent-config-actions-upsert";
 
 export type { SaveAgentConfigState } from "@/server/agent-config-actions-ids";
 
@@ -31,40 +30,8 @@ export async function saveAgentConfigAction(
   const monthlyBudgetCop = Math.min(50_000_000, Math.max(0, Number(rawBudget) || 0));
   const notes = String(formData.get("notes") ?? "").trim().slice(0, 500);
 
-  try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const { error } = await supabase.from("agent_configs").upsert(
-      {
-        tenant_id: tenantId,
-        agent_id: agentId,
-        enabled,
-        monthly_budget_cop: monthlyBudgetCop,
-        notes:
-          notes ||
-          (enabled
-            ? "Piloto: OpenAI si responde; si no, reglas o plantilla local."
-            : "Apagado. OpenAI no se usa en este rol."),
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "tenant_id,agent_id" },
-    );
-
-    if (error) {
-      return {
-        error:
-          error.message.includes("schema cache") || error.message.includes("does not exist")
-            ? "Falta la tabla agent_configs. Ejecuta supabase/migrations/004_agents.sql."
-            : error.message,
-        message: null,
-      };
-    }
-  } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo guardar la configuración.",
-      message: null,
-    };
-  }
+  const failed = await upsertAgentConfig({ agentId, enabled, monthlyBudgetCop, notes });
+  if (failed) return failed;
 
   revalidatePath("/panel/agentes");
   return {

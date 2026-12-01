@@ -12,6 +12,7 @@ import {
   requireWhatsAppAccess,
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
+import { followupCreatedOkMessage } from "@/server/whatsapp-inbox-crm-actions-create-ok";
 
 export async function createFollowupFromInboxAction(
   _state: InboxActionState,
@@ -27,8 +28,7 @@ export async function createFollowupFromInboxAction(
   }
   const note = String(formData.get("note") || "").trim() || "Seguimiento desde Inbox WhatsApp";
   const duePreset = String(formData.get("duePreset") || "").trim();
-  const dueAtRaw = String(formData.get("dueAt") || "").trim();
-  const dueAt = dueAtFromInboxPreset(duePreset, dueAtRaw);
+  const dueAt = dueAtFromInboxPreset(duePreset, String(formData.get("dueAt") || "").trim());
   const priority = readInboxFollowupPriority(String(formData.get("priority") || "normal"));
   const assignSelf = String(formData.get("assignSelf") || "") === "1";
   const localPhone =
@@ -53,18 +53,6 @@ export async function createFollowupFromInboxAction(
   if (result.error) return { error: result.error, ok: null, ...data };
   revalidatePath("/panel/inbox");
   revalidatePath("/panel/clientes");
-  if (result.syncWarning) {
-    return { error: null, ok: result.syncWarning, ...data };
-  }
-  const ok =
-    duePreset === "tomorrow"
-      ? "Seguimiento creado · vence mañana."
-      : duePreset === "today"
-        ? "Seguimiento creado · vence hoy."
-        : duePreset === "plus2"
-          ? "Seguimiento creado · vence en 2 días."
-          : duePreset === "plus7"
-            ? "Seguimiento creado · vence en 7 días."
-            : "Seguimiento creado.";
-  return { error: null, ok, ...data };
+  if (result.syncWarning) return { error: null, ok: result.syncWarning, ...data };
+  return { error: null, ok: followupCreatedOkMessage(duePreset), ...data };
 }

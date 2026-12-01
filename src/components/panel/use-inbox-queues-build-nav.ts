@@ -1,14 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
-import {
-  buildCrmNavQueues,
-  pickAdjacentInQueue,
-  pickNavQueue,
-} from "@/lib/inbox-queues";
 import type { InboxFilterId as FilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
+import { useInboxQueuesBuildNavCrm } from "@/components/panel/use-inbox-queues-build-nav-crm";
+import { useInboxQueuesBuildNavPick } from "@/components/panel/use-inbox-queues-build-nav-pick";
 
 export function useInboxQueuesBuildNav({
   conversations,
@@ -29,38 +25,23 @@ export function useInboxQueuesBuildNav({
   urgentQueue: InboxConversation[];
   templateQueue: InboxConversation[];
 }) {
-  const { crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue } = useMemo(
-    () => buildCrmNavQueues(conversations, crmById, actorUserId),
-    [conversations, crmById, actorUserId],
-  );
-  const { navIsCrm, replyFilter, navQueue } = useMemo(
-    () =>
-      pickNavQueue(filter, {
-        awaitingQueue,
-        urgentQueue,
-        templateQueue,
-        crmQueue,
-        overdueQueue,
-        crmHighQueue,
-        crmMineQueue,
-        crmTodayQueue,
-      }),
-    [
-      filter,
-      awaitingQueue,
-      urgentQueue,
-      templateQueue,
-      crmQueue,
-      overdueQueue,
-      crmHighQueue,
-      crmMineQueue,
-      crmTodayQueue,
-    ],
-  );
-  const { next: nextReply, prev: prevReply } = useMemo(
-    () => pickAdjacentInQueue(navQueue, activeId),
-    [navQueue, activeId],
-  );
+  const { crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue } = useInboxQueuesBuildNavCrm({
+    conversations,
+    crmById,
+    actorUserId,
+  });
+  const { navIsCrm, replyFilter, navQueue, nextReply, prevReply } = useInboxQueuesBuildNavPick({
+    filter,
+    activeId,
+    awaitingQueue,
+    urgentQueue,
+    templateQueue,
+    crmQueue,
+    overdueQueue,
+    crmHighQueue,
+    crmMineQueue,
+    crmTodayQueue,
+  });
 
   return {
     crmQueue,

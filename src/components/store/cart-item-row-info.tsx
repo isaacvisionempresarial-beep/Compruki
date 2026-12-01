@@ -6,6 +6,7 @@ import type { CartLine } from "@/components/store/cart-state";
 import { sizeChoiceLabel, type SizeKind } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 import { CartItemRowVariant } from "@/components/store/cart-item-row-variant";
+import { CartItemRowInfoHold } from "@/components/store/cart-item-row-info-hold";
 
 export { cartItemPayable } from "@/components/store/cart-item-row-payable";
 
@@ -61,16 +62,7 @@ export function CartItemRowInfo({
       </div>
 
       {product ? <CartItemRowVariant line={line} product={product} onSetVariant={onSetVariant} /> : null}
-
-      {!payableLine ? (
-        <p className="text-sm text-coral-strong">
-          {product?.available && product.variants.length > 0
-            ? product.sizeKind === "tamano"
-              ? "Elige el tamaño para continuar."
-              : "Elige la talla para continuar."
-            : "Ya no se puede pedir. Quítalo para continuar."}
-        </p>
-      ) : null}
+      <CartItemRowInfoHold payableLine={payableLine} product={product} />
     </>
   );
 }

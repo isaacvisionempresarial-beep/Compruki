@@ -1,8 +1,7 @@
 import type { PublicProduct } from "@/server/catalog-store";
-import { variantFits } from "@/lib/catalog";
-import { orderTotal, validateCheckout } from "@/lib/store-order";
 import type { CartLine } from "@/components/store/cart-state";
 import { buildCheckoutHandoff } from "@/components/store/use-checkout-screen-derived-handoff";
+import { buildCheckoutRowsPayload } from "@/components/store/use-checkout-screen-derived-rows";
 
 export function buildCheckoutDerived({
   products,
@@ -29,35 +28,19 @@ export function buildCheckoutDerived({
   reference: string;
   accepted: boolean;
 }) {
-  const rows = lines.map((line) => ({
-    line,
-    product: products.find((item) => item.sku === line.sku) ?? null,
-  }));
-  const payable = rows.filter(
-    (row) => row.product?.available && variantFits(row.product.variants, row.line.variant),
-  );
-  const total = orderTotal(
-    payable.map((row) => ({ unitPrice: row.product?.price ?? 0, quantity: row.line.quantity })),
-  );
-  const payload = payable.map((row) => ({
-    sku: row.line.sku,
-    quantity: row.line.quantity,
-    variant: row.line.variant,
-  }));
-  const blocked = rows.some((row) => !payable.includes(row));
-  const checkoutError = validateCheckout({
+  const { payable, total, payload, blocked, canConfirm } = buildCheckoutRowsPayload({
+    products,
+    lines,
     idempotencyKey,
     customerName,
     phone,
-    document: documentId,
+    documentId,
     city,
     department,
     address,
     reference,
     accepted,
-    lines: payload,
   });
-  const canConfirm = !checkoutError;
   const handoff = buildCheckoutHandoff({
     canConfirm,
     customerName,

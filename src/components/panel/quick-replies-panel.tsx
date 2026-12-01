@@ -7,7 +7,7 @@ import {
   type BotPanelState,
 } from "@/server/whatsapp-bot-actions";
 import { QuickRepliesPanelNewForm } from "@/components/panel/quick-replies-panel-new-form";
-import { QuickRepliesPanelRow } from "@/components/panel/quick-replies-panel-row";
+import { QuickRepliesPanelList } from "@/components/panel/quick-replies-panel-list";
 import {
   type QuickReplyRow,
   quickRepliesCard as card,
@@ -47,28 +47,17 @@ export function QuickRepliesPanel({
       ) : null}
       {error ? <p className="mt-2 text-[11px] text-danger">{error}</p> : null}
       {flash ? <p className="mt-2 text-[11px] text-success">{flash}</p> : null}
-
       <QuickRepliesPanelNewForm saveAction={saveAction} saving={saving} ready={ready} />
-
-      {replies.length === 0 ? (
-        <p className="mt-2 text-[11px] text-muted">Aún no hay respuestas rápidas.</p>
-      ) : (
-        <ul className="mt-2 space-y-1">
-          {replies.map((entry) => (
-            <QuickRepliesPanelRow
-              key={entry.id}
-              entry={entry}
-              editing={editingId === entry.id}
-              setEditingId={setEditingId}
-              saveAction={saveAction}
-              deleteAction={deleteAction}
-              saving={saving}
-              deleting={deleting}
-              ready={ready}
-            />
-          ))}
-        </ul>
-      )}
+      <QuickRepliesPanelList
+        replies={replies}
+        editingId={editingId}
+        setEditingId={setEditingId}
+        saveAction={saveAction}
+        deleteAction={deleteAction}
+        saving={saving}
+        deleting={deleting}
+        ready={ready}
+      />
     </section>
   );
 }

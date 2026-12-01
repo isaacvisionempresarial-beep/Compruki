@@ -1,6 +1,8 @@
 "use client";
 
 import type { PhotoSlide } from "@/components/photo-carousel-types";
+import { PhotoCarouselChevron } from "@/components/photo-carousel-controls-chevron";
+import { PhotoCarouselControlDots } from "@/components/photo-carousel-controls-dots";
 
 export function PhotoCarouselControls({
   slides,
@@ -34,7 +36,7 @@ export function PhotoCarouselControls({
         title={moveTitle}
         onClick={() => onGo(-1)}
       >
-        <Chevron direction="left" small={dense} />
+        <PhotoCarouselChevron direction="left" small={dense} />
       </button>
       <button
         type="button"
@@ -44,33 +46,12 @@ export function PhotoCarouselControls({
         title={moveTitle}
         onClick={() => onGo(1)}
       >
-        <Chevron direction="right" small={dense} />
+        <PhotoCarouselChevron direction="right" small={dense} />
       </button>
-      <div className={`absolute left-0 z-10 flex w-full justify-center ${dense ? "bottom-1.5 gap-1" : "bottom-3 gap-1.5"}`}>
-        {slides.map((item, itemIndex) => (
-          <button
-            key={item.key}
-            type="button"
-            data-carousel-control="dot"
-            aria-label={`Ver foto ${itemIndex + 1}`}
-            title={moveTitle}
-            aria-current={itemIndex === current ? "true" : undefined}
-            className={`h-1.5 rounded-full border-0 shadow-[0_0_0_1px_rgba(34,38,56,0.35)] ${itemIndex === current ? "w-4 bg-card" : "w-1.5 bg-card/70"}`}
-            onClick={() => onSelect(itemIndex)}
-          />
-        ))}
-      </div>
+      <PhotoCarouselControlDots slides={slides} current={current} dense={dense} moveTitle={moveTitle} onSelect={onSelect} />
       <p className="sr-only" aria-live="polite">
         Foto {current + 1} de {count}. {moveTitle}
       </p>
     </>
-  );
-}
-
-function Chevron({ direction, small = false }: { direction: "left" | "right"; small?: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" className={small ? "h-4 w-4" : "h-5 w-5"} fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {direction === "left" ? <path d="M14.5 6.5 8.5 12l6 5.5" /> : <path d="M9.5 6.5 15.5 12l-6 5.5" />}
-    </svg>
   );
 }

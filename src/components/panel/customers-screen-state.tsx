@@ -1,19 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { CrmContact } from "@/lib/crm-contacts";
 import { groupFollowupsByStage } from "@/lib/crm-pipeline";
 import { usePanelQuery } from "@/components/panel/panel-shell";
-import {
-  computeCrmBoardCounts,
-  type BoardFilter,
-} from "@/components/panel/customers-screen-shared";
+import { computeCrmBoardCounts, type BoardFilter } from "@/components/panel/customers-screen-shared";
 import {
   filterCustomersBoardTasks,
   filterCustomersVisibleContacts,
 } from "@/components/panel/customers-screen-state-filters";
 import { useCustomersBoardFilterUrl } from "@/components/panel/customers-screen-state-url";
-import type { FollowupTask } from "@/server/followups";
+import type { UseCustomersScreenStateProps } from "@/components/panel/customers-screen-state-props";
 
 export function useCustomersScreenState({
   openTasks,
@@ -21,19 +17,7 @@ export function useCustomersScreenState({
   actorUserId,
   initialBoardFilter,
   boardBadges,
-}: {
-  openTasks: FollowupTask[];
-  contacts: CrmContact[];
-  actorUserId: string;
-  initialBoardFilter: BoardFilter;
-  boardBadges: {
-    all: number;
-    mine: number;
-    overdue: number;
-    today: number;
-    high: number;
-  } | null;
-}) {
+}: UseCustomersScreenStateProps) {
   const [boardFilter, setBoardFilter] = useState<BoardFilter>(initialBoardFilter);
   const today = new Date().toISOString().slice(0, 10);
   const panelQuery = usePanelQuery().trim().toLocaleLowerCase("es");

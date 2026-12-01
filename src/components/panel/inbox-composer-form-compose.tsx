@@ -1,30 +1,10 @@
 "use client";
 
 import { InboxComposerDraft } from "@/components/panel/inbox-composer-draft";
-import type { InboxComposerFormProps } from "@/components/panel/inbox-composer-form-types";
 import { InboxComposerQuickReplies } from "@/components/panel/inbox-composer-quick-replies";
+import type { InboxComposerFormComposeProps } from "@/components/panel/inbox-composer-form-compose-props";
 
-type ComposeProps = Pick<
-  InboxComposerFormProps,
-  | "active"
-  | "withinCustomerWindow"
-  | "draft"
-  | "setDraft"
-  | "composerKey"
-  | "composerRef"
-  | "maybeSignalTyping"
-  | "drafting"
-  | "draftAction"
-  | "quickCategory"
-  | "setQuickCategory"
-  | "quickReplyId"
-  | "setQuickReplyId"
-  | "quickReplies"
-  | "shownOrders"
-  | "sending"
->;
-
-export function InboxComposerFormCompose(props: ComposeProps) {
+export function InboxComposerFormCompose(props: InboxComposerFormComposeProps) {
   const {
     active,
     withinCustomerWindow,

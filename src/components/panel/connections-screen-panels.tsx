@@ -1,8 +1,8 @@
 import { ConnectionsScreenProbes } from "@/components/panel/connections-screen-probes";
 import { ConnectionsScreenStack } from "@/components/panel/connections-screen-stack";
-import { type DropiConnectionState, type DropiQueuedJob } from "@/lib/dropi-provider";
-import type { DropiAdvertisement, DropiProbe } from "@/server/dropi-read";
-import type { ProbeOpenAIState } from "@/server/openai-actions";
+import type { ConnectionsScreenPanelsProps } from "@/components/panel/connections-screen-panels-props";
+
+export type { ConnectionsScreenPanelsProps } from "@/components/panel/connections-screen-panels-props";
 
 export function ConnectionsScreenPanels({
   plannedDomain,
@@ -25,28 +25,7 @@ export function ConnectionsScreenPanels({
   probe,
   action,
   pending,
-}: {
-  plannedDomain: string;
-  siteUrl: string | null;
-  oauthCallback: string;
-  storeHome: string;
-  connection: DropiConnectionState;
-  jobs: DropiQueuedJob[];
-  healthOk: boolean;
-  tenantPilotOk: boolean;
-  openaiConnected: boolean;
-  openaiKeyConfigured: boolean;
-  canProbeOpenAI: boolean;
-  openaiProbe: ProbeOpenAIState;
-  openaiAction: (payload: FormData) => void;
-  openaiPending: boolean;
-  advertisement: DropiAdvertisement | null;
-  inspect: (payload: FormData) => void;
-  inspecting: boolean;
-  probe: DropiProbe | null;
-  action: (payload: FormData) => void;
-  pending: boolean;
-}) {
+}: ConnectionsScreenPanelsProps) {
   return (
     <>
       <ConnectionsScreenStack

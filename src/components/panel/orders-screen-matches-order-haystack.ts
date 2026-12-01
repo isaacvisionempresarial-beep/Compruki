@@ -1,31 +1,16 @@
 import {
   accountHoldNote,
-  awaitsDropiNumber,
-  catalogCostQueueNote,
-  collectedWithoutCost,
   costDrift,
   costDriftNote,
-  missingSizeNote,
-  needsBuyerNoteReview,
-  needsClosedDepartment,
-  needsClosedDropiNumber,
-  needsCustomerNotice,
-  needsDepartment,
-  needsIncidenceDropiNumber,
-  needsIncidenceReason,
-  needsReturnFreight,
-  needsReturnReason,
   orderCostCopyNote,
   orderPriceStayNote,
   priceDrift,
-  readyToConfirm,
-  readyToDispatch,
-  readyToPrepare,
   type CostGuide,
   type PriceGuide,
   type SizeGuide,
   type StoreOrder,
 } from "@/lib/store-order";
+import { orderMatchHaystackFlags } from "@/components/panel/orders-screen-matches-order-haystack-flags";
 
 export function orderMatchHaystack(
   order: StoreOrder,
@@ -55,21 +40,7 @@ export function orderMatchHaystack(
     order.customerNotifiedAt ? "avisé" : "",
     order.buyerNoteSeenAt ? "leí aviso" : "",
     order.campaignEntry ? "campaña" : "",
-    awaitsDropiNumber(order) || needsClosedDropiNumber(order) || needsIncidenceDropiNumber(order)
-      ? "dropi"
-      : "",
-    needsDepartment(order) || needsClosedDepartment(order) ? "departamento" : "",
-    missingSizeNote(order, guides),
-    catalogCostQueueNote(order),
-    collectedWithoutCost(order) ? "utilidad" : "",
-    needsBuyerNoteReview(order) ? "aviso comprador cliente" : "",
-    needsCustomerNotice(order) ? "avisar aviso" : "",
-    needsIncidenceReason(order) ? "motivo incidencia" : "",
-    needsReturnReason(order) ? "motivo devolución" : "",
-    needsReturnFreight(order) ? "flete devolución" : "",
-    readyToConfirm(order, guides) ? "confirmar" : "",
-    readyToPrepare(order) ? "preparación preparar" : "",
-    readyToDispatch(order) ? "despacho preparación" : "",
+    ...orderMatchHaystackFlags(order, guides),
     ...order.lines.flatMap((line) => [line.title, line.sku, line.variant ?? ""]),
   ];
 }

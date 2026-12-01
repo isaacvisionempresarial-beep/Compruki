@@ -7,6 +7,7 @@ import { useCart } from "@/components/store/cart-state";
 import { rememberCampaignSku } from "@/lib/campaign";
 import { productScreenDerived } from "@/components/store/use-product-screen-derived";
 import { useProductScreenActions } from "@/components/store/use-product-screen-actions";
+import { packProductScreenReturn } from "@/components/store/use-product-screen-return";
 
 export function useProductScreen(product: PublicProduct, fromCampaign: boolean) {
   const [quantity, setQuantity] = useState(1);
@@ -48,7 +49,7 @@ export function useProductScreen(product: PublicProduct, fromCampaign: boolean) 
     setAdded,
   });
 
-  return {
+  return packProductScreenReturn({
     quantity,
     setQuantity,
     variant,
@@ -58,19 +59,10 @@ export function useProductScreen(product: PublicProduct, fromCampaign: boolean) 
     setLightboxOpen,
     photo,
     setPhoto,
-    slides: derived.slides,
+    derived,
     dialogRef,
-    descriptionParagraphs: derived.descriptionParagraphs,
-    descriptionIsLong: derived.descriptionIsLong,
-    pieces: derived.pieces,
-    sizeLabelCap: derived.sizeLabelCap,
-    needsSizeChoice: derived.needsSizeChoice,
-    canBuy: derived.canBuy,
-    nextQuantity: derived.nextQuantity,
-    capped: derived.capped,
     already,
-    addToCart: actions.addToCart,
-    goCheckout: actions.goCheckout,
-    selectVariant: (name: string) => actions.selectVariant(name, setVariant),
-  };
+    actions,
+    setVariant,
+  });
 }

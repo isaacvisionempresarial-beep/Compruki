@@ -1,21 +1,10 @@
-import { type SizeKind } from "@/lib/catalog";
-import { formatCop } from "@/lib/format";
 import { orderMargin, type StoreOrder } from "@/lib/store-order";
 import { linesFormSizeHold } from "@/components/panel/order-panel-lines-form-item";
+import { linesFormHelpCopy } from "@/components/panel/order-panel-lines-form-help";
+import type { LinesFormLine } from "@/components/panel/order-panel-lines-form-line";
 import type { OrderableProduct } from "@/server/catalog-store";
 
-export type LinesFormLine = {
-  sku: string;
-  title: string;
-  unitPrice: number;
-  quantity: string;
-  variant?: string;
-  sourceVariant: string;
-  sizeKind?: SizeKind;
-  unitCost?: number;
-  unitShipping?: number;
-  unitCommissions?: number;
-};
+export type { LinesFormLine } from "@/components/panel/order-panel-lines-form-line";
 
 export function linesFormDerived(
   order: StoreOrder,
@@ -37,7 +26,9 @@ export function linesFormDerived(
   const moneyTouched =
     lines.length !== order.lines.length ||
     lines.some((line) => {
-      const previous = order.lines.find((item) => item.sku === line.sku && (item.variant ?? "") === line.sourceVariant);
+      const previous = order.lines.find(
+        (item) => item.sku === line.sku && (item.variant ?? "") === line.sourceVariant,
+      );
       return previous !== undefined && String(previous.quantity) !== line.quantity.trim();
     });
   const canSave = !sizeHold && !unchanged && Number.isFinite(preview) && (canManageOrderMoney || !moneyTouched);
@@ -57,23 +48,15 @@ export function linesFormDerived(
     : null;
   const marginDraft = draftLines && !sizeHold ? orderMargin({ lines: draftLines }) : null;
   const currentMargin = orderMargin(order);
-
-  const helpCopy =
-    [
-      "De 1 a 5 por producto. Ese precio es el guardado en el pedido: la talla, el tamaño y un cambio posterior de la ficha no lo reescriben. No es dinero cobrado. Si tiene tallas o tamaños, eliges uno antes de guardar. Sin eso el botón queda bloqueado y el pedido no se confirma. Sin un cambio el botón queda bloqueado. Para anular el pedido completo, usa Cancelar. Guardar aquí no cambia nada en Dropi.",
-      canManageOrderMoney ? "" : " La cantidad y quitar un producto los guarda el propietario. La talla o el tamaño sí.",
-      quantityInvalid ? " Vacío, cero o más de 5 no se guarda: el botón queda bloqueado." : "",
-      Number.isFinite(preview) && preview !== order.total
-        ? ` Al guardar, el total de productos queda en ${formatCop(preview)}.`
-        : Number.isFinite(preview) && !unchanged
-          ? " Al guardar, el total no cambia."
-          : "",
-      marginDraft !== null && marginDraft !== currentMargin
-        ? ` Al guardar, el margen estimado queda en ${formatCop(marginDraft)}. No es dinero cobrado.`
-        : !unchanged && preview === order.total && marginDraft === currentMargin
-          ? " El margen estimado no cambia."
-          : "",
-    ].join("");
+  const helpCopy = linesFormHelpCopy({
+    canManageOrderMoney,
+    quantityInvalid,
+    preview,
+    orderTotal: order.total,
+    unchanged,
+    marginDraft,
+    currentMargin,
+  });
 
   return { preview, sizeHold, unchanged, canSave, quantityInvalid, helpCopy };
 }

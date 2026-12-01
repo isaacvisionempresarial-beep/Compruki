@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { publicSiteOrigin } from "@/lib/site-url";
 import { supabaseAnonKey, supabaseUrl } from "@/lib/supabase/env";
-import { ensureCustomerProfile, userHasPanelMembership } from "@/server/customer-auth";
+import { finishAuthCallback } from "@/app/auth/callback/route-redirect";
 
 function safeNext(raw: string | null) {
   const value = (raw ?? "").trim();
@@ -45,25 +45,5 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(fail);
   }
 
-  if (await userHasPanelMembership(data.user.id)) {
-    if (nextParam.includes("nueva-clave") || nextParam.startsWith("/ingresar")) {
-      return NextResponse.redirect(`${origin}/ingresar?modo=nueva-clave`);
-    }
-    if (!nextParam.startsWith("/panel")) {
-      return NextResponse.redirect(`${origin}/panel`);
-    }
-    return response;
-  }
-
-  try {
-    await ensureCustomerProfile(data.user);
-  } catch {
-    /* perfil se reintenta al entrar a cuenta */
-  }
-
-  if (nextParam.startsWith("/panel") || nextParam.startsWith("/ingresar")) {
-    return NextResponse.redirect(`${origin}/tienda/cuenta`);
-  }
-
-  return response;
+  return finishAuthCallback(data.user, origin, nextParam, response);
 }

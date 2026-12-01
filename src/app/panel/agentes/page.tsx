@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
 import { AgentsScreen } from "@/components/panel/agents-screen";
-import { getCampaignDraftPreview } from "@/server/agent-campaign-draft";
-import { routeTask } from "@/server/agent-central";
-import { getContentDraftPreview, listContentDrafts, listDraftableProducts } from "@/server/agent-content";
-import { getExplorerShortlistPreview, searchLocalCatalog } from "@/server/agent-explorer";
-import { getAgentCenterView } from "@/server/agent-gateway";
-import { getSaasGuidePreview } from "@/server/agent-saas-guide";
-import { getAnalystReadingPreview, getAnalystToolkit } from "@/server/agent-tools";
-import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
+import { hasPermission } from "@/server/panel-auth";
 import {
   parseAgentsPageParams,
   type AgentsPageSearchParams,
 } from "@/app/panel/agentes/page-params";
+import { loadAgentsPageData } from "@/app/panel/agentes/page-load";
 
 export const metadata: Metadata = {
   title: "Centro de agentes",
@@ -28,50 +22,32 @@ export default async function AgentsPage({
 }) {
   const params = await searchParams;
   const parsed = parseAgentsPageParams(params);
-
-  const cachedExplorer =
-    parsed.explorado ? getExplorerShortlistPreview(parsed.q, parsed.categoria) : null;
-
-  const [access, view, analyst, explorerFallback, products, packed, saved, central] = await Promise.all([
-    requirePanelAccess(),
-    getAgentCenterView(),
-    getAnalystToolkit(),
-    cachedExplorer ? Promise.resolve(cachedExplorer) : searchLocalCatalog(parsed.q, parsed.categoria),
-    listDraftableProducts(),
-    parsed.selectedSku ? getContentDraftPreview(parsed.selectedSku) : Promise.resolve(null),
-    listContentDrafts(parsed.selectedSku || undefined),
-    parsed.intent ? routeTask(parsed.intent) : Promise.resolve(null),
-  ]);
-
-  const reading = parsed.showReading ? getAnalystReadingPreview(parsed.marginSku || undefined) : null;
-  const explorer = cachedExplorer ?? explorerFallback;
-  const campaignDraft = parsed.campaignSku ? getCampaignDraftPreview(parsed.campaignSku) : null;
-  const saasGuide = parsed.guia ? getSaasGuidePreview() : null;
+  const data = await loadAgentsPageData(parsed);
 
   return (
     <AgentsScreen
-      view={view}
-      analyst={analyst}
-      analystReading={reading}
+      view={data.view}
+      analyst={data.analyst}
+      analystReading={data.reading}
       marginSku={parsed.marginSku}
-      explorer={explorer}
+      explorer={data.explorer}
       creator={{
-        products,
+        products: data.products,
         selectedSku: parsed.selectedSku,
-        facts: packed?.facts ?? null,
-        drafts: packed?.drafts ?? [],
-        saved,
+        facts: data.packed?.facts ?? null,
+        drafts: data.packed?.drafts ?? [],
+        saved: data.saved,
       }}
       campaign={{
-        products,
+        products: data.products,
         selectedSku: parsed.campaignSku,
-        draft: campaignDraft,
+        draft: data.campaignDraft,
       }}
-      saasGuide={saasGuide}
-      central={{ route: central, defaultIntent: parsed.intent }}
+      saasGuide={data.saasGuide}
+      central={{ route: data.central, defaultIntent: parsed.intent }}
       policyError={parsed.policyError}
-      canApproveCatalog={hasPermission(access, "catalog_manage")}
-      roleLabel={access.roleLabel}
+      canApproveCatalog={hasPermission(data.access, "catalog_manage")}
+      roleLabel={data.access.roleLabel}
     />
   );
 }

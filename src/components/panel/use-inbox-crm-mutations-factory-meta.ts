@@ -3,6 +3,7 @@
 import { startTransition } from "react";
 import { forwardFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import type { CreateInboxCrmMutationsInput } from "@/components/panel/use-inbox-crm-mutations-factory-types";
+import { createInboxCrmPriorityHelpers } from "@/components/panel/use-inbox-crm-mutations-factory-meta-priority";
 
 export function createInboxCrmMetaHelpers({
   active,
@@ -50,24 +51,13 @@ export function createInboxCrmMetaHelpers({
     });
   }
 
-  function setActiveCrmPriority(priority: "low" | "normal" | "high") {
-    if (!active?.id || !activeFollowup || savingCrmMeta) return;
-    if (activeFollowup.priority === priority) return;
-    const fd = new FormData();
-    fd.set("conversationId", active.id);
-    fd.set("followupId", activeFollowup.id);
-    fd.set("priority", priority);
-    fd.set("assignedTo", activeFollowup.assignedTo);
-    fd.set("dueAt", activeFollowup.dueAt || "");
-    crmTriageAdvanceIntentRef.current = false;
-    startTransition(() => {
-      crmMetaAction(fd);
-    });
-  }
-
-  function markActiveCrmHigh() {
-    setActiveCrmPriority("high");
-  }
+  const { setActiveCrmPriority, markActiveCrmHigh } = createInboxCrmPriorityHelpers({
+    active,
+    activeFollowup,
+    savingCrmMeta,
+    crmMetaAction,
+    crmTriageAdvanceIntentRef,
+  });
 
   return {
     snoozeActiveCrm,

@@ -1,11 +1,11 @@
 "use client";
 
-import { followupStageLabel } from "@/lib/crm-pipeline";
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
 import { formatWindowLeft } from "@/lib/format";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { InboxAsideListItemBadges } from "@/components/panel/inbox-aside-list-item-badges";
+import { InboxAsideListItemMeta } from "@/components/panel/inbox-aside-list-item-meta";
 
 export function InboxAsideListItem({
   item,
@@ -56,23 +56,7 @@ export function InboxAsideListItem({
             windowLeft={windowLeft}
           />
         </div>
-        <p
-          className="truncate text-[11px] leading-4 text-muted"
-          title={
-            crmChip?.note?.trim()
-              ? `CRM: ${crmChip.note.trim()}`
-              : item.lastMessagePreview || (crmChip ? "CRM · sin chat reciente" : undefined)
-          }
-        >
-          {crmChip?.note?.trim()
-            ? crmChip.note.trim()
-            : item.lastMessagePreview || (crmChip ? "CRM · sin chat reciente" : "—")}
-        </p>
-        <p className="truncate text-[9px] font-semibold tracking-wide text-muted uppercase">
-          {followupStageLabel(item.pipelineStage)} · {assigneeName(item.assignedTo)}
-          {crmChip ? ` · ${crmChip.stageLabel}` : ""}
-          {crmChip?.dueLabel ? ` · ${crmChip.dueLabel}` : ""}
-        </p>
+        <InboxAsideListItemMeta item={item} crmChip={crmChip} assigneeName={assigneeName} />
       </button>
     </li>
   );

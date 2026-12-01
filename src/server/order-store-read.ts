@@ -1,14 +1,13 @@
-import { bogotaNow } from "@/lib/catalog";
 import {
   normalizeOrderNumber,
   normalizePhone,
   storedSkuLines,
-  type StoreOrder,
 } from "@/lib/store-order";
 import { countOrdersByStatusColumn } from "@/server/pg-persistence";
-import { allocateOrderId, newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
+import { readOrders } from "@/server/order-store-io";
 
 export { allocateOrderId } from "@/server/order-store-io";
+export { appendOrderHistory } from "@/server/order-store-read-history";
 
 export async function listOrders() {
   return (await readOrders()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -49,30 +48,13 @@ export async function getOrder(id: string) {
   return (await readOrders()).find((order) => order.id === id) ?? null;
 }
 
-/** Anota el historial del pedido. No toca el total, el estado ni el número de Dropi. */
-export async function appendOrderHistory(id: string, summary: string, actorName: string) {
-  const orders = await readOrders();
-  const current = orders.find((order) => order.id === id);
-  if (!current) return { error: "No encontré ese pedido.", order: null };
-  const order: StoreOrder = {
-    ...current,
-    history: [
-      {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
-        summary,
-      },
-      ...current.history,
-    ],
-  };
-  await writeOrders(orders.map((item) => (item.id === id ? order : item)));
-  return { error: null, order };
-}
-
 export async function findOrderForCustomer(number: string, phone: string) {
   const normalizedNumber = normalizeOrderNumber(number);
   const normalizedPhone = normalizePhone(phone);
   if (!/^P-\d{4,6}$/.test(normalizedNumber) || !/^3\d{9}$/.test(normalizedPhone)) return null;
-  return (await readOrders()).find((order) => order.number === normalizedNumber && order.phone === normalizedPhone) ?? null;
+  return (
+    (await readOrders()).find(
+      (order) => order.number === normalizedNumber && order.phone === normalizedPhone,
+    ) ?? null
+  );
 }

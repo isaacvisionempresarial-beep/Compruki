@@ -2,6 +2,7 @@
 
 import { useState, useActionState } from "react";
 import { LoginNewPasswordPanelFields } from "@/components/auth/login-new-password-panel-fields";
+import { LoginNewPasswordPanelFooter } from "@/components/auth/login-new-password-panel-footer";
 import { updatePassword, type UpdatePasswordState } from "@/server/auth";
 
 export function LoginNewPasswordPanel({ onBack }: { onBack: () => void }) {
@@ -39,32 +40,13 @@ export function LoginNewPasswordPanel({ onBack }: { onBack: () => void }) {
           visible={visible}
           setVisible={setVisible}
         />
-
         {state.error ? (
           <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
             {state.error}
           </p>
         ) : null}
-
-        <p className="text-xs leading-5 text-muted">
-          {canSave ? "Al guardar entrarás al panel." : "Mínimo 8 caracteres y que coincidan."}
-        </p>
-
-        <button
-          type="submit"
-          title="Guardarla no cobra ni cambia pedidos."
-          disabled={!canSave || pending}
-          className="inline-flex h-11 w-full items-center justify-center rounded-[12px] bg-primary text-sm font-semibold text-on-dark hover:bg-primary-soft active:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-55"
-        >
-          {pending ? "Guardando…" : "Guardar y entrar"}
-        </button>
+        <LoginNewPasswordPanelFooter canSave={canSave} pending={pending} onBack={onBack} />
       </form>
-
-      <div className="mt-4 text-sm">
-        <button type="button" title="Volver no guarda la contraseña ni cobra." className="font-semibold text-muted hover:text-ink" onClick={onBack}>
-          Volver a iniciar sesión
-        </button>
-      </div>
     </>
   );
 }

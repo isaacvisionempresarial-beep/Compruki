@@ -1,16 +1,12 @@
 "use client";
 
-import {
-  FOLLOWUP_OPEN_STAGES,
-  followupStageLabel,
-  forwardFollowupStage,
-  type FollowupStageId,
-} from "@/lib/crm-pipeline";
+import { FOLLOWUP_OPEN_STAGES, type FollowupStageId } from "@/lib/crm-pipeline";
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
-import { inboxBtn as btn, inboxCtrl as ctrl } from "@/lib/inbox-shared";
+import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { MutableRefObject } from "react";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
+import { InboxCrmStripActiveToolbarStageNext } from "@/components/panel/inbox-crm-strip-active-toolbar-stage-next";
 
 type ActionFn = (payload: FormData) => void;
 
@@ -55,21 +51,11 @@ export function InboxCrmStripActiveToolbarStage({
           </option>
         ))}
       </select>
-      {(() => {
-        const nextStage = forwardFollowupStage(activeFollowup.stage);
-        if (!nextStage) return null;
-        return (
-          <button
-            type="button"
-            className={btn}
-            title={`Avanzar a ${followupStageLabel(nextStage)} (tecla S)`}
-            disabled={movingCrmStage}
-            onClick={() => advanceActiveCrmStage(nextStage)}
-          >
-            → {followupStageLabel(nextStage)}
-          </button>
-        );
-      })()}
+      <InboxCrmStripActiveToolbarStageNext
+        activeFollowup={activeFollowup}
+        movingCrmStage={movingCrmStage}
+        advanceActiveCrmStage={advanceActiveCrmStage}
+      />
     </form>
   );
 }

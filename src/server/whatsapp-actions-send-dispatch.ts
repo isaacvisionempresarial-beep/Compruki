@@ -1,16 +1,12 @@
-import {
-  listRecentWhatsAppMessages,
-  readWhatsAppConnection,
-} from "@/server/whatsapp/connection";
-import { MetaApiError } from "@/server/whatsapp/meta-client";
-import {
-  emptyWhatsAppActionState,
-  type WhatsAppActionState,
-} from "@/server/whatsapp-actions-types";
+import type { WhatsAppActionState } from "@/server/whatsapp-actions-types";
 import {
   persistTestOutbound,
   sendTestOutbound,
 } from "@/server/whatsapp-actions-send-dispatch-outbound";
+import {
+  whatsAppTestSendFailure,
+  whatsAppTestSendSuccess,
+} from "@/server/whatsapp-actions-send-dispatch-result";
 
 export async function dispatchWhatsAppTestSend(
   tenantId: string,
@@ -44,30 +40,8 @@ export async function dispatchWhatsAppTestSend(
       messageType: sent.messageType,
     });
 
-    const [connection, recent] = await Promise.all([
-      readWhatsAppConnection(tenantId),
-      listRecentWhatsAppMessages(tenantId, 25),
-    ]);
-
-    return {
-      error: null,
-      ok: `Enviado a ${phone} · id ${sent.messageId.slice(0, 18)}…`,
-      connection,
-      templates: [],
-      recent,
-    };
+    return whatsAppTestSendSuccess(tenantId, phone, sent.messageId);
   } catch (error) {
-    const message =
-      error instanceof MetaApiError
-        ? error.message
-        : error instanceof Error
-          ? error.message
-          : "No se pudo enviar el mensaje.";
-    return {
-      ...emptyWhatsAppActionState(),
-      error: message,
-      connection: await readWhatsAppConnection(tenantId),
-      recent: await listRecentWhatsAppMessages(tenantId, 25),
-    };
+    return whatsAppTestSendFailure(tenantId, error);
   }
 }

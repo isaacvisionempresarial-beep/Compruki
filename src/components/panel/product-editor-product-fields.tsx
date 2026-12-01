@@ -1,8 +1,8 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
 import { ProductEditorProductFieldsCopy } from "@/components/panel/product-editor-product-fields-copy";
 import { ProductEditorProductFieldsIdentity } from "@/components/panel/product-editor-product-fields-identity";
+import type { ProductEditorProductFieldsProps } from "@/components/panel/product-editor-product-fields-props";
 
 export function ProductEditorProductFields({
   title,
@@ -24,27 +24,7 @@ export function ProductEditorProductFields({
   sizeKind,
   setSizeKind,
   canManageCommerce,
-}: {
-  title: string;
-  setTitle: Dispatch<SetStateAction<string>>;
-  description: string;
-  setDescription: Dispatch<SetStateAction<string>>;
-  highlights: string;
-  setHighlights: Dispatch<SetStateAction<string>>;
-  answers: string;
-  setAnswers: Dispatch<SetStateAction<string>>;
-  sku: string;
-  setSku: Dispatch<SetStateAction<string>>;
-  externalRef: string;
-  setExternalRef: Dispatch<SetStateAction<string>>;
-  category: string;
-  setCategory: Dispatch<SetStateAction<string>>;
-  variantsText: string;
-  setVariantsText: Dispatch<SetStateAction<string>>;
-  sizeKind: string;
-  setSizeKind: Dispatch<SetStateAction<string>>;
-  canManageCommerce: boolean;
-}) {
+}: ProductEditorProductFieldsProps) {
   return (
     <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Producto</p>

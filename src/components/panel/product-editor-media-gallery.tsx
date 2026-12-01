@@ -3,6 +3,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { CatalogProduct } from "@/lib/catalog";
 import { PhotoCarousel } from "@/components/photo-carousel";
+import { ProductEditorMediaGalleryRemove } from "@/components/panel/product-editor-media-gallery-remove";
 
 type SavedImage = { id: string };
 
@@ -52,26 +53,12 @@ export function ProductEditorMediaGallery({
         index={shownPhoto}
         onIndexChange={setPhotoIndex}
       />
-      {savedImages.map((asset) => (
-        <label
-          key={asset.id}
-          className={savedImages[shownPhoto]?.id === asset.id ? "mt-1.5 flex items-center gap-2 text-[11px]" : "hidden"}
-        >
-          <input
-            type="checkbox"
-            name="removeAsset"
-            value={asset.id}
-            checked={removed.includes(asset.id)}
-            className="h-3.5 w-3.5"
-            onChange={(event) =>
-              setRemoved((current) =>
-                event.target.checked ? [...current, asset.id] : current.filter((id) => id !== asset.id),
-              )
-            }
-          />
-          Quitar esta foto al guardar
-        </label>
-      ))}
+      <ProductEditorMediaGalleryRemove
+        savedImages={savedImages}
+        shownPhoto={shownPhoto}
+        removed={removed}
+        setRemoved={setRemoved}
+      />
     </div>
   );
 }

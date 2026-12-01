@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { Icon } from "@/components/icons";
 import { cx } from "@/lib/cx";
+import { StoreShellNavLink } from "@/components/store/store-shell-nav-link";
 
 export function StoreShellNav({
   shellWidth,
@@ -26,46 +25,28 @@ export function StoreShellNav({
       aria-label="Tienda"
     >
       <div className={cx("mx-auto grid grid-cols-3", shellWidth)}>
-        <Link
+        <StoreShellNavLink
           href="/tienda"
-          target="_self"
           title="Ir a inicio no cobra ni registra un pedido."
-          aria-current={home ? "page" : undefined}
-          className={cx(
-            "flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors sm:flex-row sm:gap-2 sm:text-sm",
-            home ? "store-nav-active" : "text-muted",
-          )}
-        >
-          <Icon name="store" className="h-5 w-5" aria-hidden="true" />
-          Inicio
-        </Link>
-        <Link
+          active={home}
+          icon="store"
+          label="Inicio"
+        />
+        <StoreShellNavLink
           href="/tienda/consultar"
-          target="_self"
           title="Consultar no cobra ni cambia el total guardado."
-          aria-current={order ? "page" : undefined}
-          className={cx(
-            "flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors sm:flex-row sm:gap-2 sm:text-sm",
-            order ? "store-nav-active" : "text-muted",
-          )}
-        >
-          <Icon name="orders" className="h-5 w-5" aria-hidden="true" />
-          Pedido
-        </Link>
-        <Link
+          active={order}
+          icon="orders"
+          label="Pedido"
+        />
+        <StoreShellNavLink
           href="/tienda/carrito"
-          target="_self"
           title="Abrir el carrito no cobra ni registra un pedido."
-          aria-current={cart ? "page" : undefined}
-          aria-label={ready ? (count === 1 ? "Carrito, 1 producto" : `Carrito, ${count} productos`) : "Carrito"}
-          className={cx(
-            "flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors sm:flex-row sm:gap-2 sm:text-sm",
-            cart ? "store-nav-active" : "text-muted",
-          )}
-        >
-          <Icon name="bag" className="h-5 w-5" aria-hidden="true" />
-          Carrito
-        </Link>
+          active={cart}
+          icon="bag"
+          label="Carrito"
+          ariaLabel={ready ? (count === 1 ? "Carrito, 1 producto" : `Carrito, ${count} productos`) : "Carrito"}
+        />
       </div>
     </nav>
   );

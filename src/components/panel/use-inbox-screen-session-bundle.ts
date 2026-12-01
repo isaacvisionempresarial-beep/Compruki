@@ -5,6 +5,7 @@ import { useInboxScreenSessionBundleState } from "@/components/panel/use-inbox-s
 import { type PhoneFollowupChip, type PhoneOrderChip } from "@/lib/crm-contacts";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import type { InboxScreenSessionActions } from "@/components/panel/use-inbox-screen-session-actions";
+import { inboxScreenSessionBundleSyncArgs } from "@/components/panel/use-inbox-screen-session-bundle-sync-args";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
 export type UseInboxScreenSessionBundleInput = {
@@ -34,37 +35,7 @@ export function useInboxScreenSessionBundle(input: UseInboxScreenSessionBundleIn
     initialCrmById: input.initialCrmById ?? {},
   });
 
-  useInboxBundleSync({
-    setBundle: state.setBundle,
-    setMobilePane: input.setMobilePane,
-    crmQueueAdvanceRef: state.crmQueueAdvanceRef,
-    crmTriageAdvanceIntentRef: state.crmTriageAdvanceIntentRef,
-    selectState: input.actions.selectState,
-    sendState: input.actions.sendState,
-    stageState: input.actions.stageState,
-    assignState: input.actions.assignState,
-    takeOverState: input.actions.takeOverState,
-    followState: input.actions.followState,
-    resolveFollowState: input.actions.resolveFollowState,
-    crmStageState: input.actions.crmStageState,
-    crmMetaState: input.actions.crmMetaState,
-    crmNoteState: input.actions.crmNoteState,
-    renameState: input.actions.renameState,
-    openState: input.actions.openState,
-    readState: input.actions.readState,
-    initialConversations: input.initialConversations,
-    initialMessages: input.initialMessages,
-    initialActiveId: input.initialActiveId,
-    initialActiveOrders: input.initialActiveOrders ?? [],
-    initialActiveOrderExtra: input.initialActiveOrderExtra ?? 0,
-    initialActiveFollowup: input.initialActiveFollowup ?? null,
-    initialActiveFollowups: input.initialActiveFollowups ?? [],
-    initialCrmById: input.initialCrmById ?? {},
-    activeId: state.bundle.activeId,
-    selectAction: input.actions.selectAction,
-    activeStampRef: input.activeStampRef,
-    prevActiveForStampRef: input.prevActiveForStampRef,
-  });
+  useInboxBundleSync(inboxScreenSessionBundleSyncArgs(input, state));
 
   return {
     ...state,

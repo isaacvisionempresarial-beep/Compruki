@@ -2,9 +2,9 @@
 
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import { cx } from "@/lib/cx";
-import { inboxBtn as btn } from "@/lib/inbox-shared";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 import { InboxThreadMessageBubble } from "@/components/panel/inbox-thread-message-bubble";
+import { InboxThreadMessageItemRetry } from "@/components/panel/inbox-thread-message-item-retry";
 
 export function InboxThreadMessageItem({
   msg,
@@ -57,23 +57,12 @@ export function InboxThreadMessageItem({
   return (
     <div className="ml-auto flex max-w-[min(88%,26rem)] flex-col items-end gap-1">
       {bubble}
-      {withinCustomerWindow && msg.body.trim() ? (
-        <button
-          type="button"
-          className={btn}
-          title="Poner el texto fallido en el composer para reenviar"
-          onClick={() => {
-            setDraft(msg.body);
-            window.requestAnimationFrame(() => {
-              composerRef.current?.focus({ preventScroll: true });
-            });
-          }}
-        >
-          Reenviar
-        </button>
-      ) : (
-        <p className="text-[10px] text-muted">Ventana cerrada: usa plantilla Meta para reintentar.</p>
-      )}
+      <InboxThreadMessageItemRetry
+        msg={msg}
+        withinCustomerWindow={withinCustomerWindow}
+        setDraft={setDraft}
+        composerRef={composerRef}
+      />
     </div>
   );
 }

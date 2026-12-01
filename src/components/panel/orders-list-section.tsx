@@ -2,16 +2,8 @@
 
 import { OrdersListSectionFilters } from "@/components/panel/orders-list-section-filters";
 import { OrdersListSectionTable } from "@/components/panel/orders-list-section-table";
-import { type OrderStatus } from "@/lib/demo-data";
-import {
-  spanPhrase,
-  type CloseBasis,
-  type CostGuide,
-  type OrderSpan,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import type { OrdersListSectionProps } from "@/components/panel/orders-list-section-props";
+import { spanPhrase } from "@/lib/store-order";
 
 export function OrdersListSection({
   span,
@@ -26,20 +18,7 @@ export function OrdersListSection({
   priceGuides,
   costGuides,
   canManageOrderMoney,
-}: {
-  span: OrderSpan;
-  basis: CloseBasis;
-  status: OrderStatus | "todos";
-  setStatus: (next: OrderStatus | "todos") => void;
-  query: string;
-  searched: StoreOrder[];
-  present: OrderStatus[];
-  visible: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-}) {
+}: OrdersListSectionProps) {
   return (
     <section className="mt-5" aria-labelledby="lista-pedidos">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Lista</p>

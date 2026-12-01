@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useCart } from "@/components/store/cart-state";
 import { StoreShellHeader } from "@/components/store/store-shell-header";
 import { StoreShellNav } from "@/components/store/store-shell-nav";
 import { storeShellRouteFlags } from "@/components/store/store-shell-route";
+import { useStoreShellBenefits } from "@/components/store/use-store-shell-benefits";
 import { cx } from "@/lib/cx";
 import type { StoreIdentity } from "@/lib/store-identity";
 import { whatsAppHref } from "@/lib/store-order";
@@ -27,18 +28,9 @@ export function StoreShell({
       : null;
   const pathname = usePathname();
   const { count, ready } = useCart();
-  const [showBenefits, setShowBenefits] = useState(false);
+  const showBenefits = useStoreShellBenefits();
   useRouteFocus();
   const { home, order, cart, productPage, shellWidth } = storeShellRouteFlags(pathname);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const sync = () => setShowBenefits(root.dataset.fichaBeneficios === "1");
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(root, { attributes: true, attributeFilter: ["data-ficha-beneficios"] });
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className="store-surface min-h-dvh">

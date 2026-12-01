@@ -1,9 +1,9 @@
 "use client";
 
 import type { InboxThreadHeaderToolbarProps } from "@/components/panel/inbox-thread-header-toolbar-props";
-import { FOLLOWUP_OPEN_STAGES, followupStageLabel } from "@/lib/crm-pipeline";
-import { cx } from "@/lib/cx";
-import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
+import { followupStageLabel } from "@/lib/crm-pipeline";
+import { InboxThreadHeaderToolbarPipelineFormStatus } from "@/components/panel/inbox-thread-header-toolbar-pipeline-form-status";
+import { InboxThreadHeaderToolbarPipelineFormSelect } from "@/components/panel/inbox-thread-header-toolbar-pipeline-form-select";
 
 type Props = Pick<
   InboxThreadHeaderToolbarProps,
@@ -35,40 +35,12 @@ export function InboxThreadHeaderToolbarPipelineForm({
       }}
     >
       <input type="hidden" name="conversationId" value={active.id} />
-      {!activeFollowup ? (
-        <select
-          name="stage"
-          defaultValue={active.pipelineStage}
-          key={`${active.id}-s-${active.pipelineStage}`}
-          aria-label="Etapa"
-          title="Etapa del chat (CRM: solo la misma etapa anterior)"
-          disabled={staging}
-          className={cx(ctrl, "w-[6rem]")}
-          onChange={(event) => event.currentTarget.form?.requestSubmit()}
-        >
-          {FOLLOWUP_OPEN_STAGES.map((stage) => (
-            <option key={stage.id} value={stage.id}>
-              {stage.label}
-            </option>
-          ))}
-        </select>
-      ) : (
-        <input type="hidden" name="stage" value={active.pipelineStage} />
-      )}
-      <select
-        name="status"
-        defaultValue={active.status}
-        key={`${active.id}-st-${active.status}`}
-        aria-label="Estado"
-        title="Estado del chat"
-        disabled={staging}
-        className={cx(ctrl, "w-[5.2rem]")}
-        onChange={(event) => event.currentTarget.form?.requestSubmit()}
-      >
-        <option value="open">Abierta</option>
-        <option value="pending">Pendiente</option>
-        <option value="closed">Cerrada</option>
-      </select>
+      <InboxThreadHeaderToolbarPipelineFormSelect
+        active={active}
+        staging={staging}
+        hasFollowup={Boolean(activeFollowup)}
+      />
+      <InboxThreadHeaderToolbarPipelineFormStatus active={active} staging={staging} />
     </form>
   );
 }

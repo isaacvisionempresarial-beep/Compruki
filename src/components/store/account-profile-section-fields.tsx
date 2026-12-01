@@ -1,6 +1,7 @@
 "use client";
 
 import { AccountField, fieldClass } from "@/components/store/account-screen-shared";
+import { AccountProfileSectionFeedback } from "@/components/store/account-profile-section-feedback";
 
 export function AccountProfileSectionFields({
   nameValue,
@@ -54,23 +55,7 @@ export function AccountProfileSectionFields({
         />
         <span>Avisarme por correo cuando cambie el estado del pedido.</span>
       </label>
-      {error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {error}
-        </p>
-      ) : null}
-      {message ? (
-        <p role="status" className="text-sm text-accent-strong">
-          {message}
-        </p>
-      ) : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="inline-flex h-10 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark disabled:cursor-wait"
-      >
-        Guardar
-      </button>
+      <AccountProfileSectionFeedback pending={pending} error={error} message={message} />
     </>
   );
 }

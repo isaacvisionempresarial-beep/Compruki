@@ -1,12 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
 import { createServerSupabase } from "@/lib/supabase/server";
 import {
   ensureCustomerProfile,
   getAuthUser,
-  updateCustomerProfile,
   userHasPanelMembership,
 } from "@/server/customer-auth";
 import type { CustomerAuthState } from "@/server/customer-auth-actions-types";
@@ -15,6 +13,8 @@ import {
   authAllowed,
   siteOrigin,
 } from "@/server/customer-auth-actions-shared";
+
+export { customerSaveProfileAction } from "@/server/customer-auth-actions-account-profile";
 
 export async function customerRecoverAction(
   _state: CustomerAuthState,
@@ -57,22 +57,4 @@ export async function customerUpdatePasswordAction(
     await ensureCustomerProfile(user);
   }
   redirect("/tienda/cuenta");
-}
-
-export async function customerSaveProfileAction(
-  _state: CustomerAuthState,
-  formData: FormData,
-): Promise<CustomerAuthState> {
-  const user = await getAuthUser();
-  if (!user || (await userHasPanelMembership(user.id))) {
-    return { error: "Entra con tu cuenta de comprador.", message: null };
-  }
-  await ensureCustomerProfile(user);
-  const displayName = String(formData.get("name") ?? "");
-  const phone = String(formData.get("phone") ?? "");
-  const emailOrderUpdates = formData.get("emailOrderUpdates") === "on";
-  const result = await updateCustomerProfile(user.id, { displayName, phone, emailOrderUpdates });
-  if (result.error) return { error: "No se pudo guardar el perfil.", message: null };
-  revalidatePath("/tienda/cuenta");
-  return { error: null, message: "Perfil guardado. No cambia pedidos ni cobra." };
 }

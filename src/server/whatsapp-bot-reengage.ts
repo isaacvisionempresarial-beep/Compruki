@@ -1,7 +1,8 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import { listInboxMessages, sendInboxTemplate, sendInboxText } from "@/server/whatsapp-inbox";
+import { listInboxMessages } from "@/server/whatsapp-inbox";
 import { readWhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import { BOT_ACTOR } from "@/server/whatsapp-bot-core";
+import { sendBotReengage } from "@/server/whatsapp-bot-reengage-send";
 
 /** Retoma chats con ventana por cerrar sin humano (texto libre si aún cabe). */
 export async function reengageWhatsAppBotWindows(tenantId: string, limit = 12) {
@@ -38,7 +39,6 @@ export async function reengageWhatsAppBotWindows(tenantId: string, limit = 12) {
     const messages = await listInboxMessages(tenantId, conversationId, 20).catch(() => []);
     const lastOutbound = [...messages].reverse().find((m) => m.direction === "outbound");
     if (lastOutbound && lastOutbound.createdBy !== BOT_ACTOR) continue;
-    // Evitar spam: no reenviar si el bot ya avisó en la última hora.
     if (
       lastOutbound?.createdBy === BOT_ACTOR &&
       Date.now() - new Date(lastOutbound.createdAt).getTime() < 60 * 60 * 1000
@@ -47,29 +47,8 @@ export async function reengageWhatsAppBotWindows(tenantId: string, limit = 12) {
     }
 
     const hoursLeft = Math.max(1, Math.round(left / 3_600_000));
-    try {
-      await sendInboxText({
-        tenantId,
-        conversationId,
-        body: `Hola. Quedan unas ${hoursLeft} h de ventana de WhatsApp para seguir en este chat. ¿Te ayudamos con tu pedido o producto antes de que se cierre?`,
-        actorName: BOT_ACTOR,
-      });
+    if (await sendBotReengage(tenantId, conversationId, hoursLeft, String(row.contact_name || "cliente"))) {
       sent += 1;
-    } catch {
-      // Ventana ya cerrada o error Meta: intentar plantilla saludo si existe.
-      try {
-        await sendInboxTemplate({
-          tenantId,
-          conversationId,
-          templateName: "saludo_compruki",
-          language: "es_CO",
-          values: [String(row.contact_name || "cliente").split(/\s+/)[0] || "cliente"],
-          actorName: BOT_ACTOR,
-        });
-        sent += 1;
-      } catch {
-        /* ignore */
-      }
     }
   }
   return { scanned, sent };

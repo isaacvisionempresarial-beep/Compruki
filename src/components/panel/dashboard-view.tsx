@@ -2,17 +2,7 @@
 
 import { DashboardHeader } from "@/components/panel/dashboard-header";
 import { DashboardMainSections } from "@/components/panel/dashboard-main-sections";
-import type {
-  AgentHomeBriefView,
-  AgentPendingSummary,
-  DashboardOpsCard,
-} from "@/components/panel/dashboard-shared";
-import type { DashboardProps } from "@/components/panel/dashboard-screen-props";
-import type { useDashboardData } from "@/components/panel/use-dashboard-data";
-import type { Period } from "@/lib/demo-data";
-import type { CloseBasis } from "@/lib/store-order";
-
-type DashboardData = ReturnType<typeof useDashboardData>;
+import type { DashboardViewProps } from "@/components/panel/dashboard-view-props";
 
 export function DashboardView({
   storeOrders,
@@ -33,16 +23,7 @@ export function DashboardView({
   onPeriodChange,
   onBasisChange,
   data,
-}: DashboardProps & {
-  opsCards: DashboardOpsCard[];
-  storePeriod: Period;
-  basis: CloseBasis;
-  onPeriodChange: (period: Period) => void;
-  onBasisChange: (basis: CloseBasis) => void;
-  data: DashboardData;
-  agentPendingSummary: AgentPendingSummary | null;
-  agentHome: AgentHomeBriefView | null;
-}) {
+}: DashboardViewProps) {
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
       <DashboardHeader

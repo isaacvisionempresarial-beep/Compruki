@@ -1,9 +1,9 @@
 "use client";
 
 import { PhotoCarouselFrame } from "@/components/photo-carousel-frame";
-import type { PhotoCarouselProps } from "@/components/photo-carousel-props";
 import { renderPhotoCarouselSlide } from "@/components/photo-carousel-render";
 import type { usePhotoCarouselNav } from "@/components/photo-carousel-use-nav";
+import type { PhotoCarouselViewPropsResolved } from "@/components/photo-carousel-view-types";
 
 type Nav = ReturnType<typeof usePhotoCarouselNav>;
 
@@ -14,18 +14,7 @@ export function PhotoCarouselView({
   failed,
   onError,
 }: {
-  props: PhotoCarouselProps & {
-    singleClassName: string;
-    roundedClassName: string;
-    openLabel: string;
-    openTitle: string;
-    photoTitle: string;
-    moveTitle: string;
-    brokenNote: string;
-    priority: boolean;
-    compact: boolean;
-    dense: boolean;
-  };
+  props: PhotoCarouselViewPropsResolved;
   nav: Nav;
   count: number;
   failed: Record<string, true>;

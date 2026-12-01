@@ -1,19 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { advancePipelineOnOperatorOutbound } from "@/server/followups";
-import {
-  assignConversation,
-  getInboxConversation,
-  sendInboxTemplate,
-  sendInboxText,
-} from "@/server/whatsapp-inbox";
 import {
   emptyInboxAction,
   pack,
   requireWhatsAppAccess,
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
+import { deliverInboxOutbound } from "@/server/whatsapp-inbox-message-actions-send-body";
 
 export async function sendInboxMessageAction(
   _state: InboxActionState,
@@ -23,41 +17,8 @@ export async function sendInboxMessageAction(
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
 
   const conversationId = String(formData.get("conversationId") || "");
-  // Si hay hidden + botón submit, get() puede devolver el primero; preferimos el último.
-  const modeParts = formData.getAll("mode").map((part) => String(part));
-  const mode = modeParts[modeParts.length - 1] || "text";
   try {
-    if (mode === "template") {
-      await sendInboxTemplate({
-        tenantId: access.tenantId,
-        conversationId,
-        templateName: String(formData.get("templateName") || ""),
-        language: String(formData.get("language") || "es"),
-        values: String(formData.get("templateValues") || "")
-          .split("|")
-          .map((part) => part.trim())
-          .filter(Boolean),
-        actorName: access.actorName,
-      });
-    } else {
-      await sendInboxText({
-        tenantId: access.tenantId,
-        conversationId,
-        body: String(formData.get("body") || ""),
-        actorName: access.actorName,
-      });
-    }
-    // Si nadie lo tenía, al responder queda en tu bandeja.
-    const conversation = await getInboxConversation(access.tenantId, conversationId);
-    if (conversation && !conversation.assignedTo && access.user.id) {
-      await assignConversation(access.tenantId, conversationId, access.user.id).catch(() => undefined);
-    }
-    if (conversation?.phone) {
-      await advancePipelineOnOperatorOutbound({
-        tenantId: access.tenantId,
-        phone: conversation.phone,
-      }).catch(() => undefined);
-    }
+    await deliverInboxOutbound(access, conversationId, formData);
     revalidatePath("/panel/inbox");
     revalidatePath("/panel/clientes");
     const data = await pack(access.tenantId, conversationId);

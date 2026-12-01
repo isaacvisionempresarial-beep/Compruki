@@ -5,6 +5,7 @@ import type { ProductEditorMediaBindings } from "@/components/panel/use-product-
 import { ProductEditorMediaUpload } from "@/components/panel/product-editor-media-upload";
 import { ProductEditorMediaGallery } from "@/components/panel/product-editor-media-gallery";
 import { ProductEditorMediaVideo } from "@/components/panel/product-editor-media-video";
+import { ProductEditorMediaNotes } from "@/components/panel/product-editor-media-notes";
 
 export function ProductEditorMediaSection({
   product,
@@ -46,7 +47,6 @@ export function ProductEditorMediaSection({
         onPickImages={onPickImages}
         onPickVideo={onPickVideo}
       />
-
       <ProductEditorMediaGallery
         product={product}
         savedImages={savedImages}
@@ -56,7 +56,6 @@ export function ProductEditorMediaSection({
         removed={removed}
         setRemoved={setRemoved}
       />
-
       <ProductEditorMediaVideo
         productSku={product?.sku}
         videoPreview={videoPreview}
@@ -64,13 +63,7 @@ export function ProductEditorMediaSection({
         clearVideo={clearVideo}
         setClearVideo={setClearVideo}
       />
-
-      {imageNote ? <p className="mt-1.5 text-[11px] text-ink">{imageNote}</p> : null}
-      {imageError ? (
-        <p role="alert" className="mt-1.5 text-[11px] font-medium text-danger">
-          {imageError}
-        </p>
-      ) : null}
+      <ProductEditorMediaNotes imageNote={imageNote} imageError={imageError} />
     </div>
   );
 }

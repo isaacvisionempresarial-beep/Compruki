@@ -1,10 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { SizeKind } from "@/lib/catalog";
-import { persistCustomerCartAction, syncCustomerCartAction } from "@/server/customer-cart-actions";
-import { readStoredLines, writeStoredLines, type CartLine } from "@/components/store/cart-state-storage";
+import { readStoredLines, type CartLine } from "@/components/store/cart-state-storage";
 import { useCartMutations } from "@/components/store/cart-state-mutations";
+import { useCartAccountSync } from "@/components/store/cart-state-sync";
 
 export type { CartLine } from "@/components/store/cart-state-storage";
 
@@ -20,7 +20,6 @@ type CartApi = {
 };
 
 const CartContext = createContext<CartApi | null>(null);
-
 const emptySubscribe = () => () => {};
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -36,32 +35,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setReady(true);
   }
 
-  useEffect(() => {
-    if (!ready) return;
-    let cancelled = false;
-    void syncCustomerCartAction(JSON.stringify(readStoredLines())).then((result) => {
-      if (cancelled || !result.lines) return;
-      skipPersist.current = true;
-      setAccountLinked(true);
-      setLines(result.lines);
-      writeStoredLines(result.lines);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [ready]);
-
-  useEffect(() => {
-    if (!ready) return;
-    if (skipPersist.current) {
-      skipPersist.current = false;
-      return;
-    }
-    writeStoredLines(lines);
-    if (accountLinked) {
-      void persistCustomerCartAction(JSON.stringify(lines));
-    }
-  }, [lines, ready, accountLinked]);
+  useCartAccountSync(ready, lines, accountLinked, setLines, setAccountLinked, skipPersist);
 
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
 

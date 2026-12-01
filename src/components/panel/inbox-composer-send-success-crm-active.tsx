@@ -1,13 +1,13 @@
 "use client";
 
-import { startTransition } from "react";
 import { InboxComposerSendSuccessCrmSnooze } from "@/components/panel/inbox-composer-send-success-crm-snooze";
+import { InboxComposerSendSuccessCrmDone } from "@/components/panel/inbox-composer-send-success-crm-done";
 import {
   followupStageLabel,
   forwardFollowupStage,
   type FollowupStageId,
 } from "@/lib/crm-pipeline";
-import { inboxBtn as btn, inboxBtnDark as btnDark } from "@/lib/inbox-shared";
+import { inboxBtn as btn } from "@/lib/inbox-shared";
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
@@ -38,24 +38,12 @@ export function InboxComposerSendSuccessCrmActive({
 
   return (
     <>
-      <button
-        type="button"
-        className={btnDark}
-        title="Marcar seguimiento hecho (tecla H)"
-        disabled={resolvingFollow}
-        onClick={() => {
-          if (!active?.id || !activeFollowup || resolvingFollow) return;
-          const fd = new FormData();
-          fd.set("conversationId", active.id);
-          fd.set("followupId", activeFollowup.id);
-          fd.set("status", "done");
-          startTransition(() => {
-            resolveFollowAction(fd);
-          });
-        }}
-      >
-        {resolvingFollow ? "…" : "Hecho"}
-      </button>
+      <InboxComposerSendSuccessCrmDone
+        active={active}
+        activeFollowup={activeFollowup}
+        resolvingFollow={resolvingFollow}
+        resolveFollowAction={resolveFollowAction}
+      />
       {nextStage ? (
         <button
           type="button"
