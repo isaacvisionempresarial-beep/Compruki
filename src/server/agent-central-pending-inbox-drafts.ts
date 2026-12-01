@@ -22,15 +22,14 @@ export async function listPendingDraftApprovals(): Promise<PendingApproval[]> {
       fallbackTitle: "",
     };
     const changed = comparison.diffs.filter((diff) => diff.changed).length;
+    const note = changed > 0 ? ` · ${changed} campo(s) cambian` : " · sin cambios detectados";
     return {
       id: draft.id,
       kind: "borrador" as const,
       label: `${draft.productSku} · ${draft.channel}`,
-      detail: comparison.error
-        ? `${authorLine(draft.authorName)} ${comparison.error}`
-        : `${authorLine(draft.authorName)} Al aprobar se escribe en ${comparison.applyTarget}${
-            changed > 0 ? ` · ${changed} campo(s) cambian` : " · sin cambios detectados"
-          }.`,
+      detail: `${authorLine(draft.authorName)} ${
+        comparison.error || `Al aprobar se escribe en ${comparison.applyTarget}${note}.`
+      }`,
       href: `/panel/agentes?sku=${encodeURIComponent(draft.productSku)}`,
       actionable: true,
       preview: {

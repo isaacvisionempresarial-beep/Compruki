@@ -37,10 +37,8 @@ export async function updateWhatsAppBotSettings(input: {
     updated_at: new Date().toISOString(),
   });
   if (error) {
-    if (missingWhatsAppBotSettingsTable(error.message)) {
-      return { error: "Falta la migración 024_whatsapp_bot_faq.sql." };
-    }
-    return { error: error.message };
+    const missing = missingWhatsAppBotSettingsTable(error.message);
+    return { error: missing ? "Falta la migración 024_whatsapp_bot_faq.sql." : error.message };
   }
   return { error: null };
 }

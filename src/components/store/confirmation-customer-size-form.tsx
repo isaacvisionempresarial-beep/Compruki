@@ -8,12 +8,7 @@ import { CustomerSizeFormFooter } from "@/components/store/confirmation-customer
 import { CustomerSizeFormLines } from "@/components/store/confirmation-customer-size-form-lines";
 import { customerSizeFormDerived } from "@/components/store/confirmation-customer-size-form-derived";
 
-export function CustomerSizeForm({
-  order,
-  token,
-  images,
-  choices,
-}: {
+export function CustomerSizeForm({ order, token, images, choices }: {
   order: CustomerOrder;
   token: string;
   images: CustomerImages[];

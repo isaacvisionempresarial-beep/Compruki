@@ -6,12 +6,7 @@ import { inboxBtn as btn } from "@/lib/inbox-shared";
 import type { InboxComposerQuickRepliesActionsProps } from "@/components/panel/inbox-composer-quick-replies-actions-props";
 
 export function InboxComposerQuickRepliesActions({
-  active,
-  drafting,
-  draftAction,
-  maybeSignalTyping,
-  shownOrders,
-  setDraft,
+  active, drafting, draftAction, maybeSignalTyping, shownOrders, setDraft,
 }: InboxComposerQuickRepliesActionsProps) {
   return (
     <>

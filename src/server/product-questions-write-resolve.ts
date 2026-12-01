@@ -31,19 +31,14 @@ export async function resolveProductQuestion(input: {
       .maybeSingle();
 
     if (error) {
-      return {
-        error: missingProductQuestionsTable(error.message)
-          ? "Falta product_questions. Ejecuta supabase/migrations/012_product_questions.sql."
-          : error.message,
-        row: null,
-      };
+      const missing = missingProductQuestionsTable(error.message);
+      const hint = "Falta product_questions. Ejecuta supabase/migrations/012_product_questions.sql.";
+      return { error: missing ? hint : error.message, row: null };
     }
     if (!data) return { error: "Esa pregunta ya no está abierta.", row: null };
     return { error: null, row: mapProductQuestionRow(data as Record<string, unknown>) };
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo resolver la pregunta.",
-      row: null,
-    };
+    const message = error instanceof Error ? error.message : "No se pudo resolver la pregunta.";
+    return { error: message, row: null };
   }
 }

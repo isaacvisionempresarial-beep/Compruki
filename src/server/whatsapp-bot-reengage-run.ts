@@ -1,5 +1,4 @@
-import { listInboxMessages } from "@/server/whatsapp-inbox";
-import { BOT_ACTOR } from "@/server/whatsapp-bot-core";
+import { recentOutboundBlocksReengage } from "@/server/whatsapp-bot-reengage-run-recent";
 import { sendBotReengage } from "@/server/whatsapp-bot-reengage-send";
 
 type ConvRow = {
@@ -30,15 +29,7 @@ export async function runReengageScan(
     if (left <= 0 || left > urgentMs) continue;
 
     const conversationId = String(row.id);
-    const messages = await listInboxMessages(tenantId, conversationId, 20).catch(() => []);
-    const lastOutbound = [...messages].reverse().find((m) => m.direction === "outbound");
-    if (lastOutbound && lastOutbound.createdBy !== BOT_ACTOR) continue;
-    if (
-      lastOutbound?.createdBy === BOT_ACTOR &&
-      Date.now() - new Date(lastOutbound.createdAt).getTime() < 60 * 60 * 1000
-    ) {
-      continue;
-    }
+    if (await recentOutboundBlocksReengage(tenantId, conversationId)) continue;
 
     const hoursLeft = Math.max(1, Math.round(left / 3_600_000));
     if (await sendBotReengage(tenantId, conversationId, hoursLeft, String(row.contact_name || "cliente"))) {

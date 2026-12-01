@@ -1,4 +1,5 @@
 import type { ActionSpec } from "@/lib/order-actions-specs-types";
+import { ORDER_ACTION_SPECS_COLLECT } from "@/lib/order-actions-specs-catalog-collect";
 import { ORDER_ACTION_SPECS_REST } from "@/lib/order-actions-specs-catalog-rest";
 
 export const ORDER_ACTION_SPECS: ActionSpec[] = [
@@ -32,19 +33,6 @@ export const ORDER_ACTION_SPECS: ActionSpec[] = [
       "Marcó el pedido como entregado. El total guardado no cambió. El recaudo sigue pendiente. No es utilidad realizada. Nadie cobra en el sitio.",
     status: "entregado",
   },
-  {
-    id: "cobrar",
-    label: "Marcar cobrado",
-    tone: "primary",
-    summary: "Marcó el recaudo contra entrega. El total guardado no cambió. No es dinero cobrado.",
-    collected: true,
-  },
-  {
-    id: "quitar_cobro",
-    label: "Quitar el cobro",
-    tone: "quiet",
-    summary: "Quitó el recaudo contra entrega. El total guardado no cambió. No es dinero cobrado.",
-    collected: false,
-  },
+  ...ORDER_ACTION_SPECS_COLLECT,
   ...ORDER_ACTION_SPECS_REST,
 ];

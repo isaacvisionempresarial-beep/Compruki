@@ -10,14 +10,7 @@ export type { DraftLine } from "@/components/panel/order-panel-lines-form-item-t
 export { linesFormSizeHold } from "@/components/panel/order-panel-lines-form-item-helpers";
 
 export function LinesFormItem({
-  line,
-  index,
-  orderId,
-  products,
-  lines,
-  setLines,
-  canManageOrderMoney,
-  choiceEpoch,
+  line, index, orderId, products, lines, setLines, canManageOrderMoney, choiceEpoch,
 }: LinesFormItemProps) {
   const product = products.find((item) => item.sku === line.sku);
   const sized = Boolean(product?.sizeKind && product.variants.length > 0);

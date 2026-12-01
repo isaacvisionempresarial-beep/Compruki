@@ -1,9 +1,6 @@
 import { existsSync, unlinkSync } from "node:fs";
 import type { CatalogProduct } from "@/lib/catalog";
-import {
-  applyMedia,
-  type MediaUpdate,
-} from "@/server/catalog-store-io";
+import { applyMedia, type MediaUpdate } from "@/server/catalog-store-io";
 import {
   localAssetPath,
   mediaObjectKey,

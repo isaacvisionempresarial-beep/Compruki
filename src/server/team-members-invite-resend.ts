@@ -1,5 +1,6 @@
 import { siteUrl } from "@/lib/site-url";
 import { createAdminSupabase } from "@/lib/supabase/admin";
+import { markInvitePending } from "@/server/team-members-invite-resend-mark";
 
 export async function resendTeamInvite(tenantId: string, membershipId: string) {
   const admin = createAdminSupabase();
@@ -33,18 +34,7 @@ export async function resendTeamInvite(tenantId: string, membershipId: string) {
     }
   }
 
-  try {
-    await admin
-      .from("memberships")
-      .update({
-        invite_status: "pending",
-        invited_email: email,
-        invited_at: new Date().toISOString(),
-      })
-      .eq("id", membershipId);
-  } catch {
-    /* columnas 021 opcionales */
-  }
+  await markInvitePending(admin, membershipId, email);
 
   return { email };
 }

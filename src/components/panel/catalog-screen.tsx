@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import { CatalogListSection } from "@/components/panel/catalog-list-section";
-import { CATALOG_FILTERS, type CatalogFilterId } from "@/components/panel/catalog-screen-shared";
+import { useCatalogScreenFilter } from "@/components/panel/use-catalog-screen-filter";
 import { useCatalogScreenDerived } from "@/components/panel/catalog-screen-derived";
 import { CatalogScreenHeader } from "@/components/panel/catalog-screen-header";
 import type { CatalogScreenProps } from "@/components/panel/catalog-screen-props";
@@ -17,9 +16,7 @@ export function CatalogScreen({
   openQuestionCounts = {},
   initialFilter = "todos",
 }: CatalogScreenProps) {
-  const [filter, setFilter] = useState<CatalogFilterId>(() =>
-    CATALOG_FILTERS.some((item) => item.id === initialFilter) ? initialFilter : "todos",
-  );
+  const [filter, setFilter] = useCatalogScreenFilter(initialFilter);
   const query = usePanelQuery().trim().toLocaleLowerCase("es");
   const { skusInOrders, holds, rowDrift, driftText, searched, visible } = useCatalogScreenDerived({
     products,

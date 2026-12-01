@@ -3,22 +3,10 @@
 import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { bundleFromAction, type InboxBundle } from "@/lib/inbox-shared";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
-import {
-  useInboxBundleActionAlwaysEffect,
-  useInboxBundleActionKeepEffect,
-} from "@/components/panel/use-inbox-bundle-action-sync-basic-effects";
+import { useInboxBundleActionAlwaysEffect, useInboxBundleActionKeepEffect } from "@/components/panel/use-inbox-bundle-action-sync-basic-effects";
 
 export function useInboxBundleActionSyncBasic({
-  setBundle,
-  setMobilePane,
-  selectState,
-  sendState,
-  stageState,
-  assignState,
-  takeOverState,
-  renameState,
-  openState,
-  readState,
+  setBundle, setMobilePane, selectState, sendState, stageState, assignState, takeOverState, renameState, openState, readState,
 }: {
   setBundle: Dispatch<SetStateAction<InboxBundle>>;
   setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;

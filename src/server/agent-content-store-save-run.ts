@@ -1,11 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import type {
-  ContentChannel,
-  ContentDraftSource,
-  ProductFacts,
-  SavedContentDraft,
-} from "@/server/agent-content-types";
+import type { ContentChannel, ContentDraftSource, ProductFacts, SavedContentDraft } from "@/server/agent-content-types";
 import { insertContentDraftRow } from "@/server/agent-content-store-save-insert";
 import { mapInsertedContentDraft } from "@/server/agent-content-store-save-map";
 

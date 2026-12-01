@@ -6,17 +6,8 @@ import type { OrderEditorLayoutProps } from "@/components/panel/order-editor-lay
 import { OrderEditorStatus } from "@/components/panel/order-editor-status";
 
 export function OrderEditorLayout({
-  order,
-  orders,
-  products,
-  sizeGuides,
-  priceGuides = [],
-  costGuides,
-  canManageOrderMoney = false,
-  action,
-  pending,
-  actionError,
-  ...agent
+  order, orders, products, sizeGuides, priceGuides = [], costGuides, canManageOrderMoney = false,
+  action, pending, actionError, ...agent
 }: OrderEditorLayoutProps) {
   return (
     <div className="mx-auto max-w-[1600px] pb-8">

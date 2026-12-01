@@ -5,17 +5,7 @@ import { cx } from "@/lib/cx";
 import { formatDay } from "@/lib/format";
 import { syncFocusHref, type StoreOrder } from "@/lib/store-order";
 
-export function SyncHead() {
-  return (
-    <div className={cx("hidden items-end gap-4 border-b border-line bg-canvas px-3 py-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase md:grid", syncGrid)}>
-      <span>Pedido</span>
-      <span>Cliente</span>
-      <span>Estado</span>
-      <span>Número</span>
-      <span>Herramienta</span>
-    </div>
-  );
-}
+export { SyncHead } from "@/components/panel/sync-table-head";
 
 export function SyncRow({ order, note, number, cta = "Anotar número" }: { order: StoreOrder; note?: string; number?: string; cta?: string }) {
   const written = number?.trim() ?? "";

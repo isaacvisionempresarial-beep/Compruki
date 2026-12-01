@@ -7,13 +7,7 @@ import { inboxBtn as btn, inboxBtnDark as btnDark, type InboxFilterId } from "@/
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 export function InboxScreenToolbarQueueReply({
-  filter,
-  replyFilter,
-  navIsCrm,
-  replyQueueForUi,
-  prevReply,
-  openPrevReply,
-  openNextReply,
+  filter, replyFilter, navIsCrm, replyQueueForUi, prevReply, openPrevReply, openNextReply,
 }: {
   filter: InboxFilterId;
   replyFilter: InboxFilterId;

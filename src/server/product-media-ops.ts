@@ -33,9 +33,7 @@ export async function removeProductMediaKeys(keys: string[]) {
   if (unique.length === 0) return;
   const supabase = createAdminSupabase();
   const { error } = await supabase.storage.from(PRODUCT_MEDIA_BUCKET).remove(unique);
-  if (error) {
-    throw new Error(`No se pudo borrar el archivo: ${error.message}`);
-  }
+  if (error) throw new Error(`No se pudo borrar el archivo: ${error.message}`);
 }
 
 export async function removeAllProductMedia(productId: string) {
@@ -43,9 +41,7 @@ export async function removeAllProductMedia(productId: string) {
   const prefix = mediaObjectPrefix(tenantId, productId);
   const supabase = createAdminSupabase();
   const { data, error } = await supabase.storage.from(PRODUCT_MEDIA_BUCKET).list(prefix, { limit: 100 });
-  if (error) {
-    throw new Error(`No se pudo listar archivos del producto: ${error.message}`);
-  }
+  if (error) throw new Error(`No se pudo listar archivos del producto: ${error.message}`);
   const keys = (data ?? []).map((item) => `${prefix}/${item.name}`);
   await removeProductMediaKeys(keys);
 }

@@ -1,8 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { isFollowupStageId } from "@/lib/crm-pipeline";
-import { updateConversationPipeline } from "@/server/whatsapp-inbox";
+import { updateInboxPipeline } from "@/server/whatsapp-inbox-conversation-actions-contact-open-stage-apply";
 import {
   emptyInboxAction,
   pack,
@@ -24,14 +23,7 @@ export async function updateInboxStageAction(
     return { error: "Etapa no válida.", ok: null, ...data };
   }
   try {
-    const pipeline = await updateConversationPipeline(
-      access.tenantId,
-      conversationId,
-      stage,
-      statusRaw === "closed" || statusRaw === "pending" || statusRaw === "open" ? statusRaw : undefined,
-    );
-    revalidatePath("/panel/inbox");
-    revalidatePath("/panel/clientes");
+    const pipeline = await updateInboxPipeline(access.tenantId, conversationId, stage, statusRaw);
     const data = await pack(access.tenantId, conversationId);
     return {
       error: null,

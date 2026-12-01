@@ -5,6 +5,7 @@ import {
   type DeliveryDraft,
   type StoreOrder,
 } from "@/lib/store-order";
+import { sameDelivery } from "@/server/order-store-panel-delivery-save-same";
 import { keptTotalNote, newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 
 export async function saveDelivery(id: string, input: DeliveryDraft, actorName: string) {
@@ -21,15 +22,7 @@ export async function saveDelivery(id: string, input: DeliveryDraft, actorName: 
   const checked = validateDelivery(input);
   if (checked.error || !checked.value) return { error: checked.error ?? "Revisa los datos de entrega.", order: null };
   const next = checked.value;
-  const same =
-    current.customerName === next.customerName &&
-    current.phone === next.phone &&
-    current.city === next.city &&
-    (current.department?.trim() ?? "") === next.department &&
-    (current.document ?? "") === next.document &&
-    current.address === next.address &&
-    current.reference === next.reference;
-  if (same) return { error: null, order: current };
+  if (sameDelivery(current, next)) return { error: null, order: current };
 
   const order: StoreOrder = {
     ...current,

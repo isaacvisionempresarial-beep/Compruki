@@ -6,20 +6,10 @@ import type { InboxThreadMessagesProps } from "@/components/panel/inbox-thread-m
 
 export function InboxThreadMessages({
   threadRef,
-  threadQuery,
-  messages,
-  threadMessages,
   failedCount,
   showFailed,
   setShowFailed,
-  brokenMediaIds,
-  setBrokenMediaIds,
-  copyMessageBody,
-  copiedMsgId,
-  deliveryMark,
-  withinCustomerWindow,
-  setDraft,
-  composerRef,
+  ...listProps
 }: InboxThreadMessagesProps) {
   return (
     <div
@@ -31,19 +21,7 @@ export function InboxThreadMessages({
         showFailed={showFailed}
         setShowFailed={setShowFailed}
       />
-      <InboxThreadMessagesList
-        threadQuery={threadQuery}
-        messages={messages}
-        threadMessages={threadMessages}
-        brokenMediaIds={brokenMediaIds}
-        setBrokenMediaIds={setBrokenMediaIds}
-        copyMessageBody={copyMessageBody}
-        copiedMsgId={copiedMsgId}
-        deliveryMark={deliveryMark}
-        withinCustomerWindow={withinCustomerWindow}
-        setDraft={setDraft}
-        composerRef={composerRef}
-      />
+      <InboxThreadMessagesList {...listProps} />
     </div>
   );
 }

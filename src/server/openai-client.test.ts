@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { restoreEnv } from "@/server/openai-client-test-env";
+
 const listMock = vi.fn();
 
 vi.mock("openai", () => ({
@@ -21,10 +23,8 @@ describe("openai-client AG-0", () => {
   });
 
   afterEach(() => {
-    if (originalKey === undefined) delete process.env.OPENAI_API_KEY;
-    else process.env.OPENAI_API_KEY = originalKey;
-    if (originalModel === undefined) delete process.env.OPENAI_MODEL;
-    else process.env.OPENAI_MODEL = originalModel;
+    restoreEnv("OPENAI_API_KEY", originalKey);
+    restoreEnv("OPENAI_MODEL", originalModel);
   });
 
   it("reporta falta de clave sin llamar a la red", async () => {

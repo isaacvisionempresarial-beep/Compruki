@@ -11,20 +11,7 @@ export function scrubOrderReadingText(text: string) {
     .trim();
 }
 
-function lineSummary(order: StoreOrder) {
-  return order.lines.map((line) => ({
-    sku: line.sku,
-    title: line.title,
-    quantity: line.quantity,
-    unitPrice: line.unitPrice,
-    variant: line.variant ?? null,
-    hasCost: typeof line.unitCost === "number",
-  }));
-}
-
-export function orderReadingLineSummary(order: StoreOrder) {
-  return lineSummary(order);
-}
+export { orderReadingLineSummary } from "@/server/agent-order-reading-local-lines";
 
 /** Lectura determinista del pedido. Sin OpenAI. */
 export function buildOrderCifrasReading(order: StoreOrder): OrderReading {

@@ -1,8 +1,8 @@
-import { cx } from "@/lib/cx";
 import {
   CATALOG_FILTERS,
   matchesCatalogProduct,
 } from "@/components/panel/catalog-screen-shared";
+import { CatalogListFilterButton } from "@/components/panel/catalog-list-filter-button";
 import type { CatalogListFilterBarProps } from "@/components/panel/catalog-list-filter-bar-props";
 
 export function CatalogListFilterBar({
@@ -24,22 +24,14 @@ export function CatalogListFilterBar({
               openQuestionCounts[product.sku] ?? 0,
             ),
           ).length;
-          const selectedFilter = filter === item.id;
           return (
-            <button
+            <CatalogListFilterButton
               key={item.id}
-              type="button"
-              role="radio"
-              aria-checked={selectedFilter}
-              className={cx(
-                "min-h-8 rounded-[8px] px-2.5 text-[12px] font-semibold",
-                selectedFilter ? "bg-primary text-on-dark" : "border border-line bg-canvas text-muted",
-              )}
-              onClick={() => setFilter(item.id)}
-            >
-              {item.label}
-              <span className="ml-1 tabular-nums">{count}</span>
-            </button>
+              label={item.label}
+              count={count}
+              selected={filter === item.id}
+              onSelect={() => setFilter(item.id)}
+            />
           );
         })}
       </div>

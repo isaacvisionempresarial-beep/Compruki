@@ -7,14 +7,7 @@ import { AgentsAnalystPanelScenarios } from "@/components/panel/agents-analyst-p
 import type { AgentsAnalystPanelProps } from "@/components/panel/agents-analyst-panel-props";
 
 export function AgentsAnalystPanel({
-  analyst,
-  analystReading,
-  marginSku,
-  explorerQuery,
-  explorerCategory,
-  creatorSku,
-  enabled,
-  canApproveCatalog,
+  analyst, analystReading, marginSku, explorerQuery, explorerCategory, creatorSku, enabled, canApproveCatalog,
 }: AgentsAnalystPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="analista">

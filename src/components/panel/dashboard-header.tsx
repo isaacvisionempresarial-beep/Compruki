@@ -1,8 +1,7 @@
 "use client";
 
 import { DashboardHeaderNav } from "@/components/panel/dashboard-header-nav";
-import type { AgentPendingSummary } from "@/components/panel/dashboard-shared";
-import type { OpsSnapshot } from "@/server/ops-snapshot";
+import type { DashboardHeaderProps } from "@/components/panel/dashboard-header-props";
 
 export function DashboardHeader({
   greetingName,
@@ -13,16 +12,7 @@ export function DashboardHeader({
   agentPendingSummary,
   agentPendingCount,
   syncWorkCount,
-}: {
-  greetingName: string;
-  canManageOrderMoney: boolean;
-  orderWorkYours: number;
-  canOpenInbox: boolean;
-  ops: OpsSnapshot | null;
-  agentPendingSummary: AgentPendingSummary | null;
-  agentPendingCount: number;
-  syncWorkCount: number;
-}) {
+}: DashboardHeaderProps) {
   return (
     <header className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-3 sm:px-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

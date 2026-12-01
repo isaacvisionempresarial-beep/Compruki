@@ -6,20 +6,8 @@ import { ConfirmationDeliveryAddressPlace } from "@/components/store/confirmatio
 import type { ConfirmationDeliveryAddressProps } from "@/components/store/confirmation-delivery-address-props";
 
 export function ConfirmationDeliveryAddress({
-  customerName,
-  setCustomerName,
-  phone,
-  setPhone,
-  documentId,
-  setDocumentId,
-  department,
-  setDepartment,
-  city,
-  setCity,
-  address,
-  setAddress,
-  reference,
-  setReference,
+  customerName, setCustomerName, phone, setPhone, documentId, setDocumentId, department,
+  setDepartment, city, setCity, address, setAddress, reference, setReference,
 }: ConfirmationDeliveryAddressProps) {
   const { departments, cities } = useConfirmationDeliveryAddressLists(department, city);
 

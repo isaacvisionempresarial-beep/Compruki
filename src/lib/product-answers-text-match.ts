@@ -1,7 +1,8 @@
-import type { AnswerableProduct } from "@/lib/product-answers-types";
 import { formatAnswersForDisplay } from "@/lib/product-answers-display";
 import { normalizeProductQuestionKey } from "@/lib/product-question-key";
 import { PRODUCT_ANSWER_STOP, fold, words } from "@/lib/product-answers-text-stop";
+
+export { factLines } from "@/lib/product-answers-text-facts";
 
 export function isPrice(question: string) {
   if (/\b(precio|cuesta|cuestan|vale|valen)\b/.test(question)) return true;
@@ -22,19 +23,6 @@ export function matchStoredQa(answers: string, raw: string) {
   const pairs = formatAnswersForDisplay(answers).pairs;
   const hit = pairs.find((pair) => normalizeProductQuestionKey(pair.question) === key);
   return hit?.answer ?? null;
-}
-
-export function factLines(product: AnswerableProduct) {
-  return [product.description, product.highlights, product.answers]
-    .flatMap((block) => block.split(/\n/))
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const asReply = line.match(/^R:\s*(.+)$/i);
-      if (asReply) return asReply[1].trim();
-      return line;
-    })
-    .filter((line) => line.length > 0 && !/^P:\s*/i.test(line));
 }
 
 export function matchLines(question: string, lines: string[]) {

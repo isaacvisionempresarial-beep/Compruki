@@ -19,13 +19,7 @@ export function WhatsAppSendTestForm({
       <div className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto]">
         <label className="grid gap-0.5">
           <span className={labelCap}>Celular</span>
-          <input
-            name="phone"
-            required
-            inputMode="tel"
-            placeholder="573001112233"
-            className={ctrl}
-          />
+          <input name="phone" required inputMode="tel" placeholder="573001112233" className={ctrl} />
         </label>
         <fieldset className="flex items-end gap-3 pb-0.5">
           <legend className="sr-only">Tipo</legend>

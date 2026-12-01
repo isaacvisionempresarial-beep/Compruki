@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 import { MAX_PRODUCT_IMAGES, type CatalogProduct } from "@/lib/catalog";
 import type { MediaContentType } from "@/server/product-media";
 import type { MediaUpdate } from "@/server/catalog-store-io-types";
+import { mediaRemovals } from "@/server/catalog-store-io-media-removes";
 
 type MediaWrite = { assetId: string; bytes: Buffer; contentType: MediaContentType };
-type MediaRemove = { assetId: string; contentType: MediaContentType };
 
 export function applyMedia(current: CatalogProduct | undefined, productId: string, media: MediaUpdate) {
   const removeIds = new Set(media.removeIds);
@@ -12,11 +12,7 @@ export function applyMedia(current: CatalogProduct | undefined, productId: strin
   if (media.clearVideo || media.video) assets = assets.filter((asset) => asset.kind !== "video");
   const notes: string[] = [];
   const writes: MediaWrite[] = [];
-  const removes: MediaRemove[] = [];
-  for (const asset of current?.assets ?? []) {
-    if (!removeIds.has(asset.id) && !(asset.kind === "video" && (media.clearVideo || media.video))) continue;
-    removes.push({ assetId: asset.id, contentType: asset.type });
-  }
+  const removes = mediaRemovals(current, removeIds, media);
   if (removeIds.size > 0) notes.push(removeIds.size === 1 ? "Quitó un archivo del producto." : "Quitó archivos del producto.");
 
   const room = MAX_PRODUCT_IMAGES - assets.filter((asset) => asset.kind === "image").length;

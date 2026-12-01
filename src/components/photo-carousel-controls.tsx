@@ -5,14 +5,7 @@ import { PhotoCarouselControlDots } from "@/components/photo-carousel-controls-d
 import type { PhotoCarouselControlsProps } from "@/components/photo-carousel-controls-props";
 
 export function PhotoCarouselControls({
-  slides,
-  current,
-  count,
-  dense,
-  compact,
-  moveTitle,
-  onGo,
-  onSelect,
+  slides, current, count, dense, compact, moveTitle, onGo, onSelect,
 }: PhotoCarouselControlsProps) {
   return (
     <>

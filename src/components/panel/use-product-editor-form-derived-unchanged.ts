@@ -1,24 +1,19 @@
+import { productEditorTextFieldsUnchanged } from "@/components/panel/use-product-editor-form-derived-unchanged-fields";
 import type { ProductEditorFormUnchangedArgs } from "@/components/panel/use-product-editor-form-derived-unchanged-args";
 
-export function productEditorFormUnchanged({
-  product,
-  media,
-  title,
-  description,
-  highlights,
-  answers,
-  sku,
-  externalRef,
-  category,
-  draftVariants,
-  draftSizeKind,
-  published,
-  unavailable,
-  price,
-  cost,
-  shipping,
-  commissions,
-}: ProductEditorFormUnchangedArgs) {
+export function productEditorFormUnchanged(args: ProductEditorFormUnchangedArgs) {
+  const {
+    product,
+    media,
+    draftVariants,
+    draftSizeKind,
+    published,
+    unavailable,
+    price,
+    cost,
+    shipping,
+    commissions,
+  } = args;
   const { pendingPreviews, videoPreview, removed, clearVideo } = media;
   return Boolean(
     product &&
@@ -26,13 +21,7 @@ export function productEditorFormUnchanged({
       !videoPreview &&
       removed.length === 0 &&
       !clearVideo &&
-      title === product.title &&
-      description === product.description &&
-      highlights === product.highlights &&
-      answers === product.answers &&
-      sku === product.sku &&
-      externalRef === product.externalRef &&
-      category === product.category &&
+      productEditorTextFieldsUnchanged(args) &&
       draftVariants.length === product.variants.length &&
       draftVariants.every((name, index) => name === product.variants[index]) &&
       draftSizeKind === (product.sizeKind ?? "") &&

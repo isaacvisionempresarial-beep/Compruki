@@ -1,15 +1,7 @@
 import { ContentCreatorDraftCard } from "@/components/panel/content-creator-draft-card";
 import type { ContentDraft, ProductFacts } from "@/server/agent-content";
 
-export function ContentCreatorFactsDrafts({
-  facts,
-  drafts,
-  enabled,
-}: {
-  facts: ProductFacts;
-  drafts: ContentDraft[];
-  enabled: boolean;
-}) {
+export function ContentCreatorFactsDrafts({ facts, drafts, enabled }: { facts: ProductFacts; drafts: ContentDraft[]; enabled: boolean }) {
   return (
     <>
       <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3">

@@ -10,15 +10,8 @@ export function computeLocalInboxFilterCounts(
   crmById: Record<string, PhoneFollowupChip>,
   now = Date.now(),
 ): Record<InboxFilterId, number> {
-  let mine = 0;
-  let unassigned = 0;
-  let unread = 0;
-  let crm = 0;
-  let overdue = 0;
-  let crmhigh = 0;
-  let crmmine = 0;
-  let crmtoday = 0;
-  let bot = 0;
+  let mine = 0, unassigned = 0, unread = 0, bot = 0;
+  let crm = 0, overdue = 0, crmhigh = 0, crmmine = 0, crmtoday = 0;
   for (const item of conversations) {
     if (item.assignedTo === actorUserId) mine += 1;
     if (!item.assignedTo && item.status !== "closed") unassigned += 1;

@@ -2,13 +2,7 @@
 
 import { freightInput } from "@/components/panel/order-panel-shared";
 
-export function DeliveryContactNamePhoneFields({
-  orderId,
-  name,
-  phone,
-  setName,
-  setPhone,
-}: {
+export function DeliveryContactNamePhoneFields({ orderId, name, phone, setName, setPhone }: {
   orderId: string;
   name: string;
   phone: string;

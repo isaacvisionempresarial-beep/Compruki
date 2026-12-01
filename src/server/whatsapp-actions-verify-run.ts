@@ -28,12 +28,7 @@ export async function runWhatsAppVerifyGraph(
     detail: `Número verificado con Graph API. ${inboundNote}`,
   });
 
-  let templates: WhatsAppActionState["templates"] = [];
-  try {
-    templates = await listWhatsAppTemplates(env);
-  } catch {
-    templates = [];
-  }
+  const templates: WhatsAppActionState["templates"] = await listWhatsAppTemplates(env).catch(() => []);
 
   const [connection, recent] = await Promise.all([
     readWhatsAppConnection(tenantId),

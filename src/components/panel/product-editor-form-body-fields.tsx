@@ -2,34 +2,19 @@ import { ProductEditorPricingFields } from "@/components/panel/product-editor-pr
 import { ProductEditorProductFields } from "@/components/panel/product-editor-product-fields";
 import type { ProductEditorFormBodyFieldsProps } from "@/components/panel/product-editor-form-body-fields-props";
 
-export function ProductEditorFormBodyFields({
-  product,
-  form,
-  canManageCommerce,
-  storedLines,
-  costPreview,
-}: ProductEditorFormBodyFieldsProps) {
+export function ProductEditorFormBodyFields({ product, form, canManageCommerce, storedLines, costPreview }: ProductEditorFormBodyFieldsProps) {
   return (
     <>
       <ProductEditorProductFields
-        title={form.title}
-        setTitle={form.setTitle}
-        description={form.description}
-        setDescription={form.setDescription}
-        highlights={form.highlights}
-        setHighlights={form.setHighlights}
-        answers={form.answers}
-        setAnswers={form.setAnswers}
-        sku={form.sku}
-        setSku={form.setSku}
-        externalRef={form.externalRef}
-        setExternalRef={form.setExternalRef}
-        category={form.category}
-        setCategory={form.setCategory}
-        variantsText={form.variantsText}
-        setVariantsText={form.setVariantsText}
-        sizeKind={form.sizeKind}
-        setSizeKind={form.setSizeKind}
+        title={form.title} setTitle={form.setTitle}
+        description={form.description} setDescription={form.setDescription}
+        highlights={form.highlights} setHighlights={form.setHighlights}
+        answers={form.answers} setAnswers={form.setAnswers}
+        sku={form.sku} setSku={form.setSku}
+        externalRef={form.externalRef} setExternalRef={form.setExternalRef}
+        category={form.category} setCategory={form.setCategory}
+        variantsText={form.variantsText} setVariantsText={form.setVariantsText}
+        sizeKind={form.sizeKind} setSizeKind={form.setSizeKind}
         canManageCommerce={canManageCommerce}
       />
 

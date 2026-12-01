@@ -2,6 +2,7 @@ import type { MetaWaEnv } from "@/server/whatsapp/env";
 import { metaRequest } from "@/server/whatsapp/meta-client-request";
 import {
   appAccessToken,
+  readAppCallbackUrl,
   resolveMetaAppId,
   sameCallback,
 } from "@/server/whatsapp/meta-client-webhook-helpers";
@@ -18,15 +19,7 @@ export async function ensureWhatsAppAppSubscription(
   }
 
   const token = appAccessToken(appId, env.appSecret);
-  let currentUrl: string | null = null;
-  try {
-    const listed = await metaRequest(env, `${appId}/subscriptions`, "GET", undefined, token);
-    const rows = Array.isArray(listed.data) ? listed.data : [];
-    currentUrl =
-      rows.find((row) => row.object === "whatsapp_business_account")?.callback_url?.trim() || "";
-  } catch {
-    currentUrl = null;
-  }
+  const currentUrl = await readAppCallbackUrl(env, appId, token);
 
   if (currentUrl === null) {
     notes.push("No pude leer el callback de la app; no lo reemplazo");

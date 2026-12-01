@@ -1,21 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildInboxReplyTemplate } from "@/server/agent-inbox-draft";
-import type { InboxMessage } from "@/server/whatsapp-inbox";
-
-function msg(partial: Partial<InboxMessage> & Pick<InboxMessage, "body" | "direction">): InboxMessage {
-  return {
-    id: partial.id ?? "1",
-    waMessageId: partial.waMessageId ?? "wamid.1",
-    direction: partial.direction,
-    body: partial.body,
-    messageType: partial.messageType ?? "text",
-    deliveryStatus: partial.deliveryStatus ?? "received",
-    deliveryDetail: partial.deliveryDetail ?? "",
-    mediaId: partial.mediaId ?? "",
-    createdBy: partial.createdBy ?? "",
-    createdAt: partial.createdAt ?? "2026-11-28T12:00:00.000Z",
-  };
-}
+import { msg } from "@/server/agent-inbox-draft-test-msg";
 
 describe("buildInboxReplyTemplate", () => {
   it("usa pedido cuando hay chip", () => {

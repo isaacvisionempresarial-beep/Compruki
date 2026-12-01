@@ -9,16 +9,8 @@ import { useWhatsAppTemplatesPanelDerived } from "@/components/panel/whatsapp-te
 import { WhatsAppTemplatesSaludoBanner } from "@/components/panel/whatsapp-templates-saludo-banner";
 import { card } from "@/components/panel/whatsapp-screen-shared";
 
-export function WhatsAppTemplatesPanel({
-  connection,
-  templates,
-  tplAction,
-  tplBusy,
-  tplState,
-  listAction,
-  listing,
-  listState,
-}: WhatsAppTemplatesPanelProps) {
+export function WhatsAppTemplatesPanel(props: WhatsAppTemplatesPanelProps) {
+  const { connection, templates, tplAction, tplBusy, tplState, listAction, listing, listState } = props;
   const [draftBody, setDraftBody] = useState(
     "Hola {{1}}, te escribimos desde Compruki. ¿En qué te ayudamos?",
   );

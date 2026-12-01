@@ -9,17 +9,7 @@ import { useInboxScreenSession } from "@/components/panel/use-inbox-screen-sessi
 export type { UseInboxScreenControllerSlicesInput } from "@/components/panel/use-inbox-screen-controller-slices-types";
 
 export function useInboxScreenControllerSlices(input: UseInboxScreenControllerSlicesInput) {
-  const session = useInboxScreenSession({
-    initialConversations: input.initialConversations,
-    initialActiveId: input.initialActiveId,
-    initialMessages: input.initialMessages,
-    initialActiveOrders: input.initialActiveOrders,
-    initialActiveOrderExtra: input.initialActiveOrderExtra,
-    initialActiveFollowup: input.initialActiveFollowup,
-    initialActiveFollowups: input.initialActiveFollowups,
-    initialCrmById: input.initialCrmById,
-    initialFilter: input.initialFilter,
-  });
+  const session = useInboxScreenSession(input);
 
   const navigation = useInboxScreenNavigation({
     conversations: session.conversations,

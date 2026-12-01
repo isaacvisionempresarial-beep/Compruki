@@ -1,12 +1,7 @@
 import { fieldClass } from "@/components/store/confirmation-shared";
 import { ConfirmationDeliveryField } from "@/components/store/confirmation-delivery-field";
 
-export function ConfirmationDeliveryAddressContactIds({
-  phone,
-  setPhone,
-  documentId,
-  setDocumentId,
-}: {
+export function ConfirmationDeliveryAddressContactIds({ phone, setPhone, documentId, setDocumentId }: {
   phone: string;
   setPhone: (value: string) => void;
   documentId: string;

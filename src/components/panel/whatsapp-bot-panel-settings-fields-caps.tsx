@@ -1,46 +1,33 @@
 "use client";
 
-import { cx } from "@/lib/cx";
 import type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import { WhatsAppBotPanelSettingsFieldsCapsReengage } from "@/components/panel/whatsapp-bot-panel-settings-fields-caps-reengage";
-import { botPanelCtrl, botPanelLabelCap } from "@/components/panel/whatsapp-bot-panel-styles";
+import { WhatsAppBotPanelCapsNumber } from "@/components/panel/whatsapp-bot-panel-settings-fields-caps-number";
 
 export function WhatsAppBotPanelSettingsFieldsCaps({ settings }: { settings: WhatsAppBotSettings }) {
   return (
     <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
-      <label className="block">
-        <span className={botPanelLabelCap}>Reintentos handoff (min)</span>
-        <input
-          name="handoffRetryMinutes"
-          type="number"
-          min={1}
-          max={1440}
-          defaultValue={settings.handoffRetryMinutes}
-          className={cx(botPanelCtrl, "mt-0.5")}
-        />
-      </label>
-      <label className="block">
-        <span className={botPanelLabelCap}>Escalar a CRM (min)</span>
-        <input
-          name="handoffEscalateMinutes"
-          type="number"
-          min={1}
-          max={1440}
-          defaultValue={settings.handoffEscalateMinutes}
-          className={cx(botPanelCtrl, "mt-0.5")}
-        />
-      </label>
-      <label className="block">
-        <span className={botPanelLabelCap}>Tope envíos / día</span>
-        <input
-          name="dailySendCap"
-          type="number"
-          min={0}
-          max={5000}
-          defaultValue={settings.dailySendCap}
-          className={cx(botPanelCtrl, "mt-0.5")}
-        />
-      </label>
+      <WhatsAppBotPanelCapsNumber
+        label="Reintentos handoff (min)"
+        name="handoffRetryMinutes"
+        min={1}
+        max={1440}
+        defaultValue={settings.handoffRetryMinutes}
+      />
+      <WhatsAppBotPanelCapsNumber
+        label="Escalar a CRM (min)"
+        name="handoffEscalateMinutes"
+        min={1}
+        max={1440}
+        defaultValue={settings.handoffEscalateMinutes}
+      />
+      <WhatsAppBotPanelCapsNumber
+        label="Tope envíos / día"
+        name="dailySendCap"
+        min={0}
+        max={5000}
+        defaultValue={settings.dailySendCap}
+      />
       <WhatsAppBotPanelSettingsFieldsCapsReengage settings={settings} />
     </div>
   );

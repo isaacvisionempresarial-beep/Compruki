@@ -1,3 +1,5 @@
+import type { WebhookStatus } from "@/server/whatsapp/webhook-types-status";
+
 export type InboundMessage = {
   id?: string;
   from?: string;
@@ -25,17 +27,7 @@ export type WebhookPayload = {
       value?: {
         contacts?: Array<{ wa_id?: string; profile?: { name?: string } }>;
         messages?: InboundMessage[];
-        statuses?: Array<{
-          id?: string;
-          status?: string;
-          recipient_id?: string;
-          errors?: Array<{
-            code?: number;
-            title?: string;
-            message?: string;
-            error_data?: { details?: string };
-          }>;
-        }>;
+        statuses?: WebhookStatus[];
         event?: string;
         message_template_id?: string;
         message_template_name?: string;

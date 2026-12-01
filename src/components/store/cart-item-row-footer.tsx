@@ -6,14 +6,7 @@ import { CartQuantityControl } from "@/components/store/cart-quantity-control";
 import { sizeChoiceLabel } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 
-export function CartItemRowFooter({
-  line,
-  product,
-  payableLine,
-  unit,
-  lineTotal,
-  onSetQuantity,
-}: {
+export function CartItemRowFooter({ line, product, payableLine, unit, lineTotal, onSetQuantity }: {
   line: CartLine;
   product: PublicProduct | null;
   payableLine: boolean;

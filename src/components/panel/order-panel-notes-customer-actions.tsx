@@ -1,5 +1,7 @@
 "use client";
 
+import { CustomerNoteStatus } from "@/components/panel/order-panel-notes-customer-actions-status";
+
 export function CustomerNoteActions({
   orderNumber,
   href,
@@ -35,16 +37,7 @@ export function CustomerNoteActions({
           </a>
         ) : null}
       </nav>
-      {copied === "ok" ? (
-        <p role="status" className="text-sm text-accent-strong">
-          Listo para pegarlo. Desde aquí no se envía ni cambia el total guardado.
-        </p>
-      ) : null}
-      {copied === "fail" ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          No se pudo copiar. El mensaje queda seleccionado para copiarlo a mano.
-        </p>
-      ) : null}
+      <CustomerNoteStatus copied={copied} />
     </>
   );
 }

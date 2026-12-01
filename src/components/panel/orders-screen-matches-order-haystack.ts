@@ -1,16 +1,6 @@
-import {
-  accountHoldNote,
-  costDrift,
-  costDriftNote,
-  orderCostCopyNote,
-  orderPriceStayNote,
-  priceDrift,
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import type { CostGuide, PriceGuide, SizeGuide, StoreOrder } from "@/lib/store-order";
 import { orderMatchHaystackFlags } from "@/components/panel/orders-screen-matches-order-haystack-flags";
+import { orderMatchHaystackNotes } from "@/components/panel/orders-screen-matches-order-haystack-notes";
 
 export function orderMatchHaystack(
   order: StoreOrder,
@@ -19,12 +9,7 @@ export function orderMatchHaystack(
   costGuides: CostGuide[],
 ) {
   return [
-    orderPriceStayNote(order, priceGuides),
-    costDriftNote(costDrift(order, costGuides)),
-    orderCostCopyNote(order, costGuides),
-    priceDrift(order, priceGuides).length > 0 || costDrift(order, costGuides).length > 0
-      ? accountHoldNote(order.status)
-      : "",
+    ...orderMatchHaystackNotes(order, priceGuides, costGuides),
     order.number,
     order.customerName,
     order.city,

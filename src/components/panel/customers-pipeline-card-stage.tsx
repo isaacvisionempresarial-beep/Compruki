@@ -1,9 +1,6 @@
-import {
-  FOLLOWUP_OPEN_STAGES,
-  followupStageLabel,
-  forwardFollowupStage,
-} from "@/lib/crm-pipeline";
-import { crmBtn as btn, crmCtrl as ctrl } from "@/components/panel/customers-screen-shared";
+import { followupStageLabel, forwardFollowupStage } from "@/lib/crm-pipeline";
+import { crmBtn as btn } from "@/components/panel/customers-screen-shared";
+import { PipelineCardStageSelect } from "@/components/panel/customers-pipeline-card-stage-select";
 import { moveFollowupStageAction } from "@/server/followup-actions";
 import type { PipelineCardStageControlsProps } from "@/components/panel/customers-pipeline-card-stage-props";
 
@@ -18,24 +15,7 @@ export function PipelineCardStageControls({
 
   return (
     <div className="mt-1 flex items-center gap-1">
-      <form action={moveFollowupStageAction} className="min-w-0 flex-1">
-        {boardFilterField}
-        <input type="hidden" name="id" value={task.id} />
-        <select
-          name="stage"
-          defaultValue={task.stage}
-          className={ctrl}
-          aria-label="Etapa"
-          title="Cambia etapa (sincroniza Inbox)"
-          onChange={(event) => event.currentTarget.form?.requestSubmit()}
-        >
-          {FOLLOWUP_OPEN_STAGES.map((stage) => (
-            <option key={stage.id} value={stage.id}>
-              {stage.label}
-            </option>
-          ))}
-        </select>
-      </form>
+      <PipelineCardStageSelect task={task} boardFilterField={boardFilterField} />
       {nextStage ? (
         <form action={moveFollowupStageAction} className="shrink-0">
           {boardFilterField}

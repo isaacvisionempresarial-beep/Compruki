@@ -1,9 +1,6 @@
 import { shouldMirrorFollowupAssigneeToConversation } from "@/lib/crm-contacts";
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import {
-  phoneCandidates,
-  type SyncResult,
-} from "@/server/followups-core-inbox-sync-phones";
+import { phoneCandidates, type SyncResult } from "@/server/followups-core-inbox-sync-phones";
 
 export async function syncInboxAssigneeByPhone(
   tenantId: string,

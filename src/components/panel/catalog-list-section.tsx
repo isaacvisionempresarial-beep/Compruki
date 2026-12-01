@@ -6,18 +6,8 @@ import { CatalogListSectionBody } from "@/components/panel/catalog-list-section-
 import type { CatalogListSectionProps } from "@/components/panel/catalog-list-section-props";
 
 export function CatalogListSection({
-  products,
-  searched,
-  visible,
-  filter,
-  setFilter,
-  rowDrift,
-  openQuestionCounts,
-  query,
-  canManageCommerce,
-  driftText,
-  skusInOrders,
-  holds,
+  products, searched, visible, filter, setFilter, rowDrift,
+  openQuestionCounts, query, canManageCommerce, driftText, skusInOrders, holds,
 }: CatalogListSectionProps) {
   return (
     <>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { InboxThreadHeaderToolbarProps } from "@/components/panel/inbox-thread-header-toolbar-props";
-import { confirmInboxAssignChange } from "@/components/panel/inbox-thread-header-toolbar-assign-confirm";
+import { takeSubmitHandler } from "@/components/panel/inbox-thread-header-toolbar-assign-take-submit";
 import { inboxBtnDark as btnDark } from "@/lib/inbox-shared";
 
 type Props = Pick<
@@ -22,18 +22,11 @@ export function InboxThreadHeaderToolbarAssignTake({
     <form
       action={assignAction}
       className="shrink-0"
-      onSubmit={(event) => {
-        if (
-          !confirmInboxAssignChange({
-            mode: "take",
-            previousAssigneeId: active.assignedTo,
-            assigneeName,
-            activeFollowup,
-          })
-        ) {
-          event.preventDefault();
-        }
-      }}
+      onSubmit={takeSubmitHandler({
+        previousAssigneeId: active.assignedTo,
+        assigneeName,
+        activeFollowup,
+      })}
     >
       <input type="hidden" name="conversationId" value={active.id} />
       <input type="hidden" name="assignedTo" value={actorUserId} />

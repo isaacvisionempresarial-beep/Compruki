@@ -5,10 +5,7 @@ import { getProductBySku } from "@/server/catalog-store-read";
 import { saveProduct } from "@/server/catalog-store-mutate";
 import type { ContentDraftApplyInput } from "@/server/catalog-store-content-types";
 import { proposeDraftFields } from "@/server/catalog-store-content-shared";
-import {
-  contentDraftLead,
-  productToContentDraft,
-} from "@/server/catalog-store-content-apply-draft";
+import { contentDraftLead, productToContentDraft } from "@/server/catalog-store-content-apply-draft";
 
 export async function appendProductAnswerLine(
   sku: string,

@@ -1,10 +1,7 @@
 import { draftOwnerProductAnswer } from "@/server/agent-product-questions";
 import { recordAgentRun } from "@/server/agent-runs";
 import { getProductBySku } from "@/server/catalog-store";
-import {
-  draftQuestionInitial,
-  type DraftQuestionAnswerState,
-} from "@/server/approval-actions-types";
+import { draftQuestionInitial, type DraftQuestionAnswerState } from "@/server/approval-actions-types";
 
 type Access = { user: { id: string }; actorName: string };
 
@@ -14,9 +11,7 @@ export async function draftOwnerAnswerForOpenQuestion(input: {
   question: string;
 }): Promise<DraftQuestionAnswerState> {
   const product = await getProductBySku(input.productSku);
-  if (!product) {
-    return { ...draftQuestionInitial, error: `No se encontró la ficha ${input.productSku}.` };
-  }
+  if (!product) return { ...draftQuestionInitial, error: `No se encontró la ficha ${input.productSku}.` };
 
   const result = await draftOwnerProductAnswer(
     {
@@ -46,9 +41,6 @@ export async function draftOwnerAnswerForOpenQuestion(input: {
     error: null,
     draft: result.text,
     via: result.via,
-    message:
-      result.via === "openai"
-        ? "Borrador con modelo. Revísalo antes de anotar."
-        : "Borrador con plantilla de la ficha. Revísalo antes de anotar.",
+    message: `Borrador con ${result.via === "openai" ? "modelo" : "plantilla de la ficha"}. Revísalo antes de anotar.`,
   };
 }

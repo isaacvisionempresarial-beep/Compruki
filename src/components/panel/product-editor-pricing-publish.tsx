@@ -2,13 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 
-export function ProductEditorPricingPublish({
-  published,
-  setPublished,
-  unavailable,
-  setUnavailable,
-  canManageCommerce,
-}: {
+export function ProductEditorPricingPublish({ published, setPublished, unavailable, setUnavailable, canManageCommerce }: {
   published: boolean;
   setPublished: Dispatch<SetStateAction<boolean>>;
   unavailable: boolean;

@@ -1,14 +1,11 @@
 import type { BuildInboxScreenLayoutThreadComposerInput } from "@/components/panel/build-inbox-screen-layout-thread-composer";
 
-export function inboxThreadComposerActiveFields({
-  businessPhoneLabel = "",
-  templates = [],
-  quickReplies = [],
-  activeThread,
-}: Pick<
+type Input = Pick<
   BuildInboxScreenLayoutThreadComposerInput,
   "businessPhoneLabel" | "templates" | "quickReplies" | "activeThread"
->) {
+>;
+
+export function inboxThreadComposerActiveFields({ businessPhoneLabel = "", templates = [], quickReplies = [], activeThread }: Input) {
   return {
     threadQuery: activeThread.threadQuery,
     setThreadQuery: activeThread.setThreadQuery,

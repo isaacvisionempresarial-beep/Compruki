@@ -1,8 +1,5 @@
 import type { ResolveApprovalState } from "@/server/approval-actions-types";
-import {
-  finalizeContentDraftReview,
-  loadPendingContentDraft,
-} from "@/server/approval-actions-resolve-draft-persist";
+import { finalizeContentDraftReview, loadPendingContentDraft } from "@/server/approval-actions-resolve-draft-persist";
 import { finishResolvedDraft } from "@/server/approval-actions-resolve-draft-run-core-approve";
 import { readResolvedDraftFields } from "@/server/approval-actions-resolve-draft-run-fields";
 import { getPilotTenantId } from "@/server/tenant";
@@ -24,6 +21,7 @@ export async function resolveDraftCore(
     return { error: "El borrador necesita título o cuerpo para escribirse en el catálogo.", message: null };
   }
 
+
   const finalized = await finalizeContentDraftReview({
     tenantId,
     id,
@@ -34,9 +32,7 @@ export async function resolveDraftCore(
     reviewedBy: actorName.slice(0, 120),
     reviewedAt: new Date().toISOString(),
   });
-  if (finalized.error || !finalized.draft) {
-    return { error: finalized.error ?? "Ese borrador ya no está pendiente.", message: null };
-  }
+  if (finalized.error || !finalized.draft) return { error: finalized.error ?? "Ese borrador ya no está pendiente.", message: null };
 
   return finishResolvedDraft({
     decision,

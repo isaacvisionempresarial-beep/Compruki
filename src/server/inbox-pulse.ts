@@ -12,10 +12,6 @@ export type InboxPulse = {
   latest: InboxPulseLatest | null;
 };
 
-function missingInbox(message: string) {
-  return /whatsapp_conversations|schema cache|does not exist/i.test(message);
-}
-
 /** Pulso liviano para avisar en cualquier pantalla del panel. */
 export async function getInboxPulse(tenantId: string): Promise<InboxPulse> {
   try {
@@ -28,11 +24,7 @@ export async function getInboxPulse(tenantId: string): Promise<InboxPulse> {
       .order("last_message_at", { ascending: false })
       .limit(40);
 
-    if (error) {
-      if (missingInbox(error.message)) return { unread: 0, latest: null };
-      return { unread: 0, latest: null };
-    }
-    if (!data?.length) return { unread: 0, latest: null };
+    if (error || !data?.length) return { unread: 0, latest: null };
 
     const unread = data.reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
     const top = data[0];

@@ -31,3 +31,13 @@ export function sameCallback(left: string, right: string) {
     return left === right;
   }
 }
+
+export async function readAppCallbackUrl(env: MetaWaEnv, appId: string, token: string) {
+  try {
+    const listed = await metaRequest(env, `${appId}/subscriptions`, "GET", undefined, token);
+    const rows = Array.isArray(listed.data) ? listed.data : [];
+    return rows.find((row) => row.object === "whatsapp_business_account")?.callback_url?.trim() || "";
+  } catch {
+    return null;
+  }
+}

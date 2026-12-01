@@ -6,20 +6,8 @@ import { InboxScreenToolbarUtilities } from "@/components/panel/inbox-screen-too
 import type { InboxScreenToolbarProps } from "@/components/panel/inbox-screen-toolbar-props";
 
 export function InboxScreenToolbar({
-  roleLabel,
-  navIsCrm,
-  crmQueue,
-  replyQueueForUi,
-  filter,
-  replyFilter,
-  prevReply,
-  openPrevReply,
-  openNextReply,
-  openNextCrm,
-  chimeMuted,
-  setChimeMuted,
-  notifyOffer,
-  setNotifyOffer,
+  roleLabel, navIsCrm, crmQueue, replyQueueForUi, filter, replyFilter, prevReply,
+  openPrevReply, openNextReply, openNextCrm, chimeMuted, setChimeMuted, notifyOffer, setNotifyOffer,
 }: InboxScreenToolbarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">

@@ -19,12 +19,7 @@ export async function runUpdateInboxFollowupMeta(
   const assignedTo = String(formData.get("assignedTo") || "");
   const dueAt = dueAtFromInboxPreset(duePreset, dueAtRaw);
   try {
-    const result = await updateFollowupMeta({
-      id: followupId,
-      dueAt,
-      priority,
-      assignedTo,
-    });
+    const result = await updateFollowupMeta({ id: followupId, dueAt, priority, assignedTo });
     if (result.error) {
       const data = await pack(tenantId, conversationId || null);
       return { ...data, error: result.error, ok: null, draft: null };

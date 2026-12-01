@@ -1,8 +1,5 @@
-import {
-  adoptCatalogCosts,
-  catalogCostMix,
-  type CostGuide,
-} from "@/lib/order-costs";
+import { adoptCatalogCosts, catalogCostMix, type CostGuide } from "@/lib/order-costs";
+
 import { attentionQueueDefs } from "@/lib/order-attention-queue-defs";
 import { attentionQueueIsOwnerMoney } from "@/lib/order-attention-queue-owner";
 import type { AttentionOrder, AttentionRow } from "@/lib/order-attention-types";

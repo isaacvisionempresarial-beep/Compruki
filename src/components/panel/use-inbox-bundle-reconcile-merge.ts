@@ -1,20 +1,9 @@
 import type { InboxBundle } from "@/lib/inbox-shared";
 import type { MergeInboxBundleReconcileInput } from "@/components/panel/use-inbox-bundle-reconcile-merge-props";
 
-export function mergeInboxBundleReconcile(
-  prev: InboxBundle,
-  input: MergeInboxBundleReconcileInput,
-): InboxBundle {
-  const {
-    initialConversations,
-    initialMessages,
-    initialActiveId,
-    initialActiveOrders,
-    initialActiveOrderExtra,
-    initialActiveFollowup,
-    initialActiveFollowups,
-    initialCrmById,
-  } = input;
+export function mergeInboxBundleReconcile(prev: InboxBundle, input: MergeInboxBundleReconcileInput): InboxBundle {
+  const { initialConversations, initialMessages, initialActiveId, initialActiveOrders } = input;
+  const { initialActiveOrderExtra, initialActiveFollowup, initialActiveFollowups, initialCrmById } = input;
   const nextActive = prev.activeId || initialActiveId;
   const serverHasActive =
     Boolean(nextActive) &&

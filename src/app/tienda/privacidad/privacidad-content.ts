@@ -1,3 +1,5 @@
+import { sectionsMore } from "@/app/tienda/privacidad/privacidad-content-more";
+
 export const privacyDescription =
   "Política de privacidad de COMPRUKI: qué datos usamos al crear cuenta, pedir y avisar el estado del pedido.";
 
@@ -25,24 +27,5 @@ export const sections = [
     title: "Correos de estado",
     text: "Si marcas avisos por correo, podemos enviarte mensajes transaccionales (por ejemplo, pedido confirmado) con un proveedor de correo. Esos mensajes no cobran ni cambian el total guardado.",
   },
-  {
-    title: "Dónde se guardan",
-    text: "Los datos del pedido y de la cuenta se guardan en la base de datos de la tienda (Supabase) y en el servicio de autenticación. El hosting de la app puede estar en Railway u otro proveedor equivalente. Google y el proveedor de correo procesan solo lo necesario para login o envío.",
-  },
-  {
-    title: "Cuánto tiempo",
-    text: "Conservamos la cuenta mientras exista y los pedidos el tiempo necesario para operación, soporte y registro comercial del piloto. Si pides borrar tu cuenta, quitamos el acceso de comprador; los pedidos ya creados pueden quedar en el historial de la tienda con los datos de entrega.",
-  },
-  {
-    title: "Tus opciones",
-    text: "Puedes corregir nombre y celular en Tu cuenta, corregir la entrega mientras el pedido sigue pendiente, desactivar avisos por correo, cerrar sesión o escribirnos para pedir ayuda con tu cuenta. Consultar un pedido no cobra ni cambia el total guardado.",
-  },
-  {
-    title: "Menores",
-    text: "La tienda no está dirigida a menores de 18 años. No buscamos reunir datos de menores a propósito.",
-  },
-  {
-    title: "Cambios",
-    text: "Si actualizamos esta política, la publicamos en esta misma página con la fecha de actualización. Seguir usando la tienda después de un cambio implica que leíste la versión vigente.",
-  },
+  ...sectionsMore,
 ];

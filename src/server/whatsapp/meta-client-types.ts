@@ -34,14 +34,6 @@ export type MetaJson = {
   whatsapp_business_account?: { id?: string; name?: string };
 };
 
-export type WhatsAppTemplateInfo = {
-  id: string;
-  name: string;
-  language: string;
-  status: string;
-  category: string;
-  body: string;
-  rejectedReason: string;
-};
+export type { WhatsAppTemplateInfo } from "@/server/whatsapp/meta-client-types-template";
 
 export { MetaApiError } from "@/server/whatsapp/meta-client-types-error";

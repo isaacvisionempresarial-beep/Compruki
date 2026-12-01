@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition } from "react";
-import { contextAfterSwitch } from "@/lib/inbox-shared";
+import { switchConversationBundle } from "@/components/panel/use-inbox-open-conversation-core-switch";
 import type { BuildOpenConversationProps } from "@/components/panel/use-inbox-open-conversation-core-props";
 
 export function buildOpenConversation({
@@ -19,21 +19,7 @@ export function buildOpenConversation({
       !conversations.find((row) => row.id === conversationId)?.assignedTo;
     setMobilePane("thread");
     setQueueNotice(null);
-    setBundle((prev) => ({
-      ...prev,
-      ...contextAfterSwitch(prev, conversationId),
-      activeId: conversationId,
-      messages: prev.activeId === conversationId ? prev.messages : [],
-      conversations: prev.conversations.map((row) =>
-        row.id === conversationId
-          ? {
-              ...row,
-              unreadCount: 0,
-              ...(claim ? { assignedTo: actorUserId } : {}),
-            }
-          : row,
-      ),
-    }));
+    setBundle((prev) => switchConversationBundle(prev, conversationId, claim, actorUserId));
     startTransition(() => {
       const selectFd = new FormData();
       selectFd.set("conversationId", conversationId);

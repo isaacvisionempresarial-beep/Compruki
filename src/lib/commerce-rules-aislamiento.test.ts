@@ -10,14 +10,8 @@ describe("aislamiento y respaldo", () => {
   });
 
   it("la copia de pedidos omite el enlace secreto y no trata el total como utilidad", () => {
-    const csv = ordersToBackupCsv([
-      order({
-        status: "entregado",
-        collected: true,
-        customerName: "=Ana",
-        internalNote: "nota interna",
-      }),
-    ]);
+    const csv = ordersToBackupCsv([order({ status: "entregado", collected: true, customerName: "=Ana", internalNote: "nota interna" })]);
+
     expect(csv).toContain("P-2001");
     expect(csv).toContain("80000");
     expect(csv).toContain("30000");

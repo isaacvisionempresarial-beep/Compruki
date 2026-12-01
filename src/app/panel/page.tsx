@@ -20,16 +20,11 @@ export default async function PanelPage() {
   const access = await requirePanelAccess();
   const today = bogotaNow().slice(0, 10);
   const greetingName = access.actorName.split(/\s+/)[0] || access.actorName;
-  const [storeOrders, sizeGuides, priceGuides, costGuides, pendingApprovals, agentHome, ops] =
-    await Promise.all([
-      listOrders(),
-      listSizeGuides(),
-      listPriceGuides(),
-      listCostGuides(),
-      listPendingApprovals(),
-      getAgentHomeBrief(),
-      getOpsSnapshot(access.tenantId, access.user.id),
-    ]);
+  const [storeOrders, sizeGuides, priceGuides, costGuides, pendingApprovals, agentHome, ops] = await Promise.all([
+    listOrders(), listSizeGuides(), listPriceGuides(), listCostGuides(), listPendingApprovals(), getAgentHomeBrief(),
+    getOpsSnapshot(access.tenantId, access.user.id),
+  ]);
+
 
   const pendingSummary = buildPanelPendingSummary(pendingApprovals);
 

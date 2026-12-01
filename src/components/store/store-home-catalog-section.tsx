@@ -7,14 +7,7 @@ import { StoreHomeCatalogSectionHeader } from "@/components/store/store-home-cat
 import type { StoreHomeCatalogSectionProps } from "@/components/store/store-home-catalog-section-props";
 
 export function StoreHomeCatalogSection({
-  products,
-  visible,
-  query,
-  setQuery,
-  category,
-  setCategory,
-  categories,
-  hasUncategorized,
+  products, visible, query, setQuery, category, setCategory, categories, hasUncategorized,
 }: StoreHomeCatalogSectionProps) {
   return (
     <section className="min-w-0" aria-labelledby="catalogo-publicado">

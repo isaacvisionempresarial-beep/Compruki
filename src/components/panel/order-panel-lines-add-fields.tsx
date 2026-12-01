@@ -5,20 +5,8 @@ import { AddProductVariantField } from "@/components/panel/order-panel-lines-add
 import { AddProductSkuField } from "@/components/panel/order-panel-lines-add-fields-sku";
 import type { AddProductFormFieldsProps } from "@/components/panel/order-panel-lines-add-fields-props";
 
-export function AddProductFormFields({
-  orderId,
-  products,
-  sku,
-  setSku,
-  variant,
-  setVariant,
-  quantity,
-  setQuantity,
-  chosen,
-  quantityReady,
-  alreadyOnOrder,
-  preview,
-}: AddProductFormFieldsProps) {
+export function AddProductFormFields(props: AddProductFormFieldsProps) {
+  const { orderId, products, sku, setSku, variant, setVariant, chosen } = props;
   return (
     <>
       <AddProductSkuField
@@ -36,14 +24,7 @@ export function AddProductFormFields({
           setVariant={setVariant}
         />
       ) : null}
-      <AddProductQuantityField
-        orderId={orderId}
-        quantity={quantity}
-        setQuantity={setQuantity}
-        quantityReady={quantityReady}
-        alreadyOnOrder={alreadyOnOrder}
-        preview={preview}
-      />
+      <AddProductQuantityField {...props} />
     </>
   );
 }

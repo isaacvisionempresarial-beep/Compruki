@@ -19,9 +19,7 @@ export function DashboardStorePanelAccountRealized({
         Entregados y cobrados
         <OrderListPhrase numbers={storeSummary.realized.numbers} lead=":" />
       </dd>
-      {storeSummary.realized.missingNumbers.length > 0 ||
-      storeSummary.returnFreight > 0 ||
-      storeSummary.collectionCost > 0 ? (
+      {storeSummary.realized.missingNumbers.length > 0 || storeSummary.returnFreight > 0 || storeSummary.collectionCost > 0 ? (
         <dd className="mt-0.5 space-y-0.5 text-[11px] leading-4 text-muted">
           {storeSummary.realized.missingNumbers.length > 0 ? (
             <span className="block">

@@ -1,12 +1,6 @@
 import { runAnalystAction } from "@/server/agent-panel-actions";
 
-export function AgentsAnalystPanelForm({
-  marginSku,
-  explorerQuery,
-  explorerCategory,
-  creatorSku,
-  enabled,
-}: {
+export function AgentsAnalystPanelForm({ marginSku, explorerQuery, explorerCategory, creatorSku, enabled }: {
   marginSku: string;
   explorerQuery: string;
   explorerCategory: string;

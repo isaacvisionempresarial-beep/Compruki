@@ -1,9 +1,5 @@
 import type { DropiEnqueueState } from "@/lib/dropi-provider";
-import {
-  insertBlockedDropiJob,
-  insertBlockedDropiLink,
-  noteQueuedDropiHistory,
-} from "@/server/dropi-connection-enqueue-insert";
+import { insertBlockedDropiJob, insertBlockedDropiLink, noteQueuedDropiHistory } from "@/server/dropi-connection-enqueue-insert";
 import { readExistingDropiQueueLink } from "@/server/dropi-connection-enqueue-queue-existing";
 import { dropiQueuePlaceResult } from "@/server/dropi-connection-enqueue-queue-place-result";
 
@@ -38,13 +34,7 @@ export async function runPlaceBlockedDropiQueue(
     alreadyQueued = linked.alreadyQueued;
   }
 
-  const jobError = await insertBlockedDropiJob(
-    existing.supabase,
-    existing.tenantId,
-    order,
-    idempotencyKey,
-    deniedDetail,
-  );
+  const jobError = await insertBlockedDropiJob(existing.supabase, existing.tenantId, order, idempotencyKey, deniedDetail);
   if (jobError) return { alreadyQueued, state: jobError };
 
   const historyError = await noteQueuedDropiHistory(order.id, actorName, alreadyQueued);

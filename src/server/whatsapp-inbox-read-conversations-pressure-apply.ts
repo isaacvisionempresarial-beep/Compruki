@@ -15,13 +15,9 @@ export function applyPressurePredicates<T extends PressureQuery<T>>(
     if (!actorUserId) return null;
     return query.eq("assigned_to", actorUserId).neq("status", "closed");
   }
-  if (filter === "unassigned") {
-    return query.neq("status", "closed").or("assigned_to.is.null,assigned_to.eq.");
-  }
+  if (filter === "unassigned") return query.neq("status", "closed").or("assigned_to.is.null,assigned_to.eq.");
   if (filter === "unread") return query.gt("unread_count", 0);
-  if (filter === "awaiting") {
-    return query.eq("last_direction", "inbound").neq("status", "closed");
-  }
+  if (filter === "awaiting") return query.eq("last_direction", "inbound").neq("status", "closed");
   if (filter === "urgent") {
     return query
       .eq("last_direction", "inbound")

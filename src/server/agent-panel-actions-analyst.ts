@@ -5,10 +5,7 @@ import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { generateAnalystReading } from "@/server/agent-tools";
 import { requireAgentsAccess } from "@/server/agent-panel-actions-shared";
-import {
-  redirectAnalystDenied,
-  redirectAnalystSuccess,
-} from "@/server/agent-panel-actions-analyst-redirect";
+import { redirectAnalystDenied, redirectAnalystSuccess } from "@/server/agent-panel-actions-analyst-redirect";
 
 export async function runAnalystAction(formData: FormData) {
   const access = await requireAgentsAccess();
@@ -42,11 +39,8 @@ export async function runAnalystAction(formData: FormData) {
     agentId: "AG-04",
     status: missingFocus ? "failed" : "succeeded",
     costEstimateCop: reading.costEstimateCop,
-    summary: [
-      `Analista ${via}`,
-      focusSku ? `SKU ${focusSku}` : "catálogo completo",
-      ...reading.bullets.slice(0, 3),
-    ].join(" · "),
+    summary: [`Analista ${via}`, focusSku ? `SKU ${focusSku}` : "catálogo completo", ...reading.bullets.slice(0, 3)]
+      .join(" · "),
     createdBy: access.user.id,
     actorName: access.actorName,
   });

@@ -21,16 +21,8 @@ export function AccountAuthRegister({ nextPath, onLogin }: { nextPath: string; o
         <AccountField label="Contraseña" htmlFor="reg-password" hint="Mínimo 8 caracteres.">
           <input id="reg-password" name="password" type="password" required autoComplete="new-password" minLength={8} className={fieldClass} />
         </AccountField>
-        {state.error ? (
-          <p role="alert" className="text-sm font-semibold text-danger">
-            {state.error}
-          </p>
-        ) : null}
-        {state.message ? (
-          <p role="status" className="text-sm text-accent-strong">
-            {state.message}
-          </p>
-        ) : null}
+        {state.error ? <p role="alert" className="text-sm font-semibold text-danger">{state.error}</p> : null}
+        {state.message ? <p role="status" className="text-sm text-accent-strong">{state.message}</p> : null}
         <button
           type="submit"
           disabled={pending}

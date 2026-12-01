@@ -11,18 +11,13 @@ import { deactivateProductAction, deleteProductAction } from "@/server/catalog-a
 export function ProductDangerZone({ product, relatedOrderCount, canManageCommerce = false }: ProductDangerZoneProps) {
   const canDelete = relatedOrderCount === 0;
   const [deleteState, deleteAction, deletePending] = useActionState(deleteProductAction, lifecycleInitial);
-  const [deactivateState, deactivateAction, deactivatePending] = useActionState(
-    deactivateProductAction,
-    lifecycleInitial,
-  );
+  const [deactivateState, deactivateAction, deactivatePending] = useActionState(deactivateProductAction, lifecycleInitial);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   return (
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="peligro-titulo">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuidado</p>
-      <h2 id="peligro-titulo" className="mt-0.5 text-sm font-semibold">
-        Eliminar o desactivar
-      </h2>
+      <h2 id="peligro-titulo" className="mt-0.5 text-sm font-semibold">Eliminar o desactivar</h2>
       <ProductDangerZoneCopy
         product={product}
         relatedOrderCount={relatedOrderCount}
@@ -30,11 +25,7 @@ export function ProductDangerZone({ product, relatedOrderCount, canManageCommerc
         canManageCommerce={canManageCommerce}
         confirmDelete={confirmDelete}
       />
-      <ProductDangerZoneStatus
-        deleteError={deleteState.error}
-        deactivateError={deactivateState.error}
-        deactivateMessage={deactivateState.message}
-      />
+      <ProductDangerZoneStatus deleteError={deleteState.error} deactivateError={deactivateState.error} deactivateMessage={deactivateState.message} />
       <ProductDangerZoneTools
         product={product}
         canDelete={canDelete}

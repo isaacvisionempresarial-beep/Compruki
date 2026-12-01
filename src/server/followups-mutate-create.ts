@@ -1,10 +1,7 @@
 import { normalizeCrmPhone } from "@/lib/crm-contacts";
 import { getPilotTenantId } from "@/server/tenant";
 import { normalizeFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
-import {
-  normalizePriority,
-  type FollowupPriority,
-} from "@/server/followups-core";
+import { normalizePriority, type FollowupPriority } from "@/server/followups-core";
 import { insertFollowupWithFallback } from "@/server/followups-mutate-create-insert";
 
 export async function createFollowup(input: {
@@ -43,9 +40,6 @@ export async function createFollowup(input: {
       priority,
     });
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo guardar el seguimiento.",
-      id: null,
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo guardar el seguimiento.", id: null };
   }
 }

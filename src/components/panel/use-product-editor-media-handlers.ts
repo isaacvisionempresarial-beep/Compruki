@@ -10,10 +10,7 @@ export { savedMediaNote } from "@/components/panel/use-product-editor-media-hand
 export { pickProductVideo } from "@/components/panel/use-product-editor-media-handlers-video";
 export type { ProductEditorImageHandlerContext } from "@/components/panel/use-product-editor-media-handlers-image-types";
 
-export async function pickProductImages(
-  event: ChangeEvent<HTMLInputElement>,
-  ctx: ProductEditorImageHandlerContext,
-) {
+export async function pickProductImages(event: ChangeEvent<HTMLInputElement>, ctx: ProductEditorImageHandlerContext) {
   const picked = [...(event.target.files ?? [])];
   event.target.value = "";
   if (picked.length === 0) return;

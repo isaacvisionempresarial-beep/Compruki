@@ -24,10 +24,7 @@ export function classifyDropiProbeResponse(response: Response, text: string): Dr
 
   const host = new URL(response.url).host;
   if (host !== OFFICIAL_HOST) {
-    return {
-      state: "respuesta_no_usable",
-      detail: "La respuesta salió del servidor oficial. No se usa.",
-    };
+    return { state: "respuesta_no_usable", detail: "La respuesta salió del servidor oficial. No se usa." };
   }
 
   if (text.includes("mcp.dropi.co") && text.toLowerCase().includes("initialize") && text.includes("serverInfo")) {

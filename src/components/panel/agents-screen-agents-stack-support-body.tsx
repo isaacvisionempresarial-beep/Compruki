@@ -5,25 +5,8 @@ import { agentsScreenAgentsStackSupportBudgetRoles } from "@/components/panel/ag
 import type { AgentsScreenAgentsStackSupportProps } from "@/components/panel/agents-screen-agents-stack-support-props";
 
 export function AgentsScreenAgentsStackSupportBody(props: AgentsScreenAgentsStackSupportProps) {
-  const {
-    view,
-    analyst,
-    analystReading,
-    marginSku,
-    explorer,
-    creatorSku,
-    budgetRoles,
-    later,
-    ag04,
-    ag05,
-    ag06,
-    ag07,
-    ag08,
-    ag09,
-    ag10,
-    ag11,
-    canApproveCatalog,
-  } = props;
+  const { view, analyst, analystReading, marginSku, explorer, creatorSku, budgetRoles, later } = props;
+  const { ag04, ag05, ag06, ag07, ag08, ag09, ag10, ag11, canApproveCatalog } = props;
   return (
     <>
       <AgentsAnalystPanel

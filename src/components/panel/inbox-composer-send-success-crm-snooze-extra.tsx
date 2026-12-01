@@ -1,4 +1,5 @@
 import { inboxBtn as btn } from "@/lib/inbox-shared";
+import { InboxComposerSendSuccessCrmSnoozeClear } from "@/components/panel/inbox-composer-send-success-crm-snooze-clear";
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 
 export function InboxComposerSendSuccessCrmSnoozeExtra({
@@ -33,15 +34,10 @@ export function InboxComposerSendSuccessCrmSnoozeExtra({
         {savingCrmMeta ? "…" : "Alta"}
       </button>
       {activeFollowup.dueAt ? (
-        <button
-          type="button"
-          className={btn}
-          title="Quitar fecha de vencimiento (tecla C)"
-          disabled={savingCrmMeta}
-          onClick={() => snoozeActiveCrm("clear")}
-        >
-          {savingCrmMeta ? "…" : "Sin fecha"}
-        </button>
+        <InboxComposerSendSuccessCrmSnoozeClear
+          snoozeActiveCrm={snoozeActiveCrm}
+          savingCrmMeta={savingCrmMeta}
+        />
       ) : null}
     </>
   );

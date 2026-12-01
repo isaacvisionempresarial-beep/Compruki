@@ -1,8 +1,4 @@
-import {
-  CONVERSATION_SELECT_BASIC,
-  mapConversation,
-  type InboxConversation,
-} from "@/server/whatsapp-inbox-core";
+import { CONVERSATION_SELECT_BASIC, mapConversation, type InboxConversation } from "@/server/whatsapp-inbox-core";
 import type { InboxPressureFilter } from "@/server/whatsapp-inbox-read-counts";
 import { applyPressurePredicates } from "@/server/whatsapp-inbox-read-conversations-pressure-filter";
 
@@ -45,6 +41,5 @@ export async function runPressureQueryWithBotFallback(input: {
 }
 
 export function pressureQueryHardError(message: string) {
-  if (MISSING_TABLE.test(message) || /bot_mode|bot_handoff/i.test(message)) return true;
-  return false;
+  return MISSING_TABLE.test(message) || /bot_mode|bot_handoff/i.test(message);
 }

@@ -2,14 +2,7 @@ export { CartLayoutHeaders } from "@/components/store/cart-summary-layout-header
 import { CartSummarySectionBody } from "@/components/store/cart-summary-section-body";
 import { formatCop } from "@/lib/format";
 
-export function CartSummarySection({
-  rowCount,
-  payableCount,
-  total,
-  canContinue,
-  blockedHint,
-  buyerName,
-}: {
+export function CartSummarySection({ rowCount, payableCount, total, canContinue, blockedHint, buyerName }: {
   rowCount: number;
   payableCount: number;
   total: number;

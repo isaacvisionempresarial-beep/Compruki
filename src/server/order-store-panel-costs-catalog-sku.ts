@@ -1,9 +1,5 @@
 import { bogotaNow } from "@/lib/catalog";
-import {
-  adoptSkuCosts,
-  skuCostScope,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { adoptSkuCosts, skuCostScope, type StoreOrder } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 

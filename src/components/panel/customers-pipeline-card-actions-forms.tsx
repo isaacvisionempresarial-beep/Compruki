@@ -1,10 +1,8 @@
 import type { ReactNode } from "react";
-import {
-  crmBtn as btn,
-  crmBtnPrimary as btnPrimary,
-} from "@/components/panel/customers-screen-shared";
+import { crmBtn as btn } from "@/components/panel/customers-screen-shared";
+import { PipelineCardResolveForms } from "@/components/panel/customers-pipeline-card-actions-resolve";
 import type { FollowupTask } from "@/server/followups";
-import { resolveFollowupAction, updateFollowupMetaAction } from "@/server/followup-actions";
+import { updateFollowupMetaAction } from "@/server/followup-actions";
 
 export function PipelineCardActionForms({
   task,
@@ -29,22 +27,7 @@ export function PipelineCardActionForms({
           </button>
         </form>
       ) : null}
-      <form action={resolveFollowupAction}>
-        {boardFilterField}
-        <input type="hidden" name="id" value={task.id} />
-        <input type="hidden" name="status" value="done" />
-        <button type="submit" className={btnPrimary}>
-          Hecho
-        </button>
-      </form>
-      <form action={resolveFollowupAction}>
-        {boardFilterField}
-        <input type="hidden" name="id" value={task.id} />
-        <input type="hidden" name="status" value="dismissed" />
-        <button type="submit" className={btn} aria-label="Descartar">
-          ×
-        </button>
-      </form>
+      <PipelineCardResolveForms id={task.id} boardFilterField={boardFilterField} />
     </>
   );
 }

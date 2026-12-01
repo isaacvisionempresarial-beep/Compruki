@@ -1,17 +1,7 @@
 import { useMemo } from "react";
 import {
-  closeSheetText,
-  costDrift,
-  periodCostShiftNote,
-  priceDrift,
-  resultsByProduct,
-  summarizeStoreOrders,
-  type CloseBasis,
-  type CostGuide,
-  type OrderSpan,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
+  closeSheetText, costDrift, periodCostShiftNote, priceDrift, resultsByProduct, summarizeStoreOrders,
+  type CloseBasis, type CostGuide, type OrderSpan, type PriceGuide, type SizeGuide, type StoreOrder,
 } from "@/lib/store-order";
 
 export function useCloseSheetDerived({

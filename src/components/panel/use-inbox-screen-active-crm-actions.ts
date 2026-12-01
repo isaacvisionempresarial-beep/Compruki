@@ -30,23 +30,5 @@ export type UseInboxScreenActiveCrmActionsInput = {
 };
 
 export function useInboxScreenActiveCrmActions(input: UseInboxScreenActiveCrmActionsInput) {
-  return useInboxCrm({
-    activeId: input.activeId,
-    active: input.active,
-    activeFollowup: input.activeFollowup,
-    messages: input.messages,
-    filter: input.filter,
-    actorUserId: input.actorUserId,
-    following: input.following,
-    savingCrmMeta: input.savingCrmMeta,
-    movingCrmStage: input.movingCrmStage,
-    followAction: input.followAction,
-    crmMetaAction: input.crmMetaAction,
-    crmStageAction: input.crmStageAction,
-    crmTriageAdvanceIntentRef: input.crmTriageAdvanceIntentRef,
-    crmQueueAdvanceRef: input.crmQueueAdvanceRef,
-    setCrmFocusId: input.setCrmFocusId,
-    setQueueNotice: input.setQueueNotice,
-    openCrmQueue: input.openCrmQueue,
-  });
+  return useInboxCrm({ ...input });
 }

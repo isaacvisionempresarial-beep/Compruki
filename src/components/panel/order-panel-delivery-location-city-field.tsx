@@ -1,6 +1,7 @@
 "use client";
 
 import { freightInput } from "@/components/panel/order-panel-shared";
+import { DeliveryLocationCitySelect } from "@/components/panel/order-panel-delivery-location-city-select";
 import type { DeliveryLocationCityFieldProps } from "@/components/panel/order-panel-delivery-location-city-field-props";
 
 export function DeliveryLocationCityField({
@@ -14,21 +15,7 @@ export function DeliveryLocationCityField({
     <label className="text-sm font-semibold" htmlFor={`entrega-ciudad-${orderId}`}>
       Ciudad
       {department && cities.length > 0 ? (
-        <select
-          id={`entrega-ciudad-${orderId}`}
-          name="city"
-          autoComplete="address-level2"
-          value={city}
-          onChange={(event) => setCity(event.target.value)}
-          className={freightInput}
-        >
-          <option value="">Elegir</option>
-          {cities.map((item) => (
-            <option key={item} value={item}>
-              {item}
-            </option>
-          ))}
-        </select>
+        <DeliveryLocationCitySelect orderId={orderId} city={city} cities={cities} setCity={setCity} />
       ) : (
         <input
           id={`entrega-ciudad-${orderId}`}

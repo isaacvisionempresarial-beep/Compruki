@@ -16,11 +16,7 @@ export function DashboardAttentionRow({
   canManageOrderMoney,
 }: DashboardAttentionRowProps) {
   const { order, meta, driftNote, costNote, copyNote, costAside, hold } = dashboardAttentionRowMeta(
-    row,
-    storeOrders,
-    priceGuides,
-    costGuides,
-    canManageOrderMoney,
+    row, storeOrders, priceGuides, costGuides, canManageOrderMoney,
   );
 
   return (

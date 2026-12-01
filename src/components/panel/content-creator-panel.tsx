@@ -4,7 +4,7 @@ import { ContentCreatorPanelBody } from "@/components/panel/content-creator-pane
 import { ContentCreatorGenerateForm } from "@/components/panel/content-creator-panel-generate";
 import { ContentCreatorPanelHeader } from "@/components/panel/content-creator-panel-header";
 import { ContentCreatorSavedList } from "@/components/panel/content-creator-saved-list";
-import type { ContentDraft, ProductFacts, SavedContentDraft } from "@/server/agent-content";
+import type { ContentCreatorPanelProps } from "@/components/panel/content-creator-panel-props";
 
 export function ContentCreatorPanel({
   products,
@@ -16,17 +16,7 @@ export function ContentCreatorPanel({
   preserveCategory = "",
   enabled = true,
   canTurnOn = false,
-}: {
-  products: Array<{ sku: string; title: string }>;
-  selectedSku: string;
-  facts: ProductFacts | null;
-  drafts: ContentDraft[];
-  saved: SavedContentDraft[];
-  preserveQuery?: string;
-  preserveCategory?: string;
-  enabled?: boolean;
-  canTurnOn?: boolean;
-}) {
+}: ContentCreatorPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="creador">
       <ContentCreatorPanelHeader canTurnOn={canTurnOn} enabled={enabled} />

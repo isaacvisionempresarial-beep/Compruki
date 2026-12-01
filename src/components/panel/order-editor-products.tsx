@@ -1,13 +1,7 @@
 import { CatalogCostForm, FreightForm } from "@/components/panel/order-panel-forms";
 import { OrderEditorProductsLines } from "@/components/panel/order-editor-products-lines";
 import { formatCop } from "@/lib/format";
-import {
-  orderPriceStayNote,
-  payableTotalLabel,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { orderPriceStayNote, payableTotalLabel, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 import type { OrderableProduct } from "@/server/catalog-store";
 
 export function OrderEditorProducts({

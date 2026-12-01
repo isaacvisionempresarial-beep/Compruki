@@ -1,10 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { monthStartIso, type AgentPolicy } from "@/server/agent-policy-types";
-import {
-  agentPolicyFromConfig,
-  agentPolicyVerifyError,
-} from "@/server/agent-policy-evaluate-checks";
+import { agentPolicyFromConfig, agentPolicyVerifyError } from "@/server/agent-policy-evaluate-checks";
 
 const missingSchema = (message: string) =>
   message.includes("schema cache") || message.includes("does not exist");
@@ -29,9 +26,7 @@ export async function runEvaluateAgentPolicy(agentId: string): Promise<AgentPoli
   ]);
 
   if (configError) {
-    if (missingSchema(configError.message)) {
-      return { ok: true, enabled: true, monthlyBudgetCop: 0, monthSpendCop: 0 };
-    }
+    if (missingSchema(configError.message)) return { ok: true, enabled: true, monthlyBudgetCop: 0, monthSpendCop: 0 };
     return agentPolicyVerifyError(agentId, "config");
   }
 
@@ -44,9 +39,7 @@ export async function runEvaluateAgentPolicy(agentId: string): Promise<AgentPoli
     0,
   );
 
-  if (!config) {
-    return { ok: true, enabled: true, monthlyBudgetCop: 0, monthSpendCop };
-  }
+  if (!config) return { ok: true, enabled: true, monthlyBudgetCop: 0, monthSpendCop };
 
   return agentPolicyFromConfig({
     agentId,

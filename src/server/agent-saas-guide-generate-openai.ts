@@ -2,15 +2,7 @@ import { rememberSaasGuide, type SaasGuide } from "@/server/agent-saas-guide-typ
 import { scoreLabel } from "@/server/agent-saas-guide-progress";
 import { parseOpenAISaasGuide } from "@/server/agent-saas-guide-template";
 import type { OnboardingProgress } from "@/server/agent-saas-guide-types";
-
-const SAAS_GUIDE_SYSTEM = [
-  "Eres AG-10 Asistente SaaS de COMPRUKI (panel dueño, Colombia).",
-  "Devuelve SOLO JSON: {steps:string[], nextFocus:string, supportNote:string}.",
-  "steps: 3 a 6 pasos concretos según el progreso. nextFocus: una sola prioridad (≤200).",
-  "supportNote: texto corto para pegar en un correo de soporte (≤400). No abras ticket solo.",
-  "Usa solo las cifras del usuario. Español colombiano. No menciones Dropi ni OpenAI por nombre.",
-  "Deja claro que generar la guía no cobra ni cambia pedidos.",
-].join(" ");
+import { SAAS_GUIDE_SYSTEM } from "@/server/agent-saas-guide-generate-openai-system";
 
 export async function tryOpenAISaasGuide(
   progress: OnboardingProgress,

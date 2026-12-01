@@ -8,10 +8,10 @@ import {
   filterProfitabilityVisible,
   profitabilityGuidesFromProducts,
 } from "@/components/panel/use-profitability-screen-data-visible";
+import { useProfitabilityPeriodShift } from "@/components/panel/use-profitability-screen-data-shift";
 import {
   ordersInSpan,
   pendingSizeHolds,
-  periodCostShiftNote,
   resultsByProduct,
   widerPeriodWithResults,
   type CloseBasis,
@@ -38,10 +38,7 @@ export function useProfitabilityScreenData({
   );
   const holds = useMemo(() => pendingSizeHolds(orders, guides), [orders, guides]);
   const spanOrders = useMemo(() => ordersInSpan(orders, storePeriod, today, basis), [orders, storePeriod, today, basis]);
-  const periodShift = useMemo(() => {
-    const seen = new Set(spanOrders.map((order) => order.number));
-    return periodCostShiftNote(spanOrders, costGuides, "este período", orders.filter((order) => !seen.has(order.number)));
-  }, [costGuides, orders, spanOrders]);
+  const periodShift = useProfitabilityPeriodShift(spanOrders, orders, costGuides);
   const results = useMemo(() => resultsByProduct(spanOrders, guides), [spanOrders, guides]);
   const wider = results.length === 0 ? widerPeriodWithResults(orders, storePeriod, guides, today, basis) : null;
   const visible = filterProfitabilityVisible(results, query, spanOrders, orders, priceGuides, costGuides);

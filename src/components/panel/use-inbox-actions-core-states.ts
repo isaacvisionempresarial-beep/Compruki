@@ -2,14 +2,11 @@
 
 import { useActionState } from "react";
 import { inboxEmptyState as empty } from "@/lib/inbox-shared";
+import { useInboxActionsCoreStatesMore } from "@/components/panel/use-inbox-actions-core-states-more";
 import {
   assignInboxConversationAction,
-  createFollowupFromInboxAction,
-  markAllInboxReadAction,
-  openInboxByPhoneAction,
   selectInboxConversationAction,
   sendInboxMessageAction,
-  takeOverInboxBotAction,
   updateInboxStageAction,
 } from "@/server/whatsapp-inbox-actions";
 
@@ -18,10 +15,7 @@ export function useInboxActionsCoreStates() {
   const [sendState, sendAction, sending] = useActionState(sendInboxMessageAction, empty);
   const [stageState, stageAction, staging] = useActionState(updateInboxStageAction, empty);
   const [assignState, assignAction, assigning] = useActionState(assignInboxConversationAction, empty);
-  const [takeOverState, takeOverAction, takingOver] = useActionState(takeOverInboxBotAction, empty);
-  const [followState, followAction, following] = useActionState(createFollowupFromInboxAction, empty);
-  const [openState, openAction, opening] = useActionState(openInboxByPhoneAction, empty);
-  const [readState, readAction, markingRead] = useActionState(markAllInboxReadAction, empty);
+  const more = useInboxActionsCoreStatesMore();
   return {
     selectState,
     selectAction,
@@ -34,17 +28,6 @@ export function useInboxActionsCoreStates() {
     assignState,
     assignAction,
     assigning,
-    takeOverState,
-    takeOverAction,
-    takingOver,
-    followState,
-    followAction,
-    following,
-    openState,
-    openAction,
-    opening,
-    readState,
-    readAction,
-    markingRead,
+    ...more,
   };
 }

@@ -34,14 +34,9 @@ export function PhotoCarouselFrame(p: PhotoCarouselFrameProps) {
       {p.corner}
       {multiple ? (
         <PhotoCarouselControls
-          slides={p.slides}
-          current={p.current}
-          count={p.count}
-          dense={p.dense}
-          compact={p.compact}
-          moveTitle={p.moveTitle}
-          onGo={p.onGo}
-          onSelect={p.onSelect}
+          slides={p.slides} current={p.current} count={p.count}
+          dense={p.dense} compact={p.compact} moveTitle={p.moveTitle}
+          onGo={p.onGo} onSelect={p.onSelect}
         />
       ) : null}
     </div>

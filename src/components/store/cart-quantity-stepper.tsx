@@ -2,14 +2,7 @@
 
 import { CartQuantityStepperInput } from "@/components/store/cart-quantity-stepper-input";
 
-export function CartQuantityStepper({
-  title,
-  variantLabel,
-  quantity,
-  draft,
-  onDraftChange,
-  onQuantity,
-}: {
+export function CartQuantityStepper({ title, variantLabel, quantity, draft, onDraftChange, onQuantity }: {
   title: string;
   variantLabel: string;
   quantity: number;

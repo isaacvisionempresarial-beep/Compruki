@@ -1,3 +1,4 @@
+import { SettingsOpsPendingCron } from "@/components/panel/settings-ops-pending-cron";
 import type { HealthChecks } from "@/server/health";
 
 export function SettingsOpsPendingItems({ checks }: { checks: HealthChecks }) {
@@ -16,18 +17,7 @@ export function SettingsOpsPendingItems({ checks }: { checks: HealthChecks }) {
           <span className="font-semibold text-ink">026_tenant_quick_replies.sql</span>.
         </li>
       ) : null}
-      {!checks.cronSecret ? (
-        <li>
-          Railway → variable <span className="font-semibold text-ink">CRON_SECRET</span> + Cron Job a{" "}
-          <span className="font-semibold text-ink">/api/cron/whatsapp-bot</span> cada 10–15 min.
-        </li>
-      ) : (
-        <li>
-          Si ya hay secreto: crea el Cron Job en Railway a{" "}
-          <span className="font-semibold text-ink">/api/cron/whatsapp-bot</span> (Bearer) o usa el botón manual en
-          WhatsApp.
-        </li>
-      )}
+      <SettingsOpsPendingCron cronSecret={checks.cronSecret} />
       {!checks.pushSubscriptions ? (
         <li>
           Supabase SQL Editor → ejecuta{" "}

@@ -1,31 +1,16 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import {
-  type ContentChannel,
-  type ContentDraftSource,
-} from "@/server/agent-content-types";
+import type {
+  ContentDraftInsertResult,
+  ContentDraftInsertRow,
+} from "@/server/agent-content-store-save-insert-types";
 import { contentDraftSaveError } from "@/server/agent-content-store-save-insert-error";
 
 export { contentDraftSaveError } from "@/server/agent-content-store-save-insert-error";
 
 export async function insertContentDraftRow(
   supabase: ReturnType<typeof createAdminSupabase>,
-  row: {
-    tenant_id: string;
-    product_sku: string;
-    channel: ContentChannel;
-    title: string;
-    body: string;
-    cta: string;
-    source: ContentDraftSource;
-    review_status: string;
-    created_by: string | null;
-    author_name?: string;
-  },
-): Promise<{
-  data: Record<string, unknown> | null;
-  error: string | null;
-  storedAuthor: string | null;
-}> {
+  row: ContentDraftInsertRow,
+): Promise<ContentDraftInsertResult> {
   const authorName = row.author_name?.trim().slice(0, 120) || null;
   const baseRow = { ...row, ...(authorName ? { author_name: authorName } : {}) };
   let storedAuthor = authorName;

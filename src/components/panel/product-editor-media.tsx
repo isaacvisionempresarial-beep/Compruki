@@ -14,34 +14,12 @@ export function ProductEditorMediaSection({
   product: CatalogProduct | null;
   media: ProductEditorMediaBindings;
 }) {
+  const savedVideo = Boolean(media.savedVideo);
   return (
     <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
-      <ProductEditorMediaUpload
-        imagePickerRef={media.imagePickerRef}
-        imagesRef={media.imagesRef}
-        videoPickerRef={media.videoPickerRef}
-        videoRef={media.videoRef}
-        savedVideo={Boolean(media.savedVideo)}
-        videoPreview={media.videoPreview}
-        onPickImages={media.onPickImages}
-        onPickVideo={media.onPickVideo}
-      />
-      <ProductEditorMediaGallery
-        product={product}
-        savedImages={media.savedImages}
-        pendingPreviews={media.pendingPreviews}
-        shownPhoto={media.shownPhoto}
-        setPhotoIndex={media.setPhotoIndex}
-        removed={media.removed}
-        setRemoved={media.setRemoved}
-      />
-      <ProductEditorMediaVideo
-        productSku={product?.sku}
-        videoPreview={media.videoPreview}
-        savedVideo={Boolean(media.savedVideo)}
-        clearVideo={media.clearVideo}
-        setClearVideo={media.setClearVideo}
-      />
+      <ProductEditorMediaUpload {...media} savedVideo={savedVideo} />
+      <ProductEditorMediaGallery {...media} product={product} />
+      <ProductEditorMediaVideo {...media} productSku={product?.sku} savedVideo={savedVideo} />
       <ProductEditorMediaNotes imageNote={media.imageNote} imageError={media.imageError} />
     </div>
   );

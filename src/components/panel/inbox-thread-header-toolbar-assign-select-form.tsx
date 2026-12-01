@@ -1,6 +1,6 @@
 "use client";
 
-import { confirmInboxAssignChange } from "@/components/panel/inbox-thread-header-toolbar-assign-confirm";
+import { changeSubmitHandler } from "@/components/panel/inbox-thread-header-toolbar-assign-select-submit";
 import { InboxThreadHeaderToolbarAssignOptions } from "@/components/panel/inbox-thread-header-toolbar-assign-options";
 import type { InboxThreadHeaderToolbarAssignSelectProps } from "@/components/panel/inbox-thread-header-toolbar-assign-select-props";
 
@@ -20,20 +20,7 @@ export function InboxThreadHeaderToolbarAssignSelectForm({
     <form
       action={assignAction}
       className="flex shrink-0 items-center gap-1"
-      onSubmit={(event) => {
-        const next = String(new FormData(event.currentTarget).get("assignedTo") || "");
-        if (!active.assignedTo || active.assignedTo === next) return;
-        if (
-          !confirmInboxAssignChange({
-            mode: "change",
-            previousAssigneeId: active.assignedTo,
-            assigneeName,
-            activeFollowup,
-          })
-        ) {
-          event.preventDefault();
-        }
-      }}
+      onSubmit={changeSubmitHandler({ assigneeName, activeFollowup }, active.assignedTo)}
     >
       <input type="hidden" name="conversationId" value={active.id} />
       <InboxThreadHeaderToolbarAssignOptions

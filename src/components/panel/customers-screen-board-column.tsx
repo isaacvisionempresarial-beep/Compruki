@@ -8,14 +8,7 @@ type Props = Pick<
 > & { stage: FollowupStageDef };
 
 export function CustomersScreenBoardColumn({
-  stage,
-  byStage,
-  pipelineReady,
-  crmProReady,
-  assignees,
-  assigneeLabel,
-  canOpenInbox,
-  boardFilter,
+  stage, byStage, pipelineReady, crmProReady, assignees, assigneeLabel, canOpenInbox, boardFilter,
 }: Props) {
   return (
     <div className="elevate-1 flex w-[200px] shrink-0 flex-col rounded-[10px] border border-line bg-card">

@@ -7,10 +7,7 @@ import type { SaveDraftState } from "@/server/content-actions-types";
 
 type Access = { user: { id: string }; actorName: string };
 
-export async function runSaveContentDraftAction(
-  access: Access,
-  formData: FormData,
-): Promise<SaveDraftState> {
+export async function runSaveContentDraftAction(access: Access, formData: FormData): Promise<SaveDraftState> {
   const channel = String(formData.get("channel") ?? "") as ContentChannel;
   const sku = String(formData.get("sku") ?? "");
   const sourceRaw = String(formData.get("source") ?? "").trim();

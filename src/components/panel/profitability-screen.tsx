@@ -1,12 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { type Period } from "@/lib/demo-data";
-import { type CloseBasis } from "@/lib/store-order";
-import { ProfitabilityAnalystPanel } from "@/components/panel/profitability-analyst-panel";
+import { ProfitabilityScreenAnalyst } from "@/components/panel/profitability-screen-analyst";
 import { ProfitabilityScreenHeader } from "@/components/panel/profitability-screen-header";
 import type { ProfitabilityScreenProps } from "@/components/panel/profitability-screen-props";
 import { ProfitabilityScreenResults } from "@/components/panel/profitability-screen-results";
+import { useProfitabilityScreenControls } from "@/components/panel/use-profitability-screen-controls";
 import { useProfitabilityScreenData } from "@/components/panel/use-profitability-screen-data";
 
 export function ProfitabilityScreen({
@@ -19,22 +17,19 @@ export function ProfitabilityScreen({
   analystError = null,
   analystOrders = null,
 }: ProfitabilityScreenProps) {
-  const [storePeriod, setStorePeriod] = useState<Period>("7d");
-  const [basis, setBasis] = useState<CloseBasis>("creados");
+  const { storePeriod, setStorePeriod, basis, setBasis } = useProfitabilityScreenControls();
   const data = useProfitabilityScreenData({ products, orders, today, storePeriod, basis });
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
       <ProfitabilityScreenHeader canManageOrderMoney={canManageOrderMoney} />
-      {analystOrders ? (
-        <ProfitabilityAnalystPanel
-          products={products.map((product) => ({ sku: product.sku, title: product.title }))}
-          reading={analystReading}
-          marginSku={analystMarginSku}
-          agentError={analystError}
-          ordersSummary={analystOrders}
-        />
-      ) : null}
+      <ProfitabilityScreenAnalyst
+        products={products}
+        analystReading={analystReading}
+        analystMarginSku={analystMarginSku}
+        analystError={analystError}
+        analystOrders={analystOrders}
+      />
       <ProfitabilityScreenResults
         storePeriod={storePeriod}
         basis={basis}

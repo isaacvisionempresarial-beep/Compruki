@@ -1,12 +1,6 @@
 import type { PublicProduct } from "@/server/catalog-store";
 
-export function ProductBuyBoxFormTools({
-  product,
-  canBuy,
-  needsSizeChoice,
-  onGoCheckout,
-  onAddToCart,
-}: {
+export function ProductBuyBoxFormTools({ product, canBuy, needsSizeChoice, onGoCheckout, onAddToCart }: {
   product: PublicProduct;
   canBuy: boolean;
   needsSizeChoice: boolean;

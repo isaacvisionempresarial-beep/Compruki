@@ -1,3 +1,4 @@
+import type { InboxThreadActiveComposerCrmKeys } from "@/components/panel/inbox-thread-active-composer-props-keys";
 import type { InboxThreadActiveProps } from "@/components/panel/inbox-thread-props";
 
 export type InboxThreadActiveComposerProps = Pick<
@@ -30,19 +31,5 @@ export type InboxThreadActiveComposerProps = Pick<
   | "templateVarValues"
   | "setTemplateVarValues"
   | "templateValuesJoined"
-  | "activeFollowup"
-  | "following"
-  | "createCrmHoy"
-  | "createCrmTomorrow"
-  | "resolvingFollow"
-  | "resolveFollowAction"
-  | "advanceActiveCrmStage"
-  | "snoozeActiveCrm"
-  | "markActiveCrmHigh"
-  | "movingCrmStage"
-  | "savingCrmMeta"
-  | "navIsCrm"
-  | "filter"
-  | "nextReply"
-  | "openNextReply"
+  | InboxThreadActiveComposerCrmKeys
 >;

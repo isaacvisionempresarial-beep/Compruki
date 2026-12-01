@@ -10,18 +10,8 @@ import type { AgentsScreenProps } from "@/components/panel/agents-screen-types";
 import { usePanelSectionHash } from "@/lib/use-panel-section-hash";
 
 export function AgentsScreen({
-  view,
-  analyst,
-  analystReading = null,
-  marginSku = "",
-  explorer,
-  creator,
-  campaign,
-  saasGuide = null,
-  central,
-  policyError = null,
-  canApproveCatalog = false,
-  roleLabel = "Operador",
+  view, analyst, analystReading = null, marginSku = "", explorer, creator, campaign,
+  saasGuide = null, central, policyError = null, canApproveCatalog = false, roleLabel = "Operador",
 }: AgentsScreenProps) {
   usePanelSectionHash(["pendientes-humanos", "publicidad", "saas", "corridas"]);
 

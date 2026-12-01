@@ -40,13 +40,5 @@ export async function updateFollowupMetaAction(formData: FormData) {
   if (result.error) {
     redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
   }
-  redirect(
-    clientesRedirect(
-      {
-        movido: "1",
-        ...(result.syncWarning ? { aviso: "sync" } : {}),
-      },
-      formData,
-    ),
-  );
+  redirect(clientesRedirect({ movido: "1", ...(result.syncWarning ? { aviso: "sync" } : {}) }, formData));
 }

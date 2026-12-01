@@ -2,15 +2,9 @@
 
 import { customerDeliveryPreviewText, validateDelivery, type CustomerOrder } from "@/lib/store-order";
 
-export function useConfirmationDeliveryDraft(order: CustomerOrder, fields: {
-  customerName: string;
-  phone: string;
-  documentId: string;
-  department: string;
-  city: string;
-  address: string;
-  reference: string;
-}) {
+type DeliveryFieldKey = "customerName" | "phone" | "documentId" | "department" | "city" | "address" | "reference";
+
+export function useConfirmationDeliveryDraft(order: CustomerOrder, fields: Record<DeliveryFieldKey, string>) {
   const checked = validateDelivery({
     customerName: fields.customerName,
     phone: fields.phone,

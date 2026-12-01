@@ -2,13 +2,7 @@
 
 import type { FormEvent } from "react";
 
-export function ProductQuestionAskForm({
-  question,
-  setQuestion,
-  setReply,
-  canAsk,
-  onAsk,
-}: {
+export function ProductQuestionAskForm({ question, setQuestion, setReply, canAsk, onAsk }: {
   question: string;
   setQuestion: (value: string) => void;
   setReply: (value: string | null) => void;

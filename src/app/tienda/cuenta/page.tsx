@@ -18,11 +18,8 @@ function bootErrorMessage(code: string | undefined) {
   return null;
 }
 
-export default async function CustomerAccountPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ next?: string; error?: string; modo?: string }>;
-}) {
+export default async function CustomerAccountPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; modo?: string }> }) {
+
   const params = await searchParams;
   const nextPath =
     params.next?.startsWith("/") && !params.next.startsWith("//") && !params.next.startsWith("/panel")

@@ -4,16 +4,8 @@ import { LoginNewPasswordPanelCurrent } from "@/components/auth/login-new-passwo
 import { LoginNewPasswordPanelNext } from "@/components/auth/login-new-password-panel-next";
 
 export function LoginNewPasswordPanelFields({
-  email,
-  setEmail,
-  currentPassword,
-  setCurrentPassword,
-  password,
-  setPassword,
-  confirm,
-  setConfirm,
-  visible,
-  setVisible,
+  email, setEmail, currentPassword, setCurrentPassword, password, setPassword, confirm, setConfirm,
+  visible, setVisible,
 }: {
   email: string;
   setEmail: (value: string) => void;

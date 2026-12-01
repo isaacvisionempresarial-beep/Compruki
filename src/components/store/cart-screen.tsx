@@ -8,10 +8,7 @@ import { CartLayoutHeaders, CartSummarySection } from "@/components/store/cart-s
 import { CartLoadingState } from "@/components/store/cart-screen-states";
 import { cartScreenDerived } from "@/components/store/cart-screen-derived";
 
-export function CartScreen({
-  products,
-  buyerName = null,
-}: {
+export function CartScreen({ products, buyerName = null }: {
   products: PublicProduct[];
   buyerName?: string | null;
 }) {
@@ -34,18 +31,14 @@ export function CartScreen({
             rowCount={rows.length}
             payableCount={payable.length}
             total={total}
-            canContinue={canContinue}
-            blockedHint={blockedHint}
-            buyerName={buyerName}
+            canContinue={canContinue} blockedHint={blockedHint} buyerName={buyerName}
           />
 
           <section aria-label="Productos en este carrito" className="min-w-0">
             <CartItemsSection
               rows={rows}
               onRemove={(sku, variant) => cart.remove(sku, variant)}
-              onSetVariant={(sku, fromVariant, toVariant, sizeKind) =>
-                cart.setVariant(sku, fromVariant, toVariant, sizeKind)
-              }
+              onSetVariant={(sku, from, to, sizeKind) => cart.setVariant(sku, from, to, sizeKind)}
               onSetQuantity={(sku, variant, amount) => cart.setQuantity(sku, variant, amount)}
             />
           </section>

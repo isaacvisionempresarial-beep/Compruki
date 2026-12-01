@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import {
-  clientesBoardBadges,
-  clientesBoardFilter,
-  clientesFlash,
-  type ClientesSearchParams,
-} from "@/components/panel/clientes-page-params";
+import { clientesBoardBadges, clientesBoardFilter, clientesFlash, type ClientesSearchParams } from "@/components/panel/clientes-page-params";
+
 import { CustomersScreen } from "@/components/panel/customers-screen";
 import { getFollowupPriorityPreview } from "@/server/agent-followup-priority";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";

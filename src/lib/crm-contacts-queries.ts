@@ -1,7 +1,7 @@
-import { STATUS_LABEL } from "@/lib/demo-data";
 import type { StoreOrder } from "@/lib/store-order";
 import type { CrmContact } from "@/lib/crm-contacts-types";
 import { normalizeCrmPhone } from "@/lib/crm-contacts-phone";
+import { contactFromOrder, mergeOrderIntoContact } from "@/lib/crm-contacts-queries-merge";
 
 /**
  * Contactos derivados de pedidos (seguimiento del pedido, no difusión).
@@ -18,29 +18,8 @@ export function buildCrmContacts(
     const phone = normalizeCrmPhone(order.phone);
     if (phone.length < 7) continue;
     const existing = byPhone.get(phone);
-    if (!existing) {
-      byPhone.set(phone, {
-        phone,
-        customerName: order.customerName.trim() || "Sin nombre",
-        city: order.city.trim(),
-        orderCount: 1,
-        latestOrderNumber: order.number,
-        latestStatus: order.status,
-        latestStatusLabel: STATUS_LABEL[order.status] ?? order.status,
-        latestAt: order.createdAt,
-        openFollowups: openByPhone[phone] ?? 0,
-      });
-      continue;
-    }
-    existing.orderCount += 1;
-    if (order.createdAt > existing.latestAt) {
-      existing.latestAt = order.createdAt;
-      existing.latestOrderNumber = order.number;
-      existing.latestStatus = order.status;
-      existing.latestStatusLabel = STATUS_LABEL[order.status] ?? order.status;
-      existing.customerName = order.customerName.trim() || existing.customerName;
-      existing.city = order.city.trim() || existing.city;
-    }
+    if (!existing) byPhone.set(phone, contactFromOrder(order, phone, openByPhone[phone] ?? 0));
+    else mergeOrderIntoContact(existing, order);
   }
 
   return [...byPhone.values()].sort((a, b) => {

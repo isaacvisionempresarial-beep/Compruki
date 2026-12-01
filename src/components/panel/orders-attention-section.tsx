@@ -1,7 +1,6 @@
 import { AttentionSheet } from "@/components/panel/attention-sheet";
-import { OrdersAttentionQueueSection } from "@/components/panel/orders-attention-queue";
-import { OrdersAttentionSectionEmpty } from "@/components/panel/orders-attention-section-empty";
 import { OrdersAttentionSectionIntro } from "@/components/panel/orders-attention-section-intro";
+import { OrdersAttentionSectionQueues } from "@/components/panel/orders-attention-section-queues";
 import { workQueues } from "@/components/panel/orders-screen-shared";
 import type { OrdersAttentionSectionProps } from "@/components/panel/orders-attention-section-props";
 
@@ -21,21 +20,12 @@ export function OrdersAttentionSection({
         Por atender
       </h2>
       <OrdersAttentionSectionIntro canManageOrderMoney={canManageOrderMoney} />
-      {work.length === 0 ? (
-        <OrdersAttentionSectionEmpty />
-      ) : (
-        <div className="mt-2">
-          {work.map((queue) => (
-            <OrdersAttentionQueueSection
-              key={queue.id}
-              queue={queue}
-              costGuides={costGuides}
-              canManageOrderMoney={canManageOrderMoney}
-              priceGuides={priceGuides}
-            />
-          ))}
-        </div>
-      )}
+      <OrdersAttentionSectionQueues
+        work={work}
+        priceGuides={priceGuides}
+        costGuides={costGuides}
+        canManageOrderMoney={canManageOrderMoney}
+      />
       <AttentionSheet
         orders={orders}
         guides={sizeGuides}

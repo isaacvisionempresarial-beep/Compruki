@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { generateCustomerMessageDraft } from "@/server/agent-customer-draft";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
+import { recordAgentPolicyDenied } from "@/server/order-agent-actions-denied";
 import {
   orderSectionHref,
   redirectMissingOrder,
@@ -20,13 +21,7 @@ export async function runCustomerDraftAction(formData: FormData) {
 
   const policy = await evaluateAgentPolicy("AG-07");
   if (!policy.ok) {
-    await recordAgentRun({
-      agentId: "AG-07",
-      status: "cancelled",
-      summary: policy.reason,
-      createdBy: access.user.id,
-      actorName: access.actorName,
-    });
+    await recordAgentPolicyDenied("AG-07", access, policy.reason);
     redirect(
       orderSectionHref(number, "pedido-mensaje", {
         agente: "AG-07",

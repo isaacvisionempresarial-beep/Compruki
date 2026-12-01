@@ -7,14 +7,7 @@ import { CartItemRowFooter } from "@/components/store/cart-item-row-footer";
 import { CartItemRowInfo } from "@/components/store/cart-item-row-info";
 
 export function CartItemRowBodyDetails({
-  line,
-  product,
-  payableLine,
-  unit,
-  lineTotal,
-  onRemove,
-  onSetVariant,
-  onSetQuantity,
+  line, product, payableLine, unit, lineTotal, onRemove, onSetVariant, onSetQuantity,
 }: {
   line: CartLine;
   product: PublicProduct | null;

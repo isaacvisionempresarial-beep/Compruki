@@ -6,24 +6,13 @@ import type { UseInboxScreenActiveThreadFeedbackHotkeysInput } from "@/component
 
 export type { UseInboxScreenActiveThreadFeedbackHotkeysInput } from "@/components/panel/use-inbox-screen-active-thread-feedback-hotkeys-types";
 
-export function useInboxScreenActiveThreadFeedbackHotkeys(
-  input: UseInboxScreenActiveThreadFeedbackHotkeysInput,
-) {
+export function useInboxScreenActiveThreadFeedbackHotkeys(input: UseInboxScreenActiveThreadFeedbackHotkeysInput) {
   const { feedbackError, feedbackOk, feedbackOkIsWarn } = inboxFeedback({
-    bootError: input.bootError,
-    sendState: input.sendState,
-    draftState: input.draftState,
-    resolveFollowState: input.resolveFollowState,
-    crmStageState: input.crmStageState,
-    crmMetaState: input.crmMetaState,
-    crmNoteState: input.crmNoteState,
-    openState: input.openState,
-    stageState: input.stageState,
-    assignState: input.assignState,
-    takeOverState: input.takeOverState,
-    renameState: input.renameState,
-    followState: input.followState,
-    readState: input.readState,
+    bootError: input.bootError, sendState: input.sendState, draftState: input.draftState,
+    resolveFollowState: input.resolveFollowState, crmStageState: input.crmStageState,
+    crmMetaState: input.crmMetaState, crmNoteState: input.crmNoteState, openState: input.openState,
+    stageState: input.stageState, assignState: input.assignState, takeOverState: input.takeOverState,
+    renameState: input.renameState, followState: input.followState, readState: input.readState,
     selectState: input.selectState,
   });
 

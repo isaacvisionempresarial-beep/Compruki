@@ -2,13 +2,7 @@ import { formatCop } from "@/lib/format";
 import type { PlaceOrderState } from "@/server/store-actions";
 import { CheckoutPaymentConfirmTools } from "@/components/store/checkout-payment-confirm-tools";
 
-export function CheckoutPaymentConfirm({
-  state,
-  handoff,
-  total,
-  pending,
-  canConfirm,
-}: {
+export function CheckoutPaymentConfirm({ state, handoff, total, pending, canConfirm }: {
   state: PlaceOrderState;
   handoff: string | null;
   total: number;

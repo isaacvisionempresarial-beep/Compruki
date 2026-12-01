@@ -20,19 +20,7 @@ export async function runInboxPressureConversationQueryResult(input: {
   first: { data: unknown; error: { message: string } | null };
 }): Promise<InboxConversation[]> {
   const { base, filter, actorUserId, windowClosedAt, urgentBefore, ascending, capped, first } = input;
-  if (first.error && BOT_COL_ERROR.test(first.error.message)) {
-    return runPressureQueryWithBotFallback({
-      base,
-      filter,
-      actorUserId,
-      windowClosedAt,
-      urgentBefore,
-      ascending,
-      capped,
-      first,
-    });
-  }
-  if (first.error) {
+  if (first.error && !BOT_COL_ERROR.test(first.error.message)) {
     if (pressureQueryHardError(first.error.message)) return [];
     throw new Error(first.error.message);
   }
@@ -44,6 +32,6 @@ export async function runInboxPressureConversationQueryResult(input: {
     urgentBefore,
     ascending,
     capped,
-    first: { data: first.data, error: null },
+    first,
   });
 }

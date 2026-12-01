@@ -8,10 +8,7 @@ import { useInboxScreenSessionUiStateQueryEffects } from "@/components/panel/use
 
 export type { UseInboxScreenSessionUiStateInput } from "@/components/panel/use-inbox-screen-session-ui-state-props";
 
-export function useInboxScreenSessionUiState({
-  initialActiveId,
-  initialFilter = "all",
-}: UseInboxScreenSessionUiStateInput) {
+export function useInboxScreenSessionUiState({ initialActiveId, initialFilter = "all" }: UseInboxScreenSessionUiStateInput) {
   const [filter, setFilter] = useState<FilterId>(initialFilter);
   const [stageFilter, setStageFilter] = useState<StageFilter>("all");
   const panelQuery = usePanelQuery();
@@ -27,25 +24,9 @@ export function useInboxScreenSessionUiState({
   const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
 
   return {
-    filter,
-    setFilter,
-    stageFilter,
-    setStageFilter,
-    panelQuery,
-    query,
-    setQuery,
-    phoneCopied,
-    setPhoneCopied,
-    copiedMsgId,
-    setCopiedMsgId,
-    mobilePane,
-    setMobilePane,
-    queueNotice,
-    setQueueNotice,
-    brokenMediaIds,
-    setBrokenMediaIds,
-    activeStampRef,
-    prevActiveForStampRef,
-    openFromNoticeRef,
+    filter, setFilter, stageFilter, setStageFilter, panelQuery, query, setQuery,
+    phoneCopied, setPhoneCopied, copiedMsgId, setCopiedMsgId, mobilePane, setMobilePane,
+    queueNotice, setQueueNotice, brokenMediaIds, setBrokenMediaIds,
+    activeStampRef, prevActiveForStampRef, openFromNoticeRef,
   };
 }

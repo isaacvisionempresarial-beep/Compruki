@@ -16,12 +16,9 @@ export function StoreHomeCatalogCardMedia({ product }: { product: PublicProduct 
           src: `/tienda/imagen/${product.sku}?m=${image.id}`,
           alt: imageIndex === 0 ? product.title : "",
         }))}
-        label={`Fotos de ${product.title}`}
-        frameClassName="h-36 w-full bg-subtle sm:h-40"
-        roundedClassName="rounded-none"
-        compact
-        openLabel={`Ver ${product.title}`}
-        openTitle="Abrirla no cambia el precio publicado ni crea un pedido."
+        label={`Fotos de ${product.title}`} frameClassName="h-36 w-full bg-subtle sm:h-40"
+        roundedClassName="rounded-none" compact
+        openLabel={`Ver ${product.title}`} openTitle="Abrirla no cambia el precio publicado ni crea un pedido."
         onOpen={() => router.push(`/tienda/producto/${product.sku}`)}
       />
     );
@@ -30,9 +27,7 @@ export function StoreHomeCatalogCardMedia({ product }: { product: PublicProduct 
   if (product.hasImage) {
     return (
       <CatalogPhoto
-        sku={product.sku}
-        alt={product.title}
-        frameClassName="h-36 bg-subtle sm:h-40"
+        sku={product.sku} alt={product.title} frameClassName="h-36 bg-subtle sm:h-40"
         imgClassName="h-36 w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:h-40"
         note=""
       />

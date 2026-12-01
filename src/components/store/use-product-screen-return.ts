@@ -21,19 +21,10 @@ export function packProductScreenReturn(input: {
   actions: Actions;
   setVariant: Dispatch<SetStateAction<string>>;
 }) {
-  const { derived, actions, setVariant } = input;
+  const { derived, actions, setVariant, ...rest } = input;
   return {
-    quantity: input.quantity,
-    setQuantity: input.setQuantity,
-    variant: input.variant,
-    variantError: input.variantError,
-    added: input.added,
-    lightboxOpen: input.lightboxOpen,
-    setLightboxOpen: input.setLightboxOpen,
-    photo: input.photo,
-    setPhoto: input.setPhoto,
+    ...rest,
     slides: derived.slides,
-    dialogRef: input.dialogRef,
     descriptionParagraphs: derived.descriptionParagraphs,
     descriptionIsLong: derived.descriptionIsLong,
     pieces: derived.pieces,
@@ -42,7 +33,6 @@ export function packProductScreenReturn(input: {
     canBuy: derived.canBuy,
     nextQuantity: derived.nextQuantity,
     capped: derived.capped,
-    already: input.already,
     addToCart: actions.addToCart,
     goCheckout: actions.goCheckout,
     selectVariant: (name: string) => actions.selectVariant(name, setVariant),

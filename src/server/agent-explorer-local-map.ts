@@ -35,17 +35,13 @@ export function filterExplorerProducts(products: ExplorerProduct[], query = "", 
 
 export function buildLocalExplorerBullets(results: ExplorerProduct[], query: string, category: string): string[] {
   const filters = [query ? `«${query}»` : null, category ? `categoría ${category}` : null].filter(Boolean).join(", ");
-  const bullets = [
-    filters
-      ? `Shortlist local con ${results.length} producto${results.length === 1 ? "" : "s"} · ${filters}. No es Dropi en vivo.`
-      : `Shortlist local con ${results.length} producto${results.length === 1 ? "" : "s"} del catálogo. No es Dropi en vivo.`,
+  const count = `${results.length} producto${results.length === 1 ? "" : "s"}`;
+  const head = filters ? `Shortlist local con ${count} · ${filters}.` : `Shortlist local con ${count} del catálogo.`;
+  const top = results[0];
+  return [
+    `${head} No es Dropi en vivo.`,
+    top
+      ? `Primero: ${top.sku} · ${top.title} · margen estimado ${formatCop(top.margin)}. No es dinero cobrado.`
+      : "Sin coincidencias en el catálogo local. Buscar no cambia el catálogo.",
   ];
-  if (results[0]) {
-    bullets.push(
-      `Primero: ${results[0].sku} · ${results[0].title} · margen estimado ${formatCop(results[0].margin)}. No es dinero cobrado.`,
-    );
-  } else {
-    bullets.push("Sin coincidencias en el catálogo local. Buscar no cambia el catálogo.");
-  }
-  return bullets;
 }

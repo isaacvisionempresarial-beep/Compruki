@@ -1,7 +1,7 @@
 "use client";
 
 import { PanelInboxAlerts } from "@/components/panel/panel-inbox-alerts";
-import { PanelShellFrame } from "@/components/panel/panel-shell-frame";
+import { PanelShellView } from "@/components/panel/panel-shell-view";
 import type { PanelShellProps } from "@/components/panel/panel-shell-types";
 import { usePanelShellState } from "@/components/panel/panel-shell-state";
 import { PanelQueryProvider, usePanelQuery } from "@/components/panel/use-panel-query";
@@ -33,21 +33,15 @@ export function PanelShell({
   return (
     <PanelQueryProvider value={shell.query}>
       <PanelInboxAlerts enabled={canOpenInbox} />
-      <PanelShellFrame
+      <PanelShellView
+        shell={shell}
         storeName={storeName}
-        groups={shell.groups}
-        open={shell.open}
-        menuRef={shell.menuRef}
-        menuButtonRef={shell.menuButtonRef}
-        query={shell.query}
-        setQuery={shell.setQuery}
-        setOpen={shell.setOpen}
-        initials={initials}
         actorName={actorName}
         roleLabel={roleLabel}
+        initials={initials}
       >
         {children}
-      </PanelShellFrame>
+      </PanelShellView>
     </PanelQueryProvider>
   );
 }

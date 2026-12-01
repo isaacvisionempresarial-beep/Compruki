@@ -14,13 +14,7 @@ function reasonActionStatus(intent: string): StoreOrder["status"] | null {
   return null;
 }
 
-export function ReasonAction({
-  order,
-  item,
-  action,
-  pending,
-  error,
-}: {
+export function ReasonAction({ order, item, action, pending, error }: {
   order: StoreOrder;
   item: { id: string; label: string; tone: keyof typeof buttonTone };
   action: (payload: FormData) => void;
@@ -41,11 +35,7 @@ export function ReasonAction({
         status={nextStatus ?? undefined}
         lead="Si aplicas, el mensaje para el cliente queda así. El total guardado no cambia."
       />
-      {error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {error}
-        </p>
-      ) : null}
+      {error ? <p role="alert" className="text-sm font-semibold text-danger">{error}</p> : null}
       <ReasonActionTools label={item.label} tone={item.tone} pending={pending} canApply={canApply} />
     </form>
   );

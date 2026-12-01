@@ -1,18 +1,14 @@
 "use client";
 
 import { cx } from "@/lib/cx";
+import { templateStatusClassName } from "@/components/panel/whatsapp-templates-list-row-status";
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 
 export function WhatsAppTemplatesListRow({ item }: { item: WhatsAppTemplateRow }) {
   const status = item.status.toUpperCase();
   const isEs = /^es(_|$)/i.test(item.language || "");
   const isSaludo = /^saludo/i.test(item.name);
-  const statusClassName =
-    status === "APPROVED"
-      ? "text-success"
-      : status === "REJECTED" || status === "DISABLED"
-        ? "text-danger"
-        : "text-warning";
+  const statusClassName = templateStatusClassName(status);
   return (
     <li
       className={cx(

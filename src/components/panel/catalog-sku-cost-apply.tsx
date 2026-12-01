@@ -9,13 +9,7 @@ import type { SkuCostApplyProps } from "@/components/panel/catalog-sku-cost-appl
 
 export const skuCostInitial: SkuCostState = { error: null, saved: 0, scope: null };
 
-export function SkuCostApply({
-  product,
-  lines,
-  amounts,
-  costPreview,
-  canManageCommerce,
-}: SkuCostApplyProps) {
+export function SkuCostApply({ product, lines, amounts, costPreview, canManageCommerce }: SkuCostApplyProps) {
   const [state, action, pending] = useActionState(applySkuCatalogCostAction, skuCostInitial);
   const view = deriveSkuCostApplyView({ product, lines, amounts, state });
   if (!view.showBlock) return null;

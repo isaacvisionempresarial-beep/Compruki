@@ -6,13 +6,7 @@ import type { MouseEvent, ReactNode } from "react";
 
 /** Enlaces del menú del panel: siempre misma pestaña (salvo Ctrl/Cmd+clic). */
 export function PanelMenuLink({
-  href,
-  title,
-  className,
-  children,
-  onCloseMenu,
-  "aria-current": ariaCurrent,
-  "aria-label": ariaLabel,
+  href, title, className, children, onCloseMenu, "aria-current": ariaCurrent, "aria-label": ariaLabel,
 }: {
   href: string;
   title?: string;

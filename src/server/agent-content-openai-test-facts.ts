@@ -5,13 +5,11 @@ export const openaiPreviewTestFacts = {
   price: 129000,
   priceLabel: "$129.000",
   margin: 1,
-  published: true,
-  available: true,
+  published: true, available: true,
   variants: [] as string[],
   sizeKind: null as null,
   description: "Audífonos con estuche.",
-  highlights: "",
-  externalRef: "",
+  highlights: "", externalRef: "",
   brandNotes: ["Marca de trabajo COMPRUKI."],
 };
 

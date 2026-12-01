@@ -27,20 +27,7 @@ export type CentralRouteResult = {
   suggestedLinks: Array<{ label: string; href: string }>;
 };
 
-export type RoutePlan = {
-  wantsExplore: boolean;
-  wantsMargin: boolean;
-  wantsContent: boolean;
-  wantsInbox: boolean;
-  wantsCrm: boolean;
-  wantsOrders: boolean;
-  wantsQuestions: boolean;
-  sku: string;
-  orderNumber: string;
-  focus: string;
-  via: CentralRouteVia;
-  costEstimateCop: number;
-};
+export type { RoutePlan } from "@/server/agent-central-route-plan-type";
 
 export {
   clearCentralRoutePreviewCache,

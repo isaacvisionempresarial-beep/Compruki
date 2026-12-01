@@ -12,21 +12,14 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function InboxPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ c?: string; phone?: string; name?: string; f?: string }>;
-}) {
+export default async function InboxPage({ searchParams }: { searchParams: Promise<{ c?: string; phone?: string; name?: string; f?: string }> }) {
+
   const access = await requirePanelAccess();
   if (!hasPermission(access, "whatsapp_manage")) redirect("/panel/whatsapp");
   const params = await searchParams;
   const initialFilter = resolveInboxPageFilter(params.f);
-  const data = await loadInboxPanelData({
-    activeId: params.c ?? null,
-    phone: params.phone ?? null,
-    contactName: params.name ?? null,
-    filter: initialFilter,
-  });
+  const data = await loadInboxPanelData({ activeId: params.c ?? null, phone: params.phone ?? null, contactName: params.name ?? null, filter: initialFilter });
+
   return (
     <InboxScreen
       tableReady={data.tableReady}

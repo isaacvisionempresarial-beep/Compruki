@@ -8,13 +8,7 @@ export function InboxThreadMediaPlayers({ msg }: { msg: InboxMessage }) {
   return (
     <>
       {msg.messageType === "audio" ? (
-        <audio
-          controls
-          preload="none"
-          className="mb-1 w-full"
-          src={`/panel/inbox/media/${msg.id}`}
-          onClick={(event) => event.stopPropagation()}
-        >
+        <audio controls preload="none" className="mb-1 w-full" src={`/panel/inbox/media/${msg.id}`} onClick={(event) => event.stopPropagation()}>
           Audio
         </audio>
       ) : null}

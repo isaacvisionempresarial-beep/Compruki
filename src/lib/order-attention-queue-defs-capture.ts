@@ -1,11 +1,6 @@
 import { buyerNoteQueueNote, needsBuyerNoteReview } from "@/lib/order-flags";
-import {
-  confirmQueueNote,
-  missingSizeQueueNote,
-  needsSize,
-  readyToConfirm,
-  type SizeGuide,
-} from "@/lib/order-size";
+import { confirmQueueNote, missingSizeQueueNote, needsSize, readyToConfirm, type SizeGuide } from "@/lib/order-size";
+
 import type { AttentionOrder } from "@/lib/order-attention-types";
 import type { AttentionQueueDef } from "@/lib/order-attention-queue-defs-type";
 import { attentionQueueDefsCaptureDept } from "@/lib/order-attention-queue-defs-capture-dept";

@@ -3,10 +3,7 @@
 import { useActionState, useState, type FormEvent } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
 import { answerProductQuestion, productQuestionNeedsHandoff } from "@/lib/product-answers";
-import {
-  sendProductQuestionAction,
-  type SendProductQuestionState,
-} from "@/server/product-question-actions";
+import { sendProductQuestionAction, type SendProductQuestionState } from "@/server/product-question-actions";
 import { ProductQuestionAskForm } from "@/components/store/product-question-ask-form";
 import { ProductQuestionHandoff } from "@/components/store/product-question-handoff";
 import { ProductQuestionPanelIntro } from "@/components/store/product-question-panel-intro";
@@ -36,11 +33,7 @@ export function ProductQuestion({ product }: { product: PublicProduct }) {
         canAsk={canAsk}
         onAsk={ask}
       />
-      {reply ? (
-        <p role="status" className="mt-3 text-xs leading-5 whitespace-pre-line text-ink">
-          {reply}
-        </p>
-      ) : null}
+      {reply ? <p role="status" className="mt-3 text-xs leading-5 whitespace-pre-line text-ink">{reply}</p> : null}
       <ProductQuestionHandoff
         product={product}
         question={question}

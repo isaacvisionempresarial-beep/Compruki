@@ -6,42 +6,14 @@ import { InboxCrmStripActiveToolbarResolve } from "@/components/panel/inbox-crm-
 import { InboxCrmStripActiveToolbarStage } from "@/components/panel/inbox-crm-strip-active-toolbar-stage";
 import type { InboxCrmStripActiveToolbarProps } from "@/components/panel/inbox-crm-strip-active-toolbar-props";
 
-export function InboxCrmStripActiveToolbar({
-  active,
-  activeFollowup,
-  openFollowups,
-  crmStageAction,
-  movingCrmStage,
-  crmTriageAdvanceIntentRef,
-  crmNoteAction,
-  savingCrmNote,
-  resolveFollowAction,
-  resolvingFollow,
-  advanceActiveCrmStage,
-}: InboxCrmStripActiveToolbarProps) {
+export function InboxCrmStripActiveToolbar(props: InboxCrmStripActiveToolbarProps) {
+  const { activeFollowup, openFollowups } = props;
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1.5">
       <InboxCrmStripActiveToolbarBadge activeFollowup={activeFollowup} openFollowups={openFollowups} />
-      <InboxCrmStripActiveToolbarStage
-        active={active}
-        activeFollowup={activeFollowup}
-        crmStageAction={crmStageAction}
-        movingCrmStage={movingCrmStage}
-        crmTriageAdvanceIntentRef={crmTriageAdvanceIntentRef}
-        advanceActiveCrmStage={advanceActiveCrmStage}
-      />
-      <InboxCrmStripActiveToolbarNote
-        active={active}
-        activeFollowup={activeFollowup}
-        crmNoteAction={crmNoteAction}
-        savingCrmNote={savingCrmNote}
-      />
-      <InboxCrmStripActiveToolbarResolve
-        active={active}
-        activeFollowup={activeFollowup}
-        resolveFollowAction={resolveFollowAction}
-        resolvingFollow={resolvingFollow}
-      />
+      <InboxCrmStripActiveToolbarStage {...props} />
+      <InboxCrmStripActiveToolbarNote {...props} />
+      <InboxCrmStripActiveToolbarResolve {...props} />
     </div>
   );
 }

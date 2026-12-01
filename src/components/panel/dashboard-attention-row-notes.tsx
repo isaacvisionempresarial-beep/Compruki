@@ -1,3 +1,4 @@
+import { DashboardAttentionRowWarnLine } from "@/components/panel/dashboard-attention-row-warn-line";
 import type { DashboardAttentionRowNotesProps } from "@/components/panel/dashboard-attention-row-notes-props";
 
 export function DashboardAttentionRowNotes({
@@ -23,26 +24,14 @@ export function DashboardAttentionRowNotes({
       <span className="block truncate text-sm font-semibold text-warning" title={note}>
         {note}
       </span>
-      {driftNote ? (
-        <span className="mt-0.5 block text-xs leading-5 text-warning" title={driftNote}>
-          {driftNote}
-        </span>
-      ) : null}
-      {costNote ? (
-        <span className="mt-0.5 block text-xs leading-5 text-warning" title={costNote}>
-          {costNote}
-        </span>
-      ) : null}
+      <DashboardAttentionRowWarnLine text={driftNote} />
+      <DashboardAttentionRowWarnLine text={costNote} />
       {costAside ? (
         <span className="mt-0.5 block text-xs leading-5">{costAside}</span>
       ) : copyNote ? (
         <span className="mt-0.5 block text-xs leading-5">{copyNote}</span>
       ) : null}
-      {hold ? (
-        <span className="mt-0.5 block text-xs leading-5 text-warning" title={hold}>
-          {hold}
-        </span>
-      ) : null}
+      <DashboardAttentionRowWarnLine text={hold} />
     </span>
   );
 }

@@ -1,15 +1,12 @@
 import {
   confirmQueueNote,
-  dispatchQueueNote,
   missingDepartmentNote,
   missingSizeNote,
-  prepareQueueNote,
   readyToConfirm,
-  readyToDispatch,
-  readyToPrepare,
 } from "@/lib/store-order";
 import { OrderEditorStatusQueuesDropi } from "@/components/panel/order-editor-status-queues-dropi";
 import { OrderEditorStatusQueuesFlags } from "@/components/panel/order-editor-status-queues-flags";
+import { OrderEditorStatusQueuesTail } from "@/components/panel/order-editor-status-queues-tail";
 import type { OrderEditorStatusQueuesProps } from "@/components/panel/order-editor-status-queues-props";
 
 export function OrderEditorStatusQueues({
@@ -31,17 +28,7 @@ export function OrderEditorStatusQueues({
       {sizeNote ? <p className="mt-1 text-xs leading-5 text-warning">{sizeNote}</p> : null}
       <OrderEditorStatusQueuesFlags order={order} canManageOrderMoney={canManageOrderMoney} />
       <OrderEditorStatusQueuesDropi order={order} />
-      {readyToPrepare(order) ? (
-        <p className="mt-1 text-xs leading-5 text-warning">{prepareQueueNote(order)}</p>
-      ) : null}
-      {readyToDispatch(order) ? (
-        <p className="mt-1 text-xs leading-5 text-warning">{dispatchQueueNote(order)}</p>
-      ) : null}
-      {actionError ? (
-        <p role="alert" className="mt-2 text-xs font-semibold text-danger">
-          {actionError}
-        </p>
-      ) : null}
+      <OrderEditorStatusQueuesTail order={order} actionError={actionError} />
     </>
   );
 }

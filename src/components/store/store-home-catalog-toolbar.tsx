@@ -3,15 +3,7 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import { StoreHomeCatalogChips } from "@/components/store/store-home-catalog-chips";
 
-export function StoreHomeCatalogToolbar({
-  products,
-  query,
-  setQuery,
-  category,
-  setCategory,
-  categories,
-  hasUncategorized,
-}: {
+export function StoreHomeCatalogToolbar({ products, query, setQuery, category, setCategory, categories, hasUncategorized }: {
   products: PublicProduct[];
   query: string;
   setQuery: (value: string) => void;

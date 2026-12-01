@@ -3,11 +3,7 @@
 import type { PendingApproval } from "@/server/agent-central";
 import { clip } from "@/components/panel/pending-approvals-draft-form-helpers";
 
-export function PendingApprovalsDraftComparisonBody({
-  preview,
-  canApproveCatalog,
-  diffs,
-}: {
+export function PendingApprovalsDraftComparisonBody({ preview, canApproveCatalog, diffs }: {
   preview: NonNullable<PendingApproval["preview"]>;
   canApproveCatalog: boolean;
   diffs: Array<{ field: string; before: string; after: string; changed: boolean }>;
@@ -15,9 +11,7 @@ export function PendingApprovalsDraftComparisonBody({
   return (
     <div className="mt-2 space-y-3">
       {preview.catalogError ? (
-        <p role="alert" className="font-medium text-danger">
-          {preview.catalogError}
-        </p>
+        <p role="alert" className="font-medium text-danger">{preview.catalogError}</p>
       ) : (
         diffs.map((diff) => (
           <div key={diff.field} className="grid gap-2 sm:grid-cols-2">

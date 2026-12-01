@@ -7,12 +7,7 @@ import { AccountProfileLinks } from "@/components/store/account-profile-links";
 import { AccountProfileSectionFields } from "@/components/store/account-profile-section-fields";
 import { AccountProfileSectionHeader } from "@/components/store/account-profile-section-header";
 
-export function AccountProfileSection({
-  displayName,
-  email,
-  phone,
-  emailOrderUpdates,
-}: {
+export function AccountProfileSection({ displayName, email, phone, emailOrderUpdates }: {
   displayName: string;
   email: string;
   phone: string;

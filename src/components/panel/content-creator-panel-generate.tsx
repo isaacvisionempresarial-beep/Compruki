@@ -2,11 +2,7 @@ import { generateContentDraftsAction } from "@/server/agent-panel-actions";
 import type { ContentCreatorGenerateFormProps } from "@/components/panel/content-creator-panel-generate-props";
 
 export function ContentCreatorGenerateForm({
-  products,
-  selectedSku,
-  preserveQuery = "",
-  preserveCategory = "",
-  enabled,
+  products, selectedSku, preserveQuery = "", preserveCategory = "", enabled,
 }: ContentCreatorGenerateFormProps) {
   return (
     <form

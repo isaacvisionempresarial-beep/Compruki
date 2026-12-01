@@ -7,18 +7,8 @@ import { PanelShellFrameContent } from "@/components/panel/panel-shell-frame-con
 import type { PanelShellFrameProps } from "@/components/panel/panel-shell-frame-props";
 
 export function PanelShellFrame({
-  children,
-  storeName,
-  groups,
-  open,
-  menuRef,
-  menuButtonRef,
-  query,
-  setQuery,
-  setOpen,
-  initials,
-  actorName,
-  roleLabel,
+  children, storeName, groups, open, menuRef, menuButtonRef,
+  query, setQuery, setOpen, initials, actorName, roleLabel,
 }: PanelShellFrameProps) {
   return (
     <div className="min-h-dvh bg-canvas">

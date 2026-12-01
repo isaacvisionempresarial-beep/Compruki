@@ -4,14 +4,7 @@ import { inputClass, LoginField } from "@/components/auth/login-screen-shared";
 import { LoginRecoveryFormStatus } from "@/components/auth/login-recovery-form-status";
 import type { RecoverState } from "@/server/auth";
 
-export function LoginRecoveryForm({
-  formAction,
-  pending,
-  state,
-  email,
-  setEmail,
-  canSend,
-}: {
+export function LoginRecoveryForm({ formAction, pending, state, email, setEmail, canSend }: {
   formAction: (payload: FormData) => void;
   pending: boolean;
   state: RecoverState;

@@ -1,10 +1,7 @@
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 import { readWhatsAppConnection } from "@/server/whatsapp/connection";
 import { metaWaConfigured } from "@/server/whatsapp/env";
-import {
-  emptyWhatsAppActionState,
-  type WhatsAppActionState,
-} from "@/server/whatsapp-actions-types";
+import { emptyWhatsAppActionState, type WhatsAppActionState } from "@/server/whatsapp-actions-types";
 import { dispatchWhatsAppTestSend } from "@/server/whatsapp-actions-send-dispatch";
 import { readWhatsAppTestSendForm } from "@/server/whatsapp-actions-send-form";
 

@@ -27,15 +27,8 @@ export async function takeOverInboxBotAction(
     }
     revalidatePath("/panel/inbox");
     const pressureFilter = readPressureFilter(String(formData.get("filter") || ""));
-    const data = await pack(access.tenantId, conversationId, {
-      pressureFilter,
-      actorUserId: access.user.id,
-    });
-    return {
-      error: null,
-      ok: "Bot pausado. Este chat es tuyo; el bot ya no responde aquí.",
-      ...data,
-    };
+    const data = await pack(access.tenantId, conversationId, { pressureFilter, actorUserId: access.user.id });
+    return { error: null, ok: "Bot pausado. Este chat es tuyo; el bot ya no responde aquí.", ...data };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId);
     return {

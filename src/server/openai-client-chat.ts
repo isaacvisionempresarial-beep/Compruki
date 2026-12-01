@@ -1,9 +1,4 @@
-import {
-  copPerThousandTokens,
-  createClient,
-  openAIModel,
-  readApiKey,
-} from "@/server/openai-client-config";
+import { copPerThousandTokens, createClient, openAIModel, readApiKey } from "@/server/openai-client-config";
 import { safeOpenAIError } from "@/server/openai-client-errors";
 import type { OpenAIChatResult } from "@/server/openai-client-types";
 
@@ -14,9 +9,7 @@ export async function chatJsonCompletion(input: {
   maxTokens?: number;
 }): Promise<OpenAIChatResult> {
   const apiKey = readApiKey();
-  if (!apiKey) {
-    return { ok: false, detail: "Falta OPENAI_API_KEY en el servidor." };
-  }
+  if (!apiKey) return { ok: false, detail: "Falta OPENAI_API_KEY en el servidor." };
 
   const model = openAIModel();
   try {

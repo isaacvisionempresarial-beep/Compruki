@@ -1,19 +1,23 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 
-export async function countOwners(tenantId: string) {
-  const admin = createAdminSupabase();
-  const { data: ownerRole } = await admin
+async function findOwnerRoleId(tenantId: string) {
+  const { data } = await createAdminSupabase()
     .from("panel_roles")
     .select("id")
     .eq("tenant_id", tenantId)
     .eq("key", "owner")
     .maybeSingle();
-  if (ownerRole?.id) {
+  return data?.id ?? null;
+}
+export async function countOwners(tenantId: string) {
+  const admin = createAdminSupabase();
+  const ownerRoleId = await findOwnerRoleId(tenantId);
+  if (ownerRoleId) {
     const { count } = await admin
       .from("memberships")
       .select("id", { count: "exact", head: true })
       .eq("tenant_id", tenantId)
-      .eq("role_id", ownerRole.id);
+      .eq("role_id", ownerRoleId);
     if (typeof count === "number") return count;
   }
   const { count } = await admin
@@ -34,16 +38,10 @@ export async function isLastOwnerMembership(tenantId: string, membershipId: stri
     .maybeSingle();
   if (!membership) return false;
 
-  const { data: ownerRole } = await admin
-    .from("panel_roles")
-    .select("id")
-    .eq("tenant_id", tenantId)
-    .eq("key", "owner")
-    .maybeSingle();
-
+  const ownerRoleId = await findOwnerRoleId(tenantId);
   const isOwner =
     membership.role === "owner" ||
-    (ownerRole?.id && String(membership.role_id) === String(ownerRole.id));
+    (ownerRoleId && String(membership.role_id) === String(ownerRoleId));
   if (!isOwner) return false;
   return (await countOwners(tenantId)) <= 1;
 }

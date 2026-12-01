@@ -2,6 +2,7 @@
 
 import { CampaignDraftPanelEmpty } from "@/components/panel/campaign-draft-panel-empty";
 import { CampaignDraftPanelForm } from "@/components/panel/campaign-draft-panel-form";
+import { CampaignDraftPanelIntro } from "@/components/panel/campaign-draft-panel-intro";
 import { CampaignDraftPanelResult } from "@/components/panel/campaign-draft-panel-result";
 import type { CampaignDraftPanelProps } from "@/components/panel/campaign-draft-panel-props";
 
@@ -17,21 +18,7 @@ export function CampaignDraftPanel({
 }: CampaignDraftPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="publicidad">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Publicidad</p>
-      <h2 id="publicidad" className="mt-0.5 scroll-mt-24 text-base font-bold">
-        Especialista en publicidad
-      </h2>
-      <p className="mt-1 text-sm text-muted">
-        AG-08: hipótesis y copy de prueba (OpenAI o plantilla) con hechos del catálogo. Generar no compra
-        anuncios, no publica ni reserva presupuesto.
-      </p>
-      {!enabled ? (
-        <p role="status" className="mt-2 text-sm font-medium text-coral">
-          {canTurnOn
-            ? "AG-08 está apagado. Actívalo en Presupuesto y activación."
-            : "AG-08 está apagado. Lo enciende el propietario en Presupuesto y activación."}
-        </p>
-      ) : null}
+      <CampaignDraftPanelIntro enabled={enabled} canTurnOn={canTurnOn} />
       <CampaignDraftPanelForm
         products={products}
         selectedSku={selectedSku}

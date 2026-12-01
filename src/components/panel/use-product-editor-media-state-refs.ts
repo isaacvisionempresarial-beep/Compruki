@@ -27,25 +27,8 @@ export function useProductEditorMediaStateRefs() {
   }, []);
 
   return {
-    imagesRef,
-    imagePickerRef,
-    videoRef,
-    videoPickerRef,
-    previewsRef,
-    videoUrlRef,
-    pendingPreviews,
-    setPendingPreviews,
-    videoPreview,
-    setVideoPreview,
-    imageNote,
-    setImageNote,
-    imageError,
-    setImageError,
-    removed,
-    setRemoved,
-    photoIndex,
-    setPhotoIndex,
-    clearVideo,
-    setClearVideo,
+    imagesRef, imagePickerRef, videoRef, videoPickerRef, previewsRef, videoUrlRef,
+    pendingPreviews, setPendingPreviews, videoPreview, setVideoPreview, imageNote, setImageNote,
+    imageError, setImageError, removed, setRemoved, photoIndex, setPhotoIndex, clearVideo, setClearVideo,
   };
 }

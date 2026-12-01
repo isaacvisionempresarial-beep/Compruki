@@ -3,6 +3,10 @@ import { getPilotTenantId } from "@/server/tenant";
 import { missingFaqTable } from "@/server/tenant-faq-types";
 import { buildTenantFaqPayload } from "@/server/tenant-faq-crud-write-payload";
 
+function faqFail(message: string) {
+  const error = missingFaqTable(message) ? "Falta la migración 024_whatsapp_bot_faq.sql." : message;
+  return { error, id: null };
+}
 export async function upsertTenantFaqEntry(input: {
   id?: string;
   tenantId?: string;
@@ -26,12 +30,7 @@ export async function upsertTenantFaqEntry(input: {
       .update(payload)
       .eq("tenant_id", tenantId)
       .eq("id", input.id);
-    if (error) {
-      if (missingFaqTable(error.message)) {
-        return { error: "Falta la migración 024_whatsapp_bot_faq.sql.", id: null };
-      }
-      return { error: error.message, id: null };
-    }
+    if (error) return faqFail(error.message);
     return { error: null, id: input.id };
   }
 
@@ -40,11 +39,6 @@ export async function upsertTenantFaqEntry(input: {
     .insert(payload)
     .select("id")
     .maybeSingle();
-  if (error) {
-    if (missingFaqTable(error.message)) {
-      return { error: "Falta la migración 024_whatsapp_bot_faq.sql.", id: null };
-    }
-    return { error: error.message, id: null };
-  }
+  if (error) return faqFail(error.message);
   return { error: null, id: data?.id ? String(data.id) : null };
 }

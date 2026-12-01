@@ -1,16 +1,8 @@
 import { formatCop } from "@/lib/format";
 import type { AnswerableProduct } from "@/lib/product-answers-types";
 import { PRODUCT_QUESTION_HANDOFF_REPLY } from "@/lib/product-answers-constants";
-import {
-  factLines,
-  fold,
-  isBarePrice,
-  isPrice,
-  joinLines,
-  joinNames,
-  matchLines,
-  matchStoredQa,
-} from "@/lib/product-answers-text";
+import { factLines, fold, isBarePrice, isPrice, joinLines, joinNames, matchLines, matchStoredQa } from "@/lib/product-answers-text";
+
 
 export function answerProductQuestion(product: AnswerableProduct, raw: string) {
   const question = fold(raw).trim();

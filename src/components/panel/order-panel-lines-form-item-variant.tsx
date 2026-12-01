@@ -4,14 +4,7 @@ import { sizeChoiceLabel, type SizeKind } from "@/lib/catalog";
 import { freightInput } from "@/components/panel/order-panel-shared";
 import type { LinesFormItemVariantProps } from "@/components/panel/order-panel-lines-form-item-variant-props";
 
-export function LinesFormItemVariant({
-  line,
-  index,
-  orderId,
-  product,
-  choiceEpoch,
-  setLines,
-}: LinesFormItemVariantProps) {
+export function LinesFormItemVariant({ line, index, orderId, product, choiceEpoch, setLines }: LinesFormItemVariantProps) {
   const sizeKind = product.sizeKind as SizeKind;
   return (
     <label className="text-sm font-semibold" htmlFor={`talla-${orderId}-${index}`}>

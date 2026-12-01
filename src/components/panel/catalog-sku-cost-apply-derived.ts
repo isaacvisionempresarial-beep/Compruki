@@ -1,10 +1,5 @@
 import { parsePesos } from "@/lib/catalog";
-import {
-  fichaDrift,
-  outsideCostCopyNote,
-  skuCostGroupNote,
-  skuCostGroups,
-} from "@/lib/store-order";
+import { fichaDrift, outsideCostCopyNote, skuCostGroupNote, skuCostGroups } from "@/lib/store-order";
 import type { DeriveSkuCostApplyViewInput } from "@/components/panel/catalog-sku-cost-apply-derived-types";
 
 export function deriveSkuCostApplyView({ product, lines, amounts, state }: DeriveSkuCostApplyViewInput) {
@@ -35,14 +30,5 @@ export function deriveSkuCostApplyView({ product, lines, amounts, state }: Deriv
     groups.outside.length === 1 ? "1 pedido que sigue fuera" : `${groups.outside.length} pedidos que siguen fuera`;
   const showBlock = saved.costNumbers.length > 0 || state.saved > 0;
 
-  return {
-    saved,
-    dirty,
-    groups,
-    plan,
-    outsideCopy,
-    countedLabel,
-    outsideLabel,
-    showBlock,
-  };
+  return { saved, dirty, groups, plan, outsideCopy, countedLabel, outsideLabel, showBlock };
 }

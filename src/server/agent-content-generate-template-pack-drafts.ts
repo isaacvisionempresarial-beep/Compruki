@@ -1,14 +1,9 @@
 import { type ContentDraft, type ProductFacts } from "@/server/agent-content-types";
-import { firstNonEmptyLine } from "@/server/agent-content-facts";
+import { templateHighlightLine, templateVariantLine } from "@/server/agent-content-generate-template-pack-lines";
 
 export function buildTemplateDrafts(facts: ProductFacts): ContentDraft[] {
-  const variantLine =
-    facts.variants.length > 0
-      ? `Opciones: ${facts.variants.slice(0, 6).join(", ")}${facts.variants.length > 6 ? "…" : ""}.`
-      : "Sin variantes registradas.";
-
-  const highlightLine =
-    firstNonEmptyLine(facts.highlights) || firstNonEmptyLine(facts.description) || "Revisa la ficha antes de publicar.";
+  const variantLine = templateVariantLine(facts);
+  const highlightLine = templateHighlightLine(facts);
 
   return [
     {

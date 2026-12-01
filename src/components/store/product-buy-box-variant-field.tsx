@@ -3,12 +3,7 @@ import { sizeChoiceSentence } from "@/lib/catalog";
 import { ProductBuyBoxVariantOptions } from "@/components/store/product-buy-box-variant-options";
 
 export function ProductBuyBoxVariantField({
-  product,
-  variant,
-  onVariantChange,
-  variantError,
-  needsSizeChoice,
-  sizeLabelCap,
+  product, variant, onVariantChange, variantError, needsSizeChoice, sizeLabelCap,
 }: {
   product: PublicProduct;
   variant: string;

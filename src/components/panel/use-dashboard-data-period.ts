@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { useDashboardPeriodProductResults } from "@/components/panel/use-dashboard-data-period-products";
+import { useDashboardPeriodShift } from "@/components/panel/use-dashboard-data-period-shift";
 import type { UseDashboardDataPeriodArgs } from "@/components/panel/use-dashboard-data-period-args";
 import {
   ordersInSpan,
-  periodCostShiftNote,
   summarizeStoreOrders,
   widerPeriodWithResults,
 } from "@/lib/store-order";
@@ -23,10 +23,7 @@ export function useDashboardDataPeriod({
     [storeOrders, storePeriod, today, basis],
   );
   const storeSummary = useMemo(() => summarizeStoreOrders(storeInPeriod), [storeInPeriod]);
-  const periodShift = useMemo(() => {
-    const seen = new Set(storeInPeriod.map((order) => order.number));
-    return periodCostShiftNote(storeInPeriod, costGuides, "este período", storeOrders.filter((order) => !seen.has(order.number)));
-  }, [costGuides, storeInPeriod, storeOrders]);
+  const periodShift = useDashboardPeriodShift(storeInPeriod, storeOrders, costGuides);
   const { productRows, productResults } = useDashboardPeriodProductResults({
     storeInPeriod,
     storeOrders,

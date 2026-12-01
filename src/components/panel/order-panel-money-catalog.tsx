@@ -24,14 +24,7 @@ export function CatalogCostForm({ order, guides, canManageOrderMoney }: CatalogC
       <input type="hidden" name="orderId" value={order.id} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cifras</p>
       <p className="mt-0.5 text-sm font-semibold">{replacing ? "Costo de la ficha de hoy" : "Costo de la ficha"}</p>
-      <CatalogCostFormCopy
-        order={order}
-        guides={guides}
-        ready={ready}
-        replacing={replacing}
-        mixed={mixed}
-        preview={preview}
-      />
+      <CatalogCostFormCopy order={order} guides={guides} ready={ready} replacing={replacing} mixed={mixed} preview={preview} />
       {costState.orderId === order.id && costState.error ? (
         <p role="alert" className="text-sm font-semibold text-danger">
           {costState.error}

@@ -10,12 +10,7 @@ import { liveDiffs } from "@/components/panel/pending-approvals-draft-form-helpe
 
 const initial: ResolveApprovalState = { error: null, message: null };
 
-export function PendingApprovalsDraftForm({
-  id,
-  preview,
-  approveDisabled,
-  canApproveCatalog,
-}: {
+export function PendingApprovalsDraftForm({ id, preview, approveDisabled, canApproveCatalog }: {
   id: string;
   preview: NonNullable<PendingApproval["preview"]>;
   approveDisabled: boolean;
@@ -34,12 +29,7 @@ export function PendingApprovalsDraftForm({
       <input type="hidden" name="id" value={id} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Edición</p>
       <PendingApprovalsDraftFormFields
-        title={title}
-        setTitle={setTitle}
-        body={body}
-        setBody={setBody}
-        cta={cta}
-        setCta={setCta}
+        title={title} setTitle={setTitle} body={body} setBody={setBody} cta={cta} setCta={setCta}
         canApproveCatalog={canApproveCatalog}
       />
       <PendingApprovalsDraftFormActions

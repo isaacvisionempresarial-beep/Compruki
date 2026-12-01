@@ -2,32 +2,18 @@ import { bogotaNow } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 import { lineName, orderTotal, type StoreOrder } from "@/lib/store-order";
 import { newHistoryEventId } from "@/server/order-store-io";
+import {
+  buildLineFromProduct,
+  type AddLineProduct,
+} from "@/server/order-store-panel-lines-add-line";
 
 export function buildAddedOrderLine(
   current: StoreOrder,
-  product: {
-    sku: string;
-    title: string;
-    price: number;
-    cost: number;
-    shipping: number;
-    commissions: number;
-    sizeKind?: "talla" | "tamano";
-  },
+  product: AddLineProduct,
   input: { variant: string; quantity: number },
   actorName: string,
 ) {
-  const variant = input.variant.trim();
-  const line = {
-    sku: product.sku,
-    title: product.title,
-    unitPrice: product.price,
-    unitCost: product.cost,
-    unitShipping: product.shipping,
-    unitCommissions: product.commissions,
-    quantity: input.quantity,
-    ...(variant ? { variant, ...(product.sizeKind ? { sizeKind: product.sizeKind } : {}) } : {}),
-  };
+  const line = buildLineFromProduct(product, input);
   const lines = [...current.lines, line];
   const total = orderTotal(lines);
   const order: StoreOrder = {

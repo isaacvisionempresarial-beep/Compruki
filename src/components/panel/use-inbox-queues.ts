@@ -7,26 +7,9 @@ import type { UseInboxQueuesInput } from "@/components/panel/use-inbox-queues-pr
 
 /** Colas, filtros y navegación CRM/presión del Inbox. */
 export function useInboxQueues({
-  conversations,
-  actorUserId,
-  crmById,
-  filterBadges,
-  filter,
-  stageFilter,
-  query,
-  panelQuery,
-  nowTick,
-  activeId,
+  conversations, actorUserId, crmById, filterBadges, filter, stageFilter, query, panelQuery, nowTick, activeId,
 }: UseInboxQueuesInput) {
-  const built = useInboxQueuesBuild({
-    conversations,
-    actorUserId,
-    crmById,
-    filterBadges,
-    filter,
-    nowTick,
-    activeId,
-  });
+  const built = useInboxQueuesBuild({ conversations, actorUserId, crmById, filterBadges, filter, nowTick, activeId });
 
   const visible = useMemo(
     () =>

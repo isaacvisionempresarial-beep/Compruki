@@ -5,18 +5,12 @@ import { CatalogRowLifecycleDeactivate } from "@/components/panel/catalog-produc
 import { CatalogRowLifecycleDelete } from "@/components/panel/catalog-product-row-lifecycle-delete";
 import { CatalogRowLifecycleInactive } from "@/components/panel/catalog-product-row-lifecycle-inactive";
 import type { CatalogRowLifecycleProps } from "@/components/panel/catalog-product-row-lifecycle-props";
-import {
-  deactivateProductAction,
-  type ProductLifecycleState,
-} from "@/server/catalog-actions";
+import { deactivateProductAction, type ProductLifecycleState } from "@/server/catalog-actions";
 
 const lifecycleInitial: ProductLifecycleState = { error: null, message: null };
 
 export function CatalogRowLifecycle({ product, hasOrders, canManageCommerce }: CatalogRowLifecycleProps) {
-  const [deactivateState, deactivateAction, deactivatePending] = useActionState(
-    deactivateProductAction,
-    lifecycleInitial,
-  );
+  const [deactivateState, deactivateAction, deactivatePending] = useActionState(deactivateProductAction, lifecycleInitial);
 
   if (!canManageCommerce) {
     if (!product.available) {

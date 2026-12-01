@@ -1,13 +1,7 @@
 /** Texto copiable de Cierre. */
 import { formatCop } from "@/lib/format";
-import {
-  closeSpanPhrase,
-  listedNumbers,
-  orderCountPhrase,
-  type CloseBasis,
-  type CloseOrder,
-  type OrderSpan,
-} from "@/lib/order-close";
+import { closeSpanPhrase, listedNumbers, orderCountPhrase, type CloseBasis, type CloseOrder, type OrderSpan } from "@/lib/order-close";
+
 import type { CostGuide } from "@/lib/order-costs";
 import type { PriceGuide } from "@/lib/order-drift";
 import type { SizeGuide } from "@/lib/order-size";

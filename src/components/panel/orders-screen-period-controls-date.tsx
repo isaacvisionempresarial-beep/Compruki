@@ -2,13 +2,7 @@ import { StatusFilter } from "@/components/panel/orders-screen-shared";
 import { ordersInSpan } from "@/lib/store-order";
 import type { OrdersScreenPeriodControlsDateProps } from "@/components/panel/orders-screen-period-controls-date-props";
 
-export function OrdersScreenPeriodControlsDate({
-  orders,
-  today,
-  span,
-  basis,
-  setBasis,
-}: OrdersScreenPeriodControlsDateProps) {
+export function OrdersScreenPeriodControlsDate({ orders, today, span, basis, setBasis }: OrdersScreenPeriodControlsDateProps) {
   return (
     <div className="flex min-w-0 flex-col">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Fecha</p>

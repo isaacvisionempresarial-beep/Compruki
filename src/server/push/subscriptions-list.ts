@@ -9,8 +9,7 @@ export async function probePushSubscriptionsTable(): Promise<boolean> {
   try {
     const supabase = createAdminSupabase();
     const { error } = await supabase.from("panel_push_subscriptions").select("id").limit(1);
-    if (!error) return true;
-    return !missingPushTable(error.message);
+    return !error || !missingPushTable(error.message);
   } catch {
     return false;
   }
@@ -36,10 +35,7 @@ export async function listTenantPushSubscriptions(
   }));
 }
 
-export async function userHasPushSubscription(
-  tenantId: string,
-  userId: string,
-): Promise<boolean> {
+export async function userHasPushSubscription(tenantId: string, userId: string): Promise<boolean> {
   const supabase = createAdminSupabase();
   const { data, error } = await supabase
     .from("panel_push_subscriptions")

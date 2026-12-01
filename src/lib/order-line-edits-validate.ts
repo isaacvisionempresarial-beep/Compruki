@@ -12,18 +12,16 @@ export function validateLineEdits(
   drafts: LineEdit[],
   findProduct: (sku: string) => SizeCatalog | null = () => null,
 ) {
-  if (!canEditLines(order)) {
-    return { lines: null, error: "Las cantidades solo se corrigen mientras el pedido está pendiente de confirmación." };
-  }
+  if (!canEditLines(order)) return { lines: null, error: "Las cantidades solo se corrigen mientras el pedido está pendiente de confirmación." };
+
   if (drafts.length === 0) return { lines: null, error: "Para anular el pedido usa Cancelar." };
   if (drafts.length > order.lines.length) return { lines: null, error: "No se pueden agregar productos desde aquí." };
 
   const used = new Set<number>();
   const lines: EditableLine[] = [];
   for (const draft of drafts) {
-    if (!Number.isInteger(draft.quantity) || draft.quantity < 1 || draft.quantity > 5) {
-      return { lines: null, error: "Cada producto puede pedirse de 1 a 5 unidades." };
-    }
+    if (!Number.isInteger(draft.quantity) || draft.quantity < 1 || draft.quantity > 5) return { lines: null, error: "Cada producto puede pedirse de 1 a 5 unidades." };
+
     const variant = draft.variant.trim();
     const nextVariant = (draft.nextVariant ?? draft.variant).trim();
     const index = order.lines.findIndex(
@@ -43,9 +41,8 @@ export function validateLineEdits(
       lines.push({ ...current, quantity: draft.quantity });
       continue;
     }
-    if (!product?.sizeKind || product.variants.length === 0) {
-      return { lines: null, error: "Ese producto no tiene tallas ni tamaños." };
-    }
+    if (!product?.sizeKind || product.variants.length === 0) return { lines: null, error: "Ese producto no tiene tallas ni tamaños." };
+
     lines.push({ ...current, quantity: draft.quantity, variant: nextVariant, sizeKind: product.sizeKind });
   }
   return rejectDuplicateLineVariants(lines);

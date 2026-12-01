@@ -21,9 +21,7 @@ export function StoreShell({
   accountLabel?: string | null;
 }) {
   const contactHref =
-    identity?.whatsapp && identity.name
-      ? whatsAppHref(identity.whatsapp, `Hola. Escribo por ${identity.name}.`)
-      : null;
+    identity?.whatsapp && identity.name ? whatsAppHref(identity.whatsapp, `Hola. Escribo por ${identity.name}.`) : null;
   const pathname = usePathname();
   const { count, ready } = useCart();
   const showBenefits = useStoreShellBenefits();
@@ -38,12 +36,9 @@ export function StoreShell({
       productPage={productPage}
       showBenefits={showBenefits}
       shellWidth={shellWidth}
-      ready={ready}
-      count={count}
+      ready={ready} count={count}
       pathname={pathname}
-      home={home}
-      order={order}
-      cart={cart}
+      home={home} order={order} cart={cart}
     >
       {children}
     </StoreShellBody>

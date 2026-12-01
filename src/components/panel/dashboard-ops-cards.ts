@@ -1,18 +1,9 @@
 import type { DashboardOpsCard } from "@/components/panel/dashboard-shared-types";
 import { buildInboxOpsCards } from "@/components/panel/dashboard-ops-cards-inbox";
+import { crmHref } from "@/components/panel/dashboard-ops-cards-href";
 import type { OpsSnapshot } from "@/server/ops-snapshot";
 
-export function crmHref(
-  filter: "all" | "overdue" | "today" | "high" | "mine",
-  inboxFilter: string,
-  canOpenInbox: boolean,
-) {
-  return canOpenInbox
-    ? `/panel/inbox?f=${inboxFilter}`
-    : filter === "all"
-      ? "/panel/clientes"
-      : `/panel/clientes?f=${filter}`;
-}
+export { crmHref };
 
 export function buildOpsCards(ops: OpsSnapshot, canOpenInbox: boolean): DashboardOpsCard[] {
   return [

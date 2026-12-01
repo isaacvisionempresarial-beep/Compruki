@@ -1,19 +1,8 @@
 "use client";
 
-import {
-  type QuickReplyRow,
-  quickRepliesBtn as btn,
-} from "@/components/panel/quick-replies-panel-shared";
+import { type QuickReplyRow, quickRepliesBtn as btn } from "@/components/panel/quick-replies-panel-shared";
 
-export function QuickRepliesPanelRowViewActions({
-  entry,
-  setEditingId,
-  saveAction,
-  deleteAction,
-  saving,
-  deleting,
-  ready,
-}: {
+export function QuickRepliesPanelRowViewActions({ entry, setEditingId, saveAction, deleteAction, saving, deleting, ready }: {
   entry: QuickReplyRow;
   setEditingId: (id: string | null) => void;
   saveAction: (payload: FormData) => void;

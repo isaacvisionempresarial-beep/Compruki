@@ -19,22 +19,11 @@ export function DeliveryForm({ order }: { order: StoreOrder }) {
       <p className="mt-0.5 text-sm font-semibold">Corregir entrega</p>
       <DeliveryFields
         orderId={order.id}
-        name={fields.name}
-        phone={fields.phone}
-        documentId={fields.documentId}
-        department={fields.department}
-        city={fields.city}
-        address={fields.address}
-        reference={fields.reference}
-        departments={fields.departments}
-        cities={fields.cities}
-        setName={fields.setName}
-        setPhone={fields.setPhone}
-        setDocumentId={fields.setDocumentId}
-        setDepartment={fields.setDepartment}
-        setCity={fields.setCity}
-        setAddress={fields.setAddress}
-        setReference={fields.setReference}
+        name={fields.name} phone={fields.phone} documentId={fields.documentId} department={fields.department}
+        city={fields.city} address={fields.address} reference={fields.reference}
+        departments={fields.departments} cities={fields.cities} setName={fields.setName} setPhone={fields.setPhone}
+        setDocumentId={fields.setDocumentId} setDepartment={fields.setDepartment} setCity={fields.setCity}
+        setAddress={fields.setAddress} setReference={fields.setReference}
         providerRef={order.providerRef}
       />
       <DeliveryFormFooter

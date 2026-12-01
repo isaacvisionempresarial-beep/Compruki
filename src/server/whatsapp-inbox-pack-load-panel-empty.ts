@@ -1,10 +1,6 @@
 import type { PhoneFollowupChip, PhoneOrderChip } from "@/lib/crm-contacts";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox-core";
-import {
-  emptyFilterBadges,
-  type InboxAssignee,
-  type InboxTemplateOption,
-} from "@/server/whatsapp-inbox-pack-types";
+import { emptyFilterBadges, type InboxAssignee, type InboxTemplateOption } from "@/server/whatsapp-inbox-pack-types";
 import { listTenantQuickReplies } from "@/server/tenant-quick-replies";
 
 export { inboxPanelFilterBadges } from "@/server/whatsapp-inbox-pack-load-panel-badges";
@@ -40,10 +36,7 @@ export function inboxPanelDataWithoutAccess() {
   };
 }
 
-export function inboxPanelDataTableMissing(input: {
-  actorUserId: string;
-  roleLabel: string;
-}) {
+export function inboxPanelDataTableMissing(input: { actorUserId: string; roleLabel: string }) {
   return {
     canManage: true,
     tableReady: false,

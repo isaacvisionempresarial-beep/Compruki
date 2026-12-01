@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { formatDay } from "@/lib/format";
 import type { StoreOrder } from "@/lib/store-order";
+import { BuyerNoteReviewCopy } from "@/components/panel/order-panel-notes-buyer-copy";
 import { markBuyerNoteSeenAction } from "@/server/store-actions";
 import { FormTools, initialState } from "@/components/panel/order-panel-shared";
 
@@ -19,17 +19,7 @@ export function BuyerNoteReview({ order }: { order: StoreOrder }) {
       <form action={action} className="grid gap-2">
         <input type="hidden" name="orderId" value={order.id} />
         <input type="hidden" name="intent" value={seen ? "quitar" : "leer"} />
-        {seen ? (
-          <p className="text-sm leading-5 text-ink">
-            Lo marcaste leído el {formatDay(order.buyerNoteSeenAt?.slice(0, 10) ?? "")}. Si quitas la marca, vuelve a Por
-            atender. No envía mensaje. El total guardado no cambia.
-          </p>
-        ) : (
-          <p className="text-sm leading-5 text-ink">
-            Márcalo cuando lo hayas leído. Sale de Por atender. No envía mensaje ni cambia el estado. El total guardado
-            no cambia.
-          </p>
-        )}
+        <BuyerNoteReviewCopy order={order} seen={seen} />
         {state.orderId === order.id && state.error ? (
           <p role="alert" className="text-sm font-semibold text-danger">
             {state.error}

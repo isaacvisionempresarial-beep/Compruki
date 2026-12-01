@@ -1,19 +1,4 @@
-import type { IconName } from "@/components/icons";
-
-type PanelNavItem = {
-  id: string;
-  label: string;
-  icon: IconName;
-  href: string;
-  requiresUsersManage?: boolean;
-  badge?: number;
-};
-
-type PanelNavGroup = {
-  id: string;
-  label: string;
-  items: PanelNavItem[];
-};
+import type { PanelNavGroup } from "@/components/panel/panel-shell-nav-data-groups-ops-types";
 
 export function panelShellNavOpsGroups(
   inboxBadge: number,

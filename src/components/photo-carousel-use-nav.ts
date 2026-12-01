@@ -2,11 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 
-export function usePhotoCarouselNav({
-  count,
-  index,
-  onIndexChange,
-}: {
+export function usePhotoCarouselNav({ count, index, onIndexChange }: {
   count: number;
   index?: number;
   onIndexChange?: (index: number) => void;
@@ -47,11 +43,9 @@ export function usePhotoCarouselNav({
   }
 
   function consumeSwipeOnOpen(): boolean {
-    if (swiped.current) {
-      swiped.current = false;
-      return true;
-    }
-    return false;
+    const wasSwiped = swiped.current;
+    swiped.current = false;
+    return wasSwiped;
   }
 
   return { current, multiple, go, select, onPointerDown, onPointerUp, consumeSwipeOnOpen };

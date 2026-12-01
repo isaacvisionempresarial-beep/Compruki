@@ -9,12 +9,7 @@ import {
 import { AccountHeroSection } from "@/components/store/account-hero-section";
 import type { AccountMode } from "@/components/store/account-screen-shared";
 
-export function AccountScreenAuth({
-  nextPath,
-  mode,
-  setMode,
-  bootError,
-}: {
+export function AccountScreenAuth({ nextPath, mode, setMode, bootError }: {
   nextPath: string;
   mode: AccountMode;
   setMode: (mode: AccountMode) => void;

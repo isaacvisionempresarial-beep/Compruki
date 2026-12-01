@@ -1,10 +1,6 @@
 import Link from "next/link";
 
-export function CartSummarySectionActions({
-  canContinue,
-  rowCount,
-  blockedHint,
-}: {
+export function CartSummarySectionActions({ canContinue, rowCount, blockedHint }: {
   canContinue: boolean;
   rowCount: number;
   blockedHint: string;

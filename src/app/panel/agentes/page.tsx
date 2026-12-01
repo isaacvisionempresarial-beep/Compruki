@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { AgentsScreen } from "@/components/panel/agents-screen";
 import { hasPermission } from "@/server/panel-auth";
-import {
-  parseAgentsPageParams,
-  type AgentsPageSearchParams,
-} from "@/app/panel/agentes/page-params";
+import { parseAgentsPageParams, type AgentsPageSearchParams } from "@/app/panel/agentes/page-params";
+
 import { loadAgentsPageData } from "@/app/panel/agentes/page-load";
 
 export const metadata: Metadata = {
@@ -15,11 +13,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function AgentsPage({
-  searchParams,
-}: {
-  searchParams: Promise<AgentsPageSearchParams>;
-}) {
+export default async function AgentsPage({ searchParams }: { searchParams: Promise<AgentsPageSearchParams> }) {
+
   const params = await searchParams;
   const parsed = parseAgentsPageParams(params);
   const data = await loadAgentsPageData(parsed);

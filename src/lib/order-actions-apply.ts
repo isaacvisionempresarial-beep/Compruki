@@ -1,10 +1,6 @@
 /** Aplicar y listar transiciones de estado del pedido (panel). */
-import {
-  ORDER_ACTION_SPECS,
-  type ActionOrder,
-  type ActionSpec,
-  type OrderAction,
-} from "@/lib/order-actions-specs";
+import { ORDER_ACTION_SPECS, type ActionOrder, type ActionSpec, type OrderAction } from "@/lib/order-actions-specs";
+
 import { actionAllowed } from "@/lib/order-actions-apply-allowed";
 
 export { actionAllowed } from "@/lib/order-actions-apply-allowed";

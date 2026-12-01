@@ -5,7 +5,8 @@ import {
   WhatsAppTemplatesCreateMetaFields,
 } from "@/components/panel/whatsapp-templates-create-form-meta";
 import type { WhatsAppTemplatesCreateFormProps } from "@/components/panel/whatsapp-templates-create-form-props";
-import { area, btnDark, labelCap } from "@/components/panel/whatsapp-screen-shared";
+import { WhatsAppTemplatesCreateText } from "@/components/panel/whatsapp-templates-create-form-text";
+import { btnDark } from "@/components/panel/whatsapp-screen-shared";
 
 export function WhatsAppTemplatesCreateForm({
   connection,
@@ -20,20 +21,7 @@ export function WhatsAppTemplatesCreateForm({
   return (
     <form action={tplAction} className="mt-2 grid gap-1.5">
       <WhatsAppTemplatesCreateMetaFields />
-      <label className="grid gap-0.5">
-        <span className={labelCap}>Texto</span>
-        <textarea
-          name="body"
-          required
-          rows={2}
-          value={draftBody}
-          onChange={(event) => setDraftBody(event.target.value)}
-          className={area}
-        />
-        <span className="text-[10px] text-muted">
-          Variables {"{{1}}"}… no al inicio ni al final.
-        </span>
-      </label>
+      <WhatsAppTemplatesCreateText draftBody={draftBody} setDraftBody={setDraftBody} />
       <WhatsAppTemplatesCreateExamples draftPositions={draftPositions} />
       <button
         type="submit"

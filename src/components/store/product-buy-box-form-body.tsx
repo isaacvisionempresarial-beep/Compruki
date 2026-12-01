@@ -6,21 +6,8 @@ import { ProductBuyBoxFormBodyFoot } from "@/components/store/product-buy-box-fo
 import type { ProductBuyBoxFormProps } from "@/components/store/product-buy-box-form-types";
 
 export function ProductBuyBoxFormBody({
-  product,
-  quantity,
-  onQuantityChange,
-  variant,
-  onVariantChange,
-  variantError,
-  added,
-  needsSizeChoice,
-  canBuy,
-  sizeLabelCap,
-  nextQuantity,
-  capped,
-  already,
-  onAddToCart,
-  onGoCheckout,
+  product, quantity, onQuantityChange, variant, onVariantChange, variantError, added,
+  needsSizeChoice, canBuy, sizeLabelCap, nextQuantity, capped, already, onAddToCart, onGoCheckout,
   cartReady,
 }: ProductBuyBoxFormProps & { cartReady: boolean }) {
   return (

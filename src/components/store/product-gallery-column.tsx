@@ -4,13 +4,7 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { PhotoSlide } from "@/components/photo-carousel";
 import { ProductGalleryMedia } from "@/components/store/product-gallery-empty";
 
-export function ProductGalleryColumn({
-  product,
-  slides,
-  photo,
-  onPhotoChange,
-  onOpenLightbox,
-}: {
+export function ProductGalleryColumn({ product, slides, photo, onPhotoChange, onOpenLightbox }: {
   product: PublicProduct;
   slides: PhotoSlide[];
   photo: number;

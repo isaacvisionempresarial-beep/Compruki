@@ -6,12 +6,7 @@ export function WhatsAppSendTestFormFields({ templates }: { templates: WhatsAppT
     <>
       <label className="grid gap-0.5">
         <span className={labelCap}>Texto</span>
-        <textarea
-          name="body"
-          rows={2}
-          placeholder="Hola, te escribimos desde Compruki…"
-          className={area}
-        />
+        <textarea name="body" rows={2} placeholder="Hola, te escribimos desde Compruki…" className={area} />
       </label>
 
       <div className="grid gap-1.5 sm:grid-cols-3">

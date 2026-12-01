@@ -5,10 +5,7 @@ import type { InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 import { useInboxTemplateStateDerived } from "@/components/panel/use-inbox-template-state-derived";
 
 /** Plantilla Meta seleccionada, variables {{n}} y valores del composer. */
-export function useInboxTemplateState({
-  templates,
-  activeContactName,
-}: {
+export function useInboxTemplateState({ templates, activeContactName }: {
   templates: InboxTemplateOption[];
   activeContactName: string | undefined;
 }) {
@@ -43,12 +40,7 @@ export function useInboxTemplateState({
   }, [templateKey, selectedTemplate?.body, activeContactName, templatePositions]);
 
   return {
-    templateKey,
-    setTemplateKey,
-    templateVarValues,
-    setTemplateVarValues,
-    selectedTemplate,
-    templatePositions,
-    templateValuesJoined,
+    templateKey, setTemplateKey, templateVarValues, setTemplateVarValues,
+    selectedTemplate, templatePositions, templateValuesJoined,
   };
 }

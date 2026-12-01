@@ -21,21 +21,15 @@ export function ConnectionsBlockedPanelBody() {
           return (
             <li key={item.id} className={cx("grid items-start gap-2 px-3 py-2 text-sm md:gap-4", capabilityGrid)}>
               <span>
-                <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-                  Consulta
-                </span>
+                <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Consulta</span>
                 <span className="font-semibold">{item.label}</span>
               </span>
               <span>
-                <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-                  Estado
-                </span>
+                <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Estado</span>
                 <span className="font-semibold text-warning">Bloqueada</span>
               </span>
               <span className="text-muted">
-                <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-                  Detalle
-                </span>
+                <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Detalle</span>
                 {answer.detail}
               </span>
             </li>

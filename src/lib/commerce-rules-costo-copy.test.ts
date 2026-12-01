@@ -1,17 +1,12 @@
 import { describe, expect, it } from "vitest";
-import {
-  attentionQueues,
-  attentionSheetText,
-  orderCostCopyNote
-} from "@/lib/store-order";
+import { attentionQueues, attentionSheetText, orderCostCopyNote } from "@/lib/store-order";
+
 import { order } from "@/lib/commerce-rules-fixtures";
 
 describe("precio de la ficha", () => {
   it("cola costo hoy y orderCostCopyNote", () => {
-    const bare = order({
-      status: "confirmado",
-      lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }],
-    });
+    const bare = order({ status: "confirmado", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }] });
+
     const quiet = order({
       status: "entregado",
       collected: true,

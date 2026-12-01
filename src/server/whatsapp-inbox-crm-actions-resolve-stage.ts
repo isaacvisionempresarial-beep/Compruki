@@ -29,12 +29,7 @@ export async function moveInboxFollowupStageAction(
     }
     revalidateInboxCrm();
     const data = await pack(access.tenantId, conversationId || null);
-    return {
-      ...data,
-      error: null,
-      ok: result.syncWarning || "Etapa CRM actualizada.",
-      draft: null,
-    };
+    return { ...data, error: null, ok: result.syncWarning || "Etapa CRM actualizada.", draft: null };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
     return {

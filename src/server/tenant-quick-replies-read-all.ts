@@ -1,15 +1,13 @@
-import {
-  INBOX_QUICK_REPLIES,
-  type InboxQuickReply,
-} from "@/lib/inbox-quick-replies";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { mapRow, missingTable } from "@/server/tenant-quick-replies-shared";
+import {
+  defaultQuickRepliesAll,
+  type TenantQuickReplyAll,
+} from "@/server/tenant-quick-replies-read-all-fallback";
 
 /** Incluye pausadas (panel de gestión). */
-export async function listTenantQuickRepliesAll(tenantId?: string): Promise<
-  Array<InboxQuickReply & { enabled: boolean; sortOrder: number }>
-> {
+export async function listTenantQuickRepliesAll(tenantId?: string): Promise<TenantQuickReplyAll[]> {
   try {
     const id = tenantId ?? (await getPilotTenantId());
     const supabase = createAdminSupabase();
@@ -21,13 +19,7 @@ export async function listTenantQuickRepliesAll(tenantId?: string): Promise<
       .order("created_at", { ascending: true })
       .limit(300);
     if (error) {
-      if (missingTable(error.message)) {
-        return INBOX_QUICK_REPLIES.map((row, i) => ({
-          ...row,
-          enabled: true,
-          sortOrder: (i + 1) * 10,
-        }));
-      }
+      if (missingTable(error.message)) return defaultQuickRepliesAll();
       throw new Error(error.message);
     }
     return (data ?? []).map((row) => {
@@ -39,10 +31,6 @@ export async function listTenantQuickRepliesAll(tenantId?: string): Promise<
       };
     });
   } catch {
-    return INBOX_QUICK_REPLIES.map((row, i) => ({
-      ...row,
-      enabled: true,
-      sortOrder: (i + 1) * 10,
-    }));
+    return defaultQuickRepliesAll();
   }
 }

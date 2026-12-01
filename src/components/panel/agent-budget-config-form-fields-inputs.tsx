@@ -1,4 +1,5 @@
 import type { AgentBudgetRoleCard } from "@/components/panel/agent-budget-config-form-types";
+import { AgentBudgetConfigFormFieldsInputsBudget } from "@/components/panel/agent-budget-config-form-fields-inputs-budget";
 import { AgentBudgetConfigFormFieldsInputsNotes } from "@/components/panel/agent-budget-config-form-fields-inputs-notes";
 
 export function AgentBudgetConfigFormFieldsInputs({
@@ -28,18 +29,7 @@ export function AgentBudgetConfigFormFieldsInputs({
         />
         Rol activo (bloquea herramientas si está apagado)
       </label>
-      <label className="block">
-        <span className="mb-1 block text-sm font-semibold">Tope mensual (COP)</span>
-        <input
-          name="monthlyBudgetCop"
-          type="number"
-          min={0}
-          step={1000}
-          defaultValue={budget}
-          disabled={!canEdit}
-          className="h-10 w-full rounded-[10px] border border-line bg-card px-3 text-sm focus:border-accent focus:outline-none disabled:opacity-55"
-        />
-      </label>
+      <AgentBudgetConfigFormFieldsInputsBudget budget={budget} canEdit={canEdit} />
       <AgentBudgetConfigFormFieldsInputsNotes notes={notes} canEdit={canEdit} />
     </>
   );

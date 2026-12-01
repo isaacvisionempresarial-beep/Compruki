@@ -1,3 +1,4 @@
+import { isDeliveryDraftUnchanged } from "@/components/panel/use-delivery-form-state-draft-unchanged";
 import { dropiHandoffText, validateDelivery, type StoreOrder } from "@/lib/store-order";
 
 export function buildDeliveryFormDraft(
@@ -22,15 +23,7 @@ export function buildDeliveryFormDraft(
     document: fields.documentId,
   });
   const draft = checked.value;
-  const unchanged =
-    Boolean(draft) &&
-    draft!.customerName === order.customerName &&
-    draft!.phone === order.phone &&
-    draft!.city === order.city &&
-    draft!.department === (order.department ?? "") &&
-    draft!.address === order.address &&
-    draft!.reference === order.reference &&
-    draft!.document === (order.document ?? "");
+  const unchanged = isDeliveryDraftUnchanged(draft, order);
   const canSave = Boolean(draft) && !unchanged;
   const previewText =
     canSave && draft

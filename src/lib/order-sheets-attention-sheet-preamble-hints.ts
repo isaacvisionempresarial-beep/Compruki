@@ -1,8 +1,5 @@
-import {
-  attentionCostAside,
-  attentionQueues,
-  type AttentionOrder,
-} from "@/lib/order-attention";
+import { attentionCostAside, attentionQueues, type AttentionOrder } from "@/lib/order-attention";
+
 import type { CostGuide } from "@/lib/order-costs";
 import { costDrift, priceDrift, type PriceGuide } from "@/lib/order-drift";
 

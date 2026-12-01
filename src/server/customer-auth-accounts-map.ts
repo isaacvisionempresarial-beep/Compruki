@@ -12,10 +12,7 @@ type AuthUser = {
 export function mapRegisteredStoreAccounts(input: {
   users: AuthUser[];
   memberIds: Set<string>;
-  profileByUser: Map<
-    string,
-    { displayName: string; phone: string; emailOrderUpdates: boolean; createdAt: string }
-  >;
+  profileByUser: Map<string, { displayName: string; phone: string; emailOrderUpdates: boolean; createdAt: string }>;
   orderCountByUser: Map<string, number>;
 }): RegisteredStoreAccount[] {
   return input.users

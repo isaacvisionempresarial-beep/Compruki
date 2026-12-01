@@ -28,10 +28,7 @@ export async function runSupportDraftAction(formData: FormData) {
       actorName: access.actorName,
     });
     redirect(
-      orderSectionHref(number, "pedido-posventa", {
-        agente: "AG-09",
-        agenteError: policy.reason.slice(0, 280),
-      }),
+      orderSectionHref(number, "pedido-posventa", { agente: "AG-09", agenteError: policy.reason.slice(0, 280) }),
     );
   }
 

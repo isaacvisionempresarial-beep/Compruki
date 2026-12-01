@@ -1,4 +1,4 @@
-import type { AgentCenterView } from "@/server/agent-gateway";
+import type { AgentsLiteRolesProps } from "@/components/panel/agents-lite-roles-props";
 import {
   AgentsLiteRoleAg05,
   AgentsLiteRoleAg06,
@@ -8,8 +8,6 @@ import {
   AgentsLiteRoleAg10,
   AgentsLiteRoleAg11,
 } from "@/components/panel/agents-lite-role-block";
-
-type Role = AgentCenterView["roles"][number];
 
 export { AgentsLaterRoles } from "@/components/panel/agents-later-roles";
 
@@ -21,15 +19,7 @@ export function AgentsLiteRoles({
   ag09,
   ag10,
   ag11,
-}: {
-  ag05?: Role;
-  ag06?: Role;
-  ag07?: Role;
-  ag08?: Role;
-  ag09?: Role;
-  ag10?: Role;
-  ag11?: Role;
-}) {
+}: AgentsLiteRolesProps) {
   if (!ag05 && !ag06 && !ag07 && !ag08 && !ag09 && !ag10 && !ag11) return null;
 
   return (

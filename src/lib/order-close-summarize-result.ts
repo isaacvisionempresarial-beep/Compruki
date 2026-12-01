@@ -1,16 +1,7 @@
-import {
-  appliedCollectionCost,
-  orderMargin,
-  orderRealizedMargin,
-  recordedReturnFreight,
-} from "@/lib/order-costs";
+import { appliedCollectionCost, orderMargin, orderRealizedMargin, recordedReturnFreight } from "@/lib/order-costs";
 import type { CloseOrder } from "@/lib/order-close-types";
-import {
-  marginGroups,
-  marginOf,
-  orderNumbers,
-  sumTotals,
-} from "@/lib/order-close-summarize-helpers";
+import { marginGroups, marginOf, orderNumbers, sumTotals } from "@/lib/order-close-summarize-helpers";
+
 
 export function buildStoreOrderSummary(
   active: CloseOrder[],

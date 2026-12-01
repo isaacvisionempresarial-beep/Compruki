@@ -1,4 +1,5 @@
 import { DROPI_MCP_HOST, DROPI_OAUTH_HOST, type DropiConnectionState, type DropiQueuedJob } from "@/lib/dropi-provider";
+import { ConnectionsRequirementsPanelJobs } from "@/components/panel/connections-requirements-panel-jobs";
 import { ConnectionsRequirementsPanelList } from "@/components/panel/connections-requirements-panel-list";
 
 export function ConnectionsRequirementsPanel({
@@ -32,15 +33,7 @@ export function ConnectionsRequirementsPanel({
         </button>
       </nav>
       <p className="mt-2 text-xs leading-5 text-muted">{connection.detail}</p>
-      {jobs.length > 0 ? (
-        <ul className="mt-2 space-y-1 text-xs leading-5 text-muted">
-          {jobs.slice(0, 5).map((job) => (
-            <li key={job.orderId}>
-              <span className="font-semibold text-ink">{job.orderNumber}</span> · {job.detail}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <ConnectionsRequirementsPanelJobs jobs={jobs} />
     </section>
   );
 }

@@ -1,11 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import type { SavedContentDraft } from "@/server/agent-content-types";
-import {
-  type DraftListRow,
-  isOptionalDraftColumn,
-  mapSavedDraft,
-} from "@/server/agent-content-store-map";
+import { type DraftListRow, isOptionalDraftColumn, mapSavedDraft } from "@/server/agent-content-store-map";
 
 const DRAFT_LIST_COLUMNS =
   "id, product_sku, channel, title, body, cta, source, review_status, reviewed_by, reviewed_at, author_name, created_at";
@@ -36,20 +32,12 @@ async function loadDraftRows(options: { sku?: string; pendingOnly?: boolean; lim
   return [];
 }
 
-export async function listContentDrafts(sku?: string, limit = 12): Promise<SavedContentDraft[]> {
+async function listDrafts(options: Parameters<typeof loadDraftRows>[0]): Promise<SavedContentDraft[]> {
   try {
-    const rows = await loadDraftRows({ sku, limit });
-    return rows.map((row) => mapSavedDraft(row));
+    return (await loadDraftRows(options)).map((row) => mapSavedDraft(row));
   } catch {
     return [];
   }
 }
-
-export async function listPendingContentDrafts(limit = 8): Promise<SavedContentDraft[]> {
-  try {
-    const rows = await loadDraftRows({ pendingOnly: true, limit });
-    return rows.map((row) => mapSavedDraft(row));
-  } catch {
-    return [];
-  }
-}
+export const listContentDrafts = (sku?: string, limit = 12) => listDrafts({ sku, limit });
+export const listPendingContentDrafts = (limit = 8) => listDrafts({ pendingOnly: true, limit });

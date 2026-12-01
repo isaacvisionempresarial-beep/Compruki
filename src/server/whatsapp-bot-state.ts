@@ -17,22 +17,19 @@ export async function readConversationBotState(tenantId: string, conversationId:
     .eq("id", conversationId)
     .maybeSingle();
   if (error) {
-    if (missingBotColumns(error.message)) {
-      const basic = await getInboxConversation(tenantId, conversationId);
-      return basic
-        ? {
-            id: basic.id,
-            phone: basic.phone,
-            contactName: basic.contactName,
-            botMode: "auto" as const,
-            botHandoffStartedAt: null as string | null,
-            botEscalatedAt: null as string | null,
-            humanTookOverAt: null as string | null,
-            assignedTo: basic.assignedTo,
-          }
-        : null;
-    }
-    return null;
+    if (!missingBotColumns(error.message)) return null;
+    const basic = await getInboxConversation(tenantId, conversationId);
+    if (!basic) return null;
+    return {
+      id: basic.id,
+      phone: basic.phone,
+      contactName: basic.contactName,
+      botMode: "auto" as const,
+      botHandoffStartedAt: null as string | null,
+      botEscalatedAt: null as string | null,
+      humanTookOverAt: null as string | null,
+      assignedTo: basic.assignedTo,
+    };
   }
   if (!data) return null;
   const mode = String(data.bot_mode ?? "auto");

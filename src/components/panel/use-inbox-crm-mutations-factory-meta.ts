@@ -5,13 +5,7 @@ import { createInboxCrmPriorityHelpers } from "@/components/panel/use-inbox-crm-
 import { createInboxCrmSnoozeAdvanceHelpers } from "@/components/panel/use-inbox-crm-mutations-factory-meta-snooze";
 
 export function createInboxCrmMetaHelpers({
-  active,
-  activeFollowup,
-  savingCrmMeta,
-  movingCrmStage,
-  crmMetaAction,
-  crmStageAction,
-  crmTriageAdvanceIntentRef,
+  active, activeFollowup, savingCrmMeta, movingCrmStage, crmMetaAction, crmStageAction, crmTriageAdvanceIntentRef,
 }: Pick<
   CreateInboxCrmMutationsInput,
   | "active"
@@ -39,10 +33,5 @@ export function createInboxCrmMetaHelpers({
     crmTriageAdvanceIntentRef,
   });
 
-  return {
-    snoozeActiveCrm,
-    advanceActiveCrmStage,
-    setActiveCrmPriority,
-    markActiveCrmHigh,
-  };
+  return { snoozeActiveCrm, advanceActiveCrmStage, setActiveCrmPriority, markActiveCrmHigh };
 }

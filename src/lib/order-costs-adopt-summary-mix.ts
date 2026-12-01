@@ -1,15 +1,6 @@
 import type { CostLine } from "@/lib/order-costs-types";
 import { formatCop } from "@/lib/format";
-
-function joinSpanish(items: string[]) {
-  if (items.length <= 1) return items[0] ?? "";
-  if (items.length === 2) return `${items[0]} y ${items[1]}`;
-  return `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}`;
-}
-
-function sentenceCase(value: string) {
-  return value ? `${value.charAt(0).toUpperCase()}${value.slice(1)}` : value;
-}
+import { joinSpanish, sentenceCase } from "@/lib/order-costs-adopt-summary-text";
 
 export function catalogCostMix(before: CostLine[], after: CostLine[]) {
   const gaps: string[] = [];

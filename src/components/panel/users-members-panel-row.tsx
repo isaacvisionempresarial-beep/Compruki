@@ -4,15 +4,7 @@ import { UsersMembersPanelRowActions } from "@/components/panel/users-members-pa
 import type { UsersMembersPanelRowProps } from "@/components/panel/users-members-panel-row-props";
 
 export function UsersMembersPanelRow({
-  member,
-  activeRoles,
-  actorUserId,
-  roleUpdateAction,
-  updatingRole,
-  resendAction,
-  resending,
-  removeAction,
-  removing,
+  member, activeRoles, actorUserId, roleUpdateAction, updatingRole, resendAction, resending, removeAction, removing,
 }: UsersMembersPanelRowProps) {
   return (
     <li className="rounded-[12px] border border-line px-3 py-2.5">

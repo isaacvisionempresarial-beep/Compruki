@@ -1,9 +1,6 @@
 import { redirect } from "next/navigation";
 import { agentDeniedRedirect } from "@/server/agent-policy";
-import {
-  agentesRedirect,
-  rentabilidadRedirect,
-} from "@/server/agent-panel-actions-shared";
+import { agentesRedirect, rentabilidadRedirect } from "@/server/agent-panel-actions-shared";
 
 export function redirectAnalystDenied(
   toRentabilidad: boolean,
@@ -13,11 +10,7 @@ export function redirectAnalystDenied(
 ) {
   if (toRentabilidad) {
     redirect(
-      rentabilidadRedirect({
-        marginSku: focusSku || undefined,
-        agente: "AG-04",
-        agenteError: reason.slice(0, 280),
-      }),
+      rentabilidadRedirect({ marginSku: focusSku || undefined, agente: "AG-04", agenteError: reason.slice(0, 280) }),
     );
   }
   redirect(

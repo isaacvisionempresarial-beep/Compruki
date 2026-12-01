@@ -2,10 +2,7 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import type { FollowupPriority } from "@/server/followups-core";
 import { followupMetaDbError } from "@/server/followups-mutate-meta-errors";
-import {
-  loadFollowupAssigneeContext,
-  syncFollowupAssignee,
-} from "@/server/followups-mutate-meta-sync";
+import { loadFollowupAssigneeContext, syncFollowupAssignee } from "@/server/followups-mutate-meta-sync";
 
 export async function runFollowupMetaUpdate(input: {
   id: string;
@@ -38,13 +35,9 @@ export async function runFollowupMetaUpdate(input: {
     if (error) return { error: followupMetaDbError(error.message) };
     const phone = phoneForSync || String(data?.phone ?? "");
     let syncWarning: string | null = null;
-    if (phone && input.assignedTo !== undefined) {
-      syncWarning = await syncFollowupAssignee(tenantId, phone, input.assignedTo, previousAssignee);
-    }
+    if (phone && input.assignedTo !== undefined) syncWarning = await syncFollowupAssignee(tenantId, phone, input.assignedTo, previousAssignee);
     return { error: null, syncWarning };
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento.",
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento." };
   }
 }

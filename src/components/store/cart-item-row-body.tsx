@@ -7,13 +7,7 @@ import { CatalogPhoto } from "@/components/store/product-thumb";
 import { CartItemRowBodyDetails } from "@/components/store/cart-item-row-body-details";
 import { cartItemPayable } from "@/components/store/cart-item-row-info";
 
-export function CartItemRowBody({
-  line,
-  product,
-  onRemove,
-  onSetVariant,
-  onSetQuantity,
-}: {
+export function CartItemRowBody({ line, product, onRemove, onSetVariant, onSetQuantity }: {
   line: CartLine;
   product: PublicProduct | null;
   onRemove: (sku: string, variant: string) => void;

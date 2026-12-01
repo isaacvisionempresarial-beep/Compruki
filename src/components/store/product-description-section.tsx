@@ -1,7 +1,4 @@
-export function ProductDescriptionSection({
-  descriptionIsLong,
-  descriptionParagraphs,
-}: {
+export function ProductDescriptionSection({ descriptionIsLong, descriptionParagraphs }: {
   descriptionIsLong: boolean;
   descriptionParagraphs: string[];
 }) {

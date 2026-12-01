@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { DropiHandoff } from "@/components/panel/dropi-handoff";
 import { StatusPill } from "@/components/panel/status-pill";
 import { formatDay } from "@/lib/format";
-import { canNoteDropiNumber, orderFocusHref, type StoreOrder } from "@/lib/store-order";
+import { canNoteDropiNumber, type StoreOrder } from "@/lib/store-order";
+import { SyncOrderPageTools } from "@/app/panel/sincronizacion/[number]/sync-order-page-tools";
 
 export function SyncOrderPageBody({ order }: { order: StoreOrder }) {
   return (
@@ -18,15 +18,7 @@ export function SyncOrderPageBody({ order }: { order: StoreOrder }) {
         </div>
         <StatusPill status={order.status} />
       </div>
-      <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        <Link href="/panel/sincronizacion" title="Volver no cobra. El total guardado no cambia." className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">
-          Volver a sincronización
-        </Link>
-        <Link href={orderFocusHref(order.number)} className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">
-          Abrir el pedido
-        </Link>
-      </nav>
+      <SyncOrderPageTools order={order} />
       {canNoteDropiNumber(order) ? (
         <>
           <p className="mt-3 max-w-2xl text-sm leading-5 text-muted">

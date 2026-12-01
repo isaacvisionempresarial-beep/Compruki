@@ -5,12 +5,7 @@ import { AgentBudgetPanelIntro } from "@/components/panel/agent-budget-panel-int
 import { AgentBudgetPanelUsage } from "@/components/panel/agent-budget-panel-usage";
 import type { AgentConfigRow, AgentMonthSpend } from "@/server/agent-gateway";
 
-type RoleCard = {
-  id: string;
-  name: string;
-  job: string;
-  config: AgentConfigRow | null;
-};
+type RoleCard = { id: string; name: string; job: string; config: AgentConfigRow | null };
 
 export function AgentBudgetPanel({
   roles,

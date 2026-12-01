@@ -9,14 +9,10 @@ import type { UpdateOrderState } from "@/server/store-actions-types";
 export async function saveClosedDepartmentAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
   const orderId = String(formData.get("orderId") ?? "");
   const access = await assertPanelAccess();
-  if (!access) {
-    return { error: "Tu sesión no permite anotar en este pedido.", orderId };
-  }
+  if (!access) return { error: "Tu sesión no permite anotar en este pedido.", orderId };
 
   const result = await saveClosedDepartment(orderId, String(formData.get("department") ?? ""), access.actorName);
-  if (result.error || !result.order) {
-    return { error: result.error ?? "No se pudo anotar el departamento.", orderId };
-  }
+  if (result.error || !result.order) return { error: result.error ?? "No se pudo anotar el departamento.", orderId };
 
   refreshOrderScreens();
   revalidatePath("/panel");
@@ -27,9 +23,7 @@ export async function saveClosedDepartmentAction(_state: UpdateOrderState, formD
 export async function saveDeliveryAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
   const orderId = String(formData.get("orderId") ?? "");
   const access = await assertPanelAccess();
-  if (!access) {
-    return { error: "Tu sesión no permite corregir este pedido.", orderId };
-  }
+  if (!access) return { error: "Tu sesión no permite corregir este pedido.", orderId };
 
   const result = await saveDelivery(
     orderId,

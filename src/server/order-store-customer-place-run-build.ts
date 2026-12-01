@@ -1,13 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { campaignSkusInOrder } from "@/lib/campaign";
 import { bogotaNow } from "@/lib/catalog";
-import {
-  normalizePhone,
-  orderTotal,
-  validateDocument,
-  type CheckoutInput,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { normalizePhone, orderTotal, validateDocument, type CheckoutInput, type StoreOrder } from "@/lib/store-order";
 import { placedOrderHistory } from "@/server/order-store-customer-place-run-build-history";
 
 export function buildPlacedStoreOrder(input: {

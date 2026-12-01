@@ -5,21 +5,11 @@ import {
   type RecentWaMessage,
   type WhatsAppConnectionState,
 } from "@/server/whatsapp/connection";
-import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
-import { listWhatsAppTemplates } from "@/server/whatsapp/meta-client";
 import { siteUrl } from "@/lib/site-url";
+import { loadManagedTemplates } from "@/server/whatsapp-actions-load-templates";
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions-types";
 
-export async function loadManagedTemplates(): Promise<WhatsAppTemplateRow[]> {
-  if (!metaWaConfigured()) return [];
-  try {
-    const env = requireMetaWaEnv();
-    if (!env.businessAccountId) return [];
-    return await listWhatsAppTemplates(env);
-  } catch {
-    return [];
-  }
-}
+export { loadManagedTemplates };
 
 export async function loadWhatsAppPanelData(): Promise<{
   connection: WhatsAppConnectionState;

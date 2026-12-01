@@ -5,13 +5,7 @@ import type { SupportResolutionDraft } from "@/server/agent-support-draft";
 import { whatsAppHref } from "@/lib/store-order";
 import { OrderSupportDraftBodyActions } from "@/components/panel/order-support-draft-body-actions";
 
-export function OrderSupportDraftBody({
-  draft,
-  phone,
-}: {
-  draft: SupportResolutionDraft;
-  phone: string;
-}) {
+export function OrderSupportDraftBody({ draft, phone }: { draft: SupportResolutionDraft; phone: string }) {
   const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
   const waHref = draft.customerNote ? whatsAppHref(phone, draft.customerNote) : null;
 

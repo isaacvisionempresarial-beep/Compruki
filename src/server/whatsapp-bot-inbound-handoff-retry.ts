@@ -2,6 +2,7 @@ import { sendInboxText } from "@/server/whatsapp-inbox";
 import { BOT_ACTOR } from "@/server/whatsapp-bot-core";
 import { buildReply } from "@/server/whatsapp-bot-replies";
 import { patchConversationBot } from "@/server/whatsapp-bot-state";
+import { sendHandoffWaitNotice } from "@/server/whatsapp-bot-inbound-handoff-retry-wait";
 
 export async function retryWhatsAppBotHandoff(input: {
   tenantId: string;
@@ -32,15 +33,6 @@ export async function retryWhatsAppBotHandoff(input: {
       return { handled: false, reason: "envio-fallo" };
     }
   }
-  try {
-    await sendInboxText({
-      tenantId: input.tenantId,
-      conversationId: input.conversationId,
-      body: "Sigo intentando ayudarte con lo que está en la ficha y las FAQ. Un asesor tomará el chat si hace falta.",
-      actorName: BOT_ACTOR,
-    });
-  } catch {
-    /* ignore */
-  }
+  await sendHandoffWaitNotice(input.tenantId, input.conversationId);
   return { handled: true, reason: "handoff-espera" };
 }

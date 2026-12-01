@@ -1,6 +1,7 @@
 import { orderMargin, type StoreOrder } from "@/lib/store-order";
 import { linesFormSizeHold } from "@/components/panel/order-panel-lines-form-item";
 import { linesFormDraftLines } from "@/components/panel/order-panel-lines-form-derived-draft";
+import { linesFormMoneyTouched } from "@/components/panel/order-panel-lines-form-derived-money";
 import { linesFormHelpCopy } from "@/components/panel/order-panel-lines-form-help";
 import type { LinesFormLine } from "@/components/panel/order-panel-lines-form-line";
 import type { OrderableProduct } from "@/server/catalog-store";
@@ -24,14 +25,7 @@ export function linesFormDerived(
     .map((line) => `${line.sku}:${line.variant ?? ""}:${line.sizeKind ?? ""}:${line.quantity}`)
     .join("|");
   const unchanged = draftSignature === signature;
-  const moneyTouched =
-    lines.length !== order.lines.length ||
-    lines.some((line) => {
-      const previous = order.lines.find(
-        (item) => item.sku === line.sku && (item.variant ?? "") === line.sourceVariant,
-      );
-      return previous !== undefined && String(previous.quantity) !== line.quantity.trim();
-    });
+  const moneyTouched = linesFormMoneyTouched(order, lines);
   const canSave = !sizeHold && !unchanged && Number.isFinite(preview) && (canManageOrderMoney || !moneyTouched);
   const quantityInvalid = !Number.isFinite(preview);
   const draftLines = linesFormDraftLines(lines, Number.isFinite(preview));

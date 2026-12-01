@@ -4,13 +4,7 @@ import { ProfitabilityResultsPanel } from "@/components/panel/profitability-resu
 import type { ProfitabilityScreenResultsProps } from "@/components/panel/profitability-screen-results-props";
 
 export function ProfitabilityScreenResults({
-  storePeriod,
-  basis,
-  onBasisChange,
-  onPeriodChange,
-  data,
-  orders,
-  canManageOrderMoney,
+  storePeriod, basis, onBasisChange, onPeriodChange, data, orders, canManageOrderMoney,
 }: ProfitabilityScreenResultsProps) {
   return (
     <section className="mt-5" aria-labelledby="resultados-reales">

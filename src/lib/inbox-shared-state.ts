@@ -1,10 +1,7 @@
 /** Tipos y estado base del Inbox (sin UI). */
 import { type PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
-import {
-  inboxEmptyState,
-  type InboxBundle,
-} from "@/lib/inbox-shared-state-types";
+import { inboxEmptyState, type InboxBundle } from "@/lib/inbox-shared-state-types";
 
 export {
   inboxEmptyState,

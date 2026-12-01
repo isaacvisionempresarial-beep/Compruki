@@ -1,7 +1,6 @@
-import { ORDER_SPANS, StatusFilter } from "@/components/panel/orders-screen-shared";
 import { OrdersScreenPeriodControlsDate } from "@/components/panel/orders-screen-period-controls-date";
+import { OrdersScreenPeriodControlsSpan } from "@/components/panel/orders-screen-period-controls-span";
 import type { OrdersScreenPeriodControlsProps } from "@/components/panel/orders-screen-period-controls-props";
-import { ordersInSpan } from "@/lib/store-order";
 
 export function OrdersScreenPeriodControls({
   orders,
@@ -13,27 +12,13 @@ export function OrdersScreenPeriodControls({
 }: OrdersScreenPeriodControlsProps) {
   return (
     <div className="elevate-1 mt-3 grid items-stretch gap-4 rounded-[14px] border border-line bg-card px-3 py-3 sm:grid-cols-2 sm:gap-x-6">
-      <div className="flex min-w-0 flex-col">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Período</p>
-        <p className="mt-0.5 text-xs leading-5 text-muted">
-          Cambia las cifras y la lista. Por atender no se recorta.
-        </p>
-        <div
-          className="mt-3 flex flex-wrap gap-2 sm:mt-auto sm:pt-3"
-          role="radiogroup"
-          aria-label="Período de las cifras y la lista"
-        >
-          {ORDER_SPANS.map((item) => (
-            <StatusFilter
-              key={item.id}
-              label={item.label}
-              count={ordersInSpan(orders, item.id, today, basis).length}
-              selected={span === item.id}
-              onSelect={() => setSpan(item.id)}
-            />
-          ))}
-        </div>
-      </div>
+      <OrdersScreenPeriodControlsSpan
+        orders={orders}
+        today={today}
+        span={span}
+        setSpan={setSpan}
+        basis={basis}
+      />
       <OrdersScreenPeriodControlsDate
         orders={orders}
         today={today}

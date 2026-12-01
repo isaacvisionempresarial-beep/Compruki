@@ -6,17 +6,8 @@ import { InboxCrmStripActiveMetaForm } from "@/components/panel/inbox-crm-strip-
 import type { InboxCrmStripActiveMetaProps } from "@/components/panel/inbox-crm-strip-active-meta-props";
 
 export function InboxCrmStripActiveMeta({
-  active,
-  activeFollowup,
-  openFollowups,
-  cycleCrmFollowup,
-  crmTriageAdvanceIntentRef,
-  crmMetaAction,
-  savingCrmMeta,
-  assignees,
-  shownOrders,
-  extraOrders,
-  phoneKey,
+  active, activeFollowup, openFollowups, cycleCrmFollowup, crmTriageAdvanceIntentRef,
+  crmMetaAction, savingCrmMeta, assignees, shownOrders, extraOrders, phoneKey,
 }: InboxCrmStripActiveMetaProps) {
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-muted">

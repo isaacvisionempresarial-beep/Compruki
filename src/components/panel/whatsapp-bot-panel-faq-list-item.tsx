@@ -5,18 +5,8 @@ import { WhatsAppBotPanelFaqEditForm } from "@/components/panel/whatsapp-bot-pan
 import type { WhatsAppBotPanelFaqListItemProps } from "@/components/panel/whatsapp-bot-panel-faq-list-item-props";
 import { WhatsAppBotPanelFaqRow } from "@/components/panel/whatsapp-bot-panel-faq-row";
 
-export function WhatsAppBotPanelFaqListItem({
-  entry,
-  editing,
-  faqReady,
-  faqAction,
-  savingFaq,
-  deleteAction,
-  deleting,
-  toggleAction,
-  toggling,
-  setEditingId,
-}: WhatsAppBotPanelFaqListItemProps) {
+export function WhatsAppBotPanelFaqListItem(props: WhatsAppBotPanelFaqListItemProps) {
+  const { entry, editing, faqAction, savingFaq, setEditingId } = props;
   return (
     <li
       className={cx(
@@ -32,15 +22,7 @@ export function WhatsAppBotPanelFaqListItem({
           onDone={() => setEditingId(null)}
         />
       ) : (
-        <WhatsAppBotPanelFaqRow
-          entry={entry}
-          faqReady={faqReady}
-          deleteAction={deleteAction}
-          deleting={deleting}
-          toggleAction={toggleAction}
-          toggling={toggling}
-          onEdit={() => setEditingId(entry.id)}
-        />
+        <WhatsAppBotPanelFaqRow {...props} onEdit={() => setEditingId(entry.id)} />
       )}
     </li>
   );

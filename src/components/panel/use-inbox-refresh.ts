@@ -1,18 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 
-export function useInboxNowTick() {
-  const [nowTick, setNowTick] = useState(() => Date.now());
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNowTick(Date.now()), 60_000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return nowTick;
-}
+export { useInboxNowTick } from "@/components/panel/use-inbox-now-tick";
 
 /** Polls de `router.refresh` tras envío y cuando la pestaña vuelve al foco. */
 export function useInboxPollRefresh({

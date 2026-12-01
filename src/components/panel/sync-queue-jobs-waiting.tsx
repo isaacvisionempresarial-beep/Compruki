@@ -2,13 +2,7 @@
 
 import type { StoreOrder } from "@/lib/store-order";
 
-export function SyncQueueWaitingList({
-  waiting,
-  tableReady,
-  canEnqueue,
-  queueAction,
-  queuePending,
-}: {
+export function SyncQueueWaitingList({ waiting, tableReady, canEnqueue, queueAction, queuePending }: {
   waiting: StoreOrder[];
   tableReady: boolean;
   canEnqueue: boolean;

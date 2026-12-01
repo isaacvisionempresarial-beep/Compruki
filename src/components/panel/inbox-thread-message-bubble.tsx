@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  InboxThreadMessageBubbleAuthor,
-  InboxThreadMessageBubbleFooter,
-} from "@/components/panel/inbox-thread-message-bubble-meta";
+import { InboxThreadMessageBubbleAuthor, InboxThreadMessageBubbleFooter } from "@/components/panel/inbox-thread-message-bubble-meta";
 import type { InboxThreadMessageBubbleProps } from "@/components/panel/inbox-thread-message-bubble-types";
 import { InboxThreadMessageMedia } from "@/components/panel/inbox-thread-message-media";
 import { cx } from "@/lib/cx";
@@ -12,12 +9,7 @@ import { outboundAuthor } from "@/lib/inbox-shared";
 export type { InboxThreadMessageBubbleProps } from "@/components/panel/inbox-thread-message-bubble-types";
 
 export function InboxThreadMessageBubble({
-  msg,
-  brokenMediaIds,
-  setBrokenMediaIds,
-  copyMessageBody,
-  copiedMsgId,
-  deliveryMark,
+  msg, brokenMediaIds, setBrokenMediaIds, copyMessageBody, copiedMsgId, deliveryMark,
 }: InboxThreadMessageBubbleProps) {
   const failed = msg.direction === "outbound" && msg.deliveryStatus === "failed";
   const author = msg.direction === "outbound" ? outboundAuthor(msg.createdBy) : null;

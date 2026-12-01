@@ -4,6 +4,7 @@ import {
   findAuthUserIdByEmail,
   insertTeamMembership,
 } from "@/server/team-members-invite-send-auth";
+import { loadInviteRole } from "@/server/team-members-invite-send-role";
 
 export async function inviteTeamMember(
   tenantId: string,
@@ -13,13 +14,7 @@ export async function inviteTeamMember(
   if (!email.includes("@")) throw new Error("Correo inválido.");
 
   const admin = createAdminSupabase();
-  const { data: role, error: roleError } = await admin
-    .from("panel_roles")
-    .select("id, key, active")
-    .eq("tenant_id", tenantId)
-    .eq("id", input.roleId)
-    .maybeSingle();
-  if (roleError || !role || role.active === false) throw new Error("Rol no válido o inactivo.");
+  const role = await loadInviteRole(admin, tenantId, input.roleId);
 
   let userId = await findAuthUserIdByEmail(email);
   let invited = false;

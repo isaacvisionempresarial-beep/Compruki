@@ -1,15 +1,8 @@
 import Link from "next/link";
 import { formatCop } from "@/lib/format";
 
-export function ProfitabilityAnalystPanelSummary({
-  ordersSummary,
-}: {
-  ordersSummary: {
-    revenue: number;
-    estimatedMargin: number;
-    orderCount: number;
-    missingCostLines: number;
-  };
+export function ProfitabilityAnalystPanelSummary({ ordersSummary }: {
+  ordersSummary: { revenue: number; estimatedMargin: number; orderCount: number; missingCostLines: number };
 }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-2">

@@ -1,13 +1,7 @@
 import { Field, selectCompactClass } from "@/components/store/checkout-screen-shared";
 import { CheckoutDeliveryPlaceDepartment } from "@/components/store/checkout-delivery-place-department";
 
-export function CheckoutDeliveryPlaceRegionFields({
-  department,
-  setDepartment,
-  city,
-  setCity,
-  cities,
-}: {
+export function CheckoutDeliveryPlaceRegionFields({ department, setDepartment, city, setCity, cities }: {
   department: string;
   setDepartment: (value: string) => void;
   city: string;

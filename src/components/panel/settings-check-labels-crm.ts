@@ -1,3 +1,4 @@
+import { SETTINGS_CHECK_LABELS_CRM_ENV } from "@/components/panel/settings-check-labels-crm-env";
 import type { SettingsCheckLabel } from "@/components/panel/settings-check-labels-types";
 
 export const SETTINGS_CHECK_LABELS_CRM: SettingsCheckLabel[] = [
@@ -36,14 +37,5 @@ export const SETTINGS_CHECK_LABELS_CRM: SettingsCheckLabel[] = [
     label: "tenant_quick_replies (026)",
     hint: "Migración supabase/migrations/026_tenant_quick_replies.sql. Sin ella el Inbox usa respuestas fijas.",
   },
-  {
-    key: "whatsappMetaEnv",
-    label: "META_WA_* (Railway)",
-    hint: "Token, Phone Number ID, verify token y app secret. Panel: /panel/whatsapp.",
-  },
-  {
-    key: "cronSecret",
-    label: "CRON_SECRET (retoma bot)",
-    hint: "En producción solo CRON_SECRET + Bearer. Guía: docs/OPS_PILOTO.md. Cron cada 10–15 min → /api/cron/whatsapp-bot.",
-  },
+  ...SETTINGS_CHECK_LABELS_CRM_ENV,
 ];

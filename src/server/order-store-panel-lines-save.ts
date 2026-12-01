@@ -1,12 +1,9 @@
 import { bogotaNow } from "@/lib/catalog";
-import { formatCop } from "@/lib/format";
 import { orderTotal, validateLineEdits, type LineEdit, type StoreOrder } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
-import {
-  lineMoneyTouched,
-  orderLinesSaveLead,
-} from "@/server/order-store-panel-lines-save-summary";
+import { lineMoneyTouched, orderLinesSaveLead } from "@/server/order-store-panel-lines-save-summary";
+import { orderLinesSaveNote } from "@/server/order-store-panel-lines-save-note";
 import { orderLinesUnchanged } from "@/server/order-store-panel-lines-save-same";
 
 export async function saveOrderLines(
@@ -38,12 +35,7 @@ export async function saveOrderLines(
     lines,
     total,
     history: [
-      {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
-        summary: `${lead} ${total === current.total ? "El total guardado no cambió." : `El total guardado quedó en ${formatCop(total)}.`} No es dinero cobrado. El precio guardado de cada línea que sigue no cambió. El catálogo no cambió. Dropi no está conectado: no se entera desde aquí.`,
-      },
+      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: orderLinesSaveNote(lead, total, current.total) },
       ...current.history,
     ],
   };

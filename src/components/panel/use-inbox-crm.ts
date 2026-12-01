@@ -5,38 +5,16 @@ import { createInboxCrmMutations } from "@/components/panel/use-inbox-crm-mutati
 import type { UseInboxCrmProps } from "@/components/panel/use-inbox-crm-props";
 
 /** Acciones CRM del hilo activo + avance de cola tras resolver/posponer. */
-export function useInboxCrm({
-  activeId,
-  active,
-  activeFollowup,
-  messages,
-  filter,
-  actorUserId,
-  following,
-  savingCrmMeta,
-  movingCrmStage,
-  followAction,
-  crmMetaAction,
-  crmStageAction,
-  crmTriageAdvanceIntentRef,
-  crmQueueAdvanceRef,
-  setCrmFocusId,
-  setQueueNotice,
-  openCrmQueue,
-}: UseInboxCrmProps) {
-  const mutations = createInboxCrmMutations({
-    activeId,
-    active,
-    activeFollowup,
-    messages,
-    following,
-    savingCrmMeta,
-    movingCrmStage,
-    followAction,
-    crmMetaAction,
-    crmStageAction,
-    crmTriageAdvanceIntentRef,
-  });
+export function useInboxCrm(props: UseInboxCrmProps) {
+  const {
+    filter,
+    actorUserId,
+    crmQueueAdvanceRef,
+    setCrmFocusId,
+    setQueueNotice,
+    openCrmQueue,
+  } = props;
+  const mutations = createInboxCrmMutations(props);
 
   crmQueueAdvanceRef.current = createInboxCrmQueueAdvance({
     filter,

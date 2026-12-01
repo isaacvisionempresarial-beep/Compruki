@@ -3,11 +3,7 @@
 import type { SaasGuide } from "@/server/agent-saas-guide";
 import { SaasGuidePanelResultSections } from "@/components/panel/saas-guide-panel-result-sections";
 
-export function SaasGuidePanelResultBody({
-  guide,
-  copied,
-  onCopySupport,
-}: {
+export function SaasGuidePanelResultBody({ guide, copied, onCopySupport }: {
   guide: SaasGuide;
   copied: "ok" | "fail" | null;
   onCopySupport: () => void;
@@ -36,14 +32,10 @@ export function SaasGuidePanelResultBody({
         </button>
       </nav>
       {copied === "ok" ? (
-        <p role="status" className="text-xs text-accent-strong">
-          Listo para pegarla. Desde aquí no se abre ticket.
-        </p>
+        <p role="status" className="text-xs text-accent-strong">Listo para pegarla. Desde aquí no se abre ticket.</p>
       ) : null}
       {copied === "fail" ? (
-        <p role="alert" className="text-xs text-danger">
-          No se pudo copiar.
-        </p>
+        <p role="alert" className="text-xs text-danger">No se pudo copiar.</p>
       ) : null}
     </div>
   );

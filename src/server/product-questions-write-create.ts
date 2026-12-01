@@ -1,9 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { findOpenDuplicateProductQuestion } from "@/server/product-questions-read";
-import {
-  missingProductQuestionsTable,
-} from "@/server/product-questions-types";
+import { missingProductQuestionsTable } from "@/server/product-questions-types";
 
 export async function createProductQuestion(input: {
   productSku: string;
@@ -11,9 +9,7 @@ export async function createProductQuestion(input: {
   autoReply: string;
 }): Promise<{ error: string | null; id: string | null; duplicate: boolean }> {
   const duplicate = await findOpenDuplicateProductQuestion(input.productSku, input.question);
-  if (duplicate) {
-    return { error: null, id: duplicate.id, duplicate: true };
-  }
+  if (duplicate) return { error: null, id: duplicate.id, duplicate: true };
 
   try {
     const tenantId = await getPilotTenantId();

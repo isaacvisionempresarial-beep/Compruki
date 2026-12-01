@@ -23,26 +23,16 @@ export const NOTICE_DETAIL =
   "Aviso operativo: no hay autorización para enviar. No se reintenta. La recuperación es anotar el número a mano. El cliente no recibe este aviso.";
 
 export function presentJob(row: LinkRow): DropiQueuedJob {
+  const base = { orderId: row.order_id, orderNumber: row.order_number };
   const noted = row.external_order_id?.trim();
   if (noted) {
-    return {
-      orderId: row.order_id,
-      orderNumber: row.order_number,
-      status: "conciliado",
-      detail: `${RECONCILED_DETAIL} Número ${noted}. El total guardado no cambió.`,
-    };
+    return { ...base, status: "conciliado", detail: `${RECONCILED_DETAIL} Número ${noted}. El total guardado no cambió.` };
   }
   if (row.sync_status === "incidencia") {
-    return {
-      orderId: row.order_id,
-      orderNumber: row.order_number,
-      status: "aviso",
-      detail: `${NOTICE_DETAIL} El total guardado no cambió.`,
-    };
+    return { ...base, status: "aviso", detail: `${NOTICE_DETAIL} El total guardado no cambió.` };
   }
   return {
-    orderId: row.order_id,
-    orderNumber: row.order_number,
+    ...base,
     status: "bloqueado",
     detail:
       row.sync_status === "bloqueado"

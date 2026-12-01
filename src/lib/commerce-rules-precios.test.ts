@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  orderMargin,
-  orderRealizedMargin,
-  orderTotal,
-  summarizeStoreOrders,
-  validateLineEdits,
-} from "@/lib/store-order";
+import { orderMargin, orderRealizedMargin, orderTotal, summarizeStoreOrders, validateLineEdits } from "@/lib/store-order";
+
 import { order } from "@/lib/commerce-rules-fixtures";
 
 describe("precios y utilidad", () => {

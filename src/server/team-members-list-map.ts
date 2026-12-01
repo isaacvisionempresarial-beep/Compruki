@@ -1,5 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { panelActorName } from "@/server/panel-auth";
+import { resolveInviteStatus } from "@/server/team-members-list-invite";
 import { listTeamRoles } from "@/server/team-roles";
 import type { TeamMember } from "@/server/team-types";
 
@@ -22,18 +23,7 @@ export async function mapMembers(
       (row.role_id ? roleById.get(String(row.role_id)) : null) ||
       roleByKey.get(row.role === "owner" ? "owner" : "operator") ||
       null;
-    const emailConfirmed = Boolean(user?.email_confirmed_at || user?.last_sign_in_at);
-    const storedStatus = String(row.invite_status || "active");
-    let inviteStatus: "pending" | "active" =
-      !legacy && storedStatus === "pending" && !emailConfirmed ? "pending" : "active";
-    if (!legacy && storedStatus === "pending" && emailConfirmed) {
-      inviteStatus = "active";
-      try {
-        await admin.from("memberships").update({ invite_status: "active" }).eq("id", String(row.id));
-      } catch {
-        /* ignore */
-      }
-    }
+    const inviteStatus = await resolveInviteStatus(admin, row, legacy, user);
     members.push({
       membershipId: String(row.id),
       userId,

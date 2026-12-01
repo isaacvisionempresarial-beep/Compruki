@@ -1,3 +1,4 @@
+import { PendingApprovalsDraftFormActionsMessages } from "@/components/panel/pending-approvals-draft-form-actions-messages";
 import type { PendingApprovalsDraftFormActionsToolsProps } from "@/components/panel/pending-approvals-draft-form-actions-tools-props";
 
 export function PendingApprovalsDraftFormActionsTools({
@@ -31,16 +32,7 @@ export function PendingApprovalsDraftFormActionsTools({
           {pending ? "…" : "Rechazar"}
         </button>
       </nav>
-      {state.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
-          {state.error}
-        </p>
-      ) : null}
-      {state.message ? (
-        <p role="status" className="text-sm font-medium text-accent-strong">
-          {state.message}
-        </p>
-      ) : null}
+      <PendingApprovalsDraftFormActionsMessages state={state} />
     </>
   );
 }

@@ -12,12 +12,12 @@ export async function generateAnalystReadingWithOpenAI(input: {
   cifras: AnalystReading;
 }): Promise<AnalystReading> {
   const { focus, margins, scenarios, orders, cifras } = input;
+  const keep = (reading: AnalystReading) => {
+    rememberAnalystReading(reading);
+    return reading;
+  };
   const { openAIKeyConfigured } = await import("@/server/openai-client");
-  if (!openAIKeyConfigured()) {
-    rememberAnalystReading(cifras);
-    return cifras;
-  }
-
+  if (!openAIKeyConfigured()) return keep(cifras);
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const payload = buildAnalystOpenAIPayload({ focus, margins, scenarios, orders });
@@ -26,28 +26,11 @@ export async function generateAnalystReadingWithOpenAI(input: {
       user: payload.user,
       maxTokens: 400,
     });
-
-    if (!completion.ok) {
-      rememberAnalystReading(cifras);
-      return cifras;
-    }
-
+    if (!completion.ok) return keep(cifras);
     const bullets = parseOpenAIAnalystReading(completion.text);
-    if (!bullets) {
-      rememberAnalystReading(cifras);
-      return cifras;
-    }
-
-    const reading: AnalystReading = {
-      focusSku: focus,
-      bullets,
-      via: "openai",
-      costEstimateCop: completion.costEstimateCop,
-    };
-    rememberAnalystReading(reading);
-    return reading;
+    if (!bullets) return keep(cifras);
+    return keep({ focusSku: focus, bullets, via: "openai", costEstimateCop: completion.costEstimateCop });
   } catch {
-    rememberAnalystReading(cifras);
-    return cifras;
+    return keep(cifras);
   }
 }

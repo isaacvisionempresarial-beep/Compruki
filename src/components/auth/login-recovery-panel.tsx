@@ -6,10 +6,7 @@ import { LoginRecoveryForm } from "@/components/auth/login-recovery-form";
 import { requestPasswordReset, type RecoverState } from "@/server/auth";
 
 export function LoginRecoveryPanel({ onBack, linkError }: { onBack: () => void; linkError?: boolean }) {
-  const [state, formAction, pending] = useActionState(requestPasswordReset, {
-    error: null,
-    sent: false,
-  } satisfies RecoverState);
+  const [state, formAction, pending] = useActionState(requestPasswordReset, { error: null, sent: false } satisfies RecoverState);
   const [email, setEmail] = useState("");
   const canSend = Boolean(email.trim() && email.includes("@"));
 
@@ -28,12 +25,8 @@ export function LoginRecoveryPanel({ onBack, linkError }: { onBack: () => void; 
       ) : null}
 
       <LoginRecoveryForm
-        formAction={formAction}
-        pending={pending}
-        state={state}
-        email={email}
-        setEmail={setEmail}
-        canSend={canSend}
+        formAction={formAction} pending={pending} state={state}
+        email={email} setEmail={setEmail} canSend={canSend}
       />
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">

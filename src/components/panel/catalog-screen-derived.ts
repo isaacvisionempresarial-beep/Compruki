@@ -2,22 +2,14 @@
 
 import { useMemo } from "react";
 import { catalogDriftText, pendingSizeHolds } from "@/lib/store-order";
-import {
-  matchesCatalogProduct,
-} from "@/components/panel/catalog-screen-shared";
+import { matchesCatalogProduct } from "@/components/panel/catalog-screen-shared";
 import { buildCatalogRowDrift } from "@/components/panel/catalog-screen-derived-row-drift";
 import { catalogProductMatchesQuery, skusFromOrders } from "@/components/panel/catalog-screen-derived-search";
 import type { UseCatalogScreenDerivedProps } from "@/components/panel/catalog-screen-derived-props";
 
 export type { CatalogRowDrift } from "@/components/panel/catalog-screen-derived-types";
 
-export function useCatalogScreenDerived({
-  products,
-  orders,
-  query,
-  filter,
-  openQuestionCounts,
-}: UseCatalogScreenDerivedProps) {
+export function useCatalogScreenDerived({ products, orders, query, filter, openQuestionCounts }: UseCatalogScreenDerivedProps) {
   const skusInOrders = useMemo(() => skusFromOrders(orders), [orders]);
 
   const holds = useMemo(

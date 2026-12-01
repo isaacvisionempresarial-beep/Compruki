@@ -7,15 +7,8 @@ import { ConnectionsScreenPanels } from "@/components/panel/connections-screen-p
 import type { ConnectionsScreenProps } from "@/components/panel/connections-screen-props";
 
 export function ConnectionsScreen({
-  healthOk,
-  tenantPilotOk,
-  openaiConnected = false,
-  openaiKeyConfigured = false,
-  connection,
-  jobs,
-  canProbeOpenAI = false,
-  siteUrl = null,
-  plannedDomain = "compruki.com",
+  healthOk, tenantPilotOk, openaiConnected = false, openaiKeyConfigured = false,
+  connection, jobs, canProbeOpenAI = false, siteUrl = null, plannedDomain = "compruki.com",
 }: ConnectionsScreenProps) {
   const publicBase = siteUrl ?? `https://${plannedDomain}`;
   const a = useConnectionsScreenActions();

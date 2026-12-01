@@ -2,12 +2,9 @@
 
 import { InboxComposerSendSuccessCrmSnooze } from "@/components/panel/inbox-composer-send-success-crm-snooze";
 import { InboxComposerSendSuccessCrmDone } from "@/components/panel/inbox-composer-send-success-crm-done";
+import { InboxComposerSendSuccessCrmActiveNext } from "@/components/panel/inbox-composer-send-success-crm-active-next";
 import type { InboxComposerSendSuccessCrmActiveProps } from "@/components/panel/inbox-composer-send-success-crm-active-props";
-import {
-  followupStageLabel,
-  forwardFollowupStage,
-} from "@/lib/crm-pipeline";
-import { inboxBtn as btn } from "@/lib/inbox-shared";
+import { forwardFollowupStage } from "@/lib/crm-pipeline";
 
 export function InboxComposerSendSuccessCrmActive({
   active,
@@ -31,15 +28,11 @@ export function InboxComposerSendSuccessCrmActive({
         resolveFollowAction={resolveFollowAction}
       />
       {nextStage ? (
-        <button
-          type="button"
-          className={btn}
-          title={`Avanzar a ${followupStageLabel(nextStage)} (tecla S)`}
-          disabled={movingCrmStage}
-          onClick={() => advanceActiveCrmStage(nextStage)}
-        >
-          {movingCrmStage ? "…" : `→ ${followupStageLabel(nextStage)}`}
-        </button>
+        <InboxComposerSendSuccessCrmActiveNext
+          nextStage={nextStage}
+          movingCrmStage={movingCrmStage}
+          advanceActiveCrmStage={advanceActiveCrmStage}
+        />
       ) : null}
       <InboxComposerSendSuccessCrmSnooze
         activeFollowup={activeFollowup}

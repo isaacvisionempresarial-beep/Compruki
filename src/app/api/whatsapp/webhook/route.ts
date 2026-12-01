@@ -14,9 +14,8 @@ export const runtime = "nodejs";
  */
 export async function GET(request: Request) {
   try {
-    if (!metaWaConfigured()) {
-      return plain("WhatsApp no configurado", 503);
-    }
+    if (!metaWaConfigured()) return plain("WhatsApp no configurado", 503);
+
     const challenge = verifyWebhookChallenge(new URL(request.url).searchParams);
     if (!challenge) return plain("Forbidden", 403);
     return plain(challenge, 200);
@@ -28,15 +27,13 @@ export async function GET(request: Request) {
 /** Eventos entrantes (mensajes y estados de entrega). */
 export async function POST(request: Request) {
   try {
-    if (!metaWaConfigured()) {
-      return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
-    }
+    if (!metaWaConfigured()) return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
+
     const env = requireMetaWaEnv();
     const rawBody = new Uint8Array(await request.arrayBuffer());
     const signature = request.headers.get("x-hub-signature-256");
-    if (!verifyMetaSignature(env.appSecret, signature, rawBody)) {
-      return NextResponse.json({ ok: false, error: "invalid_signature" }, { status: 401 });
-    }
+    if (!verifyMetaSignature(env.appSecret, signature, rawBody)) return NextResponse.json({ ok: false, error: "invalid_signature" }, { status: 401 });
+
 
     let payload: unknown;
     try {

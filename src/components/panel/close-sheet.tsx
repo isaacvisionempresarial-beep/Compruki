@@ -8,23 +8,10 @@ import { useCloseSheetDerived } from "@/components/panel/close-sheet-derived";
 import type { CloseSheetProps } from "@/components/panel/close-sheet-props";
 
 export function CloseSheet({
-  orders,
-  rest = [],
-  period,
-  basis,
-  guides = [],
-  priceGuides = [],
-  costGuides = [],
-  fieldId,
+  orders, rest = [], period, basis, guides = [], priceGuides = [], costGuides = [], fieldId,
 }: CloseSheetProps) {
   const { text, summary, products, periodShift, drifted, costDrifted } = useCloseSheetDerived({
-    orders,
-    rest,
-    period,
-    basis,
-    guides,
-    priceGuides,
-    costGuides,
+    orders, rest, period, basis, guides, priceGuides, costGuides,
   });
 
   return (

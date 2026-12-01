@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { CatalogProduct } from "@/lib/catalog";
-import { cx } from "@/lib/cx";
-import { formatCop } from "@/lib/format";
+import { ProductEditorHeaderMargin } from "@/components/panel/product-editor-header-margin";
 import { CampaignLink, ProductMarks } from "@/components/panel/catalog-shared";
 
 export function ProductEditorHeader({
@@ -27,14 +26,7 @@ export function ProductEditorHeader({
         </h1>
         <p className="mt-0.5 text-xs text-muted">
           {product ? `SKU ${product.sku}` : "Alta de producto"}
-          {margin !== null ? (
-            <>
-              {" · "}
-              <span className={cx("font-semibold tabular-nums", margin < 0 ? "text-warning" : "text-accent-strong")}>
-                margen {formatCop(margin)}
-              </span>
-            </>
-          ) : null}
+          <ProductEditorHeaderMargin margin={margin} />
         </p>
         {product ? <CampaignLink product={product} compact /> : null}
       </div>

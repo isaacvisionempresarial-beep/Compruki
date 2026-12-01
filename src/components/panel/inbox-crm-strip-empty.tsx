@@ -1,5 +1,6 @@
 "use client";
 
+import { InboxCrmStripEmptyCreate } from "@/components/panel/inbox-crm-strip-empty-create";
 import { InboxCrmStripOrderLinks } from "@/components/panel/inbox-crm-strip-order-links";
 import type { InboxCrmStripEmptyProps } from "@/components/panel/inbox-crm-strip-empty-props";
 
@@ -24,24 +25,11 @@ export function InboxCrmStripEmpty({
       )}
       <span className="text-muted">·</span>
       <span className="text-muted">Sin CRM</span>
-      <button
-        type="button"
-        className="font-semibold text-ink underline-offset-2 hover:underline"
-        title="Crear seguimiento para hoy (tecla T)"
-        disabled={following}
-        onClick={createCrmHoy}
-      >
-        {following ? "…" : "Hoy"}
-      </button>
-      <button
-        type="button"
-        className="font-semibold text-ink underline-offset-2 hover:underline"
-        title="Crear seguimiento para mañana (tecla N)"
-        disabled={following}
-        onClick={createCrmTomorrow}
-      >
-        {following ? "…" : "Mañana"}
-      </button>
+      <InboxCrmStripEmptyCreate
+        following={following}
+        createCrmHoy={createCrmHoy}
+        createCrmTomorrow={createCrmTomorrow}
+      />
     </div>
   );
 }

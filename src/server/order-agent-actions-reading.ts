@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { generateOrderReading } from "@/server/agent-order-reading";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
+import { recordAgentPolicyDenied } from "@/server/order-agent-actions-denied";
 import {
   orderReadingHref,
   redirectMissingOrder,
@@ -20,13 +21,7 @@ export async function runOrderReadingAction(formData: FormData) {
 
   const policy = await evaluateAgentPolicy("AG-06");
   if (!policy.ok) {
-    await recordAgentRun({
-      agentId: "AG-06",
-      status: "cancelled",
-      summary: policy.reason,
-      createdBy: access.user.id,
-      actorName: access.actorName,
-    });
+    await recordAgentPolicyDenied("AG-06", access, policy.reason);
     redirect(
       orderReadingHref(number, {
         agente: "AG-06",

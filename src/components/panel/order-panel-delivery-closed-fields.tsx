@@ -1,4 +1,5 @@
 import { freightInput } from "@/components/panel/order-panel-shared";
+import { ClosedDepartmentPreview } from "@/components/panel/order-panel-delivery-closed-fields-preview";
 
 export function ClosedDepartmentFormFields({
   orderId,
@@ -37,12 +38,7 @@ export function ClosedDepartmentFormFields({
           No cambia el estado ni el cobro. El total guardado no cambia.
         </span>
       </label>
-      {previewText ? (
-        <p className="text-sm leading-5 text-ink">
-          Si anotas el departamento, el texto para Dropi queda así. Dropi no está conectado: no crea el pedido ahí. El total guardado no cambia.
-          <span className="mt-1 block whitespace-pre-line font-normal text-muted">{previewText}</span>
-        </p>
-      ) : null}
+      <ClosedDepartmentPreview previewText={previewText} />
     </>
   );
 }

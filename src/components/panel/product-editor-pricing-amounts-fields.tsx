@@ -3,6 +3,13 @@
 import { MoneyField } from "@/components/panel/product-editor-shared";
 import type { ProductEditorPricingAmountsFieldsProps } from "@/components/panel/product-editor-pricing-amounts-fields-props";
 
+const AMOUNT_FIELDS = [
+  { key: "price", label: "Precio", title: "Precio de venta" },
+  { key: "cost", label: "Costo", title: "Costo del producto" },
+  { key: "shipping", label: "Envío", title: "Envío estimado" },
+  { key: "commissions", label: "Comisiones", title: "Comisiones estimadas" },
+] as const;
+
 export function ProductEditorPricingAmountsFields({
   amounts,
   setAmounts,
@@ -10,38 +17,17 @@ export function ProductEditorPricingAmountsFields({
 }: ProductEditorPricingAmountsFieldsProps) {
   return (
     <div className="mt-1.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-      <MoneyField
-        label="Precio"
-        name="price"
-        title="Precio de venta"
-        value={amounts.price}
-        readOnly={!canManageCommerce}
-        onValue={(price) => setAmounts((current) => ({ ...current, price }))}
-      />
-      <MoneyField
-        label="Costo"
-        name="cost"
-        title="Costo del producto"
-        value={amounts.cost}
-        readOnly={!canManageCommerce}
-        onValue={(cost) => setAmounts((current) => ({ ...current, cost }))}
-      />
-      <MoneyField
-        label="Envío"
-        name="shipping"
-        title="Envío estimado"
-        value={amounts.shipping}
-        readOnly={!canManageCommerce}
-        onValue={(shipping) => setAmounts((current) => ({ ...current, shipping }))}
-      />
-      <MoneyField
-        label="Comisiones"
-        name="commissions"
-        title="Comisiones estimadas"
-        value={amounts.commissions}
-        readOnly={!canManageCommerce}
-        onValue={(commissions) => setAmounts((current) => ({ ...current, commissions }))}
-      />
+      {AMOUNT_FIELDS.map(({ key, label, title }) => (
+        <MoneyField
+          key={key}
+          label={label}
+          name={key}
+          title={title}
+          value={amounts[key]}
+          readOnly={!canManageCommerce}
+          onValue={(value) => setAmounts((current) => ({ ...current, [key]: value }))}
+        />
+      ))}
     </div>
   );
 }

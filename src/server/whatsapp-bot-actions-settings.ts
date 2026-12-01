@@ -3,8 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { runWhatsAppBotMaintenance } from "@/server/whatsapp-bot";
 import { updateWhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
-import type { BotPanelState } from "@/server/whatsapp-bot-actions-shared";
-import { requireWaManage } from "@/server/whatsapp-bot-actions-shared";
+import { requireWaManage, type BotPanelState } from "@/server/whatsapp-bot-actions-shared";
 
 export async function runBotMaintenanceAction(
   _prev: BotPanelState,
@@ -13,10 +12,7 @@ export async function runBotMaintenanceAction(
   const access = await requireWaManage();
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   try {
-    const result = await runWhatsAppBotMaintenance(access.tenantId, {
-      reengageLimit: 20,
-      handoffLimit: 30,
-    });
+    const result = await runWhatsAppBotMaintenance(access.tenantId, { reengageLimit: 20, handoffLimit: 30 });
     revalidatePath("/panel/whatsapp");
     revalidatePath("/panel/inbox");
     return {
@@ -24,10 +20,8 @@ export async function runBotMaintenanceAction(
       ok: `Retoma: ${result.reengage.sent} envío(s) · Handoff→CRM: ${result.handoffs.escalated} caso(s).`,
     };
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message.slice(0, 160) : "No se pudo ejecutar retoma.",
-      ok: null,
-    };
+    const message = error instanceof Error ? error.message.slice(0, 160) : "No se pudo ejecutar retoma.";
+    return { error: message, ok: null };
   }
 }
 

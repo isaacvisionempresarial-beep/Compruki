@@ -5,15 +5,7 @@ import { LookupScreenFormFields } from "@/components/store/lookup-screen-form-fi
 import { LookupScreenFormSubmit } from "@/components/store/lookup-screen-form-submit";
 
 export function LookupScreenForm({
-  formAction,
-  pending,
-  number,
-  setNumber,
-  phone,
-  setPhone,
-  orderNumber,
-  phoneNumber,
-  canSearch,
+  formAction, pending, number, setNumber, phone, setPhone, orderNumber, phoneNumber, canSearch,
   state,
 }: {
   formAction: (payload: FormData) => void;

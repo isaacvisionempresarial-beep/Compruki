@@ -2,14 +2,7 @@
 
 import { cx } from "@/lib/cx";
 
-export function CustomersScreenHeaderStatus({
-  tableReady,
-  pipelineReady,
-  crmProReady,
-  flash,
-  error,
-  policyError,
-}: {
+export function CustomersScreenHeaderStatus({ tableReady, pipelineReady, crmProReady, flash, error, policyError }: {
   tableReady: boolean;
   pipelineReady: boolean;
   crmProReady: boolean;
@@ -35,12 +28,7 @@ export function CustomersScreenHeaderStatus({
         </p>
       ) : null}
       {flash ? (
-        <p
-          className={cx(
-            "mt-2 text-[11px] font-medium",
-            flash.includes("no se pudo") ? "text-warning" : "text-accent-strong",
-          )}
-        >
+        <p className={cx("mt-2 text-[11px] font-medium", flash.includes("no se pudo") ? "text-warning" : "text-accent-strong")}>
           {flash}
         </p>
       ) : null}

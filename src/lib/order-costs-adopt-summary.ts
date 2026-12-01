@@ -1,16 +1,10 @@
 import type { CostLine, CostOrder } from "@/lib/order-costs-types";
 import { skuCostScope } from "@/lib/order-costs-types";
 import { orderMargin, orderRealizedMargin } from "@/lib/order-costs-margin";
-import { formatCop } from "@/lib/format";
 import { catalogCostMix } from "@/lib/order-costs-adopt-summary-mix";
+import { costShiftSaved } from "@/lib/order-costs-adopt-summary-shift";
 
 export { catalogCostMix } from "@/lib/order-costs-adopt-summary-mix";
-
-function costShiftSaved(before: number | null, after: number) {
-  if (before === null) return `no cerraba y queda en ${formatCop(after)}`;
-  if (before === after) return `sigue en ${formatCop(after)}`;
-  return `pasa de ${formatCop(before)} a ${formatCop(after)}`;
-}
 
 export function catalogCostSummary(mode: "anotar" | "reemplazar", order?: CostOrder, nextLines?: CostLine[]) {
   const mix = order && nextLines ? catalogCostMix(order.lines, nextLines) : null;

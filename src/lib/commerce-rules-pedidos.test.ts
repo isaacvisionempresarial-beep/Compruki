@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  isStoreOrderId,
-  nextOrderNumber,
-  pendingCheckoutMatch,
-  pendingPhoneIsFull,
-  validateCheckout,
-} from "@/lib/store-order";
+import { isStoreOrderId, nextOrderNumber, pendingCheckoutMatch, pendingPhoneIsFull, validateCheckout } from "@/lib/store-order";
+
 import { checkout, order } from "@/lib/commerce-rules-fixtures";
 
 describe("pedidos y antiabuso", () => {

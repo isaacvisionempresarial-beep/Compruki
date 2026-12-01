@@ -2,19 +2,12 @@ import { chipMatchesCrmFilter } from "@/lib/inbox-queues";
 import { isCrmNavFilter, sortConversationsByCrm } from "@/lib/inbox-shared";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 import { filterCrmAdvanceQueue } from "@/components/panel/inbox-crm-queue-advance-filter";
-import {
-  crmQueueExhaustedNotice,
-  crmQueueFallbackNotice,
-} from "@/components/panel/inbox-crm-queue-advance-notices";
+import { crmQueueExhaustedNotice, crmQueueFallbackNotice } from "@/components/panel/inbox-crm-queue-advance-notices";
 import type { InboxCrmQueueAdvanceDeps } from "@/components/panel/inbox-crm-queue-advance-props";
 
 /** Avance automático de cola CRM tras resolver o posponer seguimiento. */
 export function createInboxCrmQueueAdvance({
-  filter,
-  actorUserId,
-  setCrmFocusId,
-  setQueueNotice,
-  openCrmQueue,
+  filter, actorUserId, setCrmFocusId, setQueueNotice, openCrmQueue,
 }: InboxCrmQueueAdvanceDeps) {
   return (state: InboxActionState, mode: "resolve" | "triage") => {
     if (!state.ok) return;

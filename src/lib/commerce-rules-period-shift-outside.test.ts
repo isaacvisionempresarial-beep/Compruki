@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { outsideCostCopyNote, periodCostShiftNote } from "@/lib/store-order";
 import { order } from "@/lib/commerce-rules-fixtures";
+import { OUTSIDE_COPY_ROWS, PREVIEW_GUIDE as previewGuide } from "@/lib/commerce-rules-period-shift-outside-cases";
+
 
 describe("precio de la ficha", () => {
   it("periodCostShiftNote fuera del período y outsideCostCopyNote", () => {
-    const previewGuide = { sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 };
     const outsideSum = periodCostShiftNote(
       [order({ number: "P-2090", status: "confirmado" })],
       [previewGuide],
@@ -29,15 +30,8 @@ describe("precio de la ficha", () => {
     expect(onlyAway).toContain("Fuera de este período, el margen estimado pasa de $30.000 a $20.000");
     expect(onlyAway).not.toContain("P-2096");
     expect(onlyAway).not.toContain("3001234567");
-    const outsideCopy = outsideCostCopyNote(
-      [
-        { number: "P-2100", status: "pendiente_confirmacion", unitPrice: 80_000, unitCost: 40_000, unitShipping: 8_000, unitCommissions: 2_000 },
-        { number: "P-2101", status: "cancelado", unitPrice: 80_000, unitCost: 30_000, unitShipping: 8_000, unitCommissions: 2_000 },
-        { number: "P-2102", status: "confirmado", unitPrice: 80_000, unitCost: 40_000, unitShipping: 8_000, unitCommissions: 2_000 },
-        { number: "P-2103", status: "devuelto", unitPrice: 80_000, unitShipping: 8_000, unitCommissions: 2_000 },
-      ],
-      previewGuide,
-    );
+    const outsideCopy = outsideCostCopyNote(OUTSIDE_COPY_ROWS, previewGuide);
+
     expect(outsideCopy).toContain("P-2100 y P-2101 guardan el costo en cifras distintas y pasarían a $50.000");
     expect(outsideCopy).toContain("Sigue pendiente: no entra al margen ni a la utilidad.");
     expect(outsideCopy).toContain("Está cancelado: no entra al margen ni a la utilidad.");
@@ -45,6 +39,6 @@ describe("precio de la ficha", () => {
     expect(outsideCopy).not.toContain("P-2102");
     expect(outsideCopy).not.toContain("P-2103");
     expect(outsideCopy).not.toContain("3001234567");
-    expect(outsideCostCopyNote([{ number: "P-2102", status: "confirmado", unitPrice: 80_000, unitCost: 40_000, unitShipping: 8_000, unitCommissions: 2_000 }], previewGuide)).toBe("");
+    expect(outsideCostCopyNote([OUTSIDE_COPY_ROWS[2]], previewGuide)).toBe("");
   });
 });

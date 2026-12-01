@@ -2,6 +2,8 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { mapInboxMessage, type InboxMessage } from "@/server/whatsapp-inbox-core";
 import { getInboxConversation } from "@/server/whatsapp-inbox-read-conversations";
 
+export { getInboxMessageById } from "@/server/whatsapp-inbox-read-message-by-id";
+
 export async function listInboxMessages(tenantId: string, conversationId: string, limit = 120): Promise<InboxMessage[]> {
   const supabase = createAdminSupabase();
   const fields =
@@ -30,21 +32,4 @@ export async function listInboxMessages(tenantId: string, conversationId: string
     return byPhone.data.map((row) => mapInboxMessage(row as Record<string, unknown>));
   }
   return (data ?? []).map((row) => mapInboxMessage(row as Record<string, unknown>));
-}
-
-export async function getInboxMessageById(
-  tenantId: string,
-  messageId: string,
-): Promise<InboxMessage | null> {
-  const supabase = createAdminSupabase();
-  const { data, error } = await supabase
-    .from("whatsapp_messages")
-    .select(
-      "id, wa_message_id, direction, body, message_type, delivery_status, delivery_detail, created_by, created_at",
-    )
-    .eq("tenant_id", tenantId)
-    .eq("id", messageId)
-    .maybeSingle();
-  if (error || !data) return null;
-  return mapInboxMessage(data as Record<string, unknown>);
 }

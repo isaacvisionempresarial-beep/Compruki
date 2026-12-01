@@ -1,3 +1,4 @@
+import { CloseSheetProductsEmpty } from "@/components/panel/close-sheet-products-empty";
 import { CloseSheetProductsRow } from "@/components/panel/close-sheet-products-row";
 import {
   resultsByProduct,
@@ -26,11 +27,7 @@ export function CloseSheetProductsSection({
     <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-3">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Por producto</p>
       {products.length === 0 ? (
-        <p className="mt-2 text-sm text-muted">
-          {period === "todo"
-            ? "No hay pedidos confirmados ni devueltos."
-            : "En este período no hay pedidos confirmados ni devueltos."}
-        </p>
+        <CloseSheetProductsEmpty period={period} />
       ) : (
         <ul className="mt-2 space-y-2">
           {products.map((row) => (

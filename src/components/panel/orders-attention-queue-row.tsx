@@ -5,13 +5,7 @@ import { cx } from "@/lib/cx";
 import { formatDay } from "@/lib/format";
 import { attentionQueueOpensSync, attentionQueueOrderHref } from "@/lib/store-order";
 
-export function OrdersAttentionQueueRow({
-  queueId,
-  row,
-  costGuides,
-  canManageOrderMoney,
-  priceGuides,
-}: OrdersAttentionQueueRowProps) {
+export function OrdersAttentionQueueRow({ queueId, row, costGuides, canManageOrderMoney, priceGuides }: OrdersAttentionQueueRowProps) {
   const order = row.order;
   return (
     <li>

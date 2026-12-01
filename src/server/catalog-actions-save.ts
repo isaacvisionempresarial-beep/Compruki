@@ -4,10 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { assertPanelAccess } from "@/server/panel-auth";
 import { getCatalogProductById, saveProduct } from "@/server/catalog-store";
-import {
-  readCatalogActionMedia,
-  savedProductMessage,
-} from "@/server/catalog-actions-shared";
+import { readCatalogActionMedia, savedProductMessage } from "@/server/catalog-actions-shared";
 import type { SaveProductState } from "@/server/catalog-actions-types";
 import {
   catalogSavePermissionError,

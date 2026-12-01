@@ -26,9 +26,7 @@ export function mapWhatsAppBotSettingsRow(
   tenantId: string,
   row: Record<string, unknown> | null,
 ): WhatsAppBotSettings {
-  if (!row) {
-    return { tenantId, tableReady: true, ...WHATSAPP_BOT_SETTINGS_DEFAULTS };
-  }
+  if (!row) return { tenantId, tableReady: true, ...WHATSAPP_BOT_SETTINGS_DEFAULTS };
   return {
     tenantId,
     tableReady: true,

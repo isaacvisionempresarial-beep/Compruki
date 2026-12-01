@@ -35,15 +35,4 @@ export type PhoneFollowupChip = {
   openCount: number;
 };
 
-export type FollowupChipSource = {
-  id: string;
-  phone: string;
-  note: string;
-  stage: string;
-  dueAt: string | null;
-  priority: string;
-  assignedTo?: string;
-  orderNumber?: string;
-  status: string;
-  createdAt: string;
-};
+export type { FollowupChipSource } from "@/lib/crm-contacts-types-source";

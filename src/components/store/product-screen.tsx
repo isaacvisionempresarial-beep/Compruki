@@ -3,10 +3,7 @@
 import { useId } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
 import {
-  ProductBeforeOrderSections,
-  ProductDescriptionSection,
-  ProductHighlightsSection,
-  ProductScreenFooterNav,
+  ProductBeforeOrderSections, ProductDescriptionSection, ProductHighlightsSection, ProductScreenFooterNav,
 } from "@/components/store/product-detail-sections";
 import { ProductGalleryColumn, ProductPhotoLightbox } from "@/components/store/product-gallery";
 import { ProductScreenHeader } from "@/components/store/product-screen-header";
@@ -25,8 +22,7 @@ export function ProductScreen({ product, fromCampaign = false }: { product: Publ
         <ProductScreenBuyBox product={product} buyFormId={buyFormId} screen={screen} />
         <ProductGalleryColumn
           product={product}
-          slides={screen.slides}
-          photo={screen.photo}
+          slides={screen.slides} photo={screen.photo}
           onPhotoChange={screen.setPhoto}
           onOpenLightbox={() => screen.setLightboxOpen(true)}
         />
@@ -42,11 +38,9 @@ export function ProductScreen({ product, fromCampaign = false }: { product: Publ
 
       <ProductPhotoLightbox
         product={product}
-        slides={screen.slides}
-        photo={screen.photo}
+        slides={screen.slides} photo={screen.photo}
         onPhotoChange={screen.setPhoto}
-        lightboxOpen={screen.lightboxOpen}
-        onLightboxOpenChange={screen.setLightboxOpen}
+        lightboxOpen={screen.lightboxOpen} onLightboxOpenChange={screen.setLightboxOpen}
         dialogRef={screen.dialogRef}
       />
     </article>

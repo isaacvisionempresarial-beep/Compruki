@@ -8,17 +8,8 @@ import type { DashboardProductSectionProps } from "@/components/panel/dashboard-
 export { productSearchHaystack } from "@/components/panel/dashboard-product-helpers";
 
 export function DashboardProductSection({
-  productResults,
-  productRows,
-  widerStorePeriod,
-  storePeriod,
-  basis,
-  storeInPeriod,
-  storeOrders,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
+  productResults, productRows, widerStorePeriod, storePeriod, basis, storeInPeriod,
+  storeOrders, sizeGuides, priceGuides, costGuides, canManageOrderMoney,
 }: DashboardProductSectionProps) {
   return (
     <section className="mt-4" aria-labelledby="por-producto">

@@ -1,4 +1,5 @@
 import { searchExplorerAction } from "@/server/agent-panel-actions";
+import { AgentsExplorerSearchFormCategory } from "@/components/panel/agents-explorer-search-form-category";
 import type { AgentsExplorerSearchFormProps } from "@/components/panel/agents-explorer-search-form-props";
 
 export function AgentsExplorerSearchForm({ explorer, creatorSku, enabled }: AgentsExplorerSearchFormProps) {
@@ -19,22 +20,7 @@ export function AgentsExplorerSearchForm({ explorer, creatorSku, enabled }: Agen
           className="h-10 w-full rounded-[10px] border border-line bg-card px-3 text-sm focus:border-accent focus:outline-none disabled:opacity-55"
         />
       </label>
-      <label className="block">
-        <span className="mb-1 block text-sm font-semibold">Categoría</span>
-        <select
-          name="categoria"
-          defaultValue={explorer.category}
-          disabled={!enabled}
-          className="h-10 w-full rounded-[10px] border border-line bg-card px-3 text-sm focus:border-accent focus:outline-none disabled:opacity-55"
-        >
-          <option value="">Todas</option>
-          {explorer.categories.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </select>
-      </label>
+      <AgentsExplorerSearchFormCategory explorer={explorer} enabled={enabled} />
       <nav aria-label="Consulta" className="flex flex-wrap items-end gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
         <button

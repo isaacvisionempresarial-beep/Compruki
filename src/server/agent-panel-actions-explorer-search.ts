@@ -4,11 +4,7 @@ import { redirect } from "next/navigation";
 import { exploreCatalog } from "@/server/agent-explorer";
 import { agentDeniedRedirect, evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
-import {
-  agentPanelCountWord,
-  agentesRedirect,
-  requireAgentsAccess,
-} from "@/server/agent-panel-actions-shared";
+import { agentPanelCountWord, agentesRedirect, requireAgentsAccess } from "@/server/agent-panel-actions-shared";
 
 export async function searchExplorerAction(formData: FormData) {
   const access = await requireAgentsAccess();
@@ -32,9 +28,7 @@ export async function searchExplorerAction(formData: FormData) {
 
   const shortlist = await exploreCatalog(q, categoria);
   const via = shortlist.via === "openai" ? "openai" : "local";
-  const filters = [q ? `«${q}»` : null, categoria ? `categoría ${categoria}` : null]
-    .filter(Boolean)
-    .join(", ");
+  const filters = [q ? `«${q}»` : null, categoria ? `categoría ${categoria}` : null].filter(Boolean).join(", ");
 
   await recordAgentRun({
     agentId: "AG-02",

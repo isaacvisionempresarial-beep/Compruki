@@ -1,6 +1,7 @@
 "use client";
 
 import { OrderCrmPanelForm } from "@/components/panel/order-crm-panel-form";
+import { OrderCrmPanelNotices } from "@/components/panel/order-crm-panel-notices";
 import { whatsAppHref } from "@/lib/store-order";
 
 export function OrderCrmPanel({
@@ -29,16 +30,7 @@ export function OrderCrmPanel({
       <p className="mt-1 text-xs leading-5 text-muted">
         Crea una tarea en Clientes o abre WhatsApp a mano. No envía solo ni cambia el pedido.
       </p>
-      {flash ? (
-        <p role="status" className="mt-2 text-sm font-medium text-accent-strong">
-          Seguimiento guardado. No se envió mensaje.
-        </p>
-      ) : null}
-      {error ? (
-        <p role="alert" className="mt-2 text-sm font-medium text-danger">
-          {error}
-        </p>
-      ) : null}
+      <OrderCrmPanelNotices flash={flash} error={error} />
       <OrderCrmPanelForm
         orderNumber={orderNumber}
         customerName={customerName}

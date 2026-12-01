@@ -1,6 +1,6 @@
 "use client";
 
-import type { CatalogProduct } from "@/lib/catalog";
+import type { ProductDangerZoneToolsActionsProps } from "@/components/panel/product-danger-zone-tools-actions-props";
 import { ProductDangerZoneDeactivate } from "@/components/panel/product-danger-zone-deactivate";
 import { ProductDangerZoneDelete } from "@/components/panel/product-danger-zone-delete";
 
@@ -15,18 +15,7 @@ export function ProductDangerZoneToolsActions({
   deactivateAction,
   deactivatePending,
   available,
-}: {
-  product: CatalogProduct;
-  canDelete: boolean;
-  canManageCommerce: boolean;
-  confirmDelete: boolean;
-  setConfirmDelete: (value: boolean) => void;
-  deleteAction: (payload: FormData) => void;
-  deletePending: boolean;
-  deactivateAction: (payload: FormData) => void;
-  deactivatePending: boolean;
-  available: boolean;
-}) {
+}: ProductDangerZoneToolsActionsProps) {
   if (canDelete && canManageCommerce) {
     return (
       <ProductDangerZoneDelete

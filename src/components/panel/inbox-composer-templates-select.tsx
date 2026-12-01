@@ -2,6 +2,7 @@
 
 import { cx } from "@/lib/cx";
 import { inboxBtn as btn, inboxCtrl as ctrl } from "@/lib/inbox-shared";
+import { InboxComposerTemplatesSelectList } from "@/components/panel/inbox-composer-templates-select-list";
 import type { InboxComposerTemplatesSelectProps } from "@/components/panel/inbox-composer-templates-select-props";
 
 export function InboxComposerTemplatesSelect({
@@ -15,26 +16,12 @@ export function InboxComposerTemplatesSelect({
   return (
     <div className="flex flex-wrap gap-1">
       {templates.length > 0 ? (
-        <>
-          <select
-            aria-label="Plantilla aprobada"
-            value={templateKey}
-            onChange={(event) => setTemplateKey(event.target.value)}
-            className={cx(ctrl, "min-w-[12rem] flex-1")}
-          >
-            {templates.map((item) => (
-              <option
-                key={`${item.name}-${item.language}`}
-                value={`${item.name}::${item.language}`}
-              >
-                {item.name} · {item.language}
-                {item.category ? ` · ${item.category}` : ""}
-              </option>
-            ))}
-          </select>
-          <input type="hidden" name="templateName" value={selectedTemplate?.name || ""} />
-          <input type="hidden" name="language" value={selectedTemplate?.language || "es"} />
-        </>
+        <InboxComposerTemplatesSelectList
+          templates={templates}
+          templateKey={templateKey}
+          setTemplateKey={setTemplateKey}
+          selectedTemplate={selectedTemplate}
+        />
       ) : (
         <>
           <input name="templateName" placeholder="Nombre" className={cx(ctrl, "w-[8rem]")} />

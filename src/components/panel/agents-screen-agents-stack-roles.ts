@@ -6,22 +6,17 @@ type Role = AgentCenterView["roles"][number];
 
 export function resolveAgentsStackRoles(view: AgentCenterView) {
   const p0 = view.roles.filter((role) => role.priority === "P0-IA");
-  const ag05 = view.roles.find((role) => role.id === "AG-05");
-  const ag06 = view.roles.find((role) => role.id === "AG-06");
-  const ag07 = view.roles.find((role) => role.id === "AG-07");
-  const ag08 = view.roles.find((role) => role.id === "AG-08");
-  const ag09 = view.roles.find((role) => role.id === "AG-09");
-  const ag10 = view.roles.find((role) => role.id === "AG-10");
-  const ag11 = view.roles.find((role) => role.id === "AG-11");
+  const pick = (id: string) => view.roles.find((role) => role.id === id);
+  const ag05 = pick("AG-05");
+  const ag06 = pick("AG-06");
+  const ag07 = pick("AG-07");
+  const ag08 = pick("AG-08");
+  const ag09 = pick("AG-09");
+  const ag10 = pick("AG-10");
+  const ag11 = pick("AG-11");
   const budgetRoles: Role[] = [
     ...p0,
-    ...(ag05 ? [ag05] : []),
-    ...(ag06 ? [ag06] : []),
-    ...(ag07 ? [ag07] : []),
-    ...(ag08 ? [ag08] : []),
-    ...(ag09 ? [ag09] : []),
-    ...(ag10 ? [ag10] : []),
-    ...(ag11 ? [ag11] : []),
+    ...[ag05, ag06, ag07, ag08, ag09, ag10, ag11].filter((role): role is Role => Boolean(role)),
   ];
   const later = view.roles.filter(
     (role) => role.priority !== "P0-IA" && !LATER_ROLE_EXCLUDE.has(role.id),

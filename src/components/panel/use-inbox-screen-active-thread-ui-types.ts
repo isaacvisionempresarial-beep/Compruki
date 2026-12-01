@@ -1,10 +1,10 @@
 import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival";
-import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
+import type { UseInboxScreenActiveThreadUiStates } from "@/components/panel/use-inbox-screen-active-thread-ui-types-states";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import { type PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { Dispatch, SetStateAction } from "react";
 
-export type UseInboxScreenActiveThreadUiInput = {
+export type UseInboxScreenActiveThreadUiInput = UseInboxScreenActiveThreadUiStates & {
   bootError: string | null;
   activeId: string | null;
   active: InboxConversation | null;
@@ -23,20 +23,6 @@ export type UseInboxScreenActiveThreadUiInput = {
   prevReply: InboxConversation | null | undefined;
   openNextReply: () => void;
   openPrevReply: () => void;
-  selectState: InboxActionState;
-  sendState: InboxActionState;
-  draftState: InboxActionState;
-  resolveFollowState: InboxActionState;
-  crmStageState: InboxActionState;
-  crmMetaState: InboxActionState;
-  crmNoteState: InboxActionState;
-  openState: InboxActionState;
-  stageState: InboxActionState;
-  assignState: InboxActionState;
-  takeOverState: InboxActionState;
-  renameState: InboxActionState;
-  followState: InboxActionState;
-  readState: InboxActionState;
   typingAction: (formData: FormData) => void;
   resolveFollowAction: (formData: FormData) => void;
   resolvingFollow: boolean;

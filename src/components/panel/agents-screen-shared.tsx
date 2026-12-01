@@ -1,4 +1,3 @@
-import { formatCop } from "@/lib/format";
 import type { AgentCenterView } from "@/server/agent-gateway";
 
 export function agentIsOn(view: AgentCenterView, agentId: string) {
@@ -28,23 +27,7 @@ export function StatusChip({
   );
 }
 
-export function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div>
-      <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{label}</dt>
-      <dd className="mt-0.5 text-xl font-extrabold tracking-tight">{value}</dd>
-    </div>
-  );
-}
-
-export function MoneyStat({ label, value }: { label: string; value: number }) {
-  return (
-    <div>
-      <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{label}</dt>
-      <dd className="mt-0.5 text-xl font-extrabold tracking-tight">{formatCop(value)}</dd>
-    </div>
-  );
-}
+export { MoneyStat, Stat } from "@/components/panel/agents-screen-shared-stats";
 
 export function pct(rate: number) {
   return `${Math.round(rate * 1000) / 10} %`;

@@ -34,14 +34,6 @@ export function accumulateFichaDrift(
     const hold = line.status ? holdLists[line.status] : undefined;
     if (drifted && hold && !hold.includes(line.number)) hold.push(line.number);
   }
-  return {
-    priceNumbers,
-    storedPrices: [...storedPrices],
-    costNumbers,
-    pendingNumbers,
-    cancelNumbers,
-    incidenceNumbers,
-    returnedNumbers,
-    costBuckets,
-  };
+  return { priceNumbers, storedPrices: [...storedPrices], costNumbers, pendingNumbers, cancelNumbers, incidenceNumbers, returnedNumbers, costBuckets };
+
 }

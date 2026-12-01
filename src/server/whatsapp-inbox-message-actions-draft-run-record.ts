@@ -1,9 +1,6 @@
 "use server";
 
-import {
-  getInboxConversation,
-  listInboxMessages,
-} from "@/server/whatsapp-inbox";
+import { getInboxConversation, listInboxMessages } from "@/server/whatsapp-inbox";
 import {
   contextForActivePhone,
   emptyInboxAction,

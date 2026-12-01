@@ -1,10 +1,6 @@
 import { listProducts } from "@/server/catalog-store";
 import type { ExplorerProduct, ExplorerShortlist } from "@/server/agent-explorer-types";
-import {
-  buildLocalExplorerBullets,
-  filterExplorerProducts,
-  toExplorer,
-} from "@/server/agent-explorer-local-map";
+import { buildLocalExplorerBullets, filterExplorerProducts, toExplorer } from "@/server/agent-explorer-local-map";
 
 export { filterExplorerProducts, buildLocalExplorerBullets } from "@/server/agent-explorer-local-map";
 

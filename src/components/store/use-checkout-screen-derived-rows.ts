@@ -25,11 +25,7 @@ export function buildCheckoutRowsPayload({
   const total = orderTotal(
     payable.map((row) => ({ unitPrice: row.product?.price ?? 0, quantity: row.line.quantity })),
   );
-  const payload = payable.map((row) => ({
-    sku: row.line.sku,
-    quantity: row.line.quantity,
-    variant: row.line.variant,
-  }));
+  const payload = payable.map(({ line }) => ({ sku: line.sku, quantity: line.quantity, variant: line.variant }));
   const blocked = rows.some((row) => !payable.includes(row));
   const checkoutError = validateCheckout({
     idempotencyKey,

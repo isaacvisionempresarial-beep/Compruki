@@ -15,13 +15,7 @@ import {
 export type { CustomerImages, CustomerSizeChoice } from "@/components/store/confirmation-shared";
 
 export function ConfirmationScreen({
-  order,
-  justPlaced,
-  repeated = false,
-  images = [],
-  sizes = [],
-  token = "",
-  storeName = "",
+  order, justPlaced, repeated = false, images = [], sizes = [], token = "", storeName = "",
   storeWhatsapp = "",
 }: {
   order: CustomerOrder;

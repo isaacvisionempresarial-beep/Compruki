@@ -4,21 +4,8 @@ import { CheckoutDeliverySectionHeading } from "@/components/store/checkout-deli
 import type { CheckoutDeliverySectionProps } from "@/components/store/checkout-delivery-section-props";
 
 export function CheckoutDeliverySection({
-  customerName,
-  setCustomerName,
-  phone,
-  setPhone,
-  documentId,
-  setDocumentId,
-  department,
-  setDepartment,
-  city,
-  setCity,
-  address,
-  setAddress,
-  reference,
-  setReference,
-  cities,
+  customerName, setCustomerName, phone, setPhone, documentId, setDocumentId, department,
+  setDepartment, city, setCity, address, setAddress, reference, setReference, cities,
 }: CheckoutDeliverySectionProps) {
   return (
     <section className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2.5" aria-labelledby="entrega-titulo">

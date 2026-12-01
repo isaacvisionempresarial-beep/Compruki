@@ -1,12 +1,7 @@
 "use client";
 
 import { STATUS_LABEL } from "@/lib/demo-data";
-import {
-  customerProgressNote,
-  customerSizeHoldNote,
-  customerSteps,
-  type CustomerOrder,
-} from "@/lib/store-order";
+import { customerProgressNote, customerSizeHoldNote, customerSteps, type CustomerOrder } from "@/lib/store-order";
 import type { CustomerSizeChoice } from "@/components/store/confirmation-shared";
 
 const STEP_WORD = { hecho: "Listo", ahora: "Ahora", despues: "Después" } as const;

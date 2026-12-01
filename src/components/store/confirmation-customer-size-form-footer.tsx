@@ -3,15 +3,7 @@
 import { formatCop } from "@/lib/format";
 import { type CustomerOrder } from "@/lib/store-order";
 
-export function CustomerSizeFormFooter({
-  order,
-  hint,
-  preview,
-  error,
-  pending,
-  canSave,
-  saveLabel,
-}: {
+export function CustomerSizeFormFooter({ order, hint, preview, error, pending, canSave, saveLabel }: {
   order: CustomerOrder;
   hint: string;
   preview: string | null;

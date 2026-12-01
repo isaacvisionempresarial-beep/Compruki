@@ -4,12 +4,8 @@ import { order } from "@/lib/commerce-rules-fixtures";
 
 describe("cierre de pedidos", () => {
   it("sigue el pedido confirmado hasta el recaudo, sin enviarlo a Dropi", () => {
-    const blocked = order({
-      status: "confirmado",
-      number: "P-2008",
-      id: "77777777-7777-4777-8777-777777777777",
-      providerRef: "",
-    });
+    const blocked = order({ status: "confirmado", number: "P-2008", id: "77777777-7777-4777-8777-777777777777", providerRef: "" });
+
     const blockedSheet = attentionSheetText([blocked], [], true);
     expect(blockedSheet).toContain("Falta el número de Dropi (1)");
     expect(blockedSheet).toContain("Siguiente paso: Anotar número.");

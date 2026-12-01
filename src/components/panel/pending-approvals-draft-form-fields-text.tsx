@@ -1,14 +1,6 @@
 "use client";
 
-export function PendingApprovalsDraftFormFieldsText({
-  title,
-  setTitle,
-  body,
-  setBody,
-  canApproveCatalog,
-  inputClass,
-  areaClass,
-}: {
+export function PendingApprovalsDraftFormFieldsText({ title, setTitle, body, setBody, canApproveCatalog, inputClass, areaClass }: {
   title: string;
   setTitle: (value: string) => void;
   body: string;

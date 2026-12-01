@@ -13,16 +13,8 @@ export async function applyResolvedDraftToCatalog(
   id: string,
 ): Promise<{ error: string | null; applyNote: string }> {
   const channel = String(draft.channel) as "ficha" | "anuncio" | "whatsapp";
-  const applied = await applyApprovedContentDraft(
-    {
-      sku: String(draft.product_sku),
-      channel,
-      title,
-      body,
-      cta,
-    },
-    actorName,
-  );
+  const sku = String(draft.product_sku);
+  const applied = await applyApprovedContentDraft({ sku, channel, title, body, cta }, actorName);
   if (applied.error) {
     await revertContentDraftToPending(tenantId, id);
     return {

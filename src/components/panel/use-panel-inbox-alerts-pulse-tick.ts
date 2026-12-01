@@ -1,11 +1,8 @@
 "use client";
 
-import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 import { claimInboxArrivalSignal } from "@/lib/inbox-arrival-chime";
-import type {
-  PanelInboxPulse,
-  PanelInboxPulseLatest,
-} from "@/components/panel/panel-inbox-alerts-types";
+import type { PanelInboxAlertsPulseTickArgs } from "@/components/panel/use-panel-inbox-alerts-pulse-tick-args";
+import type { PanelInboxPulse } from "@/components/panel/panel-inbox-alerts-types";
 
 export async function runPanelInboxAlertsPulseTick({
   cancelled,
@@ -13,13 +10,7 @@ export async function runPanelInboxAlertsPulseTick({
   prevUnread,
   primed,
   setToast,
-}: {
-  cancelled: () => boolean;
-  pathname: string;
-  prevUnread: MutableRefObject<number | null>;
-  primed: MutableRefObject<boolean>;
-  setToast: Dispatch<SetStateAction<PanelInboxPulseLatest | null>>;
-}) {
+}: PanelInboxAlertsPulseTickArgs) {
   if (document.visibilityState !== "visible") return;
   try {
     const res = await fetch("/api/panel/inbox-pulse", {

@@ -1,9 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  dayAfter,
-  type OpenFollowupOpsCounts,
-} from "@/server/followups-core";
+import { dayAfter, type OpenFollowupOpsCounts } from "@/server/followups-core";
 import { countOpenFollowupOpsFromList } from "@/server/followups-read-counts-ops-fallback";
 import { anyMissingCrmProColumn } from "@/server/followups-read-counts-ops-pro-check";
 

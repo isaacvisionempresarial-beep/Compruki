@@ -1,19 +1,8 @@
 import type { SizeKind } from "@/lib/catalog-types-draft";
+import type { PriceHistoryEntry } from "@/lib/catalog-types-history";
 
 export type { SizeKind, ProductDraft } from "@/lib/catalog-types-draft";
-
-export type PriceHistoryEntry = {
-  id: string;
-  changedAt: string;
-  actorName: string;
-  price: number;
-  cost: number;
-  shipping: number;
-  commissions: number;
-  published: boolean;
-  available: boolean;
-  summary: string;
-};
+export type { PriceHistoryEntry } from "@/lib/catalog-types-history";
 
 export const PRODUCT_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export type ProductImageType = (typeof PRODUCT_IMAGE_TYPES)[number];

@@ -4,9 +4,8 @@ import {
   getExplorerShortlistPreview,
   parseOpenAIExplorerPlan,
   rememberExplorerShortlist,
-  type ExplorerShortlist,
 } from "@/server/agent-explorer";
-
+import { openaiFajaShortlist } from "@/server/agent-explorer-test-shortlist";
 import { products } from "@/server/agent-explorer-test-products";
 
 describe("parseOpenAIExplorerPlan", () => {
@@ -31,18 +30,7 @@ describe("parseOpenAIExplorerPlan", () => {
 describe("cache de Explorador", () => {
   it("recuerda la shortlist openai tras Buscar", () => {
     clearExplorerPreviewCache();
-    const shortlist: ExplorerShortlist = {
-      query: "faja",
-      category: "",
-      sourceLabel: "Catálogo local de la tienda piloto",
-      dropiLive: false,
-      categories: ["Ropa"],
-      results: [products[1]],
-      via: "openai",
-      costEstimateCop: 7,
-      bullets: ["ok"],
-    };
-    rememberExplorerShortlist(shortlist);
+    rememberExplorerShortlist(openaiFajaShortlist());
     expect(getExplorerShortlistPreview("faja", "")?.via).toBe("openai");
     expect(getExplorerShortlistPreview("faja", "")?.costEstimateCop).toBe(7);
     clearExplorerPreviewCache();

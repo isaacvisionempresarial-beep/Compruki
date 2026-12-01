@@ -1,45 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
-import { pickAdjacentInQueue, pickNavQueue } from "@/lib/inbox-queues";
+import { pickAdjacentInQueue } from "@/lib/inbox-queues";
+import { useInboxQueuesNavQueue } from "@/components/panel/use-inbox-queues-build-nav-pick-queue";
 import type { UseInboxQueuesBuildNavPickProps } from "@/components/panel/use-inbox-queues-build-nav-pick-props";
 
-export function useInboxQueuesBuildNavPick({
-  filter,
-  activeId,
-  awaitingQueue,
-  urgentQueue,
-  templateQueue,
-  crmQueue,
-  overdueQueue,
-  crmHighQueue,
-  crmMineQueue,
-  crmTodayQueue,
-}: UseInboxQueuesBuildNavPickProps) {
-  const { navIsCrm, replyFilter, navQueue } = useMemo(
-    () =>
-      pickNavQueue(filter, {
-        awaitingQueue,
-        urgentQueue,
-        templateQueue,
-        crmQueue,
-        overdueQueue,
-        crmHighQueue,
-        crmMineQueue,
-        crmTodayQueue,
-      }),
-    [
-      filter,
-      awaitingQueue,
-      urgentQueue,
-      templateQueue,
-      crmQueue,
-      overdueQueue,
-      crmHighQueue,
-      crmMineQueue,
-      crmTodayQueue,
-    ],
-  );
+export function useInboxQueuesBuildNavPick(props: UseInboxQueuesBuildNavPickProps) {
+  const { activeId } = props;
+  const { navIsCrm, replyFilter, navQueue } = useInboxQueuesNavQueue(props);
   const { next: nextReply, prev: prevReply } = useMemo(
     () => pickAdjacentInQueue(navQueue, activeId),
     [navQueue, activeId],

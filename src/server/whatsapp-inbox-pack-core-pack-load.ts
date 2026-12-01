@@ -1,7 +1,4 @@
-import {
-  indexOpenFollowupChipsByPhone,
-  type PhoneFollowupChip,
-} from "@/lib/crm-contacts";
+import { indexOpenFollowupChipsByPhone, type PhoneFollowupChip } from "@/lib/crm-contacts";
 import { listOpenFollowups } from "@/server/followups";
 import {
   listInboxConversations,

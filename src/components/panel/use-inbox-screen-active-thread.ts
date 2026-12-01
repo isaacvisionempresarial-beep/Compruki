@@ -2,6 +2,7 @@
 
 import { buildInboxScreenActiveTemplatesCrmInput } from "@/components/panel/use-inbox-screen-active-templates-crm-input";
 import { buildInboxScreenActiveThreadUiFromParts } from "@/components/panel/use-inbox-screen-active-thread-ui-from-parts";
+import { pickInboxActiveThreadPassthrough } from "@/components/panel/use-inbox-screen-active-thread-passthrough";
 import { useInboxScreenActiveContext } from "@/components/panel/use-inbox-screen-active-context";
 import { useInboxScreenActiveTemplatesCrm } from "@/components/panel/use-inbox-screen-active-templates-crm";
 import { useInboxScreenActiveThreadUi } from "@/components/panel/use-inbox-screen-active-thread-ui";
@@ -43,9 +44,6 @@ export function useInboxScreenActiveThread(input: UseInboxScreenActiveThreadInpu
     ...context,
     ...templatesCrm,
     ...threadUi,
-    phoneCopied: input.phoneCopied,
-    copiedMsgId: input.copiedMsgId,
-    brokenMediaIds: input.brokenMediaIds,
-    setBrokenMediaIds: input.setBrokenMediaIds,
+    ...pickInboxActiveThreadPassthrough(input),
   };
 }

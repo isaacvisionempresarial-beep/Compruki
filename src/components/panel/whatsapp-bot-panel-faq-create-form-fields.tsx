@@ -1,12 +1,7 @@
 "use client";
 
 import { cx } from "@/lib/cx";
-import {
-  BOT_FAQ_CATEGORIES,
-  botPanelArea,
-  botPanelCtrl,
-  botPanelLabelCap,
-} from "@/components/panel/whatsapp-bot-panel-styles";
+import { BOT_FAQ_CATEGORIES, botPanelArea, botPanelCtrl, botPanelLabelCap } from "@/components/panel/whatsapp-bot-panel-styles";
 
 export function WhatsAppBotPanelFaqCreateFormFields() {
   return (

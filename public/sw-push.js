@@ -4,11 +4,8 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    try {
-      data = { body: event.data ? event.data.text() : "" };
-    } catch {
-      data = {};
-    }
+    try { data = { body: event.data ? event.data.text() : "" }; } catch { data = {}; }
+
   }
 
   const title = typeof data.title === "string" && data.title.trim() ? data.title.trim() : "Compruki";
@@ -38,9 +35,8 @@ self.addEventListener("notificationclick", (event) => {
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
         if ("focus" in client && client.url.includes("/panel")) {
-          if ("navigate" in client) {
-            return client.navigate(target).then((c) => (c && "focus" in c ? c.focus() : client.focus()));
-          }
+          if ("navigate" in client) return client.navigate(target).then((c) => (c && "focus" in c ? c.focus() : client.focus()));
+
           return client.focus();
         }
       }

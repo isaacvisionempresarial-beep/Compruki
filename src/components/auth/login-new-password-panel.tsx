@@ -2,18 +2,12 @@
 
 import { useState, useActionState } from "react";
 import { LoginNewPasswordPanelFields } from "@/components/auth/login-new-password-panel-fields";
-import {
-  LoginNewPasswordBack,
-  LoginNewPasswordSubmit,
-} from "@/components/auth/login-new-password-panel-footer";
+import { LoginNewPasswordBack, LoginNewPasswordSubmit } from "@/components/auth/login-new-password-panel-footer";
 import { LoginNewPasswordPanelIntro } from "@/components/auth/login-new-password-panel-intro";
 import { updatePassword, type UpdatePasswordState } from "@/server/auth";
 
 export function LoginNewPasswordPanel({ onBack }: { onBack: () => void }) {
-  const [state, formAction, pending] = useActionState(updatePassword, {
-    error: null,
-    ok: false,
-  } satisfies UpdatePasswordState);
+  const [state, formAction, pending] = useActionState(updatePassword, { error: null, ok: false } satisfies UpdatePasswordState);
   const [email, setEmail] = useState("isaacvisionempresarial@gmail.com");
   const [currentPassword, setCurrentPassword] = useState("");
   const [password, setPassword] = useState("");
@@ -37,11 +31,7 @@ export function LoginNewPasswordPanel({ onBack }: { onBack: () => void }) {
           visible={visible}
           setVisible={setVisible}
         />
-        {state.error ? (
-          <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-            {state.error}
-          </p>
-        ) : null}
+        {state.error ? <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p> : null}
         <LoginNewPasswordSubmit canSave={canSave} pending={pending} />
       </form>
       <LoginNewPasswordBack onBack={onBack} />
