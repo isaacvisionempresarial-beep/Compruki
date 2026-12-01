@@ -1,17 +1,9 @@
 "use client";
 
-import {
-  pendingSizeHoldPhrase,
-  resultDriftNote,
-  type CostGuide,
-  type PriceGuide,
-  type ProductResult,
-  type StoreOrder,
-} from "@/lib/store-order";
-import type { SizeKind } from "@/lib/catalog";
-import { outsideCopyNote, periodCostPreview } from "@/components/panel/profitability-screen-shared";
 import { sizeCountPhrase } from "@/components/panel/profitability-results-copy";
 import { ProfitabilityResultRowMetaSources } from "@/components/panel/profitability-results-row-meta-sources";
+import { profitabilityResultRowMetaDerived } from "@/components/panel/profitability-results-row-meta-derived";
+import type { ProfitabilityResultRowMetaProps } from "@/components/panel/profitability-results-row-meta-props";
 
 export function ProfitabilityResultRowMeta({
   row,
@@ -20,18 +12,15 @@ export function ProfitabilityResultRowMeta({
   priceGuides,
   costGuides,
   holds,
-}: {
-  row: ProductResult;
-  spanOrders: StoreOrder[];
-  orders: StoreOrder[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  holds: Map<string, { orders: number; kind: SizeKind }>;
-}) {
-  const drift = resultDriftNote(spanOrders, row.sku, priceGuides, costGuides);
-  const periodCost = periodCostPreview(spanOrders, orders, row.sku, costGuides);
-  const outsideCopy = outsideCopyNote(orders, row.sku, costGuides);
-  const hold = holds.get(row.sku);
+}: ProfitabilityResultRowMetaProps) {
+  const { drift, periodCost, outsideCopy, holdPhrase } = profitabilityResultRowMetaDerived(
+    row,
+    spanOrders,
+    orders,
+    priceGuides,
+    costGuides,
+    holds,
+  );
 
   return (
     <div className="min-w-0">
@@ -49,9 +38,7 @@ export function ProfitabilityResultRowMeta({
           ))}
         </ul>
       ) : null}
-      {hold ? (
-        <p className="mt-2 text-sm leading-5 text-warning">{pendingSizeHoldPhrase(hold.orders, hold.kind)}</p>
-      ) : null}
+      {holdPhrase ? <p className="mt-2 text-sm leading-5 text-warning">{holdPhrase}</p> : null}
       <ProfitabilityResultRowMetaSources row={row} />
     </div>
   );

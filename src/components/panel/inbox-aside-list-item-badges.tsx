@@ -1,8 +1,7 @@
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
 import { formatRelativeShort } from "@/lib/format";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { InboxAsideListItemCrmBadge } from "@/components/panel/inbox-aside-list-item-badges-crm";
+import type { InboxAsideListItemBadgesProps } from "@/components/panel/inbox-aside-list-item-badges-props";
 
 export function InboxAsideListItemBadges({
   item,
@@ -11,14 +10,7 @@ export function InboxAsideListItemBadges({
   nowTick,
   awaiting,
   windowLeft,
-}: {
-  item: InboxConversation;
-  activeId: string | null;
-  crmChip: PhoneFollowupChip | undefined;
-  nowTick: number;
-  awaiting: boolean;
-  windowLeft: { label: string; urgent: boolean } | null;
-}) {
+}: InboxAsideListItemBadgesProps) {
   return (
     <span className="flex shrink-0 items-center gap-1">
       {item.botQueue ? (

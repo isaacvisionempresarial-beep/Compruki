@@ -1,14 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { orderFocusHref } from "@/lib/store-order";
 import { normalizeFollowupStage } from "@/lib/crm-pipeline";
 import { createFollowup } from "@/server/followups";
 import {
-  clientesRedirect,
   readFollowupPriority,
   requireCrmAccess,
 } from "@/server/followup-actions-shared";
+import { redirectAfterCreateFollowup } from "@/server/followup-actions-crud-create-redirect";
 
 export { resolveFollowupAction } from "@/server/followup-actions-crud-resolve";
 
@@ -38,25 +37,11 @@ export async function createFollowupAction(formData: FormData) {
     createdBy: access.actorName,
   });
 
-  if (from === "pedido" && orderNumber) {
-    if (result.error) {
-      redirect(
-        `${orderFocusHref(orderNumber)}?seguimientoError=${encodeURIComponent(result.error.slice(0, 200))}#pedido-crm`,
-      );
-    }
-    redirect(`${orderFocusHref(orderNumber)}?seguimiento=1#pedido-crm`);
-  }
-
-  if (result.error) {
-    redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
-  }
-  redirect(
-    clientesRedirect(
-      {
-        creado: "1",
-        ...(result.syncWarning ? { aviso: "sync" } : {}),
-      },
-      formData,
-    ),
-  );
+  redirectAfterCreateFollowup({
+    from,
+    orderNumber,
+    error: result.error,
+    syncWarning: result.syncWarning,
+    formData,
+  });
 }

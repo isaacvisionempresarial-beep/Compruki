@@ -1,17 +1,9 @@
-import { queueGrid, workQueues } from "@/components/panel/orders-screen-shared";
+import { queueGrid } from "@/components/panel/orders-screen-shared";
 import { OrdersAttentionQueueRowNote } from "@/components/panel/orders-attention-queue-row-note";
+import type { OrdersAttentionQueueRowProps } from "@/components/panel/orders-attention-queue-row-props";
 import { cx } from "@/lib/cx";
 import { formatDay } from "@/lib/format";
-import {
-  attentionQueueOpensSync,
-  attentionQueueOrderHref,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
-
-type AttentionQueue = ReturnType<typeof workQueues>[number];
-type AttentionRow = AttentionQueue["rows"][number];
+import { attentionQueueOpensSync, attentionQueueOrderHref } from "@/lib/store-order";
 
 export function OrdersAttentionQueueRow({
   queueId,
@@ -19,14 +11,8 @@ export function OrdersAttentionQueueRow({
   costGuides,
   canManageOrderMoney,
   priceGuides,
-}: {
-  queueId: string;
-  row: AttentionRow;
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-  priceGuides: PriceGuide[];
-}) {
-  const order: StoreOrder = row.order;
+}: OrdersAttentionQueueRowProps) {
+  const order = row.order;
   return (
     <li>
       <a

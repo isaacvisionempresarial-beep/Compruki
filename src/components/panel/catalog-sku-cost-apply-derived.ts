@@ -1,24 +1,13 @@
-import { parsePesos, type CatalogProduct } from "@/lib/catalog";
+import { parsePesos } from "@/lib/catalog";
 import {
   fichaDrift,
   outsideCostCopyNote,
   skuCostGroupNote,
   skuCostGroups,
-  type StoredSkuLine,
 } from "@/lib/store-order";
-import type { SkuCostState } from "@/server/store-actions";
+import type { DeriveSkuCostApplyViewInput } from "@/components/panel/catalog-sku-cost-apply-derived-types";
 
-export function deriveSkuCostApplyView({
-  product,
-  lines,
-  amounts,
-  state,
-}: {
-  product: CatalogProduct;
-  lines: StoredSkuLine[];
-  amounts: { cost: string; shipping: string; commissions: string };
-  state: SkuCostState;
-}) {
+export function deriveSkuCostApplyView({ product, lines, amounts, state }: DeriveSkuCostApplyViewInput) {
   const saved = fichaDrift(lines, {
     price: product.price,
     cost: product.cost,

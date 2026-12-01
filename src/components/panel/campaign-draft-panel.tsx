@@ -1,9 +1,9 @@
 "use client";
 
-import type { CampaignDraft } from "@/server/agent-campaign-draft";
 import { CampaignDraftPanelEmpty } from "@/components/panel/campaign-draft-panel-empty";
 import { CampaignDraftPanelForm } from "@/components/panel/campaign-draft-panel-form";
 import { CampaignDraftPanelResult } from "@/components/panel/campaign-draft-panel-result";
+import type { CampaignDraftPanelProps } from "@/components/panel/campaign-draft-panel-props";
 
 export function CampaignDraftPanel({
   products,
@@ -14,16 +14,7 @@ export function CampaignDraftPanel({
   preserveContentSku = "",
   enabled = true,
   canTurnOn = false,
-}: {
-  products: Array<{ sku: string; title: string }>;
-  selectedSku: string;
-  draft?: CampaignDraft | null;
-  preserveQuery?: string;
-  preserveCategory?: string;
-  preserveContentSku?: string;
-  enabled?: boolean;
-  canTurnOn?: boolean;
-}) {
+}: CampaignDraftPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="publicidad">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Publicidad</p>
@@ -41,7 +32,6 @@ export function CampaignDraftPanel({
             : "AG-08 está apagado. Lo enciende el propietario en Presupuesto y activación."}
         </p>
       ) : null}
-
       <CampaignDraftPanelForm
         products={products}
         selectedSku={selectedSku}
@@ -50,7 +40,6 @@ export function CampaignDraftPanel({
         preserveContentSku={preserveContentSku}
         enabled={enabled}
       />
-
       {draft ? (
         <CampaignDraftPanelResult draft={draft} />
       ) : (

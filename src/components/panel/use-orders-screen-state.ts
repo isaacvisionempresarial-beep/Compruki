@@ -4,16 +4,9 @@ import { useMemo, useState } from "react";
 import { matchesOrder } from "@/components/panel/orders-screen-shared";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import { useOrdersScreenPeriodShift } from "@/components/panel/use-orders-screen-state-period";
+import type { UseOrdersScreenStateProps } from "@/components/panel/use-orders-screen-state-props";
 import { STATUS_SEQUENCE, type OrderStatus } from "@/lib/demo-data";
-import {
-  ordersInSpan,
-  type CloseBasis,
-  type CostGuide,
-  type OrderSpan,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { ordersInSpan, type CloseBasis, type OrderSpan } from "@/lib/store-order";
 
 export function useOrdersScreenState({
   orders,
@@ -21,13 +14,7 @@ export function useOrdersScreenState({
   priceGuides,
   costGuides,
   today,
-}: {
-  orders: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  today: string;
-}) {
+}: UseOrdersScreenStateProps) {
   const [status, setStatus] = useState<OrderStatus | "todos">("todos");
   const [span, setSpan] = useState<OrderSpan>("todo");
   const [basis, setBasis] = useState<CloseBasis>("creados");

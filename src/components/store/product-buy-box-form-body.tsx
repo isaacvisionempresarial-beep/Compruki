@@ -2,11 +2,7 @@
 
 import { ProductBuyBoxVariantField } from "@/components/store/product-buy-box-variant-field";
 import { ProductBuyBoxQuantityField } from "@/components/store/product-buy-box-quantity-field";
-import { ProductBuyBoxFormTools } from "@/components/store/product-buy-box-form-tools";
-import {
-  ProductBuyBoxFormFootnotes,
-  ProductBuyBoxFormPreview,
-} from "@/components/store/product-buy-box-form-status";
+import { ProductBuyBoxFormBodyFoot } from "@/components/store/product-buy-box-form-body-foot";
 import type { ProductBuyBoxFormProps } from "@/components/store/product-buy-box-form-types";
 
 export function ProductBuyBoxFormBody({
@@ -38,22 +34,18 @@ export function ProductBuyBoxFormBody({
         sizeLabelCap={sizeLabelCap}
       />
       <ProductBuyBoxQuantityField quantity={quantity} onQuantityChange={onQuantityChange} />
-      <ProductBuyBoxFormPreview
+      <ProductBuyBoxFormBodyFoot
         product={product}
         canBuy={canBuy}
         cartReady={cartReady}
         nextQuantity={nextQuantity}
         already={already}
         capped={capped}
-      />
-      <ProductBuyBoxFormTools
-        product={product}
-        canBuy={canBuy}
         needsSizeChoice={needsSizeChoice}
         onGoCheckout={onGoCheckout}
         onAddToCart={onAddToCart}
+        added={added}
       />
-      <ProductBuyBoxFormFootnotes added={added} />
     </>
   );
 }

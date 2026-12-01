@@ -1,29 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildAwaitingQueue,
   chipMatchesCrmFilter,
-  computeInboxFilterCounts,
-  filterVisibleConversations,
   pickAdjacentInQueue,
   pickNavQueue,
 } from "@/lib/inbox-queues";
+import { inboxCountRow } from "@/lib/inbox-queues-counts-helpers";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
-
-function row(partial: Partial<InboxConversation> & Pick<InboxConversation, "id">): InboxConversation {
-  return {
-    phone: "573001112233",
-    contactName: "Ana",
-    status: "open",
-    assignedTo: null,
-    unreadCount: 0,
-    lastMessageAt: "2026-01-01T12:00:00.000Z",
-    lastMessagePreview: "hola",
-    lastDirection: "inbound",
-    pipelineStage: "nuevo",
-    botQueue: false,
-    ...partial,
-  } as InboxConversation;
-}
 
 describe("inbox-queues", () => {
   it("matches CRM filter chips", () => {
@@ -40,7 +22,7 @@ describe("inbox-queues", () => {
   });
 
   it("picks nav queue and neighbors", () => {
-    const awaiting = [row({ id: "1" }), row({ id: "2" }), row({ id: "3" })];
+    const awaiting = [inboxCountRow({ id: "1" }), inboxCountRow({ id: "2" }), inboxCountRow({ id: "3" })];
     const empty: InboxConversation[] = [];
     const { navQueue, replyFilter } = pickNavQueue("awaiting", {
       awaitingQueue: awaiting,

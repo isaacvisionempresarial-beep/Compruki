@@ -1,38 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { AttentionSheetFullCopy } from "@/components/panel/attention-sheet-full-copy";
 import { AttentionSheetHeader } from "@/components/panel/attention-sheet-header";
 import type { AttentionSheetProps } from "@/components/panel/attention-sheet-props";
 import { AttentionSheetQueues } from "@/components/panel/attention-sheet-queues";
-import { attentionSheetCopyText } from "@/components/panel/attention-sheet-shared";
-import { attentionQueues, attentionSheetText } from "@/lib/store-order";
+import { useAttentionSheetDerived } from "@/components/panel/attention-sheet-derived";
 
-export function AttentionSheet({
-  orders,
-  guides,
-  priceGuides = [],
-  costGuides = [],
-  canManageOrderMoney,
-}: AttentionSheetProps) {
-  const queues = useMemo(
-    () => attentionQueues(orders, guides, canManageOrderMoney, costGuides),
-    [orders, guides, canManageOrderMoney, costGuides],
-  );
-  const fullText = useMemo(
-    () => attentionSheetText(orders, guides, canManageOrderMoney, priceGuides, costGuides),
-    [orders, guides, canManageOrderMoney, priceGuides, costGuides],
-  );
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [failedId, setFailedId] = useState<string | null>(null);
-
-  async function copy(id: string, text: string) {
-    const ok = await attentionSheetCopyText(text);
-    setCopiedId(ok ? id : null);
-    setFailedId(ok ? null : id);
-  }
-
-  const totalRows = queues.reduce((sum, queue) => sum + queue.rows.length, 0);
+export function AttentionSheet(props: AttentionSheetProps) {
+  const { queues, fullText, copiedId, failedId, copy, totalRows } = useAttentionSheetDerived(props);
 
   return (
     <section className="mt-3" aria-labelledby="hoja-atender-titulo">
@@ -46,9 +21,9 @@ export function AttentionSheet({
         <div className="mt-2 space-y-3">
           <AttentionSheetQueues
             queues={queues}
-            canManageOrderMoney={canManageOrderMoney}
-            priceGuides={priceGuides}
-            costGuides={costGuides}
+            canManageOrderMoney={props.canManageOrderMoney}
+            priceGuides={props.priceGuides ?? []}
+            costGuides={props.costGuides ?? []}
             copiedId={copiedId}
             failedId={failedId}
             onCopy={copy}

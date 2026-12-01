@@ -6,11 +6,7 @@ import { chooseCustomerSizeAction } from "@/server/customer-lookup";
 import { sizeInitial, type CustomerImages, type CustomerSizeChoice } from "@/components/store/confirmation-shared";
 import { CustomerSizeFormFooter } from "@/components/store/confirmation-customer-size-form-footer";
 import { CustomerSizeFormLines } from "@/components/store/confirmation-customer-size-form-lines";
-import {
-  customerSizeFormLabels,
-  customerSizeFormPreview,
-  customerSizeFormSaveState,
-} from "@/components/store/confirmation-customer-size-form-shared";
+import { customerSizeFormDerived } from "@/components/store/confirmation-customer-size-form-derived";
 
 export function CustomerSizeForm({
   order,
@@ -25,9 +21,7 @@ export function CustomerSizeForm({
 }) {
   const [state, action, pending] = useActionState(chooseCustomerSizeAction, sizeInitial);
   const [picked, setPicked] = useState(order.lines.map((line) => line.variant ?? ""));
-  const { onlySize, onlyFit, saveLabel, hint } = customerSizeFormLabels(choices);
-  const { canSave, wasMissing } = customerSizeFormSaveState(order, choices, picked);
-  const preview = customerSizeFormPreview(order, choices, picked, canSave, onlySize, onlyFit, wasMissing);
+  const { saveLabel, hint, canSave, preview } = customerSizeFormDerived(order, choices, picked);
 
   return (
     <form action={action} className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2">

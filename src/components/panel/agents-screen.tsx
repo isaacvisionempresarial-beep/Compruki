@@ -1,9 +1,9 @@
 "use client";
 
-import { AgentsRunsPanel } from "@/components/panel/agents-runs-panel";
 import { AgentsScreenAgentsStack } from "@/components/panel/agents-screen-agents-stack";
 import { AgentsScreenAttention } from "@/components/panel/agents-screen-attention";
 import { AgentsScreenHeader } from "@/components/panel/agents-screen-header";
+import { AgentsScreenHistory } from "@/components/panel/agents-screen-history";
 import { AgentsScreenStoreSummary } from "@/components/panel/agents-screen-store-summary";
 import { agentIsOn } from "@/components/panel/agents-screen-shared";
 import type { AgentsScreenProps } from "@/components/panel/agents-screen-types";
@@ -34,16 +34,8 @@ export function AgentsScreen({
         canApproveCatalog={canApproveCatalog}
         policyError={policyError}
       />
-
       <AgentsScreenStoreSummary storeSummary={view.storeSummary} />
-
-      <AgentsScreenAttention
-        view={view}
-        central={central}
-        ag01={ag01}
-        canApproveCatalog={canApproveCatalog}
-      />
-
+      <AgentsScreenAttention view={view} central={central} ag01={ag01} canApproveCatalog={canApproveCatalog} />
       <AgentsScreenAgentsStack
         view={view}
         analyst={analyst}
@@ -55,10 +47,7 @@ export function AgentsScreen({
         saasGuide={saasGuide}
         canApproveCatalog={canApproveCatalog}
       />
-
-      <p className="mt-6 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Historial</p>
-
-      <AgentsRunsPanel recentRuns={view.recentRuns} />
+      <AgentsScreenHistory recentRuns={view.recentRuns} />
     </div>
   );
 }

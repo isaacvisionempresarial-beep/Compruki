@@ -1,6 +1,7 @@
 "use client";
 
 import { generateCampaignDraftAction } from "@/server/agent-panel-actions";
+import type { CampaignDraftPanelFormProps } from "@/components/panel/campaign-draft-panel-form-props";
 
 export function CampaignDraftPanelForm({
   products,
@@ -9,14 +10,7 @@ export function CampaignDraftPanelForm({
   preserveCategory,
   preserveContentSku,
   enabled,
-}: {
-  products: Array<{ sku: string; title: string }>;
-  selectedSku: string;
-  preserveQuery: string;
-  preserveCategory: string;
-  preserveContentSku: string;
-  enabled: boolean;
-}) {
+}: CampaignDraftPanelFormProps) {
   return (
     <form
       action={generateCampaignDraftAction}

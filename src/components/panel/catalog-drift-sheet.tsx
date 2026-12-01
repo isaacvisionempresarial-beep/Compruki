@@ -1,31 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { catalogDriftSheetCopy } from "@/components/panel/catalog-drift-sheet-derived";
 
 export function CatalogDriftSheet({ text }: { text: string }) {
   const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
   if (!text) return null;
-
-  function copy() {
-    const node = document.getElementById("catalogo-fichas-distintas");
-    if (!(node instanceof HTMLTextAreaElement)) return;
-    node.focus();
-    node.select();
-    let copiedByCommand = false;
-    try {
-      copiedByCommand = document.execCommand("copy");
-    } catch {
-      copiedByCommand = false;
-    }
-    if (copiedByCommand) {
-      setCopied("ok");
-      return;
-    }
-    void navigator.clipboard.writeText(text).then(
-      () => setCopied("ok"),
-      () => setCopied("fail"),
-    );
-  }
 
   return (
     <details className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
@@ -45,7 +25,7 @@ export function CatalogDriftSheet({ text }: { text: string }) {
       <button
         type="button"
         className="mt-2 inline-flex h-8 items-center justify-center rounded-[8px] border border-line bg-canvas px-2.5 text-[12px] font-semibold text-ink hover:bg-subtle"
-        onClick={copy}
+        onClick={() => catalogDriftSheetCopy(text, setCopied)}
       >
         {copied === "ok" ? "Copiado" : "Copiar"}
       </button>

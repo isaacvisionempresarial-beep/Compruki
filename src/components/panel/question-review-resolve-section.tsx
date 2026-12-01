@@ -1,7 +1,7 @@
 "use client";
 
-import type { ResolveApprovalState } from "@/server/approval-actions";
 import { QuestionReviewResolveTools } from "@/components/panel/question-review-resolve-tools";
+import type { QuestionReviewResolveSectionProps } from "@/components/panel/question-review-resolve-section-props";
 
 export function QuestionReviewResolveSection({
   id,
@@ -11,15 +11,7 @@ export function QuestionReviewResolveSection({
   answer,
   setAnswer,
   canApproveCatalog,
-}: {
-  id: string;
-  action: (payload: FormData) => void;
-  pending: boolean;
-  state: ResolveApprovalState;
-  answer: string;
-  setAnswer: (value: string) => void;
-  canApproveCatalog: boolean;
-}) {
+}: QuestionReviewResolveSectionProps) {
   return (
     <form action={action} className="space-y-2">
       <input type="hidden" name="kind" value="pregunta" />

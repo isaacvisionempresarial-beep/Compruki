@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import {
   conditionsDescription,
   conditionsHeroCopy,
-  points,
 } from "@/app/tienda/condiciones/condiciones-content";
+import { ConditionsDetail } from "@/app/tienda/condiciones/condiciones-detail";
 import { ConditionsSummary } from "@/app/tienda/condiciones/condiciones-summary";
 
 export const metadata: Metadata = {
@@ -35,28 +35,8 @@ export default function ConditionsPage() {
         </h1>
         <p className="mt-1 max-w-xl text-sm leading-5 text-muted">{conditionsHeroCopy}</p>
       </section>
-
       <ConditionsSummary />
-
-      <section
-        className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2"
-        aria-labelledby="condiciones-lista"
-      >
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Detalle</p>
-        <h2 id="condiciones-lista" className="mt-0.5 text-sm font-semibold">
-          Lo que aceptas
-        </h2>
-        <dl className="mt-2 space-y-2 text-sm leading-5">
-          {points.map((point) => (
-            <div key={point.label} className="grid gap-0.5 sm:grid-cols-[7rem_1fr] sm:gap-3">
-              <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase sm:pt-0.5">
-                {point.label}
-              </dt>
-              <dd>{point.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <ConditionsDetail />
     </div>
   );
 }

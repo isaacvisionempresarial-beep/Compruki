@@ -1,22 +1,8 @@
 "use client";
 
 import { InboxThreadHeaderToolbarAssignSelect } from "@/components/panel/inbox-thread-header-toolbar-assign-select";
-import type { InboxThreadHeaderToolbarProps } from "@/components/panel/inbox-thread-header-toolbar-props";
 import { inboxBtnDark as btnDark } from "@/lib/inbox-shared";
-
-type Props = Pick<
-  InboxThreadHeaderToolbarProps,
-  | "active"
-  | "assignAction"
-  | "assigning"
-  | "assigneeName"
-  | "activeFollowup"
-  | "assignees"
-  | "actorUserId"
-  | "takeOverAction"
-  | "takingOver"
-  | "filter"
->;
+import type { InboxThreadHeaderToolbarAssignProps } from "@/components/panel/inbox-thread-header-toolbar-assign-props";
 
 export function InboxThreadHeaderToolbarAssign({
   active,
@@ -29,7 +15,7 @@ export function InboxThreadHeaderToolbarAssign({
   takeOverAction,
   takingOver,
   filter,
-}: Props) {
+}: InboxThreadHeaderToolbarAssignProps) {
   return (
     <>
       <InboxThreadHeaderToolbarAssignSelect

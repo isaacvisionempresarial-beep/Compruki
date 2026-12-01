@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { whatsAppBotPanelFlashError } from "@/components/panel/use-whatsapp-bot-panel-state-derived";
 import {
   deleteTenantFaqAction,
   runBotMaintenanceAction,
@@ -24,22 +25,15 @@ export function useWhatsAppBotPanelState(seedNote: string | null = null) {
   const [seedState, seedAction, seeding] = useActionState(seedDropiFaqAction, empty);
   const [maintState, maintAction, runningMaint] = useActionState(runBotMaintenanceAction, empty);
   const [editingId, setEditingId] = useState<string | null>(null);
-
-  const flash =
-    settingsState.ok ||
-    faqState.ok ||
-    deleteState.ok ||
-    toggleState.ok ||
-    seedState.ok ||
-    maintState.ok ||
-    seedNote;
-  const error =
-    settingsState.error ||
-    faqState.error ||
-    deleteState.error ||
-    toggleState.error ||
-    seedState.error ||
-    maintState.error;
+  const { flash, error } = whatsAppBotPanelFlashError(
+    settingsState,
+    faqState,
+    deleteState,
+    toggleState,
+    seedState,
+    maintState,
+    seedNote,
+  );
 
   return {
     settingsAction,

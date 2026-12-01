@@ -1,3 +1,5 @@
+import type { DashboardAttentionRowNotesProps } from "@/components/panel/dashboard-attention-row-notes-props";
+
 export function DashboardAttentionRowNotes({
   customerName,
   meta,
@@ -8,17 +10,7 @@ export function DashboardAttentionRowNotes({
   costAside,
   copyNote,
   hold,
-}: {
-  customerName: string;
-  meta: string;
-  queueTitle: string;
-  note: string;
-  driftNote: string;
-  costNote: string;
-  costAside: string;
-  copyNote: string;
-  hold: string;
-}) {
+}: DashboardAttentionRowNotesProps) {
   return (
     <span className="min-w-0 flex-1">
       <span className="block truncate font-semibold">{customerName}</span>

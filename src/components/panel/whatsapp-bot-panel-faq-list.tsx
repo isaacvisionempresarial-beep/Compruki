@@ -1,8 +1,6 @@
 "use client";
 
-import { cx } from "@/lib/cx";
-import { WhatsAppBotPanelFaqEditForm } from "@/components/panel/whatsapp-bot-panel-faq-edit-form";
-import { WhatsAppBotPanelFaqRow } from "@/components/panel/whatsapp-bot-panel-faq-row";
+import { WhatsAppBotPanelFaqListItem } from "@/components/panel/whatsapp-bot-panel-faq-list-item";
 import type { WhatsAppBotPanelFaqListProps } from "@/components/panel/whatsapp-bot-panel-faq-list-props";
 
 export function WhatsAppBotPanelFaqList({
@@ -23,37 +21,21 @@ export function WhatsAppBotPanelFaqList({
 
   return (
     <ul className="mt-2 space-y-1">
-      {faq.map((entry) => {
-        const editing = editingId === entry.id;
-        return (
-          <li
-            key={entry.id}
-            className={cx(
-              "rounded-[8px] border px-2 py-1.5 text-[11px]",
-              entry.enabled ? "border-line bg-canvas" : "border-line bg-subtle opacity-80",
-            )}
-          >
-            {editing ? (
-              <WhatsAppBotPanelFaqEditForm
-                entry={entry}
-                faqAction={faqAction}
-                savingFaq={savingFaq}
-                onDone={() => setEditingId(null)}
-              />
-            ) : (
-              <WhatsAppBotPanelFaqRow
-                entry={entry}
-                faqReady={faqReady}
-                deleteAction={deleteAction}
-                deleting={deleting}
-                toggleAction={toggleAction}
-                toggling={toggling}
-                onEdit={() => setEditingId(entry.id)}
-              />
-            )}
-          </li>
-        );
-      })}
+      {faq.map((entry) => (
+        <WhatsAppBotPanelFaqListItem
+          key={entry.id}
+          entry={entry}
+          editing={editingId === entry.id}
+          faqReady={faqReady}
+          faqAction={faqAction}
+          savingFaq={savingFaq}
+          deleteAction={deleteAction}
+          deleting={deleting}
+          toggleAction={toggleAction}
+          toggling={toggling}
+          setEditingId={setEditingId}
+        />
+      ))}
     </ul>
   );
 }

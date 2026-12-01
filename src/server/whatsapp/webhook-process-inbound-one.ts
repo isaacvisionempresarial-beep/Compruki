@@ -1,9 +1,7 @@
 import { insertWhatsAppMessage } from "@/server/whatsapp/connection";
 import { extractInboundBody } from "@/server/whatsapp/webhook-extract";
-import { scheduleWhatsAppBotInbound } from "@/server/whatsapp/webhook-process-inbound-bot";
 import type { WebhookPayload } from "@/server/whatsapp/webhook-types";
-import { prefetchInboxMediaFromMeta } from "@/server/whatsapp-inbox-media";
-import { ensureLeadFromInbound } from "@/server/followups";
+import { afterInboundMessageStored } from "@/server/whatsapp/webhook-process-inbound-one-side";
 
 type WebhookValue = NonNullable<
   NonNullable<NonNullable<WebhookPayload["entry"]>[number]["changes"]>[number]["value"]
@@ -31,30 +29,13 @@ export async function processOneWebhookInboundMessage(
     deliveryStatus: "received",
     deliveryDetail: extracted.mediaId ? `media:${extracted.mediaId}` : "",
   });
-  if (rowId && extracted.mediaId) {
-    void prefetchInboxMediaFromMeta(tenantId, rowId, extracted.mediaId);
-  }
-  await ensureLeadFromInbound({
+  await afterInboundMessageStored({
     tenantId,
-    phone: fromPhone,
-    customerName: contactName,
-    preview: extracted.body,
-  }).catch(() => undefined);
-  void import("@/server/push/send")
-    .then(({ notifyWhatsAppInboundPush }) =>
-      notifyWhatsAppInboundPush({
-        tenantId,
-        phone: fromPhone,
-        contactName,
-        preview: extracted.body,
-      }),
-    )
-    .catch(() => undefined);
-  scheduleWhatsAppBotInbound({
-    tenantId,
+    rowId,
     fromPhone,
     contactName,
     body: extracted.body,
+    mediaId: extracted.mediaId,
   });
   return true;
 }

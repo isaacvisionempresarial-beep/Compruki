@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { PublicProduct } from "@/server/catalog-store";
 import { useCart } from "@/components/store/cart-state";
@@ -11,51 +10,31 @@ import {
   useProductScreenBeneficiosFlag,
   useProductScreenCampaign,
 } from "@/components/store/use-product-screen-effects";
+import { useProductScreenState } from "@/components/store/use-product-screen-state";
 
 export function useProductScreen(product: PublicProduct, fromCampaign: boolean) {
-  const [quantity, setQuantity] = useState(1);
-  const [variant, setVariant] = useState("");
-  const [variantError, setVariantError] = useState(false);
-  const [added, setAdded] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [photo, setPhoto] = useState(0);
+  const state = useProductScreenState();
   const cart = useCart();
   const router = useRouter();
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useProductScreenCampaign(fromCampaign, product.sku);
 
   const already = cart.ready
-    ? (cart.lines.find((line) => line.sku === product.sku && line.variant === variant)?.quantity ?? 0)
+    ? (cart.lines.find((line) => line.sku === product.sku && line.variant === state.variant)?.quantity ?? 0)
     : 0;
-  const derived = productScreenDerived(product, variant, already, quantity);
+  const derived = productScreenDerived(product, state.variant, already, state.quantity);
   useProductScreenBeneficiosFlag(derived.pieces.length);
 
   const actions = useProductScreenActions({
     product,
-    quantity,
-    variant,
+    quantity: state.quantity,
+    variant: state.variant,
     needsSizeChoice: derived.needsSizeChoice,
     cart,
     router,
-    setVariantError,
-    setAdded,
+    setVariantError: state.setVariantError,
+    setAdded: state.setAdded,
   });
 
-  return packProductScreenReturn({
-    quantity,
-    setQuantity,
-    variant,
-    variantError,
-    added,
-    lightboxOpen,
-    setLightboxOpen,
-    photo,
-    setPhoto,
-    derived,
-    dialogRef,
-    already,
-    actions,
-    setVariant,
-  });
+  return packProductScreenReturn({ ...state, derived, already, actions });
 }

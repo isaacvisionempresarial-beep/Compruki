@@ -1,19 +1,16 @@
 import {
   indexOpenFollowupChipsByPhone,
-  missingCrmPhonesNotInList,
-  normalizeCrmPhone,
   type PhoneFollowupChip,
 } from "@/lib/crm-contacts";
 import { listOpenFollowups } from "@/server/followups";
 import {
-  getInboxConversation,
   listInboxConversations,
-  listInboxConversationsByPhones,
   listInboxConversationsForPressure,
-  mergeInboxConversationLists,
   type InboxPressureFilter,
 } from "@/server/whatsapp-inbox";
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
+import { crmByIdFromConversations } from "@/server/whatsapp-inbox-pack-core-pack-load-crm";
+import { mergePinnedAndActiveConversations } from "@/server/whatsapp-inbox-pack-core-pack-load-merge";
 
 export async function loadPackConversations(
   tenantId: string,
@@ -34,27 +31,16 @@ export async function loadPackConversations(
       : Promise.resolve([] as InboxConversation[]),
   ]);
   const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
-  const missingPhones = missingCrmPhonesNotInList(
+  const conversations = await mergePinnedAndActiveConversations({
+    tenantId,
+    activeId,
+    recent: recentConversations,
+    pressureRows,
     chipsByPhone,
-    recentConversations.map((item) => item.phone),
-    80,
-  );
-  const pinnedConversations =
-    missingPhones.length > 0
-      ? await listInboxConversationsByPhones(tenantId, missingPhones).catch(() => [])
-      : [];
-  let conversations = mergeInboxConversationLists(
-    mergeInboxConversationLists(recentConversations, pressureRows),
-    pinnedConversations,
-  );
-  if (activeId && !conversations.some((item) => item.id === activeId)) {
-    const orphan = await getInboxConversation(tenantId, activeId).catch(() => null);
-    if (orphan) conversations = mergeInboxConversationLists([orphan], conversations);
-  }
-  const crmById: Record<string, PhoneFollowupChip> = {};
-  for (const item of conversations) {
-    const chip = chipsByPhone[normalizeCrmPhone(item.phone)];
-    if (chip) crmById[item.id] = chip;
-  }
-  return { conversations, followups, crmById };
+  });
+  return {
+    conversations,
+    followups,
+    crmById: crmByIdFromConversations(conversations, chipsByPhone),
+  };
 }

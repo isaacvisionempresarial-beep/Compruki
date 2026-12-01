@@ -1,31 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { fichaDrift, fichaDriftNote, orderFocusHref, type StoredSkuLine } from "@/lib/store-order";
+import { fichaDrift, fichaDriftNote, orderFocusHref } from "@/lib/store-order";
+import { driftLinkTitle } from "@/components/panel/catalog-sku-cost-drift-derived";
+import type { FichaDriftNoticeProps } from "@/components/panel/catalog-sku-cost-drift-props";
 
-export function driftLinkTitle(
-  number: string,
-  hold: { pending: string[]; cancel: string[]; incidence: string[]; returned: string[] },
-) {
-  if (hold.pending.includes(number) || hold.cancel.includes(number)) {
-    return "No entra al margen ni a la utilidad.";
-  }
-  if (hold.incidence.includes(number)) {
-    return "No suma como venta confirmada mientras dure.";
-  }
-  if (hold.returned.includes(number)) {
-    return "El total guardado no entra a la utilidad.";
-  }
-  return "";
-}
+export { driftLinkTitle } from "@/components/panel/catalog-sku-cost-drift-derived";
 
-export function FichaDriftNotice({
-  lines,
-  amounts,
-}: {
-  lines: StoredSkuLine[];
-  amounts: { price: number | null; cost: number | null; shipping: number | null; commissions: number | null };
-}) {
+export function FichaDriftNotice({ lines, amounts }: FichaDriftNoticeProps) {
   const drift = fichaDrift(lines, amounts);
   const note = fichaDriftNote(drift, amounts.price);
   if (!note) return null;

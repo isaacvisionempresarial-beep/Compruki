@@ -1,5 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { RegisteredStoreAccount } from "@/server/customer-auth-types";
+import { mapRegisteredStoreAccounts } from "@/server/customer-auth-accounts-map";
 
 /** Cuentas de comprador (Auth), con o sin pedidos. Excluye miembros del panel. */
 export async function listRegisteredStoreAccounts(): Promise<RegisteredStoreAccount[]> {
@@ -30,33 +31,10 @@ export async function listRegisteredStoreAccounts(): Promise<RegisteredStoreAcco
     orderCountByUser.set(order.customerUserId, (orderCountByUser.get(order.customerUserId) ?? 0) + 1);
   }
 
-  const users = authPage.users ?? [];
-  return users
-    .filter((user) => !memberIds.has(user.id))
-    .map((user) => {
-      const profile = profileByUser.get(user.id);
-      const identities = Array.isArray(user.identities) ? user.identities : [];
-      const providersMeta = Array.isArray(user.app_metadata?.providers) ? user.app_metadata.providers : [];
-      const provider =
-        user.app_metadata?.provider === "google" ||
-        providersMeta.includes("google") ||
-        identities.some((item) => item.provider === "google")
-          ? "Google"
-          : "Correo";
-      const metaName =
-        (typeof user.user_metadata?.full_name === "string" && user.user_metadata.full_name.trim()) ||
-        (typeof user.user_metadata?.name === "string" && user.user_metadata.name.trim()) ||
-        "";
-      return {
-        userId: user.id,
-        email: user.email ?? "",
-        displayName: (profile?.displayName || metaName || user.email?.split("@")[0] || "Cliente").trim(),
-        phone: profile?.phone ?? "",
-        provider,
-        createdAt: profile?.createdAt || user.created_at || "",
-        orderCount: orderCountByUser.get(user.id) ?? 0,
-        emailOrderUpdates: profile?.emailOrderUpdates !== false,
-      };
-    })
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return mapRegisteredStoreAccounts({
+    users: authPage.users ?? [],
+    memberIds,
+    profileByUser,
+    orderCountByUser,
+  });
 }

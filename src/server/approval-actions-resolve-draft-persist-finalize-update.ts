@@ -1,6 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { draftReviewSchemaHint } from "@/server/approval-actions-resolve-draft-shared";
 import type { PendingContentDraftRow } from "@/server/approval-actions-resolve-draft-persist-load";
+import { updateContentDraftReviewWithoutReviewedBy } from "@/server/approval-actions-resolve-draft-persist-finalize-retry";
 
 export async function finalizeContentDraftReview(input: {
   tenantId: string;
@@ -30,19 +31,7 @@ export async function finalizeContentDraftReview(input: {
     .maybeSingle();
 
   if (error && (error.message.includes("reviewed_by") || error.message.includes("reviewed_at"))) {
-    const retry = await supabase
-      .from("content_drafts")
-      .update({
-        review_status: input.reviewStatus,
-        title: input.title,
-        body: input.body,
-        cta: input.cta,
-      })
-      .eq("tenant_id", input.tenantId)
-      .eq("id", input.id)
-      .eq("review_status", "pending")
-      .select("id, product_sku, channel, title, body, cta")
-      .maybeSingle();
+    const retry = await updateContentDraftReviewWithoutReviewedBy(input);
     data = retry.data;
     error = retry.error;
   }

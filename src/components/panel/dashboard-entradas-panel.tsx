@@ -2,18 +2,14 @@
 
 import Link from "next/link";
 import { syncSectionHref } from "@/lib/store-order";
+import type { DashboardEntradasPanelProps } from "@/components/panel/dashboard-entradas-panel-props";
 
 export function DashboardEntradasPanel({
   orderWorkYours,
   orderWorkOwnerMoney,
   syncWorkCount,
   canManageOrderMoney,
-}: {
-  orderWorkYours: number;
-  orderWorkOwnerMoney: number;
-  syncWorkCount: number;
-  canManageOrderMoney: boolean;
-}) {
+}: DashboardEntradasPanelProps) {
   return (
     <section className="mt-4" aria-labelledby="entradas">
       <div className="flex flex-wrap items-end justify-between gap-2">

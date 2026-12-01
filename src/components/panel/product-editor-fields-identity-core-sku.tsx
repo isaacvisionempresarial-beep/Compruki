@@ -1,7 +1,7 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
 import { Field, inputClass } from "@/components/panel/product-editor-shared";
+import type { ProductEditorFieldsIdentityCoreSkuProps } from "@/components/panel/product-editor-fields-identity-core-sku-props";
 
 export function ProductEditorFieldsIdentityCoreSku({
   sku,
@@ -11,15 +11,7 @@ export function ProductEditorFieldsIdentityCoreSku({
   category,
   setCategory,
   canManageCommerce,
-}: {
-  sku: string;
-  setSku: Dispatch<SetStateAction<string>>;
-  externalRef: string;
-  setExternalRef: Dispatch<SetStateAction<string>>;
-  category: string;
-  setCategory: Dispatch<SetStateAction<string>>;
-  canManageCommerce: boolean;
-}) {
+}: ProductEditorFieldsIdentityCoreSkuProps) {
   return (
     <>
       <Field label="SKU" htmlFor="sku" hint={canManageCommerce ? undefined : "Solo propietario"}>

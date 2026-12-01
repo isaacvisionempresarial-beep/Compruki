@@ -2,6 +2,7 @@
 
 import { cx } from "@/lib/cx";
 import type { BoardFilter } from "@/components/panel/customers-screen-shared";
+import type { CustomersScreenHeaderFiltersProps } from "@/components/panel/customers-screen-header-filters-props";
 
 const FILTER_TABS = [
   ["all", "Todos"],
@@ -15,17 +16,7 @@ export function CustomersScreenHeaderFilters({
   filterCounts,
   boardFilter,
   setBoardFilter,
-}: {
-  filterCounts: {
-    all: number;
-    mine: number;
-    overdue: number;
-    today: number;
-    high: number;
-  };
-  boardFilter: BoardFilter;
-  setBoardFilter: (value: BoardFilter) => void;
-}) {
+}: CustomersScreenHeaderFiltersProps) {
   return (
     <div className="flex flex-wrap gap-1" role="tablist" aria-label="Filtro del tablero">
       {FILTER_TABS.map(([id, label]) => {

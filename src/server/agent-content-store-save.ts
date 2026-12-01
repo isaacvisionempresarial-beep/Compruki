@@ -1,13 +1,10 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { getPilotTenantId } from "@/server/tenant";
 import {
   type ContentChannel,
   type ContentDraftSource,
   type SavedContentDraft,
 } from "@/server/agent-content-types";
 import { getProductFacts } from "@/server/agent-content-facts";
-import { insertContentDraftRow } from "@/server/agent-content-store-save-insert";
-import { mapInsertedContentDraft } from "@/server/agent-content-store-save-map";
+import { persistContentDraft } from "@/server/agent-content-store-save-run";
 
 /** AG-03 · save_content_draft */
 export async function saveContentDraft(input: {
@@ -29,31 +26,14 @@ export async function saveContentDraft(input: {
   }
   const source: ContentDraftSource = input.source === "openai" ? "openai" : "plantilla";
 
-  try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const inserted = await insertContentDraftRow(supabase, {
-      tenant_id: tenantId,
-      product_sku: facts.sku,
-      channel,
-      title: input.title.trim().slice(0, 200),
-      body: input.body.trim().slice(0, 4000),
-      cta: input.cta.trim().slice(0, 120),
-      source,
-      review_status: "pending",
-      created_by: input.createdBy ?? null,
-      author_name: input.authorName?.trim().slice(0, 120) || undefined,
-    });
-    if (inserted.error || !inserted.data) {
-      return { error: inserted.error ?? "No se pudo guardar el borrador.", draft: null };
-    }
-
-    return {
-      error: null,
-      draft: mapInsertedContentDraft(inserted.data as Record<string, unknown>, inserted.storedAuthor),
-    };
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "No se pudo guardar el borrador.";
-    return { error: message, draft: null };
-  }
+  return persistContentDraft({
+    facts,
+    channel,
+    title: input.title,
+    body: input.body,
+    cta: input.cta,
+    source,
+    createdBy: input.createdBy,
+    authorName: input.authorName,
+  });
 }

@@ -1,10 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { StoreShellHeader } from "@/components/store/store-shell-header";
 import { StoreShellNav } from "@/components/store/store-shell-nav";
+import type { StoreShellBodyProps } from "@/components/store/store-shell-body-props";
 import { cx } from "@/lib/cx";
-import type { StoreIdentity } from "@/lib/store-identity";
 
 export function StoreShellBody({
   children,
@@ -20,21 +19,7 @@ export function StoreShellBody({
   home,
   order,
   cart,
-}: {
-  children: ReactNode;
-  identity: StoreIdentity | null;
-  accountLabel: string | null;
-  contactHref: string | null;
-  productPage: boolean;
-  showBenefits: boolean;
-  shellWidth: string;
-  ready: boolean;
-  count: number;
-  pathname: string;
-  home: boolean;
-  order: boolean;
-  cart: boolean;
-}) {
+}: StoreShellBodyProps) {
   return (
     <div className="store-surface min-h-dvh">
       <StoreShellHeader

@@ -1,7 +1,10 @@
-import { normalizeCrmPhone } from "@/lib/crm-contacts";
-import type { StoreIdentity } from "@/lib/store-identity";
 import { createAdminSupabase } from "@/lib/supabase/admin";
+import type { StoreIdentity } from "@/lib/store-identity";
 import { getPilotTenantId } from "@/server/tenant";
+import {
+  mapBasicStoreIdentity,
+  mapStoreIdentityRow,
+} from "@/server/store-identity-read-map";
 
 export function missingIdentityColumns(message: string) {
   return (
@@ -39,24 +42,12 @@ export async function getStoreIdentity(): Promise<StoreIdentity> {
     .maybeSingle();
 
   if (!withIdentity.error && withIdentity.data) {
-    return {
-      name: String(withIdentity.data.name ?? "").trim() || "Tienda piloto",
-      slug: String(withIdentity.data.slug ?? "tienda-piloto"),
-      tagline: String(withIdentity.data.public_tagline ?? "").trim(),
-      whatsapp: normalizeCrmPhone(String(withIdentity.data.public_whatsapp ?? "")),
-      tableReady: true,
-    };
+    return mapStoreIdentityRow(withIdentity.data, true);
   }
 
   if (withIdentity.error && missingIdentityColumns(withIdentity.error.message)) {
     const basic = await supabase.from("tenants").select("name, slug").eq("id", tenantId).maybeSingle();
-    return {
-      name: String(basic.data?.name ?? "").trim() || "Tienda piloto",
-      slug: String(basic.data?.slug ?? "tienda-piloto"),
-      tagline: "",
-      whatsapp: "",
-      tableReady: false,
-    };
+    return mapBasicStoreIdentity(basic.data);
   }
 
   throw new Error(withIdentity.error?.message || "No se pudo leer la identidad de la tienda.");

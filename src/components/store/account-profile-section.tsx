@@ -5,6 +5,7 @@ import { customerSaveProfileAction } from "@/server/customer-auth-actions";
 import { initial } from "@/components/store/account-screen-shared";
 import { AccountProfileLinks } from "@/components/store/account-profile-links";
 import { AccountProfileSectionFields } from "@/components/store/account-profile-section-fields";
+import { AccountProfileSectionHeader } from "@/components/store/account-profile-section-header";
 
 export function AccountProfileSection({
   displayName,
@@ -30,16 +31,7 @@ export function AccountProfileSection({
 
   return (
     <section className="elevate-1 rounded-[18px] border border-line bg-card px-3.5 py-3.5 sm:px-4">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Perfil</p>
-          <h2 className="mt-0.5 text-base font-bold">Datos de contacto</h2>
-          <p className="mt-1 truncate text-sm text-muted">{email}</p>
-        </div>
-        <span className="shrink-0 rounded-[8px] bg-accent/15 px-2 py-0.5 text-[10px] font-bold tracking-[0.06em] text-accent-strong uppercase">
-          Sesión
-        </span>
-      </div>
+      <AccountProfileSectionHeader email={email} />
       <form action={action} className="mt-3 grid gap-2.5">
         <AccountProfileSectionFields
           nameValue={nameValue}

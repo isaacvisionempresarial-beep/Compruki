@@ -1,10 +1,8 @@
 "use client";
 
-import { startTransition, type Dispatch, type SetStateAction } from "react";
-import { contextAfterSwitch, type InboxBundle } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-
-type FormAction = (payload: FormData) => void;
+import { startTransition } from "react";
+import { contextAfterSwitch } from "@/lib/inbox-shared";
+import type { BuildOpenConversationProps } from "@/components/panel/use-inbox-open-conversation-core-props";
 
 export function buildOpenConversation({
   conversations,
@@ -14,15 +12,7 @@ export function buildOpenConversation({
   setQueueNotice,
   selectAction,
   assignAction,
-}: {
-  conversations: InboxConversation[];
-  actorUserId: string;
-  setBundle: Dispatch<SetStateAction<InboxBundle>>;
-  setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;
-  setQueueNotice: Dispatch<SetStateAction<string | null>>;
-  selectAction: FormAction;
-  assignAction: FormAction;
-}) {
+}: BuildOpenConversationProps) {
   return function openConversation(conversationId: string, opts?: { claimIfFree?: boolean }) {
     const claim =
       Boolean(opts?.claimIfFree) &&

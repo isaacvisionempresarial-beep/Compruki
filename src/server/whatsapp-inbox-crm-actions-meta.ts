@@ -1,18 +1,7 @@
 "use server";
 
-import { updateFollowupMeta } from "@/server/followups";
-import {
-  dueAtFromInboxPreset,
-  readInboxFollowupPriority,
-} from "@/server/whatsapp-inbox-crm-actions-shared";
-import { inboxFollowupDueOkMessage } from "@/server/whatsapp-inbox-crm-actions-meta-due";
-import { revalidateInboxCrm } from "@/server/whatsapp-inbox-crm-actions-meta-revalidate";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
+import { runUpdateInboxFollowupMeta } from "@/server/whatsapp-inbox-crm-actions-meta-run";
 
 export { updateInboxFollowupNoteAction } from "@/server/whatsapp-inbox-crm-actions-meta-note";
 
@@ -22,38 +11,7 @@ export async function updateInboxFollowupMetaAction(
 ): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
-  const conversationId = String(formData.get("conversationId") || "");
   const followupId = String(formData.get("followupId") || "");
-  const duePreset = String(formData.get("duePreset") || "").trim();
-  const dueAtRaw = String(formData.get("dueAt") || "").trim();
-  const priority = readInboxFollowupPriority(String(formData.get("priority") || "normal"));
-  const assignedTo = String(formData.get("assignedTo") || "");
   if (!followupId) return emptyInboxAction("Falta el seguimiento.");
-  const dueAt = dueAtFromInboxPreset(duePreset, dueAtRaw);
-  try {
-    const result = await updateFollowupMeta({
-      id: followupId,
-      dueAt,
-      priority,
-      assignedTo,
-    });
-    if (result.error) {
-      const data = await pack(access.tenantId, conversationId || null);
-      return { ...data, error: result.error, ok: null, draft: null };
-    }
-    revalidateInboxCrm();
-    const data = await pack(access.tenantId, conversationId || null);
-    if (result.syncWarning) {
-      return { ...data, error: null, ok: result.syncWarning, draft: null };
-    }
-    return { ...data, error: null, ok: inboxFollowupDueOkMessage(duePreset), draft: null };
-  } catch (error) {
-    const data = await pack(access.tenantId, conversationId || null);
-    return {
-      ...data,
-      error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento.",
-      ok: null,
-      draft: null,
-    };
-  }
+  return runUpdateInboxFollowupMeta(access.tenantId, formData);
 }

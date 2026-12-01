@@ -1,7 +1,7 @@
 import { AttentionSheet } from "@/components/panel/attention-sheet";
 import { OrdersAttentionQueueSection } from "@/components/panel/orders-attention-queue";
 import { workQueues } from "@/components/panel/orders-screen-shared";
-import { type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
+import type { OrdersAttentionSectionProps } from "@/components/panel/orders-attention-section-props";
 
 export function OrdersAttentionSection({
   orders,
@@ -9,13 +9,7 @@ export function OrdersAttentionSection({
   priceGuides,
   costGuides,
   canManageOrderMoney,
-}: {
-  orders: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-}) {
+}: OrdersAttentionSectionProps) {
   const work = workQueues(orders, sizeGuides, canManageOrderMoney, costGuides);
 
   return (

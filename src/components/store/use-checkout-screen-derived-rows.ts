@@ -1,7 +1,6 @@
-import type { PublicProduct } from "@/server/catalog-store";
 import { variantFits } from "@/lib/catalog";
 import { orderTotal, validateCheckout } from "@/lib/store-order";
-import type { CartLine } from "@/components/store/cart-state";
+import type { CheckoutDerivedInput } from "@/components/store/use-checkout-screen-derived-input";
 
 export function buildCheckoutRowsPayload({
   products,
@@ -15,19 +14,7 @@ export function buildCheckoutRowsPayload({
   address,
   reference,
   accepted,
-}: {
-  products: PublicProduct[];
-  lines: CartLine[];
-  idempotencyKey: string;
-  customerName: string;
-  phone: string;
-  documentId: string;
-  city: string;
-  department: string;
-  address: string;
-  reference: string;
-  accepted: boolean;
-}) {
+}: CheckoutDerivedInput) {
   const rows = lines.map((line) => ({
     line,
     product: products.find((item) => item.sku === line.sku) ?? null,

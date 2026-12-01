@@ -1,11 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { normalizeCrmPhone, recentOrdersForPhone } from "@/lib/crm-contacts";
-import { createFollowup } from "@/server/followups";
-import { listOrders } from "@/server/order-store";
 import { getInboxConversation } from "@/server/whatsapp-inbox";
-import { dueAtFromInboxPreset, readInboxFollowupPriority } from "@/server/whatsapp-inbox-crm-actions-shared";
 import {
   emptyInboxAction,
   pack,
@@ -13,6 +9,7 @@ import {
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
 import { followupCreatedOkMessage } from "@/server/whatsapp-inbox-crm-actions-create-ok";
+import { createFollowupFromConversation } from "@/server/whatsapp-inbox-crm-actions-create-payload";
 
 export async function createFollowupFromInboxAction(
   _state: InboxActionState,
@@ -26,28 +23,11 @@ export async function createFollowupFromInboxAction(
     const data = await pack(access.tenantId, null);
     return { error: "Conversación no encontrada.", ok: null, ...data };
   }
-  const note = String(formData.get("note") || "").trim() || "Seguimiento desde Inbox WhatsApp";
-  const duePreset = String(formData.get("duePreset") || "").trim();
-  const dueAt = dueAtFromInboxPreset(duePreset, String(formData.get("dueAt") || "").trim());
-  const priority = readInboxFollowupPriority(String(formData.get("priority") || "normal"));
-  const assignSelf = String(formData.get("assignSelf") || "") === "1";
-  const localPhone =
-    conversation.phone.startsWith("57") && conversation.phone.length === 12
-      ? conversation.phone.slice(2)
-      : conversation.phone;
-  const phoneKey = normalizeCrmPhone(localPhone) || localPhone;
-  const orders = await listOrders().catch(() => []);
-  const latestOrder = recentOrdersForPhone(orders, conversation.phone).shown[0];
-  const result = await createFollowup({
-    phone: phoneKey,
-    customerName: conversation.contactName || conversation.phone,
-    orderNumber: latestOrder?.number || "",
-    note,
-    stage: conversation.pipelineStage,
-    createdBy: access.actorName,
-    dueAt,
-    priority,
-    assignedTo: assignSelf ? access.user.id : "",
+  const { result, duePreset } = await createFollowupFromConversation({
+    conversation,
+    formData,
+    actorName: access.actorName,
+    actorUserId: access.user.id,
   });
   const data = await pack(access.tenantId, conversationId);
   if (result.error) return { error: result.error, ok: null, ...data };

@@ -3,7 +3,7 @@ import { AgentsAnalystPanelForm } from "@/components/panel/agents-analyst-panel-
 import { AgentsAnalystPanelOrders } from "@/components/panel/agents-analyst-panel-orders";
 import { AgentsAnalystPanelReading } from "@/components/panel/agents-analyst-panel-reading";
 import { AgentsAnalystPanelScenarios } from "@/components/panel/agents-analyst-panel-scenarios";
-import type { AnalystReading, AnalystToolkit } from "@/server/agent-tools";
+import type { AgentsAnalystPanelProps } from "@/components/panel/agents-analyst-panel-props";
 
 export function AgentsAnalystPanel({
   analyst,
@@ -14,16 +14,7 @@ export function AgentsAnalystPanel({
   creatorSku,
   enabled,
   canApproveCatalog,
-}: {
-  analyst: AnalystToolkit;
-  analystReading: AnalystReading | null;
-  marginSku: string;
-  explorerQuery: string;
-  explorerCategory: string;
-  creatorSku: string;
-  enabled: boolean;
-  canApproveCatalog: boolean;
-}) {
+}: AgentsAnalystPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="analista">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Margen</p>
@@ -45,7 +36,6 @@ export function AgentsAnalystPanel({
             : "AG-04 está apagado. Lo enciende el propietario en Presupuesto y activación."}
         </p>
       ) : null}
-
       <AgentsAnalystPanelForm
         marginSku={marginSku}
         explorerQuery={explorerQuery}
@@ -53,11 +43,8 @@ export function AgentsAnalystPanel({
         creatorSku={creatorSku}
         enabled={enabled}
       />
-
       {analystReading ? <AgentsAnalystPanelReading analystReading={analystReading} /> : null}
-
       <AgentsAnalystPanelOrders analyst={analyst} canApproveCatalog={canApproveCatalog} />
-
       <AgentsAnalystPanelScenarios scenarios={analyst.scenarios} canApproveCatalog={canApproveCatalog} />
     </section>
   );

@@ -1,7 +1,8 @@
 "use client";
 
 import { cx } from "@/lib/cx";
-import { isCrmNavFilter, type InboxFilterId } from "@/lib/inbox-shared";
+import { isCrmNavFilter } from "@/lib/inbox-shared";
+import type { InboxAsideFilterTabButtonProps } from "@/components/panel/inbox-aside-filter-tabs-button-props";
 
 export function InboxAsideFilterTabButton({
   id,
@@ -10,14 +11,7 @@ export function InboxAsideFilterTabButton({
   filter,
   count,
   navigateInboxFilter,
-}: {
-  id: InboxFilterId;
-  label: string;
-  title: string;
-  filter: InboxFilterId;
-  count: number;
-  navigateInboxFilter: (next: InboxFilterId) => void;
-}) {
+}: InboxAsideFilterTabButtonProps) {
   return (
     <button
       type="button"

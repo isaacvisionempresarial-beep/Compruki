@@ -5,56 +5,44 @@ import { handlePhotoCarouselKeyDown } from "@/components/photo-carousel-frame-ke
 import { PhotoCarouselFrameOpen } from "@/components/photo-carousel-frame-open";
 import type { PhotoCarouselFrameProps } from "@/components/photo-carousel-frame-types";
 
-export function PhotoCarouselFrame({
-  label,
-  frameClassName,
-  roundedClassName,
-  multiple,
-  moveTitle,
-  openTitle,
-  photoTitle,
-  onOpen,
-  openLabel,
-  onPointerDown,
-  onPointerUp,
-  onGo,
-  onSelect,
-  consumeSwipeOnOpen,
-  photo,
-  corner,
-  slides,
-  current,
-  count,
-  dense,
-  compact,
-}: PhotoCarouselFrameProps) {
+export function PhotoCarouselFrame(p: PhotoCarouselFrameProps) {
+  const multiple = p.multiple;
   return (
     <div
-      className={`relative overflow-hidden bg-subtle ${roundedClassName} ${multiple ? `${frameClassName} touch-pan-y` : ""}`}
+      className={`relative overflow-hidden bg-subtle ${p.roundedClassName} ${multiple ? `${p.frameClassName} touch-pan-y` : ""}`}
       role="region"
       aria-roledescription="carrusel"
-      aria-label={multiple ? `${label}. ${moveTitle}` : label}
-      title={multiple ? moveTitle : onOpen ? openTitle : photoTitle}
+      aria-label={multiple ? `${p.label}. ${p.moveTitle}` : p.label}
+      title={multiple ? p.moveTitle : p.onOpen ? p.openTitle : p.photoTitle}
       tabIndex={multiple ? 0 : undefined}
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
-      onKeyDown={(event) => handlePhotoCarouselKeyDown(event, multiple, onGo)}
+      onPointerDown={p.onPointerDown}
+      onPointerUp={p.onPointerUp}
+      onKeyDown={(event) => handlePhotoCarouselKeyDown(event, multiple, p.onGo)}
     >
-      {onOpen ? (
+      {p.onOpen ? (
         <PhotoCarouselFrameOpen
           multiple={multiple}
-          openLabel={openLabel}
-          openTitle={openTitle}
-          onOpen={onOpen}
-          consumeSwipeOnOpen={consumeSwipeOnOpen}
-          photo={photo}
+          openLabel={p.openLabel}
+          openTitle={p.openTitle}
+          onOpen={p.onOpen}
+          consumeSwipeOnOpen={p.consumeSwipeOnOpen}
+          photo={p.photo}
         />
       ) : (
-        photo
+        p.photo
       )}
-      {corner}
+      {p.corner}
       {multiple ? (
-        <PhotoCarouselControls {...{ slides, current, count, dense, compact, moveTitle, onGo, onSelect }} />
+        <PhotoCarouselControls
+          slides={p.slides}
+          current={p.current}
+          count={p.count}
+          dense={p.dense}
+          compact={p.compact}
+          moveTitle={p.moveTitle}
+          onGo={p.onGo}
+          onSelect={p.onSelect}
+        />
       ) : null}
     </div>
   );

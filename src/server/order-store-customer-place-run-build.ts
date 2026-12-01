@@ -8,7 +8,7 @@ import {
   type CheckoutInput,
   type StoreOrder,
 } from "@/lib/store-order";
-import { newHistoryEventId } from "@/server/order-store-io";
+import { placedOrderHistory } from "@/server/order-store-customer-place-run-build-history";
 
 export function buildPlacedStoreOrder(input: {
   checkout: CheckoutInput;
@@ -43,16 +43,6 @@ export function buildPlacedStoreOrder(input: {
     customerUserId: customer.userId,
     ...(customer.email ? { customerEmail: customer.email } : {}),
     ...(campaignSkus.length > 0 ? { campaignEntry: true } : {}),
-    history: [
-      {
-        id: newHistoryEventId(),
-        at: createdAt,
-        actorName: customerName,
-        summary:
-          campaignSkus.length > 0
-            ? "Dejó el pedido con su cuenta, pendiente de confirmación. Entró por el enlace de campaña. No es gasto publicitario. El total guardado es el precio publicado de ese momento. Nadie cobró aquí."
-            : "Dejó el pedido con su cuenta, pendiente de confirmación. El total guardado es el precio publicado de ese momento. Nadie cobró aquí.",
-      },
-    ],
+    history: placedOrderHistory(customerName, createdAt, campaignSkus.length > 0),
   };
 }

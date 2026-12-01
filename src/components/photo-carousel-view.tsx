@@ -2,24 +2,9 @@
 
 import { PhotoCarouselFrame } from "@/components/photo-carousel-frame";
 import { renderPhotoCarouselSlide } from "@/components/photo-carousel-render";
-import type { usePhotoCarouselNav } from "@/components/photo-carousel-use-nav";
-import type { PhotoCarouselViewPropsResolved } from "@/components/photo-carousel-view-types";
+import type { PhotoCarouselViewProps } from "@/components/photo-carousel-view-props";
 
-type Nav = ReturnType<typeof usePhotoCarouselNav>;
-
-export function PhotoCarouselView({
-  props,
-  nav,
-  count,
-  failed,
-  onError,
-}: {
-  props: PhotoCarouselViewPropsResolved;
-  nav: Nav;
-  count: number;
-  failed: Record<string, true>;
-  onError: (key: string) => void;
-}) {
+export function PhotoCarouselView({ props, nav, count, failed, onError }: PhotoCarouselViewProps) {
   const slide = props.slides[nav.current]!;
   return (
     <PhotoCarouselFrame

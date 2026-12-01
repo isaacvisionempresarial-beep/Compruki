@@ -1,18 +1,13 @@
 "use client";
 
-import type { CatalogProduct } from "@/lib/catalog";
+import type { CampaignLinkFullLayoutProps } from "@/components/panel/catalog-campaign-link-full-props";
 
 export function CampaignLinkFullLayout({
   product,
   path,
   copied,
   onCopy,
-}: {
-  product: Pick<CatalogProduct, "title" | "available">;
-  path: string;
-  copied: "ok" | "fail" | null;
-  onCopy: () => void;
-}) {
+}: CampaignLinkFullLayoutProps) {
   return (
     <div className="mt-1">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Campaña</p>

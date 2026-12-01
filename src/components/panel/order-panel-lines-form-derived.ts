@@ -1,5 +1,6 @@
 import { orderMargin, type StoreOrder } from "@/lib/store-order";
 import { linesFormSizeHold } from "@/components/panel/order-panel-lines-form-item";
+import { linesFormDraftLines } from "@/components/panel/order-panel-lines-form-derived-draft";
 import { linesFormHelpCopy } from "@/components/panel/order-panel-lines-form-help";
 import type { LinesFormLine } from "@/components/panel/order-panel-lines-form-line";
 import type { OrderableProduct } from "@/server/catalog-store";
@@ -33,19 +34,7 @@ export function linesFormDerived(
     });
   const canSave = !sizeHold && !unchanged && Number.isFinite(preview) && (canManageOrderMoney || !moneyTouched);
   const quantityInvalid = !Number.isFinite(preview);
-  const draftLines = Number.isFinite(preview)
-    ? lines.map((line) => ({
-        sku: line.sku,
-        title: line.title,
-        unitPrice: line.unitPrice,
-        quantity: Number(line.quantity),
-        variant: line.variant,
-        ...(line.sizeKind ? { sizeKind: line.sizeKind } : {}),
-        ...(typeof line.unitCost === "number" ? { unitCost: line.unitCost } : {}),
-        ...(typeof line.unitShipping === "number" ? { unitShipping: line.unitShipping } : {}),
-        ...(typeof line.unitCommissions === "number" ? { unitCommissions: line.unitCommissions } : {}),
-      }))
-    : null;
+  const draftLines = linesFormDraftLines(lines, Number.isFinite(preview));
   const marginDraft = draftLines && !sizeHold ? orderMargin({ lines: draftLines }) : null;
   const currentMargin = orderMargin(order);
   const helpCopy = linesFormHelpCopy({

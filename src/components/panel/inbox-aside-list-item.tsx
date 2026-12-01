@@ -1,11 +1,10 @@
 "use client";
 
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { InboxAsideListItemBadges } from "@/components/panel/inbox-aside-list-item-badges";
 import { InboxAsideListItemMeta } from "@/components/panel/inbox-aside-list-item-meta";
 import { inboxAsideListItemDerived } from "@/components/panel/inbox-aside-list-item-derived";
+import type { InboxAsideListItemProps } from "@/components/panel/inbox-aside-list-item-props";
 
 export function InboxAsideListItem({
   item,
@@ -14,14 +13,7 @@ export function InboxAsideListItem({
   nowTick,
   openConversation,
   assigneeName,
-}: {
-  item: InboxConversation;
-  activeId: string | null;
-  crmChip: PhoneFollowupChip | undefined;
-  nowTick: number;
-  openConversation: (conversationId: string, opts?: { claimIfFree?: boolean }) => void;
-  assigneeName: (userId: string) => string;
-}) {
+}: InboxAsideListItemProps) {
   const { awaiting, windowLeft } = inboxAsideListItemDerived(item, nowTick);
 
   return (

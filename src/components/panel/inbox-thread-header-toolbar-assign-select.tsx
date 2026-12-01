@@ -1,14 +1,9 @@
 "use client";
 
-import type { InboxThreadHeaderToolbarProps } from "@/components/panel/inbox-thread-header-toolbar-props";
 import { confirmInboxAssignChange } from "@/components/panel/inbox-thread-header-toolbar-assign-confirm";
 import { InboxThreadHeaderToolbarAssignOptions } from "@/components/panel/inbox-thread-header-toolbar-assign-options";
 import { InboxThreadHeaderToolbarAssignTake } from "@/components/panel/inbox-thread-header-toolbar-assign-take";
-
-type Props = Pick<
-  InboxThreadHeaderToolbarProps,
-  "active" | "assignAction" | "assigning" | "assigneeName" | "activeFollowup" | "assignees" | "actorUserId"
->;
+import type { InboxThreadHeaderToolbarAssignSelectProps } from "@/components/panel/inbox-thread-header-toolbar-assign-select-props";
 
 export function InboxThreadHeaderToolbarAssignSelect({
   active,
@@ -18,7 +13,7 @@ export function InboxThreadHeaderToolbarAssignSelect({
   activeFollowup,
   assignees,
   actorUserId,
-}: Props) {
+}: InboxThreadHeaderToolbarAssignSelectProps) {
   return (
     <>
       <form

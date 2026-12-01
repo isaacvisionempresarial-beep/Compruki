@@ -1,10 +1,10 @@
 "use client";
 
-import type { PublicProduct } from "@/server/catalog-store";
 import { StoreHomeCatalogCard } from "@/components/store/store-home-catalog-card";
 import { StoreHomeCatalogToolbar } from "@/components/store/store-home-catalog-toolbar";
 import { StoreHomeCatalogSectionEmpty } from "@/components/store/store-home-catalog-section-empty";
 import { StoreHomeCatalogSectionHeader } from "@/components/store/store-home-catalog-section-header";
+import type { StoreHomeCatalogSectionProps } from "@/components/store/store-home-catalog-section-props";
 
 export function StoreHomeCatalogSection({
   products,
@@ -15,20 +15,10 @@ export function StoreHomeCatalogSection({
   setCategory,
   categories,
   hasUncategorized,
-}: {
-  products: PublicProduct[];
-  visible: PublicProduct[];
-  query: string;
-  setQuery: (value: string) => void;
-  category: string;
-  setCategory: (value: string) => void;
-  categories: [string, string][];
-  hasUncategorized: boolean;
-}) {
+}: StoreHomeCatalogSectionProps) {
   return (
     <section className="min-w-0" aria-labelledby="catalogo-publicado">
       <StoreHomeCatalogSectionHeader products={products} visible={visible} />
-
       <StoreHomeCatalogToolbar
         products={products}
         query={query}
@@ -38,7 +28,6 @@ export function StoreHomeCatalogSection({
         categories={categories}
         hasUncategorized={hasUncategorized}
       />
-
       {visible.length === 0 ? (
         <StoreHomeCatalogSectionEmpty
           productsLength={products.length}

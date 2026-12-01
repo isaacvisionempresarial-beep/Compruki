@@ -1,12 +1,11 @@
 "use client";
 
-import type { WhatsAppActionState } from "@/server/whatsapp-actions";
-import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
-import { area, btnDark, labelCap } from "@/components/panel/whatsapp-screen-shared";
 import {
   WhatsAppTemplatesCreateExamples,
   WhatsAppTemplatesCreateMetaFields,
 } from "@/components/panel/whatsapp-templates-create-form-meta";
+import type { WhatsAppTemplatesCreateFormProps } from "@/components/panel/whatsapp-templates-create-form-props";
+import { area, btnDark, labelCap } from "@/components/panel/whatsapp-screen-shared";
 
 export function WhatsAppTemplatesCreateForm({
   connection,
@@ -17,16 +16,7 @@ export function WhatsAppTemplatesCreateForm({
   draftBody,
   setDraftBody,
   draftPositions,
-}: {
-  connection: WhatsAppConnectionState;
-  tplAction: (payload: FormData) => void;
-  tplBusy: boolean;
-  tplState: WhatsAppActionState;
-  listState: WhatsAppActionState;
-  draftBody: string;
-  setDraftBody: (value: string) => void;
-  draftPositions: number[];
-}) {
+}: WhatsAppTemplatesCreateFormProps) {
   return (
     <form action={tplAction} className="mt-2 grid gap-1.5">
       <WhatsAppTemplatesCreateMetaFields />

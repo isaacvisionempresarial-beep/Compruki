@@ -1,8 +1,8 @@
 import { LinePhotos, ProductThumb } from "@/components/store/product-thumb";
-import { sizeChoiceLabel } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 import { type CustomerOrder } from "@/lib/store-order";
-import { fieldClass, photosOf, type CustomerImages, type CustomerSizeChoice } from "@/components/store/confirmation-shared";
+import { photosOf, type CustomerImages, type CustomerSizeChoice } from "@/components/store/confirmation-shared";
+import { CustomerSizeFormLinePick } from "@/components/store/confirmation-customer-size-line-pick";
 
 export function CustomerSizeFormLine({
   line,
@@ -33,24 +33,7 @@ export function CustomerSizeFormLine({
         <span className="tabular-nums">{formatCop(line.unitPrice * line.quantity)}</span>
       </div>
       {choice ? (
-        <label className="mt-2 block font-semibold" htmlFor={`linea-talla-${index}`}>
-          {choice.sizeKind === "tamano" ? "Tamaño" : "Talla"}
-          <select
-            id={`linea-talla-${index}`}
-            title={choice.sizeKind === "tamano" ? "Elegirlo no cambia el total guardado ni cobra." : "Elegirla no cambia el total guardado ni cobra."}
-            name="next"
-            value={picked}
-            onChange={(event) => onPick(event.target.value)}
-            className={`mt-1 ${fieldClass}`}
-          >
-            <option value="">{choice.sizeKind === "tamano" ? "Elige el tamaño" : "Elige la talla"}</option>
-            {choice.variants.map((name) => (
-              <option key={name} value={name}>
-                {sizeChoiceLabel(choice.sizeKind, name)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <CustomerSizeFormLinePick index={index} choice={choice} picked={picked} onPick={onPick} />
       ) : (
         <input type="hidden" name="next" value={line.variant ?? ""} />
       )}

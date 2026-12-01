@@ -1,19 +1,5 @@
 /** Re-exports core de pedido (cliente, acciones, edición, talla, checkout). */
-export type { CustomerOrder, CustomerStep } from "@/lib/order-customer";
-export {
-  customerMessage,
-  customerPayLine,
-  customerProgressNote,
-  customerSizeHoldNote,
-  customerStatusNote,
-  customerSteps,
-  orderWhatsAppText,
-  payableTotalLabel,
-  toCustomerOrder,
-  validateBuyerNote,
-  validateCustomerReason,
-  whatsAppHref,
-} from "@/lib/order-customer";
+export * from "@/lib/store-order-exports-customer";
 
 export type { OrderAction } from "@/lib/order-actions";
 export {

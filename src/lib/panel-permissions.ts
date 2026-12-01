@@ -1,32 +1,14 @@
-/** Capacidades del panel (roles parametrizables). */
+export {
+  PANEL_PERMISSION_KEYS,
+  type PanelPermission,
+  type PanelPermissions,
+} from "@/lib/panel-permissions-keys";
+export { PANEL_PERMISSION_META } from "@/lib/panel-permissions-meta";
 
-export const PANEL_PERMISSION_KEYS = [
-  "orders_money",
-  "catalog_manage",
-  "agents_manage",
-  "store_settings",
-  "users_manage",
-  "backups",
-  "whatsapp_manage",
-] as const;
-
-export type PanelPermission = (typeof PANEL_PERMISSION_KEYS)[number];
-
-export type PanelPermissions = Record<PanelPermission, boolean>;
-
-export const PANEL_PERMISSION_META: Array<{
-  key: PanelPermission;
-  label: string;
-  hint: string;
-}> = [
-  { key: "orders_money", label: "Dinero en pedidos", hint: "Flete, costo y marca de cobro." },
-  { key: "catalog_manage", label: "Catálogo crítico", hint: "Precios, alta, baja y publicación." },
-  { key: "agents_manage", label: "Agentes", hint: "Aprobar borradores, presupuestos y OpenAI." },
-  { key: "store_settings", label: "Ajustes de tienda", hint: "Identidad y configuración sensible." },
-  { key: "users_manage", label: "Usuarios y roles", hint: "Invitar, quitar y parametrizar roles." },
-  { key: "backups", label: "Respaldos", hint: "Descargar pedidos y fichas." },
-  { key: "whatsapp_manage", label: "WhatsApp", hint: "Verificar Meta y enviar desde el panel." },
-];
+import {
+  PANEL_PERMISSION_KEYS,
+  type PanelPermissions,
+} from "@/lib/panel-permissions-keys";
 
 export function emptyPermissions(value = false): PanelPermissions {
   return {

@@ -1,12 +1,11 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { FollowupStageId } from "@/lib/crm-pipeline";
 import {
   missingCrmProColumn,
-  syncInboxStageByPhone,
   type FollowupPriority,
 } from "@/server/followups-core";
 import { insertFollowupWithoutProColumns } from "@/server/followups-mutate-create-insert-fallback";
 import { followupInsertErrorMessage } from "@/server/followups-mutate-create-insert-error";
+import { insertFollowupWithProColumns } from "@/server/followups-mutate-create-insert-pro";
 
 export async function insertFollowupWithFallback(input: {
   tenantId: string;
@@ -20,7 +19,6 @@ export async function insertFollowupWithFallback(input: {
   dueAt: string | null;
   priority: FollowupPriority;
 }): Promise<{ error: string | null; id: string | null; syncWarning?: string | null }> {
-  const supabase = createAdminSupabase();
   const base = {
     tenant_id: input.tenantId,
     phone: input.phone,
@@ -31,24 +29,21 @@ export async function insertFollowupWithFallback(input: {
     status: "open",
     created_by: input.createdBy,
   };
-  const withPro = {
-    ...base,
-    assigned_to: input.assignedTo,
-    due_at: input.dueAt,
-    priority: input.priority,
-  };
 
-  const proInsert = await supabase.from("followup_tasks").insert(withPro).select("id").single();
-  if (!proInsert.error) {
-    const sync = await syncInboxStageByPhone(input.tenantId, input.phone, input.stage);
-    return {
-      error: null,
-      id: proInsert.data?.id ? String(proInsert.data.id) : null,
-      syncWarning: sync.error ? "Seguimiento creado; no se pudo espejar la etapa al Inbox." : null,
-    };
+  const pro = await insertFollowupWithProColumns({
+    tenantId: input.tenantId,
+    phone: input.phone,
+    stage: input.stage,
+    base,
+    assignedTo: input.assignedTo,
+    dueAt: input.dueAt,
+    priority: input.priority,
+  });
+  if (!pro.error) {
+    return { error: null, id: pro.id, syncWarning: pro.syncWarning };
   }
 
-  if (missingCrmProColumn(proInsert.error.message)) {
+  if (missingCrmProColumn(pro.error.message)) {
     return insertFollowupWithoutProColumns({
       tenantId: input.tenantId,
       phone: input.phone,
@@ -56,5 +51,5 @@ export async function insertFollowupWithFallback(input: {
     });
   }
 
-  return { error: followupInsertErrorMessage(proInsert.error.message), id: null };
+  return { error: followupInsertErrorMessage(pro.error.message), id: null };
 }

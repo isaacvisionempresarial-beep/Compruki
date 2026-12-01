@@ -1,15 +1,8 @@
 import {
-  readWhatsAppConnection,
-} from "@/server/whatsapp/connection";
-import { requireMetaWaEnv } from "@/server/whatsapp/env";
-import {
-  sendWhatsAppTemplate,
-  sendWhatsAppText,
-} from "@/server/whatsapp/meta-client";
-import {
-  emptyWhatsAppActionState,
-  type WhatsAppActionState,
-} from "@/server/whatsapp-actions-types";
+  sendTestOutboundTemplate,
+  sendTestOutboundText,
+} from "@/server/whatsapp-actions-send-dispatch-outbound-text";
+import type { WhatsAppActionState } from "@/server/whatsapp-actions-types";
 
 export { persistTestOutbound } from "@/server/whatsapp-actions-send-dispatch-outbound-persist";
 
@@ -23,40 +16,18 @@ export async function sendTestOutbound(input: {
   language: string;
   templateValues: string[];
 }): Promise<{ error: WhatsAppActionState } | { messageId: string; storedBody: string; messageType: string }> {
-  const env = requireMetaWaEnv();
-
   if (input.mode === "template") {
-    if (!input.templateName) {
-      return {
-        error: {
-          ...emptyWhatsAppActionState(),
-          error: "Indica el nombre de la plantilla aprobada en Meta.",
-          connection: await readWhatsAppConnection(input.tenantId),
-        },
-      };
-    }
-    const messageId = await sendWhatsAppTemplate(env, {
-      toPhoneDigits: input.phone,
+    return sendTestOutboundTemplate({
+      tenantId: input.tenantId,
+      phone: input.phone,
       templateName: input.templateName,
       language: input.language,
-      bodyValues: input.templateValues,
+      templateValues: input.templateValues,
     });
-    return {
-      messageId,
-      storedBody: `Plantilla ${input.templateName} (${input.language})${input.templateValues.length ? `: ${input.templateValues.join(", ")}` : ""}`,
-      messageType: "template",
-    };
   }
-
-  if (!input.body || input.body.length > 4096) {
-    return {
-      error: {
-        ...emptyWhatsAppActionState(),
-        error: "Escribe un texto de prueba (1–4096 caracteres). Solo funciona dentro de la ventana 24 h.",
-        connection: await readWhatsAppConnection(input.tenantId),
-      },
-    };
-  }
-  const messageId = await sendWhatsAppText(env, input.phone, input.body);
-  return { messageId, storedBody: input.body, messageType: "text" };
+  return sendTestOutboundText({
+    tenantId: input.tenantId,
+    phone: input.phone,
+    body: input.body,
+  });
 }

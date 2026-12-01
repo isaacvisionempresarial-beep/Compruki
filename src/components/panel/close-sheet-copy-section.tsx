@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { closeSheetCopyText } from "@/components/panel/close-sheet-shared";
+import { CloseSheetCopySectionFeedback } from "@/components/panel/close-sheet-copy-section-feedback";
+import type { CloseSheetCopySectionProps } from "@/components/panel/close-sheet-copy-section-props";
 
-export function CloseSheetCopySection({ fieldId, text }: { fieldId: string; text: string }) {
+export function CloseSheetCopySection({ fieldId, text }: CloseSheetCopySectionProps) {
   const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
   const [showAll, setShowAll] = useState(false);
 
@@ -46,16 +48,7 @@ export function CloseSheetCopySection({ fieldId, text }: { fieldId: string; text
       ) : (
         <textarea id={fieldId} readOnly hidden value={text} aria-hidden="true" tabIndex={-1} />
       )}
-      {copied === "ok" ? (
-        <p role="status" className="mt-2 text-sm text-accent-strong">
-          Listo para pegarlo a mano. No cambia pedidos ni crea Dropi.
-        </p>
-      ) : null}
-      {copied === "fail" ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          No se pudo copiar. Intenta de nuevo.
-        </p>
-      ) : null}
+      <CloseSheetCopySectionFeedback copied={copied} />
     </div>
   );
 }

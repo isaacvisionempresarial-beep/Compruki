@@ -1,6 +1,5 @@
 "use client";
 
-import type { TenantFaqEntry } from "@/server/tenant-faq";
 import {
   BOT_FAQ_CATEGORIES,
   botPanelArea,
@@ -8,18 +7,14 @@ import {
   botPanelBtnDark,
   botPanelCtrl,
 } from "@/components/panel/whatsapp-bot-panel-styles";
+import type { WhatsAppBotPanelFaqEditFormProps } from "@/components/panel/whatsapp-bot-panel-faq-edit-form-props";
 
 export function WhatsAppBotPanelFaqEditForm({
   entry,
   faqAction,
   savingFaq,
   onDone,
-}: {
-  entry: TenantFaqEntry;
-  faqAction: (payload: FormData) => void;
-  savingFaq: boolean;
-  onDone: () => void;
-}) {
+}: WhatsAppBotPanelFaqEditFormProps) {
   return (
     <form action={faqAction} className="space-y-1.5" onSubmit={onDone}>
       <input type="hidden" name="id" value={entry.id} />

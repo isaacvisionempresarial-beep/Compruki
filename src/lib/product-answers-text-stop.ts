@@ -1,3 +1,5 @@
+export { joinLines, joinNames } from "@/lib/product-answers-text-join";
+
 export const PRODUCT_ANSWER_STOP = new Set([
   "para",
   "como",
@@ -46,14 +48,4 @@ export function fold(value: string) {
 
 export function words(value: string) {
   return value.split(/[^a-z0-9]+/).filter(Boolean);
-}
-
-export function joinLines(lines: string[]) {
-  if (lines.length === 1) return lines[0];
-  return `Según la ficha:\n${lines.map((line) => `• ${line}`).join("\n")}`;
-}
-
-export function joinNames(names: string[]) {
-  if (names.length <= 1) return names[0] ?? "";
-  return `${names.slice(0, -1).join(", ")} y ${names[names.length - 1]}`;
 }

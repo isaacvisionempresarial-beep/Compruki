@@ -1,13 +1,8 @@
-import type { StoreOrder } from "@/lib/store-order";
 import { freightFormAmounts } from "@/components/panel/order-panel-money-freight-derived-amounts";
+import type { FreightFormDerivedInput } from "@/components/panel/order-panel-money-freight-derived-props";
 import { freightFormPreviews } from "@/components/panel/order-panel-money-freight-derived-preview";
 
-export function freightFormFlags(order: StoreOrder) {
-  const showShipping = order.status === "entregado";
-  const showCollection = order.status === "entregado" && order.collected;
-  const showReturn = order.status === "devuelto";
-  return { showShipping, showCollection, showReturn };
-}
+export { freightFormFlags } from "@/components/panel/order-panel-money-freight-derived-flags";
 
 export function freightFormDerived({
   order,
@@ -17,15 +12,7 @@ export function freightFormDerived({
   shipping,
   returning,
   collection,
-}: {
-  order: StoreOrder;
-  showShipping: boolean;
-  showCollection: boolean;
-  showReturn: boolean;
-  shipping: string;
-  returning: string;
-  collection: string;
-}) {
+}: FreightFormDerivedInput) {
   const amounts = freightFormAmounts({
     order,
     showShipping,

@@ -2,20 +2,10 @@ import { NextResponse } from "next/server";
 import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
 import { verifyMetaSignature, verifyWebhookChallenge } from "@/server/whatsapp/signature";
 import { reportWhatsAppWebhookError } from "@/app/api/whatsapp/webhook/route-post-error";
+import { plain } from "@/app/api/whatsapp/webhook/route-plain";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-
-function plain(body: string, status: number) {
-  return new Response(body, {
-    status,
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store",
-      "Content-Length": String(Buffer.byteLength(body)),
-    },
-  });
-}
 
 /**
  * Verificación del webhook (Meta → Compruki).

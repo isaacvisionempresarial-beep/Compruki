@@ -5,18 +5,10 @@ import { lifecycleInitial } from "@/components/panel/product-editor-shared";
 import { ProductDangerZoneCopy } from "@/components/panel/product-danger-zone-copy";
 import { ProductDangerZoneStatus } from "@/components/panel/product-danger-zone-status";
 import { ProductDangerZoneTools } from "@/components/panel/product-danger-zone-tools";
-import type { CatalogProduct } from "@/lib/catalog";
+import type { ProductDangerZoneProps } from "@/components/panel/product-danger-zone-props";
 import { deactivateProductAction, deleteProductAction } from "@/server/catalog-actions";
 
-export function ProductDangerZone({
-  product,
-  relatedOrderCount,
-  canManageCommerce = false,
-}: {
-  product: CatalogProduct;
-  relatedOrderCount: number;
-  canManageCommerce?: boolean;
-}) {
+export function ProductDangerZone({ product, relatedOrderCount, canManageCommerce = false }: ProductDangerZoneProps) {
   const canDelete = relatedOrderCount === 0;
   const [deleteState, deleteAction, deletePending] = useActionState(deleteProductAction, lifecycleInitial);
   const [deactivateState, deactivateAction, deactivatePending] = useActionState(

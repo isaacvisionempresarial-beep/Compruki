@@ -2,9 +2,8 @@
 
 import { useInboxScreenNavigationOpenArrival } from "@/components/panel/use-inbox-screen-navigation-open-arrival";
 import { useInboxScreenNavigationQueues } from "@/components/panel/use-inbox-screen-navigation-queues";
-import {
-  type UseInboxScreenNavigationInput,
-} from "@/components/panel/use-inbox-screen-navigation-types";
+import { mergeInboxScreenNavigation } from "@/components/panel/use-inbox-screen-navigation-derived";
+import type { UseInboxScreenNavigationInput } from "@/components/panel/use-inbox-screen-navigation-types";
 
 export type { UseInboxScreenNavigationInput } from "@/components/panel/use-inbox-screen-navigation-types";
 
@@ -45,18 +44,5 @@ export function useInboxScreenNavigation(input: UseInboxScreenNavigationInput) {
     unreadTotal: queues.unreadTotal,
   });
 
-  return {
-    nowTick: queues.nowTick,
-    unreadTotal: queues.unreadTotal,
-    filterCounts: queues.filterCounts,
-    crmQueue: queues.crmQueue,
-    navIsCrm: queues.navIsCrm,
-    replyFilter: queues.replyFilter,
-    nextReply: queues.nextReply,
-    prevReply: queues.prevReply,
-    replyQueueForUi: queues.replyQueueForUi,
-    visible: queues.visible,
-    assigneeName: queues.assigneeName,
-    ...openArrival,
-  };
+  return mergeInboxScreenNavigation(queues, openArrival);
 }

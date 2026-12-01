@@ -1,8 +1,8 @@
 "use client";
 
-import type { PhotoSlide } from "@/components/photo-carousel-types";
 import { PhotoCarouselChevron } from "@/components/photo-carousel-controls-chevron";
 import { PhotoCarouselControlDots } from "@/components/photo-carousel-controls-dots";
+import type { PhotoCarouselControlsProps } from "@/components/photo-carousel-controls-props";
 
 export function PhotoCarouselControls({
   slides,
@@ -13,16 +13,7 @@ export function PhotoCarouselControls({
   moveTitle,
   onGo,
   onSelect,
-}: {
-  slides: PhotoSlide[];
-  current: number;
-  count: number;
-  dense: boolean;
-  compact: boolean;
-  moveTitle: string;
-  onGo: (delta: number) => void;
-  onSelect: (index: number) => void;
-}) {
+}: PhotoCarouselControlsProps) {
   return (
     <>
       <p className={`pointer-events-none absolute z-10 rounded-[8px] bg-card/90 font-bold text-ink tabular-nums shadow-sm ${dense ? "top-1.5 right-1.5 px-1.5 py-0.5 text-[10px]" : "top-3 right-3 px-2.5 py-1 text-[11px]"}`}>

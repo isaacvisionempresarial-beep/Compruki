@@ -2,6 +2,7 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { isMissingActorColumn } from "@/server/agent-runs-query";
 import type { AgentRunStatus } from "@/server/agent-runs-types";
+import { agentRunInsertError } from "@/server/agent-runs-record-error";
 
 export async function recordAgentRun(input: {
   agentId: string;
@@ -27,26 +28,12 @@ export async function recordAgentRun(input: {
 
     let { data, error } = await supabase.from("agent_runs").insert(row).select("id").single();
     if (error && actorName && isMissingActorColumn(error.message)) {
-      const withoutActor = {
-        tenant_id: row.tenant_id,
-        agent_id: row.agent_id,
-        status: row.status,
-        summary: row.summary,
-        cost_estimate_cop: row.cost_estimate_cop,
-        created_by: row.created_by,
-      };
+      const { actor_name: _drop, ...withoutActor } = row as typeof row & { actor_name?: string };
       ({ data, error } = await supabase.from("agent_runs").insert(withoutActor).select("id").single());
     }
 
     if (error || !data) {
-      const message = error?.message ?? "No se pudo registrar la corrida.";
-      return {
-        error:
-          message.includes("schema cache") || message.includes("does not exist")
-            ? "Falta la tabla agent_runs. Ejecuta supabase/migrations/004_agents.sql."
-            : message,
-        id: null,
-      };
+      return { error: agentRunInsertError(error?.message ?? "No se pudo registrar la corrida."), id: null };
     }
 
     return { error: null, id: String(data.id) };

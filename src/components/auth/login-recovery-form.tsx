@@ -1,6 +1,7 @@
 "use client";
 
 import { inputClass, LoginField } from "@/components/auth/login-screen-shared";
+import { LoginRecoveryFormStatus } from "@/components/auth/login-recovery-form-status";
 import type { RecoverState } from "@/server/auth";
 
 export function LoginRecoveryForm({
@@ -34,18 +35,7 @@ export function LoginRecoveryForm({
           className={inputClass}
         />
       </LoginField>
-
-      {state.sent ? (
-        <p role="status" className="rounded-[12px] border border-line bg-subtle/70 px-3 py-2.5 text-sm leading-5 text-ink">
-          Si el correo existe, recibirás el enlace. Ábrelo en este mismo navegador.
-        </p>
-      ) : null}
-      {state.error ? (
-        <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-          {state.error}
-        </p>
-      ) : null}
-
+      <LoginRecoveryFormStatus state={state} />
       <button
         type="submit"
         title="Enviarlo no cobra ni cambia pedidos."

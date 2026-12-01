@@ -2,7 +2,8 @@
 
 import type { RefObject } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
-import { PhotoCarousel, type PhotoSlide } from "@/components/photo-carousel";
+import type { PhotoSlide } from "@/components/photo-carousel";
+import { ProductPhotoLightboxContent } from "@/components/store/product-photo-lightbox-content";
 
 export function ProductPhotoLightboxBody({
   product,
@@ -30,29 +31,13 @@ export function ProductPhotoLightboxBody({
       }}
       aria-label="Foto ampliada"
     >
-      <div className="mb-2 flex justify-end">
-        <button
-          type="button"
-          className="grid h-9 w-9 place-items-center rounded-[10px] border-0 bg-subtle text-2xl"
-          aria-label="Cerrar"
-          title="Cerrarla no cambia el precio publicado ni crea un pedido."
-          onClick={() => onLightboxOpenChange(false)}
-        >
-          ×
-        </button>
-      </div>
-      {slides.length > 0 ? (
-        <PhotoCarousel
-          slides={slides}
-          label={`Fotos de ${product.title}`}
-          frameClassName="h-[min(77vh,42rem)] w-full"
-          singleClassName="mx-auto max-h-[77vh] w-full object-contain"
-          roundedClassName="rounded-[14px]"
-          index={photo}
-          onIndexChange={onPhotoChange}
-        />
-      ) : null}
-      <p className="mt-2 text-xs leading-5 text-muted">Verla así no cambia el precio publicado ni crea un pedido.</p>
+      <ProductPhotoLightboxContent
+        product={product}
+        slides={slides}
+        photo={photo}
+        onPhotoChange={onPhotoChange}
+        onClose={() => onLightboxOpenChange(false)}
+      />
     </dialog>
   );
 }

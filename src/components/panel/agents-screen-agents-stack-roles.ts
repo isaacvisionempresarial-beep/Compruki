@@ -1,17 +1,8 @@
 import { agentIsOn } from "@/components/panel/agents-screen-shared";
+import { LATER_ROLE_EXCLUDE } from "@/components/panel/agents-screen-agents-stack-roles-constants";
 import type { AgentCenterView } from "@/server/agent-gateway";
 
 type Role = AgentCenterView["roles"][number];
-
-const LATER_ROLE_EXCLUDE = new Set([
-  "AG-05",
-  "AG-06",
-  "AG-07",
-  "AG-08",
-  "AG-09",
-  "AG-10",
-  "AG-11",
-]);
 
 export function resolveAgentsStackRoles(view: AgentCenterView) {
   const p0 = view.roles.filter((role) => role.priority === "P0-IA");

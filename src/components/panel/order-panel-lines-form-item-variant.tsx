@@ -1,10 +1,8 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
 import { sizeChoiceLabel, type SizeKind } from "@/lib/catalog";
-import type { OrderableProduct } from "@/server/catalog-store";
-import type { DraftLine } from "@/components/panel/order-panel-lines-form-item-types";
 import { freightInput } from "@/components/panel/order-panel-shared";
+import type { LinesFormItemVariantProps } from "@/components/panel/order-panel-lines-form-item-variant-props";
 
 export function LinesFormItemVariant({
   line,
@@ -13,14 +11,7 @@ export function LinesFormItemVariant({
   product,
   choiceEpoch,
   setLines,
-}: {
-  line: DraftLine;
-  index: number;
-  orderId: string;
-  product: OrderableProduct;
-  choiceEpoch: number;
-  setLines: Dispatch<SetStateAction<DraftLine[]>>;
-}) {
+}: LinesFormItemVariantProps) {
   const sizeKind = product.sizeKind as SizeKind;
   return (
     <label className="text-sm font-semibold" htmlFor={`talla-${orderId}-${index}`}>

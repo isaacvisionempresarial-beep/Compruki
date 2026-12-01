@@ -1,10 +1,9 @@
 import {
-  normalizePermissions,
   permissionsForRoleKey,
   roleKeyFromLegacy,
   type PanelPermissions,
 } from "@/lib/panel-permissions";
-import { createAdminSupabase } from "@/lib/supabase/admin";
+import { loadRoleFromPanelRoles } from "@/server/panel-auth-access-roles-lookup";
 
 export async function loadRolePermissions(
   tenantId: string,
@@ -20,38 +19,8 @@ export async function loadRolePermissions(
   };
 
   try {
-    const admin = createAdminSupabase();
-    if (roleId) {
-      const { data } = await admin
-        .from("panel_roles")
-        .select("id, key, label, permissions, active")
-        .eq("id", roleId)
-        .eq("tenant_id", tenantId)
-        .maybeSingle();
-      if (data?.active !== false && data?.key) {
-        return {
-          roleId: String(data.id),
-          roleKey: String(data.key),
-          roleLabel: String(data.label || data.key),
-          permissions: normalizePermissions(data.permissions),
-        };
-      }
-    }
-
-    const { data: byKey } = await admin
-      .from("panel_roles")
-      .select("id, key, label, permissions, active")
-      .eq("tenant_id", tenantId)
-      .eq("key", legacyKey)
-      .maybeSingle();
-    if (byKey?.id) {
-      return {
-        roleId: String(byKey.id),
-        roleKey: String(byKey.key),
-        roleLabel: String(byKey.label || byKey.key),
-        permissions: normalizePermissions(byKey.permissions),
-      };
-    }
+    const found = await loadRoleFromPanelRoles(tenantId, roleId, legacyKey);
+    if (found) return found;
   } catch {
     /* tablas 019 aún no aplicadas */
   }

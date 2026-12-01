@@ -3,11 +3,7 @@
 import { startTransition } from "react";
 import { orderStatusQuickReply } from "@/lib/inbox-quick-replies";
 import { inboxBtn as btn } from "@/lib/inbox-shared";
-import type { PhoneOrderChip } from "@/lib/crm-contacts";
-import type { Dispatch, SetStateAction } from "react";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-
-type ActionFn = (payload: FormData) => void;
+import type { InboxComposerQuickRepliesActionsProps } from "@/components/panel/inbox-composer-quick-replies-actions-props";
 
 export function InboxComposerQuickRepliesActions({
   active,
@@ -16,14 +12,7 @@ export function InboxComposerQuickRepliesActions({
   maybeSignalTyping,
   shownOrders,
   setDraft,
-}: {
-  active: InboxConversation;
-  drafting: boolean;
-  draftAction: ActionFn;
-  maybeSignalTyping: () => void;
-  shownOrders: PhoneOrderChip[];
-  setDraft: Dispatch<SetStateAction<string>>;
-}) {
+}: InboxComposerQuickRepliesActionsProps) {
   return (
     <>
       <button

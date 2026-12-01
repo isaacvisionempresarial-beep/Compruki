@@ -1,17 +1,9 @@
 "use client";
 
-import type { TeamRole } from "@/server/team";
 import { UsersRolesPanelEditPerms } from "@/components/panel/users-roles-panel-edit-perms";
+import type { UsersRolesPanelEditProps } from "@/components/panel/users-roles-panel-edit-props";
 
-export function UsersRolesPanelEdit({
-  selectedRole,
-  saveRoleAction,
-  savingRole,
-}: {
-  selectedRole: TeamRole;
-  saveRoleAction: (formData: FormData) => void;
-  savingRole: boolean;
-}) {
+export function UsersRolesPanelEdit({ selectedRole, saveRoleAction, savingRole }: UsersRolesPanelEditProps) {
   return (
     <form key={selectedRole.id} action={saveRoleAction} className="mt-4 space-y-3">
       <input type="hidden" name="roleId" value={selectedRole.id} />

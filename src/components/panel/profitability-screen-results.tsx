@@ -1,11 +1,7 @@
-import type { CatalogProduct } from "@/lib/catalog";
-import { closePhrase, type CloseBasis, type StoreOrder } from "@/lib/store-order";
-import { type Period } from "@/lib/demo-data";
+import { closePhrase } from "@/lib/store-order";
 import { ProfitabilityFilters } from "@/components/panel/profitability-filters";
 import { ProfitabilityResultsPanel } from "@/components/panel/profitability-results-panel";
-import type { useProfitabilityScreenData } from "@/components/panel/use-profitability-screen-data";
-
-type ProfitabilityData = ReturnType<typeof useProfitabilityScreenData>;
+import type { ProfitabilityScreenResultsProps } from "@/components/panel/profitability-screen-results-props";
 
 export function ProfitabilityScreenResults({
   storePeriod,
@@ -15,15 +11,7 @@ export function ProfitabilityScreenResults({
   data,
   orders,
   canManageOrderMoney,
-}: {
-  storePeriod: Period;
-  basis: CloseBasis;
-  onBasisChange: (basis: CloseBasis) => void;
-  onPeriodChange: (period: Period) => void;
-  data: ProfitabilityData;
-  orders: StoreOrder[];
-  canManageOrderMoney: boolean;
-}) {
+}: ProfitabilityScreenResultsProps) {
   return (
     <section className="mt-5" aria-labelledby="resultados-reales">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuenta</p>

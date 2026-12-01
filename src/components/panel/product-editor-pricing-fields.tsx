@@ -1,8 +1,7 @@
 "use client";
 
-import { parsePesos } from "@/lib/catalog";
-import { FichaDriftNotice, SkuCostApply } from "@/components/panel/catalog-shared";
 import { ProductEditorPricingAmounts } from "@/components/panel/product-editor-pricing-amounts";
+import { ProductEditorPricingFieldsDrift } from "@/components/panel/product-editor-pricing-fields-drift";
 import { ProductEditorPricingPublish } from "@/components/panel/product-editor-pricing-publish";
 import type { ProductEditorPricingFieldsProps } from "@/components/panel/product-editor-pricing-fields-props";
 
@@ -34,24 +33,13 @@ export function ProductEditorPricingFields({
         setUnavailable={setUnavailable}
         canManageCommerce={canManageCommerce}
       />
-      <FichaDriftNotice
-        lines={storedLines}
-        amounts={{
-          price: parsePesos(amounts.price),
-          cost: parsePesos(amounts.cost),
-          shipping: parsePesos(amounts.shipping),
-          commissions: parsePesos(amounts.commissions),
-        }}
+      <ProductEditorPricingFieldsDrift
+        amounts={amounts}
+        storedLines={storedLines}
+        product={product}
+        costPreview={costPreview}
+        canManageCommerce={canManageCommerce}
       />
-      {product ? (
-        <SkuCostApply
-          product={product}
-          lines={storedLines}
-          amounts={amounts}
-          costPreview={costPreview}
-          canManageCommerce={canManageCommerce}
-        />
-      ) : null}
     </div>
   );
 }

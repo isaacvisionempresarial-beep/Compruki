@@ -1,10 +1,8 @@
 "use client";
 
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
-import type { InboxFilterId as FilterId } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { useInboxQueuesBuildNavCrm } from "@/components/panel/use-inbox-queues-build-nav-crm";
 import { useInboxQueuesBuildNavPick } from "@/components/panel/use-inbox-queues-build-nav-pick";
+import type { UseInboxQueuesBuildNavProps } from "@/components/panel/use-inbox-queues-build-nav-props";
 
 export function useInboxQueuesBuildNav({
   conversations,
@@ -15,16 +13,7 @@ export function useInboxQueuesBuildNav({
   awaitingQueue,
   urgentQueue,
   templateQueue,
-}: {
-  conversations: InboxConversation[];
-  crmById: Record<string, PhoneFollowupChip>;
-  actorUserId: string;
-  filter: FilterId;
-  activeId: string | null;
-  awaitingQueue: InboxConversation[];
-  urgentQueue: InboxConversation[];
-  templateQueue: InboxConversation[];
-}) {
+}: UseInboxQueuesBuildNavProps) {
   const { crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue } = useInboxQueuesBuildNavCrm({
     conversations,
     crmById,

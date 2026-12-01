@@ -1,15 +1,7 @@
 import { searchExplorerAction } from "@/server/agent-panel-actions";
-import type { ExplorerShortlist } from "@/server/agent-explorer";
+import type { AgentsExplorerSearchFormProps } from "@/components/panel/agents-explorer-search-form-props";
 
-export function AgentsExplorerSearchForm({
-  explorer,
-  creatorSku,
-  enabled,
-}: {
-  explorer: ExplorerShortlist;
-  creatorSku: string;
-  enabled: boolean;
-}) {
+export function AgentsExplorerSearchForm({ explorer, creatorSku, enabled }: AgentsExplorerSearchFormProps) {
   return (
     <form
       action={searchExplorerAction}

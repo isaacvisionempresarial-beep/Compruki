@@ -7,6 +7,7 @@ import {
   lineMoneyTouched,
   orderLinesSaveLead,
 } from "@/server/order-store-panel-lines-save-summary";
+import { orderLinesUnchanged } from "@/server/order-store-panel-lines-save-same";
 
 export async function saveOrderLines(
   id: string,
@@ -28,16 +29,7 @@ export async function saveOrderLines(
   if (options?.restrictMoney && lineMoneyTouched(current.lines, drafts)) {
     return { error: "Solo el propietario puede cambiar la cantidad o quitar productos.", order: null };
   }
-  const same =
-    current.lines.length === lines.length &&
-    current.lines.every(
-      (line, index) =>
-        line.sku === lines[index]?.sku &&
-        (line.variant ?? "") === (lines[index]?.variant ?? "") &&
-        (line.sizeKind ?? "") === (lines[index]?.sizeKind ?? "") &&
-        line.quantity === lines[index]?.quantity,
-    );
-  if (same) return { error: null, order: current };
+  if (orderLinesUnchanged(current.lines, lines)) return { error: null, order: current };
 
   const total = orderTotal(lines);
   const lead = orderLinesSaveLead(current, lines, drafts);

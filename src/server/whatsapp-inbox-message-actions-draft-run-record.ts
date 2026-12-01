@@ -10,6 +10,7 @@ import {
   pack,
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
+import { recordInboxDraftRun } from "@/server/whatsapp-inbox-message-actions-draft-run-record-agent";
 
 type Access = {
   tenantId: string;
@@ -21,7 +22,6 @@ export async function draftInboxReplyAfterPolicy(
   access: Access,
   conversationId: string,
 ): Promise<InboxActionState> {
-  const { recordAgentRun } = await import("@/server/agent-runs");
   const conversation = await getInboxConversation(access.tenantId, conversationId);
   if (!conversation) return emptyInboxAction("Conversación no encontrada.");
   const [messages, phoneOrders] = await Promise.all([
@@ -35,19 +35,7 @@ export async function draftInboxReplyAfterPolicy(
     orders: phoneOrders.shown,
     botQueue: conversation.botQueue,
   });
-  await recordAgentRun({
-    agentId: "AG-07",
-    status: "succeeded",
-    costEstimateCop: draft.costEstimateCop,
-    summary: [
-      `Inbox borrador (${draft.via})`,
-      conversation.phone.slice(-4),
-      draft.text.slice(0, 100),
-      "no se envió",
-    ].join(" · "),
-    createdBy: access.user.id,
-    actorName: access.actorName,
-  });
+  await recordInboxDraftRun(access, conversation.phone, draft);
   const data = await pack(access.tenantId, conversationId);
   return {
     ...data,

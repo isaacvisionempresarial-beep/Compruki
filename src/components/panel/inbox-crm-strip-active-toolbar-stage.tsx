@@ -1,14 +1,10 @@
 "use client";
 
-import { FOLLOWUP_OPEN_STAGES, type FollowupStageId } from "@/lib/crm-pipeline";
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
+import { FOLLOWUP_OPEN_STAGES } from "@/lib/crm-pipeline";
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
-import type { MutableRefObject } from "react";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { InboxCrmStripActiveToolbarStageNext } from "@/components/panel/inbox-crm-strip-active-toolbar-stage-next";
-
-type ActionFn = (payload: FormData) => void;
+import type { InboxCrmStripActiveToolbarStageProps } from "@/components/panel/inbox-crm-strip-active-toolbar-stage-props";
 
 export function InboxCrmStripActiveToolbarStage({
   active,
@@ -17,14 +13,7 @@ export function InboxCrmStripActiveToolbarStage({
   movingCrmStage,
   crmTriageAdvanceIntentRef,
   advanceActiveCrmStage,
-}: {
-  active: InboxConversation | null;
-  activeFollowup: PhoneFollowupChip;
-  crmStageAction: ActionFn;
-  movingCrmStage: boolean;
-  crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
-  advanceActiveCrmStage: (stage?: FollowupStageId | null) => void;
-}) {
+}: InboxCrmStripActiveToolbarStageProps) {
   return (
     <form
       action={crmStageAction}

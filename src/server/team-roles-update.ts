@@ -1,9 +1,7 @@
-import {
-  normalizePermissions,
-  type PanelPermissions,
-} from "@/lib/panel-permissions";
+import type { PanelPermissions } from "@/lib/panel-permissions";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { mapRole, type RoleRow } from "@/server/team-types";
+import { buildTeamRolePatch } from "@/server/team-roles-update-patch";
 
 export async function updateTeamRole(
   tenantId: string,
@@ -24,33 +22,7 @@ export async function updateTeamRole(
     .maybeSingle();
   if (readError || !current) throw new Error("Rol no encontrado.");
 
-  const nextPermissions = input.permissions
-    ? normalizePermissions({ ...normalizePermissions(current.permissions), ...input.permissions })
-    : normalizePermissions(current.permissions);
-
-  if (current.key === "owner") {
-    nextPermissions.users_manage = true;
-    nextPermissions.store_settings = true;
-  }
-
-  const patch: Record<string, unknown> = {
-    updated_at: new Date().toISOString(),
-    permissions: nextPermissions,
-  };
-  if (input.label !== undefined) {
-    const label = input.label.trim();
-    if (label.length < 2) throw new Error("El nombre del rol es muy corto.");
-    patch.label = label;
-  }
-  if (input.description !== undefined) {
-    patch.description = input.description.trim().slice(0, 240);
-  }
-  if (input.active !== undefined) {
-    if (current.key === "owner" && input.active === false) {
-      throw new Error("No puedes desactivar el rol Propietario.");
-    }
-    patch.active = input.active;
-  }
+  const patch = buildTeamRolePatch(current, input);
 
   const { data, error } = await admin
     .from("panel_roles")

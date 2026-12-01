@@ -1,24 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { mergeOpenFollowupBuckets, type FollowupTask } from "@/server/followups";
-
-function task(partial: Partial<FollowupTask> & Pick<FollowupTask, "id">): FollowupTask {
-  return {
-    phone: "3001234567",
-    customerName: "Ana",
-    orderNumber: "",
-    note: "",
-    stage: "nuevo",
-    status: "open",
-    assignedTo: "",
-    dueAt: null,
-    priority: "normal",
-    createdBy: "",
-    resolvedBy: "",
-    resolvedAt: null,
-    createdAt: "2026-11-01T10:00:00.000Z",
-    ...partial,
-  };
-}
+import { mergeOpenFollowupBuckets } from "@/server/followups";
+import { urgencyTestTask as task } from "@/server/followups-urgency-test-task";
 
 describe("mergeOpenFollowupBuckets", () => {
   const today = "2026-11-29";

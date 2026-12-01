@@ -4,53 +4,34 @@ import { InboxCrmStripActiveMeta } from "@/components/panel/inbox-crm-strip-acti
 import type { InboxCrmStripActiveProps } from "@/components/panel/inbox-crm-strip-active-props";
 import { InboxCrmStripActiveToolbar } from "@/components/panel/inbox-crm-strip-active-toolbar";
 
-export function InboxCrmStripActive({
-  active,
-  activeFollowup,
-  openFollowups,
-  cycleCrmFollowup,
-  crmStageAction,
-  movingCrmStage,
-  crmTriageAdvanceIntentRef,
-  crmNoteAction,
-  savingCrmNote,
-  resolveFollowAction,
-  resolvingFollow,
-  crmMetaAction,
-  savingCrmMeta,
-  advanceActiveCrmStage,
-  assignees,
-  shownOrders,
-  extraOrders,
-  phoneKey,
-}: InboxCrmStripActiveProps) {
+export function InboxCrmStripActive(props: InboxCrmStripActiveProps) {
   return (
     <div className="space-y-1.5 rounded-[8px] border border-line bg-subtle/40 px-2 py-1.5">
       <InboxCrmStripActiveToolbar
-        active={active}
-        activeFollowup={activeFollowup}
-        openFollowups={openFollowups}
-        crmStageAction={crmStageAction}
-        movingCrmStage={movingCrmStage}
-        crmTriageAdvanceIntentRef={crmTriageAdvanceIntentRef}
-        crmNoteAction={crmNoteAction}
-        savingCrmNote={savingCrmNote}
-        resolveFollowAction={resolveFollowAction}
-        resolvingFollow={resolvingFollow}
-        advanceActiveCrmStage={advanceActiveCrmStage}
+        active={props.active}
+        activeFollowup={props.activeFollowup}
+        openFollowups={props.openFollowups}
+        crmStageAction={props.crmStageAction}
+        movingCrmStage={props.movingCrmStage}
+        crmTriageAdvanceIntentRef={props.crmTriageAdvanceIntentRef}
+        crmNoteAction={props.crmNoteAction}
+        savingCrmNote={props.savingCrmNote}
+        resolveFollowAction={props.resolveFollowAction}
+        resolvingFollow={props.resolvingFollow}
+        advanceActiveCrmStage={props.advanceActiveCrmStage}
       />
       <InboxCrmStripActiveMeta
-        active={active}
-        activeFollowup={activeFollowup}
-        openFollowups={openFollowups}
-        cycleCrmFollowup={cycleCrmFollowup}
-        crmTriageAdvanceIntentRef={crmTriageAdvanceIntentRef}
-        crmMetaAction={crmMetaAction}
-        savingCrmMeta={savingCrmMeta}
-        assignees={assignees}
-        shownOrders={shownOrders}
-        extraOrders={extraOrders}
-        phoneKey={phoneKey}
+        active={props.active}
+        activeFollowup={props.activeFollowup}
+        openFollowups={props.openFollowups}
+        cycleCrmFollowup={props.cycleCrmFollowup}
+        crmTriageAdvanceIntentRef={props.crmTriageAdvanceIntentRef}
+        crmMetaAction={props.crmMetaAction}
+        savingCrmMeta={props.savingCrmMeta}
+        assignees={props.assignees}
+        shownOrders={props.shownOrders}
+        extraOrders={props.extraOrders}
+        phoneKey={props.phoneKey}
       />
     </div>
   );

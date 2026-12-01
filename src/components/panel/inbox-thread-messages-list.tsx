@@ -1,7 +1,8 @@
 "use client";
 
 import { InboxThreadMessageItem } from "@/components/panel/inbox-thread-message-item";
-import type { InboxThreadMessagesProps } from "@/components/panel/inbox-thread-messages-props";
+import { InboxThreadMessagesListEmpty } from "@/components/panel/inbox-thread-messages-list-empty";
+import type { InboxThreadMessagesListProps } from "@/components/panel/inbox-thread-messages-list-props";
 
 export function InboxThreadMessagesList({
   threadQuery,
@@ -15,30 +16,9 @@ export function InboxThreadMessagesList({
   withinCustomerWindow,
   setDraft,
   composerRef,
-}: Pick<
-  InboxThreadMessagesProps,
-  | "threadQuery"
-  | "messages"
-  | "threadMessages"
-  | "brokenMediaIds"
-  | "setBrokenMediaIds"
-  | "copyMessageBody"
-  | "copiedMsgId"
-  | "deliveryMark"
-  | "withinCustomerWindow"
-  | "setDraft"
-  | "composerRef"
->) {
+}: InboxThreadMessagesListProps) {
   if (threadMessages.length === 0) {
-    return (
-      <p className="text-xs text-muted">
-        {threadQuery.trim()
-          ? "Nada coincide en este hilo."
-          : messages.length > 0
-            ? "Solo hay fallidos ocultos. Muestra fallidos o envía una plantilla."
-            : "Sin mensajes. Escribe abajo o manda una plantilla."}
-      </p>
-    );
+    return <InboxThreadMessagesListEmpty threadQuery={threadQuery} messageCount={messages.length} />;
   }
 
   return (

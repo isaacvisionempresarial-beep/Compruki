@@ -4,6 +4,8 @@ import {
   urlBase64ToUint8Array,
 } from "@/lib/panel-push-support";
 
+export { unsubscribePanelPush } from "@/lib/panel-push-unsubscribe";
+
 export async function subscribePanelPush(): Promise<{ ok: true } | { ok: false; error: string }> {
   if (!panelPushSupported()) {
     return { ok: false, error: "Este navegador no admite avisos push." };
@@ -44,19 +46,4 @@ export async function subscribePanelPush(): Promise<{ ok: true } | { ok: false; 
     return { ok: false, error: data?.error || "No se pudo guardar la suscripción." };
   }
   return { ok: true };
-}
-
-export async function unsubscribePanelPush(): Promise<void> {
-  if (!panelPushSupported()) return;
-  const registration = await navigator.serviceWorker.ready;
-  const subscription = await registration.pushManager.getSubscription();
-  if (!subscription) return;
-  const endpoint = subscription.endpoint;
-  await subscription.unsubscribe().catch(() => undefined);
-  await fetch("/api/push/subscribe", {
-    method: "DELETE",
-    credentials: "same-origin",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ endpoint }),
-  }).catch(() => undefined);
 }

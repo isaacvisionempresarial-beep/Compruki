@@ -8,16 +8,9 @@ import {
   quickRepliesCtrl as ctrl,
   quickRepliesLabelCap as labelCap,
 } from "@/components/panel/quick-replies-panel-shared";
+import type { QuickRepliesPanelNewFormProps } from "@/components/panel/quick-replies-panel-new-form-props";
 
-export function QuickRepliesPanelNewForm({
-  saveAction,
-  saving,
-  ready,
-}: {
-  saveAction: (payload: FormData) => void;
-  saving: boolean;
-  ready: boolean;
-}) {
+export function QuickRepliesPanelNewForm({ saveAction, saving, ready }: QuickRepliesPanelNewFormProps) {
   return (
     <form
       action={saveAction}

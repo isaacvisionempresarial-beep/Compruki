@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ConfirmationScreen } from "@/components/store/confirmation-screen";
 import { toCustomerOrder } from "@/lib/store-order";
@@ -9,26 +8,7 @@ import { getStoreIdentity } from "@/server/store-identity";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ t?: string }>;
-}): Promise<Metadata> {
-  const { id } = await params;
-  const { t } = await searchParams;
-  const generic = {
-    title: "Pedido",
-    description:
-      "Consulta el estado con el número del pedido y el celular de la entrega. Sin guía ni fecha exacta.",
-    robots: { index: false, follow: false },
-  } as const;
-  if (!t?.trim()) return generic;
-  const order = await getOrder(id);
-  if (!order || order.viewToken !== t) return generic;
-  return { title: `Pedido ${order.number}`, description: generic.description, robots: generic.robots };
-}
+export { generateMetadata } from "@/app/tienda/pedido/[id]/order-page-metadata";
 
 export default async function OrderPage({
   params,

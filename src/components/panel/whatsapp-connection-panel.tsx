@@ -1,18 +1,10 @@
 import { cx } from "@/lib/cx";
-import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
 import { isSoftWaWarning, statusClass, statusLabel } from "@/components/panel/whatsapp-screen-shared";
 import { WhatsAppConnectionPanelEnv } from "@/components/panel/whatsapp-connection-panel-env";
 import { WhatsAppConnectionPanelMeta } from "@/components/panel/whatsapp-connection-panel-meta";
+import type { WhatsAppConnectionPanelProps } from "@/components/panel/whatsapp-connection-panel-props";
 
-export function WhatsAppConnectionPanel({
-  connection,
-  verifyAction,
-  verifying,
-}: {
-  connection: WhatsAppConnectionState;
-  verifyAction: (payload: FormData) => void;
-  verifying: boolean;
-}) {
+export function WhatsAppConnectionPanel({ connection, verifyAction, verifying }: WhatsAppConnectionPanelProps) {
   return (
     <section
       className="elevate-1 mt-4 rounded-[12px] border border-line bg-card px-2.5 py-2"
@@ -49,7 +41,6 @@ export function WhatsAppConnectionPanel({
           </button>
         </form>
       </div>
-
       <WhatsAppConnectionPanelMeta connection={connection} />
       <WhatsAppConnectionPanelEnv connection={connection} />
     </section>

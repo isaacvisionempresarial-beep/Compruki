@@ -2,6 +2,7 @@ import { isFollowupStageId, type FollowupStageId } from "@/lib/crm-pipeline";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { missingCrmProColumn, type SyncResult } from "@/server/followups-core";
 import { filterSoftSyncIds } from "@/server/followups-pipeline-sync-soft-filter";
+import { updateFollowupIdsWithStageFallback } from "@/server/followups-pipeline-sync-soft-update";
 
 export async function syncOpenFollowupsSoft(input: {
   tenantId: string;
@@ -47,15 +48,5 @@ export async function syncOpenFollowupsSoft(input: {
     previousStage: input.previousStage,
   });
   if (ids.length === 0) return { error: null };
-  const withPro = await supabase.from("followup_tasks").update(input.patch).in("id", ids);
-  if (withPro.error && missingCrmProColumn(withPro.error.message) && input.patch.stage) {
-    const fallback = await supabase
-      .from("followup_tasks")
-      .update({ stage: input.patch.stage })
-      .in("id", ids);
-    if (fallback.error) return { error: fallback.error.message };
-    return { error: null };
-  }
-  if (withPro.error) return { error: withPro.error.message };
-  return { error: null };
+  return updateFollowupIdsWithStageFallback(ids, input.patch);
 }

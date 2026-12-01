@@ -1,10 +1,11 @@
 import type { InboxBundle } from "@/lib/inbox-shared";
-import type { PhoneFollowupChip, PhoneOrderChip } from "@/lib/crm-contacts";
-import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
+import type { MergeInboxBundleReconcileInput } from "@/components/panel/use-inbox-bundle-reconcile-merge-props";
 
 export function mergeInboxBundleReconcile(
   prev: InboxBundle,
-  {
+  input: MergeInboxBundleReconcileInput,
+): InboxBundle {
+  const {
     initialConversations,
     initialMessages,
     initialActiveId,
@@ -13,17 +14,7 @@ export function mergeInboxBundleReconcile(
     initialActiveFollowup,
     initialActiveFollowups,
     initialCrmById,
-  }: {
-    initialConversations: InboxConversation[];
-    initialMessages: InboxMessage[];
-    initialActiveId: string | null;
-    initialActiveOrders: PhoneOrderChip[];
-    initialActiveOrderExtra: number;
-    initialActiveFollowup: PhoneFollowupChip | null;
-    initialActiveFollowups: PhoneFollowupChip[];
-    initialCrmById: Record<string, PhoneFollowupChip>;
-  },
-): InboxBundle {
+  } = input;
   const nextActive = prev.activeId || initialActiveId;
   const serverHasActive =
     Boolean(nextActive) &&

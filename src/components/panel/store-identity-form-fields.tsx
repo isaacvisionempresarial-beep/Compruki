@@ -1,18 +1,9 @@
 "use client";
 
-import type { StoreIdentity } from "@/lib/store-identity";
-import type { StoreIdentityState } from "@/server/store-identity";
 import { StoreIdentityFormFieldsStatus } from "@/components/panel/store-identity-form-fields-status";
+import type { StoreIdentityFormFieldsProps } from "@/components/panel/store-identity-form-fields-props";
 
-export function StoreIdentityFormFields({
-  identity,
-  state,
-  pending,
-}: {
-  identity: StoreIdentity;
-  state: StoreIdentityState;
-  pending: boolean;
-}) {
+export function StoreIdentityFormFields({ identity, state, pending }: StoreIdentityFormFieldsProps) {
   return (
     <>
       <label className="block">

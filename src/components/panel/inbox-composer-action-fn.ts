@@ -1,0 +1,1 @@
+export type InboxComposerActionFn = (payload: FormData) => void;

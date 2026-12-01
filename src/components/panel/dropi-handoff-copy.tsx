@@ -3,31 +3,11 @@
 import { useState } from "react";
 import { dropiCopyHint, dropiHandoffText, type StoreOrder } from "@/lib/store-order";
 import { DropiCopyStatus } from "@/components/panel/dropi-handoff-copy-status";
+import { copyDropiHandoffText } from "@/components/panel/dropi-handoff-copy-derived";
 
 export function DropiCopy({ order }: { order: StoreOrder }) {
   const text = dropiHandoffText(order);
   const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
-
-  function copy() {
-    const node = document.getElementById(`dropi-texto-${order.id}`);
-    if (!(node instanceof HTMLTextAreaElement)) return;
-    node.focus();
-    node.select();
-    let copiedByCommand = false;
-    try {
-      copiedByCommand = document.execCommand("copy");
-    } catch {
-      copiedByCommand = false;
-    }
-    if (copiedByCommand) {
-      setCopied("ok");
-      return;
-    }
-    void navigator.clipboard.writeText(text).then(
-      () => setCopied("ok"),
-      () => setCopied("fail"),
-    );
-  }
 
   return (
     <div className="mt-3 grid gap-3">
@@ -49,7 +29,9 @@ export function DropiCopy({ order }: { order: StoreOrder }) {
           type="button"
           className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
           aria-label={`Copiar datos de ${order.number}`}
-          onClick={copy}
+          onClick={() =>
+            copyDropiHandoffText(order, () => setCopied("ok"), () => setCopied("fail"))
+          }
         >
           {copied === "ok" ? "Datos copiados" : "Copiar datos"}
         </button>

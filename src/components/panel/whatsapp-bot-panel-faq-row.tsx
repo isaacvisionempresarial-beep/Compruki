@@ -1,7 +1,7 @@
 "use client";
 
-import type { TenantFaqEntry } from "@/server/tenant-faq";
 import { botPanelBtn } from "@/components/panel/whatsapp-bot-panel-styles";
+import type { WhatsAppBotPanelFaqRowProps } from "@/components/panel/whatsapp-bot-panel-faq-row-props";
 
 export function WhatsAppBotPanelFaqRow({
   entry,
@@ -11,15 +11,7 @@ export function WhatsAppBotPanelFaqRow({
   toggleAction,
   toggling,
   onEdit,
-}: {
-  entry: TenantFaqEntry;
-  faqReady: boolean;
-  deleteAction: (payload: FormData) => void;
-  deleting: boolean;
-  toggleAction: (payload: FormData) => void;
-  toggling: boolean;
-  onEdit: () => void;
-}) {
+}: WhatsAppBotPanelFaqRowProps) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-2">
       <div className="min-w-0 flex-1">

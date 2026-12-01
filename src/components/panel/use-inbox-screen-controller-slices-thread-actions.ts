@@ -1,36 +1,11 @@
-import type { UseInboxScreenActiveThreadInput } from "@/components/panel/use-inbox-screen-active-thread-types";
 import type { useInboxScreenSession } from "@/components/panel/use-inbox-screen-session";
+import type { InboxScreenControllerThreadActionsSlice } from "@/components/panel/use-inbox-screen-controller-slices-thread-actions-props";
 
 type Session = ReturnType<typeof useInboxScreenSession>;
 
 export function buildInboxScreenControllerSlicesThreadActions(
   session: Session,
-): Pick<
-  UseInboxScreenActiveThreadInput,
-  | "selectState"
-  | "sendState"
-  | "draftState"
-  | "resolveFollowState"
-  | "crmStageState"
-  | "crmMetaState"
-  | "crmNoteState"
-  | "openState"
-  | "stageState"
-  | "assignState"
-  | "takeOverState"
-  | "renameState"
-  | "followState"
-  | "readState"
-  | "typingAction"
-  | "followAction"
-  | "crmMetaAction"
-  | "crmStageAction"
-  | "resolveFollowAction"
-  | "following"
-  | "savingCrmMeta"
-  | "movingCrmStage"
-  | "resolvingFollow"
-> {
+): InboxScreenControllerThreadActionsSlice {
   return {
     selectState: session.actions.selectState,
     sendState: session.actions.sendState,

@@ -4,38 +4,22 @@ import { useActionState, useEffect, useState } from "react";
 import {
   draftOwnerQuestionAnswerAction,
   resolvePendingApprovalAction,
-  type DraftQuestionAnswerState,
-  type ResolveApprovalState,
 } from "@/server/approval-actions";
 import { QuestionReviewPreviewBox } from "@/components/panel/question-review-preview-box";
 import { QuestionReviewDraftSection } from "@/components/panel/question-review-draft-section";
 import { QuestionReviewResolveSection } from "@/components/panel/question-review-resolve-section";
+import { suggestedDraft } from "@/components/panel/question-review-form-shared";
 import {
-  suggestedDraft,
-  type QuestionReviewPreview,
-} from "@/components/panel/question-review-form-shared";
+  questionReviewDraftInitial,
+  questionReviewResolveInitial,
+} from "@/components/panel/question-review-form-derived";
+import type { QuestionReviewFormProps } from "@/components/panel/question-review-form-props";
 
 export type { QuestionReviewPreview } from "@/components/panel/question-review-form-shared";
 
-const initial: ResolveApprovalState = { error: null, message: null };
-const draftInitial: DraftQuestionAnswerState = {
-  error: null,
-  draft: null,
-  via: null,
-  message: null,
-};
-
-export function QuestionReviewForm({
-  id,
-  preview,
-  canApproveCatalog,
-}: {
-  id: string;
-  preview: QuestionReviewPreview;
-  canApproveCatalog: boolean;
-}) {
-  const [state, action, pending] = useActionState(resolvePendingApprovalAction, initial);
-  const [draftState, draftAction, drafting] = useActionState(draftOwnerQuestionAnswerAction, draftInitial);
+export function QuestionReviewForm({ id, preview, canApproveCatalog }: QuestionReviewFormProps) {
+  const [state, action, pending] = useActionState(resolvePendingApprovalAction, questionReviewResolveInitial);
+  const [draftState, draftAction, drafting] = useActionState(draftOwnerQuestionAnswerAction, questionReviewDraftInitial);
   const seed = suggestedDraft(preview.autoReply);
   const [answer, setAnswer] = useState(seed);
 

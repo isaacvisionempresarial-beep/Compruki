@@ -4,54 +4,36 @@ import { InboxThreadHeaderFollow } from "@/components/panel/inbox-thread-header-
 import { InboxThreadHeaderToolbar } from "@/components/panel/inbox-thread-header-toolbar";
 import type { InboxThreadHeaderProps } from "@/components/panel/inbox-thread-header-props";
 
-export function InboxThreadHeader({
-  active,
-  setMobilePane,
-  renameAction,
-  renaming,
-  copyActivePhone,
-  phoneCopied,
-  assignAction,
-  assigning,
-  assigneeName,
-  activeFollowup,
-  assignees,
-  actorUserId,
-  takeOverAction,
-  takingOver,
-  filter,
-  stageAction,
-  staging,
-  followAction,
-  following,
-  crmById,
-  phoneKey,
-}: InboxThreadHeaderProps) {
+export function InboxThreadHeader(props: InboxThreadHeaderProps) {
   return (
     <header className="shrink-0 space-y-1 border-b border-line px-2 py-1.5">
       <InboxThreadHeaderToolbar
-        active={active}
-        setMobilePane={setMobilePane}
-        renameAction={renameAction}
-        renaming={renaming}
-        copyActivePhone={copyActivePhone}
-        phoneCopied={phoneCopied}
-        assignAction={assignAction}
-        assigning={assigning}
-        assigneeName={assigneeName}
-        activeFollowup={activeFollowup}
-        assignees={assignees}
-        actorUserId={actorUserId}
-        takeOverAction={takeOverAction}
-        takingOver={takingOver}
-        filter={filter}
-        stageAction={stageAction}
-        staging={staging}
-        crmById={crmById}
-        phoneKey={phoneKey}
+        active={props.active}
+        setMobilePane={props.setMobilePane}
+        renameAction={props.renameAction}
+        renaming={props.renaming}
+        copyActivePhone={props.copyActivePhone}
+        phoneCopied={props.phoneCopied}
+        assignAction={props.assignAction}
+        assigning={props.assigning}
+        assigneeName={props.assigneeName}
+        activeFollowup={props.activeFollowup}
+        assignees={props.assignees}
+        actorUserId={props.actorUserId}
+        takeOverAction={props.takeOverAction}
+        takingOver={props.takingOver}
+        filter={props.filter}
+        stageAction={props.stageAction}
+        staging={props.staging}
+        crmById={props.crmById}
+        phoneKey={props.phoneKey}
       />
-      {!activeFollowup ? (
-        <InboxThreadHeaderFollow active={active} followAction={followAction} following={following} />
+      {!props.activeFollowup ? (
+        <InboxThreadHeaderFollow
+          active={props.active}
+          followAction={props.followAction}
+          following={props.following}
+        />
       ) : null}
     </header>
   );

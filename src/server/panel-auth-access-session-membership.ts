@@ -1,5 +1,5 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { loadMembershipViaAdmin } from "@/server/panel-auth-access-session-membership-admin";
 import type { MembershipRow } from "@/server/panel-auth-types";
 import type { User } from "@supabase/supabase-js";
 
@@ -31,32 +31,7 @@ export async function loadMembershipForUser(user: User): Promise<MembershipRow |
   }
 
   if (!data) {
-    try {
-      const admin = createAdminSupabase();
-      const adminRow = await admin
-        .from("memberships")
-        .select("role, role_id, tenant_id, tenants(id, name, slug)")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: true })
-        .limit(1)
-        .maybeSingle();
-      if (!adminRow.error && adminRow.data) {
-        data = adminRow.data as MembershipRow;
-      } else {
-        const adminLegacy = await admin
-          .from("memberships")
-          .select("role, tenant_id, tenants(id, name, slug)")
-          .eq("user_id", user.id)
-          .order("created_at", { ascending: true })
-          .limit(1)
-          .maybeSingle();
-        if (!adminLegacy.error && adminLegacy.data) {
-          data = { ...(adminLegacy.data as Omit<MembershipRow, "role_id">), role_id: null };
-        }
-      }
-    } catch {
-      /* sin service role / sin tablas */
-    }
+    data = await loadMembershipViaAdmin(user);
   }
 
   return data;

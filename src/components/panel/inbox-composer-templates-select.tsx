@@ -2,8 +2,7 @@
 
 import { cx } from "@/lib/cx";
 import { inboxBtn as btn, inboxCtrl as ctrl } from "@/lib/inbox-shared";
-import type { InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
-import type { Dispatch, SetStateAction } from "react";
+import type { InboxComposerTemplatesSelectProps } from "@/components/panel/inbox-composer-templates-select-props";
 
 export function InboxComposerTemplatesSelect({
   templates,
@@ -12,14 +11,7 @@ export function InboxComposerTemplatesSelect({
   selectedTemplate,
   templateValuesJoined,
   sending,
-}: {
-  templates: InboxTemplateOption[];
-  templateKey: string;
-  setTemplateKey: Dispatch<SetStateAction<string>>;
-  selectedTemplate: InboxTemplateOption | null;
-  templateValuesJoined: string;
-  sending: boolean;
-}) {
+}: InboxComposerTemplatesSelectProps) {
   return (
     <div className="flex flex-wrap gap-1">
       {templates.length > 0 ? (

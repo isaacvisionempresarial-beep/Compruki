@@ -1,7 +1,6 @@
-import type { ReactNode } from "react";
-import { crmCtrl as ctrl, type CrmAssignee } from "@/components/panel/customers-screen-shared";
+import { crmCtrl as ctrl } from "@/components/panel/customers-screen-shared";
 import { PipelineCardMetaDue } from "@/components/panel/customers-pipeline-card-meta-due";
-import type { FollowupTask } from "@/server/followups";
+import type { PipelineCardMetaFormProps } from "@/components/panel/customers-pipeline-card-meta-props";
 import { updateFollowupMetaAction } from "@/server/followup-actions";
 
 export function PipelineCardMetaForm({
@@ -9,12 +8,7 @@ export function PipelineCardMetaForm({
   crmProReady,
   assignees,
   boardFilterField,
-}: {
-  task: FollowupTask;
-  crmProReady: boolean;
-  assignees: CrmAssignee[];
-  boardFilterField: ReactNode;
-}) {
+}: PipelineCardMetaFormProps) {
   if (!crmProReady) return null;
 
   return (

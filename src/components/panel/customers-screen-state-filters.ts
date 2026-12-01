@@ -1,20 +1,8 @@
-import { phonesMatchLast10, type CrmContact } from "@/lib/crm-contacts";
-import { type BoardFilter } from "@/components/panel/customers-screen-shared";
-import type { FollowupTask } from "@/server/followups";
+import { type CrmContact } from "@/lib/crm-contacts";
+import type { FilterCustomersBoardTasksArgs } from "@/components/panel/customers-screen-state-filters-props";
+import { matchesCustomersPanelQuery } from "@/components/panel/customers-screen-state-filters-match";
 
-export function matchesCustomersPanelQuery(
-  phone: string,
-  name: string,
-  panelQuery: string,
-  panelDigits: string,
-) {
-  if (!panelQuery) return true;
-  const hay = `${name} ${phone}`.toLocaleLowerCase("es");
-  if (hay.includes(panelQuery)) return true;
-  if (phonesMatchLast10(phone, panelQuery)) return true;
-  if (panelDigits && phone.replace(/\D/g, "").includes(panelDigits)) return true;
-  return false;
-}
+export { matchesCustomersPanelQuery } from "@/components/panel/customers-screen-state-filters-match";
 
 export function filterCustomersBoardTasks({
   openTasks,
@@ -23,14 +11,7 @@ export function filterCustomersBoardTasks({
   today,
   panelQuery,
   panelDigits,
-}: {
-  openTasks: FollowupTask[];
-  boardFilter: BoardFilter;
-  actorUserId: string;
-  today: string;
-  panelQuery: string;
-  panelDigits: string;
-}) {
+}: FilterCustomersBoardTasksArgs) {
   let list = openTasks;
   if (boardFilter === "mine") {
     list = list.filter((task) => task.assignedTo && task.assignedTo === actorUserId);

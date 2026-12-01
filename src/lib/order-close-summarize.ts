@@ -14,6 +14,7 @@ import {
 } from "@/lib/order-close-summarize-helpers";
 
 export { orderNumbers } from "@/lib/order-close-summarize-helpers";
+export { listedNumbers, orderCountPhrase } from "@/lib/order-close-summarize-phrases";
 
 const CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
 
@@ -51,12 +52,4 @@ export function summarizeStoreOrders(orders: CloseOrder[]) {
     collectionCost,
     collectionCostNumbers: orderNumbers(collected.filter((order) => appliedCollectionCost(order) > 0)),
   };
-}
-
-export function orderCountPhrase(count: number) {
-  return count === 1 ? "1 pedido" : `${count} pedidos`;
-}
-
-export function listedNumbers(numbers: string[]) {
-  return numbers.length > 0 ? ` ${numbers.join(", ")}.` : "";
 }

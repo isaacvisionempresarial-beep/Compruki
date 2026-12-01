@@ -2,6 +2,8 @@
 
 import { AccountField, fieldClass } from "@/components/store/account-screen-shared";
 import { AccountProfileSectionFeedback } from "@/components/store/account-profile-section-feedback";
+import { AccountProfileSectionNotify } from "@/components/store/account-profile-section-notify";
+import type { AccountProfileSectionFieldsProps } from "@/components/store/account-profile-section-fields-props";
 
 export function AccountProfileSectionFields({
   nameValue,
@@ -13,17 +15,7 @@ export function AccountProfileSectionFields({
   pending,
   error,
   message,
-}: {
-  nameValue: string;
-  setNameValue: (value: string) => void;
-  phoneValue: string;
-  setPhoneValue: (value: string) => void;
-  notifyMail: boolean;
-  setNotifyMail: (value: boolean) => void;
-  pending: boolean;
-  error: string | null;
-  message: string | null;
-}) {
+}: AccountProfileSectionFieldsProps) {
   return (
     <>
       <AccountField label="Nombre" htmlFor="prof-name">
@@ -45,16 +37,7 @@ export function AccountProfileSectionFields({
           className={fieldClass}
         />
       </AccountField>
-      <label className="flex items-start gap-2 rounded-[10px] border border-line bg-canvas px-3 py-2.5 text-sm">
-        <input
-          type="checkbox"
-          name="emailOrderUpdates"
-          checked={notifyMail}
-          onChange={(event) => setNotifyMail(event.target.checked)}
-          className="mt-0.5"
-        />
-        <span>Avisarme por correo cuando cambie el estado del pedido.</span>
-      </label>
+      <AccountProfileSectionNotify notifyMail={notifyMail} setNotifyMail={setNotifyMail} />
       <AccountProfileSectionFeedback pending={pending} error={error} message={message} />
     </>
   );

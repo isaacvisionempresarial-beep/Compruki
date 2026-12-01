@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
-import type { InboxMessage } from "@/server/whatsapp-inbox";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { filterInboxThreadMessages } from "@/components/panel/use-inbox-thread-messages-filter";
+import {
+  inboxThreadMessagesFailedCount,
+  syncInboxThreadScroll,
+} from "@/components/panel/use-inbox-thread-messages-derived";
+import type { UseInboxThreadMessagesProps } from "@/components/panel/use-inbox-thread-messages-hook-props";
 
 /** Filtrado del hilo, búsqueda local y scroll automático. */
 export function useInboxThreadMessages({
@@ -11,23 +15,12 @@ export function useInboxThreadMessages({
   setPhoneCopied,
   setCopiedMsgId,
   setBrokenMediaIds,
-}: {
-  activeId: string | null;
-  messages: InboxMessage[];
-  setPhoneCopied: (value: boolean) => void;
-  setCopiedMsgId: Dispatch<SetStateAction<string | null>>;
-  setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
-}) {
+}: UseInboxThreadMessagesProps) {
   const threadRef = useRef<HTMLDivElement>(null);
   const [showFailed, setShowFailed] = useState(false);
   const [threadQuery, setThreadQuery] = useState("");
 
-  const failedCount = useMemo(
-    () =>
-      messages.filter((msg) => msg.direction === "outbound" && msg.deliveryStatus === "failed")
-        .length,
-    [messages],
-  );
+  const failedCount = useMemo(() => inboxThreadMessagesFailedCount(messages), [messages]);
 
   const threadMessages = useMemo(
     () => filterInboxThreadMessages(messages, showFailed, failedCount, threadQuery),
@@ -43,13 +36,7 @@ export function useInboxThreadMessages({
   }, [activeId, setPhoneCopied, setCopiedMsgId, setBrokenMediaIds]);
 
   useEffect(() => {
-    const el = threadRef.current;
-    if (!el) return;
-    if (threadQuery.trim()) {
-      el.scrollTop = 0;
-      return;
-    }
-    el.scrollTop = el.scrollHeight;
+    syncInboxThreadScroll(threadRef.current, threadQuery);
   }, [activeId, threadMessages, threadQuery]);
 
   return {

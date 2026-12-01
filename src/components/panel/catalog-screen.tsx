@@ -1,16 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { type CatalogProduct } from "@/lib/catalog";
-import { type StoreOrder } from "@/lib/store-order";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import { CatalogListSection } from "@/components/panel/catalog-list-section";
-import {
-  CATALOG_FILTERS,
-  type CatalogFilterId,
-} from "@/components/panel/catalog-screen-shared";
+import { CATALOG_FILTERS, type CatalogFilterId } from "@/components/panel/catalog-screen-shared";
 import { useCatalogScreenDerived } from "@/components/panel/catalog-screen-derived";
 import { CatalogScreenHeader } from "@/components/panel/catalog-screen-header";
+import type { CatalogScreenProps } from "@/components/panel/catalog-screen-props";
 
 export { ProductEditor, ProductDangerZone } from "@/components/panel/product-editor";
 
@@ -20,13 +16,7 @@ export function CatalogScreen({
   canManageCommerce = false,
   openQuestionCounts = {},
   initialFilter = "todos",
-}: {
-  products: CatalogProduct[];
-  orders: StoreOrder[];
-  canManageCommerce?: boolean;
-  openQuestionCounts?: Record<string, number>;
-  initialFilter?: CatalogFilterId;
-}) {
+}: CatalogScreenProps) {
   const [filter, setFilter] = useState<CatalogFilterId>(() =>
     CATALOG_FILTERS.some((item) => item.id === initialFilter) ? initialFilter : "todos",
   );
@@ -42,7 +32,6 @@ export function CatalogScreen({
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
       <CatalogScreenHeader productCount={products.length} canManageCommerce={canManageCommerce} />
-
       <CatalogListSection
         products={products}
         searched={searched}

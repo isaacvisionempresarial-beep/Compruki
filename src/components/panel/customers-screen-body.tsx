@@ -1,63 +1,24 @@
 "use client";
 
-import {
-  CustomersAccountsPanel,
-  CustomersContactsPanel,
-} from "@/components/panel/customers-contacts-panel";
-import { CustomersPriorityPanel } from "@/components/panel/customers-priority-panel";
 import { CustomersScreenBoard } from "@/components/panel/customers-screen-board";
+import { CustomersScreenBodyTail } from "@/components/panel/customers-screen-body-tail";
 import type { CustomersScreenBodyProps } from "@/components/panel/customers-screen-body-props";
 
-export function CustomersScreenBody({
-  accounts,
-  openTasks,
-  filteredTasks,
-  visibleContacts,
-  contacts,
-  byStage,
-  pipelineReady,
-  crmProReady,
-  assignees,
-  assigneeLabel,
-  canOpenInbox,
-  boardFilter,
-  tableReady,
-  priority,
-  ag07Enabled,
-}: CustomersScreenBodyProps) {
+export function CustomersScreenBody(props: CustomersScreenBodyProps) {
   return (
     <>
       <CustomersScreenBoard
-        openTasks={openTasks}
-        filteredTasks={filteredTasks}
-        byStage={byStage}
-        pipelineReady={pipelineReady}
-        crmProReady={crmProReady}
-        assignees={assignees}
-        assigneeLabel={assigneeLabel}
-        canOpenInbox={canOpenInbox}
-        boardFilter={boardFilter}
+        openTasks={props.openTasks}
+        filteredTasks={props.filteredTasks}
+        byStage={props.byStage}
+        pipelineReady={props.pipelineReady}
+        crmProReady={props.crmProReady}
+        assignees={props.assignees}
+        assigneeLabel={props.assigneeLabel}
+        canOpenInbox={props.canOpenInbox}
+        boardFilter={props.boardFilter}
       />
-
-      <CustomersPriorityPanel
-        priority={priority}
-        ag07Enabled={ag07Enabled}
-        tableReady={tableReady}
-        boardFilter={boardFilter}
-        canOpenInbox={canOpenInbox}
-      />
-
-      <CustomersContactsPanel
-        contacts={visibleContacts}
-        allContactsEmpty={contacts.length === 0}
-        assignees={assignees}
-        tableReady={tableReady}
-        crmProReady={crmProReady}
-        boardFilter={boardFilter}
-        canOpenInbox={canOpenInbox}
-      />
-
-      <CustomersAccountsPanel accounts={accounts} />
+      <CustomersScreenBodyTail {...props} />
     </>
   );
 }

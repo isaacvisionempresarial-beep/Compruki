@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { validateBuyerNote } from "@/lib/store-order";
 import { saveBuyerNoteAction } from "@/server/customer-lookup";
 import { noteInitial } from "@/components/store/confirmation-shared";
+import { CustomerBuyerNoteTools } from "@/components/store/confirmation-actions-buyer-note-tools";
 
 export function CustomerBuyerNote({ orderId, token, note }: { orderId: string; token: string; note: string }) {
   const [state, action, pending] = useActionState(saveBuyerNoteAction, noteInitial);
@@ -37,23 +38,7 @@ export function CustomerBuyerNote({ orderId, token, note }: { orderId: string; t
           {next ? <span className="mt-1 block font-normal text-muted">{next}</span> : null}
         </p>
       ) : null}
-      {state.error ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          {state.error}
-        </p>
-      ) : null}
-      <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        <button
-          type="submit"
-          disabled={pending || !canSave}
-          className={`inline-flex h-9 scroll-mb-24 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold ${
-            pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed disabled:opacity-55"
-          }`}
-        >
-          {pending ? "Guardando…" : "Guardar aviso"}
-        </button>
-      </nav>
+      <CustomerBuyerNoteTools pending={pending} canSave={canSave} error={state.error} />
     </form>
   );
 }

@@ -3,10 +3,9 @@ import { getPilotTenantId } from "@/server/tenant";
 import {
   dayAfter,
   missingCrmProColumn,
-  type FollowupTask,
   type OpenFollowupOpsCounts,
 } from "@/server/followups-core";
-import { listOpenFollowups } from "@/server/followups-read-list";
+import { countOpenFollowupOpsFromList } from "@/server/followups-read-counts-ops-fallback";
 
 export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollowupOpsCounts> {
   const empty: OpenFollowupOpsCounts = { open: 0, overdue: 0, today: 0, high: 0, mine: 0 };
@@ -47,14 +46,7 @@ export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollow
       (high.error && missingCrmProColumn(high.error.message)) ||
       (mine.error && missingCrmProColumn(mine.error.message))
     ) {
-      const rows = await listOpenFollowups(400).catch(() => [] as FollowupTask[]);
-      return {
-        open: rows.length,
-        overdue: rows.filter((task) => task.dueAt && task.dueAt.slice(0, 10) < today).length,
-        today: rows.filter((task) => task.dueAt && task.dueAt.slice(0, 10) === today).length,
-        high: rows.filter((task) => task.priority === "high").length,
-        mine: actorUserId ? rows.filter((task) => task.assignedTo === actorUserId).length : 0,
-      };
+      return countOpenFollowupOpsFromList(today, actorUserId);
     }
   } catch {
     /* empty abajo */

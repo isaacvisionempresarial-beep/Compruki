@@ -5,6 +5,7 @@ import {
   noteQueuedDropiHistory,
 } from "@/server/dropi-connection-enqueue-insert";
 import { readExistingDropiQueueLink } from "@/server/dropi-connection-enqueue-queue-existing";
+import { dropiQueuePlaceResult } from "@/server/dropi-connection-enqueue-queue-place-result";
 
 type QueueOrder = {
   id: string;
@@ -49,13 +50,5 @@ export async function runPlaceBlockedDropiQueue(
   const historyError = await noteQueuedDropiHistory(order.id, actorName, alreadyQueued);
   if (historyError) return { alreadyQueued, state: historyError };
 
-  return {
-    alreadyQueued,
-    state: {
-      error: null,
-      message: alreadyQueued
-        ? "Ya estaba en la cola. No se creó otra. No se envió a Dropi y el total guardado no cambió."
-        : "Quedó en la cola, bloqueado. Dropi no está conectado: no se creó una orden allá y el total guardado no cambió.",
-    },
-  };
+  return dropiQueuePlaceResult(alreadyQueued);
 }

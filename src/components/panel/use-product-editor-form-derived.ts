@@ -1,6 +1,5 @@
-import type { CatalogProduct } from "@/lib/catalog";
-import type { ProductEditorMediaBindings } from "@/components/panel/use-product-editor-media";
 import { deriveProductEditorAmounts } from "@/components/panel/use-product-editor-form-derived-amounts";
+import type { DeriveProductEditorFormProps } from "@/components/panel/use-product-editor-form-derived-props";
 import { productEditorFormUnchanged } from "@/components/panel/use-product-editor-form-derived-unchanged";
 
 export function deriveProductEditorForm({
@@ -18,22 +17,7 @@ export function deriveProductEditorForm({
   published,
   unavailable,
   amounts,
-}: {
-  product: CatalogProduct | null;
-  media: ProductEditorMediaBindings;
-  title: string;
-  description: string;
-  highlights: string;
-  answers: string;
-  sku: string;
-  externalRef: string;
-  category: string;
-  variantsText: string;
-  sizeKind: string;
-  published: boolean;
-  unavailable: boolean;
-  amounts: { price: string; cost: string; shipping: string; commissions: string };
-}) {
+}: DeriveProductEditorFormProps) {
   const derived = deriveProductEditorAmounts(variantsText, sizeKind, amounts, title, sku);
   const unchanged = productEditorFormUnchanged({
     product,

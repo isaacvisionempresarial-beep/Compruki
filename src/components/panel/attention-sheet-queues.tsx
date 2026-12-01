@@ -1,14 +1,7 @@
 "use client";
 
-import {
-  attentionQueues,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
 import { AttentionSheetQueueRow } from "@/components/panel/attention-sheet-queue-row";
-
-type AttentionSheetQueue = ReturnType<typeof attentionQueues<StoreOrder>>[number];
+import type { AttentionSheetQueuesProps } from "@/components/panel/attention-sheet-queues-props";
 
 export function AttentionSheetQueues({
   queues,
@@ -18,15 +11,7 @@ export function AttentionSheetQueues({
   copiedId,
   failedId,
   onCopy,
-}: {
-  queues: AttentionSheetQueue[];
-  canManageOrderMoney: boolean;
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  copiedId: string | null;
-  failedId: string | null;
-  onCopy: (id: string, text: string) => void;
-}) {
+}: AttentionSheetQueuesProps) {
   return (
     <>
       {queues.map((queue) => (

@@ -2,15 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePanelQuery } from "@/components/panel/panel-shell";
-import {
-  type InboxFilterId as FilterId,
-  type InboxStageFilter as StageFilter,
-} from "@/lib/inbox-shared";
+import { type InboxFilterId as FilterId, type InboxStageFilter as StageFilter } from "@/lib/inbox-shared";
+import type { UseInboxScreenSessionUiStateInput } from "@/components/panel/use-inbox-screen-session-ui-state-props";
 
-export type UseInboxScreenSessionUiStateInput = {
-  initialActiveId: string | null;
-  initialFilter?: FilterId;
-};
+export type { UseInboxScreenSessionUiStateInput } from "@/components/panel/use-inbox-screen-session-ui-state-props";
 
 export function useInboxScreenSessionUiState({
   initialActiveId,
@@ -28,10 +23,7 @@ export function useInboxScreenSessionUiState({
   }, [initialFilter]);
   const [phoneCopied, setPhoneCopied] = useState(false);
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
-  /** En móvil: lista o hilo a pantalla completa (en lg se ven ambos). */
-  const [mobilePane, setMobilePane] = useState<"list" | "thread">(
-    initialActiveId ? "thread" : "list",
-  );
+  const [mobilePane, setMobilePane] = useState<"list" | "thread">(initialActiveId ? "thread" : "list");
   const [queueNotice, setQueueNotice] = useState<string | null>(null);
   const [brokenMediaIds, setBrokenMediaIds] = useState<Record<string, true>>({});
   const activeStampRef = useRef("");

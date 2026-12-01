@@ -2,8 +2,7 @@
 
 import { useMemo } from "react";
 import { pickAdjacentInQueue, pickNavQueue } from "@/lib/inbox-queues";
-import type { InboxFilterId as FilterId } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
+import type { UseInboxQueuesBuildNavPickProps } from "@/components/panel/use-inbox-queues-build-nav-pick-props";
 
 export function useInboxQueuesBuildNavPick({
   filter,
@@ -16,18 +15,7 @@ export function useInboxQueuesBuildNavPick({
   crmHighQueue,
   crmMineQueue,
   crmTodayQueue,
-}: {
-  filter: FilterId;
-  activeId: string | null;
-  awaitingQueue: InboxConversation[];
-  urgentQueue: InboxConversation[];
-  templateQueue: InboxConversation[];
-  crmQueue: InboxConversation[];
-  overdueQueue: InboxConversation[];
-  crmHighQueue: InboxConversation[];
-  crmMineQueue: InboxConversation[];
-  crmTodayQueue: InboxConversation[];
-}) {
+}: UseInboxQueuesBuildNavPickProps) {
   const { navIsCrm, replyFilter, navQueue } = useMemo(
     () =>
       pickNavQueue(filter, {

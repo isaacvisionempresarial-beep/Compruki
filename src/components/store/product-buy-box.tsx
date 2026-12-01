@@ -1,29 +1,14 @@
 "use client";
 
-import { ProductBuyBoxForm } from "@/components/store/product-buy-box-form";
 import { ProductBuyBoxIntro } from "@/components/store/product-buy-box-intro";
-import { ProductBuyBoxTrust } from "@/components/store/product-buy-box-trust";
+import { ProductBuyBoxMain } from "@/components/store/product-buy-box-main";
 import type { ProductBuyBoxProps } from "@/components/store/product-buy-box-props";
 
 export function ProductBuyBox({
   product,
-  buyFormId,
   descriptionParagraphs,
   descriptionIsLong,
-  quantity,
-  onQuantityChange,
-  variant,
-  onVariantChange,
-  variantError,
-  added,
-  needsSizeChoice,
-  canBuy,
-  sizeLabelCap,
-  nextQuantity,
-  capped,
-  already,
-  onAddToCart,
-  onGoCheckout,
+  ...main
 }: ProductBuyBoxProps) {
   return (
     <section
@@ -36,27 +21,7 @@ export function ProductBuyBox({
         descriptionParagraphs={descriptionParagraphs}
         descriptionIsLong={descriptionIsLong}
       />
-
-      <ProductBuyBoxForm
-        product={product}
-        buyFormId={buyFormId}
-        quantity={quantity}
-        onQuantityChange={onQuantityChange}
-        variant={variant}
-        onVariantChange={onVariantChange}
-        variantError={variantError}
-        added={added}
-        needsSizeChoice={needsSizeChoice}
-        canBuy={canBuy}
-        sizeLabelCap={sizeLabelCap}
-        nextQuantity={nextQuantity}
-        capped={capped}
-        already={already}
-        onAddToCart={onAddToCart}
-        onGoCheckout={onGoCheckout}
-      />
-
-      <ProductBuyBoxTrust />
+      <ProductBuyBoxMain product={product} {...main} />
     </section>
   );
 }

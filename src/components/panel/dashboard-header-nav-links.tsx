@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { AgentPendingSummary } from "@/components/panel/dashboard-shared";
-import type { OpsSnapshot } from "@/server/ops-snapshot";
 import { DashboardHeaderNavLinksMore } from "@/components/panel/dashboard-header-nav-links-more";
+import type { DashboardHeaderNavLinksProps } from "@/components/panel/dashboard-header-nav-links-props";
 
 export function DashboardHeaderNavLinks({
   canOpenInbox,
@@ -11,13 +10,7 @@ export function DashboardHeaderNavLinks({
   agentPendingSummary,
   agentPendingCount,
   syncWorkCount,
-}: {
-  canOpenInbox: boolean;
-  ops: OpsSnapshot | null;
-  agentPendingSummary: AgentPendingSummary | null;
-  agentPendingCount: number;
-  syncWorkCount: number;
-}) {
+}: DashboardHeaderNavLinksProps) {
   return (
     <>
       {canOpenInbox ? (

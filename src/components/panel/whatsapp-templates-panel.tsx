@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { WhatsAppActionState, WhatsAppTemplateRow } from "@/server/whatsapp-actions";
-import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
-import { card } from "@/components/panel/whatsapp-screen-shared";
 import { WhatsAppTemplatesCreateForm } from "@/components/panel/whatsapp-templates-create-form";
 import { WhatsAppTemplatesList } from "@/components/panel/whatsapp-templates-list";
 import { WhatsAppTemplatesPanelHeader } from "@/components/panel/whatsapp-templates-panel-header";
+import type { WhatsAppTemplatesPanelProps } from "@/components/panel/whatsapp-templates-panel-props";
 import { useWhatsAppTemplatesPanelDerived } from "@/components/panel/whatsapp-templates-panel-derived";
 import { WhatsAppTemplatesSaludoBanner } from "@/components/panel/whatsapp-templates-saludo-banner";
+import { card } from "@/components/panel/whatsapp-screen-shared";
 
 export function WhatsAppTemplatesPanel({
   connection,
@@ -19,16 +18,7 @@ export function WhatsAppTemplatesPanel({
   listAction,
   listing,
   listState,
-}: {
-  connection: WhatsAppConnectionState;
-  templates: WhatsAppTemplateRow[];
-  tplAction: (payload: FormData) => void;
-  tplBusy: boolean;
-  tplState: WhatsAppActionState;
-  listAction: (payload: FormData) => void;
-  listing: boolean;
-  listState: WhatsAppActionState;
-}) {
+}: WhatsAppTemplatesPanelProps) {
   const [draftBody, setDraftBody] = useState(
     "Hola {{1}}, te escribimos desde Compruki. ¿En qué te ayudamos?",
   );
