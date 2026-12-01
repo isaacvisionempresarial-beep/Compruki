@@ -1,5 +1,6 @@
-import { fieldClass, selectClass } from "@/components/store/confirmation-shared";
+import { selectClass } from "@/components/store/confirmation-shared";
 import { ConfirmationDeliveryField } from "@/components/store/confirmation-delivery-field";
+import { ConfirmationDeliveryCityField } from "@/components/store/confirmation-delivery-city-field";
 
 export function ConfirmationDeliveryAddressRegion({
   department,
@@ -46,40 +47,12 @@ export function ConfirmationDeliveryAddressRegion({
           ))}
         </select>
       </ConfirmationDeliveryField>
-      <ConfirmationDeliveryField
-        label="Ciudad"
-        htmlFor="city"
-        hint={department ? "Municipios del departamento. El total guardado no cambia." : "Con departamento, la lista se filtra."}
-      >
-        {department && cities.length > 0 ? (
-          <select
-            id="city"
-            name="city"
-            required
-            autoComplete="address-level2"
-            value={city}
-            onChange={(event) => setCity(event.target.value)}
-            className={selectClass}
-          >
-            <option value="">Elegir</option>
-            {cities.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <input
-            id="city"
-            name="city"
-            required
-            autoComplete="address-level2"
-            value={city}
-            onChange={(event) => setCity(event.target.value)}
-            className={fieldClass}
-          />
-        )}
-      </ConfirmationDeliveryField>
+      <ConfirmationDeliveryCityField
+        department={department}
+        city={city}
+        setCity={setCity}
+        cities={cities}
+      />
     </>
   );
 }

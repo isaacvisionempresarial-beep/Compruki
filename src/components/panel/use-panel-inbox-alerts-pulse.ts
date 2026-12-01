@@ -2,14 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import {
-  claimInboxArrivalSignal,
-  unlockInboxArrivalChime,
-} from "@/lib/inbox-arrival-chime";
-import type {
-  PanelInboxPulse,
-  PanelInboxPulseLatest,
-} from "@/components/panel/panel-inbox-alerts-types";
+import { unlockInboxArrivalChime } from "@/lib/inbox-arrival-chime";
+import type { PanelInboxPulseLatest } from "@/components/panel/panel-inbox-alerts-types";
+import { runPanelInboxAlertsPulseTick } from "@/components/panel/use-panel-inbox-alerts-pulse-tick";
 
 export function usePanelInboxAlertsPulse(enabled: boolean) {
   const pathname = usePathname();
@@ -31,43 +26,19 @@ export function usePanelInboxAlertsPulse(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
+    const tick = () =>
+      void runPanelInboxAlertsPulseTick({
+        cancelled: () => cancelled,
+        pathname,
+        prevUnread,
+        primed,
+        setToast,
+      });
 
-    async function tick() {
-      if (document.visibilityState !== "visible") return;
-      try {
-        const res = await fetch("/api/panel/inbox-pulse", {
-          credentials: "same-origin",
-          cache: "no-store",
-        });
-        if (!res.ok || cancelled) return;
-        const data = (await res.json()) as PanelInboxPulse;
-        const unread = Number(data.unread) || 0;
-        const previous = prevUnread.current;
-        prevUnread.current = unread;
-
-        if (!primed.current) {
-          primed.current = true;
-          return;
-        }
-        if (previous === null || unread <= previous) return;
-        const latest = data.latest;
-        if (!latest?.id) return;
-
-        const key = `pulse:${latest.id}:${latest.at}:${unread}`;
-        if (!claimInboxArrivalSignal(key)) return;
-
-        // En Inbox ya hay banner propio; aquí solo pitido (claim arriba).
-        if (pathname.startsWith("/panel/inbox")) return;
-        setToast(latest);
-      } catch {
-        // silencioso
-      }
-    }
-
-    void tick();
-    const id = window.setInterval(() => void tick(), 4_000);
+    tick();
+    const id = window.setInterval(tick, 4_000);
     const onVis = () => {
-      if (document.visibilityState === "visible") void tick();
+      if (document.visibilityState === "visible") tick();
     };
     document.addEventListener("visibilitychange", onVis);
     return () => {

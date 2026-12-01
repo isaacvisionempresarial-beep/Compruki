@@ -1,82 +1,62 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import type { ChangeEvent } from "react";
 import { type CatalogProduct } from "@/lib/catalog";
 import {
   pickProductImages,
   pickProductVideo,
 } from "@/components/panel/use-product-editor-media-handlers";
+import { productEditorMediaDerived } from "@/components/panel/use-product-editor-media-state-derived";
+import { useProductEditorMediaStateRefs } from "@/components/panel/use-product-editor-media-state-refs";
 
 export function useProductEditorMediaState(product: CatalogProduct | null) {
-  const imagesRef = useRef<HTMLInputElement>(null);
-  const imagePickerRef = useRef<HTMLInputElement>(null);
-  const videoRef = useRef<HTMLInputElement>(null);
-  const videoPickerRef = useRef<HTMLInputElement>(null);
-  const previewsRef = useRef<string[]>([]);
-  const [pendingPreviews, setPendingPreviews] = useState<string[]>([]);
-  const [videoPreview, setVideoPreview] = useState<string | null>(null);
-  const [imageNote, setImageNote] = useState<string | null>(null);
-  const [imageError, setImageError] = useState<string | null>(null);
-  const [removed, setRemoved] = useState<string[]>([]);
-  const [photoIndex, setPhotoIndex] = useState(0);
-  const [clearVideo, setClearVideo] = useState(false);
-  const videoUrlRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    const previews = previewsRef;
-    const videoUrl = videoUrlRef;
-    return () => {
-      for (const url of previews.current) URL.revokeObjectURL(url);
-      if (videoUrl.current) URL.revokeObjectURL(videoUrl.current);
-    };
-  }, []);
-
-  const savedImages = product?.assets.filter((asset) => asset.kind === "image") ?? [];
-  const savedVideo = product?.assets.some((asset) => asset.kind === "video") ?? false;
-  const keptSavedCount = savedImages.filter((asset) => !removed.includes(asset.id)).length;
+  const refs = useProductEditorMediaStateRefs();
+  const { savedImages, savedVideo, keptSavedCount, shownPhoto } = productEditorMediaDerived(
+    product,
+    refs.removed,
+    refs.pendingPreviews,
+    refs.photoIndex,
+  );
 
   async function onPickImages(event: ChangeEvent<HTMLInputElement>) {
     await pickProductImages(event, {
-      imagesRef,
-      previewsRef,
+      imagesRef: refs.imagesRef,
+      previewsRef: refs.previewsRef,
       savedImageCount: keptSavedCount,
-      pendingCount: pendingPreviews.length,
-      setPhotoIndex,
-      setPendingPreviews,
-      setImageError,
-      setImageNote,
+      pendingCount: refs.pendingPreviews.length,
+      setPhotoIndex: refs.setPhotoIndex,
+      setPendingPreviews: refs.setPendingPreviews,
+      setImageError: refs.setImageError,
+      setImageNote: refs.setImageNote,
     });
   }
 
   function onPickVideo(event: ChangeEvent<HTMLInputElement>) {
     pickProductVideo(event, {
-      videoRef,
-      videoUrlRef,
-      setVideoPreview,
-      setClearVideo,
-      setImageError,
-      setImageNote,
+      videoRef: refs.videoRef,
+      videoUrlRef: refs.videoUrlRef,
+      setVideoPreview: refs.setVideoPreview,
+      setClearVideo: refs.setClearVideo,
+      setImageError: refs.setImageError,
+      setImageNote: refs.setImageNote,
     });
   }
 
-  const photoCount = savedImages.length + pendingPreviews.length;
-  const shownPhoto = photoCount === 0 ? 0 : ((photoIndex % photoCount) + photoCount) % photoCount;
-
   return {
-    imagesRef,
-    imagePickerRef,
-    videoRef,
-    videoPickerRef,
-    pendingPreviews,
-    videoPreview,
-    imageNote,
-    imageError,
-    removed,
-    photoIndex,
-    clearVideo,
-    setPhotoIndex,
-    setRemoved,
-    setClearVideo,
+    imagesRef: refs.imagesRef,
+    imagePickerRef: refs.imagePickerRef,
+    videoRef: refs.videoRef,
+    videoPickerRef: refs.videoPickerRef,
+    pendingPreviews: refs.pendingPreviews,
+    videoPreview: refs.videoPreview,
+    imageNote: refs.imageNote,
+    imageError: refs.imageError,
+    removed: refs.removed,
+    photoIndex: refs.photoIndex,
+    clearVideo: refs.clearVideo,
+    setPhotoIndex: refs.setPhotoIndex,
+    setRemoved: refs.setRemoved,
+    setClearVideo: refs.setClearVideo,
     onPickImages,
     onPickVideo,
     savedImages,

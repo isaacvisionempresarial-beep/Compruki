@@ -1,34 +1,17 @@
 /** Tipos y estado base del Inbox (sin UI). */
 import { type PhoneFollowupChip } from "@/lib/crm-contacts";
-import type { FollowupStageId } from "@/lib/crm-pipeline";
-import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
+import {
+  inboxEmptyState,
+  type InboxBundle,
+} from "@/lib/inbox-shared-state-types";
 
-export const inboxEmptyState: InboxActionState = {
-  error: null,
-  ok: null,
-  draft: null,
-  conversations: [],
-  activeId: null,
-  messages: [],
-  activeOrders: [],
-  activeOrderExtra: 0,
-  activeFollowup: null,
-  activeFollowups: [],
-  crmById: {},
-};
-
-export type InboxBundle = {
-  conversations: InboxConversation[];
-  activeId: string | null;
-  messages: InboxMessage[];
-  activeOrders: import("@/lib/crm-contacts").PhoneOrderChip[];
-  activeOrderExtra: number;
-  activeFollowup: PhoneFollowupChip | null;
-  activeFollowups: PhoneFollowupChip[];
-  crmById: Record<string, PhoneFollowupChip>;
-  ordersForId: string | null;
-};
+export {
+  inboxEmptyState,
+  type InboxBundle,
+  type InboxFilterId,
+  type InboxStageFilter,
+} from "@/lib/inbox-shared-state-types";
 
 export function bundleFromAction(prev: InboxBundle, state: InboxActionState, mode: "always" | "keep"): InboxBundle {
   const useThread = mode === "always" || Boolean(state.activeId);
@@ -64,20 +47,3 @@ export function contextAfterSwitch(prev: InboxBundle, conversationId: string) {
     ordersForId: null as string | null,
   };
 }
-
-export type InboxFilterId =
-  | "all"
-  | "mine"
-  | "unassigned"
-  | "unread"
-  | "awaiting"
-  | "urgent"
-  | "template"
-  | "bot"
-  | "crm"
-  | "overdue"
-  | "crmhigh"
-  | "crmmine"
-  | "crmtoday";
-
-export type InboxStageFilter = "all" | FollowupStageId;

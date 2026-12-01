@@ -1,7 +1,8 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
 import { PhotoCarouselControls } from "@/components/photo-carousel-controls";
+import { handlePhotoCarouselKeyDown } from "@/components/photo-carousel-frame-keydown";
+import { PhotoCarouselFrameOpen } from "@/components/photo-carousel-frame-open";
 import type { PhotoCarouselFrameProps } from "@/components/photo-carousel-frame-types";
 
 export function PhotoCarouselFrame({
@@ -37,34 +38,17 @@ export function PhotoCarouselFrame({
       tabIndex={multiple ? 0 : undefined}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
-      onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
-        if (!multiple) return;
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          onGo(1);
-        } else if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          onGo(-1);
-        }
-      }}
+      onKeyDown={(event) => handlePhotoCarouselKeyDown(event, multiple, onGo)}
     >
       {onOpen ? (
-        <button
-          type="button"
-          className={
-            multiple
-              ? "absolute inset-0 cursor-zoom-in border-0 bg-transparent p-0"
-              : "block w-full cursor-zoom-in border-0 bg-transparent p-0"
-          }
-          aria-label={openLabel}
-          title={openTitle}
-          onClick={() => {
-            if (consumeSwipeOnOpen()) return;
-            onOpen();
-          }}
-        >
-          {photo}
-        </button>
+        <PhotoCarouselFrameOpen
+          multiple={multiple}
+          openLabel={openLabel}
+          openTitle={openTitle}
+          onOpen={onOpen}
+          consumeSwipeOnOpen={consumeSwipeOnOpen}
+          photo={photo}
+        />
       ) : (
         photo
       )}

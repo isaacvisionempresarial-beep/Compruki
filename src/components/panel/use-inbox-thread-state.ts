@@ -18,15 +18,7 @@ export function useInboxThreadState({
   setCopiedMsgId,
   setBrokenMediaIds,
 }: UseInboxThreadStateInput) {
-  const {
-    threadRef,
-    showFailed,
-    setShowFailed,
-    threadQuery,
-    setThreadQuery,
-    failedCount,
-    threadMessages,
-  } = useInboxThreadMessages({
+  const threadMessages = useInboxThreadMessages({
     activeId,
     messages,
     setPhoneCopied,
@@ -34,19 +26,7 @@ export function useInboxThreadState({
     setBrokenMediaIds,
   });
 
-  const {
-    composerRef,
-    composerKey,
-    draft,
-    setDraft,
-    quickCategory,
-    setQuickCategory,
-    quickReplyId,
-    setQuickReplyId,
-    customerWindow,
-    withinCustomerWindow,
-    maybeSignalTyping,
-  } = useInboxThreadComposer({
+  const composer = useInboxThreadComposer({
     activeId,
     messages,
     nowTick,
@@ -55,32 +35,15 @@ export function useInboxThreadState({
     typingAction,
   });
 
-  const { copyActivePhone, copyMessageBody } = useInboxThreadClipboard({
+  const clipboard = useInboxThreadClipboard({
     active,
     setPhoneCopied,
     setCopiedMsgId,
   });
 
   return {
-    threadRef,
-    composerRef,
-    composerKey,
-    draft,
-    setDraft,
-    quickCategory,
-    setQuickCategory,
-    quickReplyId,
-    setQuickReplyId,
-    showFailed,
-    setShowFailed,
-    threadQuery,
-    setThreadQuery,
-    failedCount,
-    threadMessages,
-    customerWindow,
-    withinCustomerWindow,
-    maybeSignalTyping,
-    copyActivePhone,
-    copyMessageBody,
+    ...threadMessages,
+    ...composer,
+    ...clipboard,
   };
 }

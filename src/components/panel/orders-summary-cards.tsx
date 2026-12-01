@@ -1,4 +1,5 @@
-import { countLabel, OrderLinks, realizedDetail, SummaryCard } from "@/components/panel/orders-screen-shared";
+import { countLabel, OrderLinks, SummaryCard } from "@/components/panel/orders-screen-shared";
+import { OrdersSummaryRealizedCard } from "@/components/panel/orders-summary-cards-realized";
 import { formatCop } from "@/lib/format";
 import { summarizeStoreOrders, type StoreOrder } from "@/lib/store-order";
 
@@ -50,33 +51,7 @@ export function OrdersSummaryCards({ spanOrders }: { spanOrders: StoreOrder[] })
           ) : null
         }
       />
-      <SummaryCard
-        label="Utilidad realizada"
-        value={formatCop(summary.realized.amount)}
-        detail={realizedDetail(summary)}
-        numbers={summary.realized.numbers}
-        extra={
-          <span className="space-y-1 text-xs leading-5 text-muted">
-            {summary.realized.missingNumbers.length > 0 ? (
-              <span className="block">
-                Cobrado sin costo: <OrderLinks numbers={summary.realized.missingNumbers} lead=":" />
-              </span>
-            ) : null}
-            {summary.returnFreight > 0 ? (
-              <span className="block">
-                Flete devolución {formatCop(summary.returnFreight)}
-                <OrderLinks numbers={summary.returnFreightNumbers} lead="de" />
-              </span>
-            ) : null}
-            {summary.collectionCost > 0 ? (
-              <span className="block">
-                Recaudo real {formatCop(summary.collectionCost)}
-                <OrderLinks numbers={summary.collectionCostNumbers} lead="de" />
-              </span>
-            ) : null}
-          </span>
-        }
-      />
+      <OrdersSummaryRealizedCard summary={summary} />
     </dl>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
-import { CollectedPill, StatusPill } from "@/components/panel/status-pill";
 import { orderGrid, rowWarnings } from "@/components/panel/orders-screen-shared";
+import { OrdersListRowMeta } from "@/components/panel/orders-list-row-meta";
+import { OrdersListRowNotes } from "@/components/panel/orders-list-row-notes";
 import { cx } from "@/lib/cx";
-import { formatCop, formatDay } from "@/lib/format";
+import { formatDay } from "@/lib/format";
 import {
   accountHoldNote,
   costDrift,
@@ -46,38 +47,17 @@ export function OrdersListRow({
           <span className="text-sm font-bold">{order.number}</span>
           <span className="mt-1 block text-xs text-muted">{formatDay(order.createdAt.slice(0, 10))}</span>
         </span>
-        <span className="min-w-0">
-          <span className="block font-semibold">{order.customerName}</span>
-          <span className="mt-1 block text-xs text-muted">
-            {order.city}
-            {order.department ? ` · ${order.department}` : ""}
-          </span>
-          {notes.map((note) => (
-            <span key={note} className="mt-2 block text-sm leading-5 text-warning">
-              {note}
-            </span>
-          ))}
-          {drift ? <span className="mt-2 block text-sm leading-5 text-warning">{drift}</span> : null}
-          {costNote ? <span className="mt-2 block text-sm leading-5 text-warning">{costNote}</span> : null}
-          {copyNote ? <span className="mt-1 block text-sm leading-5">{copyNote}</span> : null}
-          {hold ? <span className="mt-2 block text-sm leading-5 text-warning">{hold}</span> : null}
-        </span>
-        <span className="text-sm font-semibold tabular-nums md:pt-0.5 md:text-right">
-          <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-            Total guardado
-          </span>
-          {formatCop(order.total)}
-        </span>
-        <span className="md:pt-0.5">
-          <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-            Estado
-          </span>
-          <span className="inline-flex flex-wrap items-center gap-1.5">
-            <StatusPill status={order.status} />
-            {order.collected ? <CollectedPill /> : null}
-          </span>
-        </span>
-        <span className="text-sm font-semibold text-primary md:pt-0.5">Abrir</span>
+        <OrdersListRowNotes
+          customerName={order.customerName}
+          city={order.city}
+          department={order.department ?? ""}
+          notes={notes}
+          drift={drift}
+          costNote={costNote}
+          copyNote={copyNote}
+          hold={hold}
+        />
+        <OrdersListRowMeta order={order} />
       </a>
     </li>
   );

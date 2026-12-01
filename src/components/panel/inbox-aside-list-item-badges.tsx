@@ -2,6 +2,7 @@ import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
 import { formatRelativeShort } from "@/lib/format";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
+import { InboxAsideListItemCrmBadge } from "@/components/panel/inbox-aside-list-item-badges-crm";
 
 export function InboxAsideListItemBadges({
   item,
@@ -32,30 +33,7 @@ export function InboxAsideListItemBadges({
           {item.botQueue === "escalated" ? "Escalado" : "Handoff"}
         </span>
       ) : null}
-      {crmChip ? (
-        <span
-          className={cx(
-            "rounded-[4px] px-1 text-[9px] font-bold",
-            crmChip.overdue
-              ? "bg-danger-tint text-danger"
-              : crmChip.high
-                ? "bg-warning-tint text-warning"
-                : "bg-subtle text-muted",
-          )}
-          title={[
-            "CRM",
-            crmChip.stageLabel,
-            crmChip.dueLabel,
-            crmChip.high ? "alta" : "",
-            crmChip.orderNumber,
-            crmChip.openCount > 1 ? `+${crmChip.openCount - 1}` : "",
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        >
-          {crmChip.overdue ? "vencido" : crmChip.dueToday ? "hoy" : crmChip.high ? "alta" : "CRM"}
-        </span>
-      ) : null}
+      {crmChip ? <InboxAsideListItemCrmBadge crmChip={crmChip} /> : null}
       {awaiting && item.id !== activeId ? (
         <span
           className={cx(

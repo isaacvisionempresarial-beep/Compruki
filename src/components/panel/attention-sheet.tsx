@@ -2,16 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { AttentionSheetFullCopy } from "@/components/panel/attention-sheet-full-copy";
+import { AttentionSheetHeader } from "@/components/panel/attention-sheet-header";
+import type { AttentionSheetProps } from "@/components/panel/attention-sheet-props";
 import { AttentionSheetQueues } from "@/components/panel/attention-sheet-queues";
 import { attentionSheetCopyText } from "@/components/panel/attention-sheet-shared";
-import {
-  attentionQueues,
-  attentionSheetText,
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { attentionQueues, attentionSheetText } from "@/lib/store-order";
 
 export function AttentionSheet({
   orders,
@@ -19,13 +14,7 @@ export function AttentionSheet({
   priceGuides = [],
   costGuides = [],
   canManageOrderMoney,
-}: {
-  orders: StoreOrder[];
-  guides: SizeGuide[];
-  priceGuides?: PriceGuide[];
-  costGuides?: CostGuide[];
-  canManageOrderMoney: boolean;
-}) {
+}: AttentionSheetProps) {
   const queues = useMemo(
     () => attentionQueues(orders, guides, canManageOrderMoney, costGuides),
     [orders, guides, canManageOrderMoney, costGuides],
@@ -47,16 +36,7 @@ export function AttentionSheet({
 
   return (
     <section className="mt-3" aria-labelledby="hoja-atender-titulo">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Copia</p>
-      <h3 id="hoja-atender-titulo" className="mt-0.5 text-sm font-semibold">
-        Por atender · copiar a mano
-      </h3>
-      <p className="mt-0.5 text-xs leading-5 text-muted">
-        Esto no es la lista de trabajo (esa está arriba). Aquí solo preparas texto para pegar en WhatsApp o Dropi. Copia{" "}
-        <span className="font-semibold text-ink">un pedido</span> o, si lo necesitas, toda la cola. No envía mensajes ni
-        crea el pedido en Dropi.
-      </p>
-
+      <AttentionSheetHeader />
       {totalRows === 0 ? (
         <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>

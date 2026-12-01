@@ -1,8 +1,7 @@
 "use client";
 
 import { InboxThreadMessageItem } from "@/components/panel/inbox-thread-message-item";
-import type { Dispatch, RefObject, SetStateAction } from "react";
-import type { InboxMessage } from "@/server/whatsapp-inbox";
+import type { InboxThreadMessagesProps } from "@/components/panel/inbox-thread-messages-props";
 
 export function InboxThreadMessages({
   threadRef,
@@ -20,27 +19,7 @@ export function InboxThreadMessages({
   withinCustomerWindow,
   setDraft,
   composerRef,
-}: {
-  threadRef: RefObject<HTMLDivElement | null>;
-  threadQuery: string;
-  messages: InboxMessage[];
-  threadMessages: InboxMessage[];
-  failedCount: number;
-  showFailed: boolean;
-  setShowFailed: Dispatch<SetStateAction<boolean>>;
-  brokenMediaIds: Record<string, true>;
-  setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
-  copyMessageBody: (messageId: string, body: string) => void | Promise<void>;
-  copiedMsgId: string | null;
-  deliveryMark: (
-    status: string,
-    outbound: boolean,
-    detail?: string,
-  ) => { text: string; title: string; className: string } | null;
-  withinCustomerWindow: boolean;
-  setDraft: Dispatch<SetStateAction<string>>;
-  composerRef: RefObject<HTMLTextAreaElement | null>;
-}) {
+}: InboxThreadMessagesProps) {
   return (
     <div
       ref={threadRef}

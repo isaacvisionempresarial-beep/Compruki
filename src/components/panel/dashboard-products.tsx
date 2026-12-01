@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { CloseSheet } from "@/components/panel/close-sheet";
+import { DashboardProductsEmpty } from "@/components/panel/dashboard-products-empty";
+import { DashboardProductsHeader } from "@/components/panel/dashboard-products-header";
 import { DashboardProductsTable } from "@/components/panel/dashboard-products-table";
 import { type Period } from "@/lib/demo-data";
-import { closePhrase, type CloseBasis, type CostGuide, type PriceGuide, type ProductResult, type SizeGuide, type StoreOrder } from "@/lib/store-order";
+import { type CloseBasis, type CostGuide, type PriceGuide, type ProductResult, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 export { productSearchHaystack } from "@/components/panel/dashboard-product-helpers";
 
 export function DashboardProductSection({
@@ -34,33 +35,9 @@ export function DashboardProductSection({
 }) {
   return (
     <section className="mt-4" aria-labelledby="por-producto">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Productos</p>
-          <h2 id="por-producto" className="mt-0.5 text-base font-bold">
-            Por producto ({productResults.length})
-          </h2>
-          <p className="mt-0.5 text-xs text-muted">Mismo período y fecha que las cifras de arriba.</p>
-        </div>
-        <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-          <Link
-            href="/panel/rentabilidad"
-            className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle"
-          >
-            Rentabilidad
-          </Link>
-        </nav>
-      </div>
+      <DashboardProductsHeader productCount={productResults.length} />
       {productResults.length === 0 ? (
-        <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">
-            {productRows.length > 0
-              ? "Ningún producto coincide con la búsqueda."
-              : `En este período no hay pedidos confirmados ni devueltos.${widerStorePeriod ? ` En ${closePhrase(widerStorePeriod, basis)} sí hay.` : ""}`}
-          </p>
-        </div>
+        <DashboardProductsEmpty productRows={productRows} widerStorePeriod={widerStorePeriod} basis={basis} />
       ) : (
         <DashboardProductsTable
           productResults={productResults}
