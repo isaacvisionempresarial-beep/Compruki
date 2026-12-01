@@ -2,6 +2,8 @@
 @import "./globals-tokens.css";
 @import "./globals-base.css";
 @import "./globals-store-surfaces.css";
+@import "./globals-store-hero.css";
 @import "./globals-store-motion.css";
+@import "./globals-store-keyframes.css";
 @import "./globals-login.css";
 @import "./globals-chrome.css";
