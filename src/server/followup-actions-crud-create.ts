@@ -3,12 +3,14 @@
 import { redirect } from "next/navigation";
 import { orderFocusHref } from "@/lib/store-order";
 import { normalizeFollowupStage } from "@/lib/crm-pipeline";
-import { createFollowup, resolveFollowup } from "@/server/followups";
+import { createFollowup } from "@/server/followups";
 import {
   clientesRedirect,
   readFollowupPriority,
   requireCrmAccess,
 } from "@/server/followup-actions-shared";
+
+export { resolveFollowupAction } from "@/server/followup-actions-crud-resolve";
 
 export async function createFollowupAction(formData: FormData) {
   const access = await requireCrmAccess();
@@ -57,24 +59,4 @@ export async function createFollowupAction(formData: FormData) {
       formData,
     ),
   );
-}
-
-export async function resolveFollowupAction(formData: FormData) {
-  const access = await requireCrmAccess();
-  if (!access) redirect("/ingresar?error=sin-acceso");
-
-  const id = String(formData.get("id") ?? "").trim();
-  const statusRaw = String(formData.get("status") ?? "done").trim();
-  const status = statusRaw === "dismissed" ? "dismissed" : "done";
-
-  const result = await resolveFollowup({
-    id,
-    status,
-    resolvedBy: access.actorName,
-  });
-
-  if (result.error) {
-    redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
-  }
-  redirect(clientesRedirect({ cerrado: "1" }, formData));
 }

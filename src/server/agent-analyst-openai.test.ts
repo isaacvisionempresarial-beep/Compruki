@@ -1,53 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { buildCifrasReading } from "@/server/agent-tools";
 import {
-  buildCifrasReading,
-  clearAnalystReadingCache,
-  getAnalystReadingPreview,
-  parseOpenAIAnalystReading,
-  rememberAnalystReading,
-  type MarginBreakdown,
-  type OrderFinancials,
-  type ProductScenarios,
-} from "@/server/agent-tools";
-
-const orders: OrderFinancials = {
-  orderCount: 2,
-  lineCount: 3,
-  revenue: 100_000,
-  estimatedCost: 40_000,
-  estimatedShipping: 10_000,
-  estimatedCommissions: 5_000,
-  estimatedMargin: 45_000,
-  missingCostLines: 1,
-};
-
-const margins: MarginBreakdown[] = [
-  {
-    sku: "LAM-MES-01",
-    title: "Lámpara",
-    price: 80_000,
-    cost: 30_000,
-    shipping: 8_000,
-    commissions: 4_000,
-    margin: 38_000,
-    marginRate: 0.475,
-    published: true,
-    available: true,
-  },
-];
-
-const scenarios: ProductScenarios[] = [
-  {
-    sku: "LAM-MES-01",
-    title: "Lámpara",
-    base: margins[0],
-    scenarios: [
-      { label: "Precio −10 %", price: 72_000, margin: 30_000, marginRate: null },
-      { label: "Precio actual", price: 80_000, margin: 38_000, marginRate: null },
-      { label: "Precio +10 %", price: 88_000, margin: 46_000, marginRate: null },
-    ],
-  },
-];
+  analystTestMargins as margins,
+  analystTestOrders as orders,
+  analystTestScenarios as scenarios,
+} from "@/server/agent-analyst-openai-test-data";
 
 describe("buildCifrasReading", () => {
   it("arma bullets de un SKU", () => {
@@ -61,37 +18,5 @@ describe("buildCifrasReading", () => {
   it("avisa si el SKU no existe", () => {
     const reading = buildCifrasReading([], [], orders, "NO-EXISTE");
     expect(reading.bullets[0]).toContain("no está en el catálogo");
-  });
-});
-
-describe("parseOpenAIAnalystReading", () => {
-  it("limpia Dropi/OpenAI y limita bullets", () => {
-    const bullets = parseOpenAIAnalystReading(
-      JSON.stringify({
-        bullets: ["Margen Dropi alto", "Pedidos con OpenAI ok", "", 12],
-      }),
-    );
-    expect(bullets).toEqual(["Margen alto", "Pedidos con ok"]);
-  });
-
-  it("devuelve null si no hay bullets útiles", () => {
-    expect(parseOpenAIAnalystReading(JSON.stringify({ bullets: [] }))).toBeNull();
-    expect(parseOpenAIAnalystReading("no-json")).toBeNull();
-  });
-});
-
-describe("cache de lectura Analista", () => {
-  it("recuerda la lectura openai sin regenerar", () => {
-    clearAnalystReadingCache();
-    rememberAnalystReading({
-      focusSku: "LAM-MES-01",
-      bullets: ["ok"],
-      via: "openai",
-      costEstimateCop: 9,
-    });
-    expect(getAnalystReadingPreview("LAM-MES-01")?.via).toBe("openai");
-    expect(getAnalystReadingPreview("LAM-MES-01")?.costEstimateCop).toBe(9);
-    clearAnalystReadingCache();
-    expect(getAnalystReadingPreview("LAM-MES-01")).toBeNull();
   });
 });

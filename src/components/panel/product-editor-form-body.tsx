@@ -1,13 +1,8 @@
+import { ProductEditorFormBodyFields } from "@/components/panel/product-editor-form-body-fields";
+import type { ProductEditorFormBodyProps } from "@/components/panel/product-editor-form-body-props";
 import { ProductEditorHistory } from "@/components/panel/product-editor-history";
 import { ProductEditorMediaSection } from "@/components/panel/product-editor-media";
-import { ProductEditorPricingFields } from "@/components/panel/product-editor-pricing-fields";
-import { ProductEditorProductFields } from "@/components/panel/product-editor-product-fields";
-import type { ProductEditorProps } from "@/components/panel/product-editor-props";
 import { ProductEditorSubmit } from "@/components/panel/product-editor-submit";
-import type { useProductEditorForm } from "@/components/panel/use-product-editor-form";
-import type { ProductEditorMediaBindings } from "@/components/panel/use-product-editor-media";
-
-type ProductEditorForm = ReturnType<typeof useProductEditorForm>;
 
 export function ProductEditorFormBody({
   product,
@@ -18,54 +13,17 @@ export function ProductEditorFormBody({
   costPreview,
   error,
   pending,
-}: {
-  product: ProductEditorProps["product"];
-  form: ProductEditorForm;
-  media: ProductEditorMediaBindings;
-  canManageCommerce: boolean;
-  storedLines: ProductEditorProps["storedLines"];
-  costPreview: string;
-  error: string | null | undefined;
-  pending: boolean;
-}) {
+}: ProductEditorFormBodyProps) {
   return (
     <>
       {product ? <input type="hidden" name="id" value={product.id} /> : null}
       {product ? <input type="hidden" name="previousSku" value={product.sku} /> : null}
 
-      <ProductEditorProductFields
-        title={form.title}
-        setTitle={form.setTitle}
-        description={form.description}
-        setDescription={form.setDescription}
-        highlights={form.highlights}
-        setHighlights={form.setHighlights}
-        answers={form.answers}
-        setAnswers={form.setAnswers}
-        sku={form.sku}
-        setSku={form.setSku}
-        externalRef={form.externalRef}
-        setExternalRef={form.setExternalRef}
-        category={form.category}
-        setCategory={form.setCategory}
-        variantsText={form.variantsText}
-        setVariantsText={form.setVariantsText}
-        sizeKind={form.sizeKind}
-        setSizeKind={form.setSizeKind}
-        canManageCommerce={canManageCommerce}
-      />
-
-      <ProductEditorPricingFields
-        amounts={form.amounts}
-        setAmounts={form.setAmounts}
-        margin={form.margin}
-        published={form.published}
-        setPublished={form.setPublished}
-        unavailable={form.unavailable}
-        setUnavailable={form.setUnavailable}
-        canManageCommerce={canManageCommerce}
-        storedLines={storedLines ?? []}
+      <ProductEditorFormBodyFields
         product={product}
+        form={form}
+        canManageCommerce={canManageCommerce}
+        storedLines={storedLines}
         costPreview={costPreview}
       />
 

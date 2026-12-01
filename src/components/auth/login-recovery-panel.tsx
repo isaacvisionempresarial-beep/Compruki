@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useActionState } from "react";
-import { inputClass, LoginField } from "@/components/auth/login-screen-shared";
+import { LoginRecoveryForm } from "@/components/auth/login-recovery-form";
 import { requestPasswordReset, type RecoverState } from "@/server/auth";
 
 export function LoginRecoveryPanel({ onBack, linkError }: { onBack: () => void; linkError?: boolean }) {
@@ -27,42 +27,14 @@ export function LoginRecoveryPanel({ onBack, linkError }: { onBack: () => void; 
         </p>
       ) : null}
 
-      <form action={formAction} className="mt-5 space-y-3.5">
-        <LoginField label="Correo" htmlFor="recovery-email">
-          <input
-            id="recovery-email"
-            title="Escribirlo no envía el enlace ni cobra."
-            name="email"
-            type="email"
-            autoComplete="username"
-            autoCapitalize="none"
-            required
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className={inputClass}
-          />
-        </LoginField>
-
-        {state.sent ? (
-          <p role="status" className="rounded-[12px] border border-line bg-subtle/70 px-3 py-2.5 text-sm leading-5 text-ink">
-            Si el correo existe, recibirás el enlace. Ábrelo en este mismo navegador.
-          </p>
-        ) : null}
-        {state.error ? (
-          <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-            {state.error}
-          </p>
-        ) : null}
-
-        <button
-          type="submit"
-          title="Enviarlo no cobra ni cambia pedidos."
-          disabled={!canSend || pending}
-          className="inline-flex h-11 w-full items-center justify-center rounded-[12px] bg-primary text-sm font-semibold text-on-dark hover:bg-primary-soft active:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-55"
-        >
-          {pending ? "Enviando…" : state.sent ? "Volver a enviar" : "Enviar enlace"}
-        </button>
-      </form>
+      <LoginRecoveryForm
+        formAction={formAction}
+        pending={pending}
+        state={state}
+        email={email}
+        setEmail={setEmail}
+        canSend={canSend}
+      />
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
         <Link

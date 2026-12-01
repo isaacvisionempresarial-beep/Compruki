@@ -1,4 +1,5 @@
 import type { ActionSpec } from "@/lib/order-actions-specs-types";
+import { ORDER_ACTION_SPECS_REST } from "@/lib/order-actions-specs-catalog-rest";
 
 export const ORDER_ACTION_SPECS: ActionSpec[] = [
   {
@@ -45,36 +46,5 @@ export const ORDER_ACTION_SPECS: ActionSpec[] = [
     summary: "Quitó el recaudo contra entrega. El total guardado no cambió. No es dinero cobrado.",
     collected: false,
   },
-  {
-    id: "incidencia",
-    label: "Marcar incidencia",
-    tone: "danger",
-    summary: "Marcó una incidencia y dejó un motivo para el cliente. Deja de sumar como venta confirmada.",
-    status: "incidencia",
-    collected: false,
-  },
-  {
-    id: "cancelar",
-    label: "Cancelar pedido",
-    tone: "danger",
-    summary: "Canceló el pedido y dejó un motivo para el cliente. Deja de sumar en las ventas.",
-    status: "cancelado",
-    collected: false,
-  },
-  {
-    id: "resolver",
-    label: "Resolver incidencia",
-    tone: "primary",
-    summary: "Resolvió la incidencia y lo dejó confirmado. El total guardado no cambió. Nadie cobra en el sitio.",
-    status: "confirmado",
-  },
-  {
-    id: "devolver",
-    label: "Registrar devolución",
-    tone: "danger",
-    summary:
-      "Registró la devolución y dejó un motivo para el cliente. Deja de contar como venta entregada y como utilidad realizada.",
-    status: "devuelto",
-    collected: false,
-  },
+  ...ORDER_ACTION_SPECS_REST,
 ];

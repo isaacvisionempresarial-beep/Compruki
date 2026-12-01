@@ -6,21 +6,9 @@ import {
   type ClientesSearchParams,
 } from "@/components/panel/clientes-page-params";
 import { CustomersScreen } from "@/components/panel/customers-screen";
-import { buildCrmContacts } from "@/lib/crm-contacts";
 import { getFollowupPriorityPreview } from "@/server/agent-followup-priority";
-import { evaluateAgentPolicy } from "@/server/agent-policy";
-import { listRegisteredStoreAccounts } from "@/server/customer-auth";
-import {
-  countOpenFollowupOps,
-  countOpenFollowupsByPhone,
-  listOpenFollowups,
-  probeFollowupCrmPro,
-  probeFollowupPipeline,
-  probeFollowupsTable,
-} from "@/server/followups";
-import { listOrders } from "@/server/order-store";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
-import { listTeamMembers } from "@/server/team";
+import { loadClientesPageData } from "@/app/panel/clientes/clientes-page-load";
 
 export const metadata: Metadata = {
   title: "Clientes",
@@ -36,46 +24,27 @@ export default async function ClientesPage({
 }) {
   const params = await searchParams;
   const access = await requirePanelAccess();
-  const initialBoardFilter = clientesBoardFilter(params.f);
-
-  const [orders, openTasks, openByPhone, tableReady, pipelineReady, crmProReady, policy, accounts, members, boardBadges] =
-    await Promise.all([
-      listOrders(),
-      listOpenFollowups(400),
-      countOpenFollowupsByPhone(),
-      probeFollowupsTable(),
-      probeFollowupPipeline(),
-      probeFollowupCrmPro(),
-      evaluateAgentPolicy("AG-07"),
-      listRegisteredStoreAccounts(),
-      listTeamMembers(access.tenantId).catch(() => []),
-      countOpenFollowupOps(access.user.id).catch(() => null),
-    ]);
-
-  const contacts = buildCrmContacts(orders, openByPhone);
+  const data = await loadClientesPageData(access);
   const priority = params.prioridad === "1" ? getFollowupPriorityPreview() : null;
 
   return (
     <CustomersScreen
-      accounts={accounts}
-      contacts={contacts}
-      openTasks={openTasks}
-      assignees={members.map((member) => ({
-        userId: member.userId,
-        name: member.name || member.email,
-      }))}
+      accounts={data.accounts}
+      contacts={data.contacts}
+      openTasks={data.openTasks}
+      assignees={data.assignees}
       actorUserId={access.user.id}
-      initialBoardFilter={initialBoardFilter}
-      tableReady={tableReady}
-      pipelineReady={pipelineReady}
-      crmProReady={crmProReady}
+      initialBoardFilter={clientesBoardFilter(params.f)}
+      tableReady={data.tableReady}
+      pipelineReady={data.pipelineReady}
+      crmProReady={data.crmProReady}
       priority={priority}
-      ag07Enabled={policy.ok}
+      ag07Enabled={data.policy.ok}
       flash={clientesFlash(params)}
       error={params.error?.trim() || null}
       policyError={params.agente === "AG-07" ? params.agenteError?.trim() || null : null}
       canOpenInbox={hasPermission(access, "whatsapp_manage")}
-      boardBadges={clientesBoardBadges(boardBadges)}
+      boardBadges={clientesBoardBadges(data.boardBadges)}
     />
   );
 }

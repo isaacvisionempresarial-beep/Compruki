@@ -1,34 +1,6 @@
 import { phonesMatchLast10 } from "@/lib/crm-contacts";
-import {
-  accountHoldNote,
-  awaitsDropiNumber,
-  catalogCostQueueNote,
-  collectedWithoutCost,
-  costDrift,
-  costDriftNote,
-  missingDepartmentNote,
-  missingSizeNote,
-  needsBuyerNoteReview,
-  needsCatalogCost,
-  needsClosedDepartment,
-  needsClosedDropiNumber,
-  needsCustomerNotice,
-  needsDepartment,
-  needsIncidenceDropiNumber,
-  needsIncidenceReason,
-  needsReturnFreight,
-  needsReturnReason,
-  orderCostCopyNote,
-  orderPriceStayNote,
-  priceDrift,
-  readyToConfirm,
-  readyToDispatch,
-  readyToPrepare,
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { orderMatchHaystack } from "@/components/panel/orders-screen-matches-order-haystack";
+import type { CostGuide, PriceGuide, SizeGuide, StoreOrder } from "@/lib/store-order";
 
 export function matchesOrder(
   order: StoreOrder,
@@ -39,43 +11,7 @@ export function matchesOrder(
 ) {
   if (!query) return true;
   if (phonesMatchLast10(order.phone, query)) return true;
-  return [
-    orderPriceStayNote(order, priceGuides),
-    costDriftNote(costDrift(order, costGuides)),
-    orderCostCopyNote(order, costGuides),
-    priceDrift(order, priceGuides).length > 0 || costDrift(order, costGuides).length > 0
-      ? accountHoldNote(order.status)
-      : "",
-    order.number,
-    order.customerName,
-    order.city,
-    order.department ?? "",
-    order.phone,
-    order.document ?? "",
-    order.address,
-    order.reference,
-    order.providerRef ?? "",
-    order.internalNote ?? "",
-    order.customerReason ?? "",
-    order.buyerNote ?? "",
-    order.customerNotifiedAt ? "avisé" : "",
-    order.buyerNoteSeenAt ? "leí aviso" : "",
-    order.campaignEntry ? "campaña" : "",
-    awaitsDropiNumber(order) || needsClosedDropiNumber(order) || needsIncidenceDropiNumber(order)
-      ? "dropi"
-      : "",
-    needsDepartment(order) || needsClosedDepartment(order) ? "departamento" : "",
-    missingSizeNote(order, guides),
-    catalogCostQueueNote(order),
-    collectedWithoutCost(order) ? "utilidad" : "",
-    needsBuyerNoteReview(order) ? "aviso comprador cliente" : "",
-    needsCustomerNotice(order) ? "avisar aviso" : "",
-    needsIncidenceReason(order) ? "motivo incidencia" : "",
-    needsReturnReason(order) ? "motivo devolución" : "",
-    needsReturnFreight(order) ? "flete devolución" : "",
-    readyToConfirm(order, guides) ? "confirmar" : "",
-    readyToPrepare(order) ? "preparación preparar" : "",
-    readyToDispatch(order) ? "despacho preparación" : "",
-    ...order.lines.flatMap((line) => [line.title, line.sku, line.variant ?? ""]),
-  ].some((value) => value.toLocaleLowerCase("es").includes(query));
+  return orderMatchHaystack(order, guides, priceGuides, costGuides).some((value) =>
+    value.toLocaleLowerCase("es").includes(query),
+  );
 }

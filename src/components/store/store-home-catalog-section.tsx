@@ -1,9 +1,9 @@
 "use client";
 
 import type { PublicProduct } from "@/server/catalog-store";
-import { storeEmptyMessage } from "@/components/store/store-home-shared";
 import { StoreHomeCatalogCard } from "@/components/store/store-home-catalog-card";
 import { StoreHomeCatalogToolbar } from "@/components/store/store-home-catalog-toolbar";
+import { StoreHomeCatalogSectionEmpty } from "@/components/store/store-home-catalog-section-empty";
 
 export function StoreHomeCatalogSection({
   products,
@@ -52,23 +52,13 @@ export function StoreHomeCatalogSection({
       />
 
       {visible.length === 0 ? (
-        <div className="elevate-1 mt-3 rounded-[18px] border border-dashed border-line bg-card/80 px-4 py-8 text-center">
-          <p className="store-display text-base font-bold tracking-tight">Nada por aquí</p>
-          <p className="mt-1 text-sm leading-5 text-muted">{storeEmptyMessage(products.length, category, query)}</p>
-          {products.length > 0 && (category !== "todas" || query.trim()) ? (
-            <button
-              type="button"
-              title="Verlos no cambia los precios publicados ni crea un pedido."
-              className="mt-4 inline-flex h-10 items-center justify-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft"
-              onClick={() => {
-                setCategory("todas");
-                setQuery("");
-              }}
-            >
-              Ver todos los productos
-            </button>
-          ) : null}
-        </div>
+        <StoreHomeCatalogSectionEmpty
+          productsLength={products.length}
+          category={category}
+          query={query}
+          setCategory={setCategory}
+          setQuery={setQuery}
+        />
       ) : (
         <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-2 xl:grid-cols-3">
           {visible.map((product, index) => (

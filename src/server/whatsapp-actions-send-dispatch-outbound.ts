@@ -1,5 +1,4 @@
 import {
-  insertWhatsAppMessage,
   readWhatsAppConnection,
 } from "@/server/whatsapp/connection";
 import { requireMetaWaEnv } from "@/server/whatsapp/env";
@@ -11,6 +10,8 @@ import {
   emptyWhatsAppActionState,
   type WhatsAppActionState,
 } from "@/server/whatsapp-actions-types";
+
+export { persistTestOutbound } from "@/server/whatsapp-actions-send-dispatch-outbound-persist";
 
 export async function sendTestOutbound(input: {
   tenantId: string;
@@ -58,23 +59,4 @@ export async function sendTestOutbound(input: {
   }
   const messageId = await sendWhatsAppText(env, input.phone, input.body);
   return { messageId, storedBody: input.body, messageType: "text" };
-}
-
-export async function persistTestOutbound(input: {
-  tenantId: string;
-  actorName: string;
-  phone: string;
-  messageId: string;
-  storedBody: string;
-  messageType: string;
-}) {
-  await insertWhatsAppMessage(input.tenantId, {
-    waMessageId: input.messageId,
-    direction: "outbound",
-    phone: input.phone,
-    body: input.storedBody,
-    messageType: input.messageType,
-    deliveryStatus: "sent",
-    createdBy: input.actorName,
-  });
 }

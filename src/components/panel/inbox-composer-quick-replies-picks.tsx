@@ -2,7 +2,6 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import {
-  fillInboxQuickReply,
   QUICK_REPLY_CATEGORIES,
   type InboxQuickReply,
   type QuickReplyCategory,
@@ -10,6 +9,7 @@ import {
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
+import { InboxComposerQuickRepliesPicksReply } from "@/components/panel/inbox-composer-quick-replies-picks-reply";
 
 export function InboxComposerQuickRepliesPicks({
   active,
@@ -51,30 +51,15 @@ export function InboxComposerQuickRepliesPicks({
           </option>
         ))}
       </select>
-      <select
-        value={quickReplyId}
-        aria-label="Respuesta rápida"
-        title="Elige una respuesta para pegarla en el mensaje"
-        disabled={!quickCategory}
-        className={cx(ctrl, "min-w-0 flex-1 basis-[10rem]")}
-        onChange={(event) => {
-          const id = event.target.value;
-          setQuickReplyId(id);
-          const item = quickReplies.find((row) => row.id === id);
-          if (!item) return;
-          setDraft(fillInboxQuickReply(item.text, active.contactName || ""));
-          maybeSignalTyping();
-        }}
-      >
-        <option value="">{quickCategory ? "Respuesta…" : "Elige categoría"}</option>
-        {quickReplies
-          .filter((item) => !quickCategory || item.category === quickCategory)
-          .map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.label}
-            </option>
-          ))}
-      </select>
+      <InboxComposerQuickRepliesPicksReply
+        active={active}
+        maybeSignalTyping={maybeSignalTyping}
+        setDraft={setDraft}
+        quickCategory={quickCategory}
+        quickReplyId={quickReplyId}
+        setQuickReplyId={setQuickReplyId}
+        quickReplies={quickReplies}
+      />
     </>
   );
 }

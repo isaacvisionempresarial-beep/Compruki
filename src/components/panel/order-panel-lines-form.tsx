@@ -5,9 +5,10 @@ import { type StoreOrder } from "@/lib/store-order";
 import type { OrderableProduct } from "@/server/catalog-store";
 import { saveOrderLinesAction } from "@/server/store-actions";
 import { LinesFormItem } from "@/components/panel/order-panel-lines-form-item";
-import { FormTools, initialState } from "@/components/panel/order-panel-shared";
+import { initialState } from "@/components/panel/order-panel-shared";
 import { linesFormDerived } from "@/components/panel/order-panel-lines-form-derived";
 import { useOrderPanelLinesFormSync } from "@/components/panel/order-panel-lines-form-sync";
+import { LinesFormFooter } from "@/components/panel/order-panel-lines-form-footer";
 
 export function LinesForm({
   order,
@@ -54,27 +55,12 @@ export function LinesForm({
           />
         ))}
       </ul>
-      <p className="text-sm leading-5 text-muted">{helpCopy}</p>
-      {linesState.orderId === order.id && linesState.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {linesState.error}
-        </p>
-      ) : null}
-      <FormTools>
-        <button
-          type="submit"
-          title="Guardarlas puede cambiar el total guardado. No es dinero cobrado."
-          disabled={linesPending || !canSave}
-          className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold ${
-            linesPending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"
-          }`}
-        >
-          Guardar productos
-        </button>
-      </FormTools>
-      <p className="text-xs leading-5 text-muted">
-        Guardar no es dinero cobrado. Si cambia la cantidad o quitas un producto, el total guardado sí puede cambiar.
-      </p>
+      <LinesFormFooter
+        helpCopy={helpCopy}
+        error={linesState.orderId === order.id ? linesState.error : null}
+        linesPending={linesPending}
+        canSave={canSave}
+      />
     </form>
   );
 }

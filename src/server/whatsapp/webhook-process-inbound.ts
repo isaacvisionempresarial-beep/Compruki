@@ -1,5 +1,6 @@
 import { insertWhatsAppMessage } from "@/server/whatsapp/connection";
 import { extractInboundBody } from "@/server/whatsapp/webhook-extract";
+import { scheduleWhatsAppBotInbound } from "@/server/whatsapp/webhook-process-inbound-bot";
 import type { WebhookPayload } from "@/server/whatsapp/webhook-types";
 import { prefetchInboxMediaFromMeta } from "@/server/whatsapp-inbox-media";
 import { ensureLeadFromInbound } from "@/server/followups";
@@ -53,29 +54,12 @@ export async function processWebhookInboundMessages(
         }),
       )
       .catch(() => undefined);
-    // Bot AG-11: auto-respuesta sin bloquear el ACK a Meta.
-    void (async () => {
-      try {
-        const { handleWhatsAppBotInbound, runWhatsAppBotMaintenance } = await import(
-          "@/server/whatsapp-bot"
-        );
-        const { listInboxConversationsByPhones } = await import("@/server/whatsapp-inbox");
-        const found = await listInboxConversationsByPhones(tenantId, [fromPhone]).catch(() => []);
-        await handleWhatsAppBotInbound({
-          tenantId,
-          conversationId: found[0]?.id ?? null,
-          phone: fromPhone,
-          contactName,
-          body: extracted.body,
-        });
-        await runWhatsAppBotMaintenance(tenantId, {
-          reengageLimit: 5,
-          handoffLimit: 8,
-        });
-      } catch {
-        /* no tumba el webhook */
-      }
-    })();
+    scheduleWhatsAppBotInbound({
+      tenantId,
+      fromPhone,
+      contactName,
+      body: extracted.body,
+    });
     inbound += 1;
   }
   return inbound;

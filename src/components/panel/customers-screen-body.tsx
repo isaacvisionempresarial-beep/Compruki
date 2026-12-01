@@ -6,12 +6,7 @@ import {
 } from "@/components/panel/customers-contacts-panel";
 import { CustomersPriorityPanel } from "@/components/panel/customers-priority-panel";
 import { CustomersScreenBoard } from "@/components/panel/customers-screen-board";
-import type { BoardFilter, CrmAssignee } from "@/components/panel/customers-screen-shared";
-import type { FollowupStageId } from "@/lib/crm-pipeline";
-import type { CrmContact } from "@/lib/crm-contacts";
-import type { FollowupPriority as AgentPriority } from "@/server/agent-followup-priority";
-import type { RegisteredStoreAccount } from "@/server/customer-auth";
-import type { FollowupTask } from "@/server/followups";
+import type { CustomersScreenBodyProps } from "@/components/panel/customers-screen-body-props";
 
 export function CustomersScreenBody({
   accounts,
@@ -29,23 +24,7 @@ export function CustomersScreenBody({
   tableReady,
   priority,
   ag07Enabled,
-}: {
-  accounts: RegisteredStoreAccount[];
-  openTasks: FollowupTask[];
-  filteredTasks: FollowupTask[];
-  visibleContacts: CrmContact[];
-  contacts: CrmContact[];
-  byStage: Record<FollowupStageId, FollowupTask[]>;
-  pipelineReady: boolean;
-  crmProReady: boolean;
-  assignees: CrmAssignee[];
-  assigneeLabel: (userId: string) => string;
-  canOpenInbox: boolean;
-  boardFilter: BoardFilter;
-  tableReady: boolean;
-  priority: AgentPriority | null;
-  ag07Enabled: boolean;
-}) {
+}: CustomersScreenBodyProps) {
   return (
     <>
       <CustomersScreenBoard

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CatalogSkuCostApplyButtons } from "@/components/panel/catalog-sku-cost-apply-buttons";
 import { orderFocusHref } from "@/lib/store-order";
 import type { SkuCostState } from "@/server/store-actions";
 
@@ -50,33 +51,16 @@ export function SkuCostApplyActions({
             : `Quedó anotado en ${state.saved === 1 ? "1 pedido que ya cuenta" : `${state.saved} pedidos que ya cuentan`}. Los que siguen fuera no cambiaron. El precio y el total guardado no cambiaron.`}
         </p>
       ) : null}
-      {canManageCommerce ? (
-        <nav aria-label="Herramientas" className="mt-2 flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-          <button
-            type="button"
-            title="No toca a los que siguen fuera. El precio y el total guardado no cambian."
-            disabled={pending || dirty || countedCount === 0}
-            className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold ${
-              pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"
-            }`}
-            onClick={() => onApply("cuentan")}
-          >
-            {pending ? "…" : `Usar las cifras de hoy en ${countedLabel}`}
-          </button>
-          <button
-            type="button"
-            title="No los mete al margen ni a la utilidad. El precio y el total guardado no cambian."
-            disabled={pending || dirty || outsideCount === 0}
-            className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold ${
-              pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"
-            }`}
-            onClick={() => onApply("fuera")}
-          >
-            {pending ? "…" : `Usarlas en ${outsideLabel}`}
-          </button>
-        </nav>
-      ) : null}
+      <CatalogSkuCostApplyButtons
+        canManageCommerce={canManageCommerce}
+        pending={pending}
+        dirty={dirty}
+        countedLabel={countedLabel}
+        outsideLabel={outsideLabel}
+        countedCount={countedCount}
+        outsideCount={outsideCount}
+        onApply={onApply}
+      />
     </>
   );
 }

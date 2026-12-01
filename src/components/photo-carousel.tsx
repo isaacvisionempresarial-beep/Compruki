@@ -1,82 +1,44 @@
 "use client";
 
 import { useState } from "react";
-import { PhotoCarouselFrame } from "@/components/photo-carousel-frame";
+import { PHOTO_CAROUSEL_DEFAULTS as D } from "@/components/photo-carousel-defaults";
 import type { PhotoCarouselProps } from "@/components/photo-carousel-props";
-import { PhotoCarouselBroken, PhotoCarouselImage } from "@/components/photo-carousel-slide";
+import { PhotoCarouselView } from "@/components/photo-carousel-view";
 import { usePhotoCarouselNav } from "@/components/photo-carousel-use-nav";
 
 export type { PhotoSlide } from "@/components/photo-carousel-types";
 
-export function PhotoCarousel({
-  slides,
-  label,
-  frameClassName,
-  singleClassName = "max-h-[70vh] w-full object-contain",
-  roundedClassName = "rounded-[14px]",
-  index,
-  onIndexChange,
-  onOpen,
-  openLabel = "Ampliar foto",
-  openTitle = "Ampliarla no cambia el precio publicado ni crea un pedido.",
-  photoTitle = "Verla no cambia el precio publicado ni crea un pedido.",
-  moveTitle = "Pasarla no cambia el precio publicado ni crea un pedido.",
-  brokenNote = "El precio publicado no cambia.",
-  corner,
-  priority = false,
-  compact = false,
-  dense = false,
-}: PhotoCarouselProps) {
+export function PhotoCarousel(raw: PhotoCarouselProps) {
+  const props = {
+    ...raw,
+    singleClassName: raw.singleClassName ?? D.singleClassName,
+    roundedClassName: raw.roundedClassName ?? D.roundedClassName,
+    openLabel: raw.openLabel ?? D.openLabel,
+    openTitle: raw.openTitle ?? D.openTitle,
+    photoTitle: raw.photoTitle ?? D.photoTitle,
+    moveTitle: raw.moveTitle ?? D.moveTitle,
+    brokenNote: raw.brokenNote ?? D.brokenNote,
+    priority: raw.priority ?? false,
+    compact: raw.compact ?? false,
+    dense: raw.dense ?? false,
+  };
   const [failed, setFailed] = useState<Record<string, true>>({});
-  const count = slides.length;
+  const count = props.slides.length;
   if (count === 0) return null;
 
-  const { current, multiple, go, select, onPointerDown, onPointerUp, consumeSwipeOnOpen } = usePhotoCarouselNav({
+  const nav = usePhotoCarouselNav({
     count,
-    index,
-    onIndexChange,
+    index: props.index,
+    onIndexChange: props.onIndexChange,
   });
-  const slide = slides[current]!;
-  const broken = Boolean(failed[slide.key]);
-
-  const photo = broken ? (
-    <PhotoCarouselBroken multiple={multiple} brokenNote={brokenNote} />
-  ) : (
-    <PhotoCarouselImage
-      slide={slide}
-      multiple={multiple}
-      singleClassName={singleClassName}
-      priority={priority}
-      current={current}
-      photoTitle={photoTitle}
-      onOpen={onOpen}
-      onError={() => setFailed((prev) => (prev[slide.key] ? prev : { ...prev, [slide.key]: true }))}
-    />
-  );
 
   return (
-    <PhotoCarouselFrame
-      label={label}
-      frameClassName={frameClassName}
-      roundedClassName={roundedClassName}
-      multiple={multiple}
-      moveTitle={moveTitle}
-      openTitle={openTitle}
-      photoTitle={photoTitle}
-      onOpen={onOpen}
-      openLabel={openLabel}
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
-      onGo={go}
-      onSelect={select}
-      consumeSwipeOnOpen={consumeSwipeOnOpen}
-      photo={photo}
-      corner={corner}
-      slides={slides}
-      current={current}
+    <PhotoCarouselView
+      props={props}
+      nav={nav}
       count={count}
-      dense={dense}
-      compact={compact}
+      failed={failed}
+      onError={(key) => setFailed((prev) => (prev[key] ? prev : { ...prev, [key]: true }))}
     />
   );
 }

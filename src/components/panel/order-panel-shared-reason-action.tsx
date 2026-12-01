@@ -4,6 +4,7 @@ import { useState } from "react";
 import { type StoreOrder } from "@/lib/store-order";
 import { MotivoMessagePreview } from "@/components/panel/order-panel-shared-motivo-preview";
 import { buttonTone } from "@/components/panel/order-panel-shared-primitives";
+import { ReasonActionTools } from "@/components/panel/order-panel-shared-reason-action-tools";
 
 function reasonActionStatus(intent: string): StoreOrder["status"] | null {
   if (intent === "cancelar") return "cancelado";
@@ -62,19 +63,7 @@ export function ReasonAction({
           {error}
         </p>
       ) : null}
-      <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        <button
-          type="submit"
-          title="No cambia el total guardado ni cobra en esta pantalla."
-          disabled={pending || !canApply}
-          className={`inline-flex h-9 items-center justify-center rounded-[10px] px-3 text-sm font-semibold ${
-            pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"
-          } ${buttonTone[item.tone]}`}
-        >
-          {item.label}
-        </button>
-      </nav>
+      <ReasonActionTools label={item.label} tone={item.tone} pending={pending} canApply={canApply} />
     </form>
   );
 }

@@ -1,6 +1,3 @@
-import { revalidatePath } from "next/cache";
-import { recordAgentRun } from "@/server/agent-runs";
-import { getPilotTenantId } from "@/server/tenant";
 import type { ResolveApprovalState } from "@/server/approval-actions-types";
 import { clipDraftField } from "@/server/approval-actions-resolve-draft-shared";
 import {
@@ -8,6 +5,8 @@ import {
   loadPendingContentDraft,
 } from "@/server/approval-actions-resolve-draft-persist";
 import { applyResolvedDraftToCatalog } from "@/server/approval-actions-resolve-draft-catalog";
+import { recordResolvedDraftRun } from "@/server/approval-actions-resolve-draft-run-record";
+import { getPilotTenantId } from "@/server/tenant";
 
 export async function resolveDraftCore(
   id: string,
@@ -33,18 +32,15 @@ export async function resolveDraftCore(
     return { error: "El borrador necesita título o cuerpo para escribirse en el catálogo.", message: null };
   }
 
-  const reviewStatus = decision === "approve" ? "approved" : "rejected";
-  const reviewedBy = actorName.slice(0, 120);
-  const reviewedAt = new Date().toISOString();
   const finalized = await finalizeContentDraftReview({
     tenantId,
     id,
-    reviewStatus,
+    reviewStatus: decision === "approve" ? "approved" : "rejected",
     title,
     body,
     cta,
-    reviewedBy,
-    reviewedAt,
+    reviewedBy: actorName.slice(0, 120),
+    reviewedAt: new Date().toISOString(),
   });
   if (finalized.error || !finalized.draft) {
     return { error: finalized.error ?? "Ese borrador ya no está pendiente.", message: null };
@@ -58,25 +54,13 @@ export async function resolveDraftCore(
     applyNote = applied.applyNote;
   }
 
-  const editNote = edited ? " · texto editado en bandeja" : "";
-  await recordAgentRun({
-    agentId: "AG-03",
-    status: decision === "approve" ? "succeeded" : "cancelled",
-    summary:
-      decision === "approve"
-        ? `Borrador aprobado · ${data.product_sku} · ${data.channel} · ${applyNote}${editNote}`
-        : `Borrador rechazado · ${data.product_sku} · ${data.channel}${editNote}`,
-    createdBy: userId,
+  return recordResolvedDraftRun({
+    decision,
+    userId,
     actorName,
+    productSku: data.product_sku,
+    channel: data.channel,
+    applyNote,
+    edited,
   });
-
-  revalidatePath("/panel/agentes");
-  revalidatePath("/panel");
-  return {
-    error: null,
-    message:
-      decision === "approve"
-        ? `Borrador ${data.channel} de ${data.product_sku} aprobado. ${applyNote}${edited ? " Se usó el texto editado." : ""}`
-        : `Borrador ${data.channel} de ${data.product_sku} rechazado.`,
-  };
 }

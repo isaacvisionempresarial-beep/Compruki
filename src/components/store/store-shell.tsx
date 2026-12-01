@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useCart } from "@/components/store/cart-state";
 import { StoreShellHeader } from "@/components/store/store-shell-header";
 import { StoreShellNav } from "@/components/store/store-shell-nav";
+import { storeShellRouteFlags } from "@/components/store/store-shell-route";
 import { cx } from "@/lib/cx";
 import type { StoreIdentity } from "@/lib/store-identity";
 import { whatsAppHref } from "@/lib/store-order";
@@ -28,15 +29,7 @@ export function StoreShell({
   const { count, ready } = useCart();
   const [showBenefits, setShowBenefits] = useState(false);
   useRouteFocus();
-  const home = pathname === "/tienda";
-  const order =
-    pathname.startsWith("/tienda/pedido") ||
-    pathname.startsWith("/tienda/consultar") ||
-    pathname.startsWith("/tienda/condiciones");
-  const cart = pathname.startsWith("/tienda/carrito") || pathname.startsWith("/tienda/pagar");
-  const productPage = pathname.startsWith("/tienda/producto");
-  /** Inicio, carrito y pago: mismo eje que las tarjetas. */
-  const shellWidth = home || cart ? "max-w-5xl" : "max-w-7xl";
+  const { home, order, cart, productPage, shellWidth } = storeShellRouteFlags(pathname);
 
   useEffect(() => {
     const root = document.documentElement;

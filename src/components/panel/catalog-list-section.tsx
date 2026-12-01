@@ -1,10 +1,9 @@
 "use client";
 
-import type { CatalogProduct } from "@/lib/catalog";
 import { CatalogDriftSheet } from "@/components/panel/catalog-drift-sheet";
 import { CatalogListFilterBar } from "@/components/panel/catalog-list-filter-bar";
 import { CatalogListSectionBody } from "@/components/panel/catalog-list-section-body";
-import type { CatalogFilterId } from "@/components/panel/catalog-screen-shared";
+import type { CatalogListSectionProps } from "@/components/panel/catalog-list-section-props";
 
 export function CatalogListSection({
   products,
@@ -19,33 +18,7 @@ export function CatalogListSection({
   driftText,
   skusInOrders,
   holds,
-}: {
-  products: CatalogProduct[];
-  searched: CatalogProduct[];
-  visible: CatalogProduct[];
-  filter: CatalogFilterId;
-  setFilter: (next: CatalogFilterId) => void;
-  rowDrift: Map<
-    string,
-    {
-      note: string;
-      plan: string;
-      preview: string;
-      outside: string;
-      numbers: string[];
-      pending: string[];
-      cancel: string[];
-      incidence: string[];
-      returned: string[];
-    }
-  >;
-  openQuestionCounts: Record<string, number>;
-  query: string;
-  canManageCommerce: boolean;
-  driftText: string;
-  skusInOrders: Set<string>;
-  holds: Map<string, { orders: number; kind: "talla" | "tamano" }>;
-}) {
+}: CatalogListSectionProps) {
   return (
     <>
       <CatalogListFilterBar

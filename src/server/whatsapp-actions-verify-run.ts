@@ -4,45 +4,26 @@ import {
   upsertWhatsAppConnection,
 } from "@/server/whatsapp/connection";
 import type { MetaWaEnv } from "@/server/whatsapp/env";
-import {
-  ensureWhatsAppInbound,
-  listWhatsAppTemplates,
-  MetaApiError,
-  verifyMetaPhone,
-} from "@/server/whatsapp/meta-client";
-import { siteUrl } from "@/lib/site-url";
+import { listWhatsAppTemplates, verifyMetaPhone } from "@/server/whatsapp/meta-client";
 import type { WhatsAppActionState } from "@/server/whatsapp-actions-types";
+import { ensureVerifiedWhatsAppInbound } from "@/server/whatsapp-actions-verify-run-inbound";
+
+export { failWhatsAppVerifyGraph } from "@/server/whatsapp-actions-verify-run-fail";
 
 export async function runWhatsAppVerifyGraph(
   tenantId: string,
   env: MetaWaEnv,
 ): Promise<WhatsAppActionState> {
   const verified = await verifyMetaPhone(env);
-  const phonePatch = {
-    status: "verificada" as const,
+  const { inboundNote, inboundWarn } = await ensureVerifiedWhatsAppInbound(env);
+  await upsertWhatsAppConnection(tenantId, {
+    status: "verificada",
     phoneNumberId: verified.phoneNumberId,
     businessAccountId: env.businessAccountId,
     displayPhoneNumber: verified.displayPhoneNumber,
     verifiedName: verified.verifiedName,
     qualityRating: verified.qualityRating,
     touchChecked: true,
-  };
-  let inboundNote = "";
-  let inboundWarn = "";
-  try {
-    inboundNote = await ensureWhatsAppInbound(env, siteUrl("/api/whatsapp/webhook"));
-  } catch (error) {
-    inboundWarn =
-      error instanceof MetaApiError
-        ? error.message
-        : error instanceof Error
-          ? error.message
-          : "Webhook no confirmado por API.";
-    inboundNote =
-      "Webhook no confirmado por API; deja «Suscribir webhooks» ON en Meta y prueba un mensaje entrante.";
-  }
-  await upsertWhatsAppConnection(tenantId, {
-    ...phonePatch,
     lastError: inboundWarn,
     detail: `Número verificado con Graph API. ${inboundNote}`,
   });
@@ -65,18 +46,4 @@ export async function runWhatsAppVerifyGraph(
     templates,
     recent,
   };
-}
-
-export async function failWhatsAppVerifyGraph(
-  tenantId: string,
-  message: string,
-): Promise<WhatsAppActionState> {
-  await upsertWhatsAppConnection(tenantId, {
-    status: "error",
-    touchChecked: true,
-    lastError: message,
-    detail: "Falló la verificación con Graph API.",
-  }).catch(() => undefined);
-  const connection = await readWhatsAppConnection(tenantId);
-  return { error: message, ok: null, connection, templates: [], recent: [] };
 }

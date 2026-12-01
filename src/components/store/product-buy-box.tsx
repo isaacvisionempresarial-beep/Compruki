@@ -1,9 +1,9 @@
 "use client";
 
-import type { PublicProduct } from "@/server/catalog-store";
 import { ProductBuyBoxForm } from "@/components/store/product-buy-box-form";
 import { ProductBuyBoxIntro } from "@/components/store/product-buy-box-intro";
 import { ProductBuyBoxTrust } from "@/components/store/product-buy-box-trust";
+import type { ProductBuyBoxProps } from "@/components/store/product-buy-box-props";
 
 export function ProductBuyBox({
   product,
@@ -24,26 +24,7 @@ export function ProductBuyBox({
   already,
   onAddToCart,
   onGoCheckout,
-}: {
-  product: PublicProduct;
-  buyFormId: string;
-  descriptionParagraphs: string[];
-  descriptionIsLong: boolean;
-  quantity: number;
-  onQuantityChange: (value: number) => void;
-  variant: string;
-  onVariantChange: (value: string) => void;
-  variantError: boolean;
-  added: boolean;
-  needsSizeChoice: boolean;
-  canBuy: boolean;
-  sizeLabelCap: string;
-  nextQuantity: number;
-  capped: boolean;
-  already: number;
-  onAddToCart: () => void;
-  onGoCheckout: () => void;
-}) {
+}: ProductBuyBoxProps) {
   return (
     <section
       className="store-hero store-rise elevate-1 rounded-[18px] border border-line px-4 py-4 sm:px-5"

@@ -4,38 +4,10 @@ import {
   getExplorerShortlistPreview,
   parseOpenAIExplorerPlan,
   rememberExplorerShortlist,
-  type ExplorerProduct,
   type ExplorerShortlist,
 } from "@/server/agent-explorer";
 
-const products: ExplorerProduct[] = [
-  {
-    sku: "LAM-MES-01",
-    title: "Lámpara",
-    category: "Hogar",
-    price: 80_000,
-    margin: 38_000,
-    published: true,
-    available: true,
-    variants: [],
-    sizeKind: null,
-    externalRef: "",
-    source: "catalogo_local",
-  },
-  {
-    sku: "FAJ-MOL-02",
-    title: "Faja",
-    category: "Ropa",
-    price: 60_000,
-    margin: 20_000,
-    published: true,
-    available: true,
-    variants: ["M"],
-    sizeKind: "letra",
-    externalRef: "",
-    source: "catalogo_local",
-  },
-];
+import { products } from "@/server/agent-explorer-test-products";
 
 describe("parseOpenAIExplorerPlan", () => {
   it("ordena SKUs válidos y limpia bullets", () => {

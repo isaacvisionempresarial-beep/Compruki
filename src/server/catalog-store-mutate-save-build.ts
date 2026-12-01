@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import {
   bogotaNow,
   changeSummary,
@@ -7,7 +6,10 @@ import {
   type ProductDraft,
   type ProductImageType,
 } from "@/lib/catalog";
-const cashNote = "No es dinero cobrado. Los pedidos ya anotados siguen con sus cifras.";
+import {
+  appendProductHistory,
+  buildHistoryNote,
+} from "@/server/catalog-store-mutate-save-build-history";
 
 export function buildSavedProduct(
   draft: ProductDraft,
@@ -23,20 +25,13 @@ export function buildSavedProduct(
   historyLead: string,
 ): CatalogProduct {
   const now = bogotaNow();
-
-  const parts = [historyLead.trim(), changeSummary(current ?? null, draft), ...applied.notes];
-  const moneySame =
-    !!current &&
-    current.price === draft.price &&
-    current.cost === draft.cost &&
-    current.shipping === draft.shipping &&
-    current.commissions === draft.commissions &&
-    current.published === draft.published;
-  if (moneySame && parts.some((part) => part.trim())) {
-    parts.push("El precio y la publicación no cambiaron.");
-  }
-  const note = parts.filter(Boolean).join(" ");
-  const summary = note ? `${note} ${cashNote}` : `Alta del producto. ${cashNote}`;
+  const note = buildHistoryNote(
+    current,
+    draft,
+    historyLead,
+    changeSummary(current ?? null, draft),
+    applied.notes,
+  );
   const next: CatalogProduct = {
     id: productId,
     title: draft.title.trim(),
@@ -61,23 +56,5 @@ export function buildSavedProduct(
     history: current?.history ?? [],
   };
 
-  if (!current || note) {
-    next.history = [
-      ...next.history,
-      {
-        id: `his_${randomUUID().slice(0, 8)}`,
-        changedAt: now,
-        actorName,
-        price: next.price,
-        cost: next.cost,
-        shipping: next.shipping,
-        commissions: next.commissions,
-        published: next.published,
-        available: next.available,
-        summary,
-      },
-    ];
-  }
-
-  return next;
+  return appendProductHistory(next, current, note, actorName);
 }

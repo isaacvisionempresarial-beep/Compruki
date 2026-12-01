@@ -6,37 +6,16 @@ import {
   recordedReturnFreight,
 } from "@/lib/order-costs";
 import type { CloseOrder } from "@/lib/order-close-types";
+import {
+  marginGroups,
+  marginOf,
+  orderNumbers,
+  sumTotals,
+} from "@/lib/order-close-summarize-helpers";
+
+export { orderNumbers } from "@/lib/order-close-summarize-helpers";
 
 const CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
-
-export function orderNumbers(orders: CloseOrder[]) {
-  return orders.map((order) => order.number).sort((left, right) => right.localeCompare(left, "es"));
-}
-
-function sumTotals(orders: CloseOrder[]) {
-  return orders.reduce((sum, order) => sum + order.total, 0);
-}
-
-function marginGroups(orders: CloseOrder[], marginFor: (order: CloseOrder) => number | null) {
-  const counted: CloseOrder[] = [];
-  const missing: CloseOrder[] = [];
-  for (const order of orders) {
-    if (marginFor(order) === null) missing.push(order);
-    else counted.push(order);
-  }
-  return { counted: orderNumbers(counted), missing: orderNumbers(missing) };
-}
-
-function marginOf(orders: CloseOrder[], marginFor: (order: CloseOrder) => number | null) {
-  let amount = 0;
-  let missing = 0;
-  for (const order of orders) {
-    const margin = marginFor(order);
-    if (margin === null) missing += 1;
-    else amount += margin;
-  }
-  return { amount, missing };
-}
 
 export function summarizeStoreOrders(orders: CloseOrder[]) {
   const active = orders.filter((order) => order.status !== "cancelado" && order.status !== "devuelto");

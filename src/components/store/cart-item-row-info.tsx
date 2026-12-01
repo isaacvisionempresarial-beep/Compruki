@@ -3,9 +3,11 @@
 import Link from "next/link";
 import type { PublicProduct } from "@/server/catalog-store";
 import type { CartLine } from "@/components/store/cart-state";
-import { sizeChoiceLabel, variantFits, type SizeKind } from "@/lib/catalog";
+import { sizeChoiceLabel, type SizeKind } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 import { CartItemRowVariant } from "@/components/store/cart-item-row-variant";
+
+export { cartItemPayable } from "@/components/store/cart-item-row-payable";
 
 export function CartItemRowInfo({
   line,
@@ -71,11 +73,4 @@ export function CartItemRowInfo({
       ) : null}
     </>
   );
-}
-
-export function cartItemPayable(product: PublicProduct | null, line: CartLine) {
-  const payableLine = Boolean(product?.available && variantFits(product.variants, line.variant));
-  const unit = payableLine && product ? product.price : null;
-  const lineTotal = unit === null ? null : unit * line.quantity;
-  return { payableLine, unit, lineTotal };
 }
