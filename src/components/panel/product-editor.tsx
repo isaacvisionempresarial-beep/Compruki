@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { type CatalogProduct } from "@/lib/catalog";
-import { type StoredSkuLine } from "@/lib/store-order";
 import { ProductEditorHeader } from "@/components/panel/product-editor-header";
 import { ProductEditorHistory } from "@/components/panel/product-editor-history";
 import { ProductEditorMediaSection } from "@/components/panel/product-editor-media";
 import { ProductEditorPricingFields } from "@/components/panel/product-editor-pricing-fields";
 import { ProductEditorProductFields } from "@/components/panel/product-editor-product-fields";
+import type { ProductEditorProps } from "@/components/panel/product-editor-props";
+import { ProductEditorSubmit } from "@/components/panel/product-editor-submit";
 import { useProductEditorForm } from "@/components/panel/use-product-editor-form";
 import { useProductEditorMedia } from "@/components/panel/use-product-editor-media";
 
@@ -21,15 +21,7 @@ export function ProductEditor({
   storedLines = [],
   costPreview = "",
   canManageCommerce = false,
-}: {
-  product: CatalogProduct | null;
-  formAction: (formData: FormData) => void;
-  pending: boolean;
-  error: string | null;
-  storedLines?: StoredSkuLine[];
-  costPreview?: string;
-  canManageCommerce?: boolean;
-}) {
+}: ProductEditorProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     panelRef.current?.scrollIntoView({ block: "start" });
@@ -92,22 +84,7 @@ export function ProductEditor({
 
         {product ? <ProductEditorHistory product={product} /> : null}
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="submit"
-            disabled={pending || !form.canSave}
-            className={`inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft sm:min-w-48 ${
-              pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed disabled:opacity-55"
-            }`}
-          >
-            {pending ? "Guardando…" : "Guardar producto"}
-          </button>
-          {!form.canSave && !pending ? (
-            <span className="text-[11px] text-muted">
-              {!form.fieldsReady ? "Completa nombre, SKU y cifras." : "Sin cambios."}
-            </span>
-          ) : null}
-        </div>
+        <ProductEditorSubmit pending={pending} canSave={form.canSave} fieldsReady={form.fieldsReady} />
       </form>
     </div>
   );

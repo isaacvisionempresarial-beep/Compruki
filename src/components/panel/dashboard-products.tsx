@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { CloseSheet } from "@/components/panel/close-sheet";
+import { DashboardProductsTable } from "@/components/panel/dashboard-products-table";
 import { type Period } from "@/lib/demo-data";
-import { cx } from "@/lib/cx";
 import { closePhrase, type CloseBasis, type CostGuide, type PriceGuide, type ProductResult, type SizeGuide, type StoreOrder } from "@/lib/store-order";
-import { homeProductGrid } from "@/components/panel/dashboard-product-helpers";
 export { productSearchHaystack } from "@/components/panel/dashboard-product-helpers";
-import { DashboardProductRow } from "@/components/panel/dashboard-product-row";
 
 export function DashboardProductSection({
   productResults,
@@ -64,32 +62,14 @@ export function DashboardProductSection({
           </p>
         </div>
       ) : (
-        <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
-          <div
-            className={cx(
-              "hidden items-end gap-4 border-b border-line bg-canvas px-3 py-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase md:grid",
-              homeProductGrid,
-            )}
-          >
-            <span>Producto</span>
-            <span className="text-right">Margen estimado</span>
-            <span className="text-right">Utilidad realizada</span>
-            <span className="text-right">Devuelto</span>
-          </div>
-          <ul className="divide-y divide-line">
-            {productResults.map((row) => (
-              <DashboardProductRow
-                key={row.sku}
-                row={row}
-                storeInPeriod={storeInPeriod}
-                storeOrders={storeOrders}
-                priceGuides={priceGuides}
-                costGuides={costGuides}
-                canManageOrderMoney={canManageOrderMoney}
-              />
-            ))}
-          </ul>
-        </div>
+        <DashboardProductsTable
+          productResults={productResults}
+          storeInPeriod={storeInPeriod}
+          storeOrders={storeOrders}
+          priceGuides={priceGuides}
+          costGuides={costGuides}
+          canManageOrderMoney={canManageOrderMoney}
+        />
       )}
       <CloseSheet
         orders={storeInPeriod}

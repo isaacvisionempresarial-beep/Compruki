@@ -1,8 +1,8 @@
 "use client";
 
-import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
+import type { KeyboardEvent } from "react";
 import { PhotoCarouselControls } from "@/components/photo-carousel-controls";
-import type { PhotoSlide } from "@/components/photo-carousel-types";
+import type { PhotoCarouselFrameProps } from "@/components/photo-carousel-frame-types";
 
 export function PhotoCarouselFrame({
   label,
@@ -26,29 +26,7 @@ export function PhotoCarouselFrame({
   count,
   dense,
   compact,
-}: {
-  label: string;
-  frameClassName: string;
-  roundedClassName: string;
-  multiple: boolean;
-  moveTitle: string;
-  openTitle: string;
-  photoTitle: string;
-  onOpen?: () => void;
-  openLabel: string;
-  onPointerDown: (event: PointerEvent<HTMLDivElement>) => void;
-  onPointerUp: (event: PointerEvent<HTMLDivElement>) => void;
-  onGo: (delta: number) => void;
-  onSelect: (index: number) => void;
-  consumeSwipeOnOpen: () => boolean;
-  photo: ReactNode;
-  corner?: ReactNode;
-  slides: PhotoSlide[];
-  current: number;
-  count: number;
-  dense: boolean;
-  compact: boolean;
-}) {
+}: PhotoCarouselFrameProps) {
   return (
     <div
       className={`relative overflow-hidden bg-subtle ${roundedClassName} ${multiple ? `${frameClassName} touch-pan-y` : ""}`}

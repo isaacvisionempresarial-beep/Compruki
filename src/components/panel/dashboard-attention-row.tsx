@@ -3,21 +3,9 @@
 import Link from "next/link";
 import { CollectedPill, StatusPill } from "@/components/panel/status-pill";
 import { formatCop, formatDay } from "@/lib/format";
-import {
-  accountHoldNote,
-  attentionCostAside,
-  costDrift,
-  costDriftNote,
-  lineName,
-  orderCostCopyNote,
-  orderFocusHref,
-  orderPriceStayNote,
-  samePhoneMatches,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { orderFocusHref, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 import type { DashboardAttentionWaitingRow } from "@/components/panel/dashboard-attention-shared";
+import { dashboardAttentionRowMeta } from "@/components/panel/dashboard-attention-row-derived";
 
 export function DashboardAttentionRow({
   row,
@@ -32,24 +20,13 @@ export function DashboardAttentionRow({
   costGuides: CostGuide[];
   canManageOrderMoney: boolean;
 }) {
-  const order = row.order;
-  const phoneCount = samePhoneMatches(order, storeOrders).length;
-  const place = [order.city, order.department].filter(Boolean).join(" · ");
-  const products = order.lines.map((line) => `${line.quantity} × ${lineName(line)}`).join(", ");
-  const driftNote = orderPriceStayNote(order, priceGuides);
-  const costNote = costDriftNote(costDrift(order, costGuides));
-  const copyNote = orderCostCopyNote(order, costGuides);
-  const costAside = attentionCostAside(row.note, order, costGuides, canManageOrderMoney);
-  const hold = driftNote || costNote ? accountHoldNote(order.status) : "";
-  const meta = [
-    place,
-    products,
-    order.campaignEntry ? "Campaña" : "",
-    phoneCount === 1 ? "mismo celular en otro" : phoneCount > 1 ? `mismo celular en ${phoneCount} más` : "",
-    row.also.length > 0 ? `También: ${row.also.join(", ")}` : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const { order, meta, driftNote, costNote, copyNote, costAside, hold } = dashboardAttentionRowMeta(
+    row,
+    storeOrders,
+    priceGuides,
+    costGuides,
+    canManageOrderMoney,
+  );
 
   return (
     <li>

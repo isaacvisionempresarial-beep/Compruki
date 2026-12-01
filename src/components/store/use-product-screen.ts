@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import type { PublicProduct } from "@/server/catalog-store";
 import { useCart } from "@/components/store/cart-state";
 import { rememberCampaignSku } from "@/lib/campaign";
-import { type PhotoSlide } from "@/components/photo-carousel";
-import { highlightPieces } from "@/components/store/product-screen-shared";
+import { productScreenDerived } from "@/components/store/use-product-screen-derived";
+import { useProductScreenActions } from "@/components/store/use-product-screen-actions";
 
 export function useProductScreen(product: PublicProduct, fromCampaign: boolean) {
   const [quantity, setQuantity] = useState(1);
@@ -16,11 +15,6 @@ export function useProductScreen(product: PublicProduct, fromCampaign: boolean) 
   const [added, setAdded] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [photo, setPhoto] = useState(0);
-  const slides: PhotoSlide[] = product.images.map((image, index) => ({
-    key: image.id,
-    src: `/tienda/imagen/${product.sku}?m=${image.id}`,
-    alt: index === 0 ? product.title : "",
-  }));
   const cart = useCart();
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -29,57 +23,30 @@ export function useProductScreen(product: PublicProduct, fromCampaign: boolean) 
     if (fromCampaign) rememberCampaignSku(product.sku);
   }, [fromCampaign, product.sku]);
 
-  const descriptionParagraphs = product.description
-    .split(/\r?\n\s*\r?\n/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-  const descriptionIsLong = descriptionParagraphs.length > 1 || product.description.trim().length > 220;
-  const pieces = highlightPieces(product.highlights);
+  const already = cart.ready
+    ? (cart.lines.find((line) => line.sku === product.sku && line.variant === variant)?.quantity ?? 0)
+    : 0;
+  const derived = productScreenDerived(product, variant, already, quantity);
+
   useEffect(() => {
     const root = document.documentElement;
-    if (pieces.length > 0) root.dataset.fichaBeneficios = "1";
+    if (derived.pieces.length > 0) root.dataset.fichaBeneficios = "1";
     else delete root.dataset.fichaBeneficios;
     return () => {
       delete root.dataset.fichaBeneficios;
     };
-  }, [pieces.length]);
-  const sizeLabelCap = product.sizeKind === "tamano" ? "Tamaño" : "Talla";
-  const needsSizeChoice = product.variants.length > 0 && Boolean(product.sizeKind) && !product.variants.includes(variant);
-  const canBuy = !needsSizeChoice;
-  const already = cart.ready
-    ? (cart.lines.find((line) => line.sku === product.sku && line.variant === variant)?.quantity ?? 0)
-    : 0;
-  const nextQuantity = Math.min(5, already + quantity);
-  const capped = already + quantity > 5;
+  }, [derived.pieces.length]);
 
-  function addToCart() {
-    if (needsSizeChoice) {
-      setVariantError(true);
-      return;
-    }
-    flushSync(() => {
-      cart.add(product.sku, quantity, variant, product.sizeKind ?? undefined);
-      setAdded(true);
-    });
-    router.push("/tienda/carrito");
-  }
-
-  function goCheckout() {
-    if (needsSizeChoice) {
-      setVariantError(true);
-      return;
-    }
-    flushSync(() => {
-      cart.add(product.sku, quantity, variant, product.sizeKind ?? undefined);
-      setAdded(true);
-    });
-    router.push("/tienda/pagar");
-  }
-
-  function selectVariant(name: string) {
-    setVariant(name);
-    setVariantError(false);
-  }
+  const actions = useProductScreenActions({
+    product,
+    quantity,
+    variant,
+    needsSizeChoice: derived.needsSizeChoice,
+    cart,
+    router,
+    setVariantError,
+    setAdded,
+  });
 
   return {
     quantity,
@@ -91,19 +58,19 @@ export function useProductScreen(product: PublicProduct, fromCampaign: boolean) 
     setLightboxOpen,
     photo,
     setPhoto,
-    slides,
+    slides: derived.slides,
     dialogRef,
-    descriptionParagraphs,
-    descriptionIsLong,
-    pieces,
-    sizeLabelCap,
-    needsSizeChoice,
-    canBuy,
-    nextQuantity,
-    capped,
+    descriptionParagraphs: derived.descriptionParagraphs,
+    descriptionIsLong: derived.descriptionIsLong,
+    pieces: derived.pieces,
+    sizeLabelCap: derived.sizeLabelCap,
+    needsSizeChoice: derived.needsSizeChoice,
+    canBuy: derived.canBuy,
+    nextQuantity: derived.nextQuantity,
+    capped: derived.capped,
     already,
-    addToCart,
-    goCheckout,
-    selectVariant,
+    addToCart: actions.addToCart,
+    goCheckout: actions.goCheckout,
+    selectVariant: (name: string) => actions.selectVariant(name, setVariant),
   };
 }

@@ -1,10 +1,15 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import {
+  InboxThreadMessageBubbleAuthor,
+  InboxThreadMessageBubbleFooter,
+} from "@/components/panel/inbox-thread-message-bubble-meta";
+import type { InboxThreadMessageBubbleProps } from "@/components/panel/inbox-thread-message-bubble-types";
+import { InboxThreadMessageMedia } from "@/components/panel/inbox-thread-message-media";
 import { cx } from "@/lib/cx";
 import { outboundAuthor } from "@/lib/inbox-shared";
-import type { InboxMessage } from "@/server/whatsapp-inbox";
-import { InboxThreadMessageMedia } from "@/components/panel/inbox-thread-message-media";
+
+export type { InboxThreadMessageBubbleProps } from "@/components/panel/inbox-thread-message-bubble-types";
 
 export function InboxThreadMessageBubble({
   msg,
@@ -13,18 +18,7 @@ export function InboxThreadMessageBubble({
   copyMessageBody,
   copiedMsgId,
   deliveryMark,
-}: {
-  msg: InboxMessage;
-  brokenMediaIds: Record<string, true>;
-  setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
-  copyMessageBody: (messageId: string, body: string) => void | Promise<void>;
-  copiedMsgId: string | null;
-  deliveryMark: (
-    status: string,
-    outbound: boolean,
-    detail?: string,
-  ) => { text: string; title: string; className: string } | null;
-}) {
+}: InboxThreadMessageBubbleProps) {
   const failed = msg.direction === "outbound" && msg.deliveryStatus === "failed";
   const author = msg.direction === "outbound" ? outboundAuthor(msg.createdBy) : null;
   const mark = deliveryMark(msg.deliveryStatus, msg.direction === "outbound", msg.deliveryDetail);
@@ -46,58 +40,13 @@ export function InboxThreadMessageBubble({
       title={copied ? "Copiado" : "Clic para copiar"}
       onClick={() => void copyMessageBody(msg.id, msg.body)}
     >
-      {author ? (
-        <p
-          className={cx(
-            "mb-0.5 text-[9px] font-bold tracking-wide uppercase",
-            failed ? "text-on-dark/70" : "text-canvas/70",
-          )}
-          title={
-            author.kind === "bot"
-              ? "Respuesta automática del bot"
-              : author.kind === "human"
-                ? `Enviado por ${msg.createdBy.trim()}`
-                : "Enviado desde el panel"
-          }
-        >
-          {author.kind === "bot"
-            ? "Bot"
-            : author.kind === "human"
-              ? `Humano · ${author.label}`
-              : "Equipo"}
-        </p>
-      ) : null}
+      <InboxThreadMessageBubbleAuthor msg={msg} />
       <InboxThreadMessageMedia msg={msg} brokenMediaIds={brokenMediaIds} setBrokenMediaIds={setBrokenMediaIds} />
       <p className="whitespace-pre-wrap">{msg.body}</p>
       {failed && msg.deliveryDetail ? (
         <p className="mt-1 text-[11px] leading-4 text-[#fecaca]">{msg.deliveryDetail}</p>
       ) : null}
-      <p
-        className={cx(
-          "mt-0.5 flex items-center gap-1 text-[9px]",
-          msg.direction === "outbound"
-            ? author?.kind === "bot"
-              ? "justify-end text-canvas/60"
-              : "justify-end text-on-dark/65"
-            : "text-muted",
-        )}
-      >
-        <span>
-          {copied
-            ? "Copiado"
-            : new Date(msg.createdAt).toLocaleString("es-CO", {
-                day: "2-digit",
-                month: "2-digit",
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-        </span>
-        {!copied && mark ? (
-          <span className={cx("font-semibold tracking-tight", mark.className)} title={mark.title}>
-            {mark.text}
-          </span>
-        ) : null}
-      </p>
+      <InboxThreadMessageBubbleFooter msg={msg} copied={copied} mark={mark} />
     </button>
   );
 }

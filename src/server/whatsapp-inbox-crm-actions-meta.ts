@@ -1,23 +1,18 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { updateFollowupMeta } from "@/server/followups";
 import {
   dueAtFromInboxPreset,
   readInboxFollowupPriority,
 } from "@/server/whatsapp-inbox-crm-actions-shared";
+import { inboxFollowupDueOkMessage } from "@/server/whatsapp-inbox-crm-actions-meta-due";
+import { revalidateInboxCrm } from "@/server/whatsapp-inbox-crm-actions-meta-revalidate";
 import {
   emptyInboxAction,
   pack,
   requireWhatsAppAccess,
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
-
-function revalidateInboxCrm() {
-  revalidatePath("/panel/inbox");
-  revalidatePath("/panel/clientes");
-  revalidatePath("/panel");
-}
 
 export async function updateInboxFollowupMetaAction(
   _state: InboxActionState,
@@ -49,19 +44,7 @@ export async function updateInboxFollowupMetaAction(
     if (result.syncWarning) {
       return { ...data, error: null, ok: result.syncWarning, draft: null };
     }
-    const ok =
-      duePreset === "today"
-        ? "Vence hoy."
-        : duePreset === "tomorrow"
-          ? "Vence mañana."
-          : duePreset === "plus2"
-            ? "Vence en 2 días."
-            : duePreset === "plus7"
-              ? "Vence en 7 días."
-              : duePreset === "clear"
-                ? "Sin fecha de vencimiento."
-                : "Seguimiento actualizado.";
-    return { ...data, error: null, ok, draft: null };
+    return { ...data, error: null, ok: inboxFollowupDueOkMessage(duePreset), draft: null };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
     return {

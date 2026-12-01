@@ -1,15 +1,17 @@
 "use client";
 
+import { InboxAsideFilterTabs } from "@/components/panel/inbox-aside-filter-tabs";
+import { InboxAsideToolbarOpen } from "@/components/panel/inbox-aside-toolbar-open";
+import type { InboxAsideToolbarProps } from "@/components/panel/inbox-aside-toolbar-types";
 import { FOLLOWUP_OPEN_STAGES } from "@/lib/crm-pipeline";
 import { cx } from "@/lib/cx";
 import {
   inboxBtn as btn,
-  inboxBtnIconDark as btnIconDark,
   inboxCtrl as ctrl,
-  type InboxFilterId,
   type InboxStageFilter,
 } from "@/lib/inbox-shared";
-import { InboxAsideFilterTabs } from "@/components/panel/inbox-aside-filter-tabs";
+
+export type { InboxAsideToolbarProps } from "@/components/panel/inbox-aside-toolbar-types";
 
 export function InboxAsideToolbar({
   openAction,
@@ -25,42 +27,10 @@ export function InboxAsideToolbar({
   unreadTotal,
   readAction,
   markingRead,
-}: {
-  openAction: (payload: FormData) => void;
-  opening: boolean;
-  query: string;
-  setQuery: (value: string) => void;
-  panelQuery: string;
-  filter: InboxFilterId;
-  navigateInboxFilter: (next: InboxFilterId) => void;
-  filterCounts: Record<InboxFilterId, number>;
-  stageFilter: InboxStageFilter;
-  setStageFilter: (value: InboxStageFilter) => void;
-  unreadTotal: number;
-  readAction: (payload: FormData) => void;
-  markingRead: boolean;
-}) {
+}: InboxAsideToolbarProps) {
   return (
     <div className="shrink-0 space-y-1 border-b border-line p-1.5">
-      <form action={openAction} className="flex items-center gap-1">
-        <input
-          name="phone"
-          required
-          placeholder="Celular"
-          aria-label="Celular"
-          className={cx(ctrl, "min-w-0 flex-1")}
-        />
-        <input type="hidden" name="contactName" value="" />
-        <button
-          type="submit"
-          disabled={opening}
-          className={btnIconDark}
-          title="Abrir chat"
-          aria-label="Abrir chat"
-        >
-          {opening ? "…" : "+"}
-        </button>
-      </form>
+      <InboxAsideToolbarOpen openAction={openAction} opening={opening} />
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}

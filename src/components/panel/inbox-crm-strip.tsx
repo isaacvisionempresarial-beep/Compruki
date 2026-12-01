@@ -1,14 +1,10 @@
 "use client";
 
-import type { MutableRefObject } from "react";
-import type { FollowupStageId } from "@/lib/crm-pipeline";
-import type { PhoneFollowupChip, PhoneOrderChip } from "@/lib/crm-contacts";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
 import { InboxCrmStripActive } from "@/components/panel/inbox-crm-strip-active";
 import { InboxCrmStripEmpty } from "@/components/panel/inbox-crm-strip-empty";
+import type { InboxCrmStripProps } from "@/components/panel/inbox-crm-strip-types";
 
-type ActionFn = (payload: FormData) => void;
+export type { InboxCrmStripProps } from "@/components/panel/inbox-crm-strip-types";
 
 export function InboxCrmStrip({
   active,
@@ -16,7 +12,6 @@ export function InboxCrmStrip({
   activeFollowup,
   openFollowups,
   cycleCrmFollowup,
-  crmById,
   crmStageAction,
   movingCrmStage,
   crmTriageAdvanceIntentRef,
@@ -27,46 +22,14 @@ export function InboxCrmStrip({
   crmMetaAction,
   savingCrmMeta,
   advanceActiveCrmStage,
-  snoozeActiveCrm,
-  markActiveCrmHigh,
   assignees,
-  actorUserId,
-  assigneeName,
   shownOrders,
   extraOrders,
   phoneKey,
   following,
   createCrmHoy,
   createCrmTomorrow,
-}: {
-  active: InboxConversation | null;
-  contextReady: boolean;
-  activeFollowup: PhoneFollowupChip | null;
-  openFollowups: PhoneFollowupChip[];
-  cycleCrmFollowup: () => void;
-  crmById: Record<string, PhoneFollowupChip>;
-  crmStageAction: ActionFn;
-  movingCrmStage: boolean;
-  crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
-  crmNoteAction: ActionFn;
-  savingCrmNote: boolean;
-  resolveFollowAction: ActionFn;
-  resolvingFollow: boolean;
-  crmMetaAction: ActionFn;
-  savingCrmMeta: boolean;
-  advanceActiveCrmStage: (stage?: FollowupStageId | null) => void;
-  snoozeActiveCrm: (due: "today" | "tomorrow" | "plus2" | "plus7" | "clear") => void;
-  markActiveCrmHigh: () => void;
-  assignees: InboxAssignee[];
-  actorUserId: string;
-  assigneeName: (userId: string) => string;
-  shownOrders: PhoneOrderChip[];
-  extraOrders: number;
-  phoneKey: string;
-  following: boolean;
-  createCrmHoy: () => void;
-  createCrmTomorrow: () => void;
-}) {
+}: InboxCrmStripProps) {
   return (
     <div className="shrink-0 border-b border-line px-2 py-1.5 text-[11px] leading-4">
       {!contextReady ? (

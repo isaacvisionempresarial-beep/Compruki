@@ -7,6 +7,7 @@ import {
 } from "@/server/agent-content-types";
 import { getProductFacts } from "@/server/agent-content-facts";
 import { mapReviewStatus } from "@/server/agent-content-store-map";
+import { insertContentDraftRow } from "@/server/agent-content-store-save-insert";
 
 /** AG-03 · save_content_draft */
 export async function saveContentDraft(input: {
@@ -31,8 +32,7 @@ export async function saveContentDraft(input: {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const authorName = input.authorName?.trim().slice(0, 120) || null;
-    const row = {
+    const inserted = await insertContentDraftRow(supabase, {
       tenant_id: tenantId,
       product_sku: facts.sku,
       channel,
@@ -42,46 +42,12 @@ export async function saveContentDraft(input: {
       source,
       review_status: "pending",
       created_by: input.createdBy ?? null,
-      ...(authorName ? { author_name: authorName } : {}),
-    };
-    let storedAuthor = authorName;
-    let { data, error } = await supabase
-      .from("content_drafts")
-      .insert(row)
-      .select("id, product_sku, channel, title, body, cta, source, review_status, created_at")
-      .single();
-    if (error && authorName && error.message.includes("author_name")) {
-      storedAuthor = null;
-      const withoutAuthor = {
-        tenant_id: row.tenant_id,
-        product_sku: row.product_sku,
-        channel: row.channel,
-        title: row.title,
-        body: row.body,
-        cta: row.cta,
-        source: row.source,
-        review_status: row.review_status,
-        created_by: row.created_by,
-      };
-      ({ data, error } = await supabase
-        .from("content_drafts")
-        .insert(withoutAuthor)
-        .select("id, product_sku, channel, title, body, cta, source, review_status, created_at")
-        .single());
+      author_name: input.authorName?.trim().slice(0, 120) || undefined,
+    });
+    if (inserted.error || !inserted.data) {
+      return { error: inserted.error ?? "No se pudo guardar el borrador.", draft: null };
     }
-
-    if (error || !data) {
-      const message = error?.message ?? "No se pudo guardar el borrador.";
-      return {
-        error:
-          message.includes("schema cache") || message.includes("does not exist")
-            ? "Falta la tabla content_drafts. Ejecuta supabase/migrations/005_content_drafts.sql."
-            : message.includes("review_status")
-              ? "Falta review_status. Ejecuta supabase/migrations/007_content_draft_review.sql."
-              : `No se pudo guardar: ${message}`,
-        draft: null,
-      };
-    }
+    const data = inserted.data;
 
     return {
       error: null,
@@ -97,7 +63,7 @@ export async function saveContentDraft(input: {
         reviewStatus: mapReviewStatus(data.review_status),
         reviewedBy: null,
         reviewedAt: null,
-        authorName: storedAuthor,
+        authorName: inserted.storedAuthor,
       },
     };
   } catch (error) {

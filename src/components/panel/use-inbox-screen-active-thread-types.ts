@@ -1,18 +1,35 @@
-"use client";
-
-import type { UseInboxScreenActiveThreadUiInput } from "@/components/panel/use-inbox-screen-active-thread-ui";
 import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival";
-import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
+import { type InboxQuickReply } from "@/lib/inbox-quick-replies";
+import {
+  type InboxActionState,
+  type InboxTemplateOption,
+} from "@/server/whatsapp-inbox-actions";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
-import { type PhoneFollowupChip } from "@/lib/crm-contacts";
-import type { Dispatch, SetStateAction } from "react";
+import {
+  type InboxBundle,
+  type InboxFilterId as FilterId,
+} from "@/lib/inbox-shared";
+import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
-export type BuildInboxScreenActiveThreadUiInputArgs = {
+export type UseInboxScreenActiveThreadInput = {
   bootError: string | null;
+  templates?: InboxTemplateOption[];
+  quickReplies?: InboxQuickReply[];
+  businessPhoneLabel?: string;
+  actorUserId: string;
+  filter: FilterId;
+  conversations: InboxConversation[];
   activeId: string | null;
-  active: InboxConversation | null;
-  activeFollowup: PhoneFollowupChip | null;
   messages: InboxMessage[];
+  bundle: InboxBundle;
+  crmFocusId: string | null;
+  setCrmFocusId: Dispatch<SetStateAction<string | null>>;
+  crmQueueAdvanceRef: MutableRefObject<
+    (state: InboxActionState, mode: "resolve" | "triage") => void
+  >;
+  crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
+  setQueueNotice: Dispatch<SetStateAction<string | null>>;
+  openCrmQueue: (conversationId: string, preferFilter?: FilterId) => void;
   nowTick: number;
   phoneCopied: boolean;
   setPhoneCopied: Dispatch<SetStateAction<boolean>>;
@@ -41,17 +58,12 @@ export type BuildInboxScreenActiveThreadUiInputArgs = {
   followState: InboxActionState;
   readState: InboxActionState;
   typingAction: (formData: FormData) => void;
+  followAction: (formData: FormData) => void;
+  crmMetaAction: (formData: FormData) => void;
+  crmStageAction: (formData: FormData) => void;
   resolveFollowAction: (formData: FormData) => void;
+  following: boolean;
+  savingCrmMeta: boolean;
+  movingCrmStage: boolean;
   resolvingFollow: boolean;
-  createCrmHoy: () => void;
-  createCrmTomorrow: () => void;
-  advanceActiveCrmStage: () => void;
-  markActiveCrmHigh: () => void;
-  snoozeActiveCrm: (duePreset: "today" | "tomorrow" | "plus2" | "plus7" | "clear") => void;
 };
-
-export function buildInboxScreenActiveThreadUiInput(
-  args: BuildInboxScreenActiveThreadUiInputArgs,
-): UseInboxScreenActiveThreadUiInput {
-  return args;
-}

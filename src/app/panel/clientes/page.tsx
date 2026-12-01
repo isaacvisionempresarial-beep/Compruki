@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import {
+  clientesBoardBadges,
+  clientesBoardFilter,
+  clientesFlash,
+  type ClientesSearchParams,
+} from "@/components/panel/clientes-page-params";
 import { CustomersScreen } from "@/components/panel/customers-screen";
 import { buildCrmContacts } from "@/lib/crm-contacts";
 import { getFollowupPriorityPreview } from "@/server/agent-followup-priority";
@@ -26,29 +32,11 @@ export const dynamic = "force-dynamic";
 export default async function ClientesPage({
   searchParams,
 }: {
-  searchParams: Promise<{
-    creado?: string;
-    cerrado?: string;
-    movido?: string;
-    prioridad?: string;
-    error?: string;
-    agente?: string;
-    agenteError?: string;
-    f?: string;
-    aviso?: string;
-  }>;
+  searchParams: Promise<ClientesSearchParams>;
 }) {
   const params = await searchParams;
   const access = await requirePanelAccess();
-  const filterRaw = (params.f ?? "").trim().toLowerCase();
-  const initialBoardFilter =
-    filterRaw === "mine" ||
-    filterRaw === "overdue" ||
-    filterRaw === "today" ||
-    filterRaw === "high" ||
-    filterRaw === "all"
-      ? filterRaw
-      : "all";
+  const initialBoardFilter = clientesBoardFilter(params.f);
 
   const [orders, openTasks, openByPhone, tableReady, pipelineReady, crmProReady, policy, accounts, members, boardBadges] =
     await Promise.all([
@@ -67,17 +55,6 @@ export default async function ClientesPage({
   const contacts = buildCrmContacts(orders, openByPhone);
   const priority = params.prioridad === "1" ? getFollowupPriorityPreview() : null;
 
-  const flash =
-    params.aviso === "sync"
-      ? "Guardado en CRM; no se pudo espejar al Inbox WhatsApp."
-      : params.creado === "1"
-        ? "Seguimiento guardado. No se envió mensaje."
-        : params.cerrado === "1"
-          ? "Seguimiento cerrado."
-          : params.movido === "1"
-            ? "Pipeline actualizado."
-            : null;
-
   return (
     <CustomersScreen
       accounts={accounts}
@@ -94,21 +71,11 @@ export default async function ClientesPage({
       crmProReady={crmProReady}
       priority={priority}
       ag07Enabled={policy.ok}
-      flash={flash}
+      flash={clientesFlash(params)}
       error={params.error?.trim() || null}
       policyError={params.agente === "AG-07" ? params.agenteError?.trim() || null : null}
       canOpenInbox={hasPermission(access, "whatsapp_manage")}
-      boardBadges={
-        boardBadges
-          ? {
-              all: boardBadges.open,
-              mine: boardBadges.mine,
-              overdue: boardBadges.overdue,
-              today: boardBadges.today,
-              high: boardBadges.high,
-            }
-          : null
-      }
+      boardBadges={clientesBoardBadges(boardBadges)}
     />
   );
 }

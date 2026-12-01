@@ -1,12 +1,8 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  missingCrmProColumn,
-  missingTable,
-  normalizePriority,
-  syncInboxAssigneeByPhone,
-  type FollowupPriority,
-} from "@/server/followups-core";
+import { syncInboxAssigneeByPhone, type FollowupPriority } from "@/server/followups-core";
+import { followupMetaDbError } from "@/server/followups-mutate-meta-errors";
+import { buildFollowupMetaPatch } from "@/server/followups-mutate-meta-patch";
 
 export async function updateFollowupMeta(input: {
   id: string;
@@ -18,27 +14,9 @@ export async function updateFollowupMeta(input: {
   const id = input.id.trim();
   if (!id) return { error: "Falta el seguimiento." };
 
-  const patch: Record<string, unknown> = {};
-  if (input.assignedTo !== undefined) patch.assigned_to = input.assignedTo.trim().slice(0, 80);
-  if (input.priority !== undefined) patch.priority = normalizePriority(input.priority);
-  if (input.note !== undefined) {
-    const raw = input.note.trim().replace(/\s+/g, " ").slice(0, 400);
-    // Vacío o saludo corto → nota neutra (evita que quede "Hols"/"Hola" pegado).
-    const greetingOnly =
-      /^(hola|hols|buenas|buen[oa]s?\s+d[ií]as?|hey|hi|ok|listo|si|sí)[\s!.?]*$/i.test(raw);
-    const note =
-      !raw || raw.length < 4 || greetingOnly ? "Seguimiento WhatsApp" : raw;
-    patch.note = note;
-  }
-  if (input.dueAt !== undefined) {
-    if (!input.dueAt || !input.dueAt.trim()) {
-      patch.due_at = null;
-    } else {
-      const iso = new Date(input.dueAt).toISOString();
-      if (Number.isNaN(Date.parse(iso))) return { error: "Fecha de vencimiento inválida." };
-      patch.due_at = iso;
-    }
-  }
+  const built = buildFollowupMetaPatch(input);
+  if (built.error) return { error: built.error };
+  const patch = built.patch;
   if (Object.keys(patch).length === 0) return { error: null };
 
   try {
@@ -54,15 +32,7 @@ export async function updateFollowupMeta(input: {
         .eq("id", id)
         .eq("status", "open")
         .maybeSingle();
-      if (existing.error) {
-        return {
-          error: missingCrmProColumn(existing.error.message)
-            ? "Falta la migración 022_crm_pipeline_pro.sql (asignación / vencimiento)."
-            : missingTable(existing.error.message)
-              ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-              : existing.error.message,
-        };
-      }
+      if (existing.error) return { error: followupMetaDbError(existing.error.message) };
       if (!existing.data) return { error: "Seguimiento no encontrado o ya cerrado." };
       previousAssignee = String(existing.data.assigned_to ?? "");
       phoneForSync = String(existing.data.phone ?? "");
@@ -76,15 +46,7 @@ export async function updateFollowupMeta(input: {
       .select("phone")
       .maybeSingle();
 
-    if (error) {
-      return {
-        error: missingCrmProColumn(error.message)
-          ? "Falta la migración 022_crm_pipeline_pro.sql (asignación / vencimiento)."
-          : missingTable(error.message)
-            ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-            : error.message,
-      };
-    }
+    if (error) return { error: followupMetaDbError(error.message) };
     const phone = phoneForSync || String(data?.phone ?? "");
     let syncWarning: string | null = null;
     if (phone && input.assignedTo !== undefined) {

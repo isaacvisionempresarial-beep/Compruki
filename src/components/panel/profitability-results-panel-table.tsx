@@ -1,20 +1,11 @@
 "use client";
 
-import { type Period } from "@/lib/demo-data";
 import { cx } from "@/lib/cx";
-import {
-  closePhrase,
-  type CloseBasis,
-  type CostGuide,
-  type PriceGuide,
-  type ProductResult,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
 import { CloseSheet } from "@/components/panel/close-sheet";
 import { profitabilityResultGrid } from "@/components/panel/profitability-results-copy";
-import type { SizeKind } from "@/lib/catalog";
 import { ProfitabilityResultRow } from "@/components/panel/profitability-results-row";
+import { ProfitabilityResultsPanelEmpty } from "@/components/panel/profitability-results-panel-empty";
+import type { ProfitabilityResultsPanelTableProps } from "@/components/panel/profitability-results-panel-table-props";
 
 export function ProfitabilityResultsPanelTable({
   results,
@@ -28,38 +19,13 @@ export function ProfitabilityResultsPanelTable({
   priceGuides,
   costGuides,
   holds,
-}: {
-  results: ProductResult[];
-  visible: ProductResult[];
-  wider: Period | null;
-  storePeriod: Period;
-  basis: CloseBasis;
-  spanOrders: StoreOrder[];
-  orders: StoreOrder[];
-  guides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  holds: Map<string, { orders: number; kind: SizeKind }>;
-}) {
+}: ProfitabilityResultsPanelTableProps) {
   if (results.length === 0) {
-    return (
-      <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-        <p className="mt-0.5 text-sm text-muted">
-          En este período no hay pedidos confirmados ni devueltos.
-          {wider ? ` En ${closePhrase(wider, basis)} sí hay.` : ""}
-        </p>
-      </div>
-    );
+    return <ProfitabilityResultsPanelEmpty wider={wider} basis={basis} />;
   }
 
   if (visible.length === 0) {
-    return (
-      <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-        <p className="mt-0.5 text-sm text-muted">Ningún producto coincide con la búsqueda.</p>
-      </div>
-    );
+    return <ProfitabilityResultsPanelEmpty wider={wider} basis={basis} noMatch />;
   }
 
   return (

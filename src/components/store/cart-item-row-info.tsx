@@ -5,6 +5,7 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { CartLine } from "@/components/store/cart-state";
 import { sizeChoiceLabel, variantFits, type SizeKind } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
+import { CartItemRowVariant } from "@/components/store/cart-item-row-variant";
 
 export function CartItemRowInfo({
   line,
@@ -57,32 +58,7 @@ export function CartItemRowInfo({
         </button>
       </div>
 
-      {product?.available && product.variants.length > 0 && product.sizeKind ? (
-        <label className="block text-xs font-semibold">
-          {product.sizeKind === "tamano" ? "Tamaño" : "Talla"}
-          <select
-            value={product.variants.includes(line.variant) ? line.variant : ""}
-            title={
-              product.sizeKind === "tamano"
-                ? "Elegirlo no cambia el precio ni registra pedido."
-                : "Elegirla no cambia el precio ni registra pedido."
-            }
-            onChange={(event) =>
-              onSetVariant(line.sku, line.variant, event.target.value, product.sizeKind ?? undefined)
-            }
-            className="mt-1 h-8 w-full max-w-[13rem] rounded-[8px] border border-line bg-canvas px-2 text-sm font-semibold"
-          >
-            {product.variants.includes(line.variant) ? null : (
-              <option value="">{product.sizeKind === "tamano" ? "Elige el tamaño" : "Elige la talla"}</option>
-            )}
-            {product.variants.map((name) => (
-              <option key={name} value={name}>
-                {sizeChoiceLabel(product.sizeKind ?? undefined, name)}
-              </option>
-            ))}
-          </select>
-        </label>
-      ) : null}
+      {product ? <CartItemRowVariant line={line} product={product} onSetVariant={onSetVariant} /> : null}
 
       {!payableLine ? (
         <p className="text-sm text-coral-strong">

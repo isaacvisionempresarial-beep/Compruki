@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { formatCop } from "@/lib/format";
+import { ProfitabilityAnalystPanelReading } from "@/components/panel/profitability-analyst-panel-reading";
+import { ProfitabilityAnalystPanelSummary } from "@/components/panel/profitability-analyst-panel-summary";
 import { runAnalystAction } from "@/server/agent-panel-actions";
 import type { AnalystReading } from "@/server/agent-tools";
 
@@ -25,39 +25,7 @@ export function ProfitabilityAnalystPanel({
 }) {
   return (
     <section className="elevate-1 mt-4 rounded-[12px] border border-line bg-card px-3 py-2.5" aria-labelledby="ag04-rent">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">AG-04</p>
-          <h2 id="ag04-rent" className="text-sm font-semibold">
-            Lectura del Analista
-          </h2>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Margen de ficha + pedidos acumulados. Solo lectura; no cambia precios.{" "}
-            <Link href="/panel/agentes#analista" className="font-semibold text-accent-strong">
-              Tabla completa en Centro
-            </Link>
-            .
-          </p>
-        </div>
-        <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] sm:grid-cols-4">
-          <div>
-            <dt className="text-muted">Pedidos</dt>
-            <dd className="font-semibold tabular-nums">{ordersSummary.orderCount}</dd>
-          </div>
-          <div>
-            <dt className="text-muted">Margen est.</dt>
-            <dd className="font-semibold tabular-nums">{formatCop(ordersSummary.estimatedMargin)}</dd>
-          </div>
-          <div>
-            <dt className="text-muted">Total líneas</dt>
-            <dd className="font-semibold tabular-nums">{formatCop(ordersSummary.revenue)}</dd>
-          </div>
-          <div>
-            <dt className="text-muted">Sin costo</dt>
-            <dd className="font-semibold tabular-nums">{ordersSummary.missingCostLines}</dd>
-          </div>
-        </dl>
-      </div>
+      <ProfitabilityAnalystPanelSummary ordersSummary={ordersSummary} />
 
       <form action={runAnalystAction} className="mt-2 flex flex-wrap items-end gap-2">
         <input type="hidden" name="returnTo" value="rentabilidad" />
@@ -86,25 +54,7 @@ export function ProfitabilityAnalystPanel({
         </button>
       </form>
 
-      {agentError ? (
-        <p role="alert" className="mt-2 text-[12px] font-medium text-danger">
-          {agentError}
-        </p>
-      ) : null}
-
-      {reading ? (
-        <div className="mt-2 rounded-[8px] border border-line bg-canvas px-2.5 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-            Lectura · {reading.via === "openai" ? "modelo" : "cifras"}
-            {reading.costEstimateCop > 0 ? ` · est. ${reading.costEstimateCop} COP` : ""}
-          </p>
-          <ul className="mt-1 space-y-1 text-[12px] leading-snug text-ink">
-            {reading.bullets.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <ProfitabilityAnalystPanelReading reading={reading} agentError={agentError} />
     </section>
   );
 }

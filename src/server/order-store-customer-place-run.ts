@@ -1,22 +1,17 @@
-import { randomUUID } from "node:crypto";
-import { campaignSkusInOrder } from "@/lib/campaign";
 import { bogotaNow } from "@/lib/catalog";
 import {
   nextOrderNumber,
-  normalizePhone,
-  orderTotal,
   pendingCheckoutMatch,
   pendingPhoneIsFull,
   validateCheckout,
-  validateDocument,
   type CheckoutInput,
-  type StoreOrder,
 } from "@/lib/store-order";
 import { CHECKOUT_BURST_ERROR, CHECKOUT_CREATE_RULE, CHECKOUT_TRY_RULE } from "@/lib/public-limits";
 import { listProducts } from "@/server/catalog-store";
-import { allocateOrderId, newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
+import { allocateOrderId, readOrders, writeOrders } from "@/server/order-store-io";
 import { clientAddress, takePublicAttempt } from "@/server/public-guard";
 import { buildCheckoutLines } from "@/server/order-store-customer-place-lines";
+import { buildPlacedStoreOrder } from "@/server/order-store-customer-place-run-build";
 import { scheduleNewOrderPush } from "@/server/order-store-customer-place-notify";
 
 export async function placeOrder(
@@ -59,45 +54,14 @@ export async function placeOrder(
   const catalog = await listProducts();
   const built = buildCheckoutLines(input, catalog);
   if (built.error) return { error: built.error, order: null };
-  const lines = built.lines;
 
-  const createdAt = bogotaNow();
-  const customerName = input.customerName.trim();
-  const campaignSkus = campaignSkusInOrder(lines, input.campaignSkus ?? []);
-  const document = validateDocument(input.document).value;
-  const order: StoreOrder = {
-    id: allocateOrderId(orders.map((item) => item.id)),
+  const order = buildPlacedStoreOrder({
+    checkout: input,
+    orderId: allocateOrderId(orders.map((item) => item.id)),
     number,
-    idempotencyKey: input.idempotencyKey,
-    viewToken: randomUUID(),
-    status: "pendiente_confirmacion",
-    collected: false,
-    createdAt,
-    customerName,
-    phone: normalizePhone(input.phone),
-    ...(document ? { document } : {}),
-    city: input.city.trim(),
-    department: input.department.trim().replace(/\s+/g, " "),
-    address: input.address.trim(),
-    reference: input.reference.trim(),
-    lines,
-    total: orderTotal(lines),
-    payment: "contra_entrega",
-    customerUserId: customer.userId,
-    ...(customer.email ? { customerEmail: customer.email } : {}),
-    ...(campaignSkus.length > 0 ? { campaignEntry: true } : {}),
-    history: [
-      {
-        id: newHistoryEventId(),
-        at: createdAt,
-        actorName: customerName,
-        summary:
-          campaignSkus.length > 0
-            ? "Dejó el pedido con su cuenta, pendiente de confirmación. Entró por el enlace de campaña. No es gasto publicitario. El total guardado es el precio publicado de ese momento. Nadie cobró aquí."
-            : "Dejó el pedido con su cuenta, pendiente de confirmación. El total guardado es el precio publicado de ese momento. Nadie cobró aquí.",
-      },
-    ],
-  };
+    lines: built.lines,
+    customer: { userId: customer.userId, email: customer.email },
+  });
 
   if (!(await takePublicAttempt("checkout-create", address, CHECKOUT_CREATE_RULE))) {
     return { error: CHECKOUT_BURST_ERROR, order: null };
