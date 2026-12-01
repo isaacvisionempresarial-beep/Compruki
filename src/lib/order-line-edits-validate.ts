@@ -3,6 +3,7 @@ import { variantFits } from "@/lib/catalog";
 import type { OrderStatus } from "@/lib/demo-data";
 import { canEditLines } from "@/lib/order-edit-gates";
 import type { EditableLine, LineEdit, SizeCatalog } from "@/lib/order-line-edits-types";
+import { rejectDuplicateLineVariants } from "@/lib/order-line-edits-validate-dupes";
 
 export { validateInternalNote, validateProviderRef } from "@/lib/order-line-edits-validate-notes";
 
@@ -47,21 +48,5 @@ export function validateLineEdits(
     }
     lines.push({ ...current, quantity: draft.quantity, variant: nextVariant, sizeKind: product.sizeKind });
   }
-  const seen = new Set<string>();
-  for (const line of lines) {
-    const key = `${line.sku}\n${line.variant ?? ""}`;
-    if (seen.has(key)) {
-      return {
-        lines: null,
-        error:
-          line.sizeKind === "tamano"
-            ? "Ese tamaño ya está en el pedido. Cambia la cantidad."
-            : line.sizeKind === "talla"
-              ? "Esa talla ya está en el pedido. Cambia la cantidad."
-              : "Ese producto ya está en el pedido. Cambia la cantidad.",
-      };
-    }
-    seen.add(key);
-  }
-  return { lines, error: null as string | null };
+  return rejectDuplicateLineVariants(lines);
 }

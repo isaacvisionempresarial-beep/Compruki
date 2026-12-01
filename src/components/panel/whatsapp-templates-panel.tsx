@@ -1,18 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { WhatsAppActionState, WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
 import { card } from "@/components/panel/whatsapp-screen-shared";
 import { WhatsAppTemplatesCreateForm } from "@/components/panel/whatsapp-templates-create-form";
-import {
-  computeTemplateStats,
-  draftBodyPositions,
-  pickSaludoTemplate,
-  sortWhatsAppTemplates,
-} from "@/components/panel/whatsapp-templates-derived";
 import { WhatsAppTemplatesList } from "@/components/panel/whatsapp-templates-list";
 import { WhatsAppTemplatesPanelHeader } from "@/components/panel/whatsapp-templates-panel-header";
+import { useWhatsAppTemplatesPanelDerived } from "@/components/panel/whatsapp-templates-panel-derived";
 import { WhatsAppTemplatesSaludoBanner } from "@/components/panel/whatsapp-templates-saludo-banner";
 
 export function WhatsAppTemplatesPanel({
@@ -37,11 +32,8 @@ export function WhatsAppTemplatesPanel({
   const [draftBody, setDraftBody] = useState(
     "Hola {{1}}, te escribimos desde Compruki. ¿En qué te ayudamos?",
   );
-
-  const draftPositions = useMemo(() => draftBodyPositions(draftBody), [draftBody]);
-  const templateStats = useMemo(() => computeTemplateStats(templates), [templates]);
-  const saludoTemplate = useMemo(() => pickSaludoTemplate(templates), [templates]);
-  const sortedTemplates = useMemo(() => sortWhatsAppTemplates(templates), [templates]);
+  const { draftPositions, templateStats, saludoTemplate, sortedTemplates } =
+    useWhatsAppTemplatesPanelDerived(templates, draftBody);
 
   return (
     <section className={card} aria-labelledby="wa-plantillas">

@@ -1,3 +1,7 @@
+import type { SizeKind } from "@/lib/catalog-types-draft";
+
+export type { SizeKind, ProductDraft } from "@/lib/catalog-types-draft";
+
 export type PriceHistoryEntry = {
   id: string;
   changedAt: string;
@@ -22,8 +26,6 @@ export type CatalogAsset = {
   type: ProductImageType | "video/mp4";
 };
 
-export type SizeKind = "talla" | "tamano";
-
 export type CatalogProduct = {
   id: string;
   title: string;
@@ -46,23 +48,4 @@ export type CatalogProduct = {
   createdAt: string;
   updatedAt: string;
   history: PriceHistoryEntry[];
-};
-
-export type ProductDraft = {
-  id?: string;
-  title: string;
-  description: string;
-  highlights: string;
-  answers: string;
-  sku: string;
-  externalRef: string;
-  category: string;
-  price: number;
-  cost: number;
-  shipping: number;
-  commissions: number;
-  published: boolean;
-  available: boolean;
-  variants: string[];
-  sizeKind: SizeKind | "";
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import type { PublicProduct } from "@/server/catalog-store";
-import { StoreHomeCategoryChip } from "@/components/store/store-home-shared";
+import { StoreHomeCatalogChips } from "@/components/store/store-home-catalog-chips";
 
 export function StoreHomeCatalogToolbar({
   products,
@@ -35,32 +35,13 @@ export function StoreHomeCatalogToolbar({
           className="h-10 w-full rounded-[12px] border border-line bg-canvas px-3 text-sm transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.14)] focus:outline-none"
         />
       </label>
-      {categories.length > 0 ? (
-        <div
-          className="mt-2.5 flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          role="radiogroup"
-          aria-label="Filtrar por categoría"
-        >
-          <StoreHomeCategoryChip label="Todas" count={products.length} selected={category === "todas"} onSelect={() => setCategory("todas")} />
-          {categories.map(([key, label]) => (
-            <StoreHomeCategoryChip
-              key={key}
-              label={label}
-              count={products.filter((product) => product.category.trim().toLocaleLowerCase("es") === key).length}
-              selected={category === key}
-              onSelect={() => setCategory(key)}
-            />
-          ))}
-          {hasUncategorized ? (
-            <StoreHomeCategoryChip
-              label="Sin categoría"
-              count={products.filter((product) => !product.category.trim()).length}
-              selected={category === "sin"}
-              onSelect={() => setCategory("sin")}
-            />
-          ) : null}
-        </div>
-      ) : null}
+      <StoreHomeCatalogChips
+        products={products}
+        category={category}
+        setCategory={setCategory}
+        categories={categories}
+        hasUncategorized={hasUncategorized}
+      />
     </div>
   );
 }

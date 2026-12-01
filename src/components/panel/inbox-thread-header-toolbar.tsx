@@ -6,29 +6,27 @@ import { InboxThreadHeaderToolbarLinks } from "@/components/panel/inbox-thread-h
 import { InboxThreadHeaderToolbarPipeline } from "@/components/panel/inbox-thread-header-toolbar-pipeline";
 import type { InboxThreadHeaderToolbarProps } from "@/components/panel/inbox-thread-header-toolbar-props";
 
-export function InboxThreadHeaderToolbar(props: InboxThreadHeaderToolbarProps) {
-  const {
-    active,
-    setMobilePane,
-    renameAction,
-    renaming,
-    copyActivePhone,
-    phoneCopied,
-    assignAction,
-    assigning,
-    assigneeName,
-    activeFollowup,
-    assignees,
-    actorUserId,
-    takeOverAction,
-    takingOver,
-    filter,
-    stageAction,
-    staging,
-    crmById,
-    phoneKey,
-  } = props;
-
+export function InboxThreadHeaderToolbar({
+  active,
+  setMobilePane,
+  renameAction,
+  renaming,
+  copyActivePhone,
+  phoneCopied,
+  assignAction,
+  assigning,
+  assigneeName,
+  activeFollowup,
+  assignees,
+  actorUserId,
+  takeOverAction,
+  takingOver,
+  filter,
+  stageAction,
+  staging,
+  crmById,
+  phoneKey,
+}: InboxThreadHeaderToolbarProps) {
   return (
     <div className="flex min-w-0 flex-nowrap items-center gap-1 overflow-x-auto">
       <InboxThreadHeaderToolbarIdentity

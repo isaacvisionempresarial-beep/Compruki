@@ -3,9 +3,6 @@ import {
   dispatchQueueNote,
   missingDepartmentNote,
   missingSizeNote,
-  needsIncidenceReason,
-  needsReturnFreight,
-  needsReturnReason,
   prepareQueueNote,
   readyToConfirm,
   readyToDispatch,
@@ -14,6 +11,7 @@ import {
   type StoreOrder,
 } from "@/lib/store-order";
 import { OrderEditorStatusQueuesDropi } from "@/components/panel/order-editor-status-queues-dropi";
+import { OrderEditorStatusQueuesFlags } from "@/components/panel/order-editor-status-queues-flags";
 
 export function OrderEditorStatusQueues({
   order,
@@ -37,18 +35,7 @@ export function OrderEditorStatusQueues({
         <p className="mt-2 text-xs leading-5 text-warning">{departmentNote}</p>
       ) : null}
       {sizeNote ? <p className="mt-1 text-xs leading-5 text-warning">{sizeNote}</p> : null}
-      {needsIncidenceReason(order) ? (
-        <p className="mt-1 text-xs leading-5 text-warning">Falta el motivo de la incidencia. Sin él no se resuelve.</p>
-      ) : null}
-      {needsReturnReason(order) ? (
-        <p className="mt-1 text-xs leading-5 text-warning">Falta el motivo de la devolución.</p>
-      ) : null}
-      {needsReturnFreight(order) ? (
-        <p className="mt-1 text-xs leading-5 text-warning">
-          Falta el flete de devolución. Vacío no resta.
-          {canManageOrderMoney ? "" : " Lo anota el propietario."}
-        </p>
-      ) : null}
+      <OrderEditorStatusQueuesFlags order={order} canManageOrderMoney={canManageOrderMoney} />
       <OrderEditorStatusQueuesDropi order={order} />
       {readyToPrepare(order) ? (
         <p className="mt-1 text-xs leading-5 text-warning">{prepareQueueNote(order)}</p>

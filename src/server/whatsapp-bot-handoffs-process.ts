@@ -1,9 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import { listInboxMessages, sendInboxText } from "@/server/whatsapp-inbox";
 import { readWhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
-import { BOT_ACTOR } from "@/server/whatsapp-bot-core";
-import { patchConversationBot } from "@/server/whatsapp-bot-state";
-import { escalateToCrm } from "@/server/whatsapp-bot-handoffs-escalate";
+import { escalateTimedHandoffRow } from "@/server/whatsapp-bot-handoffs-process-one";
 
 /**
  * Escala a CRM los handoffs que ya cumplieron el tiempo, sin esperar otro mensaje del cliente.
@@ -37,29 +34,7 @@ export async function processTimedBotHandoffs(tenantId: string, limit = 20) {
   for (const row of data) {
     if (escalated >= limit) break;
     scanned += 1;
-    if (row.human_took_over_at || row.bot_mode === "human") continue;
-    const conversationId = String(row.id);
-    const phone = String(row.phone ?? "");
-    const contactName = String(row.contact_name ?? "");
-    const messages = await listInboxMessages(tenantId, conversationId, 12).catch(() => []);
-    const lastInbound = [...messages].reverse().find((m) => m.direction === "inbound");
-    const lastBody = lastInbound?.body?.trim() || "Sin mensaje reciente";
-    await escalateToCrm(tenantId, phone, contactName, lastBody);
-    await patchConversationBot(tenantId, conversationId, {
-      bot_mode: "paused",
-      bot_escalated_at: new Date().toISOString(),
-    });
-    try {
-      await sendInboxText({
-        tenantId,
-        conversationId,
-        body: "Dejé tu caso en seguimiento CRM para que un asesor te contacte pronto. Gracias por tu paciencia.",
-        actorName: BOT_ACTOR,
-      });
-    } catch {
-      /* ventana cerrada */
-    }
-    escalated += 1;
+    if (await escalateTimedHandoffRow(tenantId, row)) escalated += 1;
   }
   return { scanned, escalated };
 }

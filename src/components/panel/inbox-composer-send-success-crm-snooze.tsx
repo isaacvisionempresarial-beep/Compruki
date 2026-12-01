@@ -2,6 +2,7 @@
 
 import { inboxBtn as btn } from "@/lib/inbox-shared";
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
+import { InboxComposerSendSuccessCrmSnoozeExtra } from "@/components/panel/inbox-composer-send-success-crm-snooze-extra";
 
 export function InboxComposerSendSuccessCrmSnooze({
   activeFollowup,
@@ -34,35 +35,12 @@ export function InboxComposerSendSuccessCrmSnooze({
       >
         {savingCrmMeta ? "…" : "+2d"}
       </button>
-      <button
-        type="button"
-        className={btn}
-        title="Posponer 7 días"
-        disabled={savingCrmMeta}
-        onClick={() => snoozeActiveCrm("plus7")}
-      >
-        {savingCrmMeta ? "…" : "+7d"}
-      </button>
-      <button
-        type="button"
-        className={btn}
-        title="Marcar prioridad alta (tecla P)"
-        disabled={savingCrmMeta || activeFollowup.high}
-        onClick={markActiveCrmHigh}
-      >
-        {savingCrmMeta ? "…" : "Alta"}
-      </button>
-      {activeFollowup.dueAt ? (
-        <button
-          type="button"
-          className={btn}
-          title="Quitar fecha de vencimiento (tecla C)"
-          disabled={savingCrmMeta}
-          onClick={() => snoozeActiveCrm("clear")}
-        >
-          {savingCrmMeta ? "…" : "Sin fecha"}
-        </button>
-      ) : null}
+      <InboxComposerSendSuccessCrmSnoozeExtra
+        activeFollowup={activeFollowup}
+        snoozeActiveCrm={snoozeActiveCrm}
+        markActiveCrmHigh={markActiveCrmHigh}
+        savingCrmMeta={savingCrmMeta}
+      />
     </>
   );
 }

@@ -1,10 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  isInboxArrivalChimeMuted,
-  unlockInboxArrivalChime,
-} from "@/lib/inbox-arrival-chime";
+import { useState } from "react";
+import { useInboxArrivalEffects } from "@/components/panel/use-inbox-arrival-effects";
 import { useInboxArrivalSignal } from "@/components/panel/use-inbox-arrival-signal";
 import type {
   InboxArrivalNotice,
@@ -23,18 +20,13 @@ export function useInboxArrival({
   const [notifyOffer, setNotifyOffer] = useState(false);
   const [chimeMuted, setChimeMuted] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === "undefined" || !("Notification" in window)) return;
-    setNotifyOffer(Notification.permission === "default");
-  }, []);
-
-  useEffect(() => {
-    setChimeMuted(isInboxArrivalChimeMuted());
-  }, []);
-
-  useEffect(() => {
-    unlockInboxArrivalChime();
-  }, []);
+  useInboxArrivalEffects({
+    unreadTotal,
+    arrivalNotice,
+    setArrivalNotice,
+    setNotifyOffer,
+    setChimeMuted,
+  });
 
   useInboxArrivalSignal({
     unreadTotal,
@@ -42,20 +34,6 @@ export function useInboxArrival({
     openFromNoticeRef,
     setArrivalNotice,
   });
-
-  useEffect(() => {
-    if (!arrivalNotice) return;
-    const id = window.setTimeout(() => setArrivalNotice(null), 8_000);
-    return () => window.clearTimeout(id);
-  }, [arrivalNotice]);
-
-  useEffect(() => {
-    const base = "Inbox WhatsApp";
-    document.title = unreadTotal > 0 ? `(${unreadTotal}) ${base}` : base;
-    return () => {
-      document.title = base;
-    };
-  }, [unreadTotal]);
 
   return {
     arrivalNotice,

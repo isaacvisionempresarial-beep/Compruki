@@ -5,14 +5,7 @@ import { CloseSheetIntro } from "@/components/panel/close-sheet-intro";
 import { CloseSheetProductsSection } from "@/components/panel/close-sheet-products-section";
 import { CloseSheetTotalsSection } from "@/components/panel/close-sheet-totals-section";
 import { useCloseSheetDerived } from "@/components/panel/close-sheet-derived";
-import type {
-  CloseBasis,
-  CostGuide,
-  OrderSpan,
-  PriceGuide,
-  SizeGuide,
-  StoreOrder,
-} from "@/lib/store-order";
+import type { CloseSheetProps } from "@/components/panel/close-sheet-props";
 
 export function CloseSheet({
   orders,
@@ -23,16 +16,7 @@ export function CloseSheet({
   priceGuides = [],
   costGuides = [],
   fieldId,
-}: {
-  orders: StoreOrder[];
-  rest?: StoreOrder[];
-  period: OrderSpan;
-  basis: CloseBasis;
-  guides?: SizeGuide[];
-  priceGuides?: PriceGuide[];
-  costGuides?: CostGuide[];
-  fieldId: string;
-}) {
+}: CloseSheetProps) {
   const { text, summary, products, periodShift, drifted, costDrifted } = useCloseSheetDerived({
     orders,
     rest,

@@ -1,5 +1,6 @@
 import type { OrderReading } from "@/server/agent-order-reading";
 import { runOrderReadingAction } from "@/server/order-agent-actions";
+import { OrderReadingPanelResult } from "@/components/panel/order-reading-panel-result";
 
 export function OrderReadingPanel({
   orderNumber,
@@ -31,14 +32,12 @@ export function OrderReadingPanel({
           {policyError}
         </p>
       ) : null}
-
       <form action={runOrderReadingAction} className="mt-2">
         <input type="hidden" name="orderNumber" value={orderNumber} />
         <nav aria-label="Consulta" className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
           <button
             type="submit"
-           
             disabled={!enabled}
             className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55"
           >
@@ -46,20 +45,7 @@ export function OrderReadingPanel({
           </button>
         </nav>
       </form>
-
-      {reading ? (
-        <div className="mt-2 rounded-[10px] border border-line bg-canvas px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-            Fuente: {reading.via === "openai" ? "OpenAI" : "cifras"}
-            {reading.costEstimateCop > 0 ? ` · costo est. ${reading.costEstimateCop} COP` : ""}
-          </p>
-          <ul className="mt-1.5 space-y-1.5 text-sm text-muted">
-            {reading.bullets.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      {reading ? <OrderReadingPanelResult reading={reading} /> : null}
     </section>
   );
 }

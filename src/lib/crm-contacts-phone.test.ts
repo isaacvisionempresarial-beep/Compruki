@@ -1,19 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildCrmContacts,
-  compareOpenFollowupsByUrgency,
-  indexOpenFollowupChipsByPhone,
-  missingCrmPhonesNotInList,
   normalizeCrmPhone,
-  openFollowupChipForPhone,
-  openFollowupChipsForPhone,
   phonesMatchLast10,
   recentOrdersForPhone,
-  shouldInheritConversationAssignee,
-  shouldInheritConversationStage,
-  shouldMirrorFollowupAssigneeToConversation,
-  shouldMirrorFollowupStageToConversation,
-  type PhoneFollowupChip,
 } from "@/lib/crm-contacts";
 import { order } from "@/lib/crm-contacts-test-fixtures";
 

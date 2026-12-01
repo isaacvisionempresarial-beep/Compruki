@@ -5,6 +5,7 @@ import type { DropiEnqueueState, DropiQueuedJob } from "@/lib/dropi-provider";
 import { awaitsDropiNumber, type StoreOrder } from "@/lib/store-order";
 import { enqueueDropiSend, recordOperationalNotice } from "@/server/dropi-connection";
 import { SyncQueueJobsList, SyncQueueWaitingList } from "@/components/panel/sync-queue-jobs";
+import { SyncQueuePanelStatus } from "@/components/panel/sync-queue-panel-status";
 
 const queueInitial: DropiEnqueueState = { error: null, message: null };
 
@@ -40,10 +41,7 @@ export function SyncQueuePanel({
           ? "Dejar un pedido aquí no lo envía a Dropi. Un aviso operativo no se reintenta ni le llega al cliente. Anotar el número lo concilia. El total guardado no cambia."
           : tableDetail}
       </p>
-      {queueState.error ? <p className="mt-2 text-sm leading-5 text-warning">{queueState.error}</p> : null}
-      {queueState.message ? <p className="mt-2 text-sm leading-5 text-ink">{queueState.message}</p> : null}
-      {noticeState.error ? <p className="mt-2 text-sm leading-5 text-warning">{noticeState.error}</p> : null}
-      {noticeState.message ? <p className="mt-2 text-sm leading-5 text-ink">{noticeState.message}</p> : null}
+      <SyncQueuePanelStatus queueState={queueState} noticeState={noticeState} />
       <SyncQueueJobsList
         jobs={jobs}
         blockedJobs={blockedJobs}

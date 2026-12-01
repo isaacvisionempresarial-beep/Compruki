@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { dropiCopyHint, dropiHandoffText, type StoreOrder } from "@/lib/store-order";
+import { DropiCopyStatus } from "@/components/panel/dropi-handoff-copy-status";
 
 export function DropiCopy({ order }: { order: StoreOrder }) {
   const text = dropiHandoffText(order);
@@ -53,16 +54,7 @@ export function DropiCopy({ order }: { order: StoreOrder }) {
           {copied === "ok" ? "Datos copiados" : "Copiar datos"}
         </button>
       </nav>
-      {copied === "ok" ? (
-        <p role="status" className="text-sm text-accent-strong">
-          Listo para pegarlo en Dropi. Dropi no está conectado: desde aquí no se crea el pedido ni cambia el total guardado.
-        </p>
-      ) : null}
-      {copied === "fail" ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          No se pudo copiar. El texto queda seleccionado para copiarlo a mano. No cobra. El total guardado no cambia.
-        </p>
-      ) : null}
+      <DropiCopyStatus copied={copied} />
     </div>
   );
 }

@@ -1,14 +1,9 @@
 "use client";
 
-import type { MutableRefObject } from "react";
-import type { PhoneFollowupChip, PhoneOrderChip } from "@/lib/crm-contacts";
 import { inboxBtn as btn } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
 import { InboxCrmStripOrderLinks } from "@/components/panel/inbox-crm-strip-order-links";
 import { InboxCrmStripActiveMetaForm } from "@/components/panel/inbox-crm-strip-active-meta-form";
-
-type ActionFn = (payload: FormData) => void;
+import type { InboxCrmStripActiveMetaProps } from "@/components/panel/inbox-crm-strip-active-meta-props";
 
 export function InboxCrmStripActiveMeta({
   active,
@@ -22,19 +17,7 @@ export function InboxCrmStripActiveMeta({
   shownOrders,
   extraOrders,
   phoneKey,
-}: {
-  active: InboxConversation | null;
-  activeFollowup: PhoneFollowupChip;
-  openFollowups: PhoneFollowupChip[];
-  cycleCrmFollowup: () => void;
-  crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
-  crmMetaAction: ActionFn;
-  savingCrmMeta: boolean;
-  assignees: InboxAssignee[];
-  shownOrders: PhoneOrderChip[];
-  extraOrders: number;
-  phoneKey: string;
-}) {
+}: InboxCrmStripActiveMetaProps) {
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-muted">
       <InboxCrmStripActiveMetaForm

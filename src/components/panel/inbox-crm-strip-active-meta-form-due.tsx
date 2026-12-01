@@ -3,6 +3,7 @@
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
+import { InboxCrmStripActiveMetaFormDueDate } from "@/components/panel/inbox-crm-strip-active-meta-form-due-date";
 
 export function InboxCrmStripActiveMetaFormDue({
   activeFollowup,
@@ -49,21 +50,7 @@ export function InboxCrmStripActiveMetaFormDue({
         <option value="plus7">+7 días</option>
         <option value="clear">Sin fecha</option>
       </select>
-      <input
-        type="date"
-        name="dueAt"
-        defaultValue={activeFollowup.dueAt || ""}
-        key={`${activeFollowup.id}-due-${activeFollowup.dueAt || "none"}`}
-        aria-label="Fecha exacta"
-        title="Fecha exacta de vencimiento"
-        disabled={savingCrmMeta}
-        className={cx(
-          ctrl,
-          "w-[7.5rem]",
-          activeFollowup.overdue ? "border-danger text-danger" : "",
-        )}
-        onChange={(event) => event.currentTarget.form?.requestSubmit()}
-      />
+      <InboxCrmStripActiveMetaFormDueDate activeFollowup={activeFollowup} savingCrmMeta={savingCrmMeta} />
     </>
   );
 }

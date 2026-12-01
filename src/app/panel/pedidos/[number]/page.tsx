@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { OrderEditor } from "@/components/panel/orders-screen";
 import { resolveOrderPageAgentPreviews } from "@/app/panel/pedidos/[number]/order-page-agent-previews";
+import { buildOrderPageEditorProps } from "@/app/panel/pedidos/[number]/order-page-editor-props";
 import { loadOrderPageData } from "@/app/panel/pedidos/[number]/order-page-load";
 import { listOrders } from "@/server/order-store";
-import { hasPermission } from "@/server/panel-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -38,30 +38,5 @@ export default async function OrderPage({
   if (!order) notFound();
 
   const previews = resolveOrderPageAgentPreviews(order.number, query);
-
-  return (
-    <OrderEditor
-      order={order}
-      orders={data.orders}
-      products={data.products}
-      sizeGuides={data.sizeGuides}
-      priceGuides={data.priceGuides}
-      costGuides={data.costGuides}
-      canManageOrderMoney={hasPermission(data.access, "orders_money")}
-      orderReading={previews.reading}
-      orderReadingEnabled={data.policy06.ok}
-      orderReadingError={!previews.prepareFocused ? previews.ag06Error : null}
-      orderPrepare={previews.prepare}
-      orderPrepareEnabled={data.policy06.ok}
-      orderPrepareError={previews.prepareFocused ? previews.ag06Error : null}
-      customerDraft={previews.customerDraft}
-      customerDraftEnabled={data.policy07.ok}
-      customerDraftError={previews.agent === "AG-07" ? previews.agentError : null}
-      supportDraft={previews.supportDraft}
-      supportDraftEnabled={data.policy09.ok}
-      supportDraftError={previews.agent === "AG-09" ? previews.agentError : null}
-      followupFlash={query.seguimiento === "1"}
-      followupError={query.seguimientoError?.trim() || null}
-    />
-  );
+  return <OrderEditor {...buildOrderPageEditorProps(order, data, previews, query)} />;
 }

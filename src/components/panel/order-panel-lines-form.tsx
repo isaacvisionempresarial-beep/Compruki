@@ -7,6 +7,7 @@ import { saveOrderLinesAction } from "@/server/store-actions";
 import { LinesFormItem } from "@/components/panel/order-panel-lines-form-item";
 import { initialState } from "@/components/panel/order-panel-shared";
 import { linesFormDerived } from "@/components/panel/order-panel-lines-form-derived";
+import { linesFormHiddenPayload } from "@/components/panel/order-panel-lines-form-payload";
 import { useOrderPanelLinesFormSync } from "@/components/panel/order-panel-lines-form-sync";
 import { LinesFormFooter } from "@/components/panel/order-panel-lines-form-footer";
 
@@ -26,18 +27,7 @@ export function LinesForm({
   return (
     <form action={linesAction} className="mt-3 grid gap-3 rounded-[10px] border border-line bg-canvas px-3 py-2">
       <input type="hidden" name="orderId" value={order.id} />
-      <input
-        type="hidden"
-        name="lines"
-        value={JSON.stringify(
-          lines.map((line) => ({
-            sku: line.sku,
-            variant: line.sourceVariant,
-            nextVariant: line.variant ?? "",
-            quantity: Number(line.quantity),
-          })),
-        )}
-      />
+      <input type="hidden" name="lines" value={linesFormHiddenPayload(lines)} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Líneas</p>
       <p className="mt-0.5 text-sm font-semibold">Productos del pedido</p>
       <ul className="mt-2 grid gap-3">

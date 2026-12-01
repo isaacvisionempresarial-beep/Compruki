@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { UsersInvitePanel } from "@/components/panel/users-invite-panel";
 import { UsersMembersPanel } from "@/components/panel/users-members-panel";
 import { UsersRolesPanel } from "@/components/panel/users-roles-panel";
+import { UsersScreenHeader } from "@/components/panel/users-screen-header";
 import { mergeTeamFromActions, teamFeedback } from "@/components/panel/users-screen-shared";
 import { useUsersScreenActions } from "@/components/panel/use-users-screen-actions";
 import type { TeamMember, TeamRole } from "@/server/team";
@@ -25,15 +26,7 @@ export function UsersScreen({
 
   return (
     <div className="mx-auto max-w-[1100px] pb-8">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Sistema</p>
-      <h1 className="mt-0.5 text-[24px] leading-7 font-extrabold tracking-tight">Usuarios y roles</h1>
-      <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
-        Invita al equipo, asigna roles y parametriza qué puede hacer cada uno en el panel.
-      </p>
-
-      {feedbackError ? <p className="mt-4 text-sm text-danger">{feedbackError}</p> : null}
-      {feedbackOk ? <p className="mt-4 text-sm text-success">{feedbackOk}</p> : null}
-
+      <UsersScreenHeader feedbackError={feedbackError} feedbackOk={feedbackOk} />
       <UsersMembersPanel
         members={members}
         activeRoles={activeRoles}
@@ -45,13 +38,11 @@ export function UsersScreen({
         removeAction={actions.removeAction}
         removing={actions.removing}
       />
-
       <UsersInvitePanel
         inviteAction={actions.inviteAction}
         inviting={actions.inviting}
         activeRoles={activeRoles}
       />
-
       <UsersRolesPanel
         roles={roles}
         activeRoles={activeRoles}

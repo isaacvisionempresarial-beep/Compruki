@@ -2,9 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { assertPermission } from "@/server/panel-auth";
-import { inviteTeamMember, updateMemberRole } from "@/server/team";
+import { inviteTeamMember } from "@/server/team";
 import { teamActionsSnapshot } from "@/server/team-actions-shared";
 import type { TeamActionState } from "@/server/team-actions-types";
+
+export { updateMemberRoleAction } from "@/server/team-actions-members-role";
 
 export async function inviteTeamMemberAction(
   _state: TeamActionState,
@@ -34,32 +36,6 @@ export async function inviteTeamMemberAction(
     const data = await teamActionsSnapshot(access.tenantId);
     return {
       error: error instanceof Error ? error.message : "No se pudo invitar.",
-      ok: null,
-      ...data,
-    };
-  }
-}
-
-export async function updateMemberRoleAction(
-  _state: TeamActionState,
-  formData: FormData,
-): Promise<TeamActionState> {
-  const access = await assertPermission("users_manage");
-  if (!access) return { error: "No tienes permiso para cambiar roles.", ok: null, members: [], roles: [] };
-
-  try {
-    await updateMemberRole(
-      access.tenantId,
-      String(formData.get("membershipId") || ""),
-      String(formData.get("roleId") || ""),
-    );
-    revalidatePath("/panel/usuarios");
-    const data = await teamActionsSnapshot(access.tenantId);
-    return { error: null, ok: "Rol actualizado.", ...data };
-  } catch (error) {
-    const data = await teamActionsSnapshot(access.tenantId);
-    return {
-      error: error instanceof Error ? error.message : "No se pudo actualizar el rol.",
       ok: null,
       ...data,
     };

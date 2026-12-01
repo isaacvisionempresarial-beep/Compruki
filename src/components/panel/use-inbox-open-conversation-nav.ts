@@ -5,6 +5,7 @@ import {
   createOpenCrmQueue,
   createOpenNextCrm,
 } from "@/components/panel/use-inbox-open-conversation-nav-crm";
+import { createInboxOpenReplyHelpers } from "@/components/panel/use-inbox-open-conversation-nav-reply";
 
 type OpenConversation = (
   conversationId: string,
@@ -16,24 +17,17 @@ export function createInboxOpenConversationNav(
   openConversation: OpenConversation,
 ) {
   const {
-    filter,
     setFilter,
     navIsCrm,
-    replyFilter,
     navQueue,
     crmQueue,
-    nextReply,
-    prevReply,
     activeId,
     setArrivalNotice,
     openFromNoticeRef,
+    filter,
   } = input;
 
-  function openReply(conversationId: string) {
-    setFilter(navIsCrm ? filter : replyFilter);
-    openConversation(conversationId, { claimIfFree: true });
-  }
-
+  const { openReply, openNextReply, openPrevReply } = createInboxOpenReplyHelpers(input, openConversation);
   const openCrmQueue = createOpenCrmQueue(setFilter, openConversation);
 
   openFromNoticeRef.current = (conversationId: string) => {
@@ -41,16 +35,6 @@ export function createInboxOpenConversationNav(
     setFilter("awaiting");
     openConversation(conversationId, { claimIfFree: true });
   };
-
-  function openNextReply() {
-    if (!nextReply) return;
-    openReply(nextReply.id);
-  }
-
-  function openPrevReply() {
-    if (!prevReply) return;
-    openReply(prevReply.id);
-  }
 
   const openNextCrm = createOpenNextCrm({
     navIsCrm,

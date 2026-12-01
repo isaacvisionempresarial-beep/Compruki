@@ -1,9 +1,9 @@
 "use client";
 
-import type { ReactNode, RefObject } from "react";
 import { PanelShellHeader } from "@/components/panel/panel-shell-header";
-import { PanelShellSidebar, type PanelNavGroup } from "@/components/panel/panel-shell-nav";
+import { PanelShellSidebar } from "@/components/panel/panel-shell-nav";
 import { PanelShellMobileOverlay } from "@/components/panel/panel-shell-mobile-overlay";
+import type { PanelShellFrameProps } from "@/components/panel/panel-shell-frame-props";
 
 export function PanelShellFrame({
   children,
@@ -18,20 +18,7 @@ export function PanelShellFrame({
   initials,
   actorName,
   roleLabel,
-}: {
-  children: ReactNode;
-  storeName: string;
-  groups: PanelNavGroup[];
-  open: boolean;
-  menuRef: RefObject<HTMLDivElement | null>;
-  menuButtonRef: RefObject<HTMLButtonElement | null>;
-  query: string;
-  setQuery: (value: string) => void;
-  setOpen: (value: boolean) => void;
-  initials: string;
-  actorName: string;
-  roleLabel: string;
-}) {
+}: PanelShellFrameProps) {
   return (
     <div className="min-h-dvh bg-canvas">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] lg:block">

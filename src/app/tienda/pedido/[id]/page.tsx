@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ConfirmationScreen } from "@/components/store/confirmation-screen";
 import { toCustomerOrder } from "@/lib/store-order";
+import { publicOrderMedia } from "@/app/tienda/pedido/[id]/order-page-media";
 import { listPublicProducts } from "@/server/catalog-store";
 import { getOrder } from "@/server/order-store";
 import { getStoreIdentity } from "@/server/store-identity";
@@ -26,11 +27,7 @@ export async function generateMetadata({
   if (!t?.trim()) return generic;
   const order = await getOrder(id);
   if (!order || order.viewToken !== t) return generic;
-  return {
-    title: `Pedido ${order.number}`,
-    description: generic.description,
-    robots: generic.robots,
-  };
+  return { title: `Pedido ${order.number}`, description: generic.description, robots: generic.robots };
 }
 
 export default async function OrderPage({
@@ -45,14 +42,7 @@ export default async function OrderPage({
   const order = await getOrder(id);
   if (!order || !t || order.viewToken !== t) notFound();
   const [published, identity] = await Promise.all([listPublicProducts(), getStoreIdentity()]);
-  const images = published
-    .filter((product) => product.images.length > 0)
-    .map((product) => ({ sku: product.sku, images: product.images }));
-  const sizes = published.flatMap((product) =>
-    product.sizeKind && product.variants.length > 0
-      ? [{ sku: product.sku, sizeKind: product.sizeKind, variants: product.variants }]
-      : [],
-  );
+  const { images, sizes } = publicOrderMedia(published);
   return (
     <ConfirmationScreen
       order={toCustomerOrder(order)}

@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { PublicProduct } from "@/server/catalog-store";
 import { useCart } from "@/components/store/cart-state";
-import { rememberCampaignSku } from "@/lib/campaign";
 import { productScreenDerived } from "@/components/store/use-product-screen-derived";
 import { useProductScreenActions } from "@/components/store/use-product-screen-actions";
 import { packProductScreenReturn } from "@/components/store/use-product-screen-return";
+import {
+  useProductScreenBeneficiosFlag,
+  useProductScreenCampaign,
+} from "@/components/store/use-product-screen-effects";
 
 export function useProductScreen(product: PublicProduct, fromCampaign: boolean) {
   const [quantity, setQuantity] = useState(1);
@@ -20,23 +23,13 @@ export function useProductScreen(product: PublicProduct, fromCampaign: boolean) 
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    if (fromCampaign) rememberCampaignSku(product.sku);
-  }, [fromCampaign, product.sku]);
+  useProductScreenCampaign(fromCampaign, product.sku);
 
   const already = cart.ready
     ? (cart.lines.find((line) => line.sku === product.sku && line.variant === variant)?.quantity ?? 0)
     : 0;
   const derived = productScreenDerived(product, variant, already, quantity);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (derived.pieces.length > 0) root.dataset.fichaBeneficios = "1";
-    else delete root.dataset.fichaBeneficios;
-    return () => {
-      delete root.dataset.fichaBeneficios;
-    };
-  }, [derived.pieces.length]);
+  useProductScreenBeneficiosFlag(derived.pieces.length);
 
   const actions = useProductScreenActions({
     product,

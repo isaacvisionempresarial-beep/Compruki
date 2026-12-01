@@ -1,8 +1,8 @@
-import { bogotaNow, variantFits } from "@/lib/catalog";
-import { formatCop } from "@/lib/format";
-import { canEditLines, lineName, orderTotal, type StoreOrder } from "@/lib/store-order";
+import { variantFits } from "@/lib/catalog";
+import { canEditLines } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
-import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
+import { readOrders, writeOrders } from "@/server/order-store-io";
+import { buildAddedOrderLine } from "@/server/order-store-panel-lines-add-build";
 
 export async function addOrderLine(
   id: string,
@@ -34,32 +34,7 @@ export async function addOrderLine(
     return { error: "Ese producto ya está en el pedido. Cambia la cantidad.", order: null };
   }
 
-  const line = {
-    sku: product.sku,
-    title: product.title,
-    unitPrice: product.price,
-    unitCost: product.cost,
-    unitShipping: product.shipping,
-    unitCommissions: product.commissions,
-    quantity: input.quantity,
-    ...(variant ? { variant, ...(product.sizeKind ? { sizeKind: product.sizeKind } : {}) } : {}),
-  };
-  const lines = [...current.lines, line];
-  const total = orderTotal(lines);
-  const order: StoreOrder = {
-    ...current,
-    lines,
-    total,
-    history: [
-      {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
-        summary: `Agregó ${lineName(line)}. Copió el precio de la ficha de hoy. El catálogo no cambió. El total guardado quedó en ${formatCop(total)}. No es dinero cobrado. Dropi no está conectado: no se entera desde aquí.`,
-      },
-      ...current.history,
-    ],
-  };
+  const order = buildAddedOrderLine(current, product, input, actorName);
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };
 }

@@ -1,11 +1,11 @@
 import type { ResolveApprovalState } from "@/server/approval-actions-types";
-import { clipDraftField } from "@/server/approval-actions-resolve-draft-shared";
 import {
   finalizeContentDraftReview,
   loadPendingContentDraft,
 } from "@/server/approval-actions-resolve-draft-persist";
 import { applyResolvedDraftToCatalog } from "@/server/approval-actions-resolve-draft-catalog";
 import { recordResolvedDraftRun } from "@/server/approval-actions-resolve-draft-run-record";
+import { readResolvedDraftFields } from "@/server/approval-actions-resolve-draft-run-fields";
 import { getPilotTenantId } from "@/server/tenant";
 
 export async function resolveDraftCore(
@@ -19,14 +19,7 @@ export async function resolveDraftCore(
   const loaded = await loadPendingContentDraft(tenantId, id);
   if (loaded.error || !loaded.draft) return { error: loaded.error ?? "Ese borrador ya no está pendiente.", message: null };
   const current = loaded.draft;
-
-  const title = clipDraftField(formData.get("title"), current.title, 200);
-  const body = clipDraftField(formData.get("body"), current.body, 4000);
-  const cta = clipDraftField(formData.get("cta"), current.cta, 120);
-  const edited =
-    title !== String(current.title ?? "") ||
-    body !== String(current.body ?? "") ||
-    cta !== String(current.cta ?? "");
+  const { title, body, cta, edited } = readResolvedDraftFields(formData, current);
 
   if (decision === "approve" && !title.trim() && !body.trim()) {
     return { error: "El borrador necesita título o cuerpo para escribirse en el catálogo.", message: null };

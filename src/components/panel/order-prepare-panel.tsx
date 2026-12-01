@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { OrderPreparePack } from "@/server/agent-order-prepare";
+import { OrderPreparePanelForm } from "@/components/panel/order-prepare-panel-form";
 import { OrderPreparePanelPack } from "@/components/panel/order-prepare-panel-pack";
-import { runOrderPrepareAction } from "@/server/order-agent-actions";
 
 export function OrderPreparePanel({
   orderNumber,
@@ -47,20 +47,7 @@ export function OrderPreparePanel({
           {policyError}
         </p>
       ) : null}
-      <form action={runOrderPrepareAction} className="mt-2">
-        <input type="hidden" name="orderNumber" value={orderNumber} />
-        <nav aria-label="Consulta" className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
-          <button
-            type="submit"
-            title="Prepararlo no cambia el estado ni envía."
-            disabled={!enabled}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55"
-          >
-            Preparar paquete
-          </button>
-        </nav>
-      </form>
+      <OrderPreparePanelForm orderNumber={orderNumber} enabled={enabled} />
       {pack ? <OrderPreparePanelPack pack={pack} copied={copied} onCopyHandoff={copyHandoff} /> : null}
     </section>
   );

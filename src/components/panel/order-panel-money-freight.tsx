@@ -2,6 +2,7 @@
 
 import { FreightFormFields } from "@/components/panel/order-panel-money-freight-fields";
 import { freightFormDerived } from "@/components/panel/order-panel-money-freight-derived";
+import { FreightFormPreview } from "@/components/panel/order-panel-money-freight-preview";
 import { FreightFormSubmit } from "@/components/panel/order-panel-money-freight-submit";
 import { useFreightFormState } from "@/components/panel/use-order-panel-money-freight-state";
 import { type StoreOrder } from "@/lib/store-order";
@@ -46,14 +47,11 @@ export function FreightForm({ order, canManageOrderMoney }: { order: StoreOrder;
         returning={state.returning}
         setReturning={state.setReturning}
       />
-      {returnPreview || realizedPreview ? (
-        <p className="text-sm leading-5 text-ink">{returnPreview ?? realizedPreview}</p>
-      ) : null}
-      {state.freightState.orderId === order.id && state.freightState.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {state.freightState.error}
-        </p>
-      ) : null}
+      <FreightFormPreview
+        returnPreview={returnPreview}
+        realizedPreview={realizedPreview}
+        error={state.freightState.orderId === order.id ? state.freightState.error : null}
+      />
       <FreightFormSubmit
         canManageOrderMoney={canManageOrderMoney}
         freightPending={state.freightPending}

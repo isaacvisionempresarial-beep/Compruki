@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icons";
+import { panelShellNavOpsGroups } from "@/components/panel/panel-shell-nav-data-groups-ops";
 
 type PanelNavItem = {
   id: string;
@@ -38,30 +39,6 @@ export function panelShellNavGroupDefs(
         { id: "rentabilidad", label: "Rentabilidad", icon: "chart", href: "/panel/rentabilidad" },
       ],
     },
-    {
-      id: "operacion",
-      label: "Operación",
-      items: [
-        { id: "sincronizacion", label: "Sincronización", icon: "sync", href: "/panel/sincronizacion" },
-        {
-          id: "inbox",
-          label: "Inbox",
-          icon: "chat",
-          href: inboxHref,
-          badge: inboxBadge > 0 ? inboxBadge : undefined,
-        },
-        { id: "whatsapp", label: "WhatsApp", icon: "link", href: "/panel/whatsapp" },
-        { id: "conexiones", label: "Conexiones", icon: "link", href: "/panel/conexiones" },
-      ],
-    },
-    {
-      id: "sistema",
-      label: "Sistema",
-      items: [
-        { id: "agentes", label: "Centro de agentes", icon: "spark", href: "/panel/agentes" },
-        { id: "usuarios", label: "Usuarios", icon: "people", href: "/panel/usuarios", requiresUsersManage: true },
-        { id: "ajustes", label: "Configuración", icon: "settings", href: "/panel/ajustes" },
-      ],
-    },
+    ...panelShellNavOpsGroups(inboxBadge, inboxHref),
   ];
 }

@@ -1,36 +1,9 @@
 import type { OrderStatus } from "@/lib/demo-data";
 import { skuCostScope } from "@/lib/order-costs";
 import { formatCop } from "@/lib/format";
-import type { DriftLine, PriceGuide, StoredSkuLine } from "@/lib/order-drift-types";
+import type { DriftLine, PriceGuide } from "@/lib/order-drift-types";
 
-export function storedSkuLines(
-  orders: Array<{
-    number: string;
-    status?: OrderStatus;
-    collected?: boolean;
-    lines: Array<Pick<DriftLine, "sku" | "unitPrice" | "unitCost" | "unitShipping" | "unitCommissions">>;
-  }>,
-  sku: string,
-): StoredSkuLine[] {
-  const needle = sku.trim().toUpperCase();
-  if (!needle) return [];
-  const lines: StoredSkuLine[] = [];
-  for (const order of orders) {
-    for (const line of order.lines) {
-      if (line.sku !== needle) continue;
-      lines.push({
-        number: order.number,
-        ...(order.status ? { status: order.status } : {}),
-        ...(order.collected ? { collected: true } : {}),
-        unitPrice: line.unitPrice,
-        ...(typeof line.unitCost === "number" ? { unitCost: line.unitCost } : {}),
-        ...(typeof line.unitShipping === "number" ? { unitShipping: line.unitShipping } : {}),
-        ...(typeof line.unitCommissions === "number" ? { unitCommissions: line.unitCommissions } : {}),
-      });
-    }
-  }
-  return lines;
-}
+export { storedSkuLines } from "@/lib/order-drift-price-stored";
 
 export function priceDrift(order: { lines: DriftLine[] }, guides: PriceGuide[]) {
   const drifts: Array<{ sku: string; title: string; stored: number; current: number }> = [];

@@ -1,10 +1,9 @@
 "use client";
 
-import type { Dispatch, RefObject, SetStateAction } from "react";
 import { cx } from "@/lib/cx";
-import type { InboxMessage } from "@/server/whatsapp-inbox";
 import { InboxThreadMessageBubble } from "@/components/panel/inbox-thread-message-bubble";
 import { InboxThreadMessageItemRetry } from "@/components/panel/inbox-thread-message-item-retry";
+import type { InboxThreadMessageItemProps } from "@/components/panel/inbox-thread-message-item-props";
 
 export function InboxThreadMessageItem({
   msg,
@@ -16,21 +15,7 @@ export function InboxThreadMessageItem({
   withinCustomerWindow,
   setDraft,
   composerRef,
-}: {
-  msg: InboxMessage;
-  brokenMediaIds: Record<string, true>;
-  setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
-  copyMessageBody: (messageId: string, body: string) => void | Promise<void>;
-  copiedMsgId: string | null;
-  deliveryMark: (
-    status: string,
-    outbound: boolean,
-    detail?: string,
-  ) => { text: string; title: string; className: string } | null;
-  withinCustomerWindow: boolean;
-  setDraft: Dispatch<SetStateAction<string>>;
-  composerRef: RefObject<HTMLTextAreaElement | null>;
-}) {
+}: InboxThreadMessageItemProps) {
   const failed = msg.direction === "outbound" && msg.deliveryStatus === "failed";
   const bubble = (
     <InboxThreadMessageBubble

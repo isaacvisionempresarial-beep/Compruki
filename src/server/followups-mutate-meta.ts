@@ -1,8 +1,12 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import { syncInboxAssigneeByPhone, type FollowupPriority } from "@/server/followups-core";
+import type { FollowupPriority } from "@/server/followups-core";
 import { followupMetaDbError } from "@/server/followups-mutate-meta-errors";
 import { buildFollowupMetaPatch } from "@/server/followups-mutate-meta-patch";
+import {
+  loadFollowupAssigneeContext,
+  syncFollowupAssignee,
+} from "@/server/followups-mutate-meta-sync";
 
 export async function updateFollowupMeta(input: {
   id: string;
@@ -25,17 +29,10 @@ export async function updateFollowupMeta(input: {
     let previousAssignee = "";
     let phoneForSync = "";
     if (input.assignedTo !== undefined) {
-      const existing = await supabase
-        .from("followup_tasks")
-        .select("phone, assigned_to")
-        .eq("tenant_id", tenantId)
-        .eq("id", id)
-        .eq("status", "open")
-        .maybeSingle();
-      if (existing.error) return { error: followupMetaDbError(existing.error.message) };
-      if (!existing.data) return { error: "Seguimiento no encontrado o ya cerrado." };
-      previousAssignee = String(existing.data.assigned_to ?? "");
-      phoneForSync = String(existing.data.phone ?? "");
+      const ctx = await loadFollowupAssigneeContext(tenantId, id);
+      if (ctx.error) return { error: ctx.error };
+      previousAssignee = ctx.previousAssignee;
+      phoneForSync = ctx.phoneForSync;
     }
     const { data, error } = await supabase
       .from("followup_tasks")
@@ -50,15 +47,7 @@ export async function updateFollowupMeta(input: {
     const phone = phoneForSync || String(data?.phone ?? "");
     let syncWarning: string | null = null;
     if (phone && input.assignedTo !== undefined) {
-      const sync = await syncInboxAssigneeByPhone(
-        tenantId,
-        phone,
-        input.assignedTo.trim(),
-        previousAssignee,
-      );
-      if (sync.error) {
-        syncWarning = "CRM actualizado; no se pudo espejar el responsable al Inbox.";
-      }
+      syncWarning = await syncFollowupAssignee(tenantId, phone, input.assignedTo, previousAssignee);
     }
     return { error: null, syncWarning };
   } catch (error) {

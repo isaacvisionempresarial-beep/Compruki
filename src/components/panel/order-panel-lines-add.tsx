@@ -6,7 +6,8 @@ import type { OrderableProduct } from "@/server/catalog-store";
 import { addOrderLineAction } from "@/server/store-actions";
 import { AddProductFormEmpty } from "@/components/panel/order-panel-lines-add-empty";
 import { AddProductFormFields } from "@/components/panel/order-panel-lines-add-fields";
-import { FormTools, initialState } from "@/components/panel/order-panel-shared";
+import { AddProductFormSubmit } from "@/components/panel/order-panel-lines-add-submit";
+import { initialState } from "@/components/panel/order-panel-shared";
 
 export function AddProductForm({ order, products }: { order: StoreOrder; products: OrderableProduct[] }) {
   const [sku, setSku] = useState("");
@@ -47,23 +48,12 @@ export function AddProductForm({ order, products }: { order: StoreOrder; product
         alreadyOnOrder={alreadyOnOrder}
         preview={preview}
       />
-      {addState.orderId === order.id && addState.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {addState.error}
-        </p>
-      ) : null}
-      <FormTools>
-        <button
-          type="submit"
-          title="Agregarlo puede cambiar el total guardado. No es dinero cobrado."
-          disabled={addPending || !canAdd}
-          className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold ${
-            addPending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"
-          }`}
-        >
-          Agregar producto
-        </button>
-      </FormTools>
+      <AddProductFormSubmit
+        orderId={order.id}
+        error={addState.orderId === order.id ? addState.error : null}
+        addPending={addPending}
+        canAdd={canAdd}
+      />
     </form>
   );
 }

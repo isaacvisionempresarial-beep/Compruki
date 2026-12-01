@@ -1,15 +1,13 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
 import {
   QUICK_REPLY_CATEGORIES,
-  type InboxQuickReply,
   type QuickReplyCategory,
 } from "@/lib/inbox-quick-replies";
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { InboxComposerQuickRepliesPicksReply } from "@/components/panel/inbox-composer-quick-replies-picks-reply";
+import type { InboxComposerQuickRepliesPicksProps } from "@/components/panel/inbox-composer-quick-replies-picks-props";
 
 export function InboxComposerQuickRepliesPicks({
   active,
@@ -20,16 +18,7 @@ export function InboxComposerQuickRepliesPicks({
   quickReplyId,
   setQuickReplyId,
   quickReplies,
-}: {
-  active: InboxConversation;
-  maybeSignalTyping: () => void;
-  setDraft: Dispatch<SetStateAction<string>>;
-  quickCategory: QuickReplyCategory | "";
-  setQuickCategory: Dispatch<SetStateAction<QuickReplyCategory | "">>;
-  quickReplyId: string;
-  setQuickReplyId: Dispatch<SetStateAction<string>>;
-  quickReplies: InboxQuickReply[];
-}) {
+}: InboxComposerQuickRepliesPicksProps) {
   return (
     <>
       <select

@@ -1,13 +1,9 @@
 import { useMemo } from "react";
-import { productSearchHaystack } from "@/components/panel/dashboard-products";
 import { type Period } from "@/lib/demo-data";
+import { useDashboardPeriodProductResults } from "@/components/panel/use-dashboard-data-period-products";
 import {
-  costDrift,
-  costDriftNote,
   ordersInSpan,
   periodCostShiftNote,
-  priceDrift,
-  resultsByProduct,
   summarizeStoreOrders,
   widerPeriodWithResults,
   type CloseBasis,
@@ -45,17 +41,16 @@ export function useDashboardDataPeriod({
     const seen = new Set(storeInPeriod.map((order) => order.number));
     return periodCostShiftNote(storeInPeriod, costGuides, "este período", storeOrders.filter((order) => !seen.has(order.number)));
   }, [costGuides, storeInPeriod, storeOrders]);
-  const productRows = useMemo(() => resultsByProduct(storeInPeriod, sizeGuides), [storeInPeriod, sizeGuides]);
+  const { productRows, productResults } = useDashboardPeriodProductResults({
+    storeInPeriod,
+    storeOrders,
+    sizeGuides,
+    priceGuides,
+    costGuides,
+    query,
+  });
   const widerStorePeriod =
     productRows.length === 0 ? widerPeriodWithResults(storeOrders, storePeriod, sizeGuides, today, basis) : null;
-  const productResults = useMemo(() => {
-    if (!query) return productRows;
-    return productRows.filter((row) =>
-      productSearchHaystack(row, storeInPeriod, storeOrders, priceGuides, costGuides).some((value) =>
-        value.toLocaleLowerCase("es").includes(query),
-      ),
-    );
-  }, [costGuides, priceGuides, productRows, query, storeInPeriod, storeOrders]);
 
   return {
     storeInPeriod,

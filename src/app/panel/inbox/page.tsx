@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { InboxScreen } from "@/components/panel/inbox-screen";
+import { resolveInboxPageFilter } from "@/app/panel/inbox/inbox-page-filter";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 import { loadInboxPanelData } from "@/server/whatsapp-inbox-actions";
 
@@ -17,26 +18,9 @@ export default async function InboxPage({
   searchParams: Promise<{ c?: string; phone?: string; name?: string; f?: string }>;
 }) {
   const access = await requirePanelAccess();
-  if (!hasPermission(access, "whatsapp_manage")) {
-    redirect("/panel/whatsapp");
-  }
+  if (!hasPermission(access, "whatsapp_manage")) redirect("/panel/whatsapp");
   const params = await searchParams;
-  const filterRaw = (params.f ?? "").trim().toLowerCase();
-  const initialFilter =
-    filterRaw === "mine" ||
-    filterRaw === "unassigned" ||
-    filterRaw === "unread" ||
-    filterRaw === "awaiting" ||
-    filterRaw === "urgent" ||
-    filterRaw === "template" ||
-    filterRaw === "bot" ||
-    filterRaw === "crm" ||
-    filterRaw === "overdue" ||
-    filterRaw === "crmhigh" ||
-    filterRaw === "crmmine" ||
-    filterRaw === "crmtoday"
-      ? filterRaw
-      : "all";
+  const initialFilter = resolveInboxPageFilter(params.f);
   const data = await loadInboxPanelData({
     activeId: params.c ?? null,
     phone: params.phone ?? null,

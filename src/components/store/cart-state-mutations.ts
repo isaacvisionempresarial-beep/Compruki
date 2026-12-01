@@ -1,9 +1,13 @@
 "use client";
 
 import { useCallback, type Dispatch, type SetStateAction } from "react";
-import { isSizeKind, type SizeKind } from "@/lib/catalog";
+import type { SizeKind } from "@/lib/catalog";
 import { sameLine, writeStoredLines, type CartLine } from "@/components/store/cart-state-storage";
 import { applyCartSetVariant } from "@/components/store/cart-state-mutations-variant";
+import {
+  useCartAddMutation,
+  useCartSetQuantityMutation,
+} from "@/components/store/cart-state-mutations-core";
 
 export type CartMutations = {
   add: (sku: string, quantity?: number, variant?: string, sizeKind?: SizeKind) => void;
@@ -14,40 +18,14 @@ export type CartMutations = {
 };
 
 export function useCartMutations(setLines: Dispatch<SetStateAction<CartLine[]>>): CartMutations {
-  const add = useCallback((sku: string, quantity = 1, variant = "", sizeKind?: SizeKind) => {
-    setLines((current) => {
-      const found = current.find((line) => sameLine(line, sku, variant));
-      const kind = isSizeKind(sizeKind) ? sizeKind : undefined;
-      const next = !found
-        ? [...current, { sku, variant, quantity: Math.min(5, quantity), ...(kind ? { sizeKind: kind } : {}) }]
-        : current.map((line) =>
-            sameLine(line, sku, variant)
-              ? { ...line, quantity: Math.min(5, line.quantity + quantity), ...(kind ? { sizeKind: kind } : {}) }
-              : line,
-          );
-      writeStoredLines(next);
-      return next;
-    });
-  }, [setLines]);
-
-  const setQuantity = useCallback((sku: string, variant: string, quantity: number) => {
-    setLines((current) => {
-      const next =
-        quantity < 1
-          ? current.filter((line) => !sameLine(line, sku, variant))
-          : current.map((line) => (sameLine(line, sku, variant) ? { ...line, quantity: Math.min(5, quantity) } : line));
-      writeStoredLines(next);
-      return next;
-    });
-  }, [setLines]);
-
+  const add = useCartAddMutation(setLines);
+  const setQuantity = useCartSetQuantityMutation(setLines);
   const setVariant = useCallback(
     (sku: string, from: string, to: string, sizeKind?: SizeKind) => {
       applyCartSetVariant(setLines, sku, from, to, sizeKind);
     },
     [setLines],
   );
-
   const remove = useCallback((sku: string, variant: string) => {
     setLines((current) => {
       const next = current.filter((line) => !sameLine(line, sku, variant));
@@ -55,7 +33,6 @@ export function useCartMutations(setLines: Dispatch<SetStateAction<CartLine[]>>)
       return next;
     });
   }, [setLines]);
-
   const clear = useCallback(() => {
     writeStoredLines([]);
     setLines([]);

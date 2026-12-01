@@ -1,29 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { isSizeKind, type SizeKind } from "@/lib/catalog";
 import { assertCustomerSession } from "@/server/customer-auth";
 import { loadCustomerCart, mergeCartLines, saveCustomerCart, type CustomerCartLine } from "@/server/customer-cart";
+import { parseCustomerCartLines } from "@/server/customer-cart-actions-parse";
 
 export type SyncCartState = { error: string | null; lines: CustomerCartLine[] | null };
-
-function parseLines(raw: unknown): CustomerCartLine[] {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .map((item) => {
-      const row = item as { sku?: unknown; quantity?: unknown; variant?: unknown; sizeKind?: unknown };
-      const sku = String(row.sku ?? "").trim().toUpperCase();
-      const quantity = Number(row.quantity);
-      if (!sku || !Number.isInteger(quantity) || quantity < 1) return null;
-      return {
-        sku,
-        quantity: Math.min(5, quantity),
-        variant: typeof row.variant === "string" ? row.variant : "",
-        ...(isSizeKind(row.sizeKind) ? { sizeKind: row.sizeKind as SizeKind } : {}),
-      } satisfies CustomerCartLine;
-    })
-    .filter((line): line is CustomerCartLine => Boolean(line));
-}
 
 /** Al entrar: fusiona localStorage con servidor y devuelve el carrito canónico. */
 export async function syncCustomerCartAction(localLinesJson: string): Promise<SyncCartState> {
@@ -32,7 +14,7 @@ export async function syncCustomerCartAction(localLinesJson: string): Promise<Sy
 
   let local: CustomerCartLine[] = [];
   try {
-    local = parseLines(JSON.parse(localLinesJson));
+    local = parseCustomerCartLines(JSON.parse(localLinesJson));
   } catch {
     local = [];
   }
@@ -53,7 +35,7 @@ export async function persistCustomerCartAction(linesJson: string): Promise<Sync
 
   let lines: CustomerCartLine[] = [];
   try {
-    lines = parseLines(JSON.parse(linesJson));
+    lines = parseCustomerCartLines(JSON.parse(linesJson));
   } catch {
     return { error: "Carrito inválido.", lines: null };
   }

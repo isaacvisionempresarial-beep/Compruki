@@ -1,10 +1,9 @@
 "use client";
 
-import { cx } from "@/lib/cx";
 import { CloseSheet } from "@/components/panel/close-sheet";
-import { profitabilityResultGrid } from "@/components/panel/profitability-results-copy";
 import { ProfitabilityResultRow } from "@/components/panel/profitability-results-row";
 import { ProfitabilityResultsPanelEmpty } from "@/components/panel/profitability-results-panel-empty";
+import { ProfitabilityResultsPanelTableHeader } from "@/components/panel/profitability-results-panel-table-header";
 import type { ProfitabilityResultsPanelTableProps } from "@/components/panel/profitability-results-panel-table-props";
 
 export function ProfitabilityResultsPanelTable(props: ProfitabilityResultsPanelTableProps) {
@@ -27,17 +26,7 @@ export function ProfitabilityResultsPanelTable(props: ProfitabilityResultsPanelT
   return (
     <>
       <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
-        <div
-          className={cx(
-            "hidden items-end gap-4 border-b border-line bg-canvas px-3 py-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase md:grid",
-            profitabilityResultGrid,
-          )}
-        >
-          <span>Producto</span>
-          <span className="text-right">Estimado</span>
-          <span className="text-right">Utilidad</span>
-          <span className="text-right">Devuelto</span>
-        </div>
+        <ProfitabilityResultsPanelTableHeader />
         <ul className="divide-y divide-line">
           {visible.map((row) => (
             <ProfitabilityResultRow

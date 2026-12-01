@@ -1,10 +1,8 @@
 "use client";
 
 import { QUICK_REPLY_CATEGORIES } from "@/lib/inbox-quick-replies";
-import {
-  type QuickReplyRow,
-  quickRepliesBtn as btn,
-} from "@/components/panel/quick-replies-panel-shared";
+import { type QuickReplyRow } from "@/components/panel/quick-replies-panel-shared";
+import { QuickRepliesPanelRowViewActions } from "@/components/panel/quick-replies-panel-row-view-actions";
 
 export function QuickRepliesPanelRowView({
   entry,
@@ -41,28 +39,15 @@ export function QuickRepliesPanelRowView({
         </p>
         <p className="mt-0.5 line-clamp-2 text-muted">{entry.text}</p>
       </div>
-      <div className="flex shrink-0 flex-wrap gap-1">
-        <button type="button" className={btn} onClick={() => setEditingId(entry.id)}>
-          Editar
-        </button>
-        <form action={saveAction}>
-          <input type="hidden" name="id" value={entry.id} />
-          <input type="hidden" name="category" value={entry.category} />
-          <input type="hidden" name="label" value={entry.label} />
-          <input type="hidden" name="body" value={entry.text} />
-          <input type="hidden" name="sortOrder" value={entry.sortOrder} />
-          <input type="hidden" name="enabled" value={entry.enabled ? "0" : "1"} />
-          <button type="submit" disabled={saving || !ready} className={btn}>
-            {entry.enabled ? "Pausar" : "Activar"}
-          </button>
-        </form>
-        <form action={deleteAction}>
-          <input type="hidden" name="id" value={entry.id} />
-          <button type="submit" disabled={deleting || !ready} className={btn}>
-            Eliminar
-          </button>
-        </form>
-      </div>
+      <QuickRepliesPanelRowViewActions
+        entry={entry}
+        setEditingId={setEditingId}
+        saveAction={saveAction}
+        deleteAction={deleteAction}
+        saving={saving}
+        deleting={deleting}
+        ready={ready}
+      />
     </div>
   );
 }

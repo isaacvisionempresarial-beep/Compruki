@@ -2,11 +2,11 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { FollowupStageId } from "@/lib/crm-pipeline";
 import {
   missingCrmProColumn,
-  missingTable,
   syncInboxStageByPhone,
   type FollowupPriority,
 } from "@/server/followups-core";
 import { insertFollowupWithoutProColumns } from "@/server/followups-mutate-create-insert-fallback";
+import { followupInsertErrorMessage } from "@/server/followups-mutate-create-insert-error";
 
 export async function insertFollowupWithFallback(input: {
   tenantId: string;
@@ -56,12 +56,5 @@ export async function insertFollowupWithFallback(input: {
     });
   }
 
-  return {
-    error: missingTable(proInsert.error.message)
-      ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-      : /stage/i.test(proInsert.error.message)
-        ? "Falta la columna stage. Ejecuta supabase/migrations/014_followup_pipeline.sql (o 021/022)."
-        : proInsert.error.message,
-    id: null,
-  };
+  return { error: followupInsertErrorMessage(proInsert.error.message), id: null };
 }

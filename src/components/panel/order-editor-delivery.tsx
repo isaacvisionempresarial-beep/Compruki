@@ -4,11 +4,10 @@ import {
   ClosedDepartmentForm,
   DeliveryForm,
 } from "@/components/panel/order-panel-forms";
-import { STATUS_LABEL } from "@/lib/demo-data";
+import { OrderEditorDeliveryMatches } from "@/components/panel/order-editor-delivery-matches";
 import {
   canEditDelivery,
   needsClosedDepartment,
-  orderFocusHref,
   samePhoneMatches,
   type StoreOrder,
 } from "@/lib/store-order";
@@ -42,22 +41,7 @@ export function OrderEditorDelivery({ order, orders }: { order: StoreOrder; orde
           </Link>
         </p>
       ) : null}
-      {phoneMatches.length > 0 ? (
-        <div className="mt-3">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">También</p>
-          <p className="mt-0.5 text-sm font-semibold">Este celular también está en</p>
-          <ul className="mt-1 space-y-1">
-            {phoneMatches.map((item) => (
-              <li key={item.id}>
-                <a href={orderFocusHref(item.number)} className="text-sm font-semibold underline-offset-2 hover:underline">
-                  {item.number}
-                </a>
-                <span className="text-sm text-muted"> · {STATUS_LABEL[item.status]}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <OrderEditorDeliveryMatches phoneMatches={phoneMatches} />
       {order.buyerNote ? <BuyerNoteReview order={order} /> : null}
       {canEditDelivery(order) ? <DeliveryForm order={order} /> : null}
       {needsClosedDepartment(order) ? <ClosedDepartmentForm order={order} /> : null}

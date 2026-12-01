@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
+import { useInboxTemplateStateDerived } from "@/components/panel/use-inbox-template-state-derived";
 
 /** Plantilla Meta seleccionada, variables {{n}} y valores del composer. */
 export function useInboxTemplateState({
@@ -20,25 +21,11 @@ export function useInboxTemplateState({
     setTemplateKey((current) => current || defaultTemplateKey);
   }, [defaultTemplateKey]);
 
-  const selectedTemplate = useMemo(() => {
-    if (!templateKey) return null;
-    const [name, language] = templateKey.split("::");
-    return templates.find((item) => item.name === name && item.language === language) ?? null;
-  }, [templateKey, templates]);
-
-  const templatePositions = useMemo(() => {
-    const body = selectedTemplate?.body || "";
-    return [
-      ...new Set([...body.matchAll(/{{(\d+)}}/g)].map((match) => Number(match[1]))),
-    ].sort((a, b) => a - b);
-  }, [selectedTemplate]);
-
-  const templateValuesJoined = useMemo(() => {
-    if (!templatePositions.length) return "";
-    return templatePositions
-      .map((position) => templateVarValues[String(position)]?.trim() || "")
-      .join("|");
-  }, [templatePositions, templateVarValues]);
+  const { selectedTemplate, templatePositions, templateValuesJoined } = useInboxTemplateStateDerived({
+    templates,
+    templateKey,
+    templateVarValues,
+  });
 
   useEffect(() => {
     const firstName =

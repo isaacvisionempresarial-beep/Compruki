@@ -3,9 +3,7 @@
 import { InboxScreenToolbarQueue } from "@/components/panel/inbox-screen-toolbar-queue";
 import { InboxScreenToolbarTitle } from "@/components/panel/inbox-screen-toolbar-title";
 import { InboxScreenToolbarUtilities } from "@/components/panel/inbox-screen-toolbar-utilities";
-import type { Dispatch, SetStateAction } from "react";
-import { type InboxFilterId } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
+import type { InboxScreenToolbarProps } from "@/components/panel/inbox-screen-toolbar-props";
 
 export function InboxScreenToolbar({
   roleLabel,
@@ -22,22 +20,7 @@ export function InboxScreenToolbar({
   setChimeMuted,
   notifyOffer,
   setNotifyOffer,
-}: {
-  roleLabel: string;
-  navIsCrm: boolean;
-  crmQueue: InboxConversation[];
-  replyQueueForUi: InboxConversation[];
-  filter: InboxFilterId;
-  replyFilter: InboxFilterId;
-  prevReply: InboxConversation | null;
-  openPrevReply: () => void;
-  openNextReply: () => void;
-  openNextCrm: () => void;
-  chimeMuted: boolean;
-  setChimeMuted: Dispatch<SetStateAction<boolean>>;
-  notifyOffer: boolean;
-  setNotifyOffer: Dispatch<SetStateAction<boolean>>;
-}) {
+}: InboxScreenToolbarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <InboxScreenToolbarTitle roleLabel={roleLabel} />

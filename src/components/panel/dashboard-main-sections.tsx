@@ -1,8 +1,7 @@
 import { DashboardAgentHomePanel } from "@/components/panel/dashboard-agent-home-panel";
 import { DashboardAgentPendingPanel } from "@/components/panel/dashboard-agent-pending-panel";
-import { DashboardEntradasPanel } from "@/components/panel/dashboard-entradas-panel";
 import { DashboardOpsPanel } from "@/components/panel/dashboard-ops-panel";
-import { DashboardStorePanel } from "@/components/panel/dashboard-store-panel";
+import { DashboardMainSectionsStore } from "@/components/panel/dashboard-main-sections-store";
 import { DashboardMainSectionsTail } from "@/components/panel/dashboard-main-sections-tail";
 import type { DashboardMainSectionsProps } from "@/components/panel/dashboard-main-sections-types";
 
@@ -27,31 +26,18 @@ export function DashboardMainSections({
   return (
     <>
       <DashboardOpsPanel cards={opsCards} />
-
       {agentHome ? <DashboardAgentHomePanel agentHome={agentHome} /> : null}
-
       {agentPendingSummary ? (
         <DashboardAgentPendingPanel agentPendingSummary={agentPendingSummary} canApproveCatalog={canApproveCatalog} />
       ) : null}
-
-      <DashboardStorePanel
+      <DashboardMainSectionsStore
+        canManageOrderMoney={canManageOrderMoney}
         storePeriod={storePeriod}
         basis={basis}
         onPeriodChange={onPeriodChange}
         onBasisChange={onBasisChange}
-        storeCards={data.storeCards}
-        storeSummary={data.storeSummary}
-        periodShift={data.periodShift}
-        canManageOrderMoney={canManageOrderMoney}
+        data={data}
       />
-
-      <DashboardEntradasPanel
-        orderWorkYours={data.orderWork.yours}
-        orderWorkOwnerMoney={data.orderWork.ownerMoney}
-        syncWorkCount={data.syncWorkCount}
-        canManageOrderMoney={canManageOrderMoney}
-      />
-
       <DashboardMainSectionsTail
         storeOrders={storeOrders}
         sizeGuides={sizeGuides}

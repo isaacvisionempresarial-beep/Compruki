@@ -1,15 +1,13 @@
-import { sendNotification, setVapidDetails } from "web-push";
+import { setVapidDetails } from "web-push";
 import {
   pushVapidConfigured,
   pushVapidPrivateKey,
   pushVapidPublicKey,
   pushVapidSubject,
 } from "@/server/push/env";
-import {
-  deletePushSubscriptionByEndpoint,
-  listTenantPushSubscriptions,
-} from "@/server/push/subscriptions";
+import { listTenantPushSubscriptions } from "@/server/push/subscriptions";
 import type { PanelPushPayload } from "@/server/push/send-types";
+import { deliverPushToSubscription } from "@/server/push/send-core-deliver-one";
 
 function ensureVapid() {
   if (!pushVapidConfigured()) return false;
@@ -41,25 +39,7 @@ export async function deliverToTenant(
   let sent = 0;
   await Promise.all(
     targets.map(async (row) => {
-      try {
-        await sendNotification(
-          {
-            endpoint: row.endpoint,
-            keys: { p256dh: row.p256dh, auth: row.auth },
-          },
-          body,
-          { TTL: 60 * 60, urgency: payload.kind === "order_incidencia" ? "high" : "normal" },
-        );
-        sent += 1;
-      } catch (error) {
-        const status =
-          error && typeof error === "object" && "statusCode" in error
-            ? Number((error as { statusCode?: number }).statusCode)
-            : 0;
-        if (status === 404 || status === 410) {
-          await deletePushSubscriptionByEndpoint(row.endpoint);
-        }
-      }
+      if (await deliverPushToSubscription(row, body, payload)) sent += 1;
     }),
   );
 

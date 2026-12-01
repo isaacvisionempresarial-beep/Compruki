@@ -7,11 +7,12 @@ import {
   pickProductVideo,
 } from "@/components/panel/use-product-editor-media-handlers";
 import { productEditorMediaDerived } from "@/components/panel/use-product-editor-media-state-derived";
+import { productEditorMediaStateReturn } from "@/components/panel/use-product-editor-media-state-return";
 import { useProductEditorMediaStateRefs } from "@/components/panel/use-product-editor-media-state-refs";
 
 export function useProductEditorMediaState(product: CatalogProduct | null) {
   const refs = useProductEditorMediaStateRefs();
-  const { savedImages, savedVideo, keptSavedCount, shownPhoto } = productEditorMediaDerived(
+  const derived = productEditorMediaDerived(
     product,
     refs.removed,
     refs.pendingPreviews,
@@ -22,7 +23,7 @@ export function useProductEditorMediaState(product: CatalogProduct | null) {
     await pickProductImages(event, {
       imagesRef: refs.imagesRef,
       previewsRef: refs.previewsRef,
-      savedImageCount: keptSavedCount,
+      savedImageCount: derived.keptSavedCount,
       pendingCount: refs.pendingPreviews.length,
       setPhotoIndex: refs.setPhotoIndex,
       setPendingPreviews: refs.setPendingPreviews,
@@ -42,25 +43,5 @@ export function useProductEditorMediaState(product: CatalogProduct | null) {
     });
   }
 
-  return {
-    imagesRef: refs.imagesRef,
-    imagePickerRef: refs.imagePickerRef,
-    videoRef: refs.videoRef,
-    videoPickerRef: refs.videoPickerRef,
-    pendingPreviews: refs.pendingPreviews,
-    videoPreview: refs.videoPreview,
-    imageNote: refs.imageNote,
-    imageError: refs.imageError,
-    removed: refs.removed,
-    photoIndex: refs.photoIndex,
-    clearVideo: refs.clearVideo,
-    setPhotoIndex: refs.setPhotoIndex,
-    setRemoved: refs.setRemoved,
-    setClearVideo: refs.setClearVideo,
-    onPickImages,
-    onPickVideo,
-    savedImages,
-    savedVideo,
-    shownPhoto,
-  };
+  return productEditorMediaStateReturn(refs, derived, onPickImages, onPickVideo);
 }

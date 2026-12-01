@@ -1,8 +1,8 @@
 "use client";
 
 import { OrdersListRow } from "@/components/panel/orders-list-row";
-import { emptyListMessage, orderGrid } from "@/components/panel/orders-screen-shared";
-import { cx } from "@/lib/cx";
+import { emptyListMessage } from "@/components/panel/orders-screen-shared";
+import { OrdersListSectionTableHeader } from "@/components/panel/orders-list-section-table-header";
 import type { OrderStatus } from "@/lib/demo-data";
 import type { CostGuide, OrderSpan, PriceGuide, SizeGuide, StoreOrder } from "@/lib/store-order";
 
@@ -36,18 +36,7 @@ export function OrdersListSectionTable({
 
   return (
     <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
-      <div
-        className={cx(
-          "hidden items-end gap-4 border-b border-line bg-canvas px-3 py-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase md:grid",
-          orderGrid,
-        )}
-      >
-        <span>Pedido</span>
-        <span>Cliente</span>
-        <span className="text-right">Total guardado</span>
-        <span>Estado</span>
-        <span>Abrir</span>
-      </div>
+      <OrdersListSectionTableHeader />
       <ul className="divide-y divide-line">
         {visible.map((order) => (
           <OrdersListRow

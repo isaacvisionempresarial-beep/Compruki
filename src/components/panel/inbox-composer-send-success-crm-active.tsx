@@ -2,16 +2,12 @@
 
 import { InboxComposerSendSuccessCrmSnooze } from "@/components/panel/inbox-composer-send-success-crm-snooze";
 import { InboxComposerSendSuccessCrmDone } from "@/components/panel/inbox-composer-send-success-crm-done";
+import type { InboxComposerSendSuccessCrmActiveProps } from "@/components/panel/inbox-composer-send-success-crm-active-props";
 import {
   followupStageLabel,
   forwardFollowupStage,
-  type FollowupStageId,
 } from "@/lib/crm-pipeline";
 import { inboxBtn as btn } from "@/lib/inbox-shared";
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-
-type ActionFn = (payload: FormData) => void;
 
 export function InboxComposerSendSuccessCrmActive({
   active,
@@ -23,17 +19,7 @@ export function InboxComposerSendSuccessCrmActive({
   markActiveCrmHigh,
   movingCrmStage,
   savingCrmMeta,
-}: {
-  active: InboxConversation;
-  activeFollowup: PhoneFollowupChip;
-  resolvingFollow: boolean;
-  resolveFollowAction: ActionFn;
-  advanceActiveCrmStage: (stage?: FollowupStageId | null) => void;
-  snoozeActiveCrm: (due: "today" | "tomorrow" | "plus2" | "plus7" | "clear") => void;
-  markActiveCrmHigh: () => void;
-  movingCrmStage: boolean;
-  savingCrmMeta: boolean;
-}) {
+}: InboxComposerSendSuccessCrmActiveProps) {
   const nextStage = forwardFollowupStage(activeFollowup.stage);
 
   return (

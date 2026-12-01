@@ -3,7 +3,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { cx } from "@/lib/cx";
 import { formatCop } from "@/lib/format";
-import { MoneyField } from "@/components/panel/product-editor-shared";
+import { ProductEditorPricingAmountsFields } from "@/components/panel/product-editor-pricing-amounts-fields";
 
 export function ProductEditorPricingAmounts({
   amounts,
@@ -27,40 +27,11 @@ export function ProductEditorPricingAmounts({
       {!canManageCommerce ? (
         <p className="mt-1 text-[11px] text-muted">Precio y publicación: solo propietario. Puedes cambiar disponibilidad.</p>
       ) : null}
-      <div className="mt-1.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        <MoneyField
-          label="Precio"
-          name="price"
-          title="Precio de venta"
-          value={amounts.price}
-          readOnly={!canManageCommerce}
-          onValue={(price) => setAmounts((current) => ({ ...current, price }))}
-        />
-        <MoneyField
-          label="Costo"
-          name="cost"
-          title="Costo del producto"
-          value={amounts.cost}
-          readOnly={!canManageCommerce}
-          onValue={(cost) => setAmounts((current) => ({ ...current, cost }))}
-        />
-        <MoneyField
-          label="Envío"
-          name="shipping"
-          title="Envío estimado"
-          value={amounts.shipping}
-          readOnly={!canManageCommerce}
-          onValue={(shipping) => setAmounts((current) => ({ ...current, shipping }))}
-        />
-        <MoneyField
-          label="Comisiones"
-          name="commissions"
-          title="Comisiones estimadas"
-          value={amounts.commissions}
-          readOnly={!canManageCommerce}
-          onValue={(commissions) => setAmounts((current) => ({ ...current, commissions }))}
-        />
-      </div>
+      <ProductEditorPricingAmountsFields
+        amounts={amounts}
+        setAmounts={setAmounts}
+        canManageCommerce={canManageCommerce}
+      />
       {margin !== null && margin < 0 ? (
         <p className="mt-1.5 text-[11px] text-warning">Margen negativo: revísalo antes de publicar.</p>
       ) : null}
