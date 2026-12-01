@@ -20,10 +20,7 @@ export function CheckoutScreenFormFields({ checkout, state, pending }: {
       </div>
       <div className="space-y-3 lg:order-1">
         <CheckoutScreenFormDelivery checkout={checkout} />
-        <CheckoutPaymentSection
-          accepted={checkout.accepted} setAccepted={checkout.setAccepted} state={state}
-          handoff={checkout.handoff} total={checkout.total} pending={pending} canConfirm={checkout.canConfirm}
-        />
+        <CheckoutPaymentSection accepted={checkout.accepted} setAccepted={checkout.setAccepted} state={state} handoff={checkout.handoff} total={checkout.total} pending={pending} canConfirm={checkout.canConfirm} />
       </div>
     </>
   );

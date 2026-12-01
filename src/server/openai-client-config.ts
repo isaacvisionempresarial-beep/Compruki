@@ -18,11 +18,7 @@ export function openAIKeyConfigured() {
 }
 
 export function createClient(apiKey: string, timeoutMs = PROBE_TIMEOUT_MS) {
-  return new OpenAI({
-    apiKey,
-    timeout: timeoutMs,
-    maxRetries: 0,
-  });
+  return new OpenAI({ apiKey, timeout: timeoutMs, maxRetries: 0 });
 }
 
 export function copPerThousandTokens() {

@@ -11,10 +11,7 @@ export function AddProductSkuField({ orderId, products, sku, setSku, setVariant 
       <select
         id={`agregar-${orderId}`} name="sku" value={sku}
         title="Elegirlo no agrega el producto ni cobra."
-        onChange={(event) => {
-          setSku(event.target.value);
-          setVariant("");
-        }}
+        onChange={(event) => { setSku(event.target.value); setVariant(""); }}
         className={freightInput}
       >
         <option value="">Elige un producto</option>

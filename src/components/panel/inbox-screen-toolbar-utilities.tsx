@@ -10,22 +10,14 @@ export function InboxScreenToolbarUtilities({ chimeMuted, setChimeMuted, notifyO
   return (
     <div className="flex items-center gap-1 border-l border-line pl-1.5">
       <button
-        type="button"
-        className={btn}
+        type="button" className={btn} aria-pressed={chimeMuted}
         title={chimeMuted ? "Activar pitido al llegar un mensaje" : "Silenciar pitido al llegar un mensaje"}
-        aria-pressed={chimeMuted}
-        onClick={() => {
-          const next = !chimeMuted;
-          setChimeMuted(next);
-          setInboxArrivalChimeMuted(next);
-        }}
+        onClick={() => { const next = !chimeMuted; setChimeMuted(next); setInboxArrivalChimeMuted(next); }}
       >
         {chimeMuted ? "Mute" : "Sonido"}
       </button>
       {notifyOffer ? <InboxScreenToolbarUtilitiesNotify setNotifyOffer={setNotifyOffer} /> : null}
-      <Link href="/panel/whatsapp" className={btn} title="Conexión Meta WhatsApp">
-        Meta
-      </Link>
+      <Link href="/panel/whatsapp" className={btn} title="Conexión Meta WhatsApp">Meta</Link>
     </div>
   );
 }

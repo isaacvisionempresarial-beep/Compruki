@@ -4,24 +4,18 @@ import { resolveWhatsAppBusinessAccountId } from "@/server/whatsapp/meta-client-
 import { ensureWhatsAppAppSubscription } from "@/server/whatsapp/meta-client-webhook-subscribe";
 import { whatsAppInboundSummary } from "@/server/whatsapp/meta-client-webhook-summary";
 
-/**
- * Hace que Meta entregue eventos de este número a Compruki (subscribed_apps + callback; sin eso Actividad no
- * recibe webhooks). No pisa un callback de app de otro host (p. ej. ConexionIA): solo el override del número.
- */
+/** Hace que Meta entregue eventos de este número a Compruki (subscribed_apps + callback; sin eso Actividad no recibe webhooks).
+ * No pisa un callback de app de otro host (p. ej. ConexionIA): solo el override del número. */
 export async function ensureWhatsAppInbound(env: MetaWaEnv, callbackUrl: string): Promise<string> {
   const notes: string[] = []; let wabaSubscribed = false;
   const wabaId = (await resolveWhatsAppBusinessAccountId(env)) || env.businessAccountId;
   if (wabaId) {
-    try {
-      await metaRequest(env, `${wabaId}/subscribed_apps`, "POST");
-      wabaSubscribed = true;
-    } catch { /* Meta UI «Suscribir webhooks» + override del número suelen bastar. */ }
+    try { await metaRequest(env, `${wabaId}/subscribed_apps`, "POST"); wabaSubscribed = true; } catch { /* Meta UI «Suscribir webhooks» + override del número suelen bastar. */ }
   }
 
   let callbackReady = await ensureWhatsAppAppSubscription(env, callbackUrl, notes);
   try {
-    const webhook_configuration = { override_callback_uri: callbackUrl, verify_token: env.verifyToken };
-    await metaRequest(env, env.phoneNumberId, "POST", { webhook_configuration });
+    await metaRequest(env, env.phoneNumberId, "POST", { webhook_configuration: { override_callback_uri: callbackUrl, verify_token: env.verifyToken } });
     callbackReady = true;
   } catch (error) {
     if (!callbackReady) throw error;

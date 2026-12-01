@@ -16,14 +16,8 @@ export function CartItemRowBodyDetails({
 }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3">
-      <CartItemRowInfo
-        line={line} product={product} payableLine={payableLine} unit={unit}
-        onRemove={onRemove} onSetVariant={onSetVariant}
-      />
-      <CartItemRowFooter
-        line={line} product={product} payableLine={payableLine} unit={unit}
-        lineTotal={lineTotal} onSetQuantity={onSetQuantity}
-      />
+      <CartItemRowInfo line={line} product={product} payableLine={payableLine} unit={unit} onRemove={onRemove} onSetVariant={onSetVariant} />
+      <CartItemRowFooter line={line} product={product} payableLine={payableLine} unit={unit} lineTotal={lineTotal} onSetQuantity={onSetQuantity} />
     </div>
   );
 }

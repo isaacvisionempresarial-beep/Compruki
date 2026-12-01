@@ -12,13 +12,8 @@ export async function runSendProductQuestion(sku: string, question: string): Pro
   const loaded = await loadPublishedProduct(sku);
   if ("fail" in loaded) return loaded.fail;
   const { product } = loaded;
-  const autoReply = answerProductQuestion(
-    {
-      description: product.description, highlights: product.highlights, answers: product.answers,
-      price: product.price, available: product.available, variants: product.variants, sizeKind: product.sizeKind,
-    },
-    question,
-  );
+  const { description, highlights, answers, price, available, variants, sizeKind } = product;
+  const autoReply = answerProductQuestion({ description, highlights, answers, price, available, variants, sizeKind }, question);
   if (!productQuestionNeedsHandoff(autoReply)) {
     return { error: "La ficha ya responde eso. No hace falta enviarla a la tienda.", message: null };
   }

@@ -20,9 +20,6 @@ export function useDeliveryFormState(order: StoreOrder) {
     if (fields.city && !listed.includes(fields.city)) listed.unshift(fields.city);
     return listed;
   }, [fields.department, fields.city]);
-  const { canSave, previewText } = buildDeliveryFormDraft(order, {
-    name: fields.name, phone: fields.phone, documentId: fields.documentId, city: fields.city,
-    department: fields.department, address: fields.address, reference: fields.reference,
-  });
+  const { canSave, previewText } = buildDeliveryFormDraft(order, { name: fields.name, phone: fields.phone, documentId: fields.documentId, city: fields.city, department: fields.department, address: fields.address, reference: fields.reference });
   return { ...fields, departments, cities, canSave, previewText };
 }

@@ -7,24 +7,15 @@ import { defaultQuickRepliesAll, type TenantQuickReplyAll } from "@/server/tenan
 export async function listTenantQuickRepliesAll(tenantId?: string): Promise<TenantQuickReplyAll[]> {
   try {
     const id = tenantId ?? (await getPilotTenantId());
-    const supabase = createAdminSupabase();
-    const { data, error } = await supabase
-      .from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order")
-      .eq("tenant_id", id)
-      .order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(300);
+    const { data, error } = await createAdminSupabase().from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order")
+      .eq("tenant_id", id).order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(300);
     if (error) {
       if (missingTable(error.message)) return defaultQuickRepliesAll();
       throw new Error(error.message);
     }
     return (data ?? []).map((row) => {
       const mapped = mapRow(row as Record<string, unknown>);
-      return {
-        ...mapped,
-        enabled: (row as { enabled?: boolean }).enabled !== false,
-        sortOrder: Number((row as { sort_order?: number }).sort_order ?? 100),
-      };
+      return { ...mapped, enabled: (row as { enabled?: boolean }).enabled !== false, sortOrder: Number((row as { sort_order?: number }).sort_order ?? 100) };
     });
-  } catch {
-    return defaultQuickRepliesAll();
-  }
+  } catch { return defaultQuickRepliesAll(); }
 }

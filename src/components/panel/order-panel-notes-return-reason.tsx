@@ -16,10 +16,8 @@ export function ReturnReasonForm({ order }: { order: StoreOrder }) {
 
   return (
     <form action={reasonAction} className="grid gap-3 rounded-[10px] border border-line bg-canvas px-3 py-2">
-      <input type="hidden" name="orderId" value={order.id} />
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Devolución</p>
-      <OrderPanelNotesReasonField
-        orderId={order.id} fieldId="motivo-devolucion" label="Motivo de la devolución" reason={reason} setReason={setReason}
+      <input type="hidden" name="orderId" value={order.id} /><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Devolución</p>
+      <OrderPanelNotesReasonField orderId={order.id} fieldId="motivo-devolucion" label="Motivo de la devolución" reason={reason} setReason={setReason}
         help="Lo ve en su pedido y en el mensaje. Vacío o sin un cambio: el botón queda bloqueado. No cambia el estado ni sale en el texto para Dropi. El total guardado no cambia."
       />
       <MotivoMessagePreview order={order} next={next} canSave={canSave} />

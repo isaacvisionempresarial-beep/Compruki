@@ -1,9 +1,4 @@
-import {
-  isSizeKind,
-  normalizeAssets,
-  PRODUCT_IMAGE_TYPES,
-  type CatalogProduct,
-} from "@/lib/catalog";
+import { isSizeKind, normalizeAssets, PRODUCT_IMAGE_TYPES, type CatalogProduct } from "@/lib/catalog";
 import { loadProducts, saveProducts } from "@/server/pg-persistence";
 
 export async function readProducts() {

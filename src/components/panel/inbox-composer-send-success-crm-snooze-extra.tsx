@@ -13,13 +13,7 @@ export function InboxComposerSendSuccessCrmSnoozeExtra({ activeFollowup, snoozeA
       <button type="button" className={btn} title="Posponer 7 días" disabled={savingCrmMeta} onClick={() => snoozeActiveCrm("plus7")}>
         {savingCrmMeta ? "…" : "+7d"}
       </button>
-      <button
-        type="button"
-        className={btn}
-        title="Marcar prioridad alta (tecla P)"
-        disabled={savingCrmMeta || activeFollowup.high}
-        onClick={markActiveCrmHigh}
-      >
+      <button type="button" className={btn} title="Marcar prioridad alta (tecla P)" disabled={savingCrmMeta || activeFollowup.high} onClick={markActiveCrmHigh}>
         {savingCrmMeta ? "…" : "Alta"}
       </button>
       {activeFollowup.dueAt ? (

@@ -14,13 +14,8 @@ export async function signIn(_state: SignInState, formData: FormData): Promise<S
   const supabase = await createServerSupabase();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
-    if (error.message.toLowerCase().includes("email not confirmed")) {
-      return { error: "El correo aún no está confirmado en Supabase Auth." };
-    }
-    return {
-      error:
-        "Correo o contraseña incorrectos. Si acabas de crear el usuario, usa la contraseña exacta de Supabase (o cámbiala aquí).",
-    };
+    if (error.message.toLowerCase().includes("email not confirmed")) return { error: "El correo aún no está confirmado en Supabase Auth." };
+    return { error: "Correo o contraseña incorrectos. Si acabas de crear el usuario, usa la contraseña exacta de Supabase (o cámbiala aquí)." };
   }
   redirect("/panel");
 }

@@ -20,11 +20,8 @@ export function useInboxScreenSessionBundle(input: UseInboxScreenSessionBundleIn
   const state = useInboxScreenSessionBundleState({
     initialConversations: input.initialConversations, initialActiveId: input.initialActiveId, initialMessages: input.initialMessages,
     initialActiveOrders: input.initialActiveOrders ?? [], initialActiveOrderExtra: input.initialActiveOrderExtra ?? 0,
-    initialActiveFollowup: input.initialActiveFollowup ?? null, initialActiveFollowups: input.initialActiveFollowups ?? [],
-    initialCrmById: input.initialCrmById ?? {},
+    initialActiveFollowup: input.initialActiveFollowup ?? null, initialActiveFollowups: input.initialActiveFollowups ?? [], initialCrmById: input.initialCrmById ?? {},
   });
-
   useInboxBundleSync(inboxScreenSessionBundleSyncArgs(input, state));
-
   return { ...state, conversations: state.bundle.conversations, activeId: state.bundle.activeId, messages: state.bundle.messages, crmById: state.bundle.crmById };
 }

@@ -1,11 +1,4 @@
-export type {
-  CatalogAsset,
-  CatalogProduct,
-  PriceHistoryEntry,
-  ProductDraft,
-  ProductImageType,
-  SizeKind,
-} from "@/lib/catalog-types";
+export type { CatalogAsset, CatalogProduct, PriceHistoryEntry, ProductDraft, ProductImageType, SizeKind } from "@/lib/catalog-types";
 
 export {
   MAX_PRODUCT_IMAGES,
@@ -19,13 +12,7 @@ export { productMargin, publicationLabel } from "@/lib/catalog-margin";
 
 export { parsePesos, parseVariants } from "@/lib/catalog-parsers";
 
-export {
-  isSizeKind,
-  sizeChoiceLabel,
-  sizeChoiceSentence,
-  validSizeName,
-  variantFits,
-} from "@/lib/catalog-sizes";
+export { isSizeKind, sizeChoiceLabel, sizeChoiceSentence, validSizeName, variantFits } from "@/lib/catalog-sizes";
 
 export { changeSummary, validateProduct } from "@/lib/catalog-validation";
 

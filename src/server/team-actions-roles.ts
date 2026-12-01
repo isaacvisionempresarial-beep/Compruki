@@ -8,17 +8,13 @@ import type { TeamActionState } from "@/server/team-actions-types";
 
 export { updateRoleAction } from "@/server/team-actions-roles-update";
 
-export async function createRoleAction(
-  _state: TeamActionState,
-  formData: FormData,
-): Promise<TeamActionState> {
+export async function createRoleAction(_state: TeamActionState, formData: FormData): Promise<TeamActionState> {
   const access = await assertPermission("users_manage");
   if (!access) return { error: "No tienes permiso para crear roles.", ok: null, members: [], roles: [] };
 
   try {
     await createTeamRole(access.tenantId, {
-      label: String(formData.get("label") || ""), description: String(formData.get("description") || ""),
-      permissions: parsePermissionsForm(formData),
+      label: String(formData.get("label") || ""), description: String(formData.get("description") || ""), permissions: parsePermissionsForm(formData),
     });
     revalidatePath("/panel/usuarios");
     const data = await teamActionsSnapshot(access.tenantId);

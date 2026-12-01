@@ -4,11 +4,7 @@ import { extractOrderNumber, extractSku, scrubRouteFocus } from "@/server/agent-
 export { extractOrderNumber, extractSku, planHasWork } from "@/server/agent-central-route-plan-extract";
 
 /** Interpreta JSON de OpenAI para el plan de enrutado. */
-export function parseOpenAIRoutePlan(
-  raw: string,
-  fallbackSku: string,
-  fallbackOrder = "",
-): Omit<RoutePlan, "via" | "costEstimateCop"> | null {
+export function parseOpenAIRoutePlan(raw: string, fallbackSku: string, fallbackOrder = ""): Omit<RoutePlan, "via" | "costEstimateCop"> | null {
   try {
     const data = JSON.parse(raw) as Record<string, unknown>;
     const skuRaw = typeof data.sku === "string" ? data.sku.trim().toUpperCase() : "";
@@ -22,7 +18,5 @@ export function parseOpenAIRoutePlan(
       wantsCrm: Boolean(data.crm), wantsOrders: Boolean(data.orders), wantsQuestions: Boolean(data.questions),
       sku, orderNumber, focus,
     };
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }

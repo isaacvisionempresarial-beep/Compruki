@@ -14,12 +14,7 @@ export function InboxScreenArrivalNotice({ arrivalNotice, setArrivalNotice, setF
         type="button"
         className={btnDark}
         title="Abrir y asignarme si está libre"
-        onClick={() => {
-          const id = arrivalNotice.id;
-          setArrivalNotice(null);
-          setFilter("awaiting");
-          openConversation(id, { claimIfFree: true });
-        }}
+        onClick={() => { const id = arrivalNotice.id; setArrivalNotice(null); setFilter("awaiting"); openConversation(id, { claimIfFree: true }); }}
       >
         Abrir
       </button>

@@ -18,13 +18,7 @@ export function DashboardStorePanelControlsGrid({ storePeriod, basis, onPeriodCh
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Período</p>
           <p className="text-[11px] leading-4 text-muted">No recorta Por atender ni cobra.</p>
         </div>
-        <PeriodControl
-          period={storePeriod}
-          onChange={onPeriodChange}
-          name="periodo-tienda"
-          legend="Período de los pedidos de la tienda"
-          wide
-        />
+        <PeriodControl period={storePeriod} onChange={onPeriodChange} name="periodo-tienda" legend="Período de los pedidos de la tienda" wide />
       </div>
     </div>
   );

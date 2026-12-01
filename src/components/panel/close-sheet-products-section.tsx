@@ -4,13 +4,7 @@ import { resultsByProduct, type CostGuide, type OrderSpan, type PriceGuide, type
 
 type ProductResultRow = ReturnType<typeof resultsByProduct>[number];
 
-export function CloseSheetProductsSection({ period, products, orders, priceGuides, costGuides }: {
-  period: OrderSpan;
-  products: ProductResultRow[];
-  orders: StoreOrder[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-}) {
+export function CloseSheetProductsSection({ period, products, orders, priceGuides, costGuides }: { period: OrderSpan; products: ProductResultRow[]; orders: StoreOrder[]; priceGuides: PriceGuide[]; costGuides: CostGuide[]; }) {
   return (
     <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-3">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Por producto</p>

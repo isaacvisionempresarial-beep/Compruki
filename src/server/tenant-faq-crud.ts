@@ -6,12 +6,9 @@ export { deleteTenantFaqEntry, upsertTenantFaqEntry } from "@/server/tenant-faq-
 
 export async function probeTenantFaqTable(): Promise<boolean> {
   try {
-    const supabase = createAdminSupabase();
-    const { error } = await supabase.from("tenant_faq_entries").select("id").limit(1);
+    const { error } = await createAdminSupabase().from("tenant_faq_entries").select("id").limit(1);
     return !error || !missingFaqTable(error.message);
-  } catch {
-    return false;
-  }
+  } catch { return false; }
 }
 
 export async function listTenantFaq(tenantId?: string): Promise<TenantFaqEntry[]> {
@@ -21,12 +18,7 @@ export async function listTenantFaq(tenantId?: string): Promise<TenantFaqEntry[]
     const { data, error } = await supabase
       .from("tenant_faq_entries").select("id, category, question, answer, keywords, enabled, sort_order, updated_at")
       .eq("tenant_id", id).order("sort_order", { ascending: true }).limit(500);
-    if (error) {
-      if (missingFaqTable(error.message)) return [];
-      throw new Error(error.message);
-    }
+    if (error) { if (missingFaqTable(error.message)) return []; throw new Error(error.message); }
     return (data ?? []).map((row) => mapFaqRow(row as Record<string, unknown>));
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }

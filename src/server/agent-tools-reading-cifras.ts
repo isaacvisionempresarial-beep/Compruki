@@ -1,9 +1,5 @@
 import { formatCop } from "@/lib/format";
-import type {
-  MarginBreakdown,
-  OrderFinancials,
-  ProductScenarios,
-} from "@/server/agent-tools-margin";
+import type { MarginBreakdown, OrderFinancials, ProductScenarios } from "@/server/agent-tools-margin";
 import type { AnalystReading } from "@/server/agent-tools-reading-types";
 import { cifrasFocusBullets } from "@/server/agent-tools-reading-cifras-focus";
 
@@ -22,10 +18,5 @@ export function buildCifrasReading(
     }. No es utilidad realizada.`,
   );
 
-  return {
-    focusSku: focus,
-    bullets,
-    via: "cifras",
-    costEstimateCop: 0,
-  };
+  return { focusSku: focus, bullets, via: "cifras", costEstimateCop: 0 };
 }

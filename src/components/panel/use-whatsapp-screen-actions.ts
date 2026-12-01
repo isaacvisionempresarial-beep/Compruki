@@ -5,11 +5,7 @@ import { useWhatsAppScreenActionStates } from "@/components/panel/use-whatsapp-s
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 import type { RecentWaMessage, WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
-export function useWhatsAppScreenActions(
-  initialConnection: WhatsAppConnectionState,
-  initialRecent: RecentWaMessage[],
-  initialTemplates: WhatsAppTemplateRow[],
-) {
+export function useWhatsAppScreenActions( initialConnection: WhatsAppConnectionState, initialRecent: RecentWaMessage[], initialTemplates: WhatsAppTemplateRow[] ) {
   const states = useWhatsAppScreenActionStates();
   const derived = whatsappScreenDerived(initialConnection, initialRecent, initialTemplates, states.verifyState, states.sendState, states.tplState, states.listState);
 

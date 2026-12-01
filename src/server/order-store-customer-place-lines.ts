@@ -13,13 +13,8 @@ export function buildCheckoutLines(input: CheckoutInput, catalog: CatalogProduct
       return { error: "Un producto del carrito ya no se puede pedir. Vuelve a la tienda y revísalo.", lines: [] };
     }
     lines.push({
-      sku: product.sku,
-      title: product.title,
-      unitPrice: product.price,
-      unitCost: product.cost,
-      unitShipping: product.shipping,
-      unitCommissions: product.commissions,
-      quantity: line.quantity,
+      sku: product.sku, title: product.title, unitPrice: product.price, unitCost: product.cost,
+      unitShipping: product.shipping, unitCommissions: product.commissions, quantity: line.quantity,
       ...(variant ? { variant, ...(product.sizeKind ? { sizeKind: product.sizeKind } : {}) } : {}),
     });
   }

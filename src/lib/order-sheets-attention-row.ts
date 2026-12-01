@@ -4,13 +4,7 @@ import { accountHoldNote, type CostGuide } from "@/lib/order-costs";
 import { costDrift, costDriftNote, orderPriceStayNote, type PriceGuide } from "@/lib/order-drift";
 import { appendAttentionRowCtaLines } from "@/lib/order-sheets-attention-row-cta";
 
-export function attentionRowCopyText<T extends AttentionOrder>(
-  queueTitle: string,
-  row: { order: T; note: string; also: string[]; cta: string },
-  canManageOrderMoney = true,
-  priceGuides: PriceGuide[] = [],
-  costGuides: CostGuide[] = [],
-): string {
+export function attentionRowCopyText<T extends AttentionOrder>(queueTitle: string, row: { order: T; note: string; also: string[]; cta: string }, canManageOrderMoney = true, priceGuides: PriceGuide[] = [], costGuides: CostGuide[] = []): string {
   const place = [row.order.city, row.order.department].filter(Boolean).join(" · ");
   const lines = [queueTitle, `${row.order.number} · ${row.order.customerName}${place ? ` · ${place}` : ""}`, row.note];
   if (row.also.length > 0) lines.push(`También: ${row.also.join(", ")}.`);

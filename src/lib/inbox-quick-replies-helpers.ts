@@ -17,12 +17,6 @@ export function inboxMediaLabel(messageType: string) {
 }
 
 /** Borrador de estado con el pedido más reciente del chat. */
-export function orderStatusQuickReply(
-  order: { number: string; statusLabel: string },
-  contactName: string,
-) {
-  return fillInboxQuickReply(
-    `Hola{nombre}, tu pedido ${order.number} está en: ${order.statusLabel}. ¿Te ayudo con algo más?`,
-    contactName,
-  );
+export function orderStatusQuickReply(order: { number: string; statusLabel: string }, contactName: string) {
+  return fillInboxQuickReply(`Hola{nombre}, tu pedido ${order.number} está en: ${order.statusLabel}. ¿Te ayudo con algo más?`, contactName);
 }

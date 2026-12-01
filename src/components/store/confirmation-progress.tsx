@@ -1,18 +1,10 @@
 "use client";
 
-import {
-  customerMissingReasonNote,
-  customerStatusNote,
-  customerSteps,
-  type CustomerOrder,
-} from "@/lib/store-order";
+import { customerMissingReasonNote, customerStatusNote, customerSteps, type CustomerOrder } from "@/lib/store-order";
 import type { CustomerSizeChoice } from "@/components/store/confirmation-shared";
 import { OrderProgressSteps } from "@/components/store/confirmation-progress-steps";
 
-export {
-  deliveryFollowUp,
-  nextStepCopy,
-} from "@/components/store/confirmation-progress-copy";
+export { deliveryFollowUp, nextStepCopy } from "@/components/store/confirmation-progress-copy";
 
 export function OrderProgress({ order, sizes }: { order: CustomerOrder; sizes: CustomerSizeChoice[] }) {
   const steps = customerSteps(order.status);

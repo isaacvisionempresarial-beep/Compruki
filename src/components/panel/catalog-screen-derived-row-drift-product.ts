@@ -1,7 +1,4 @@
-import {
-  fichaDriftNote, outsideCostCopyNote, skuCostGroupNote, skuCostGroups,
-  skuCostPreviewNote, storedSkuLines, type StoreOrder,
-} from "@/lib/store-order";
+import { fichaDriftNote, outsideCostCopyNote, skuCostGroupNote, skuCostGroups, skuCostPreviewNote, storedSkuLines, type StoreOrder } from "@/lib/store-order";
 import { type CatalogProduct } from "@/lib/catalog";
 import type { CatalogRowDrift } from "@/components/panel/catalog-screen-derived-types";
 import { catalogScreenDerivedRowDriftProductNumbers } from "@/components/panel/catalog-screen-derived-row-drift-product-numbers";
@@ -22,10 +19,6 @@ export function catalogScreenDerivedRowDriftProduct(
     plan: skuCostGroupNote(skuCostGroups(skuLines, costShape)),
     preview: skuCostPreviewNote(orders, product.sku, { sku: product.sku, ...costShape }),
     outside: outsideCostCopyNote(skuLines, costShape),
-    numbers,
-    pending,
-    cancel,
-    incidence,
-    returned,
+    numbers, pending, cancel, incidence, returned,
   };
 }

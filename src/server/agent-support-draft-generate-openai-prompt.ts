@@ -14,13 +14,9 @@ export const SUPPORT_DRAFT_SYSTEM = [
 export function supportDraftUserPayload(order: StoreOrder) {
   const firstName = order.customerName.trim().split(/\s+/)[0] ?? "";
   return {
-    number: order.number,
-    status: order.status,
-    statusLabel: STATUS_LABEL[order.status],
-    reason: order.customerReason?.trim().slice(0, 200) || null,
-    totalLabel: formatCop(order.total),
-    hasProviderRef: Boolean(order.providerRef?.trim()),
-    collected: order.collected,
+    number: order.number, status: order.status, statusLabel: STATUS_LABEL[order.status],
+    reason: order.customerReason?.trim().slice(0, 200) || null, totalLabel: formatCop(order.total),
+    hasProviderRef: Boolean(order.providerRef?.trim()), collected: order.collected,
     firstName: firstName.length >= 2 ? firstName : null,
     city: order.city,
   };

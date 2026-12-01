@@ -20,10 +20,8 @@ export function QuickRepliesPanel({ replies, ready }: { replies: QuickReplyRow[]
     <section className={card} aria-labelledby="quick-replies">
       <QuickRepliesPanelHeader replyCount={replies.length} ready={ready} error={error} flash={flash} />
       <QuickRepliesPanelNewForm saveAction={saveAction} saving={saving} ready={ready} />
-      <QuickRepliesPanelList
-        replies={replies} editingId={editingId} setEditingId={setEditingId} saveAction={saveAction}
-        deleteAction={deleteAction} saving={saving} deleting={deleting} ready={ready}
-      />
+      <QuickRepliesPanelList replies={replies} editingId={editingId} setEditingId={setEditingId} saveAction={saveAction}
+        deleteAction={deleteAction} saving={saving} deleting={deleting} ready={ready} />
     </section>
   );
 }

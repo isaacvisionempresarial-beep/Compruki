@@ -4,10 +4,9 @@ import { deliveryStatusDetail } from "@/server/whatsapp/webhook-process-statuses
 
 export { formatTemplateStatusNote, isTemplateStatusChange } from "@/server/whatsapp/webhook-process-statuses-template";
 
-export async function processWebhookDeliveryStatuses(
-  tenantId: string,
-  statuses: NonNullable<NonNullable<NonNullable<WebhookPayload["entry"]>[number]["changes"]>[number]["value"]>["statuses"],
-): Promise<number> {
+type WebhookValue = NonNullable<NonNullable<NonNullable<WebhookPayload["entry"]>[number]["changes"]>[number]["value"]>;
+
+export async function processWebhookDeliveryStatuses(tenantId: string, statuses: WebhookValue["statuses"]): Promise<number> {
   let count = 0;
   for (const status of statuses || []) {
     if (!status.id || !status.status) continue;

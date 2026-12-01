@@ -1,13 +1,7 @@
 "use client";
 
-export function ProductDangerZoneStatus({
-  deleteError,
-  deactivateError,
-  deactivateMessage,
-}: {
-  deleteError?: string | null;
-  deactivateError?: string | null;
-  deactivateMessage?: string | null;
+export function ProductDangerZoneStatus({ deleteError, deactivateError, deactivateMessage }: {
+  deleteError?: string | null; deactivateError?: string | null; deactivateMessage?: string | null;
 }) {
   return (
     <>

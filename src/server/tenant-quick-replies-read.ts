@@ -7,21 +7,16 @@ export { listTenantQuickRepliesAll } from "@/server/tenant-quick-replies-read-al
 
 export async function probeTenantQuickRepliesTable(): Promise<boolean> {
   try {
-    const supabase = createAdminSupabase();
-    const { error } = await supabase.from("tenant_quick_replies").select("id").limit(1);
+    const { error } = await createAdminSupabase().from("tenant_quick_replies").select("id").limit(1);
     return !error || !missingTable(error.message);
-  } catch {
-    return false;
-  }
+  } catch { return false; }
 }
 
 export async function listTenantQuickReplies(tenantId?: string): Promise<InboxQuickReply[]> {
   try {
     const id = tenantId ?? (await getPilotTenantId());
-    const supabase = createAdminSupabase();
-    const { data, error } = await supabase
-      .from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order")
-      .eq("tenant_id", id).eq("enabled", true)
+    const { data, error } = await createAdminSupabase()
+      .from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order").eq("tenant_id", id).eq("enabled", true)
       .order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(200);
     if (error) throw new Error(error.message);
     const rows = (data ?? []).map((row) => mapRow(row as Record<string, unknown>));

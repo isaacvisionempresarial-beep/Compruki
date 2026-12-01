@@ -19,14 +19,10 @@ export async function prioritizeFollowupsAction() {
     redirect(clientesRedirect({ agente: "AG-07", agenteError: policy.reason.slice(0, 280) }));
   }
 
-  const pack = await generateFollowupPriority();
-  const via = pack.via === "openai" ? "openai" : "plantilla";
+  const pack = await generateFollowupPriority(), via = pack.via === "openai" ? "openai" : "plantilla";
   await recordAgentRun({
-    agentId: "AG-07",
-    status: "succeeded",
-    costEstimateCop: pack.costEstimateCop,
-    summary: [`Clientes priorizar ${via}`, `${pack.suggestions.length} sugerencia(s)`, "no creó tareas ni envió"].join(" · "),
-    ...who,
+    agentId: "AG-07", status: "succeeded", costEstimateCop: pack.costEstimateCop,
+    summary: [`Clientes priorizar ${via}`, `${pack.suggestions.length} sugerencia(s)`, "no creó tareas ni envió"].join(" · "), ...who,
   });
   redirect(clientesRedirect({ prioridad: "1" }));
 }

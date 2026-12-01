@@ -9,9 +9,7 @@ export function ConfirmationDeliveryTools({ pending, canSave, error, previewText
     <>
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pago</p>
       <p className="mt-0.5 text-sm font-semibold">Pago contra entrega</p>
-      <p className="mt-0.5 text-xs leading-5 text-muted">
-        Guardar la entrega no cobra. El total guardado no cambia. Pagas al recibir.
-      </p>
+      <p className="mt-0.5 text-xs leading-5 text-muted">Guardar la entrega no cobra. El total guardado no cambia. Pagas al recibir.</p>
       {previewText ? (
         <details>
           <summary className="cursor-pointer">

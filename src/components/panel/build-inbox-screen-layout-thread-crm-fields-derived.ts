@@ -7,8 +7,7 @@ export function buildInboxThreadCrmProps(input: BuildInboxScreenLayoutThreadCrmI
   const { actions } = session;
 
   return {
-    setMobilePane: session.setMobilePane,
-    renameAction: actions.renameAction, renaming: actions.renaming,
+    setMobilePane: session.setMobilePane, renameAction: actions.renameAction, renaming: actions.renaming,
     assignAction: actions.assignAction, assigning: actions.assigning,
     assigneeName: navigation.assigneeName, assignees, actorUserId,
     takeOverAction: actions.takeOverAction, takingOver: actions.takingOver,
@@ -21,9 +20,7 @@ export function buildInboxThreadCrmProps(input: BuildInboxScreenLayoutThreadCrmI
     crmNoteAction: actions.crmNoteAction, savingCrmNote: actions.savingCrmNote,
     resolveFollowAction: actions.resolveFollowAction, resolvingFollow: actions.resolvingFollow,
     crmMetaAction: actions.crmMetaAction, savingCrmMeta: actions.savingCrmMeta,
-    navIsCrm: navigation.navIsCrm,
-    nextReply: navigation.nextReply ?? null,
-    openNextReply: navigation.openNextReply,
+    navIsCrm: navigation.navIsCrm, nextReply: navigation.nextReply ?? null, openNextReply: navigation.openNextReply,
     ...inboxThreadCrmActiveFields({ activeThread }),
   };
 }

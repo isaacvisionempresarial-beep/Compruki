@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  claimInboxArrivalNotice,
-  tryInboxDesktopArrivalNotification,
-} from "@/components/panel/use-inbox-arrival-signal-derived";
+import { claimInboxArrivalNotice, tryInboxDesktopArrivalNotification } from "@/components/panel/use-inbox-arrival-signal-derived";
 import type { UseInboxArrivalSignalProps } from "@/components/panel/use-inbox-arrival-signal-props";
 
 /** Detecta subida de no leídos, toca aviso in-app y Notification API. */

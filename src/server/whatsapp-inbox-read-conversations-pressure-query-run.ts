@@ -14,15 +14,10 @@ export async function runPressureQueryWithBotFallback(input: {
   const { base, filter, actorUserId, windowClosedAt, urgentBefore, ascending, capped, first } = input;
   if (first.error) {
     if (filter === "bot") return [];
-    let fallback = base(CONVERSATION_SELECT_BASIC);
-    const retryFiltered = applyPressurePredicates(fallback, filter, actorUserId, windowClosedAt, urgentBefore, { includeBotCols: false });
+    const retryFiltered = applyPressurePredicates(base(CONVERSATION_SELECT_BASIC), filter, actorUserId, windowClosedAt, urgentBefore, { includeBotCols: false });
     if (!retryFiltered) return [];
-    fallback = retryFiltered;
-    const retry = await fallback.order("last_message_at", { ascending }).limit(capped);
-    if (retry.error) {
-      if (MISSING_TABLE.test(retry.error.message)) return [];
-      throw new Error(retry.error.message);
-    }
+    const retry = await retryFiltered.order("last_message_at", { ascending }).limit(capped);
+    if (retry.error) { if (MISSING_TABLE.test(retry.error.message)) return []; throw new Error(retry.error.message); }
     return ((retry.data ?? []) as unknown as Record<string, unknown>[]).map(mapConversation);
   }
   return ((first.data ?? []) as unknown as Record<string, unknown>[]).map(mapConversation);

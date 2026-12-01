@@ -1,17 +1,7 @@
 "use client";
 
-export function CatalogSkuCostApplyButton({
-  title,
-  disabled,
-  pending,
-  label,
-  onClick,
-}: {
-  title: string;
-  disabled: boolean;
-  pending: boolean;
-  label: string;
-  onClick: () => void;
+export function CatalogSkuCostApplyButton({ title, disabled, pending, label, onClick }: {
+  title: string; disabled: boolean; pending: boolean; label: string; onClick: () => void;
 }) {
   return (
     <button

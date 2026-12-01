@@ -5,10 +5,8 @@ import { customerDeliveryPreviewText, validateDelivery, type CustomerOrder } fro
 type DeliveryFieldKey = "customerName" | "phone" | "documentId" | "department" | "city" | "address" | "reference";
 
 export function useConfirmationDeliveryDraft(order: CustomerOrder, fields: Record<DeliveryFieldKey, string>) {
-  const checked = validateDelivery({
-    customerName: fields.customerName, phone: fields.phone, city: fields.city, department: fields.department,
-    address: fields.address, reference: fields.reference, document: fields.documentId,
-  });
+  const checked = validateDelivery({ customerName: fields.customerName, phone: fields.phone, city: fields.city, department: fields.department,
+    address: fields.address, reference: fields.reference, document: fields.documentId });
   const draft = checked.value;
   const unchanged = Boolean(draft)
     && draft!.customerName === order.customerName && draft!.phone === order.phone && draft!.city === order.city
@@ -17,12 +15,9 @@ export function useConfirmationDeliveryDraft(order: CustomerOrder, fields: Recor
   const canSave = Boolean(draft) && !unchanged;
   const previewText =
     canSave && draft
-      ? customerDeliveryPreviewText({
-          number: order.number, customerName: draft.customerName, phone: draft.phone,
+      ? customerDeliveryPreviewText({ number: order.number, customerName: draft.customerName, phone: draft.phone,
           document: draft.document || undefined, department: draft.department || undefined,
-          city: draft.city, address: draft.address, reference: draft.reference,
-          lines: order.lines, total: order.total,
-        })
+          city: draft.city, address: draft.address, reference: draft.reference, lines: order.lines, total: order.total })
       : null;
 
   return { draft, canSave, previewText };

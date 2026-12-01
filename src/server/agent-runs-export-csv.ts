@@ -4,18 +4,8 @@ export function agentRunsToCsv(rows: AgentRunExportRow[]): string {
   const header = ["id", "agent_id", "status", "cost_estimate_cop", "created_at", "created_by", "actor_name", "summary"];
   const lines = [header.join(",")];
   for (const row of rows) {
-    lines.push(
-      [
-        csvCell(row.id),
-        csvCell(row.agentId),
-        csvCell(row.status),
-        csvCell(String(row.costEstimateCop)),
-        csvCell(row.createdAt),
-        csvCell(row.createdBy),
-        csvCell(row.actorName),
-        csvCell(row.summary),
-      ].join(","),
-    );
+    const cells = [row.id, row.agentId, row.status, String(row.costEstimateCop), row.createdAt, row.createdBy, row.actorName, row.summary];
+    lines.push(cells.map((cell) => csvCell(cell)).join(","));
   }
   // BOM para que Excel (es-CO) abra UTF-8 sin romper tildes.
   return `\uFEFF${lines.join("\r\n")}\r\n`;

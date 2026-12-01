@@ -12,19 +12,16 @@ export function useInboxScreenActiveThreadFeedbackHotkeys(input: UseInboxScreenA
     resolveFollowState: input.resolveFollowState, crmStageState: input.crmStageState,
     crmMetaState: input.crmMetaState, crmNoteState: input.crmNoteState, openState: input.openState,
     stageState: input.stageState, assignState: input.assignState, takeOverState: input.takeOverState,
-    renameState: input.renameState, followState: input.followState, readState: input.readState,
-    selectState: input.selectState,
+    renameState: input.renameState, followState: input.followState, readState: input.readState, selectState: input.selectState,
   });
 
   useInboxHotkeys({
-    threadQuery: input.threadQuery, setThreadQuery: input.setThreadQuery,
-    arrivalNotice: input.arrivalNotice, setArrivalNotice: input.setArrivalNotice,
+    threadQuery: input.threadQuery, setThreadQuery: input.setThreadQuery, arrivalNotice: input.arrivalNotice, setArrivalNotice: input.setArrivalNotice,
     active: input.active, activeFollowup: input.activeFollowup,
     resolvingFollow: input.resolvingFollow, resolveFollowAction: input.resolveFollowAction,
     createCrmHoy: input.createCrmHoy, createCrmTomorrow: input.createCrmTomorrow,
     advanceActiveCrmStage: input.advanceActiveCrmStage, markActiveCrmHigh: input.markActiveCrmHigh,
-    snoozeActiveCrm: input.snoozeActiveCrm, nextReply: input.nextReply, prevReply: input.prevReply,
-    openNextReply: input.openNextReply, openPrevReply: input.openPrevReply,
+    snoozeActiveCrm: input.snoozeActiveCrm, nextReply: input.nextReply, prevReply: input.prevReply, openNextReply: input.openNextReply, openPrevReply: input.openPrevReply,
   });
 
   return { feedbackError, feedbackOk, feedbackOkIsWarn };

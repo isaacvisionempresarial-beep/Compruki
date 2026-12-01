@@ -1,11 +1,7 @@
 import { formatCop } from "@/lib/format";
 import type { ProductResult } from "@/lib/store-order";
 
-export function confirmedDetail(row: ProductResult) {
-  if (row.confirmedUnits <= 0) return "Sin unidades confirmadas en este período.";
-  const units = row.confirmedUnits === 1 ? "1 unidad confirmada" : `${row.confirmedUnits} unidades confirmadas`;
-  return `${units}. Total guardado ${formatCop(row.confirmedAmount)}.`;
-}
+export function confirmedDetail(row: ProductResult) { if (row.confirmedUnits <= 0) return "Sin unidades confirmadas en este período."; const units = row.confirmedUnits === 1 ? "1 unidad confirmada" : `${row.confirmedUnits} unidades confirmadas`; return `${units}. Total guardado ${formatCop(row.confirmedAmount)}.`; }
 
 export function realizedDetail(row: ProductResult, canManageOrderMoney: boolean) {
   if (row.realizedUnits > 0 && row.realizedMissingUnits === row.realizedUnits) {

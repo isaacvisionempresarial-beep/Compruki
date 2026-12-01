@@ -5,8 +5,7 @@ import type { CustomerMessageDraft } from "@/server/agent-customer-draft-types";
 import { parseOpenAICustomerDraft } from "@/server/agent-customer-draft-openai-parse";
 
 export async function runCustomerMessageDraftOpenAI(order: StoreOrder, template: CustomerMessageDraft): Promise<CustomerMessageDraft> {
-  const { chatJsonCompletion } = await import("@/server/openai-client");
-  const firstName = order.customerName.trim().split(/\s+/)[0] ?? "";
+  const { chatJsonCompletion } = await import("@/server/openai-client"), firstName = order.customerName.trim().split(/\s+/)[0] ?? "";
   const system = [
     "Eres AG-07 Gestor de Clientes de COMPRUKI (panel dueño, Colombia).",
     "Devuelve SOLO JSON: {message:string}. message: texto corto para WhatsApp o SMS (≤500 chars), tono claro y respetuoso.",
@@ -15,13 +14,10 @@ export async function runCustomerMessageDraftOpenAI(order: StoreOrder, template:
   ].join(" ");
 
   const completion = await chatJsonCompletion({
-    system,
-    user: JSON.stringify({
-      firstName: firstName.length >= 2 ? firstName : null, number: order.number,
-      status: order.status, statusLabel: STATUS_LABEL[order.status], collected: order.collected,
+    system, user: JSON.stringify({
+      firstName: firstName.length >= 2 ? firstName : null, number: order.number, status: order.status, statusLabel: STATUS_LABEL[order.status], collected: order.collected,
       totalLabel: formatCop(order.total), city: order.city, template: template.text, hasCustomerReason: Boolean(order.customerReason?.trim()),
-    }),
-    maxTokens: 280,
+    }), maxTokens: 280,
   });
 
   if (!completion.ok) return template;

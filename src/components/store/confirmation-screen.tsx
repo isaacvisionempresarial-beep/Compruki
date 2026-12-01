@@ -11,22 +11,18 @@ import { orderWhatsAppText, whatsAppHref, type CustomerOrder } from "@/lib/store
 export type { CustomerImages, CustomerSizeChoice } from "@/components/store/confirmation-shared";
 
 export function ConfirmationScreen({
-  order, justPlaced, repeated = false, images = [], sizes = [], token = "", storeName = "",
-  storeWhatsapp = "",
+  order, justPlaced, repeated = false, images = [], sizes = [], token = "", storeName = "", storeWhatsapp = "",
 }: {
-  order: CustomerOrder; justPlaced: boolean; repeated?: boolean; images?: CustomerImages[];
-  sizes?: CustomerSizeChoice[]; token?: string; storeName?: string; storeWhatsapp?: string;
+  order: CustomerOrder; justPlaced: boolean; repeated?: boolean; images?: CustomerImages[]; sizes?: CustomerSizeChoice[]; token?: string; storeName?: string; storeWhatsapp?: string;
 }) {
   useConfirmationScreenClear(justPlaced, repeated);
   const contactHref = storeWhatsapp ? whatsAppHref(storeWhatsapp, orderWhatsAppText(order.number, storeName)) : null;
-  const { heroEyebrow, heroNote } = confirmationHeroCopy(order, justPlaced, repeated);
-  const editable = order.status === "pendiente_confirmacion" && token;
 
   return (
     <div className="space-y-2.5">
-      <ConfirmationHero order={order} heroEyebrow={heroEyebrow} heroNote={heroNote} />
+      <ConfirmationHero order={order} {...confirmationHeroCopy(order, justPlaced, repeated)} />
       <ConfirmationNextStep order={order} contactHref={contactHref} />
-      <ConfirmationScreenDetails order={order} images={images} sizes={sizes} token={token} editable={editable} />
+      <ConfirmationScreenDetails order={order} images={images} sizes={sizes} token={token} editable={order.status === "pendiente_confirmacion" && token} />
     </div>
   );
 }

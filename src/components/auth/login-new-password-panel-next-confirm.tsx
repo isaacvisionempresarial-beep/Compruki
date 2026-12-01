@@ -2,15 +2,7 @@
 
 import { inputClass, LoginField } from "@/components/auth/login-screen-shared";
 
-export function LoginNewPasswordConfirmField({
-  confirm,
-  setConfirm,
-  visible,
-}: {
-  confirm: string;
-  setConfirm: (value: string) => void;
-  visible: boolean;
-}) {
+export function LoginNewPasswordConfirmField({ confirm, setConfirm, visible }: { confirm: string; setConfirm: (value: string) => void; visible: boolean; }) {
   return (
     <LoginField label="Confirmar" htmlFor="confirm-password">
       <input

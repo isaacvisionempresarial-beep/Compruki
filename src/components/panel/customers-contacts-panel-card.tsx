@@ -3,12 +3,8 @@ import type { BoardFilter, CrmAssignee } from "@/components/panel/customers-scre
 import { CustomersContactsPanelCardForm } from "@/components/panel/customers-contacts-panel-card-form";
 
 export function CustomersContactsPanelCard({ contact, boardFilter, assignees, tableReady, crmProReady, canOpenInbox }: {
-  contact: CrmContact;
-  boardFilter: BoardFilter;
-  assignees: CrmAssignee[];
-  tableReady: boolean;
-  crmProReady: boolean;
-  canOpenInbox: boolean;
+  contact: CrmContact; boardFilter: BoardFilter; assignees: CrmAssignee[];
+  tableReady: boolean; crmProReady: boolean; canOpenInbox: boolean;
 }) {
   return (
     <li className="elevate-1 rounded-[10px] border border-line bg-card px-2.5 py-2">

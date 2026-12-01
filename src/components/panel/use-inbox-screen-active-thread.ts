@@ -11,10 +11,7 @@ import type { UseInboxScreenActiveThreadInput } from "@/components/panel/use-inb
 export type { UseInboxScreenActiveThreadInput } from "@/components/panel/use-inbox-screen-active-thread-types";
 
 export function useInboxScreenActiveThread(input: UseInboxScreenActiveThreadInput) {
-  const context = useInboxScreenActiveContext({
-    conversations: input.conversations, activeId: input.activeId, bundle: input.bundle,
-    crmFocusId: input.crmFocusId, setCrmFocusId: input.setCrmFocusId,
-  });
+  const context = useInboxScreenActiveContext({ conversations: input.conversations, activeId: input.activeId, bundle: input.bundle, crmFocusId: input.crmFocusId, setCrmFocusId: input.setCrmFocusId });
 
   const templatesCrm = useInboxScreenActiveTemplatesCrm(
     buildInboxScreenActiveTemplatesCrmInput({ input, active: context.active, activeFollowup: context.activeFollowup }),

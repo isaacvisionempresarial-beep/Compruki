@@ -1,15 +1,8 @@
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 
-export function confirmInboxAssignChange({
-  mode,
-  previousAssigneeId,
-  assigneeName,
-  activeFollowup,
-}: {
-  mode: "change" | "take";
-  previousAssigneeId: string | null | undefined;
-  assigneeName: (userId: string) => string;
-  activeFollowup?: PhoneFollowupChip | null;
+export function confirmInboxAssignChange({ mode, previousAssigneeId, assigneeName, activeFollowup }: {
+  mode: "change" | "take"; previousAssigneeId: string | null | undefined;
+  assigneeName: (userId: string) => string; activeFollowup?: PhoneFollowupChip | null;
 }) {
   if (!previousAssigneeId) return true;
   const owner = assigneeName(previousAssigneeId);

@@ -1,7 +1,4 @@
-import {
-  outsideCostCopyNote, resultDriftNote, skuCostPreviewNote, storedSkuLines,
-  type CostGuide, type PriceGuide, type ProductResult, type StoreOrder,
-} from "@/lib/store-order";
+import { outsideCostCopyNote, resultDriftNote, skuCostPreviewNote, storedSkuLines, type CostGuide, type PriceGuide, type ProductResult, type StoreOrder } from "@/lib/store-order";
 export { productFigure } from "@/components/panel/dashboard-product-helpers-figure";
 
 export const homeProductGrid = "md:grid-cols-[minmax(0,1.4fr)_minmax(7.5rem,1fr)_minmax(7.5rem,1fr)_minmax(7.5rem,1fr)]";
@@ -21,12 +18,10 @@ export function periodCostPreview(shown: StoreOrder[], all: StoreOrder[], sku: s
 
 export function productSearchHaystack(row: ProductResult, storeInPeriod: StoreOrder[], storeOrders: StoreOrder[], priceGuides: PriceGuide[], costGuides: CostGuide[]) {
   return [
-    row.title,
-    row.sku,
+    row.title, row.sku,
     resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides),
     periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides),
     outsideCopyNote(storeOrders, row.sku, costGuides),
-    ...row.sizes.map((size) => size.label),
-    ...row.sources.map((source) => source.number),
+    ...row.sizes.map((size) => size.label), ...row.sources.map((source) => source.number),
   ];
 }

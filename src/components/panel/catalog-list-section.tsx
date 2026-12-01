@@ -20,11 +20,7 @@ export function CatalogListSection({
       ) : null}
       <CatalogDriftSheet text={driftText} />
 
-      <CatalogListSectionBody
-        products={products} searched={searched} visible={visible} filter={filter} query={query}
-        canManageCommerce={canManageCommerce} skusInOrders={skusInOrders} holds={holds}
-        rowDrift={rowDrift} openQuestionCounts={openQuestionCounts}
-      />
+      <CatalogListSectionBody products={products} searched={searched} visible={visible} filter={filter} query={query} canManageCommerce={canManageCommerce} skusInOrders={skusInOrders} holds={holds} rowDrift={rowDrift} openQuestionCounts={openQuestionCounts} />
     </>
   );
 }

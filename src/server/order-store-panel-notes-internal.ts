@@ -9,24 +9,17 @@ export async function saveInternalNote(id: string, raw: string, actorName: strin
 
   const checked = validateInternalNote(raw);
   if (checked.error) return { error: checked.error, order: null };
-  const nextNote = checked.value;
-  const previous = current.internalNote ?? "";
+  const [nextNote, previous] = [checked.value, current.internalNote ?? ""];
   if ((nextNote ?? "") === previous) return { error: null, order: current };
 
   const stored: StoreOrder = { ...current };
   if (nextNote) stored.internalNote = nextNote;
   else delete stored.internalNote;
 
-  const order: StoreOrder = {
-    ...stored,
-    history: [
-      {
-        id: newHistoryEventId(), at: bogotaNow(), actorName,
-        summary: keptTotalNote(nextNote ? (previous ? "Actualizó la nota interna." : "Anotó una nota interna.") : "Quitó la nota interna."),
-      },
-      ...current.history,
-    ],
-  };
+  const order: StoreOrder = { ...stored, history: [{
+    id: newHistoryEventId(), at: bogotaNow(), actorName,
+    summary: keptTotalNote(nextNote ? (previous ? "Actualizó la nota interna." : "Anotó una nota interna.") : "Quitó la nota interna."),
+  }, ...current.history] };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };
 }

@@ -7,15 +7,8 @@ export async function loadCustomerCart(userId: string): Promise<CustomerCartLine
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { data, error } = await supabase
-      .from("customer_cart_items")
-      .select("sku, quantity, variant, size_kind")
-      .eq("user_id", userId)
-      .eq("tenant_id", tenantId);
-    if (error) {
-      if (missingCartTable(error.message)) return [];
-      throw new Error(error.message);
-    }
+    const { data, error } = await supabase.from("customer_cart_items").select("sku, quantity, variant, size_kind").eq("user_id", userId).eq("tenant_id", tenantId);
+    if (error) { if (missingCartTable(error.message)) return []; throw new Error(error.message); }
     return (data ?? []).map((row) => ({
       sku: String(row.sku),
       quantity: Math.min(5, Math.max(1, Number(row.quantity) || 1)),

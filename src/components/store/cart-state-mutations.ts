@@ -12,10 +12,7 @@ export type CartMutations = Omit<CartApi, "lines" | "ready" | "count">;
 export function useCartMutations(setLines: Dispatch<SetStateAction<CartLine[]>>): CartMutations {
   const add = useCartAddMutation(setLines);
   const setQuantity = useCartSetQuantityMutation(setLines);
-  const setVariant = useCallback(
-    (sku: string, from: string, to: string, sizeKind?: SizeKind) => applyCartSetVariant(setLines, sku, from, to, sizeKind),
-    [setLines],
-  );
+  const setVariant = useCallback((sku: string, from: string, to: string, sizeKind?: SizeKind) => applyCartSetVariant(setLines, sku, from, to, sizeKind), [setLines]);
   const remove = useCallback((sku: string, variant: string) => {
     setLines((current) => {
       const next = current.filter((line) => !sameLine(line, sku, variant));
@@ -23,10 +20,7 @@ export function useCartMutations(setLines: Dispatch<SetStateAction<CartLine[]>>)
       return next;
     });
   }, [setLines]);
-  const clear = useCallback(() => {
-    writeStoredLines([]);
-    setLines([]);
-  }, [setLines]);
+  const clear = useCallback(() => { writeStoredLines([]); setLines([]); }, [setLines]);
 
   return { add, setQuantity, setVariant, remove, clear };
 }

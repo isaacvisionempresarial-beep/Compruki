@@ -13,19 +13,7 @@ export function useConfirmationDeliveryFields(order: CustomerOrder) {
   const [reference, setReference] = useState(order.reference);
 
   return {
-    customerName,
-    setCustomerName,
-    phone,
-    setPhone,
-    documentId,
-    setDocumentId,
-    department,
-    setDepartment,
-    city,
-    setCity,
-    address,
-    setAddress,
-    reference,
-    setReference,
+    customerName, setCustomerName, phone, setPhone, documentId, setDocumentId, department, setDepartment,
+    city, setCity, address, setAddress, reference, setReference,
   };
 }

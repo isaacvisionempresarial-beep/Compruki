@@ -1,16 +1,10 @@
 /** Detección de checkout repetido en ventana corta. */
 import type { OrderStatus } from "@/lib/demo-data";
 import type { CheckoutInput } from "@/lib/order-checkout-types";
+import { lineKey, samePlace } from "@/lib/order-checkout-match-keys";
 import { normalizePhone } from "@/lib/order-checkout-normalize";
 
 const REPEAT_WINDOW_MS = 30 * 60 * 1000;
-
-const samePlace = (value: string) => value.trim().replace(/\s+/g, " ").toLocaleLowerCase("es");
-
-function lineKey(lines: Array<{ sku: string; quantity: number; variant?: string }>) {
-  const key = (line: (typeof lines)[number]) => `${line.sku.trim().toUpperCase()}|${(line.variant ?? "").trim().toLocaleLowerCase("es")}|${line.quantity}`;
-  return lines.map(key).sort().join(";");
-}
 
 /** Mismo celular, dirección y productos, todavía pendiente y dejado en la última media hora. */
 export function pendingCheckoutMatch(
@@ -25,8 +19,7 @@ export function pendingCheckoutMatch(
   if (samePlace(order.city) !== samePlace(input.city)) return false;
   if (samePlace(order.department ?? "") !== samePlace(input.department)) return false;
   if (samePlace(order.address) !== samePlace(input.address)) return false;
-  const incoming = lineKey(input.lines.map((line) => ({ sku: line.sku, quantity: line.quantity, variant: line.variant })));
-  if (lineKey(order.lines) !== incoming) return false;
+  if (lineKey(order.lines) !== lineKey(input.lines)) return false;
   const age = Date.parse(nowIso) - Date.parse(order.createdAt);
   return Number.isFinite(age) && age >= 0 && age <= REPEAT_WINDOW_MS;
 }

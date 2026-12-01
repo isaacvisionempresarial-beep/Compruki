@@ -2,9 +2,7 @@ import type { ExplorerShortlist } from "@/server/agent-explorer";
 import { AgentsExplorerSearchForm } from "@/components/panel/agents-explorer-search-form";
 import { AgentsExplorerResults } from "@/components/panel/agents-explorer-results";
 
-export function AgentsExplorerPanel({ explorer, creatorSku, enabled, canApproveCatalog }: {
-  explorer: ExplorerShortlist; creatorSku: string; enabled: boolean; canApproveCatalog: boolean;
-}) {
+export function AgentsExplorerPanel({ explorer, creatorSku, enabled, canApproveCatalog }: { explorer: ExplorerShortlist; creatorSku: string; enabled: boolean; canApproveCatalog: boolean }) {
   return (
     <section className="mt-3" aria-labelledby="explorador">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Buscar</p>
@@ -16,9 +14,7 @@ export function AgentsExplorerPanel({ explorer, creatorSku, enabled, canApproveC
       </p>
       {!enabled ? (
         <p role="status" className="mt-2 text-sm font-medium text-coral">
-          {canApproveCatalog
-            ? "AG-02 está apagado. Actívalo en Presupuesto y activación."
-            : "AG-02 está apagado. Lo enciende el propietario en Presupuesto y activación."}
+          {canApproveCatalog ? "AG-02 está apagado. Actívalo en Presupuesto y activación." : "AG-02 está apagado. Lo enciende el propietario en Presupuesto y activación."}
         </p>
       ) : null}
 

@@ -16,17 +16,9 @@ export async function saveOrderLines(id: string, drafts: LineEdit[], actorName: 
   const lines = checked.lines;
   if (orderLinesUnchanged(current.lines, lines)) return { error: null, order: current };
 
-  const total = orderTotal(lines);
-  const lead = orderLinesSaveLead(current, lines, drafts);
-  const order: StoreOrder = {
-    ...current,
-    lines,
-    total,
-    history: [
-      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: orderLinesSaveNote(lead, total, current.total) },
-      ...current.history,
-    ],
-  };
+  const [total, lead] = [orderTotal(lines), orderLinesSaveLead(current, lines, drafts)];
+  const event = { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: orderLinesSaveNote(lead, total, current.total) };
+  const order: StoreOrder = { ...current, lines, total, history: [event, ...current.history] };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };
 }

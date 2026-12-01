@@ -18,15 +18,10 @@ export async function runWhatsAppVerifyGraph(tenantId: string, env: MetaWaEnv): 
 
   const templates: WhatsAppActionState["templates"] = await listWhatsAppTemplates(env).catch(() => []);
 
-  const [connection, recent] = await Promise.all([
-    readWhatsAppConnection(tenantId),
-    listRecentWhatsAppMessages(tenantId, 25),
-  ]);
+  const [connection, recent] = await Promise.all([readWhatsAppConnection(tenantId), listRecentWhatsAppMessages(tenantId, 25)]);
   return {
     error: null,
     ok: `Verificado: ${verified.displayPhoneNumber || verified.phoneNumberId}${verified.verifiedName ? ` · ${verified.verifiedName}` : ""}`,
-    connection,
-    templates,
-    recent,
+    connection, templates, recent,
   };
 }

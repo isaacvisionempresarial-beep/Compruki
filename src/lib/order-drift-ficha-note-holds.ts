@@ -1,29 +1,15 @@
-export function fichaDriftHoldParts(drift: {
-  pendingNumbers: string[];
-  cancelNumbers: string[];
-  incidenceNumbers: string[];
-  returnedNumbers: string[];
-}) {
-  const parts: string[] = [];
-  if (drift.pendingNumbers.length === 1) {
-    parts.push(`${drift.pendingNumbers[0]} sigue pendiente y no entra al margen ni a la utilidad.`);
-  } else if (drift.pendingNumbers.length > 1) {
-    parts.push(`${drift.pendingNumbers.join(", ")} siguen pendientes y no entran al margen ni a la utilidad.`);
-  }
-  if (drift.cancelNumbers.length === 1) {
-    parts.push(`${drift.cancelNumbers[0]} está cancelado y no entra al margen ni a la utilidad.`);
-  } else if (drift.cancelNumbers.length > 1) {
-    parts.push(`${drift.cancelNumbers.join(", ")} están cancelados y no entran al margen ni a la utilidad.`);
-  }
-  if (drift.incidenceNumbers.length === 1) {
-    parts.push(`${drift.incidenceNumbers[0]} está en incidencia y no suma como venta confirmada mientras dure.`);
-  } else if (drift.incidenceNumbers.length > 1) {
-    parts.push(`${drift.incidenceNumbers.join(", ")} están en incidencia y no suman como venta confirmada mientras dure.`);
-  }
-  if (drift.returnedNumbers.length === 1) {
-    parts.push(`${drift.returnedNumbers[0]} está devuelto y el total guardado no entra a la utilidad.`);
-  } else if (drift.returnedNumbers.length > 1) {
-    parts.push(`${drift.returnedNumbers.join(", ")} están devueltos y el total guardado no entra a la utilidad.`);
-  }
-  return parts;
+type HoldDrift = { pendingNumbers: string[]; cancelNumbers: string[]; incidenceNumbers: string[]; returnedNumbers: string[] };
+
+function holdPart(numbers: string[], one: string, many: string) {
+  if (numbers.length === 1) return [`${numbers[0]} ${one}`];
+  return numbers.length > 1 ? [`${numbers.join(", ")} ${many}`] : [];
+}
+
+export function fichaDriftHoldParts(drift: HoldDrift) {
+  return [
+    ...holdPart(drift.pendingNumbers, "sigue pendiente y no entra al margen ni a la utilidad.", "siguen pendientes y no entran al margen ni a la utilidad."),
+    ...holdPart(drift.cancelNumbers, "está cancelado y no entra al margen ni a la utilidad.", "están cancelados y no entran al margen ni a la utilidad."),
+    ...holdPart(drift.incidenceNumbers, "está en incidencia y no suma como venta confirmada mientras dure.", "están en incidencia y no suman como venta confirmada mientras dure."),
+    ...holdPart(drift.returnedNumbers, "está devuelto y el total guardado no entra a la utilidad.", "están devueltos y el total guardado no entra a la utilidad."),
+  ];
 }

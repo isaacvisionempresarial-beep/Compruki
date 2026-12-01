@@ -17,9 +17,7 @@ export function QuestionReviewForm({ id, preview, canApproveCatalog }: QuestionR
   const seed = suggestedDraft(preview.autoReply);
   const [answer, setAnswer] = useState(seed);
 
-  useEffect(() => {
-    if (draftState.draft) setAnswer(draftState.draft);
-  }, [draftState.draft]);
+  useEffect(() => { if (draftState.draft) setAnswer(draftState.draft); }, [draftState.draft]);
 
   return (
     <div className="mt-2 space-y-2">

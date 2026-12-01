@@ -2,13 +2,7 @@
 
 import { runCustomerDraftAction } from "@/server/order-agent-actions";
 
-export function OrderMessageDraftPanelForm({
-  orderNumber,
-  enabled,
-}: {
-  orderNumber: string;
-  enabled: boolean;
-}) {
+export function OrderMessageDraftPanelForm({ orderNumber, enabled }: { orderNumber: string; enabled: boolean }) {
   return (
     <form action={runCustomerDraftAction} className="mt-2">
       <input type="hidden" name="orderNumber" value={orderNumber} />

@@ -14,9 +14,7 @@ export async function updateRoleAction(_state: TeamActionState, formData: FormDa
     const roleId = String(formData.get("roleId") || "");
     const activeRaw = String(formData.get("active") || "");
     await updateTeamRole(access.tenantId, roleId, {
-      label: String(formData.get("label") || undefined) || undefined,
-      description: String(formData.get("description") || ""),
-      permissions: parsePermissionsForm(formData),
+      label: String(formData.get("label") || undefined) || undefined, description: String(formData.get("description") || ""), permissions: parsePermissionsForm(formData),
       ...(activeRaw === "true" || activeRaw === "false" ? { active: activeRaw === "true" } : {}),
     });
     revalidatePath("/panel/usuarios");

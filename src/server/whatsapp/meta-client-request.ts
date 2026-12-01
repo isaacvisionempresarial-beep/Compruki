@@ -12,20 +12,13 @@ export async function metaRequest(env: Pick<MetaWaEnv, "accessToken" | "graphVer
     const result = await metaFetchOnce(env, path, method, payload, accessToken);
     if ("networkError" in result) {
       lastNetworkError = true;
-      if (attempt < 2) {
-        await sleepMs(400 * (attempt + 1));
-        continue;
-      }
+      if (attempt < 2) { await sleepMs(400 * (attempt + 1)); continue; }
       throw new MetaApiError(502, "No fue posible conectar con Meta. Intenta de nuevo.");
     }
     const { response, data } = result;
-    if ([429, 500, 502, 503].includes(response.status) && attempt < 2) {
-      await sleepMs(400 * (attempt + 1));
-      continue;
-    }
+    if ([429, 500, 502, 503].includes(response.status) && attempt < 2) { await sleepMs(400 * (attempt + 1)); continue; }
     if (!response.ok) throwMetaReject(response, data);
     return data;
   }
-  const message = lastNetworkError ? "No fue posible conectar con Meta. Intenta de nuevo." : "Meta rechazó la solicitud. Revisa token e IDs.";
-  throw new MetaApiError(502, message);
+  throw new MetaApiError(502, lastNetworkError ? "No fue posible conectar con Meta. Intenta de nuevo." : "Meta rechazó la solicitud. Revisa token e IDs.");
 }

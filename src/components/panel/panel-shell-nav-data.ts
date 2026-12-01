@@ -10,11 +10,7 @@ export type PanelNavItem = {
   badge?: number;
 };
 
-export type PanelNavGroup = {
-  id: string;
-  label: string;
-  items: PanelNavItem[];
-};
+export type PanelNavGroup = { id: string; label: string; items: PanelNavItem[]; };
 
 export function buildNavGroups(
   canManageUsers: boolean,

@@ -8,13 +8,7 @@ export function useWhatsAppBotPanelState(seedNote: string | null = null) {
   const actions = useWhatsAppBotPanelActionStates();
   const [editingId, setEditingId] = useState<string | null>(null);
   const { flash, error } = whatsAppBotPanelFlashError(
-    actions.settingsState,
-    actions.faqState,
-    actions.deleteState,
-    actions.toggleState,
-    actions.seedState,
-    actions.maintState,
-    seedNote,
+    actions.settingsState, actions.faqState, actions.deleteState, actions.toggleState, actions.seedState, actions.maintState, seedNote,
   );
 
   return {

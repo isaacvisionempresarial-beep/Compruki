@@ -15,10 +15,7 @@ export function InboxCrmStripActiveToolbarStage({ active, activeFollowup, crmSta
     >
       <input type="hidden" name="conversationId" value={active?.id || ""} />
       <input type="hidden" name="followupId" value={activeFollowup.id} />
-      <InboxCrmStripActiveToolbarStageSelect
-        activeFollowup={activeFollowup}
-        movingCrmStage={movingCrmStage}
-      />
+      <InboxCrmStripActiveToolbarStageSelect activeFollowup={activeFollowup} movingCrmStage={movingCrmStage} />
       <InboxCrmStripActiveToolbarStageNext
         activeFollowup={activeFollowup}
         movingCrmStage={movingCrmStage}

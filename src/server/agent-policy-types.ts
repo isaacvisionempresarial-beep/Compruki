@@ -1,15 +1,6 @@
-export type AgentPolicyDenial = {
-  ok: false;
-  code: "disabled" | "over_budget";
-  reason: string;
-};
+export type AgentPolicyDenial = { ok: false; code: "disabled" | "over_budget"; reason: string };
 
-export type AgentPolicyOk = {
-  ok: true;
-  enabled: boolean;
-  monthlyBudgetCop: number;
-  monthSpendCop: number;
-};
+export type AgentPolicyOk = { ok: true; enabled: boolean; monthlyBudgetCop: number; monthSpendCop: number };
 
 export type AgentPolicy = AgentPolicyOk | AgentPolicyDenial;
 

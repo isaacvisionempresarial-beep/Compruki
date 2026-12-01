@@ -2,12 +2,7 @@
 import type { OrderStatus } from "@/lib/demo-data";
 import type { CustomerStep } from "@/lib/order-customer-types";
 
-export {
-  payableTotalLabel,
-  customerPayLine,
-  validateBuyerNote,
-  validateCustomerReason,
-} from "@/lib/order-customer-pay-copy";
+export { payableTotalLabel, customerPayLine, validateBuyerNote, validateCustomerReason } from "@/lib/order-customer-pay-copy";
 export { customerSizeHoldNote } from "@/lib/order-customer-pay-size-hold";
 
 const CUSTOMER_PATH: Array<{ status: OrderStatus; label: string }> = [

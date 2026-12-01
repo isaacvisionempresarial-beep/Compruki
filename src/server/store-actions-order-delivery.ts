@@ -6,10 +6,7 @@ import { saveProviderRef } from "@/server/order-store";
 import { refreshOrderScreens } from "@/server/store-actions-shared";
 import type { UpdateOrderState } from "@/server/store-actions-types";
 
-export {
-  saveClosedDepartmentAction,
-  saveDeliveryAction,
-} from "@/server/store-actions-order-delivery-save";
+export { saveClosedDepartmentAction, saveDeliveryAction } from "@/server/store-actions-order-delivery-save";
 
 export async function saveProviderRefAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
   const orderId = String(formData.get("orderId") ?? "");

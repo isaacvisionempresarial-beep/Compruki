@@ -1,17 +1,7 @@
 "use client";
 
-export function SkuCostApplyCopy({
-  canManageCommerce,
-  plan,
-  outsideCopy,
-  costPreview,
-  dirty,
-}: {
-  canManageCommerce: boolean;
-  plan: string;
-  outsideCopy: string;
-  costPreview: string;
-  dirty: boolean;
+export function SkuCostApplyCopy({ canManageCommerce, plan, outsideCopy, costPreview, dirty }: {
+  canManageCommerce: boolean; plan: string; outsideCopy: string; costPreview: string; dirty: boolean;
 }) {
   return (
     <>

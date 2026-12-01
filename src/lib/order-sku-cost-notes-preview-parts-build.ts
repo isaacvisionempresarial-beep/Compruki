@@ -17,10 +17,9 @@ export function buildCostPreviewParts(input: {
     const listed = everyMove ? `pasa ${shiftList(margins, true)}.${shiftSum(margins, "Sumados")}` : `queda así: ${shiftList(margins, false)}.`;
     parts.push(`Si copias en los que ya cuentan${countedWhere}, el margen estimado ${listed} No es dinero cobrado. El total guardado no cambia.`);
   }
-  if (open.length === 1) {
-    parts.push(`${open[0]} no cierra el margen estimado: otra línea no tiene costo, envío o comisiones. El total guardado no cambia.`);
-  } else if (open.length > 1) {
-    parts.push(`${nameList(open)} no cierran el margen estimado: otra línea no tiene costo, envío o comisiones. El total guardado no cambia.`);
+  if (open.length > 0) {
+    const [who, verb] = open.length === 1 ? [open[0], "cierra"] : [nameList(open), "cierran"];
+    parts.push(`${who} no ${verb} el margen estimado: otra línea no tiene costo, envío o comisiones. El total guardado no cambia.`);
   }
   appendRealizedPreviewParts(parts, realized, realizedOpen);
   return parts;

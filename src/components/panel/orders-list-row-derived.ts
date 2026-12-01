@@ -1,15 +1,5 @@
 import { rowWarnings } from "@/components/panel/orders-screen-shared";
-import {
-  accountHoldNote,
-  costDrift,
-  costDriftNote,
-  orderCostCopyNote,
-  orderPriceStayNote,
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { accountHoldNote, costDrift, costDriftNote, orderCostCopyNote, orderPriceStayNote, type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export function ordersListRowDerived(
   order: StoreOrder,

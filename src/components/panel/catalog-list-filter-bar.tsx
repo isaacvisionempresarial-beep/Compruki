@@ -11,13 +11,7 @@ export function CatalogListFilterBar({ searched, filter, setFilter, rowDrift, op
             matchesCatalogProduct(product, item.id, rowDrift.has(product.sku), openQuestionCounts[product.sku] ?? 0),
           ).length;
           return (
-            <CatalogListFilterButton
-              key={item.id}
-              label={item.label}
-              count={count}
-              selected={filter === item.id}
-              onSelect={() => setFilter(item.id)}
-            />
+            <CatalogListFilterButton key={item.id} label={item.label} count={count} selected={filter === item.id} onSelect={() => setFilter(item.id)} />
           );
         })}
       </div>

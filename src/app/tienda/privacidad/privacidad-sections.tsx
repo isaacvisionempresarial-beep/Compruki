@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { sections } from "@/app/tienda/privacidad/privacidad-content";
+import { PrivacySectionsFooter } from "@/app/tienda/privacidad/privacidad-sections-footer";
 
 export function PrivacySections() {
   return (
@@ -16,13 +16,7 @@ export function PrivacySections() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs leading-5 text-muted">
-        Las reglas de compra (pago, envío, cancelación) están en{" "}
-        <Link href="/tienda/condiciones" className="font-semibold text-accent-strong underline-offset-2 hover:underline">
-          Condiciones
-        </Link>
-        .
-      </p>
+      <PrivacySectionsFooter />
     </section>
   );
 }

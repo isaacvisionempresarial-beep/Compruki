@@ -6,13 +6,8 @@ export type TeamMember = {
 };
 
 export type TeamRole = {
-  id: string;
-  key: string;
-  label: string;
-  description: string;
-  permissions: PanelPermissions;
-  isSystem: boolean;
-  active: boolean;
+  id: string; key: string; label: string; description: string;
+  permissions: PanelPermissions; isSystem: boolean; active: boolean;
 };
 
 export type RoleRow = {

@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { generateCustomerMessageDraft } from "@/server/agent-customer-draft";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
-import { recordAgentRun } from "@/server/agent-runs";
+import { recordCustomerRun } from "@/server/order-agent-actions-customer-record";
 import { recordAgentPolicyDenied } from "@/server/order-agent-actions-denied";
 import { orderSectionHref, redirectMissingOrder, redirectWithoutAgentsAccess, requireAgentsAccess } from "@/server/order-agent-actions-shared";
 
@@ -22,13 +22,7 @@ export async function runCustomerDraftAction(formData: FormData) {
 
   const draft = await generateCustomerMessageDraft(number);
 
-  await recordAgentRun({
-    agentId: "AG-07", status: draft ? "succeeded" : "failed", costEstimateCop: draft?.costEstimateCop ?? 0,
-    summary: draft
-      ? [`Clientes ${draft.via === "openai" ? "openai" : "plantilla"}`, draft.orderNumber, draft.text.slice(0, 120), "no se envió"].join(" · ")
-      : `Clientes · pedido ${number} no encontrado`,
-    createdBy: access.user.id, actorName: access.actorName,
-  });
+  await recordCustomerRun(draft, number, access);
 
   redirect(orderSectionHref(number, "pedido-mensaje", { borradorMensaje: "1" }));
 }

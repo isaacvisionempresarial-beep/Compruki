@@ -13,20 +13,10 @@ export const dynamic = "force-dynamic";
 
 export default async function UsersPage() {
   const access = await requirePanelAccess();
-  if (!hasPermission(access, "users_manage")) {
-    redirect("/panel?error=sin-permiso-usuarios");
-  }
+  if (!hasPermission(access, "users_manage")) redirect("/panel?error=sin-permiso-usuarios");
 
   const data = await loadTeamPanelData();
-  if (!data.canManage) {
-    redirect("/panel?error=sin-permiso-usuarios");
-  }
+  if (!data.canManage) redirect("/panel?error=sin-permiso-usuarios");
 
-  return (
-    <UsersScreen
-      initialMembers={data.members}
-      initialRoles={data.roles}
-      actorUserId={access.user.id}
-    />
-  );
+  return <UsersScreen initialMembers={data.members} initialRoles={data.roles} actorUserId={access.user.id} />;
 }

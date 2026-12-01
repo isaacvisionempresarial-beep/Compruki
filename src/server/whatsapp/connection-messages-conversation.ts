@@ -15,14 +15,11 @@ export async function upsertWhatsAppConversation(
 
   if (existing?.id) {
     const unread = input.bumpUnread ? Number(existing.unread_count || 0) + 1 : Number(existing.unread_count || 0);
-    await supabase
-      .from("whatsapp_conversations")
-      .update({
-        contact_name: input.contactName?.trim() || existing.contact_name || "",
-        last_message_at: now, last_message_preview: input.preview.slice(0, 180), last_direction: input.direction,
-        unread_count: unread, status: "open", updated_at: now,
-      })
-      .eq("id", existing.id);
+    await supabase.from("whatsapp_conversations").update({
+      contact_name: input.contactName?.trim() || existing.contact_name || "",
+      last_message_at: now, last_message_preview: input.preview.slice(0, 180), last_direction: input.direction,
+      unread_count: unread, status: "open", updated_at: now,
+    }).eq("id", existing.id);
     return String(existing.id);
   }
 

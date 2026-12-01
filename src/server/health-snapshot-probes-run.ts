@@ -10,21 +10,10 @@ import { probePushSubscriptionsTable } from "@/server/push/subscriptions";
 import { probeInboxTables } from "@/server/whatsapp-inbox";
 
 export async function assignTableHealthProbes(checks: HealthChecks): Promise<void> {
-  const [
-    productQuestions, followupTasks, customerProfiles, whatsappTables, whatsappInbox,
-    whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed,
-  ] = await Promise.all([
+  const [productQuestions, followupTasks, customerProfiles, whatsappTables, whatsappInbox, whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed] = await Promise.all([
     probeProductQuestionsTable(), probeFollowupsTable(), probeCustomerProfilesTable(),
     probeWhatsAppTables(), probeInboxTables(), probeTenantFaqTable(),
     probeTenantQuickRepliesTable(), probePushSubscriptionsTable(), probeOrdersIndexedColumns(),
   ]);
-  checks.productQuestions = productQuestions;
-  checks.followupTasks = followupTasks;
-  checks.customerProfiles = customerProfiles;
-  checks.whatsappTables = whatsappTables;
-  checks.whatsappInbox = whatsappInbox;
-  checks.whatsappBotFaq = whatsappBotFaq;
-  checks.quickReplies = quickReplies;
-  checks.pushSubscriptions = pushSubscriptions;
-  checks.ordersIndexed = ordersIndexed;
+  Object.assign(checks, { productQuestions, followupTasks, customerProfiles, whatsappTables, whatsappInbox, whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed });
 }

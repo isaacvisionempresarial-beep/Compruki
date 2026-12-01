@@ -13,14 +13,7 @@ export function StoreShellHeader({ identity, accountLabel, contactHref, productP
     <header className="store-chrome-in sticky top-0 z-20 border-b border-line/80 bg-card/80 backdrop-blur-md">
       <div className={cx("mx-auto flex h-14 items-center justify-between gap-3 px-4", shellWidth)}>
         <StoreShellHeaderBrand identity={identity} />
-        <StoreShellHeaderActions
-          contactHref={contactHref}
-          productPage={productPage}
-          showBenefits={showBenefits}
-          accountLabel={accountLabel}
-          ready={ready}
-          count={count}
-        />
+        <StoreShellHeaderActions contactHref={contactHref} productPage={productPage} showBenefits={showBenefits} accountLabel={accountLabel} ready={ready} count={count} />
       </div>
     </header>
   );

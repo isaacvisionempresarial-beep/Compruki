@@ -19,13 +19,8 @@ export async function getInboxPulse(tenantId: string): Promise<InboxPulse> {
     const unread = data.reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
     const top = data[0];
     return {
-      unread,
-      latest: {
-        id: String(top.id),
-        name: String(top.contact_name || top.phone || "WhatsApp"),
-        preview: String(top.last_message_preview || "Nuevo mensaje").slice(0, 140),
-        at: String(top.last_message_at || ""),
-      },
+      unread, latest: { id: String(top.id), name: String(top.contact_name || top.phone || "WhatsApp"),
+        preview: String(top.last_message_preview || "Nuevo mensaje").slice(0, 140), at: String(top.last_message_at || "") },
     };
   } catch {
     return { unread: 0, latest: null };

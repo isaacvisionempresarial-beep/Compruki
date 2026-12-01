@@ -8,12 +8,7 @@ export function CloseSheetTotalsMetricsExtra({ summary }: { summary: StoreOrderS
   return (
     <>
       {summary.returnFreight > 0 ? (
-        <CloseSheetMetric
-          label="Flete devolución"
-          amount={formatCop(summary.returnFreight)}
-          numbers={summary.returnFreightNumbers}
-          hint="Resta de la utilidad."
-        />
+        <CloseSheetMetric label="Flete devolución" amount={formatCop(summary.returnFreight)} numbers={summary.returnFreightNumbers} hint="Resta de la utilidad." />
       ) : null}
       {summary.collectionCost > 0 ? (
         <CloseSheetMetric

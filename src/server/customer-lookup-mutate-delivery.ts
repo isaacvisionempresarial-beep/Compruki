@@ -6,22 +6,15 @@ import { customerChangePaused, revalidateCustomerOrderViews } from "@/server/cus
 
 export type CorrectDeliveryState = { error: string | null };
 
-export async function correctCustomerDeliveryAction(
-  _state: CorrectDeliveryState,
-  formData: FormData,
-): Promise<CorrectDeliveryState> {
+export async function correctCustomerDeliveryAction(_state: CorrectDeliveryState, formData: FormData): Promise<CorrectDeliveryState> {
   const paused = await customerChangePaused();
   if (paused) return { error: paused };
   const id = String(formData.get("orderId") ?? "");
   const token = String(formData.get("token") ?? "");
+  const field = (key: string) => String(formData.get(key) ?? "");
   const result = await correctDeliveryByCustomer(id, token, {
-    customerName: String(formData.get("customerName") ?? ""),
-    phone: String(formData.get("phone") ?? ""),
-    document: String(formData.get("document") ?? ""),
-    city: String(formData.get("city") ?? ""),
-    department: String(formData.get("department") ?? ""),
-    address: String(formData.get("address") ?? ""),
-    reference: String(formData.get("reference") ?? ""),
+    customerName: field("customerName"), phone: field("phone"), document: field("document"), city: field("city"),
+    department: field("department"), address: field("address"), reference: field("reference"),
   });
   if (result.error || !result.order) return { error: result.error ?? "No se pudieron guardar los datos de entrega." };
 

@@ -9,11 +9,7 @@ export function OrdersScreenPeriodControlsSpan({ orders, today, span, setSpan, b
       <p className="mt-0.5 text-xs leading-5 text-muted">
         Cambia las cifras y la lista. Por atender no se recorta.
       </p>
-      <div
-        className="mt-3 flex flex-wrap gap-2 sm:mt-auto sm:pt-3"
-        role="radiogroup"
-        aria-label="Período de las cifras y la lista"
-      >
+      <div className="mt-3 flex flex-wrap gap-2 sm:mt-auto sm:pt-3" role="radiogroup" aria-label="Período de las cifras y la lista">
         {ORDER_SPANS.map((item) => (
           <StatusFilter
             key={item.id}

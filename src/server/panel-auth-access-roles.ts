@@ -1,8 +1,4 @@
-import {
-  permissionsForRoleKey,
-  roleKeyFromLegacy,
-  type PanelPermissions,
-} from "@/lib/panel-permissions";
+import { permissionsForRoleKey, roleKeyFromLegacy, type PanelPermissions } from "@/lib/panel-permissions";
 import { loadRoleFromPanelRoles } from "@/server/panel-auth-access-roles-lookup";
 
 export async function loadRolePermissions(

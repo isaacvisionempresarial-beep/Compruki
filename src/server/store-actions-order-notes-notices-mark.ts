@@ -1,31 +1,13 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { assertPanelAccess } from "@/server/panel-auth";
 import { markBuyerNoteSeen, markCustomerNotice } from "@/server/order-store";
-import { refreshOrderScreens } from "@/server/store-actions-shared";
+import { runOrderNoteMark } from "@/server/store-actions-order-notes-notices-run";
 import type { UpdateOrderState } from "@/server/store-actions-types";
 
 export async function markCustomerNoticeAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
-  const orderId = String(formData.get("orderId") ?? "");
-  const access = await assertPanelAccess();
-  if (!access) return { error: "Tu sesión no permite anotar en este pedido.", orderId };
-  const intent = formData.get("intent") === "quitar" ? "quitar" : "avisar";
-  const result = await markCustomerNotice(orderId, intent, access.actorName);
-  if (result.error || !result.order) return { error: result.error ?? "No se pudo anotar el aviso.", orderId };
-  refreshOrderScreens();
-  revalidatePath("/panel");
-  return { error: null, orderId };
+  return runOrderNoteMark(formData, "avisar", "No se pudo anotar el aviso.", markCustomerNotice);
 }
 
 export async function markBuyerNoteSeenAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
-  const orderId = String(formData.get("orderId") ?? "");
-  const access = await assertPanelAccess();
-  if (!access) return { error: "Tu sesión no permite anotar en este pedido.", orderId };
-  const intent = formData.get("intent") === "quitar" ? "quitar" : "leer";
-  const result = await markBuyerNoteSeen(orderId, intent, access.actorName);
-  if (result.error || !result.order) return { error: result.error ?? "No se pudo marcar el aviso del comprador.", orderId };
-  refreshOrderScreens();
-  revalidatePath("/panel");
-  return { error: null, orderId };
+  return runOrderNoteMark(formData, "leer", "No se pudo marcar el aviso del comprador.", markBuyerNoteSeen);
 }

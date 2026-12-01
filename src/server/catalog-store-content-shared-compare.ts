@@ -3,22 +3,16 @@ import type { CatalogFieldDiff, ContentDraftApplyInput, ContentDraftComparison }
 import { proposeDraftFields } from "@/server/catalog-store-content-shared-propose";
 
 function applyTargetLabel(channel: ContentDraftApplyInput["channel"]) {
-  if (channel === "ficha") return "título y descripción del producto";
-  if (channel === "anuncio") return "destacados del producto";
-  return "respuestas / WhatsApp del producto";
+  return channel === "ficha" ? "título y descripción del producto" : channel === "anuncio" ? "destacados del producto" : "respuestas / WhatsApp del producto";
 }
 
 function fieldDiff(field: string, before: string, after: string): CatalogFieldDiff {
-  const left = before.trim() || "(vacío)";
-  const right = after.trim() || "(vacío)";
+  const left = before.trim() || "(vacío)", right = after.trim() || "(vacío)";
   return { field, before: left, after: right, changed: left !== right };
 }
 
 export function compareDraftToProduct(product: CatalogProduct | null, input: ContentDraftApplyInput): ContentDraftComparison {
-  if (!product) {
-    const error = `No encontré ${input.sku} en el catálogo local.`;
-    return { error, diffs: [], applyTarget: applyTargetLabel(input.channel), fallbackTitle: "" };
-  }
+  if (!product) return { error: `No encontré ${input.sku} en el catálogo local.`, diffs: [], applyTarget: applyTargetLabel(input.channel), fallbackTitle: "" };
 
   const proposed = proposeDraftFields(product, input);
   const diffs: CatalogFieldDiff[] =

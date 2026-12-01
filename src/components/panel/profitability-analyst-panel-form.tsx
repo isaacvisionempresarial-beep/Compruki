@@ -18,10 +18,7 @@ export function ProfitabilityAnalystPanelForm({ products, marginSku }: Pick<Prof
           ))}
         </select>
       </label>
-      <button
-        type="submit"
-        className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft"
-      >
+      <button type="submit" className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft">
         Calcular lectura
       </button>
     </form>

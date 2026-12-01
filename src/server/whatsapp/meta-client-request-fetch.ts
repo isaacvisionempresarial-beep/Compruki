@@ -8,19 +8,15 @@ export async function metaFetchOnce(env: Pick<MetaWaEnv, "accessToken" | "graphV
   const form = payload instanceof URLSearchParams;
   try {
     const response = await fetch(`https://graph.facebook.com/${env.graphVersion}/${path}`, {
-      method,
-      headers: {
+      method, headers: {
         Authorization: `Bearer ${accessToken}`,
         ...(payload ? { "Content-Type": form ? "application/x-www-form-urlencoded" : "application/json" } : {}),
       },
       body: payload ? (form ? payload : JSON.stringify(payload)) : undefined,
       signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
     });
-    const data = (await response.json().catch(() => ({}))) as MetaJson;
-    return { response, data };
-  } catch {
-    return { networkError: true };
-  }
+    return { response, data: (await response.json().catch(() => ({}))) as MetaJson };
+  } catch { return { networkError: true }; }
 }
 
 export function throwMetaReject(response: Response, data: MetaJson): never {

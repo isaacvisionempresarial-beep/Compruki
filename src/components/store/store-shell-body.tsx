@@ -15,9 +15,7 @@ export function StoreShellBody({
         showBenefits={showBenefits} shellWidth={shellWidth} ready={ready} count={count}
       />
       <main
-        key={pathname}
-        id="contenido"
-        tabIndex={-1}
+        key={pathname} id="contenido" tabIndex={-1}
         className={cx("store-page-enter mx-auto px-4 pt-4 pb-[5.25rem] outline-none", shellWidth)}
       >
         {children}

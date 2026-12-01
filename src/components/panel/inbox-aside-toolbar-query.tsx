@@ -3,15 +3,7 @@
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 
-export function InboxAsideToolbarQuery({
-  query,
-  setQuery,
-  panelQuery,
-}: {
-  query: string;
-  setQuery: (next: string) => void;
-  panelQuery: string;
-}) {
+export function InboxAsideToolbarQuery({ query, setQuery, panelQuery }: { query: string; setQuery: (next: string) => void; panelQuery: string }) {
   return (
     <input
       value={query}

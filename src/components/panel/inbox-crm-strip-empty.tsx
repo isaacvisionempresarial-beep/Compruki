@@ -10,19 +10,11 @@ export function InboxCrmStripEmpty({ shownOrders, extraOrders, phoneKey, followi
       {shownOrders.length === 0 ? (
         <span className="text-muted">Sin pedidos</span>
       ) : (
-        <InboxCrmStripOrderLinks
-          shownOrders={shownOrders}
-          extraOrders={extraOrders}
-          phoneKey={phoneKey}
-        />
+        <InboxCrmStripOrderLinks shownOrders={shownOrders} extraOrders={extraOrders} phoneKey={phoneKey} />
       )}
       <span className="text-muted">·</span>
       <span className="text-muted">Sin CRM</span>
-      <InboxCrmStripEmptyCreate
-        following={following}
-        createCrmHoy={createCrmHoy}
-        createCrmTomorrow={createCrmTomorrow}
-      />
+      <InboxCrmStripEmptyCreate following={following} createCrmHoy={createCrmHoy} createCrmTomorrow={createCrmTomorrow} />
     </div>
   );
 }

@@ -13,17 +13,7 @@ export function AgentsScreenAgentsStack(props: AgentsScreenAgentsStackProps) {
   return (
     <>
       <p className="mt-6 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Agentes</p>
-      <AgentsScreenAgentsStackDiscovery
-        explorer={explorer}
-        creator={creator}
-        campaign={campaign}
-        saasGuide={saasGuide}
-        ag02={roles.ag02}
-        ag03={roles.ag03}
-        ag08On={roles.ag08On}
-        ag10On={roles.ag10On}
-        canApproveCatalog={canApproveCatalog}
-      />
+      <AgentsScreenAgentsStackDiscovery explorer={explorer} creator={creator} campaign={campaign} saasGuide={saasGuide} ag02={roles.ag02} ag03={roles.ag03} ag08On={roles.ag08On} ag10On={roles.ag10On} canApproveCatalog={canApproveCatalog} />
       <AgentsScreenAgentsStackSupport {...agentsStackSupportArgs(props, roles)} />
     </>
   );

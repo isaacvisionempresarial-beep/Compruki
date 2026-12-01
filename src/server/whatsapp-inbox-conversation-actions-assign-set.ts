@@ -13,13 +13,7 @@ export async function assignInboxConversationAction(_state: InboxActionState, fo
     revalidatePath("/panel/inbox");
     revalidatePath("/panel/clientes");
     const data = await pack(access.tenantId, conversationId);
-    return {
-      error: null,
-      ok:
-        assigned.syncWarning ||
-        "Responsable actualizado. En CRM solo se mueven seguimientos libres o del dueño anterior.",
-      ...data,
-    };
+    return { error: null, ok: assigned.syncWarning || "Responsable actualizado. En CRM solo se mueven seguimientos libres o del dueño anterior.", ...data };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
     return { error: error instanceof Error ? error.message : "No se pudo asignar.", ok: null, ...data };

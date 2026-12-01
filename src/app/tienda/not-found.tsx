@@ -2,15 +2,13 @@ import type { Metadata } from "next";
 import { StatusPage } from "@/components/status-page";
 
 export const metadata: Metadata = {
-  title: "No encontrado",
-  description: "Ese producto o pedido no está en la tienda. Puedes volver al catálogo o consultar con número y celular.",
+  title: "No encontrado", description: "Ese producto o pedido no está en la tienda. Puedes volver al catálogo o consultar con número y celular.",
 };
 
 export default function StoreNotFound() {
   return (
     <StatusPage
-      eyebrow="Tienda"
-      title="No encontramos eso"
+      eyebrow="Tienda" title="No encontramos eso"
       body="El producto o el pedido no está publicado aquí, o el enlace ya no sirve. El carrito de este navegador no cambia. No cobra."
       actions={[
         { href: "/tienda", label: "Ver productos", title: "Verlos no cambia los precios publicados ni crea un pedido.", primary: true },

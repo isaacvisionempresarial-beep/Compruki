@@ -14,15 +14,7 @@ export function ProductBuyBoxForm(props: ProductBuyBoxFormProps) {
   }
 
   return (
-    <form
-      id={buyFormId}
-      className="mt-2 space-y-2"
-      onSubmit={(event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        onAddToCart();
-      }}
-    >
+    <form id={buyFormId} className="mt-2 space-y-2" onSubmit={(event) => { event.preventDefault(); event.stopPropagation(); onAddToCart(); }}>
       <ProductBuyBoxFormBody {...props} cartReady={cart.ready} />
     </form>
   );

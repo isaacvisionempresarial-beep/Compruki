@@ -16,12 +16,8 @@ export function PanelPushEnable({ compact = false }: PanelPushEnableProps) {
   return (
     <div className={compact ? "contents" : "space-y-2"}>
       <button
-        type="button"
-        disabled={status === "loading" || status === "busy"}
-        onClick={() => void toggle()}
-        aria-pressed={status === "on"}
-        title={panelPushEnableButtonTitle(status)}
-        className={panelPushEnableButtonClassName(compact, status)}
+        type="button" disabled={status === "loading" || status === "busy"} onClick={() => void toggle()}
+        aria-pressed={status === "on"} title={panelPushEnableButtonTitle(status)} className={panelPushEnableButtonClassName(compact, status)}
       >
         {label}
       </button>

@@ -1,14 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { catalogDriftText, periodCostShiftNote } from "@/lib/store-order";
 import { order } from "@/lib/commerce-rules-fixtures";
+import { plannedOrders, plannedProducts, previewGuide } from "@/lib/commerce-rules-period-shift-fixtures";
 
 describe("precio de la ficha", () => {
   it("periodCostShiftNote y catalogDriftText", () => {
-    const previewGuide = { sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 };
-    const planned = catalogDriftText(
-      [{ sku: "SKU-1", title: "Faja", price: 80_000, cost: 50_000, shipping: 8_000, commissions: 2_000 }],
-      [{ number: "P-2060", status: "confirmado", lines: [{ sku: "SKU-1", unitPrice: 80_000, unitCost: 40_000, unitShipping: 8_000, unitCommissions: 2_000 }] }],
-    );
+    const planned = catalogDriftText(plannedProducts, plannedOrders);
     const periodShift = periodCostShiftNote([
       order({ number: "P-2090", status: "confirmado" }),
       order({ number: "P-2091", status: "entregado", collected: true, actualShipping: 10_000, collectionCost: 3_000 }),

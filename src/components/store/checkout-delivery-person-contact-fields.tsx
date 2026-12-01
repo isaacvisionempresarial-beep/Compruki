@@ -1,8 +1,6 @@
 import { Field, inputCompactClass } from "@/components/store/checkout-screen-shared";
 
-export function CheckoutDeliveryPersonContactFields({ phone, setPhone, documentId, setDocumentId }: {
-  phone: string; setPhone: (value: string) => void; documentId: string; setDocumentId: (value: string) => void;
-}) {
+export function CheckoutDeliveryPersonContactFields({ phone, setPhone, documentId, setDocumentId }: { phone: string; setPhone: (value: string) => void; documentId: string; setDocumentId: (value: string) => void; }) {
   return (
     <>
       <div className="col-span-6 sm:col-span-4 lg:col-span-3">

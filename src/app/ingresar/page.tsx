@@ -1,17 +1,9 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { LoginScreen } from "@/components/auth/login-screen";
 import { getAuthUser, userHasPanelMembership } from "@/server/customer-auth";
+import { loginMetadata } from "@/app/ingresar/page-metadata";
 
-const loginDescription = "Entra al panel de COMPRUKÍ o visita la tienda online.";
-
-export const metadata: Metadata = {
-  title: "Iniciar sesión",
-  description: loginDescription,
-  robots: { index: false, follow: false, nocache: true },
-  openGraph: { title: "Iniciar sesión · COMPRUKÍ", description: loginDescription, url: "/ingresar" },
-  twitter: { card: "summary", title: "Iniciar sesión · COMPRUKÍ", description: loginDescription },
-};
+export const metadata = loginMetadata;
 
 export default async function LoginPage({
   searchParams,

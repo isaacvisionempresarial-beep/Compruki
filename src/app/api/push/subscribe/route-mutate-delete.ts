@@ -4,9 +4,7 @@ import { deletePushSubscription } from "@/server/push/subscriptions";
 
 export async function deletePushSubscribe(request: Request) {
   const access = await getPanelAccess();
-  if (!access) {
-    return NextResponse.json({ error: "No autenticado." }, { status: 401 });
-  }
+  if (!access) return NextResponse.json({ error: "No autenticado." }, { status: 401 });
 
   let endpoint = "";
   try {
@@ -15,9 +13,7 @@ export async function deletePushSubscribe(request: Request) {
   } catch {
     /* allow empty → no-op */
   }
-  if (!endpoint) {
-    return NextResponse.json({ error: "Falta endpoint." }, { status: 400 });
-  }
+  if (!endpoint) return NextResponse.json({ error: "Falta endpoint." }, { status: 400 });
 
   await deletePushSubscription({
     tenantId: access.tenantId,

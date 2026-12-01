@@ -2,10 +2,7 @@
 
 import Link from "next/link";
 
-export function ProfitabilityResultsPanelIntro({ canManageOrderMoney, periodShift }: {
-  canManageOrderMoney: boolean;
-  periodShift?: string;
-}) {
+export function ProfitabilityResultsPanelIntro({ canManageOrderMoney, periodShift }: { canManageOrderMoney: boolean; periodShift?: string; }) {
   return (
     <>
       <p className="mt-4 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Productos</p>
@@ -18,10 +15,7 @@ export function ProfitabilityResultsPanelIntro({ canManageOrderMoney, periodShif
       </p>
       <nav aria-label="Vista" className="mt-3 flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-        <Link
-          href="/panel/catalogo"
-          className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle"
-        >
+        <Link href="/panel/catalogo" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle" >
           Abrir catálogo
         </Link>
       </nav>

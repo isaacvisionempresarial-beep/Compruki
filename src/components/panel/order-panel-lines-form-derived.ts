@@ -11,21 +11,17 @@ export type { LinesFormLine } from "@/components/panel/order-panel-lines-form-li
 export function linesFormDerived(order: StoreOrder, lines: LinesFormLine[], products: OrderableProduct[], canManageOrderMoney: boolean, signature: string) {
   const preview = lines.reduce((sum, line) => {
     const quantity = Number(line.quantity);
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 5) return Number.NaN;
-    return sum + line.unitPrice * quantity;
+    return !Number.isInteger(quantity) || quantity < 1 || quantity > 5 ? Number.NaN : sum + line.unitPrice * quantity;
   }, 0);
   const sizeHold = linesFormSizeHold(lines, products);
-  const draftSignature = lines.map((line) => `${line.sku}:${line.variant ?? ""}:${line.sizeKind ?? ""}:${line.quantity}`).join("|");
-  const unchanged = draftSignature === signature;
+  const unchanged = lines.map((line) => `${line.sku}:${line.variant ?? ""}:${line.sizeKind ?? ""}:${line.quantity}`).join("|") === signature;
   const moneyTouched = linesFormMoneyTouched(order, lines);
   const canSave = !sizeHold && !unchanged && Number.isFinite(preview) && (canManageOrderMoney || !moneyTouched);
   const quantityInvalid = !Number.isFinite(preview);
   const draftLines = linesFormDraftLines(lines, Number.isFinite(preview));
   const marginDraft = draftLines && !sizeHold ? orderMargin({ lines: draftLines }) : null;
   const currentMargin = orderMargin(order);
-  const helpCopy = linesFormHelpCopy({
-    canManageOrderMoney, quantityInvalid, preview, orderTotal: order.total, unchanged, marginDraft, currentMargin,
-  });
+  const helpCopy = linesFormHelpCopy({ canManageOrderMoney, quantityInvalid, preview, orderTotal: order.total, unchanged, marginDraft, currentMargin });
 
   return { preview, sizeHold, unchanged, canSave, quantityInvalid, helpCopy };
 }

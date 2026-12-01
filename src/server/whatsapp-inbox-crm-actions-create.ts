@@ -11,16 +11,8 @@ export async function createFollowupFromInboxAction(_state: InboxActionState, fo
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");
   const conversation = await getInboxConversation(access.tenantId, conversationId);
-  if (!conversation) {
-    const data = await pack(access.tenantId, null);
-    return { error: "Conversación no encontrada.", ok: null, ...data };
-  }
-  const { result, duePreset } = await createFollowupFromConversation({
-    conversation,
-    formData,
-    actorName: access.actorName,
-    actorUserId: access.user.id,
-  });
+  if (!conversation) return { error: "Conversación no encontrada.", ok: null, ...(await pack(access.tenantId, null)) };
+  const { result, duePreset } = await createFollowupFromConversation({ conversation, formData, actorName: access.actorName, actorUserId: access.user.id });
   const data = await pack(access.tenantId, conversationId);
   if (result.error) return { error: result.error, ok: null, ...data };
   revalidatePath("/panel/inbox");

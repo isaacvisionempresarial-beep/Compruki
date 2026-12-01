@@ -1,11 +1,7 @@
 import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival";
 import { type InboxBundle, type InboxFilterId as FilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
-import type {
-  Dispatch,
-  MutableRefObject,
-  SetStateAction,
-} from "react";
+import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
 export type FormAction = (payload: FormData) => void;
 
@@ -25,7 +21,6 @@ export type UseInboxOpenConversationInput = {
   setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;
   setQueueNotice: Dispatch<SetStateAction<string | null>>;
   setArrivalNotice: Dispatch<SetStateAction<InboxArrivalNotice | null>>;
-  selectAction: FormAction;
-  assignAction: FormAction;
+  selectAction: FormAction; assignAction: FormAction;
   openFromNoticeRef: MutableRefObject<(conversationId: string) => void>;
 };

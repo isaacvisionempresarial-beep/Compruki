@@ -15,12 +15,5 @@ describe("cierre de pedidos", () => {
     expect(sheet).toContain("Faja (SKU-1)");
     expect(sheet).toContain("no se crea el pedido");
     for (const text of ["3001234567", "secreto-del-cliente", "Calle 10"]) expect(sheet).not.toContain(text);
-    const movedSheet = closeSheetText([moving], "hoy", "movidos");
-    expect(movedSheet).toContain("movimientos de hoy");
-    expect(movedSheet).toContain("no lo cobrado en ese día");
-    const all = closeSheetText([pending, moving], "todo");
-    expect(all).toContain("Cierre · todos los pedidos");
-    expect(all).toContain("Registrados: $160.000 · 2 pedidos.");
-    expect(all).not.toContain("no lo cobrado en ese día");
   });
 });

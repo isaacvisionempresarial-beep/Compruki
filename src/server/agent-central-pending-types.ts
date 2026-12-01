@@ -18,9 +18,5 @@ export type PendingApproval = {
     fallbackTitle: string;
   };
   /** Pregunta de ficha (AG-05) pendiente de respuesta humana. */
-  questionPreview?: {
-    question: string;
-    autoReply: string;
-    sku: string;
-  };
+  questionPreview?: { question: string; autoReply: string; sku: string };
 };

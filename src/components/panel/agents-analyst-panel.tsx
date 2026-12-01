@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AgentsAnalystPanelIntro } from "@/components/panel/agents-analyst-panel-intro";
 import { AgentsAnalystPanelDisabledNotice } from "@/components/panel/agents-analyst-panel-disabled-notice";
 import { AgentsAnalystPanelForm } from "@/components/panel/agents-analyst-panel-form";
 import { AgentsAnalystPanelOrders } from "@/components/panel/agents-analyst-panel-orders";
@@ -6,19 +6,12 @@ import { AgentsAnalystPanelReading } from "@/components/panel/agents-analyst-pan
 import { AgentsAnalystPanelScenarios } from "@/components/panel/agents-analyst-panel-scenarios";
 import type { AgentsAnalystPanelProps } from "@/components/panel/agents-analyst-panel-props";
 
-export function AgentsAnalystPanel({
-  analyst, analystReading, marginSku, explorerQuery, explorerCategory, creatorSku, enabled, canApproveCatalog,
-}: AgentsAnalystPanelProps) {
+export function AgentsAnalystPanel({ analyst, analystReading, marginSku, explorerQuery, explorerCategory, creatorSku, enabled, canApproveCatalog }: AgentsAnalystPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="analista">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Margen</p>
       <h2 id="analista" className="mt-0.5 text-base font-bold">Analista de rentabilidad</h2>
-      <p className="mt-1 text-sm text-muted">
-        AG-04: cifras locales siempre; si OpenAI responde, añade una lectura corta. También en{" "}
-        <Link href="/panel/rentabilidad" className="font-semibold text-accent-strong">Rentabilidad</Link>
-        . «Calcular» solo lee y deja corrida auditable: no cambia el precio
-        {canApproveCatalog ? "" : " (lo guarda el propietario)"} ni el costo del pedido. No es utilidad realizada.
-      </p>
+      <AgentsAnalystPanelIntro canApproveCatalog={canApproveCatalog} />
       {!enabled ? <AgentsAnalystPanelDisabledNotice canApproveCatalog={canApproveCatalog} /> : null}
       <AgentsAnalystPanelForm marginSku={marginSku} explorerQuery={explorerQuery} explorerCategory={explorerCategory} creatorSku={creatorSku} enabled={enabled} />
       {analystReading ? <AgentsAnalystPanelReading analystReading={analystReading} /> : null}

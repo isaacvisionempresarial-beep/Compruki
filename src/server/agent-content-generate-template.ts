@@ -17,9 +17,7 @@ export async function buildTemplateDrafts(sku: string): Promise<{ facts: Product
 
 const previewKey = (sku: string) => sku.trim().toUpperCase();
 
-export function rememberContentPreview(sku: string, pack: DraftPack) {
-  previewCache.set(previewKey(sku), { at: Date.now(), pack });
-}
+export function rememberContentPreview(sku: string, pack: DraftPack) { previewCache.set(previewKey(sku), { at: Date.now(), pack }); }
 
 export async function getContentDraftPreview(sku: string): Promise<DraftPack | null> {
   const key = previewKey(sku);
@@ -28,6 +26,5 @@ export async function getContentDraftPreview(sku: string): Promise<DraftPack | n
   if (cached && Date.now() - cached.at < PREVIEW_TTL_MS) return cached.pack;
 
   const facts = await getProductFacts(key);
-  if (!facts) return null;
-  return templatePack(facts);
+  return facts ? templatePack(facts) : null;
 }

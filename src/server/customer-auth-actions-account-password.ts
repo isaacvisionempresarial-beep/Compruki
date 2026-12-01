@@ -2,17 +2,10 @@
 
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
-import {
-  ensureCustomerProfile,
-  getAuthUser,
-  userHasPanelMembership,
-} from "@/server/customer-auth";
+import { ensureCustomerProfile, getAuthUser, userHasPanelMembership } from "@/server/customer-auth";
 import type { CustomerAuthState } from "@/server/customer-auth-actions-types";
 
-export async function customerUpdatePasswordAction(
-  _state: CustomerAuthState,
-  formData: FormData,
-): Promise<CustomerAuthState> {
+export async function customerUpdatePasswordAction(_state: CustomerAuthState, formData: FormData): Promise<CustomerAuthState> {
   const password = String(formData.get("password") ?? "");
   const confirm = String(formData.get("confirm") ?? "");
   if (password.length < 8) return { error: "La nueva contraseña debe tener al menos 8 caracteres.", message: null };

@@ -10,13 +10,7 @@ export function OrderEditorLayoutBody({ order, orders, products, priceGuides = [
   return (
     <>
       <div className="mt-3 grid items-start gap-3 lg:grid-cols-2">
-        <OrderEditorProducts
-          order={order}
-          products={products}
-          priceGuides={priceGuides}
-          costGuides={costGuides}
-          canManageOrderMoney={canManageOrderMoney}
-        />
+        <OrderEditorProducts order={order} products={products} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
         <OrderEditorDelivery order={order} orders={orders} />
       </div>
 

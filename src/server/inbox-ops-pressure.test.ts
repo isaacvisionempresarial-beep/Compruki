@@ -12,14 +12,9 @@ function inUrgentRange(lastMessageAt: string, now: number) {
   return lastMessageAt > windowClosedAt && lastMessageAt < urgentBefore;
 }
 
-function needsTemplate(lastMessageAt: string | null, now: number) {
-  return !lastMessageAt || lastMessageAt <= inboxWindowBounds(now).windowClosedAt;
-}
+const needsTemplate = (lastMessageAt: string | null, now: number) => !lastMessageAt || lastMessageAt <= inboxWindowBounds(now).windowClosedAt;
 
-const flagsAt = (offsetMs: number, now: number) => {
-  const iso = new Date(now + offsetMs).toISOString();
-  return [inUrgentRange(iso, now), needsTemplate(iso, now)];
-};
+const flagsAt = (offsetMs: number, now: number) => [inUrgentRange, needsTemplate].map((check) => check(new Date(now + offsetMs).toISOString(), now));
 
 describe("inboxWindowBounds", () => {
   const now = Date.parse("2026-11-29T18:00:00.000Z");
@@ -32,8 +27,7 @@ describe("inboxWindowBounds", () => {
 
   it("no marca urgente con ventana holgada", () => expect(flagsAt(-60 * 60_000, now)).toEqual([false, false]));
 
-  it("expone bounds alineados con list/count de presión", () => {
-    const { windowClosedAt, urgentBefore } = inboxWindowBounds(now);
-    expect(Date.parse(urgentBefore) - Date.parse(windowClosedAt)).toBe(URGENT_LEFT_MS);
-  });
+  it("expone bounds alineados con list/count de presión", () => expect(
+    Date.parse(inboxWindowBounds(now).urgentBefore) - Date.parse(inboxWindowBounds(now).windowClosedAt),
+  ).toBe(URGENT_LEFT_MS));
 });

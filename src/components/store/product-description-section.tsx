@@ -1,8 +1,7 @@
 export function ProductDescriptionSection({ descriptionIsLong, descriptionParagraphs }: { descriptionIsLong: boolean; descriptionParagraphs: string[] }) {
   if (!descriptionIsLong) return null;
   return (
-    <section id="descripcion" style={{ animationDelay: "240ms" }} aria-label="Descripción"
-      className="store-rise elevate-1 mt-3 scroll-mt-16 rounded-[14px] border border-line bg-card px-3 py-3">
+    <section id="descripcion" style={{ animationDelay: "240ms" }} aria-label="Descripción" className="store-rise elevate-1 mt-3 scroll-mt-16 rounded-[14px] border border-line bg-card px-3 py-3">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Texto</p><h2 className="mt-0.5 text-base font-extrabold tracking-tight">Descripción</h2>
       <p className="mt-1 max-w-xl text-xs leading-5 text-muted">Leerla no cambia el precio publicado ni crea un pedido.</p>
       <div className="mt-2 max-w-2xl space-y-2 text-sm leading-5 text-muted">
@@ -17,14 +16,4 @@ export function ProductDescriptionSection({ descriptionIsLong, descriptionParagr
   );
 }
 
-export function ProductScreenFooterNav() {
-  return (
-    <>
-      <nav aria-label="Vista" className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-        <a href="#contenido" title="Volver al inicio de esta ficha no registra pedido ni cobra." className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Volver al producto</a>
-      </nav>
-      <p className="mt-2 text-xs leading-5 text-muted">Volver al inicio de esta ficha no registra pedido ni cobra.</p>
-    </>
-  );
-}
+export { ProductScreenFooterNav } from "@/components/store/product-screen-footer-nav";

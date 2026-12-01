@@ -19,14 +19,4 @@ export function useCartAddMutation(setLines: Dispatch<SetStateAction<CartLine[]>
   }, [setLines]);
 }
 
-export function useCartSetQuantityMutation(setLines: Dispatch<SetStateAction<CartLine[]>>) {
-  return useCallback((sku: string, variant: string, quantity: number) => {
-    setLines((current) => {
-      const next = quantity < 1
-        ? current.filter((line) => !sameLine(line, sku, variant))
-        : current.map((line) => (sameLine(line, sku, variant) ? { ...line, quantity: Math.min(5, quantity) } : line));
-      writeStoredLines(next);
-      return next;
-    });
-  }, [setLines]);
-}
+export { useCartSetQuantityMutation } from "@/components/store/cart-state-mutations-quantity";

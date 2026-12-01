@@ -3,15 +3,7 @@
 import { CloseSheet } from "@/components/panel/close-sheet";
 import type { ProfitabilityResultsPanelTableProps } from "@/components/panel/profitability-results-panel-table-props";
 
-export function ProfitabilityResultsPanelTableSheet({
-  spanOrders,
-  orders,
-  storePeriod,
-  basis,
-  guides,
-  priceGuides,
-  costGuides,
-}: Pick<
+export function ProfitabilityResultsPanelTableSheet({ spanOrders, orders, storePeriod, basis, guides, priceGuides, costGuides }: Pick<
   ProfitabilityResultsPanelTableProps,
   "spanOrders" | "orders" | "storePeriod" | "basis" | "guides" | "priceGuides" | "costGuides"
 >) {

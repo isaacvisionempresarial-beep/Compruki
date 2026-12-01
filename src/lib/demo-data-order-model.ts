@@ -1,19 +1,9 @@
 import type { OrderStatus } from "@/lib/demo-data-constants";
 
 export type DemoOrder = {
-  id: string;
-  number: string;
-  customer: string;
-  city: string;
-  placedAt: string;
-  status: OrderStatus;
-  collected: boolean;
-  product: string;
-  quantity: number;
-  unitPrice: number;
-  unitCost: number;
-  shipping: number;
-  commissions: number;
+  id: string; number: string; customer: string; city: string; placedAt: string;
+  status: OrderStatus; collected: boolean; product: string; quantity: number;
+  unitPrice: number; unitCost: number; shipping: number; commissions: number;
   attention: string | null;
 };
 

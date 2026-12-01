@@ -1,9 +1,4 @@
-import {
-  MAX_PRODUCT_IMAGES,
-  PRODUCT_IMAGE_TYPES,
-  type CatalogAsset,
-  type ProductImageType,
-} from "@/lib/catalog-types";
+import { MAX_PRODUCT_IMAGES, PRODUCT_IMAGE_TYPES, type CatalogAsset, type ProductImageType } from "@/lib/catalog-types";
 
 export { sniffImage, sniffVideo } from "@/lib/catalog-assets-sniff";
 

@@ -12,16 +12,12 @@ export function applyCartSetVariant(
     const kind = isSizeKind(sizeKind) ? sizeKind : source.sizeKind;
     const target = current.find((line) => sameLine(line, sku, to));
     const next = !target
-      ? current.map((line) =>
-          sameLine(line, sku, from) ? { ...line, variant: to, ...(kind ? { sizeKind: kind } : {}) } : line,
-        )
+      ? current.map((line) => (sameLine(line, sku, from) ? { ...line, variant: to, ...(kind ? { sizeKind: kind } : {}) } : line))
       : current
           .filter((line) => !sameLine(line, sku, from))
-          .map((line) =>
-            sameLine(line, sku, to)
-              ? { ...line, quantity: Math.min(5, source.quantity + target.quantity), ...(kind ? { sizeKind: kind } : {}) }
-              : line,
-          );
+          .map((line) => (sameLine(line, sku, to)
+            ? { ...line, quantity: Math.min(5, source.quantity + target.quantity), ...(kind ? { sizeKind: kind } : {}) }
+            : line));
     writeStoredLines(next);
     return next;
   });

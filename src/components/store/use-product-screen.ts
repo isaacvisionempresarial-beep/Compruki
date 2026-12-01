@@ -10,15 +10,11 @@ import { useProductScreenBeneficiosFlag, useProductScreenCampaign } from "@/comp
 import { useProductScreenState } from "@/components/store/use-product-screen-state";
 
 export function useProductScreen(product: PublicProduct, fromCampaign: boolean) {
-  const state = useProductScreenState();
-  const cart = useCart();
-  const router = useRouter();
+  const state = useProductScreenState(), cart = useCart(), router = useRouter();
 
   useProductScreenCampaign(fromCampaign, product.sku);
 
-  const already = cart.ready
-    ? (cart.lines.find((line) => line.sku === product.sku && line.variant === state.variant)?.quantity ?? 0)
-    : 0;
+  const already = cart.ready ? (cart.lines.find((line) => line.sku === product.sku && line.variant === state.variant)?.quantity ?? 0) : 0;
   const derived = productScreenDerived(product, state.variant, already, state.quantity);
   useProductScreenBeneficiosFlag(derived.pieces.length);
 

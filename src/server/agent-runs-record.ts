@@ -24,7 +24,5 @@ export async function recordAgentRun(input: {
     if (error || !data) return { error: agentRunInsertError(error?.message ?? "No se pudo registrar la corrida."), id: null };
 
     return { error: null, id: String(data.id) };
-  } catch (error) {
-    return { error: error instanceof Error ? error.message : "No se pudo registrar la corrida.", id: null };
-  }
+  } catch (error) { return { error: error instanceof Error ? error.message : "No se pudo registrar la corrida.", id: null }; }
 }

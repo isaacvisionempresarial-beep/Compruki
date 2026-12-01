@@ -9,15 +9,10 @@ export async function generateInboxReplyWithOpenAI(input: {
   botQueue?: null | "handoff" | "escalated"; template: InboxReplyDraft;
 }): Promise<InboxReplyDraft> {
   const { chatJsonCompletion } = await import("@/server/openai-client");
-  const recent = input.messages.slice(-8).map((msg) => ({
-    dir: msg.direction === "inbound" ? "cliente" : "tienda", type: msg.messageType, text: msg.body.slice(0, 180),
-  }));
+  const recent = input.messages.slice(-8).map((msg) => ({ dir: msg.direction === "inbound" ? "cliente" : "tienda", type: msg.messageType, text: msg.body.slice(0, 180) }));
   const completion = await chatJsonCompletion({
     system: INBOX_DRAFT_OPENAI_SYSTEM,
-    user: JSON.stringify({
-      firstName: firstNameFrom(input.contactName) || null, orders: input.orders.slice(0, 3),
-      botQueue: input.botQueue ?? null, recent, template: input.template.text,
-    }),
+    user: JSON.stringify({ firstName: firstNameFrom(input.contactName) || null, orders: input.orders.slice(0, 3), botQueue: input.botQueue ?? null, recent, template: input.template.text }),
     maxTokens: 400,
   });
   if (!completion.ok) return input.template;

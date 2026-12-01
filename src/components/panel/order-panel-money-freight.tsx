@@ -8,14 +8,8 @@ import type { FreightFormProps } from "@/components/panel/order-panel-money-frei
 export function FreightForm({ order, canManageOrderMoney }: FreightFormProps) {
   const state = useFreightFormState(order);
   const { showShipping, showCollection, showReturn } = state;
-
   if (!showShipping && !showReturn) return null;
-
-  const derived = freightFormDerived({
-    order, showShipping, showCollection, showReturn,
-    shipping: state.shipping, returning: state.returning, collection: state.collection,
-  });
-
+  const derived = freightFormDerived({ order, showShipping, showCollection, showReturn, shipping: state.shipping, returning: state.returning, collection: state.collection });
   return (
     <FreightFormBody
       order={order} canManageOrderMoney={canManageOrderMoney} freightAction={state.freightAction}

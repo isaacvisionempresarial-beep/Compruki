@@ -23,11 +23,7 @@ export function needsClosedDepartment(order: { status: OrderStatus; department?:
 
 export function missingDepartmentNote(order: { department?: string; status: OrderStatus }) {
   if (order.department?.trim()) return "";
-  if (canEditDelivery(order)) {
-    return "Falta el departamento. El texto para Dropi no lo lleva hasta que lo anotes. El total guardado no cambia.";
-  }
-  if (needsClosedDepartment(order)) {
-    return "Falta el departamento. La entrega ya no se corrige. El texto para Dropi no lo lleva hasta que lo anotes. El total guardado no cambia.";
-  }
+  if (canEditDelivery(order)) return "Falta el departamento. El texto para Dropi no lo lleva hasta que lo anotes. El total guardado no cambia.";
+  if (needsClosedDepartment(order)) return "Falta el departamento. La entrega ya no se corrige. El texto para Dropi no lo lleva hasta que lo anotes. El total guardado no cambia.";
   return "Este pedido no tiene departamento. El texto para Dropi no lo lleva. El total guardado no cambia.";
 }

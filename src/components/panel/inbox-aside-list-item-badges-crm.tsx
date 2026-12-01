@@ -12,14 +12,7 @@ export function InboxAsideListItemCrmBadge({ crmChip }: { crmChip: PhoneFollowup
             ? "bg-warning-tint text-warning"
             : "bg-subtle text-muted",
       )}
-      title={[
-        "CRM",
-        crmChip.stageLabel,
-        crmChip.dueLabel,
-        crmChip.high ? "alta" : "",
-        crmChip.orderNumber,
-        crmChip.openCount > 1 ? `+${crmChip.openCount - 1}` : "",
-      ]
+      title={["CRM", crmChip.stageLabel, crmChip.dueLabel, crmChip.high ? "alta" : "", crmChip.orderNumber, crmChip.openCount > 1 ? `+${crmChip.openCount - 1}` : ""]
         .filter(Boolean)
         .join(" · ")}
     >

@@ -1,12 +1,6 @@
 export { closeSheetCopyText } from "@/components/panel/close-sheet-copy";
 
-export function CloseSheetMetric({
-  label,
-  amount,
-  count,
-  numbers,
-  hint,
-}: {
+export function CloseSheetMetric({ label, amount, count, numbers, hint }: {
   label: string;
   amount: string;
   count?: string;

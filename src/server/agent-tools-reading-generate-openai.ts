@@ -8,10 +8,7 @@ export async function generateAnalystReadingWithOpenAI(input: {
   focus: string; margins: MarginBreakdown[]; scenarios: ProductScenarios[]; orders: OrderFinancials; cifras: AnalystReading;
 }): Promise<AnalystReading> {
   const { focus, margins, scenarios, orders, cifras } = input;
-  const keep = (reading: AnalystReading) => {
-    rememberAnalystReading(reading);
-    return reading;
-  };
+  const keep = (reading: AnalystReading) => { rememberAnalystReading(reading); return reading; };
   const { openAIKeyConfigured } = await import("@/server/openai-client");
   if (!openAIKeyConfigured()) return keep(cifras);
   try {
@@ -22,7 +19,5 @@ export async function generateAnalystReadingWithOpenAI(input: {
     const bullets = parseOpenAIAnalystReading(completion.text);
     if (!bullets) return keep(cifras);
     return keep({ focusSku: focus, bullets, via: "openai", costEstimateCop: completion.costEstimateCop });
-  } catch {
-    return keep(cifras);
-  }
+  } catch { return keep(cifras); }
 }

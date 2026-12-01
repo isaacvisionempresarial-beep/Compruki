@@ -1,15 +1,8 @@
 import type { BoardFilter } from "@/components/panel/customers-screen-shared";
 
 export type ClientesSearchParams = {
-  creado?: string;
-  cerrado?: string;
-  movido?: string;
-  prioridad?: string;
-  error?: string;
-  agente?: string;
-  agenteError?: string;
-  f?: string;
-  aviso?: string;
+  creado?: string; cerrado?: string; movido?: string; prioridad?: string; error?: string;
+  agente?: string; agenteError?: string; f?: string; aviso?: string;
 };
 
 export function clientesBoardFilter(raw: string | undefined): BoardFilter {

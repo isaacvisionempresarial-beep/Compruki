@@ -2,13 +2,7 @@ import { getInboxConversation, listInboxConversationsByPhones, mergeInboxConvers
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
 import { missingCrmPhonesNotInList, type PhoneFollowupChip } from "@/lib/crm-contacts";
 
-export async function mergePinnedAndActiveConversations(input: {
-  tenantId: string;
-  activeId: string | null;
-  recent: InboxConversation[];
-  pressureRows: InboxConversation[];
-  chipsByPhone: Record<string, PhoneFollowupChip>;
-}): Promise<InboxConversation[]> {
+export async function mergePinnedAndActiveConversations(input: { tenantId: string; activeId: string | null; recent: InboxConversation[]; pressureRows: InboxConversation[]; chipsByPhone: Record<string, PhoneFollowupChip> }): Promise<InboxConversation[]> {
   const missingPhones = missingCrmPhonesNotInList(input.chipsByPhone, input.recent.map((item) => item.phone), 80);
   const pinned =
     missingPhones.length > 0

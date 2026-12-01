@@ -18,10 +18,7 @@ export function ProfitabilityResultRowFigures({ row }: { row: ProductResult }) {
             : `Utilidad realizada · ${realizedLabel(row.realizedUnits)}. No es el total guardado.`
         }
       />
-      <ResultFigure
-        label="Devuelto" value={formatCop(row.returnedAmount)}
-        detail={`${unitLabel(row.returnedUnits)}. Total guardado. ${row.returnFreight > 0 ? `Flete ${formatCop(row.returnFreight)} resta de la utilidad.` : "No entra a la utilidad."}`}
-      />
+      <ResultFigure label="Devuelto" value={formatCop(row.returnedAmount)} detail={`${unitLabel(row.returnedUnits)}. Total guardado. ${row.returnFreight > 0 ? `Flete ${formatCop(row.returnFreight)} resta de la utilidad.` : "No entra a la utilidad."}`} />
     </>
   );
 }

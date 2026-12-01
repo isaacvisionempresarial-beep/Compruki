@@ -14,13 +14,7 @@ export function ProductEditorMediaVideo({ productSku, videoPreview, savedVideo, 
       ) : null}
       {savedVideo ? (
         <label className="mt-1.5 flex items-center gap-2 text-[11px]">
-          <input
-            type="checkbox"
-            name="clearVideo"
-            checked={clearVideo}
-            className="h-3.5 w-3.5"
-            onChange={(event) => setClearVideo(event.target.checked)}
-          />
+          <input type="checkbox" name="clearVideo" checked={clearVideo} className="h-3.5 w-3.5" onChange={(event) => setClearVideo(event.target.checked)} />
           Quitar video al guardar
         </label>
       ) : null}

@@ -14,11 +14,8 @@ export async function createProductQuestionHandoff(sku: string, question: string
       summary: `Handoff humano · sin modelo público · ${sku} · ${question.slice(0, 100)}`,
     });
 
-    revalidatePath("/panel");
-    revalidatePath("/panel/agentes");
-    revalidatePath("/panel/catalogo");
-    revalidatePath(`/panel/catalogo/${encodeURIComponent(sku)}`);
-    revalidatePath(`/tienda/producto/${encodeURIComponent(sku)}`);
+    const encoded = encodeURIComponent(sku);
+    for (const path of ["/panel", "/panel/agentes", "/panel/catalogo", `/panel/catalogo/${encoded}`, `/tienda/producto/${encoded}`]) revalidatePath(path);
   }
 
   return {

@@ -11,12 +11,7 @@ export function buildInboxOpsCards(ops: OpsSnapshot): DashboardOpsCard[] {
       href: "/panel/inbox?f=awaiting",
       tone: ops.awaitingReply > 0 ? "warn" : "ok",
     },
-    {
-      label: "Ventana <2h",
-      value: ops.urgentWindow,
-      href: "/panel/inbox?f=urgent",
-      tone: ops.urgentWindow > 0 ? "danger" : "ok",
-    },
+    { label: "Ventana <2h", value: ops.urgentWindow, href: "/panel/inbox?f=urgent", tone: ops.urgentWindow > 0 ? "danger" : "ok" },
     {
       label: "Necesita plantilla",
       value: ops.needsTemplate,

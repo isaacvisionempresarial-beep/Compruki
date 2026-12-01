@@ -17,14 +17,7 @@ export function parseAgentsPageParams(params: AgentsPageSearchParams) {
       : null;
 
   return {
-    selectedSku,
-    campaignSku,
-    marginSku,
-    intent,
-    q,
-    categoria,
-    showReading,
-    policyError,
+    selectedSku, campaignSku, marginSku, intent, q, categoria, showReading, policyError,
     explorado: params.explorado === "1",
     guia: params.guia === "1",
   };

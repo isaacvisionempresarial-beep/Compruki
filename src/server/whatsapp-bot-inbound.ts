@@ -13,14 +13,8 @@ export async function handleWhatsAppBotInbound(input: {
     return handleWhatsAppBotHandoffInProgress({
       tenantId: input.tenantId, conversationId, body: input.body,
       state: { phone: state.phone, contactName: state.contactName, botHandoffStartedAt: state.botHandoffStartedAt },
-      settings: {
-        handoffEscalateMinutes: settings.handoffEscalateMinutes,
-        handoffRetryMinutes: settings.handoffRetryMinutes,
-      },
+      settings: { handoffEscalateMinutes: settings.handoffEscalateMinutes, handoffRetryMinutes: settings.handoffRetryMinutes },
     });
   }
-  return replyWhatsAppBotInbound({
-    tenantId: input.tenantId, conversationId, phone: input.phone,
-    contactName: input.contactName, body: input.body,
-  });
+  return replyWhatsAppBotInbound({ tenantId: input.tenantId, conversationId, phone: input.phone, contactName: input.contactName, body: input.body });
 }

@@ -18,12 +18,7 @@ export function OrderEditorStatus({ order, sizeGuides, priceGuides, costGuides, 
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Situación</p>
       <h2 id="pedido-resumen" className="mt-0.5 scroll-mt-24 text-sm font-semibold">Estado</h2>
       <OrderEditorStatusMoney order={order} priceGuides={priceGuides} costGuides={costGuides} />
-      <OrderEditorStatusQueues
-        order={order}
-        sizeGuides={sizeGuides}
-        canManageOrderMoney={canManageOrderMoney}
-        actionError={actionError}
-      />
+      <OrderEditorStatusQueues order={order} sizeGuides={sizeGuides} canManageOrderMoney={canManageOrderMoney} actionError={actionError} />
     </section>
   );
 }

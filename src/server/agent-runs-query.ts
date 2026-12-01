@@ -5,12 +5,7 @@ export function isMissingActorColumn(message: string) {
   return message.includes("actor_name");
 }
 
-export async function selectRunRows(
-  supabase: ReturnType<typeof createAdminSupabase>,
-  tenantId: string,
-  columns: string,
-  limit: number,
-): Promise<RunRow[] | null> {
+export async function selectRunRows(supabase: ReturnType<typeof createAdminSupabase>, tenantId: string, columns: string, limit: number): Promise<RunRow[] | null> {
   const first = await supabase
     .from("agent_runs")
     .select(columns)

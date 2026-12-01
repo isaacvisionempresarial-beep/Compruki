@@ -4,18 +4,10 @@ import { approveQuestion } from "@/server/approval-actions-resolve-question-appr
 import { rejectQuestion } from "@/server/approval-actions-resolve-question-reject";
 
 export async function resolveQuestion(
-  id: string,
-  decision: "approve" | "reject",
-  userId: string,
-  actorName: string,
-  role: "owner" | "operator",
-  formData: FormData,
+  id: string, decision: "approve" | "reject", userId: string, actorName: string, role: "owner" | "operator", formData: FormData,
 ): Promise<ResolveApprovalState> {
   if (decision === "approve" && role !== "owner") {
-    return {
-      error: "Solo el propietario puede anotar la respuesta en la ficha.",
-      message: null,
-    };
+    return { error: "Solo el propietario puede anotar la respuesta en la ficha.", message: null };
   }
 
   const open = await getOpenProductQuestion(id);

@@ -14,16 +14,11 @@ export async function listAgentRunsForExport(limit = 500): Promise<AgentRunExpor
     if (!rows) return [];
 
     return rows.map((row) => ({
-      id: String(row.id),
-      agentId: String(row.agent_id),
-      status: String(row.status),
+      id: String(row.id), agentId: String(row.agent_id), status: String(row.status),
       summary: typeof row.summary === "string" ? row.summary : "",
-      costEstimateCop: Math.max(0, Number(row.cost_estimate_cop) || 0),
-      createdAt: String(row.created_at),
+      costEstimateCop: Math.max(0, Number(row.cost_estimate_cop) || 0), createdAt: String(row.created_at),
       createdBy: row.created_by ? String(row.created_by) : "",
       actorName: typeof row.actor_name === "string" ? row.actor_name.trim() : "",
     }));
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }

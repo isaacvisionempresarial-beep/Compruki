@@ -14,15 +14,10 @@ export function applyOneCustomerSizeDraft(
   const line = current.lines[index];
   const product = products.find((item) => item.sku === line.sku);
   const next = draft.nextVariant.trim();
-  if (!product?.sizeKind || product.variants.length === 0) {
-    if (next !== (line.variant ?? "")) return { error: "Ese producto no tiene tallas ni tamaños.", order: current };
-    return { line };
-  }
+  if (!product?.sizeKind || product.variants.length === 0) return next !== (line.variant ?? "") ? { error: "Ese producto no tiene tallas ni tamaños.", order: current } : { line };
   if (!variantFits(product.variants, next)) return { error: product.sizeKind === "tamano" ? "Elige el tamaño." : "Elige la talla.", order: current };
   const updated: OrderLine = { ...line, variant: next, sizeKind: product.sizeKind };
   const hadChoice = variantFits(product.variants, line.variant ?? "");
-  if (!hadChoice || (line.variant ?? "") !== next || line.sizeKind !== product.sizeKind) {
-    return { line: updated, change: { line: updated, hadChoice } };
-  }
-  return { line: updated };
+  const changed = !hadChoice || (line.variant ?? "") !== next || line.sizeKind !== product.sizeKind;
+  return changed ? { line: updated, change: { line: updated, hadChoice } } : { line: updated };
 }

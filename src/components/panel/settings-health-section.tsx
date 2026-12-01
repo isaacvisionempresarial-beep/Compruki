@@ -9,11 +9,7 @@ export function SettingsHealthSection({ health }: { health: HealthSnapshot }) {
         <h2 id="readiness" className="text-sm font-semibold">
           Preparación del entorno
         </h2>
-        <span
-          className={`rounded-[10px] border px-2 py-1 text-[10px] font-bold tracking-[0.08em] uppercase ${
-            health.ok ? "border-line text-ink" : "border-line text-coral"
-          }`}
-        >
+        <span className={`rounded-[10px] border px-2 py-1 text-[10px] font-bold tracking-[0.08em] uppercase ${health.ok ? "border-line text-ink" : "border-line text-coral"}`}>
           {health.ok ? "Listo" : "Incompleto"}
         </span>
       </div>

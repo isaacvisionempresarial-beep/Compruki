@@ -7,21 +7,15 @@ export async function saveDelivery(id: string, input: DeliveryDraft, actorName: 
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
-  if (!canEditDelivery(current)) {
-    return { error: "Estos datos ya no se corrigen: el pedido salió, se entregó, se canceló o se devolvió.", order: null };
-  }
+  if (!canEditDelivery(current)) return { error: "Estos datos ya no se corrigen: el pedido salió, se entregó, se canceló o se devolvió.", order: null };
   const checked = validateDelivery(input);
   if (checked.error || !checked.value) return { error: checked.error ?? "Revisa los datos de entrega.", order: null };
   const next = checked.value;
   if (sameDelivery(current, next)) return { error: null, order: current };
+  const event = { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote("Actualizó los datos de entrega. Dropi no está conectado: no se entera desde aquí.") };
   const order: StoreOrder = {
-    ...current,
-    ...next,
-    department: next.department || undefined, document: next.document || undefined,
-    history: [
-      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote("Actualizó los datos de entrega. Dropi no está conectado: no se entera desde aquí.") },
-      ...current.history,
-    ],
+    ...current, ...next, department: next.department || undefined, document: next.document || undefined,
+    history: [event, ...current.history],
   };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };

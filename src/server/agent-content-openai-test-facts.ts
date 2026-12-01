@@ -1,15 +1,8 @@
 export const openaiPreviewTestFacts = {
-  sku: "AUD-INAL-01",
-  title: "Audífonos inalámbricos",
-  category: "Tecnología",
-  price: 129000,
-  priceLabel: "$129.000",
-  margin: 1,
-  published: true, available: true,
-  variants: [] as string[],
-  sizeKind: null as null,
-  description: "Audífonos con estuche.",
-  highlights: "", externalRef: "",
+  sku: "AUD-INAL-01", title: "Audífonos inalámbricos", category: "Tecnología",
+  price: 129000, priceLabel: "$129.000", margin: 1, published: true, available: true,
+  variants: [] as string[], sizeKind: null as null,
+  description: "Audífonos con estuche.", highlights: "", externalRef: "",
   brandNotes: ["Marca de trabajo COMPRUKI."],
 };
 

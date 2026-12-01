@@ -8,13 +8,7 @@ type Props = Pick<InboxThreadHeaderToolbarProps, "active" | "renameAction" | "re
 
 export function InboxThreadHeaderToolbarIdentityRename({ active, renameAction, renaming }: Props) {
   return (
-    <form
-      action={renameAction}
-      className="flex shrink-0 items-center"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.requestSubmit();
-      }}
-    >
+    <form action={renameAction} className="flex shrink-0 items-center" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.requestSubmit(); }}>
       <input type="hidden" name="conversationId" value={active.id} />
       <input
         name="contactName"

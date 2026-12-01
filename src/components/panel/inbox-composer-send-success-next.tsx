@@ -21,10 +21,7 @@ function nextReplyLabel(filter: InboxFilterId, navIsCrm: boolean) {
   return "Sig. en cola";
 }
 
-export function InboxComposerSendSuccessNext({ active, nextReply, filter, navIsCrm, openNextReply }: {
-  active: InboxConversation; nextReply: InboxConversation | null; filter: InboxFilterId;
-  navIsCrm: boolean; openNextReply: () => void;
-}) {
+export function InboxComposerSendSuccessNext({ active, nextReply, filter, navIsCrm, openNextReply }: { active: InboxConversation; nextReply: InboxConversation | null; filter: InboxFilterId; navIsCrm: boolean; openNextReply: () => void; }) {
   if (!nextReply || nextReply.id === active.id) return null;
   return (<button type="button" className={btnDark} title={nextReplyTitle(filter, navIsCrm)} onClick={openNextReply}> {nextReplyLabel(filter, navIsCrm)} </button>);
 }

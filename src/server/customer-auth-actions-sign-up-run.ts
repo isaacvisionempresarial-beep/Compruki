@@ -23,8 +23,5 @@ export async function runCustomerSignUp(input: { email: string; password: string
     redirect(input.next);
   }
 
-  return {
-    error: null,
-    message: "Revisa tu correo para confirmar la cuenta. Luego puedes entrar y continuar el pedido.",
-  };
+  return { error: null, message: "Revisa tu correo para confirmar la cuenta. Luego puedes entrar y continuar el pedido." };
 }

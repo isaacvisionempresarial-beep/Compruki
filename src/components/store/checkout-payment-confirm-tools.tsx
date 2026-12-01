@@ -1,14 +1,6 @@
 import { formatCop } from "@/lib/format";
 
-export function CheckoutPaymentConfirmTools({
-  pending,
-  canConfirm,
-  total,
-}: {
-  pending: boolean;
-  canConfirm: boolean;
-  total: number;
-}) {
+export function CheckoutPaymentConfirmTools({ pending, canConfirm, total }: { pending: boolean; canConfirm: boolean; total: number }) {
   return (
     <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
       <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>

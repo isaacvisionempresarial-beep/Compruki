@@ -10,19 +10,12 @@ export function isPlausibleIp(value: string) {
   return text.includes(":") && /^[0-9a-fA-F:]+$/.test(text);
 }
 
-/**
- * IP del cliente para rate limit.
- * Prefiere x-real-ip (suele fijarlo el edge) y, si no, el último hop de
- * x-forwarded-for (el que añade el proxy cercano). El primer valor es spoofable.
- */
+/** IP del cliente para rate limit: prefiere x-real-ip (lo fija el edge) y, si no, el último hop de x-forwarded-for; el primer valor es spoofable. */
 export function resolveClientAddress(forwardedFor: string | null, realIp: string | null) {
   const real = realIp?.trim() ?? "";
   if (real && isPlausibleIp(real)) return real;
   const parts = (forwardedFor ?? "").split(",").map((part) => part.trim()).filter(Boolean);
-  for (let i = parts.length - 1; i >= 0; i -= 1) {
-    const candidate = parts[i]!;
-    if (isPlausibleIp(candidate)) return candidate;
-  }
+  for (let i = parts.length - 1; i >= 0; i -= 1) if (isPlausibleIp(parts[i]!)) return parts[i]!;
   return "sin-ip";
 }
 

@@ -13,17 +13,9 @@ export const ORDER_READING_SYSTEM = [
 
 export function orderReadingUserPayload(order: StoreOrder) {
   return {
-    number: order.number,
-    status: order.status,
-    statusLabel: STATUS_LABEL[order.status],
-    collected: order.collected,
-    total: order.total,
-    city: order.city,
-    department: order.department ?? null,
-    hasProviderRef: Boolean(order.providerRef?.trim()),
-    hasCustomerReason: Boolean(order.customerReason?.trim()),
-    lineCount: order.lines.length,
-    lines: orderReadingLineSummary(order),
-    payment: "contra_entrega",
+    number: order.number, status: order.status, statusLabel: STATUS_LABEL[order.status],
+    collected: order.collected, total: order.total, city: order.city, department: order.department ?? null,
+    hasProviderRef: Boolean(order.providerRef?.trim()), hasCustomerReason: Boolean(order.customerReason?.trim()),
+    lineCount: order.lines.length, lines: orderReadingLineSummary(order), payment: "contra_entrega",
   };
 }

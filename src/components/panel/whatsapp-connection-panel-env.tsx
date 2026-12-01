@@ -3,12 +3,8 @@ import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
 export function WhatsAppConnectionPanelEnv({ connection }: { connection: WhatsAppConnectionState }) {
   const flags = [
-    ["Token", connection.env.accessToken],
-    ["Phone ID", connection.env.phoneNumberId],
-    ["Verify", connection.env.verifyToken],
-    ["Secret", connection.env.appSecret],
-    ["WABA", connection.env.businessAccountId],
-    ["App", connection.env.appId],
+    ["Token", connection.env.accessToken], ["Phone ID", connection.env.phoneNumberId], ["Verify", connection.env.verifyToken],
+    ["Secret", connection.env.appSecret], ["WABA", connection.env.businessAccountId], ["App", connection.env.appId],
   ] as const;
 
   return (

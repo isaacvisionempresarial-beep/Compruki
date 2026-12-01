@@ -16,13 +16,8 @@ export async function updateTeamRole(
 
   const patch = buildTeamRolePatch(current, input);
 
-  const { data, error } = await admin
-    .from("panel_roles")
-    .update(patch)
-    .eq("tenant_id", tenantId)
-    .eq("id", roleId)
-    .select("id, key, label, description, permissions, is_system, active")
-    .maybeSingle();
+  const { data, error } = await admin.from("panel_roles").update(patch).eq("tenant_id", tenantId).eq("id", roleId)
+    .select("id, key, label, description, permissions, is_system, active").maybeSingle();
   if (error || !data) throw new Error(error?.message || "No se pudo actualizar el rol.");
   return mapRole(data as RoleRow);
 }

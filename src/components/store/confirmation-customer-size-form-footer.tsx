@@ -4,8 +4,7 @@ import { formatCop } from "@/lib/format";
 import { type CustomerOrder } from "@/lib/store-order";
 
 export function CustomerSizeFormFooter({ order, hint, preview, error, pending, canSave, saveLabel }: {
-  order: CustomerOrder; hint: string; preview: string | null; error: string | null;
-  pending: boolean; canSave: boolean; saveLabel: string;
+  order: CustomerOrder; hint: string; preview: string | null; error: string | null; pending: boolean; canSave: boolean; saveLabel: string;
 }) {
   return (
     <>

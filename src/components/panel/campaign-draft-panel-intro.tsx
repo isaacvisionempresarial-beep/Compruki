@@ -1,10 +1,4 @@
-export function CampaignDraftPanelIntro({
-  enabled,
-  canTurnOn,
-}: {
-  enabled: boolean;
-  canTurnOn: boolean;
-}) {
+export function CampaignDraftPanelIntro({ enabled, canTurnOn }: { enabled: boolean; canTurnOn: boolean }) {
   return (
     <>
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Publicidad</p>

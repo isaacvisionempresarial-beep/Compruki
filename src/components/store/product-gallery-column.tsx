@@ -3,10 +3,9 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import type { PhotoSlide } from "@/components/photo-carousel";
 import { ProductGalleryMedia } from "@/components/store/product-gallery-empty";
+import { ProductGalleryNote } from "@/components/store/product-gallery-note";
 
-type Props = {
-  product: PublicProduct; slides: PhotoSlide[]; photo: number; onPhotoChange: (index: number) => void; onOpenLightbox: () => void;
-};
+type Props = { product: PublicProduct; slides: PhotoSlide[]; photo: number; onPhotoChange: (index: number) => void; onOpenLightbox: () => void };
 
 export function ProductGalleryColumn({ product, slides, photo, onPhotoChange, onOpenLightbox }: Props) {
   return (
@@ -20,12 +19,7 @@ export function ProductGalleryColumn({ product, slides, photo, onPhotoChange, on
           </>
         ) : null}
       </div>
-      <p className="mt-3 flex items-center gap-2 text-[11px] text-muted">
-        <span aria-hidden="true">▣</span>
-        {slides.length > 1 ? "Fotos del catálogo, completas. Las flechas las pasan en el mismo espacio. Verlas no cambia el precio publicado ni crea un pedido."
-          : slides.length === 1 ? "Foto del catálogo, completa. Amplía para verla mejor. Verla no cambia el precio publicado ni crea un pedido."
-            : "Cuando haya foto revisada, aparece aquí."}
-      </p>
+      <ProductGalleryNote count={slides.length} />
     </div>
   );
 }

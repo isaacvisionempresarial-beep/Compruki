@@ -4,13 +4,7 @@ import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function InboxThreadHeaderToolbarPipelineFormStatus({
-  active,
-  staging,
-}: {
-  active: InboxConversation;
-  staging: boolean;
-}) {
+export function InboxThreadHeaderToolbarPipelineFormStatus({ active, staging }: { active: InboxConversation; staging: boolean }) {
   return (
     <select
       name="status"

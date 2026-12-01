@@ -1,10 +1,6 @@
 "use client";
 
-export function QuestionReviewResolveTools({ pending, answer, canApproveCatalog }: {
-  pending: boolean;
-  answer: string;
-  canApproveCatalog: boolean;
-}) {
+export function QuestionReviewResolveTools({ pending, answer, canApproveCatalog }: { pending: boolean; answer: string; canApproveCatalog: boolean; }) {
   return (
     <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
       <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>

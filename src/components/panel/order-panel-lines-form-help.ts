@@ -1,14 +1,6 @@
 import { formatCop } from "@/lib/format";
 
-export function linesFormHelpCopy(input: {
-  canManageOrderMoney: boolean;
-  quantityInvalid: boolean;
-  preview: number;
-  orderTotal: number;
-  unchanged: boolean;
-  marginDraft: number | null;
-  currentMargin: number | null;
-}) {
+export function linesFormHelpCopy(input: { canManageOrderMoney: boolean; quantityInvalid: boolean; preview: number; orderTotal: number; unchanged: boolean; marginDraft: number | null; currentMargin: number | null; }) {
   const { canManageOrderMoney, quantityInvalid, preview, orderTotal, unchanged, marginDraft, currentMargin } =
     input;
   return [

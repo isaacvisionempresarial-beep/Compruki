@@ -11,20 +11,11 @@ export function BrandMark({ size, centered = false }: { size: number; centered?:
 
   return (
     <div
-      style={{
-        width: size,
-        height: size,
-        background: "#222638",
-        display: "flex",
-        alignItems: centered ? "center" : "flex-end",
-        justifyContent: "center",
-        gap,
-        padding: pad,
-      }}
+      style={{ width: size, height: size, background: "#222638", display: "flex", alignItems: centered ? "center" : "flex-end", justifyContent: "center", gap, padding: pad }}
     >
-      <div style={{ width: bar, height: heights[0], background: "#25C7A5", borderRadius: radius }} />
-      <div style={{ width: bar, height: heights[1], background: "#25C7A5", borderRadius: radius }} />
-      <div style={{ width: bar, height: heights[2], background: "#25C7A5", borderRadius: radius }} />
+      {heights.map((height, index) => (
+        <div key={index} style={{ width: bar, height, background: "#25C7A5", borderRadius: radius }} />
+      ))}
     </div>
   );
 }

@@ -19,11 +19,8 @@ export function useInboxPollRefresh({ router, sendState, busyQueue }: {
   useEffect(() => {
     const refreshIfVisible = () => { if (document.visibilityState === "visible") router.refresh(); };
     const onVisibility = refreshIfVisible;
-    document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("focus", refreshIfVisible);
+    document.addEventListener("visibilitychange", onVisibility); window.addEventListener("focus", refreshIfVisible);
     const id = window.setInterval(refreshIfVisible, busyQueue ? 6_000 : 12_000);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility); window.removeEventListener("focus", refreshIfVisible); window.clearInterval(id);
-    };
+    return () => { document.removeEventListener("visibilitychange", onVisibility); window.removeEventListener("focus", refreshIfVisible); window.clearInterval(id); };
   }, [router, busyQueue]);
 }

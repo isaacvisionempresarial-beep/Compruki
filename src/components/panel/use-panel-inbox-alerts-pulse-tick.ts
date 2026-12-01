@@ -11,16 +11,11 @@ export async function runPanelInboxAlertsPulseTick({ cancelled, pathname, prevUn
     if (!res.ok || cancelled()) return;
     const data = (await res.json()) as PanelInboxPulse;
     const unread = Number(data.unread) || 0;
-    const previous = prevUnread.current;
-    prevUnread.current = unread;
+    const previous = prevUnread.current; prevUnread.current = unread;
 
-    if (!primed.current) {
-      primed.current = true;
-      return;
-    }
+    if (!primed.current) { primed.current = true; return; }
     if (previous === null || unread <= previous) return;
-    const latest = data.latest;
-    if (!latest?.id) return;
+    const latest = data.latest; if (!latest?.id) return;
 
     const key = `pulse:${latest.id}:${latest.at}:${unread}`;
     if (!claimInboxArrivalSignal(key)) return;
@@ -28,7 +23,5 @@ export async function runPanelInboxAlertsPulseTick({ cancelled, pathname, prevUn
     // En Inbox ya hay banner propio; aquí solo pitido (claim arriba).
     if (pathname.startsWith("/panel/inbox")) return;
     setToast(latest);
-  } catch {
-    // silencioso
-  }
+  } catch { /* silencioso */ }
 }

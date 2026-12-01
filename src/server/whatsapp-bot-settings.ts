@@ -1,11 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  mapWhatsAppBotSettingsRow, missingWhatsAppBotSettingsTable, type WhatsAppBotSettings,
-} from "@/server/whatsapp-bot-settings-map";
-import {
-  WHATSAPP_BOT_SETTINGS_COLUMNS, botSettingsFallback, seedBotSettingsDefaults,
-} from "@/server/whatsapp-bot-settings-fallback";
+import { mapWhatsAppBotSettingsRow, missingWhatsAppBotSettingsTable, type WhatsAppBotSettings } from "@/server/whatsapp-bot-settings-map";
+import { WHATSAPP_BOT_SETTINGS_COLUMNS, botSettingsFallback, seedBotSettingsDefaults } from "@/server/whatsapp-bot-settings-fallback";
 
 export type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings-map";
 export { updateWhatsAppBotSettings } from "@/server/whatsapp-bot-settings-update";

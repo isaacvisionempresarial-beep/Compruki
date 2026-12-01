@@ -9,20 +9,9 @@ export function ProductBuyBoxFormBodyFoot({
 }: ProductBuyBoxFormBodyFootProps) {
   return (
     <>
-      <ProductBuyBoxFormPreview
-        product={product}
-        canBuy={canBuy}
-        cartReady={cartReady}
-        nextQuantity={nextQuantity}
-        already={already}
-        capped={capped}
-      />
+      <ProductBuyBoxFormPreview product={product} canBuy={canBuy} cartReady={cartReady} nextQuantity={nextQuantity} already={already} capped={capped} />
       <ProductBuyBoxFormTools
-        product={product}
-        canBuy={canBuy}
-        needsSizeChoice={needsSizeChoice}
-        onGoCheckout={onGoCheckout}
-        onAddToCart={onAddToCart}
+        product={product} canBuy={canBuy} needsSizeChoice={needsSizeChoice} onGoCheckout={onGoCheckout} onAddToCart={onAddToCart}
       />
       <ProductBuyBoxFormFootnotes added={added} />
     </>

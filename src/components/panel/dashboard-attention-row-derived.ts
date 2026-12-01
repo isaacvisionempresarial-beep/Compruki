@@ -17,15 +17,8 @@ export function dashboardAttentionRowMeta(
   const copyNote = orderCostCopyNote(order, costGuides);
   const costAside = attentionCostAside(row.note, order, costGuides, canManageOrderMoney);
   const hold = driftNote || costNote ? accountHoldNote(order.status) : "";
-  const meta = [
-    place,
-    products,
-    order.campaignEntry ? "Campaña" : "",
-    phoneCount === 1 ? "mismo celular en otro" : phoneCount > 1 ? `mismo celular en ${phoneCount} más` : "",
-    row.also.length > 0 ? `También: ${row.also.join(", ")}` : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const phoneNote = phoneCount === 1 ? "mismo celular en otro" : phoneCount > 1 ? `mismo celular en ${phoneCount} más` : "";
+  const meta = [place, products, order.campaignEntry ? "Campaña" : "", phoneNote, row.also.length > 0 ? `También: ${row.also.join(", ")}` : ""].filter(Boolean).join(" · ");
 
   return { order, meta, driftNote, costNote, copyNote, costAside, hold };
 }

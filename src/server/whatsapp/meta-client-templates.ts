@@ -17,12 +17,9 @@ export async function createWhatsAppTemplate(
   const { name, body, provided } = validateWhatsAppTemplateInput(input);
 
   const bodyComponent: Record<string, unknown> = { type: "BODY", text: body };
-  if (provided.length) {
-    bodyComponent.example = { body_text: [provided.map((variable) => variable.example.trim())] };
-  }
+  if (provided.length) bodyComponent.example = { body_text: [provided.map((variable) => variable.example.trim())] };
   const result = await metaRequest(env, `${env.businessAccountId}/message_templates`, "POST", {
-    name, language: input.language.trim() || "es", category: input.category,
-    allow_category_change: true, components: [bodyComponent],
+    name, language: input.language.trim() || "es", category: input.category, allow_category_change: true, components: [bodyComponent],
   });
   return { id: result.id ? String(result.id) : null, name, status: "PENDING" };
 }

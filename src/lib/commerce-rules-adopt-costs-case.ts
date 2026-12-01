@@ -9,19 +9,10 @@ export function buildAdoptCostsCase() {
   const bare = order({ status: "confirmado", lines: [faja] });
   const sameCosts = [{ sku: "SKU-1", cost: 40_000, shipping: 8_000, commissions: 2_000 }];
   const skuGuide = { sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 };
-  const otherLine = order({
-    status: "confirmado",
-    lines: [
-      { ...faja, ...costs },
-      { sku: "OTRO", title: "Otra", unitPrice: 10_000, quantity: 1, unitCost: 1_000, unitShipping: 1_000, unitCommissions: 1_000 },
-    ],
-  });
+  const otherLine = order({ status: "confirmado", lines: [{ ...faja, ...costs }, { sku: "OTRO", title: "Otra", unitPrice: 10_000, quantity: 1, unitCost: 1_000, unitShipping: 1_000, unitCommissions: 1_000 }] });
   const priceOnly = order({ status: "confirmado", lines: [{ ...faja, unitPrice: 90_000, ...costs }] });
   return {
-    current,
-    bare,
-    sameCosts,
-    skuGuide,
+    current, bare, sameCosts, skuGuide,
     replaced: adoptCatalogCosts(current, [skuGuide]),
     filled: adoptCatalogCosts(bare, [skuGuide]),
     skuReplaced: adoptSkuCosts(current, "sku-1", skuGuide),

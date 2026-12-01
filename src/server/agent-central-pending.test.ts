@@ -4,20 +4,14 @@ import { pendingOrderTestBase as base } from "@/server/agent-central-pending-tes
 
 describe("pendingOrderApprovals", () => {
   it("incluye confirmación e incidencia", () => {
-    const items = pendingOrderApprovals([
-      { ...base, id: "a", number: "PED-A", status: "pendiente_confirmacion" }, { ...base, id: "b", number: "PED-B", status: "incidencia" },
-    ]);
-    expect(items.map((item) => item.label)).toEqual(["PED-A", "PED-B"]);
-    expect(items[0]?.href).toContain("pedido-herramientas");
+    const items = pendingOrderApprovals([{ ...base, id: "a", number: "PED-A", status: "pendiente_confirmacion" }, { ...base, id: "b", number: "PED-B", status: "incidencia" }]);
+    expect(items.map((item) => item.label)).toEqual(["PED-A", "PED-B"]); expect(items[0]?.href).toContain("pedido-herramientas");
     expect(items[1]?.href).toContain("pedido-posventa"); expect(items[1]?.detail).toContain("AG-09");
   });
 
   it("incluye listos para preparar con ancla AG-06", () => {
-    const items = pendingOrderApprovals([
-      { ...base, id: "c", number: "PED-C", status: "confirmado", providerRef: "DR-1" }, { ...base, id: "d", number: "PED-D", status: "confirmado", providerRef: "" },
-    ]);
-    expect(items).toHaveLength(1);
-    expect(items[0]?.label).toBe("PED-C"); expect(items[0]?.id).toBe("prep-c");
+    const items = pendingOrderApprovals([{ ...base, id: "c", number: "PED-C", status: "confirmado", providerRef: "DR-1" }, { ...base, id: "d", number: "PED-D", status: "confirmado", providerRef: "" }]);
+    expect(items).toHaveLength(1); expect(items[0]?.label).toBe("PED-C"); expect(items[0]?.id).toBe("prep-c");
     expect(items[0]?.href).toContain("pedido-preparar"); expect(items[0]?.detail).toContain("AG-06");
   });
 

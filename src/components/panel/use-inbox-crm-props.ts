@@ -7,15 +7,10 @@ import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 type FormAction = (payload: FormData) => void;
 
 export type UseInboxCrmProps = {
-  activeId: string | null;
-  active: InboxConversation | null;
-  activeFollowup: PhoneFollowupChip | null;
-  messages: InboxMessage[];
-  filter: FilterId;
-  actorUserId: string;
-  following: boolean;
-  savingCrmMeta: boolean;
-  movingCrmStage: boolean;
+  activeId: string | null; active: InboxConversation | null;
+  activeFollowup: PhoneFollowupChip | null; messages: InboxMessage[];
+  filter: FilterId; actorUserId: string; following: boolean;
+  savingCrmMeta: boolean; movingCrmStage: boolean;
   followAction: FormAction;
   crmMetaAction: FormAction;
   crmStageAction: FormAction;

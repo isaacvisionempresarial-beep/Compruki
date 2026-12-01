@@ -9,12 +9,9 @@ export async function ensureQuickReplySeeds(tenantId?: string): Promise<number> 
   const ready = await probeTenantQuickRepliesTable();
   if (!ready) return 0;
   try {
-    const supabase = createAdminSupabase();
-    const { count, error } = await supabase.from("tenant_quick_replies").select("id", { count: "exact", head: true }).eq("tenant_id", id);
+    const { count, error } = await createAdminSupabase().from("tenant_quick_replies").select("id", { count: "exact", head: true }).eq("tenant_id", id);
     if (error || (count ?? 0) > 0) return 0;
-  } catch {
-    return 0;
-  }
+  } catch { return 0; }
   let added = 0;
   for (const [index, seed] of INBOX_QUICK_REPLIES.entries()) {
     const result = await upsertTenantQuickReply({

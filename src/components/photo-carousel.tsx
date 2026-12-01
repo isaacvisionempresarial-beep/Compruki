@@ -16,8 +16,7 @@ export function PhotoCarousel(raw: PhotoCarouselProps) {
     photoTitle: raw.photoTitle ?? D.photoTitle, moveTitle: raw.moveTitle ?? D.moveTitle, brokenNote: raw.brokenNote ?? D.brokenNote,
     priority: raw.priority ?? false, compact: raw.compact ?? false, dense: raw.dense ?? false,
   };
-  const [failed, setFailed] = useState<Record<string, true>>({});
-  const count = props.slides.length;
+  const [failed, setFailed] = useState<Record<string, true>>({}), count = props.slides.length;
   if (count === 0) return null;
 
   const nav = usePhotoCarouselNav({ count, index: props.index, onIndexChange: props.onIndexChange });
@@ -25,7 +24,6 @@ export function PhotoCarousel(raw: PhotoCarouselProps) {
   return (
     <PhotoCarouselView
       props={props} nav={nav} count={count} failed={failed}
-      onError={(key) => setFailed((prev) => (prev[key] ? prev : { ...prev, [key]: true }))}
-    />
+      onError={(key) => setFailed((prev) => (prev[key] ? prev : { ...prev, [key]: true }))} />
   );
 }

@@ -15,15 +15,11 @@ export function notifyNewOrderPush(input: {
 export function notifyOrderIncidenciaPush(input: {
   tenantId: string; orderNumber: string; customerName: string; orderId: string; excludeUserId?: string;
 }) {
-  return notifyPanelPush(
-    input.tenantId,
-    {
-      kind: "order_incidencia",
-      title: `Incidencia · #${input.orderNumber}`,
-      body: input.customerName || "Pedido en incidencia",
-      url: `/panel/pedidos?q=${encodeURIComponent(input.orderNumber)}`,
-      tag: `incidencia-${input.orderId}`,
-    },
-    { excludeUserId: input.excludeUserId },
-  );
+  return notifyPanelPush(input.tenantId, {
+    kind: "order_incidencia",
+    title: `Incidencia · #${input.orderNumber}`,
+    body: input.customerName || "Pedido en incidencia",
+    url: `/panel/pedidos?q=${encodeURIComponent(input.orderNumber)}`,
+    tag: `incidencia-${input.orderId}`,
+  }, { excludeUserId: input.excludeUserId });
 }

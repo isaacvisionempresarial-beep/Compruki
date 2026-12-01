@@ -12,10 +12,7 @@ export function CustomersContactsPanelCardFormActions({ contact, tableReady, can
         Crear
       </button>
       {canOpenInbox ? (
-        <Link
-          href={`/panel/inbox?phone=${encodeURIComponent(contact.phone)}&name=${encodeURIComponent(contact.customerName)}`}
-          className={btn}
-        >
+        <Link href={`/panel/inbox?phone=${encodeURIComponent(contact.phone)}&name=${encodeURIComponent(contact.customerName)}`} className={btn}>
           Inbox
         </Link>
       ) : null}

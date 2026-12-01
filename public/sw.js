@@ -1,5 +1,5 @@
 /* COMPRUKI: SW offline + Web Push del panel. No cachea catálogo ni pedidos. */
-importScripts("/sw-push.js");
+importScripts("/sw-push.js", "/sw-push-click.js");
 
 const CACHE = "compruki-offline-v4";
 const OFFLINE_URL = "/offline.html";
@@ -11,10 +11,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()),
   );
 });
 

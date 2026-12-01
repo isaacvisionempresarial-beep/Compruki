@@ -9,10 +9,9 @@ import type { ProductDangerZoneProps } from "@/components/panel/product-danger-z
 import { deactivateProductAction, deleteProductAction } from "@/server/catalog-actions";
 
 export function ProductDangerZone({ product, relatedOrderCount, canManageCommerce = false }: ProductDangerZoneProps) {
-  const canDelete = relatedOrderCount === 0;
+  const canDelete = relatedOrderCount === 0, [confirmDelete, setConfirmDelete] = useState(false);
   const [deleteState, deleteAction, deletePending] = useActionState(deleteProductAction, lifecycleInitial);
   const [deactivateState, deactivateAction, deactivatePending] = useActionState(deactivateProductAction, lifecycleInitial);
-  const [confirmDelete, setConfirmDelete] = useState(false);
 
   return (
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="peligro-titulo">
@@ -22,8 +21,7 @@ export function ProductDangerZone({ product, relatedOrderCount, canManageCommerc
       <ProductDangerZoneStatus deleteError={deleteState.error} deactivateError={deactivateState.error} deactivateMessage={deactivateState.message} />
       <ProductDangerZoneTools
         product={product} canDelete={canDelete} canManageCommerce={canManageCommerce} confirmDelete={confirmDelete} setConfirmDelete={setConfirmDelete}
-        deleteAction={deleteAction} deletePending={deletePending} deactivateAction={deactivateAction} deactivatePending={deactivatePending} available={product.available}
-      />
+        deleteAction={deleteAction} deletePending={deletePending} deactivateAction={deactivateAction} deactivatePending={deactivatePending} available={product.available} />
     </section>
   );
 }

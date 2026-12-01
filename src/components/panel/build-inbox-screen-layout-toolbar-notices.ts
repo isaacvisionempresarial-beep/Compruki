@@ -1,15 +1,9 @@
 "use client";
 
 import { buildInboxScreenToolbar } from "@/components/panel/build-inbox-screen-layout-toolbar-notices-toolbar";
-import type {
-  BuildInboxScreenToolbarNoticesInput,
-  BuildInboxScreenToolbarNoticesOutput,
-} from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
+import type { BuildInboxScreenToolbarNoticesInput, BuildInboxScreenToolbarNoticesOutput } from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
 
-export type {
-  BuildInboxScreenToolbarNoticesInput,
-  BuildInboxScreenToolbarNoticesOutput,
-} from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
+export type { BuildInboxScreenToolbarNoticesInput, BuildInboxScreenToolbarNoticesOutput } from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
 
 export function buildInboxScreenToolbarNotices({ roleLabel, session, navigation, activeThread }: BuildInboxScreenToolbarNoticesInput): BuildInboxScreenToolbarNoticesOutput {
   const { actions } = session;

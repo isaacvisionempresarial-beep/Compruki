@@ -9,21 +9,8 @@ export function AddProductFormFields(props: AddProductFormFieldsProps) {
   const { orderId, products, sku, setSku, variant, setVariant, chosen } = props;
   return (
     <>
-      <AddProductSkuField
-        orderId={orderId}
-        products={products}
-        sku={sku}
-        setSku={setSku}
-        setVariant={setVariant}
-      />
-      {chosen ? (
-        <AddProductVariantField
-          orderId={orderId}
-          chosen={chosen}
-          variant={variant}
-          setVariant={setVariant}
-        />
-      ) : null}
+      <AddProductSkuField orderId={orderId} products={products} sku={sku} setSku={setSku} setVariant={setVariant} />
+      {chosen ? <AddProductVariantField orderId={orderId} chosen={chosen} variant={variant} setVariant={setVariant} /> : null}
       <AddProductQuantityField {...props} />
     </>
   );

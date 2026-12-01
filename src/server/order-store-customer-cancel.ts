@@ -17,14 +17,10 @@ export async function cancelOrderByCustomer(id: string, token: string, rawReason
   const result = applyOrderAction(current, "cancelar");
   if (result.error || !result.order) return { error: result.error ?? "No se pudo cancelar el pedido.", order: null };
 
+  const summary = "Canceló su pedido antes de la confirmación. Deja de sumar en las ventas. El total guardado no cambió. Nadie cobra en la tienda.";
   const order: StoreOrder = {
-    ...result.order,
-    customerReason: checked.value,
-    history: [
-      { id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName,
-        summary: "Canceló su pedido antes de la confirmación. Deja de sumar en las ventas. El total guardado no cambió. Nadie cobra en la tienda." },
-      ...current.history,
-    ],
+    ...result.order, customerReason: checked.value,
+    history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName, summary }, ...current.history],
   };
   delete order.customerNotifiedAt;
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));

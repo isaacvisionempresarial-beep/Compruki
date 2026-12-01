@@ -6,15 +6,10 @@ import { emptyWhatsAppActionState, type WhatsAppActionState } from "@/server/wha
 
 export { submitWhatsAppTemplateAction } from "@/server/whatsapp-actions-templates-submit";
 
-export async function refreshWhatsAppTemplatesAction(
-  _state: WhatsAppActionState,
-  _formData: FormData,
-): Promise<WhatsAppActionState> {
+export async function refreshWhatsAppTemplatesAction(_state: WhatsAppActionState, _formData: FormData): Promise<WhatsAppActionState> {
   const access = await assertPanelAccess();
   if (!access) return { ...emptyWhatsAppActionState(), error: "Sin sesión." };
-  if (!hasPermission(access, "whatsapp_manage")) {
-    return { ...emptyWhatsAppActionState(), error: "Tu rol no permite administrar plantillas." };
-  }
+  if (!hasPermission(access, "whatsapp_manage")) return { ...emptyWhatsAppActionState(), error: "Tu rol no permite administrar plantillas." };
   if (!metaWaConfigured()) return { ...emptyWhatsAppActionState(), error: "Faltan META_WA_* en Railway." };
   try {
     return await whatsAppTemplatesPanelState(access.tenantId, requireMetaWaEnv());

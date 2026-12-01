@@ -13,11 +13,8 @@ function emptyPanelLists() {
     messages: [] as InboxMessage[], assignees: [] as InboxAssignee[],
     templates: [] as InboxTemplateOption[], businessPhoneLabel: "",
     bootError: null as string | null, activeOrders: [] as PhoneOrderChip[], activeOrderExtra: 0,
-    activeFollowup: null as PhoneFollowupChip | null,
-    activeFollowups: [] as PhoneFollowupChip[],
-    crmById: {} as Record<string, PhoneFollowupChip>,
-    filterBadges: emptyFilterBadges(),
-    quickReplies: [] as QuickReplyRow,
+    activeFollowup: null as PhoneFollowupChip | null, activeFollowups: [] as PhoneFollowupChip[],
+    crmById: {} as Record<string, PhoneFollowupChip>, filterBadges: emptyFilterBadges(), quickReplies: [] as QuickReplyRow,
   };
 }
 

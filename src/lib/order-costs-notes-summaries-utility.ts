@@ -2,12 +2,7 @@ import type { OrderStatus } from "@/lib/demo-data";
 import type { CostLine } from "@/lib/order-costs-types";
 import { collectedWithoutCost, needsCatalogCost } from "@/lib/order-costs-adopt";
 
-export function storedUtilityCaveat(order: {
-  status: OrderStatus;
-  collected: boolean;
-  lines: CostLine[];
-  history?: Array<{ summary: string }>;
-}) {
+export function storedUtilityCaveat(order: { status: OrderStatus; collected: boolean; lines: CostLine[]; history?: Array<{ summary: string }> }) {
   if (!historyClaimedRealizedUtility(order.history)) return "";
   if (order.status === "entregado" && order.collected && !needsCatalogCost(order)) return "";
   if (collectedWithoutCost(order)) {

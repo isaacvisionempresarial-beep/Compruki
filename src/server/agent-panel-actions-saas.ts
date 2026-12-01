@@ -10,10 +10,7 @@ export async function generateSaasGuideAction(formData: FormData) {
   const access = await requireAgentsAccess();
   if (!access) redirect("/ingresar?error=sin-acceso");
 
-  const q = String(formData.get("q") ?? "").trim();
-  const categoria = String(formData.get("categoria") ?? "").trim();
-  const sku = String(formData.get("sku") ?? "").trim();
-  const campanaSku = String(formData.get("campanaSku") ?? "").trim();
+  const [q, categoria, sku, campanaSku] = ["q", "categoria", "sku", "campanaSku"].map((key) => String(formData.get(key) ?? "").trim()) as [string, string, string, string];
   const who = { createdBy: access.user.id, actorName: access.actorName };
 
   const policy = await evaluateAgentPolicy("AG-10");
@@ -26,8 +23,7 @@ export async function generateSaasGuideAction(formData: FormData) {
   const via = guide.via === "openai" ? "openai" : "plantilla";
   await recordAgentRun({
     agentId: "AG-10", status: "succeeded", costEstimateCop: guide.costEstimateCop,
-    summary: [`SaaS ${via}`, guide.scoreLabel, guide.nextFocus.slice(0, 120), "no abrió ticket"].join(" · "),
-    ...who,
+    summary: [`SaaS ${via}`, guide.scoreLabel, guide.nextFocus.slice(0, 120), "no abrió ticket"].join(" · "), ...who,
   });
   redirect(agentesRedirect({ q, categoria, sku, campanaSku, guia: "1" }));
 }

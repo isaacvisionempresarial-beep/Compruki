@@ -7,13 +7,11 @@ export async function requireAgentsAccess() {
   return access;
 }
 
+const queryString = (params: Record<string, string | undefined>) =>
+  new URLSearchParams(Object.entries(params).flatMap(([key, value]) => (value?.trim() ? [[key, value.trim()]] : []))).toString();
+
 export function agentesRedirect(params: Record<string, string | undefined>) {
-  const sp = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    const trimmed = value?.trim();
-    if (trimmed) sp.set(key, trimmed);
-  }
-  const query = sp.toString();
+  const query = queryString(params);
   return query ? `/panel/agentes?${query}` : "/panel/agentes";
 }
 
@@ -22,11 +20,6 @@ export function agentPanelCountWord(count: number, one: string, many: string) {
 }
 
 export function rentabilidadRedirect(params: Record<string, string | undefined>) {
-  const sp = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    const trimmed = value?.trim();
-    if (trimmed) sp.set(key, trimmed);
-  }
-  const query = sp.toString();
+  const query = queryString(params);
   return query ? `/panel/rentabilidad?${query}` : "/panel/rentabilidad";
 }

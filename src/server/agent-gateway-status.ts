@@ -15,11 +15,8 @@ export async function getAgentHomeBrief(): Promise<AgentHomeBrief> {
 export async function getAgentGatewayStatus(): Promise<AgentGatewayStatus> {
   const openai = await probeOpenAI();
   const openaiConnected = openai.ok;
-  const openaiBit = openaiConnected
-    ? "OpenAI respondió a la prueba de conexión."
-    : openai.keyConfigured
-      ? `OpenAI no confirmó: ${openai.detail}`
-      : "OpenAI no está conectado (falta OPENAI_API_KEY).";
+  const openaiBit = openaiConnected ? "OpenAI respondió a la prueba de conexión."
+    : openai.keyConfigured ? `OpenAI no confirmó: ${openai.detail}` : "OpenAI no está conectado (falta OPENAI_API_KEY).";
 
   return {
     openaiConnected, dropiConnected: false, checkoutIndependent: true,

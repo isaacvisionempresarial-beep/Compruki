@@ -5,23 +5,15 @@ import { getPilotTenantId } from "@/server/tenant";
 
 export { unlinkLocalRemovedAssets } from "@/server/catalog-store-mutate-save-media-unlink";
 
-export async function applyAndUploadProductMedia(
-  current: CatalogProduct | undefined,
-  productId: string,
-  media: MediaUpdate,
-) {
+export async function applyAndUploadProductMedia(current: CatalogProduct | undefined, productId: string, media: MediaUpdate) {
   const applied = applyMedia(current, productId, media);
   if (applied.error) return { error: applied.error, applied: null as null };
 
   try {
-    for (const file of applied.writes) {
-      await uploadProductMedia(productId, file.assetId, file.bytes, file.contentType);
-    }
+    for (const file of applied.writes) await uploadProductMedia(productId, file.assetId, file.bytes, file.contentType);
     if (applied.removes.length > 0) {
       const tenantId = await getPilotTenantId();
-      await removeProductMediaKeys(
-        applied.removes.map((item) => mediaObjectKey(tenantId, productId, item.assetId, item.contentType)),
-      );
+      await removeProductMediaKeys(applied.removes.map((item) => mediaObjectKey(tenantId, productId, item.assetId, item.contentType)));
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : "No se pudo guardar la media.";

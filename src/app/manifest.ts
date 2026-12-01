@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { manifestIcons } from "@/app/manifest-icons";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -16,12 +17,6 @@ export default function manifest(): MetadataRoute.Manifest {
     dir: "ltr",
     categories: ["shopping", "business"],
     prefer_related_applications: false,
-    icons: [
-      { src: "/icon", sizes: "32x32", type: "image/png" },
-      { src: "/apple-icon", sizes: "180x180", type: "image/png" },
-      { src: "/icono/192", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/icono/512", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/icono/512", sizes: "512x512", type: "image/png", purpose: "maskable" },
-    ],
+    icons: manifestIcons,
   };
 }

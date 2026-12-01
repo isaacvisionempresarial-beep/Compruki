@@ -2,13 +2,7 @@
 
 import type { PublicProduct } from "@/server/catalog-store";
 
-export function StoreHomeCatalogSectionHeader({
-  products,
-  visible,
-}: {
-  products: PublicProduct[];
-  visible: PublicProduct[];
-}) {
+export function StoreHomeCatalogSectionHeader({ products, visible }: { products: PublicProduct[]; visible: PublicProduct[] }) {
   return (
     <div className="mb-2 flex flex-wrap items-end justify-between gap-2 px-0.5">
       <div>

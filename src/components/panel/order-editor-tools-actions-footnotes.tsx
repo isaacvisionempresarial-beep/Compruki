@@ -1,13 +1,7 @@
 import { moneyStatusAction } from "@/components/panel/order-panel-forms";
 import { actionsFor, type StoreOrder } from "@/lib/store-order";
 
-export function OrderEditorToolsActionsFootnotes({
-  actions,
-  canManageOrderMoney,
-}: {
-  actions: ReturnType<typeof actionsFor>;
-  canManageOrderMoney: boolean;
-}) {
+export function OrderEditorToolsActionsFootnotes({ actions, canManageOrderMoney }: { actions: ReturnType<typeof actionsFor>; canManageOrderMoney: boolean }) {
   return (
     <>
       <p className="mt-2 text-xs leading-5 text-muted">

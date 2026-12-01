@@ -1,9 +1,5 @@
 import type { InboxQuickReply } from "@/lib/inbox-quick-replies";
-import {
-  type InboxFilterBadgeCounts,
-  type InboxAssignee,
-  type InboxTemplateOption,
-} from "@/server/whatsapp-inbox-actions";
+import { type InboxFilterBadgeCounts, type InboxAssignee, type InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import { type PhoneFollowupChip, type PhoneOrderChip } from "@/lib/crm-contacts";
 import { type InboxFilterId as FilterId } from "@/lib/inbox-shared";

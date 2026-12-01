@@ -5,12 +5,10 @@ import { isInboxArrivalChimeMuted, unlockInboxArrivalChime } from "@/lib/inbox-a
 import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival-types";
 
 export function useInboxArrivalEffects({ unreadTotal, arrivalNotice, setArrivalNotice, setNotifyOffer, setChimeMuted }: {
-  unreadTotal: number; arrivalNotice: InboxArrivalNotice | null; setArrivalNotice: (notice: InboxArrivalNotice | null) => void;
-  setNotifyOffer: (offer: boolean) => void; setChimeMuted: (muted: boolean) => void;
+  unreadTotal: number; arrivalNotice: InboxArrivalNotice | null; setArrivalNotice: (notice: InboxArrivalNotice | null) => void; setNotifyOffer: (offer: boolean) => void; setChimeMuted: (muted: boolean) => void;
 }) {
   useEffect(() => {
-    if (typeof window === "undefined" || !("Notification" in window)) return;
-    setNotifyOffer(Notification.permission === "default");
+    if (typeof window !== "undefined" && "Notification" in window) setNotifyOffer(Notification.permission === "default");
   }, [setNotifyOffer]);
 
   useEffect(() => { setChimeMuted(isInboxArrivalChimeMuted()); }, [setChimeMuted]);
@@ -26,8 +24,6 @@ export function useInboxArrivalEffects({ unreadTotal, arrivalNotice, setArrivalN
   useEffect(() => {
     const base = "Inbox WhatsApp";
     document.title = unreadTotal > 0 ? `(${unreadTotal}) ${base}` : base;
-    return () => {
-      document.title = base;
-    };
+    return () => { document.title = base; };
   }, [unreadTotal]);
 }

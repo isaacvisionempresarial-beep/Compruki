@@ -17,12 +17,7 @@ export function CatalogScreenHeaderActions({ canManageCommerce }: { canManageCom
       >
         Rentabilidad
       </Link>
-      <button
-        type="button"
-        disabled
-        title="Cuando Dropi esté autorizado"
-        className="inline-flex h-9 cursor-not-allowed items-center justify-center rounded-[10px] bg-subtle px-3 text-sm font-semibold text-muted"
-      >
+      <button type="button" disabled title="Cuando Dropi esté autorizado" className="inline-flex h-9 cursor-not-allowed items-center justify-center rounded-[10px] bg-subtle px-3 text-sm font-semibold text-muted">
         Importar Dropi
       </button>
     </div>

@@ -14,16 +14,9 @@ export function CustomersScreenView({ props, state }: { props: CustomersScreenPr
   return (
     <div className="mx-auto max-w-[1600px] pb-6">
       <CustomersScreenHeader
-        filterCounts={state.filterCounts}
-        boardFilter={state.boardFilter}
-        setBoardFilter={state.setBoardFilter}
-        canOpenInbox={canOpenInbox}
-        tableReady={tableReady}
-        pipelineReady={pipelineReady}
-        crmProReady={crmProReady}
-        flash={flash}
-        error={error}
-        policyError={policyError}
+        filterCounts={state.filterCounts} boardFilter={state.boardFilter} setBoardFilter={state.setBoardFilter}
+        canOpenInbox={canOpenInbox} tableReady={tableReady} pipelineReady={pipelineReady} crmProReady={crmProReady}
+        flash={flash} error={error} policyError={policyError}
       />
       <CustomersScreenBody {...customersScreenBodyProps(props, state)} />
     </div>

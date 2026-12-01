@@ -1,12 +1,7 @@
 import { ContentCreatorFactsDrafts } from "@/components/panel/content-creator-facts-drafts";
 import type { ContentDraft, ProductFacts } from "@/server/agent-content";
 
-export function ContentCreatorPanelBody({ selectedSku, facts, drafts, enabled }: {
-  selectedSku: string;
-  facts: ProductFacts | null;
-  drafts: ContentDraft[];
-  enabled: boolean;
-}) {
+export function ContentCreatorPanelBody({ selectedSku, facts, drafts, enabled }: { selectedSku: string; facts: ProductFacts | null; drafts: ContentDraft[]; enabled: boolean }) {
   if (!selectedSku) {
     return (
       <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3">

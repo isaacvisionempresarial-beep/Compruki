@@ -1,15 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { requireMetaWaEnv } from "@/server/whatsapp/env";
 
-/**
- * Firma Meta `X-Hub-Signature-256` sobre los bytes crudos del body.
- * Misma regla que ConexionIA (`rawBody`, no un JSON reordenado).
- */
-export function verifyMetaSignature(
-  appSecret: string,
-  signatureHeader: string | null,
-  rawBody: Uint8Array,
-) {
+/** Firma Meta `X-Hub-Signature-256` sobre los bytes crudos del body (como ConexionIA: `rawBody`, no un JSON reordenado). */
+export function verifyMetaSignature(appSecret: string, signatureHeader: string | null, rawBody: Uint8Array) {
   const signature = signatureHeader?.split(",")[0]?.trim() ?? "";
   if (!signature.startsWith("sha256=")) return false;
   const provided = Buffer.from(signature.slice("sha256=".length), "hex");

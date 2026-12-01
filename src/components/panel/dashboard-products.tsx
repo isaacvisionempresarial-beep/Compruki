@@ -7,10 +7,7 @@ import { DashboardProductsTable } from "@/components/panel/dashboard-products-ta
 import type { DashboardProductSectionProps } from "@/components/panel/dashboard-products-props";
 export { productSearchHaystack } from "@/components/panel/dashboard-product-helpers";
 
-export function DashboardProductSection({
-  productResults, productRows, widerStorePeriod, storePeriod, basis, storeInPeriod,
-  storeOrders, sizeGuides, priceGuides, costGuides, canManageOrderMoney,
-}: DashboardProductSectionProps) {
+export function DashboardProductSection({ productResults, productRows, widerStorePeriod, storePeriod, basis, storeInPeriod, storeOrders, sizeGuides, priceGuides, costGuides, canManageOrderMoney }: DashboardProductSectionProps) {
   const rest = storeOrders.filter((order) => !storeInPeriod.some((shown) => shown.number === order.number));
   return (
     <section className="mt-4" aria-labelledby="por-producto">

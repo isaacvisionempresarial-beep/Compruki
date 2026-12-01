@@ -2,10 +2,7 @@ import type { OrderStatus } from "@/lib/demo-data";
 import type { StoredSkuLine } from "@/lib/order-drift-types";
 import { createCostRemember } from "@/lib/order-drift-ficha-accumulate-cost";
 
-export function accumulateFichaDrift(
-  lines: StoredSkuLine[],
-  current: { price: number | null; cost: number | null; shipping: number | null; commissions: number | null },
-) {
+export function accumulateFichaDrift(lines: StoredSkuLine[], current: { price: number | null; cost: number | null; shipping: number | null; commissions: number | null }) {
   const priceNumbers: string[] = [], costNumbers: string[] = [], pendingNumbers: string[] = [];
   const cancelNumbers: string[] = [], incidenceNumbers: string[] = [], returnedNumbers: string[] = [];
   const storedPrices = new Set<number>();
@@ -21,9 +18,8 @@ export function accumulateFichaDrift(
       remember("shipping", "el envío estimado", current.shipping, line.unitShipping) ||
       remember("commissions", "las comisiones estimadas", current.commissions, line.unitCommissions);
     if (costDiffers && !costNumbers.includes(line.number)) costNumbers.push(line.number);
-    const drifted = priceNumbers.includes(line.number) || costNumbers.includes(line.number);
     const hold = line.status ? holdLists[line.status] : undefined;
-    if (drifted && hold && !hold.includes(line.number)) hold.push(line.number);
+    if (hold && (priceNumbers.includes(line.number) || costNumbers.includes(line.number)) && !hold.includes(line.number)) hold.push(line.number);
   }
   return { priceNumbers, storedPrices: [...storedPrices], costNumbers, pendingNumbers, cancelNumbers, incidenceNumbers, returnedNumbers, costBuckets };
 }

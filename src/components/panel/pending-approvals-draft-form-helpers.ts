@@ -2,8 +2,7 @@ import type { PendingApproval } from "@/server/agent-central";
 
 export function liveDiffs(preview: NonNullable<PendingApproval["preview"]>, title: string, body: string, cta: string) {
   const resolvedTitle = title.trim().slice(0, 200) || preview.fallbackTitle;
-  const resolvedBody = body.trim().slice(0, 4000);
-  const resolvedCta = cta.trim().slice(0, 120);
+  const resolvedBody = body.trim().slice(0, 4000); const resolvedCta = cta.trim().slice(0, 120);
   const ctaLine = resolvedCta ? `Invitación: ${resolvedCta}` : "";
   const before = new Map(preview.diffs.map((diff) => [diff.field, diff.before]));
 
@@ -21,10 +20,6 @@ export function liveDiffs(preview: NonNullable<PendingApproval["preview"]>, titl
   return rows.map((row) => ({ ...row, changed: row.before !== row.after }));
 }
 
-function show(value: string) {
-  return value.trim() || "(vacío)";
-}
+function show(value: string) { return value.trim() || "(vacío)"; }
 
-export function clip(text: string, max = 280) {
-  return text.length > max ? `${text.slice(0, max)}…` : text;
-}
+export function clip(text: string, max = 280) { return text.length > max ? `${text.slice(0, max)}…` : text; }

@@ -3,9 +3,7 @@ import type { RegisteredStoreAccount } from "@/server/customer-auth";
 export function CustomersAccountsPanel({ accounts }: { accounts: RegisteredStoreAccount[] }) {
   return (
     <details className="mt-6">
-      <summary className="cursor-pointer text-sm font-semibold text-muted hover:text-ink">
-        Cuentas registradas ({accounts.length})
-      </summary>
+      <summary className="cursor-pointer text-sm font-semibold text-muted hover:text-ink">Cuentas registradas ({accounts.length})</summary>
       {accounts.length === 0 ? (
         <p className="mt-2 text-sm text-muted">Sin compradores registrados.</p>
       ) : (
@@ -16,9 +14,7 @@ export function CustomersAccountsPanel({ accounts }: { accounts: RegisteredStore
                 <p className="text-sm font-semibold">{account.displayName}</p>
                 <p className="truncate text-[11px] text-muted">{account.email}</p>
               </div>
-              <span className="text-[10px] font-bold tracking-wide text-muted uppercase">
-                {account.orderCount > 0 ? `${account.orderCount} pedido(s)` : "Solo cuenta"}
-              </span>
+              <span className="text-[10px] font-bold tracking-wide text-muted uppercase">{account.orderCount > 0 ? `${account.orderCount} pedido(s)` : "Solo cuenta"}</span>
             </li>
           ))}
         </ul>

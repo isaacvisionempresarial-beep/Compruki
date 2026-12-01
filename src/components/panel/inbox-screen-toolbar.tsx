@@ -14,15 +14,8 @@ export function InboxScreenToolbar({
       <InboxScreenToolbarTitle roleLabel={roleLabel} />
       <div className="flex flex-wrap items-center justify-end gap-1.5">
         <InboxScreenToolbarQueue
-          navIsCrm={navIsCrm}
-          crmQueue={crmQueue}
-          replyQueueForUi={replyQueueForUi}
-          filter={filter}
-          replyFilter={replyFilter}
-          prevReply={prevReply}
-          openPrevReply={openPrevReply}
-          openNextReply={openNextReply}
-          openNextCrm={openNextCrm}
+          navIsCrm={navIsCrm} crmQueue={crmQueue} replyQueueForUi={replyQueueForUi} filter={filter} replyFilter={replyFilter}
+          prevReply={prevReply} openPrevReply={openPrevReply} openNextReply={openNextReply} openNextCrm={openNextCrm}
         />
         <InboxScreenToolbarUtilities chimeMuted={chimeMuted} setChimeMuted={setChimeMuted} notifyOffer={notifyOffer} setNotifyOffer={setNotifyOffer} />
       </div>

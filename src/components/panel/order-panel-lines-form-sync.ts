@@ -4,13 +4,8 @@ import { useState } from "react";
 import type { StoreOrder } from "@/lib/store-order";
 import type { LinesFormLine } from "@/components/panel/order-panel-lines-form-derived";
 
-export function useOrderPanelLinesFormSync(
-  order: StoreOrder,
-  linesState: { orderId: string | null; error: string | null },
-) {
-  const [lines, setLines] = useState<LinesFormLine[]>(() =>
-    order.lines.map((line) => ({ ...line, sourceVariant: line.variant ?? "", quantity: String(line.quantity) })),
-  );
+export function useOrderPanelLinesFormSync(order: StoreOrder, linesState: { orderId: string | null; error: string | null }) {
+  const [lines, setLines] = useState<LinesFormLine[]>(() => order.lines.map((line) => ({ ...line, sourceVariant: line.variant ?? "", quantity: String(line.quantity) })));
   const [choiceEpoch, setChoiceEpoch] = useState(0);
   const signature = order.lines.map((line) => `${line.sku}:${line.variant ?? ""}:${line.sizeKind ?? ""}:${line.quantity}`).join("|");
   const [syncedSignature, setSyncedSignature] = useState(signature);

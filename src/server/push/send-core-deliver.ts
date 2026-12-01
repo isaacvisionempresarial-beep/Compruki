@@ -21,12 +21,6 @@ export async function deliverToTenant(tenantId: string, payload: PanelPushPayloa
     title: payload.title, body: payload.body, url: payload.url, tag: payload.tag || payload.kind, kind: payload.kind,
   });
 
-  let sent = 0;
-  await Promise.all(
-    targets.map(async (row) => {
-      if (await deliverPushToSubscription(row, body, payload)) sent += 1;
-    }),
-  );
-
-  return { sent, skipped: false as const };
+  const results = await Promise.all(targets.map((row) => deliverPushToSubscription(row, body, payload)));
+  return { sent: results.filter(Boolean).length, skipped: false as const };
 }

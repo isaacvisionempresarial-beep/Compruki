@@ -17,17 +17,11 @@ export async function metadataUrlFromMcp() {
     const host = new URL(response.url).host;
     if (host !== OFFICIAL_HOST) return null;
     return metadataUrl(response.headers.get("www-authenticate"));
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+  } catch { return null; } finally { clearTimeout(timer); }
 }
 
 function metadataUrl(header: string | null) {
   if (!header) return null;
-  const match = header.match(/resource_metadata="([^"]+)"/i);
-  const value = match?.[1];
-  if (!value || !officialDropiHost(value)) return null;
-  return value;
+  const value = header.match(/resource_metadata="([^"]+)"/i)?.[1];
+  return value && officialDropiHost(value) ? value : null;
 }

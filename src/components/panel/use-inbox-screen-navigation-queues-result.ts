@@ -5,12 +5,7 @@ import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.
 type Queues = ReturnType<typeof useInboxQueues>;
 type AssigneeName = ReturnType<typeof useInboxAssigneeName>;
 
-export function inboxScreenNavigationQueuesResult(
-  router: AppRouterInstance,
-  nowTick: number,
-  queues: Queues,
-  assigneeName: AssigneeName,
-) {
+export function inboxScreenNavigationQueuesResult(router: AppRouterInstance, nowTick: number, queues: Queues, assigneeName: AssigneeName) {
   return {
     router,
     nowTick,

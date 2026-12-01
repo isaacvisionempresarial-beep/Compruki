@@ -18,13 +18,8 @@ export function parseOpenAIFollowupPriority(raw: string, orders: StoreOrder[]): 
       const reason = scrub(String(row.reason ?? "")).slice(0, 180);
       const order = byNumber.get(number);
       if (!order || reason.length < 8) continue;
-      out.push({
-        orderNumber: order.number, customerName: order.customerName.trim() || "Sin nombre",
-        phone: order.phone, reason,
-      });
+      out.push({ orderNumber: order.number, customerName: order.customerName.trim() || "Sin nombre", phone: order.phone, reason });
     }
     return out.length > 0 ? out.slice(0, 8) : null;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }

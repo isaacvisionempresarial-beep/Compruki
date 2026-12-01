@@ -1,7 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { finishSavedProduct } from "@/server/catalog-actions-save-finish";
 import { assertPanelAccess } from "@/server/panel-auth";
 import { getCatalogProductById, saveProduct } from "@/server/catalog-store";
 import { readCatalogActionMedia, savedProductMessage } from "@/server/catalog-actions-shared";
@@ -19,12 +18,8 @@ export async function saveProductAction(_state: SaveProductState, formData: Form
   if (draft.id && !before) return fail("Ese producto ya no está en el catálogo.");
   const denied = catalogSavePermissionError(access, before, draft);
   if (denied) return denied;
-  const previousSku = String(formData.get("previousSku") ?? "");
   const result = await saveProduct(draft, access.actorName, media);
   if (result.error || !result.product) return fail(result.error ?? "No se pudo guardar el producto.");
-  const savedSku = result.product.sku;
-  for (const path of ["/panel/catalogo", `/panel/catalogo/${savedSku}`, "/panel/rentabilidad", "/tienda", `/tienda/producto/${savedSku}`]) revalidatePath(path);
-  const created = !String(formData.get("id") ?? "");
-  if (created || previousSku.trim().toUpperCase() !== savedSku) redirect(`/panel/catalogo/${savedSku}`);
+  finishSavedProduct(formData, result.product.sku);
   return { error: null, productId: result.product.id, message: savedProductMessage(before, result.product) };
 }

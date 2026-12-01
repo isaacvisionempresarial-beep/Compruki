@@ -13,14 +13,8 @@ export function ConnectionsScreenStackBody({
       <ConnectionsDomainPanel plannedDomain={plannedDomain} siteUrl={siteUrl} oauthCallback={oauthCallback} storeHome={storeHome} />
       <ConnectionsRequirementsPanel plannedDomain={plannedDomain} connection={connection} jobs={jobs} />
       <ConnectionsPlatformPanel
-        healthOk={healthOk}
-        tenantPilotOk={tenantPilotOk}
-        openaiConnected={openaiConnected}
-        openaiKeyConfigured={openaiKeyConfigured}
-        canProbeOpenAI={canProbeOpenAI}
-        openaiProbe={openaiProbe}
-        openaiAction={openaiAction}
-        openaiPending={openaiPending}
+        healthOk={healthOk} tenantPilotOk={tenantPilotOk} openaiConnected={openaiConnected} openaiKeyConfigured={openaiKeyConfigured}
+        canProbeOpenAI={canProbeOpenAI} openaiProbe={openaiProbe} openaiAction={openaiAction} openaiPending={openaiPending}
       />
       <ConnectionsBlockedPanel />
     </div>

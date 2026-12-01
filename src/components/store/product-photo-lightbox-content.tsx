@@ -3,18 +3,11 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import { PhotoCarousel, type PhotoSlide } from "@/components/photo-carousel";
 
-export function ProductPhotoLightboxContent({ product, slides, photo, onPhotoChange, onClose }: {
-  product: PublicProduct; slides: PhotoSlide[]; photo: number;
-  onPhotoChange: (index: number) => void; onClose: () => void;
-}) {
+export function ProductPhotoLightboxContent({ product, slides, photo, onPhotoChange, onClose }: { product: PublicProduct; slides: PhotoSlide[]; photo: number; onPhotoChange: (index: number) => void; onClose: () => void; }) {
   return (
     <>
       <div className="mb-2 flex justify-end">
-        <button
-          type="button" aria-label="Cerrar" onClick={onClose}
-          className="grid h-9 w-9 place-items-center rounded-[10px] border-0 bg-subtle text-2xl"
-          title="Cerrarla no cambia el precio publicado ni crea un pedido."
-        >
+        <button type="button" aria-label="Cerrar" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-[10px] border-0 bg-subtle text-2xl" title="Cerrarla no cambia el precio publicado ni crea un pedido.">
           ×
         </button>
       </div>

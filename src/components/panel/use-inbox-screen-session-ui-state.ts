@@ -9,18 +9,14 @@ import { useInboxScreenSessionUiStateQueryEffects } from "@/components/panel/use
 export type { UseInboxScreenSessionUiStateInput } from "@/components/panel/use-inbox-screen-session-ui-state-props";
 
 export function useInboxScreenSessionUiState({ initialActiveId, initialFilter = "all" }: UseInboxScreenSessionUiStateInput) {
-  const [filter, setFilter] = useState<FilterId>(initialFilter);
-  const [stageFilter, setStageFilter] = useState<StageFilter>("all");
+  const [filter, setFilter] = useState<FilterId>(initialFilter); const [stageFilter, setStageFilter] = useState<StageFilter>("all");
   const panelQuery = usePanelQuery();
   const [query, setQuery] = useState("");
   useInboxScreenSessionUiStateQueryEffects(panelQuery, setQuery, initialFilter, setFilter);
-  const [phoneCopied, setPhoneCopied] = useState(false);
-  const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
+  const [phoneCopied, setPhoneCopied] = useState(false); const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const [mobilePane, setMobilePane] = useState<"list" | "thread">(initialActiveId ? "thread" : "list");
-  const [queueNotice, setQueueNotice] = useState<string | null>(null);
-  const [brokenMediaIds, setBrokenMediaIds] = useState<Record<string, true>>({});
-  const activeStampRef = useRef("");
-  const prevActiveForStampRef = useRef<string | null>(null);
+  const [queueNotice, setQueueNotice] = useState<string | null>(null); const [brokenMediaIds, setBrokenMediaIds] = useState<Record<string, true>>({});
+  const activeStampRef = useRef(""); const prevActiveForStampRef = useRef<string | null>(null);
   const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
 
   return {

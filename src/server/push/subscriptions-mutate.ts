@@ -7,9 +7,7 @@ function missingPushTable(message: string) {
   return /panel_push_subscriptions|schema cache|does not exist/i.test(message);
 }
 
-export async function upsertPushSubscription(input: {
-  tenantId: string; userId: string; subscription: BrowserPushSubscription; userAgent?: string;
-}): Promise<{ ok: true } | { ok: false; error: string }> {
+export async function upsertPushSubscription(input: { tenantId: string; userId: string; subscription: BrowserPushSubscription; userAgent?: string }): Promise<{ ok: true } | { ok: false; error: string }> {
   const endpoint = input.subscription.endpoint?.trim() || "";
   const p256dh = input.subscription.keys?.p256dh?.trim() || "";
   const auth = input.subscription.keys?.auth?.trim() || "";
@@ -17,11 +15,7 @@ export async function upsertPushSubscription(input: {
   const supabase = createAdminSupabase();
   const now = new Date().toISOString();
   const { error } = await supabase.from("panel_push_subscriptions").upsert(
-    {
-      tenant_id: input.tenantId, user_id: input.userId, endpoint, p256dh, auth,
-      user_agent: (input.userAgent || "").slice(0, 280),
-      last_seen_at: now,
-    },
+    { tenant_id: input.tenantId, user_id: input.userId, endpoint, p256dh, auth, user_agent: (input.userAgent || "").slice(0, 280), last_seen_at: now },
     { onConflict: "endpoint" },
   );
   if (error) {

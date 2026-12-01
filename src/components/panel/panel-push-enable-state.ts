@@ -13,13 +13,10 @@ export function usePanelPushEnable() {
 
   async function toggle() {
     if (status === "busy" || status === "loading" || status === "unsupported") return;
-    setStatus("busy");
-    setHint("");
+    setStatus("busy"); setHint("");
     if (status === "on") {
-      await unsubscribePanelPush();
-      setStatus("off");
-      setHint("Avisos push desactivados en este dispositivo.");
-      return;
+      await unsubscribePanelPush(); setStatus("off");
+      setHint("Avisos push desactivados en este dispositivo."); return;
     }
     const result = await subscribePanelPush();
     setStatus(result.ok ? "on" : "off");

@@ -4,12 +4,7 @@ import { OrderEditorStatusQueuesFlags } from "@/components/panel/order-editor-st
 import { OrderEditorStatusQueuesTail } from "@/components/panel/order-editor-status-queues-tail";
 import type { OrderEditorStatusQueuesProps } from "@/components/panel/order-editor-status-queues-props";
 
-export function OrderEditorStatusQueues({
-  order,
-  sizeGuides,
-  canManageOrderMoney,
-  actionError,
-}: OrderEditorStatusQueuesProps) {
+export function OrderEditorStatusQueues({ order, sizeGuides, canManageOrderMoney, actionError }: OrderEditorStatusQueuesProps) {
   const departmentNote = missingDepartmentNote(order);
   const sizeNote = missingSizeNote(order, sizeGuides);
 

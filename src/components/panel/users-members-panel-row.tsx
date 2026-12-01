@@ -3,9 +3,7 @@
 import { UsersMembersPanelRowActions } from "@/components/panel/users-members-panel-row-actions";
 import type { UsersMembersPanelRowProps } from "@/components/panel/users-members-panel-row-props";
 
-export function UsersMembersPanelRow({
-  member, activeRoles, actorUserId, roleUpdateAction, updatingRole, resendAction, resending, removeAction, removing,
-}: UsersMembersPanelRowProps) {
+export function UsersMembersPanelRow({ member, activeRoles, actorUserId, roleUpdateAction, updatingRole, resendAction, resending, removeAction, removing }: UsersMembersPanelRowProps) {
   return (
     <li className="rounded-[12px] border border-line px-3 py-2.5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -15,14 +13,11 @@ export function UsersMembersPanelRow({
           <p className="mt-1 text-[11px] text-muted">
             {member.roleLabel} ·{" "}
             <span className={member.inviteStatus === "pending" ? "text-warning font-semibold" : "text-success"}>{member.inviteStatus === "pending" ? "Pendiente" : "Activo"}</span>
-            {" · "}
-            desde {new Date(member.createdAt).toLocaleDateString("es-CO")}
-            {member.userId === actorUserId ? " · tú" : ""}
+            {" · "}desde {new Date(member.createdAt).toLocaleDateString("es-CO")}{member.userId === actorUserId ? " · tú" : ""}
           </p>
         </div>
         <UsersMembersPanelRowActions
-          member={member} activeRoles={activeRoles} actorUserId={actorUserId}
-          roleUpdateAction={roleUpdateAction} updatingRole={updatingRole}
+          member={member} activeRoles={activeRoles} actorUserId={actorUserId} roleUpdateAction={roleUpdateAction} updatingRole={updatingRole}
           resendAction={resendAction} resending={resending} removeAction={removeAction} removing={removing}
         />
       </div>

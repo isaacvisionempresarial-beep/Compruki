@@ -15,18 +15,10 @@ export function missingBotColumns(message: string) {
 export function classifyIntent(raw: string): BotIntent {
   const q = fold(raw);
   if (!q.trim()) return "skip";
-  if (/^(hola|buenas|buen dia|buenos dias|hey|hi)\b/.test(q) || q.length < 12) {
-    if (/^(hola|buenas|buen dia|buenos dias|hey|hi)[\s!.?]*$/.test(q)) return "greeting";
-  }
-  if (/\b(asesor|humano|persona|alguien|operador)\b/.test(q) || q.includes("hablar con")) {
-    return "handoff";
-  }
+  if ((/^(hola|buenas|buen dia|buenos dias|hey|hi)\b/.test(q) || q.length < 12) && /^(hola|buenas|buen dia|buenos dias|hey|hi)[\s!.?]*$/.test(q)) return "greeting";
+  if (/\b(asesor|humano|persona|alguien|operador)\b/.test(q) || q.includes("hablar con")) return "handoff";
   if (/\b(pedido|guia|envio|rastreo|estado|seguimiento|entreg)\b/.test(q)) return "order";
-  if (
-    /\b(precio|cuesta|vale|disponible|talla|tamano|color|producto|ficha|material|garantia)\b/.test(q)
-  ) {
-    return "product";
-  }
+  if (/\b(precio|cuesta|vale|disponible|talla|tamano|color|producto|ficha|material|garantia)\b/.test(q)) return "product";
   if (/\b(pago|pagar|horario|atienden|demora|flete|domicilio|devolucion)\b/.test(q)) return "faq";
   return "faq";
 }

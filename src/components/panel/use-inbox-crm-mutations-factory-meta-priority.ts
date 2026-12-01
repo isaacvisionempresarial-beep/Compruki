@@ -17,9 +17,7 @@ export function createInboxCrmPriorityHelpers({ active, activeFollowup, savingCr
     fd.set("assignedTo", activeFollowup.assignedTo);
     fd.set("dueAt", activeFollowup.dueAt || "");
     crmTriageAdvanceIntentRef.current = false;
-    startTransition(() => {
-      crmMetaAction(fd);
-    });
+    startTransition(() => crmMetaAction(fd));
   }
 
   function markActiveCrmHigh() {

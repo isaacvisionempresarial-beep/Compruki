@@ -18,11 +18,7 @@ export type AgentsScreenAgentsStackProps = {
     drafts: ContentDraft[];
     saved: SavedContentDraft[];
   };
-  campaign: {
-    products: Array<{ sku: string; title: string }>;
-    selectedSku: string;
-    draft: CampaignDraft | null;
-  };
+  campaign: { products: Array<{ sku: string; title: string }>; selectedSku: string; draft: CampaignDraft | null; };
   saasGuide?: SaasGuide | null;
   canApproveCatalog?: boolean;
 };

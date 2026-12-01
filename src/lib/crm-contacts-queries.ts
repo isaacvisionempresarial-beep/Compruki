@@ -7,10 +7,7 @@ import { contactFromOrder, mergeOrderIntoContact } from "@/lib/crm-contacts-quer
  * Contactos derivados de pedidos (seguimiento del pedido, no difusión).
  * openByPhone: conteo de seguimientos abiertos por teléfono normalizado.
  */
-export function buildCrmContacts(
-  orders: StoreOrder[],
-  openByPhone: Record<string, number> = {},
-): CrmContact[] {
+export function buildCrmContacts(orders: StoreOrder[], openByPhone: Record<string, number> = {}): CrmContact[] {
   const byPhone = new Map<string, CrmContact>();
 
   const sorted = [...orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -22,8 +19,5 @@ export function buildCrmContacts(
     else mergeOrderIntoContact(existing, order);
   }
 
-  return [...byPhone.values()].sort((a, b) => {
-    if (b.openFollowups !== a.openFollowups) return b.openFollowups - a.openFollowups;
-    return b.latestAt.localeCompare(a.latestAt);
-  });
+  return [...byPhone.values()].sort((a, b) => b.openFollowups - a.openFollowups || b.latestAt.localeCompare(a.latestAt));
 }

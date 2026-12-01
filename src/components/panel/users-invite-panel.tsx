@@ -3,15 +3,7 @@
 import type { TeamRole } from "@/server/team";
 import { UsersInvitePanelForm } from "@/components/panel/users-invite-panel-form";
 
-export function UsersInvitePanel({
-  inviteAction,
-  inviting,
-  activeRoles,
-}: {
-  inviteAction: (formData: FormData) => void;
-  inviting: boolean;
-  activeRoles: TeamRole[];
-}) {
+export function UsersInvitePanel({ inviteAction, inviting, activeRoles }: { inviteAction: (formData: FormData) => void; inviting: boolean; activeRoles: TeamRole[] }) {
   return (
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-3" aria-labelledby="invitar">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Invitar</p>

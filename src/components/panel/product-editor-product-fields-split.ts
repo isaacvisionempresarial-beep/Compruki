@@ -19,12 +19,5 @@ export function productEditorProductFieldsIdentity(props: ProductEditorProductFi
 }
 
 export function productEditorProductFieldsCopy(props: ProductEditorProductFieldsProps) {
-  return {
-    description: props.description,
-    setDescription: props.setDescription,
-    highlights: props.highlights,
-    setHighlights: props.setHighlights,
-    answers: props.answers,
-    setAnswers: props.setAnswers,
-  };
+  return { description: props.description, setDescription: props.setDescription, highlights: props.highlights, setHighlights: props.setHighlights, answers: props.answers, setAnswers: props.setAnswers };
 }

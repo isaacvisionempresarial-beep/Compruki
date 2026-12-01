@@ -9,10 +9,7 @@ import { appendClosePeriodShift, appendCloseProductSection } from "@/lib/order-s
 import { appendCloseExtras } from "@/lib/order-sheets-close-text-extras";
 import { appendCloseSummaryMetrics } from "@/lib/order-sheets-close-text-metrics";
 
-export function closeSheetText<T extends CloseOrder>(
-  orders: T[], span: OrderSpan, basis: CloseBasis = "creados", guides: SizeGuide[] = [],
-  priceGuides: PriceGuide[] = [], costGuides: CostGuide[] = [], rest: T[] = [],
-) {
+export function closeSheetText<T extends CloseOrder>(orders: T[], span: OrderSpan, basis: CloseBasis = "creados", guides: SizeGuide[] = [], priceGuides: PriceGuide[] = [], costGuides: CostGuide[] = [], rest: T[] = []) {
   const lines = [
     `Cierre · ${closeSpanPhrase(span, basis)}`,
     "Copiar este texto no cobra ni cambia pedidos. Dropi no está conectado: desde aquí no se crea el pedido.",

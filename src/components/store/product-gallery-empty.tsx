@@ -2,22 +2,14 @@
 
 import type { PublicProduct } from "@/server/catalog-store";
 import { PhotoCarousel, type PhotoSlide } from "@/components/photo-carousel";
+import { ProductGalleryEmptyState } from "@/components/store/product-gallery-empty-state";
 
 type Props = {
   product: PublicProduct; slides: PhotoSlide[]; photo: number; onPhotoChange: (index: number) => void; onOpenLightbox: () => void;
 };
 
 export function ProductGalleryMedia({ product, slides, photo, onPhotoChange, onOpenLightbox }: Props) {
-  if (slides.length === 0) {
-    return (
-      <div className="grid min-h-36 place-items-center rounded-[14px] border border-line bg-subtle px-4 text-center">
-        <div><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm font-semibold text-muted">Sin foto en la ficha</p>
-          <p className="mt-1 text-xs text-muted">El precio publicado no cambia. La ficha muestra solo lo revisado en el catálogo.</p>
-        </div>
-      </div>
-    );
-  }
+  if (slides.length === 0) return <ProductGalleryEmptyState />;
   return (
     <PhotoCarousel
       slides={slides}

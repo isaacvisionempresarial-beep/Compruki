@@ -17,11 +17,7 @@ export function PanelShellSidebarFooter({
       </p>
       <div className="mt-1.5 flex items-center gap-2">
         <p className="min-w-0 flex-1 truncate text-xs font-semibold leading-4">{storeName}</p>
-        <PanelMenuLink
-          href="/tienda"
-          className="inline-flex h-7 shrink-0 items-center rounded-[8px] border border-white/15 bg-white/5 px-2 text-[11px] font-semibold text-on-dark hover:bg-white/10"
-          onCloseMenu={onCloseMenu}
-        >
+        <PanelMenuLink href="/tienda" className="inline-flex h-7 shrink-0 items-center rounded-[8px] border border-white/15 bg-white/5 px-2 text-[11px] font-semibold text-on-dark hover:bg-white/10" onCloseMenu={onCloseMenu} >
           Abrir tienda
         </PanelMenuLink>
       </div>

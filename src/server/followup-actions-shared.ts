@@ -1,14 +1,11 @@
 import type { FollowupPriority } from "@/server/followups";
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 
-export function requireCrmAccess() {
-  return assertPanelAccess().then((access) => (access && hasPermission(access, "whatsapp_manage") ? access : null));
-}
+export function requireCrmAccess() { return assertPanelAccess().then((access) => (access && hasPermission(access, "whatsapp_manage") ? access : null)); }
 
 export function readFollowupPriority(raw: string): FollowupPriority {
   const value = raw.trim().toLowerCase();
-  if (value === "low" || value === "high") return value;
-  return "normal";
+  return value === "low" || value === "high" ? value : "normal";
 }
 
 export function followupLocalDayIso(offsetDays = 0) {

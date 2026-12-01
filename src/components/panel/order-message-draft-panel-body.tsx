@@ -11,12 +11,7 @@ export function OrderMessageDraftPanelBody({ draft, phone }: { draft: CustomerMe
 
   async function copyText() {
     if (!draft.text) return;
-    try {
-      await navigator.clipboard.writeText(draft.text);
-      setCopied("ok");
-    } catch {
-      setCopied("fail");
-    }
+    try { await navigator.clipboard.writeText(draft.text); setCopied("ok"); } catch { setCopied("fail"); }
   }
 
   return (

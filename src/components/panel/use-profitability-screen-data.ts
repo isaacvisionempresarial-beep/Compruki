@@ -9,17 +9,10 @@ import { useProfitabilityPeriodShift } from "@/components/panel/use-profitabilit
 import { ordersInSpan, pendingSizeHolds, resultsByProduct, widerPeriodWithResults, type CloseBasis, type StoreOrder } from "@/lib/store-order";
 
 export function useProfitabilityScreenData({ products, orders, today, storePeriod, basis }: {
-  products: CatalogProduct[];
-  orders: StoreOrder[];
-  today: string;
-  storePeriod: Period;
-  basis: CloseBasis;
+  products: CatalogProduct[]; orders: StoreOrder[]; today: string; storePeriod: Period; basis: CloseBasis;
 }) {
   const query = usePanelQuery().trim().toLocaleLowerCase("es");
-  const { guides, priceGuides, costGuides } = useMemo(
-    () => profitabilityGuidesFromProducts(products),
-    [products],
-  );
+  const { guides, priceGuides, costGuides } = useMemo(() => profitabilityGuidesFromProducts(products), [products]);
   const holds = useMemo(() => pendingSizeHolds(orders, guides), [orders, guides]);
   const spanOrders = useMemo(() => ordersInSpan(orders, storePeriod, today, basis), [orders, storePeriod, today, basis]);
   const periodShift = useProfitabilityPeriodShift(spanOrders, orders, costGuides);

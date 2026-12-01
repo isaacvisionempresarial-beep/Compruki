@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { AccountScreen } from "@/components/store/account-screen";
-import { getCustomerSession } from "@/server/customer-auth";
-import { listOrdersForCustomer } from "@/server/customer-orders";
 import { bootErrorMessage } from "@/app/tienda/cuenta/boot-error";
+import { loadAccountPage } from "@/app/tienda/cuenta/page-load";
 
 export const metadata: Metadata = {
   title: "Tu cuenta",
@@ -13,13 +12,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function CustomerAccountPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; modo?: string }> }) {
-
   const params = await searchParams;
-  const next = params.next ?? "";
-  const nextPath = next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/panel") ? next : "/tienda/pagar";
-  const session = await getCustomerSession();
-  const orders = session ? await listOrdersForCustomer(session.user.id) : [];
-  const initialMode = params.modo === "nueva-clave" ? "nueva-clave" : "login";
+  const { nextPath, session, orders } = await loadAccountPage(params.next);
 
   return (
     <div className="store-rise py-2" style={{ animationDelay: "40ms" }}>
@@ -27,7 +21,7 @@ export default async function CustomerAccountPage({ searchParams }: { searchPara
         nextPath={nextPath} signedIn={Boolean(session)}
         displayName={session?.profile.displayName} email={session?.profile.email}
         phone={session?.profile.phone} emailOrderUpdates={session?.profile.emailOrderUpdates}
-        orders={orders} bootError={bootErrorMessage(params.error)} initialMode={initialMode}
+        orders={orders} bootError={bootErrorMessage(params.error)} initialMode={params.modo === "nueva-clave" ? "nueva-clave" : "login"}
       />
     </div>
   );

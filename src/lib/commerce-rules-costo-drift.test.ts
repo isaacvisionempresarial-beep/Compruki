@@ -15,10 +15,7 @@ describe("precio de la ficha", () => {
     lacks(notes.sameSheet, ["hoy tiene el costo", "3001234567"]);
     has(notes.movedSheet, ["Sigue pendiente: no entra al margen ni a la utilidad.", "hoy tiene el costo en $50.000", "guardó el costo en $40.000", "Copiarlas no reescribe lo guardado"]);
     lacks(notes.movedSheet, ["3001234567", "Calle 10"]);
-    has(notes.closeMoved, [
-      "Sigue pendiente: no entra al margen ni a la utilidad.", "El cierre sigue con el costo guardado",
-      "P-2033. La ficha de Faja hoy tiene el costo en $50.000", "guardó el costo en $40.000", "Registrados: $80.000",
-    ]);
+    has(notes.closeMoved, ["Sigue pendiente: no entra al margen ni a la utilidad.", "El cierre sigue con el costo guardado", "P-2033. La ficha de Faja hoy tiene el costo en $50.000", "guardó el costo en $40.000", "Registrados: $80.000"]);
     lacks(notes.closeMoved, ["3001234567", "Calle 10"]);
     expect(notes.closeSame).not.toContain("hoy tiene el costo");
     expect(notes.closeEmpty).not.toContain("hoy tiene el costo");

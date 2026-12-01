@@ -12,11 +12,7 @@ export type AgentsScreenAgentsStackDiscoveryProps = {
     drafts: ContentDraft[];
     saved: SavedContentDraft[];
   };
-  campaign: {
-    products: Array<{ sku: string; title: string }>;
-    selectedSku: string;
-    draft: CampaignDraft | null;
-  };
+  campaign: { products: Array<{ sku: string; title: string }>; selectedSku: string; draft: CampaignDraft | null };
   saasGuide: SaasGuide | null;
   ag02: boolean;
   ag03: boolean;

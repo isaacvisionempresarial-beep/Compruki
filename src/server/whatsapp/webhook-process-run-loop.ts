@@ -1,15 +1,9 @@
 import type { WebhookPayload } from "@/server/whatsapp/webhook-types";
-import {
-  formatTemplateStatusNote,
-  isTemplateStatusChange,
-  processWebhookDeliveryStatuses,
-} from "@/server/whatsapp/webhook-process-statuses";
+import { formatTemplateStatusNote, isTemplateStatusChange, processWebhookDeliveryStatuses } from "@/server/whatsapp/webhook-process-statuses";
 import { processWebhookInboundMessages } from "@/server/whatsapp/webhook-process-inbound";
 
 export async function accumulateWebhookEvents(tenantId: string, payload: WebhookPayload) {
-  let inbound = 0;
-  let statuses = 0;
-  let templateEvents = 0;
+  let inbound = 0, statuses = 0, templateEvents = 0;
   const templateNotes: string[] = [];
 
   for (const entry of payload.entry || []) {

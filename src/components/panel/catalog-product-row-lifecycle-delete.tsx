@@ -12,9 +12,7 @@ export function CatalogRowLifecycleDelete({ product }: { product: CatalogProduct
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   if (confirmDelete) {
-    return (
-      <CatalogRowLifecycleDeleteConfirm product={product} deleteState={deleteState} deleteAction={deleteAction} deletePending={deletePending} setConfirmDelete={setConfirmDelete} />
-    );
+    return (<CatalogRowLifecycleDeleteConfirm product={product} deleteState={deleteState} deleteAction={deleteAction} deletePending={deletePending} setConfirmDelete={setConfirmDelete} />);
   }
 
   return (

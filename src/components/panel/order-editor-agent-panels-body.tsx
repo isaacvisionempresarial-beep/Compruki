@@ -4,15 +4,7 @@ import { OrderEditorAgentPanelsDrafts } from "@/components/panel/order-editor-ag
 import type { OrderEditorAgentPanelsProps } from "@/components/panel/order-editor-agent-panels-props";
 
 export function OrderEditorAgentPanelsBody(props: OrderEditorAgentPanelsProps) {
-  const {
-    order,
-    orderReading,
-    orderReadingEnabled,
-    orderReadingError,
-    orderPrepare,
-    orderPrepareEnabled,
-    orderPrepareError,
-  } = props;
+  const { order, orderReading, orderReadingEnabled, orderReadingError, orderPrepare, orderPrepareEnabled, orderPrepareError } = props;
   return (
     <>
       <OrderReadingPanel

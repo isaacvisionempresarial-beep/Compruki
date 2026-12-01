@@ -3,14 +3,8 @@
 import { CatalogSkuCostApplyButton } from "@/components/panel/catalog-sku-cost-apply-button";
 
 export function CatalogSkuCostApplyButtons({ canManageCommerce, pending, dirty, countedLabel, outsideLabel, countedCount, outsideCount, onApply }: {
-  canManageCommerce: boolean;
-  pending: boolean;
-  dirty: boolean;
-  countedLabel: string;
-  outsideLabel: string;
-  countedCount: number;
-  outsideCount: number;
-  onApply: (scope: "cuentan" | "fuera") => void;
+  canManageCommerce: boolean; pending: boolean; dirty: boolean; countedLabel: string; outsideLabel: string;
+  countedCount: number; outsideCount: number; onApply: (scope: "cuentan" | "fuera") => void;
 }) {
   if (!canManageCommerce) return null;
   return (

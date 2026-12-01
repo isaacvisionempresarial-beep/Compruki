@@ -13,11 +13,7 @@ export function buildEnvHealthChecks(): HealthChecks {
     tenantPilot: false, productQuestions: false, followupTasks: false, customerProfiles: false,
     whatsappTables: false, whatsappInbox: false, whatsappBotFaq: false, quickReplies: false,
     whatsappMetaEnv: metaWaConfigured(),
-    cronSecret: Boolean(
-      process.env.CRON_SECRET?.trim() ||
-        (!(process.env.NEXT_PUBLIC_SITE_URL || "").includes("compruki.com") &&
-          process.env.META_WA_VERIFY_TOKEN?.trim()),
-    ),
+    cronSecret: Boolean(process.env.CRON_SECRET?.trim() || (!(process.env.NEXT_PUBLIC_SITE_URL || "").includes("compruki.com") && process.env.META_WA_VERIFY_TOKEN?.trim())),
     pushVapid: pushVapidConfigured(),
     pushSubscriptions: false,
     ordersIndexed: false,

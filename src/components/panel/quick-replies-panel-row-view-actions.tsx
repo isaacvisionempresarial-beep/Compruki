@@ -11,12 +11,9 @@ export function QuickRepliesPanelRowViewActions({ entry, setEditingId, saveActio
     <div className="flex shrink-0 flex-wrap gap-1">
       <button type="button" className={btn} onClick={() => setEditingId(entry.id)}>Editar</button>
       <form action={saveAction}>
-        <input type="hidden" name="id" value={entry.id} />
-        <input type="hidden" name="category" value={entry.category} />
-        <input type="hidden" name="label" value={entry.label} />
-        <input type="hidden" name="body" value={entry.text} />
-        <input type="hidden" name="sortOrder" value={entry.sortOrder} />
-        <input type="hidden" name="enabled" value={entry.enabled ? "0" : "1"} />
+        <input type="hidden" name="id" value={entry.id} /><input type="hidden" name="category" value={entry.category} />
+        <input type="hidden" name="label" value={entry.label} /><input type="hidden" name="body" value={entry.text} />
+        <input type="hidden" name="sortOrder" value={entry.sortOrder} /><input type="hidden" name="enabled" value={entry.enabled ? "0" : "1"} />
         <button type="submit" disabled={saving || !ready} className={btn}>{entry.enabled ? "Pausar" : "Activar"}</button>
       </form>
       <form action={deleteAction}>

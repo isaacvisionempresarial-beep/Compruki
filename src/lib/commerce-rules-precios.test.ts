@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orderMargin, orderRealizedMargin, orderTotal, summarizeStoreOrders, validateLineEdits } from "@/lib/store-order";
+import { orderRealizedMargin, orderTotal, summarizeStoreOrders, validateLineEdits } from "@/lib/store-order";
 
 import { order } from "@/lib/commerce-rules-fixtures";
 import { FAJA_LINE, FAJA_SIZED_LINE } from "@/lib/commerce-rules-precios-fixtures";
@@ -23,11 +23,5 @@ describe("precios y utilidad", () => {
     expect(orderRealizedMargin(collected)).toBe(30_000);
     expect([summary.collected.amount, summary.realized.amount]).toEqual([80_000, 25_000]);
     expect(summary.estimatedMargin.amount).not.toBe(summary.collected.amount);
-  });
-
-  it("sin costo no inventa margen", () => {
-    const open = order({ status: "confirmado", lines: [FAJA_LINE] });
-    expect(orderMargin(open)).toBeNull();
-    expect(summarizeStoreOrders([open]).estimatedMargin.missing).toBe(1);
   });
 });

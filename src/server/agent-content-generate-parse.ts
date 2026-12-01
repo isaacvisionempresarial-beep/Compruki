@@ -11,21 +11,16 @@ export function parseOpenAIDrafts(raw: string, facts: ProductFacts): ContentDraf
     const byChannel = new Map<ContentChannel, ContentDraft>();
     for (const item of data.drafts) {
       if (!item || typeof item !== "object") continue;
-      const row = item as Record<string, unknown>;
-      const channel = row.channel;
+      const row = item as Record<string, unknown>, channel = row.channel;
       if (channel !== "ficha" && channel !== "anuncio" && channel !== "whatsapp") continue;
-      const title = scrubPublicDraft(String(row.title ?? "").trim()).slice(0, 80);
-      const body = scrubPublicDraft(String(row.body ?? "").trim()).slice(0, 600);
-      const cta = scrubPublicDraft(String(row.cta ?? "").trim()).slice(0, 40);
+      const clean = (key: string, max: number) => scrubPublicDraft(String(row[key] ?? "").trim()).slice(0, max);
+      const title = clean("title", 80), body = clean("body", 600), cta = clean("cta", 40);
       if (!title || !body || !cta) continue;
       byChannel.set(channel, { channel, title, body, cta, source: "openai" });
     }
     const ordered: ContentChannel[] = ["ficha", "anuncio", "whatsapp"];
     const drafts = ordered.map((channel) => byChannel.get(channel)).filter(Boolean) as ContentDraft[];
-    if (drafts.length !== 3) return null;
-    if (!drafts.some((draft) => draft.body.includes(facts.priceLabel) || draft.title.includes(facts.title.slice(0, 12)))) return null;
+    if (drafts.length !== 3 || !drafts.some((draft) => draft.body.includes(facts.priceLabel) || draft.title.includes(facts.title.slice(0, 12)))) return null;
     return drafts;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }

@@ -18,9 +18,7 @@ export function FichaDriftNotice({ lines, amounts }: FichaDriftNoticeProps) {
       <p>{note}</p>
       {numbers.length > 0 ? (
         <p className="mt-1">
-          {numbers.map((number) => (
-            <Link key={number} href={orderFocusHref(number)} title={driftLinkTitle(number, hold)} className="mr-2 font-semibold text-accent-strong">{number}</Link>
-          ))}
+          {numbers.map((number) => <Link key={number} href={orderFocusHref(number)} title={driftLinkTitle(number, hold)} className="mr-2 font-semibold text-accent-strong">{number}</Link>)}
         </p>
       ) : null}
     </div>

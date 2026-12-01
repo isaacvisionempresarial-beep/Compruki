@@ -1,10 +1,4 @@
-export function resolvePanelInboxLink({
-  canOpenInbox,
-  inboxBadge,
-  inboxHref,
-  inboxUnread,
-  crmOverdue,
-}: {
+export function resolvePanelInboxLink({ canOpenInbox, inboxBadge, inboxHref, inboxUnread, crmOverdue }: {
   canOpenInbox: boolean;
   inboxBadge?: number;
   inboxHref?: string;

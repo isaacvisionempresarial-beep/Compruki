@@ -12,19 +12,14 @@ export function QuickRepliesPanelRowView({ entry, setEditingId, saveAction, dele
       <div className="min-w-0 flex-1">
         <p className="font-semibold text-ink">
           <span className="text-muted uppercase">{catLabel}</span>
-          {!entry.enabled ? (
-            <span className="ml-1 rounded-[4px] bg-warning-tint px-1 text-[9px] font-bold text-warning uppercase">
-              Pausada
-            </span>
-          ) : null}
+          {!entry.enabled ? <span className="ml-1 rounded-[4px] bg-warning-tint px-1 text-[9px] font-bold text-warning uppercase">Pausada</span> : null}
           {" · "}
           {entry.label}
         </p>
         <p className="mt-0.5 line-clamp-2 text-muted">{entry.text}</p>
       </div>
       <QuickRepliesPanelRowViewActions
-        entry={entry} setEditingId={setEditingId} saveAction={saveAction} deleteAction={deleteAction} saving={saving}
-        deleting={deleting} ready={ready}
+        entry={entry} setEditingId={setEditingId} saveAction={saveAction} deleteAction={deleteAction} saving={saving} deleting={deleting} ready={ready}
       />
     </div>
   );

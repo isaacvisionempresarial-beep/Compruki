@@ -11,14 +11,9 @@ export function PanelShellSidebar({ storeName, groups, onCloseMenu, showClose = 
   return (
     <div className="flex h-dvh flex-col bg-primary-dark text-on-dark">
       <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
-        <PanelMenuLink href="/panel" className="rounded-[10px]" onCloseMenu={onCloseMenu}>
-          <BrandLogo onDark className="h-8 max-w-[11rem]" />
-        </PanelMenuLink>
+        <PanelMenuLink href="/panel" className="rounded-[10px]" onCloseMenu={onCloseMenu}><BrandLogo onDark className="h-8 max-w-[11rem]" /></PanelMenuLink>
         {showClose ? (
-          <button
-            type="button" data-close aria-label="Cerrar menú" onClick={onCloseMenu}
-            className="grid h-10 w-10 place-items-center rounded-[10px] hover:bg-white/10"
-          >
+          <button type="button" data-close aria-label="Cerrar menú" onClick={onCloseMenu} className="grid h-10 w-10 place-items-center rounded-[10px] hover:bg-white/10">
             <Icon name="close" className="h-5 w-5" />
           </button>
         ) : null}

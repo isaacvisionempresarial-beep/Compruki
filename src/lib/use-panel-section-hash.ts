@@ -3,10 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo } from "react";
 
-/**
- * Tras navegar a /ruta#seccion (o cambiar el hash), hace scroll al id permitido.
- * No toca el foco de #contenido (useRouteFocus).
- */
+/** Tras navegar a /ruta#seccion (o cambiar el hash), hace scroll al id permitido. No toca el foco de #contenido (useRouteFocus). */
 export function usePanelSectionHash(ids: readonly string[]) {
   const pathname = usePathname();
   const allowed = useMemo(() => new Set(ids), [ids]);
@@ -18,8 +15,7 @@ export function usePanelSectionHash(ids: readonly string[]) {
 
       const run = () => {
         const node = document.getElementById(hash);
-        if (!(node instanceof HTMLElement)) return;
-        node.scrollIntoView({ block: "start", behavior: "smooth" });
+        if (node instanceof HTMLElement) node.scrollIntoView({ block: "start", behavior: "smooth" });
       };
 
       // Doble rAF: el bloque ya está en el DOM tras el paint de la ruta.

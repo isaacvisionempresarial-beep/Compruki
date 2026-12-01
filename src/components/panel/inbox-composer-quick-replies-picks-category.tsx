@@ -12,15 +12,10 @@ export function InboxComposerQuickRepliesPicksCategory({ quickCategory, setQuick
       aria-label="Categoría de respuesta rápida"
       title="Filtrar respuestas por categoría"
       className={cx(ctrl, "w-[7.5rem]")}
-      onChange={(event) => {
-        setQuickCategory(event.target.value as QuickReplyCategory | "");
-        setQuickReplyId("");
-      }}
+      onChange={(event) => { setQuickCategory(event.target.value as QuickReplyCategory | ""); setQuickReplyId(""); }}
     >
       <option value="">Categoría…</option>
-      {QUICK_REPLY_CATEGORIES.filter((cat) =>
-        quickReplies.some((item) => item.category === cat.id),
-      ).map((cat) => (
+      {QUICK_REPLY_CATEGORIES.filter((cat) => quickReplies.some((item) => item.category === cat.id)).map((cat) => (
         <option key={cat.id} value={cat.id}>{cat.label}</option>
       ))}
     </select>

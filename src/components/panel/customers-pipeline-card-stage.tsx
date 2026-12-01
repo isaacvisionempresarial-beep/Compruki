@@ -4,11 +4,7 @@ import { PipelineCardStageSelect } from "@/components/panel/customers-pipeline-c
 import { moveFollowupStageAction } from "@/server/followup-actions";
 import type { PipelineCardStageControlsProps } from "@/components/panel/customers-pipeline-card-stage-props";
 
-export function PipelineCardStageControls({
-  task,
-  pipelineReady,
-  boardFilterField,
-}: PipelineCardStageControlsProps) {
+export function PipelineCardStageControls({ task, pipelineReady, boardFilterField }: PipelineCardStageControlsProps) {
   if (!pipelineReady) return null;
 
   const nextStage = forwardFollowupStage(task.stage);
@@ -21,9 +17,7 @@ export function PipelineCardStageControls({
           {boardFilterField}
           <input type="hidden" name="id" value={task.id} />
           <input type="hidden" name="stage" value={nextStage} />
-          <button type="submit" className={btn} title={`Avanzar a ${followupStageLabel(nextStage)}`}>
-            → {followupStageLabel(nextStage)}
-          </button>
+          <button type="submit" className={btn} title={`Avanzar a ${followupStageLabel(nextStage)}`}>→ {followupStageLabel(nextStage)}</button>
         </form>
       ) : null}
     </div>

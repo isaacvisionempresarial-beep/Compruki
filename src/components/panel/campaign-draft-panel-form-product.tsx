@@ -2,11 +2,7 @@
 
 import type { CampaignDraftPanelFormProps } from "@/components/panel/campaign-draft-panel-form-props";
 
-export function CampaignDraftPanelFormProduct({
-  products,
-  selectedSku,
-  enabled,
-}: Pick<CampaignDraftPanelFormProps, "products" | "selectedSku" | "enabled">) {
+export function CampaignDraftPanelFormProduct({ products, selectedSku, enabled }: Pick<CampaignDraftPanelFormProps, "products" | "selectedSku" | "enabled">) {
   return (
     <label className="block">
       <span className="mb-1 block text-sm font-semibold">Producto</span>

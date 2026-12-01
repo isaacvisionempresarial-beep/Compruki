@@ -4,13 +4,8 @@ import type { DropiQueuedJob } from "@/lib/dropi-provider";
 import { SyncQueueJobsListItems } from "@/components/panel/sync-queue-jobs-list-items";
 
 export function SyncQueueJobsList({ jobs, blockedJobs, noticeJobs, reconciledJobs, tableReady, noticeAction, noticePending }: {
-  jobs: DropiQueuedJob[];
-  blockedJobs: DropiQueuedJob[];
-  noticeJobs: DropiQueuedJob[];
-  reconciledJobs: DropiQueuedJob[];
-  tableReady: boolean;
-  noticeAction: (payload: FormData) => void;
-  noticePending: boolean;
+  jobs: DropiQueuedJob[]; blockedJobs: DropiQueuedJob[]; noticeJobs: DropiQueuedJob[]; reconciledJobs: DropiQueuedJob[];
+  tableReady: boolean; noticeAction: (payload: FormData) => void; noticePending: boolean;
 }) {
   if (jobs.length === 0) {
     return (

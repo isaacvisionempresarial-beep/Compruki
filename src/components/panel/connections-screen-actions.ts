@@ -1,11 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import {
-  advertisementInitial,
-  openaiInitial,
-  probeInitial,
-} from "@/components/panel/connections-screen-shared";
+import { advertisementInitial, openaiInitial, probeInitial } from "@/components/panel/connections-screen-shared";
 import { inspectDropiAuthorization, probeOfficialDropi } from "@/server/dropi-read";
 import { probeOpenAIAction } from "@/server/openai-actions";
 

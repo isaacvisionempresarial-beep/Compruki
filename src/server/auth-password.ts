@@ -9,16 +9,10 @@ export { updatePassword } from "@/server/auth-password-update";
 
 /** Envía correo de recuperación si el usuario existe en Supabase Auth. */
 export async function requestPasswordReset(_state: RecoverState, formData: FormData): Promise<RecoverState> {
-  const email = String(formData.get("email") ?? "")
-    .trim()
-    .toLowerCase();
-  if (!email) {
-    return { error: "Escribe el correo de tu comercio.", sent: false };
-  }
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!email) return { error: "Escribe el correo de tu comercio.", sent: false };
 
-  if (!(await authAttemptAllowed(email))) {
-    return { error: AUTH_BURST_ERROR, sent: false };
-  }
+  if (!(await authAttemptAllowed(email))) return { error: AUTH_BURST_ERROR, sent: false };
 
   const supabase = await createServerSupabase();
   const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3010";

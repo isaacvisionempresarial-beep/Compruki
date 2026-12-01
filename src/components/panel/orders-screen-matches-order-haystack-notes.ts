@@ -1,20 +1,9 @@
 import {
-  accountHoldNote,
-  costDrift,
-  costDriftNote,
-  orderCostCopyNote,
-  orderPriceStayNote,
-  priceDrift,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
+  accountHoldNote, costDrift, costDriftNote, orderCostCopyNote, orderPriceStayNote, priceDrift,
+  type CostGuide, type PriceGuide, type StoreOrder,
 } from "@/lib/store-order";
 
-export function orderMatchHaystackNotes(
-  order: StoreOrder,
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
-) {
+export function orderMatchHaystackNotes(order: StoreOrder, priceGuides: PriceGuide[], costGuides: CostGuide[]) {
   return [
     orderPriceStayNote(order, priceGuides),
     costDriftNote(costDrift(order, costGuides)),

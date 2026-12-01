@@ -1,16 +1,6 @@
-import type {
-  BuildInboxScreenToolbarNoticesInput,
-  BuildInboxScreenToolbarNoticesOutput,
-} from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
+import type { BuildInboxScreenToolbarNoticesInput, BuildInboxScreenToolbarNoticesOutput } from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
 
-export function buildInboxScreenToolbar({
-  roleLabel,
-  session,
-  navigation,
-}: Pick<
-  BuildInboxScreenToolbarNoticesInput,
-  "roleLabel" | "session" | "navigation"
->): BuildInboxScreenToolbarNoticesOutput["toolbar"] {
+export function buildInboxScreenToolbar({ roleLabel, session, navigation }: Pick<BuildInboxScreenToolbarNoticesInput, "roleLabel" | "session" | "navigation">): BuildInboxScreenToolbarNoticesOutput["toolbar"] {
   return {
     roleLabel,
     navIsCrm: navigation.navIsCrm,

@@ -24,8 +24,4 @@ export type ExplorerShortlist = {
   bullets: string[];
 };
 
-export {
-  rememberExplorerShortlist,
-  getExplorerShortlistPreview,
-  clearExplorerPreviewCache,
-} from "@/server/agent-explorer-preview-cache";
+export { rememberExplorerShortlist, getExplorerShortlistPreview, clearExplorerPreviewCache } from "@/server/agent-explorer-preview-cache";

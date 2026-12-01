@@ -19,13 +19,8 @@ export async function updateOrderAction(_state: UpdateOrderState, formData: Form
   }
   const result = await updateOrder(orderId, intent as OrderAction, access.actorName, String(formData.get("customerReason") ?? ""));
   if (result.error || !result.order) return { error: result.error ?? "No se pudo actualizar el pedido.", orderId };
-  if (intent === "incidencia" || intent === "resolver") {
-    await syncQueueWithOrderIncident(orderId, intent === "incidencia");
-  }
+  if (intent === "incidencia" || intent === "resolver") await syncQueueWithOrderIncident(orderId, intent === "incidencia");
   refreshOrderScreens();
-  revalidatePath("/panel/catalogo");
-  revalidatePath("/panel/rentabilidad");
-  revalidatePath("/panel");
-  revalidatePath(`/tienda/pedido/${result.order.id}`);
+  for (const path of ["/panel/catalogo", "/panel/rentabilidad", "/panel", `/tienda/pedido/${result.order.id}`]) revalidatePath(path);
   return { error: null, orderId };
 }

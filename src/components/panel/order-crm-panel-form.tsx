@@ -3,12 +3,7 @@
 import { OrderCrmPanelFormTools } from "@/components/panel/order-crm-panel-form-tools";
 import { createFollowupAction } from "@/server/followup-actions";
 
-export function OrderCrmPanelForm({ orderNumber, customerName, phone, waHref }: {
-  orderNumber: string;
-  customerName: string;
-  phone: string;
-  waHref: string | null;
-}) {
+export function OrderCrmPanelForm({ orderNumber, customerName, phone, waHref }: { orderNumber: string; customerName: string; phone: string; waHref: string | null }) {
   return (
     <form action={createFollowupAction} className="mt-2 space-y-2">
       <input type="hidden" name="from" value="pedido" />

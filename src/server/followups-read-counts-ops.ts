@@ -6,19 +6,13 @@ import { anyMissingCrmProColumn } from "@/server/followups-read-counts-ops-pro-c
 
 export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollowupOpsCounts> {
   const empty: OpenFollowupOpsCounts = { open: 0, overdue: 0, today: 0, high: 0, mine: 0 };
-  const today = new Date().toISOString().slice(0, 10);
-  const tomorrow = dayAfter(today);
+  const today = new Date().toISOString().slice(0, 10), tomorrow = dayAfter(today);
   try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const openBase = () => supabase.from("followup_tasks").select("id", { count: "exact", head: true })
-      .eq("tenant_id", tenantId).eq("status", "open");
-
+    const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
+    const openBase = () => supabase.from("followup_tasks").select("id", { count: "exact", head: true }).eq("tenant_id", tenantId).eq("status", "open");
     const [open, overdue, dueToday, high, mine] = await Promise.all([
-      openBase(),
-      openBase().not("due_at", "is", null).lt("due_at", today),
-      openBase().gte("due_at", today).lt("due_at", tomorrow),
-      openBase().eq("priority", "high"),
+      openBase(), openBase().not("due_at", "is", null).lt("due_at", today),
+      openBase().gte("due_at", today).lt("due_at", tomorrow), openBase().eq("priority", "high"),
       actorUserId ? openBase().eq("assigned_to", actorUserId) : Promise.resolve({ count: 0, error: null as null }),
     ]);
 

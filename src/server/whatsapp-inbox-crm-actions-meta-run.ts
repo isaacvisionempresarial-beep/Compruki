@@ -8,10 +8,9 @@ export async function runUpdateInboxFollowupMeta(tenantId: string, formData: For
   const conversationId = String(formData.get("conversationId") || "");
   const followupId = String(formData.get("followupId") || "");
   const duePreset = String(formData.get("duePreset") || "").trim();
-  const dueAtRaw = String(formData.get("dueAt") || "").trim();
   const priority = readInboxFollowupPriority(String(formData.get("priority") || "normal"));
   const assignedTo = String(formData.get("assignedTo") || "");
-  const dueAt = dueAtFromInboxPreset(duePreset, dueAtRaw);
+  const dueAt = dueAtFromInboxPreset(duePreset, String(formData.get("dueAt") || "").trim());
   const reply = async (error: string | null, ok: string | null): Promise<InboxActionState> => ({
     ...(await pack(tenantId, conversationId || null)), error, ok, draft: null,
   });

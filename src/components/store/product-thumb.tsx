@@ -20,10 +20,7 @@ export function LinePhotos({ sku, title, images }: { sku: string; title: string;
   return (
     <PhotoCarousel
       slides={images.map((image, index) => ({ key: image.id, src: `/tienda/imagen/${sku}?m=${image.id}`, alt: index === 0 ? title : "" }))}
-      label={`Fotos de ${title}`}
-      frameClassName="h-32 w-full"
-      roundedClassName="rounded-[10px]"
-      compact
+      label={`Fotos de ${title}`} frameClassName="h-32 w-full" roundedClassName="rounded-[10px]" compact
     />
   );
 }

@@ -8,8 +8,7 @@ import { ProductEditorPricingAmountsFields } from "@/components/panel/product-ed
 export function ProductEditorPricingAmounts({ amounts, setAmounts, margin, canManageCommerce }: {
   amounts: { price: string; cost: string; shipping: string; commissions: string };
   setAmounts: Dispatch<SetStateAction<{ price: string; cost: string; shipping: string; commissions: string }>>;
-  margin: number | null;
-  canManageCommerce: boolean;
+  margin: number | null; canManageCommerce: boolean;
 }) {
   return (
     <>
@@ -19,13 +18,9 @@ export function ProductEditorPricingAmounts({ amounts, setAmounts, margin, canMa
           Margen {margin === null ? "—" : formatCop(margin)}
         </p>
       </div>
-      {!canManageCommerce ? (
-        <p className="mt-1 text-[11px] text-muted">Precio y publicación: solo propietario. Puedes cambiar disponibilidad.</p>
-      ) : null}
+      {!canManageCommerce ? <p className="mt-1 text-[11px] text-muted">Precio y publicación: solo propietario. Puedes cambiar disponibilidad.</p> : null}
       <ProductEditorPricingAmountsFields amounts={amounts} setAmounts={setAmounts} canManageCommerce={canManageCommerce} />
-      {margin !== null && margin < 0 ? (
-        <p className="mt-1.5 text-[11px] text-warning">Margen negativo: revísalo antes de publicar.</p>
-      ) : null}
+      {margin !== null && margin < 0 ? <p className="mt-1.5 text-[11px] text-warning">Margen negativo: revísalo antes de publicar.</p> : null}
     </>
   );
 }

@@ -8,9 +8,7 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 export function InboxThreadHeaderToolbarPipelineFormSelect({ active, staging, hasFollowup }: {
   active: InboxConversation; staging: boolean; hasFollowup: boolean;
 }) {
-  if (hasFollowup) {
-    return <input type="hidden" name="stage" value={active.pipelineStage} />;
-  }
+  if (hasFollowup) { return <input type="hidden" name="stage" value={active.pipelineStage} />; }
 
   return (
     <select

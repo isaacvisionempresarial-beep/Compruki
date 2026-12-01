@@ -1,13 +1,9 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 
-export async function upsertWhatsAppMessageRow(
-  tenantId: string,
-  input: {
-    waMessageId: string; direction: "inbound" | "outbound"; phone: string; contactName?: string; body: string;
-    messageType?: string; deliveryStatus?: string; deliveryDetail?: string; createdBy?: string;
-  },
-  conversationId: string | null,
-): Promise<string | null> {
+export async function upsertWhatsAppMessageRow(tenantId: string, input: {
+  waMessageId: string; direction: "inbound" | "outbound"; phone: string; contactName?: string; body: string;
+  messageType?: string; deliveryStatus?: string; deliveryDetail?: string; createdBy?: string;
+}, conversationId: string | null): Promise<string | null> {
   const supabase = createAdminSupabase();
   const { error } = await supabase.from("whatsapp_messages").upsert(
     {

@@ -3,12 +3,7 @@ import type { SuggestedLink } from "@/server/agent-central-route-task-enrich-typ
 
 export { appendPendingHumansSummary } from "@/server/agent-central-route-task-enrich-pending-humans";
 
-export async function enrichProductQuestions(
-  sku: string,
-  wantsQuestions: boolean,
-  summary: string[],
-  suggestedLinks: SuggestedLink[],
-): Promise<void> {
+export async function enrichProductQuestions(sku: string, wantsQuestions: boolean, summary: string[], suggestedLinks: SuggestedLink[]): Promise<void> {
   if (!wantsQuestions) return;
 
   const openQuestions = await listOpenProductQuestions(8);

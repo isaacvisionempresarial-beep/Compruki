@@ -10,11 +10,7 @@ import type { StoreIdentity } from "@/lib/store-identity";
 import { whatsAppHref } from "@/lib/store-order";
 import { useRouteFocus } from "@/lib/use-route-focus";
 
-export function StoreShell({ children, identity = null, accountLabel = null }: {
-  children: ReactNode; identity?: StoreIdentity | null;
-  /** Primer nombre o usuario si hay sesión de comprador. */
-  accountLabel?: string | null;
-}) {
+export function StoreShell({ children, identity = null, accountLabel = null }: { children: ReactNode; identity?: StoreIdentity | null; /** Primer nombre o usuario si hay sesión de comprador. */ accountLabel?: string | null }) {
   const contactHref = identity?.whatsapp && identity.name ? whatsAppHref(identity.whatsapp, `Hola. Escribo por ${identity.name}.`) : null;
   const pathname = usePathname(), { count, ready } = useCart();
   const showBenefits = useStoreShellBenefits(); useRouteFocus();

@@ -1,7 +1,4 @@
-import {
-  type InboxQuickReply,
-  type QuickReplyCategory,
-} from "@/lib/inbox-quick-replies";
+import { type InboxQuickReply, type QuickReplyCategory } from "@/lib/inbox-quick-replies";
 
 export const CATEGORIES = new Set<QuickReplyCategory>([
   "saludo",

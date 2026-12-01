@@ -1,16 +1,6 @@
 import { LookupScreenFormInputs } from "@/components/store/lookup-screen-form-inputs";
 
-export function LookupScreenFormFields({
-  number,
-  setNumber,
-  phone,
-  setPhone,
-}: {
-  number: string;
-  setNumber: (value: string) => void;
-  phone: string;
-  setPhone: (value: string) => void;
-}) {
+export function LookupScreenFormFields({ number, setNumber, phone, setPhone }: { number: string; setNumber: (value: string) => void; phone: string; setPhone: (value: string) => void; }) {
   return (
     <>
       <ul className="grid gap-2 rounded-[10px] border border-line bg-canvas px-3 py-2 text-xs leading-5 text-muted sm:grid-cols-2">

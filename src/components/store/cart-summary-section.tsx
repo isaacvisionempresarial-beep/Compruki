@@ -2,15 +2,9 @@ export { CartLayoutHeaders } from "@/components/store/cart-summary-layout-header
 import { CartSummarySectionBody } from "@/components/store/cart-summary-section-body";
 import { formatCop } from "@/lib/format";
 
-export function CartSummarySection({ rowCount, payableCount, total, canContinue, blockedHint, buyerName }: {
-  rowCount: number; payableCount: number; total: number; canContinue: boolean;
-  blockedHint: string; buyerName?: string | null;
-}) {
+export function CartSummarySection({ rowCount, payableCount, total, canContinue, blockedHint, buyerName }: { rowCount: number; payableCount: number; total: number; canContinue: boolean; blockedHint: string; buyerName?: string | null; }) {
   return (
-    <aside
-      className="elevate-1 overflow-hidden rounded-[18px] border border-line bg-card lg:sticky lg:top-20"
-      aria-label="Resumen de lo que llevas"
-    >
+    <aside className="elevate-1 overflow-hidden rounded-[18px] border border-line bg-card lg:sticky lg:top-20" aria-label="Resumen de lo que llevas">
       <div className="border-b border-line bg-gradient-to-br from-accent-tint via-card to-card px-3.5 py-3.5">
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase lg:sr-only">Resumen</p>
         <p className="text-sm font-semibold text-muted lg:sr-only">Lo que llevas</p>

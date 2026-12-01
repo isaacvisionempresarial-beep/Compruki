@@ -14,18 +14,5 @@ export function useInboxActionsCoreStatesMore() {
   const [followState, followAction, following] = useActionState(createFollowupFromInboxAction, empty);
   const [openState, openAction, opening] = useActionState(openInboxByPhoneAction, empty);
   const [readState, readAction, markingRead] = useActionState(markAllInboxReadAction, empty);
-  return {
-    takeOverState,
-    takeOverAction,
-    takingOver,
-    followState,
-    followAction,
-    following,
-    openState,
-    openAction,
-    opening,
-    readState,
-    readAction,
-    markingRead,
-  };
+  return { takeOverState, takeOverAction, takingOver, followState, followAction, following, openState, openAction, opening, readState, readAction, markingRead };
 }

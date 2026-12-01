@@ -1,12 +1,6 @@
 import { runOrderPrepareAction } from "@/server/order-agent-actions";
 
-export function OrderPreparePanelForm({
-  orderNumber,
-  enabled,
-}: {
-  orderNumber: string;
-  enabled: boolean;
-}) {
+export function OrderPreparePanelForm({ orderNumber, enabled }: { orderNumber: string; enabled: boolean }) {
   return (
     <form action={runOrderPrepareAction} className="mt-2">
       <input type="hidden" name="orderNumber" value={orderNumber} />

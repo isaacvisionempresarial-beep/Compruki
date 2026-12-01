@@ -2,8 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { listTenantFaq, upsertTenantFaqEntry } from "@/server/tenant-faq";
-import type { BotPanelState } from "@/server/whatsapp-bot-actions-shared";
-import { requireWaManage } from "@/server/whatsapp-bot-actions-shared";
+import { requireWaManage, type BotPanelState } from "@/server/whatsapp-bot-actions-shared";
 
 export { deleteTenantFaqAction, upsertTenantFaqAction } from "@/server/whatsapp-bot-actions-faq-crud-write";
 
@@ -16,14 +15,8 @@ export async function toggleTenantFaqAction(_prev: BotPanelState, formData: Form
   const current = (await listTenantFaq(access.tenantId)).find((row) => row.id === id);
   if (!current) return { error: "FAQ no encontrada.", ok: null };
   const result = await upsertTenantFaqEntry({
-    id: current.id,
-    tenantId: access.tenantId,
-    category: current.category,
-    question: current.question,
-    answer: current.answer,
-    keywords: current.keywords,
-    enabled,
-    sortOrder: current.sortOrder,
+    id: current.id, tenantId: access.tenantId, category: current.category, question: current.question,
+    answer: current.answer, keywords: current.keywords, enabled, sortOrder: current.sortOrder,
   });
   if (result.error) return { error: result.error, ok: null };
   revalidatePath("/panel/whatsapp");

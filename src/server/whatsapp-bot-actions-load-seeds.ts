@@ -1,11 +1,7 @@
 import { ensureDropiFaqSeeds } from "@/server/tenant-faq";
 import { ensureQuickReplySeeds } from "@/server/tenant-quick-replies";
 
-export async function seedWhatsAppBotPanelTables(input: {
-  tenantId: string;
-  faqReady: boolean;
-  quickReady: boolean;
-}): Promise<string | null> {
+export async function seedWhatsAppBotPanelTables(input: { tenantId: string; faqReady: boolean; quickReady: boolean }): Promise<string | null> {
   let seedNote: string | null = null;
   if (input.faqReady) {
     const seeded = await ensureDropiFaqSeeds(input.tenantId).catch((err: unknown) => ({

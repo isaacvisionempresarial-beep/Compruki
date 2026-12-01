@@ -4,17 +4,10 @@ import { SettingsHealthSection } from "@/components/panel/settings-health-sectio
 import { SettingsOpsPendingSection } from "@/components/panel/settings-ops-pending-section";
 import { SettingsPermissionsSection } from "@/components/panel/settings-permissions-section";
 import { StoreIdentityForm } from "@/components/panel/store-identity-form";
-import type { getHealthSnapshot } from "@/server/health";
-import { hasPermission, type requirePanelAccess } from "@/server/panel-auth";
-import type { getStoreIdentity } from "@/server/store-identity";
+import { hasPermission } from "@/server/panel-auth";
+import type { SettingsSectionsProps } from "@/app/panel/ajustes/page-sections-types";
 
-type Props = {
-  access: Awaited<ReturnType<typeof requirePanelAccess>>;
-  health: Awaited<ReturnType<typeof getHealthSnapshot>>;
-  identity: Awaited<ReturnType<typeof getStoreIdentity>>;
-};
-
-export function SettingsPageSections({ access, health, identity }: Props) {
+export function SettingsPageSections({ access, health, identity }: SettingsSectionsProps) {
   return (
     <>
       <SettingsAccountSection access={access} />

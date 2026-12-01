@@ -15,12 +15,9 @@ export async function runPlaceBlockedDropiQueue(
     const message = "Ya está conciliado a mano. No se crea otro envío. El total guardado no cambió.";
     return { alreadyQueued: false, state: { error: null, message } };
   }
-  let alreadyQueued = existing.alreadyQueued;
-  if (!alreadyQueued) {
-    const linked = await insertBlockedDropiLink(existing.supabase, existing.tenantId, order, idempotencyKey);
-    if (linked.error) return { alreadyQueued: false, state: linked.error };
-    alreadyQueued = linked.alreadyQueued;
-  }
+  const linked = existing.alreadyQueued ? null : await insertBlockedDropiLink(existing.supabase, existing.tenantId, order, idempotencyKey);
+  if (linked?.error) return { alreadyQueued: false, state: linked.error };
+  const alreadyQueued = linked ? linked.alreadyQueued : existing.alreadyQueued;
   const jobError = await insertBlockedDropiJob(existing.supabase, existing.tenantId, order, idempotencyKey, deniedDetail);
   if (jobError) return { alreadyQueued, state: jobError };
   const historyError = await noteQueuedDropiHistory(order.id, actorName, alreadyQueued);

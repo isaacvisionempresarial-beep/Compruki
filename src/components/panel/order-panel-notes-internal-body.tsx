@@ -3,13 +3,8 @@
 import { InternalNoteFormBodyTools } from "@/components/panel/order-panel-notes-internal-body-tools";
 
 export function InternalNoteFormBody({ orderId, value, setValue, canSave, nextNote, error, notePending }: {
-  orderId: string;
-  value: string;
-  setValue: (value: string) => void;
-  canSave: boolean;
-  nextNote: string;
-  error: string | null | undefined;
-  notePending: boolean;
+  orderId: string; value: string; setValue: (value: string) => void; canSave: boolean;
+  nextNote: string; error: string | null | undefined; notePending: boolean;
 }) {
   return (
     <>

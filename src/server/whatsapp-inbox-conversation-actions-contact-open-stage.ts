@@ -10,18 +10,11 @@ export async function updateInboxStageAction(_state: InboxActionState, formData:
   const conversationId = String(formData.get("conversationId") || "");
   const stage = String(formData.get("stage") || "");
   const statusRaw = String(formData.get("status") || "");
-  if (!isFollowupStageId(stage)) {
-    const data = await pack(access.tenantId, conversationId || null);
-    return { error: "Etapa no válida.", ok: null, ...data };
-  }
+  if (!isFollowupStageId(stage)) return { error: "Etapa no válida.", ok: null, ...(await pack(access.tenantId, conversationId || null)) };
   try {
     const pipeline = await updateInboxPipeline(access.tenantId, conversationId, stage, statusRaw);
     const data = await pack(access.tenantId, conversationId);
-    return {
-      error: null,
-      ok: pipeline.syncWarning || "Pipeline actualizado. En CRM solo se mueven seguimientos que estaban en la misma etapa del chat.",
-      ...data,
-    };
+    return { error: null, ok: pipeline.syncWarning || "Pipeline actualizado. En CRM solo se mueven seguimientos que estaban en la misma etapa del chat.", ...data };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
     return { error: error instanceof Error ? error.message : "No se pudo actualizar.", ok: null, ...data };

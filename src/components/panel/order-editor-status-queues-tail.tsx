@@ -1,15 +1,7 @@
-import {
-  dispatchQueueNote,
-  prepareQueueNote,
-  readyToDispatch,
-  readyToPrepare,
-} from "@/lib/store-order";
+import { dispatchQueueNote, prepareQueueNote, readyToDispatch, readyToPrepare } from "@/lib/store-order";
 import type { OrderEditorStatusQueuesProps } from "@/components/panel/order-editor-status-queues-props";
 
-export function OrderEditorStatusQueuesTail({
-  order,
-  actionError,
-}: Pick<OrderEditorStatusQueuesProps, "order" | "actionError">) {
+export function OrderEditorStatusQueuesTail({ order, actionError }: Pick<OrderEditorStatusQueuesProps, "order" | "actionError">) {
   return (
     <>
       {readyToPrepare(order) ? (

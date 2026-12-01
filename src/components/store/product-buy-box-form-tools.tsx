@@ -1,8 +1,6 @@
 import type { PublicProduct } from "@/server/catalog-store";
 
-export function ProductBuyBoxFormTools({ product, canBuy, needsSizeChoice, onGoCheckout, onAddToCart }: {
-  product: PublicProduct; canBuy: boolean; needsSizeChoice: boolean; onGoCheckout: () => void; onAddToCart: () => void;
-}) {
+export function ProductBuyBoxFormTools({ product, canBuy, needsSizeChoice, onGoCheckout, onAddToCart }: { product: PublicProduct; canBuy: boolean; needsSizeChoice: boolean; onGoCheckout: () => void; onAddToCart: () => void; }) {
   return (
   <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
     <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>

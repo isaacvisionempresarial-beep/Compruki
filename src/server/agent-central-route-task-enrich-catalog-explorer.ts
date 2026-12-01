@@ -3,13 +3,7 @@ import type { RoutedAgent } from "@/server/agent-central-types";
 import { piece } from "@/server/agent-central-route-task-piece";
 import type { SuggestedLink } from "@/server/agent-central-route-task-enrich-types";
 
-export async function enrichCatalogExplorer(
-  intent: string,
-  sku: string,
-  uniqueAgents: RoutedAgent[],
-  summary: string[],
-  suggestedLinks: SuggestedLink[],
-): Promise<number> {
+export async function enrichCatalogExplorer(intent: string, sku: string, uniqueAgents: RoutedAgent[], summary: string[], suggestedLinks: SuggestedLink[]): Promise<number> {
   if (!uniqueAgents.includes("AG-02")) return 0;
   const query = sku || intent;
   const explorer = await searchLocalCatalog(query, "");

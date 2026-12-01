@@ -6,9 +6,7 @@ import { breakdown, rate } from "@/server/agent-tools-margin-helpers";
 export async function calculateMargin(sku?: string) {
   const products = await listProducts();
   const rows = products.map(breakdown);
-  if (!sku) return rows;
-  const needle = sku.trim().toUpperCase();
-  return rows.filter((row) => row.sku === needle);
+  return sku ? rows.filter((row) => row.sku === sku.trim().toUpperCase()) : rows;
 }
 
 /** AG-04 · compare_price_scenarios — ±10 % sobre el precio actual. */
@@ -23,9 +21,6 @@ export async function comparePriceScenarios(sku?: string): Promise<ProductScenar
       const margin = price - product.cost - product.shipping - product.commissions;
       return { label, price, margin, marginRate: rate(margin, price) };
     };
-    return {
-      sku: product.sku, title: product.title, base,
-      scenarios: [at(down, "Precio −10 %"), at(product.price, "Precio actual"), at(up, "Precio +10 %")],
-    };
+    return { sku: product.sku, title: product.title, base, scenarios: [at(down, "Precio −10 %"), at(product.price, "Precio actual"), at(up, "Precio +10 %")] };
   });
 }

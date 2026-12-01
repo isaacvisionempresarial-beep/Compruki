@@ -1,11 +1,6 @@
 import type { ProductDangerZoneCopyProps } from "@/components/panel/product-danger-zone-copy-props";
 
-export function ProductDangerZoneCopyStatus({
-  product,
-  canDelete,
-  canManageCommerce,
-  confirmDelete,
-}: Omit<ProductDangerZoneCopyProps, "relatedOrderCount">) {
+export function ProductDangerZoneCopyStatus({ product, canDelete, canManageCommerce, confirmDelete }: Omit<ProductDangerZoneCopyProps, "relatedOrderCount">) {
   return (
     <>
       {canDelete && canManageCommerce && confirmDelete ? (

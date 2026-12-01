@@ -2,7 +2,8 @@ import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 import { getInboxMessageById } from "@/server/whatsapp-inbox";
 import { loadCachedInboxMedia, saveCachedInboxMedia } from "@/server/whatsapp-inbox-media";
 import { requireMetaWaEnv } from "@/server/whatsapp/env";
-import { downloadWhatsAppMedia, MetaApiError } from "@/server/whatsapp/meta-client";
+import { downloadWhatsAppMedia } from "@/server/whatsapp/meta-client";
+import { mediaErrorResponse } from "@/app/panel/inbox/media/[messageId]/route-error";
 import { mediaResponse } from "@/app/panel/inbox/media/[messageId]/route-response";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ messageId: string }> }) {
@@ -21,10 +22,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ mes
     await saveCachedInboxMedia(access.tenantId, message.id, file.bytes, file.mimeType);
     return mediaResponse(file.bytes, file.mimeType, false);
   } catch (error) {
-    const status = error instanceof MetaApiError ? error.status : 502;
-    const text = error instanceof Error ? error.message : "No se pudo descargar el archivo de Meta.";
-    return new Response(`${text} Si pasaron más de ~7 días y no hay copia local, Meta ya no lo entrega.`, {
-      status: status === 422 ? 404 : status,
-    });
+    return mediaErrorResponse(error);
   }
 }

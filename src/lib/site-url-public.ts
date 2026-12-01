@@ -1,20 +1,14 @@
 import { isPrivateHost } from "@/lib/site-url-private";
 import { siteOrigin } from "@/lib/site-url-origin";
+import { configuredPublicOrigin } from "@/lib/site-url-configured";
 
 /**
  * Origen público para redirects (OAuth, mails).
  * Prefiere env; si falta o es localhost, usa x-forwarded-*; nunca redirige a host interno.
  */
 export function publicSiteOrigin(request: { headers: Headers; url: string }) {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim() || process.env.SITE_URL?.trim();
-  if (configured) {
-    try {
-      const url = new URL(configured.includes("://") ? configured : `https://${configured}`);
-      if (!isPrivateHost(url.hostname)) return url.origin;
-    } catch {
-      /* caer a headers */
-    }
-  }
+  const configured = configuredPublicOrigin();
+  if (configured) return configured;
 
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
     .split(",")[0]

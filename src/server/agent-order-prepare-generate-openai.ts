@@ -9,10 +9,7 @@ export async function generateOrderPrepareViaOpenAI(order: StoreOrder, template:
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const completion = await chatJsonCompletion({ system: ORDER_PREPARE_SYSTEM, user: JSON.stringify(orderPrepareUserPayload(order, template)), maxTokens: 550 });
     const parsed = completion.ok ? parseOpenAIOrderPrepare(completion.text) : null;
-    if (!completion.ok || !parsed) {
-      rememberOrderPrepare(template);
-      return template;
-    }
+    if (!completion.ok || !parsed) { rememberOrderPrepare(template); return template; }
     const pack: OrderPreparePack = {
       orderNumber: order.number,
       ready: (parsed.blockers.length === 0 ? template.blockers : parsed.blockers).length === 0,
@@ -21,8 +18,5 @@ export async function generateOrderPrepareViaOpenAI(order: StoreOrder, template:
     };
     rememberOrderPrepare(pack);
     return pack;
-  } catch {
-    rememberOrderPrepare(template);
-    return template;
-  }
+  } catch { rememberOrderPrepare(template); return template; }
 }

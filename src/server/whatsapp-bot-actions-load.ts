@@ -8,17 +8,10 @@ import { seedWhatsAppBotPanelTables } from "@/server/whatsapp-bot-actions-load-s
 
 export async function loadWhatsAppBotPanelData() {
   const access = await requireWaManage();
-  if (!access) {
-    return {
-      canManage: false,
-      faqReady: false,
-      quickReady: false,
-      settings: null as Awaited<ReturnType<typeof readWhatsAppBotSettings>> | null,
-      faq: [] as Awaited<ReturnType<typeof listTenantFaq>>,
-      quickReplies: [] as Awaited<ReturnType<typeof listTenantQuickRepliesAll>>,
-      seedNote: null as string | null,
-    };
-  }
+  if (!access) return {
+    canManage: false, faqReady: false, quickReady: false, settings: null as Awaited<ReturnType<typeof readWhatsAppBotSettings>> | null,
+    faq: [] as Awaited<ReturnType<typeof listTenantFaq>>, quickReplies: [] as Awaited<ReturnType<typeof listTenantQuickRepliesAll>>, seedNote: null as string | null,
+  };
   const [faqReady, quickReady] = await Promise.all([probeTenantFaqTable(), probeTenantQuickRepliesTable()]);
   const seedNote = await seedWhatsAppBotPanelTables({ tenantId: access.tenantId, faqReady, quickReady });
   const [settings, faq, quickReplies] = await Promise.all([

@@ -1,6 +1,8 @@
 import type { OrderStatus } from "@/lib/demo-data";
 import type { DriftLine } from "@/lib/order-drift-types";
 
+export { storedAmounts } from "@/lib/order-drift-cost-result-amounts";
+
 export const DRIFT_CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
 
 export type ResultOrder = { number: string; status: OrderStatus; lines: DriftLine[] };
@@ -22,13 +24,4 @@ export function orderPhrase(numbers: string[]) {
   if (numbers.length === 1) return numbers[0];
   if (numbers.length === 2) return `${numbers[0]} y ${numbers[1]}`;
   return `${numbers.slice(0, -1).join(", ")} y ${numbers[numbers.length - 1]}`;
-}
-
-export function storedAmounts(lines: DriftLine[], pick: (line: DriftLine) => number | undefined, current: number) {
-  const values = new Set<number>();
-  for (const line of lines) {
-    const value = pick(line);
-    if (typeof value === "number" && value !== current) values.add(value);
-  }
-  return [...values];
 }

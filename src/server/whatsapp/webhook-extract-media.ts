@@ -1,11 +1,7 @@
 import type { InboundMessage } from "@/server/whatsapp/webhook-types";
 
 type InboundMedia = { body: string; messageType: string; mediaId: string };
-const media = (body: string, messageType: string, id?: string): InboundMedia => ({
-  body,
-  messageType,
-  mediaId: id?.trim() || "",
-});
+const media = (body: string, messageType: string, id?: string): InboundMedia => ({ body, messageType, mediaId: id?.trim() || "" });
 
 export function extractInboundMedia(message: InboundMessage): InboundMedia | null {
   if (message.type === "image") {

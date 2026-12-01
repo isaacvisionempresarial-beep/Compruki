@@ -20,9 +20,6 @@ export function ProductPhotoLightbox({ product, slides, photo, onPhotoChange, li
   }, [lightboxOpen, dialogRef]);
 
   return (
-    <ProductPhotoLightboxBody
-      product={product} slides={slides} photo={photo} onPhotoChange={onPhotoChange}
-      onLightboxOpenChange={onLightboxOpenChange} dialogRef={dialogRef}
-    />
+    <ProductPhotoLightboxBody product={product} slides={slides} photo={photo} onPhotoChange={onPhotoChange} onLightboxOpenChange={onLightboxOpenChange} dialogRef={dialogRef} />
   );
 }

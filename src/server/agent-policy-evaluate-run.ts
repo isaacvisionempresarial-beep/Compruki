@@ -6,8 +6,7 @@ import { agentPolicyFromConfig, agentPolicyVerifyError } from "@/server/agent-po
 const missingSchema = (message: string) => message.includes("schema cache") || message.includes("does not exist");
 
 export async function runEvaluateAgentPolicy(agentId: string): Promise<AgentPolicy> {
-  const tenantId = await getPilotTenantId();
-  const supabase = createAdminSupabase();
+  const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
 
   const [{ data: config, error: configError }, { data: runs, error: runsError }] = await Promise.all([
     supabase.from("agent_configs").select("enabled, monthly_budget_cop")
@@ -16,10 +15,7 @@ export async function runEvaluateAgentPolicy(agentId: string): Promise<AgentPoli
       .eq("tenant_id", tenantId).eq("agent_id", agentId).gte("created_at", monthStartIso()),
   ]);
 
-  if (configError) {
-    if (missingSchema(configError.message)) return { ok: true, enabled: true, monthlyBudgetCop: 0, monthSpendCop: 0 };
-    return agentPolicyVerifyError(agentId, "config");
-  }
+  if (configError) return missingSchema(configError.message) ? { ok: true, enabled: true, monthlyBudgetCop: 0, monthSpendCop: 0 } : agentPolicyVerifyError(agentId, "config");
 
   if (runsError && !missingSchema(runsError.message)) return agentPolicyVerifyError(agentId, "spend");
 
@@ -27,10 +23,5 @@ export async function runEvaluateAgentPolicy(agentId: string): Promise<AgentPoli
 
   if (!config) return { ok: true, enabled: true, monthlyBudgetCop: 0, monthSpendCop };
 
-  return agentPolicyFromConfig({
-    agentId,
-    enabled: config.enabled === true,
-    monthlyBudgetCop: Math.max(0, Number(config.monthly_budget_cop) || 0),
-    monthSpendCop,
-  });
+  return agentPolicyFromConfig({ agentId, enabled: config.enabled === true, monthlyBudgetCop: Math.max(0, Number(config.monthly_budget_cop) || 0), monthSpendCop });
 }

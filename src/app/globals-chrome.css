@@ -1,4 +1,5 @@
 @import "./globals-chrome-panel.css";
+@import "./globals-chrome-skeleton.css";
 
 .store-card {
   animation: store-card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -7,20 +8,6 @@
 .store-nav-active {
   color: var(--brand-accent-strong);
   box-shadow: inset 0 2px 0 0 var(--brand-accent);
-}
-
-@keyframes route-skeleton-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
-}
-
-.route-skeleton {
-  animation: route-skeleton-pulse 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

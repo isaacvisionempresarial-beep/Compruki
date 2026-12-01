@@ -12,18 +12,7 @@ export function useProductScreenState() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   return {
-    quantity,
-    setQuantity,
-    variant,
-    setVariant,
-    variantError,
-    setVariantError,
-    added,
-    setAdded,
-    lightboxOpen,
-    setLightboxOpen,
-    photo,
-    setPhoto,
-    dialogRef,
+    quantity, setQuantity, variant, setVariant, variantError, setVariantError,
+    added, setAdded, lightboxOpen, setLightboxOpen, photo, setPhoto, dialogRef,
   };
 }

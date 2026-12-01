@@ -12,15 +12,10 @@ export async function saveProviderRef(id: string, raw: string | null, actorName:
   const checked = validateProviderRef(raw);
   if (checked.error || !checked.value) return { error: checked.error ?? "Escribe el número que te dio Dropi.", order: null };
   if (normalizeProviderRef(current.providerRef ?? "") === checked.value) return { error: null, order: current };
+  const summary = keptTotalNote(`Anotó el número de Dropi cargado a mano: ${checked.value}. Desde aquí no se envió el pedido y la cola no lo reintentará.`);
   const order: StoreOrder = {
-    ...current,
-    providerRef: checked.value,
-    history: [
-      {
-        id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote(`Anotó el número de Dropi cargado a mano: ${checked.value}. Desde aquí no se envió el pedido y la cola no lo reintentará.`),
-      },
-      ...current.history,
-    ],
+    ...current, providerRef: checked.value,
+    history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary }, ...current.history],
   };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };

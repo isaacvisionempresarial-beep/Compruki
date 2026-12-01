@@ -14,10 +14,8 @@ export function useProductEditorFormFields(product: CatalogProduct | null) {
   const [published, setPublished] = useState(product?.published ?? false);
   const [unavailable, setUnavailable] = useState(product ? !product.available : false);
   const [amounts, setAmounts] = useState({
-    price: product?.price.toString() ?? "",
-    cost: product?.cost.toString() ?? "",
-    shipping: product?.shipping.toString() ?? "",
-    commissions: product?.commissions.toString() ?? "",
+    price: product?.price.toString() ?? "", cost: product?.cost.toString() ?? "",
+    shipping: product?.shipping.toString() ?? "", commissions: product?.commissions.toString() ?? "",
   });
   return {
     title, setTitle, description, setDescription, highlights, setHighlights, answers, setAnswers,

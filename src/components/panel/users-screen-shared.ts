@@ -3,11 +3,7 @@ import type { TeamMember, TeamRole } from "@/server/team";
 
 export const USERS_EMPTY_STATE: TeamActionState = { error: null, ok: null, members: [], roles: [] };
 
-export function mergeTeamFromActions(
-  states: TeamActionState[],
-  initialMembers: TeamMember[],
-  initialRoles: TeamRole[],
-): { members: TeamMember[]; roles: TeamRole[] } {
+export function mergeTeamFromActions( states: TeamActionState[], initialMembers: TeamMember[], initialRoles: TeamRole[] ): { members: TeamMember[]; roles: TeamRole[] } {
   const pick = <T extends TeamMember[] | TeamRole[]>(field: "members" | "roles", initial: T): T => {
     for (let i = states.length - 1; i >= 0; i--) {
       const list = states[i][field];

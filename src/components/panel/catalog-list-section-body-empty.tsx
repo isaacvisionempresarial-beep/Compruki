@@ -4,13 +4,7 @@ import Link from "next/link";
 import type { CatalogProduct } from "@/lib/catalog";
 import { catalogEmptyMessage, type CatalogFilterId } from "@/components/panel/catalog-screen-shared";
 
-export function CatalogListSectionBodyEmpty({ products, searched, filter, query, canManageCommerce }: {
-  products: CatalogProduct[];
-  searched: CatalogProduct[];
-  filter: CatalogFilterId;
-  query: string;
-  canManageCommerce: boolean;
-}) {
+export function CatalogListSectionBodyEmpty({ products, searched, filter, query, canManageCommerce }: { products: CatalogProduct[]; searched: CatalogProduct[]; filter: CatalogFilterId; query: string; canManageCommerce: boolean; }) {
   return (
     <div className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
       <p className="text-sm text-muted">

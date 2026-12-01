@@ -1,16 +1,9 @@
 import type { AnalystReading } from "@/server/agent-tools";
 
-export function ProfitabilityAnalystPanelReading({ reading, agentError }: {
-  reading?: AnalystReading | null;
-  agentError?: string | null;
-}) {
+export function ProfitabilityAnalystPanelReading({ reading, agentError }: { reading?: AnalystReading | null; agentError?: string | null }) {
   return (
     <>
-      {agentError ? (
-        <p role="alert" className="mt-2 text-[12px] font-medium text-danger">
-          {agentError}
-        </p>
-      ) : null}
+      {agentError ? <p role="alert" className="mt-2 text-[12px] font-medium text-danger">{agentError}</p> : null}
 
       {reading ? (
         <div className="mt-2 rounded-[8px] border border-line bg-canvas px-2.5 py-2">

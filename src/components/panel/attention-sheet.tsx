@@ -8,7 +8,6 @@ import { useAttentionSheetDerived } from "@/components/panel/attention-sheet-der
 
 export function AttentionSheet(props: AttentionSheetProps) {
   const { queues, fullText, copiedId, failedId, copy, totalRows } = useAttentionSheetDerived(props);
-
   return (
     <section className="mt-3" aria-labelledby="hoja-atender-titulo">
       <AttentionSheetHeader />
@@ -19,8 +18,7 @@ export function AttentionSheet(props: AttentionSheetProps) {
         </div>
       ) : (
         <div className="mt-2 space-y-3">
-          <AttentionSheetQueues queues={queues} canManageOrderMoney={props.canManageOrderMoney} priceGuides={props.priceGuides ?? []} costGuides={props.costGuides ?? []} copiedId={copiedId} failedId={failedId} onCopy={copy} />
-          <AttentionSheetFullCopy fullText={fullText} />
+          <AttentionSheetQueues queues={queues} canManageOrderMoney={props.canManageOrderMoney} priceGuides={props.priceGuides ?? []} costGuides={props.costGuides ?? []} copiedId={copiedId} failedId={failedId} onCopy={copy} /><AttentionSheetFullCopy fullText={fullText} />
         </div>
       )}
     </section>

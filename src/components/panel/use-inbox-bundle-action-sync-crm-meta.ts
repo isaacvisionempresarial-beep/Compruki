@@ -22,8 +22,5 @@ export function useInboxBundleActionSyncCrmMeta({ setBundle, crmQueueAdvanceRef,
     }
   }, [crmMetaState, setBundle, crmQueueAdvanceRef, crmTriageAdvanceIntentRef]);
 
-  useEffect(() => {
-    if (!crmNoteState.activeId && !crmNoteState.ok && !crmNoteState.error) return;
-    setBundle((prev) => bundleFromAction(prev, crmNoteState, "keep"));
-  }, [crmNoteState, setBundle]);
+  useEffect(() => { if (!crmNoteState.activeId && !crmNoteState.ok && !crmNoteState.error) return; setBundle((prev) => bundleFromAction(prev, crmNoteState, "keep")); }, [crmNoteState, setBundle]);
 }

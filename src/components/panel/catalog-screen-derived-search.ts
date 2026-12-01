@@ -6,21 +6,16 @@ export type { CatalogSizeHolds, CatalogProductMatchesQueryArgs } from "@/compone
 
 export function catalogProductMatchesQuery({ product, query, holds, rowDrift, openQuestionCounts }: CatalogProductMatchesQueryArgs) {
   if (!query) return true;
+  const has = (value: string) => value.toLocaleLowerCase("es").includes(query);
+  const hold = holds.get(product.sku);
+  const drift = rowDrift.get(product.sku);
   const openPhrase = catalogOpenQuestionSearchPhrase(openQuestionCounts[product.sku] ?? 0);
   return (
-    product.title.toLocaleLowerCase("es").includes(query) ||
-    product.sku.toLocaleLowerCase("es").includes(query) ||
-    product.category.toLocaleLowerCase("es").includes(query) ||
-    product.highlights.toLocaleLowerCase("es").includes(query) ||
-    product.answers.toLocaleLowerCase("es").includes(query) ||
-    product.variants.some((name) => name.toLocaleLowerCase("es").includes(query)) ||
-    (holds.get(product.sku) ? pendingSizeHoldPhrase(holds.get(product.sku)!.orders, holds.get(product.sku)!.kind, "ficha") : "").toLocaleLowerCase("es").includes(query) ||
-    openPhrase.toLocaleLowerCase("es").includes(query) ||
-    (rowDrift.get(product.sku)?.note ?? "").toLocaleLowerCase("es").includes(query) ||
-    (rowDrift.get(product.sku)?.plan ?? "").toLocaleLowerCase("es").includes(query) ||
-    (rowDrift.get(product.sku)?.preview ?? "").toLocaleLowerCase("es").includes(query) ||
-    (rowDrift.get(product.sku)?.outside ?? "").toLocaleLowerCase("es").includes(query) ||
-    (rowDrift.get(product.sku)?.numbers ?? []).some((number) => number.toLocaleLowerCase("es").includes(query))
+    has(product.title) || has(product.sku) || has(product.category) || has(product.highlights) || has(product.answers) ||
+    product.variants.some((name) => has(name)) ||
+    has(hold ? pendingSizeHoldPhrase(hold.orders, hold.kind, "ficha") : "") || has(openPhrase) ||
+    has(drift?.note ?? "") || has(drift?.plan ?? "") || has(drift?.preview ?? "") || has(drift?.outside ?? "") ||
+    (drift?.numbers ?? []).some((number) => has(number))
   );
 }
 

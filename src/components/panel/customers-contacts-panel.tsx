@@ -2,9 +2,7 @@ import { CustomersContactsPanelCard } from "@/components/panel/customers-contact
 import type { CustomersContactsPanelProps } from "@/components/panel/customers-contacts-panel-props";
 export { CustomersAccountsPanel } from "@/components/panel/customers-accounts-panel";
 
-export function CustomersContactsPanel({
-  contacts, allContactsEmpty, assignees, tableReady, crmProReady, boardFilter, canOpenInbox,
-}: CustomersContactsPanelProps) {
+export function CustomersContactsPanel({ contacts, allContactsEmpty, assignees, tableReady, crmProReady, boardFilter, canOpenInbox }: CustomersContactsPanelProps) {
   return (
     <section className="mt-4" aria-labelledby="contactos">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Agenda</p>
@@ -18,10 +16,7 @@ export function CustomersContactsPanel({
       ) : (
         <ul className="mt-2 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3">
           {contacts.map((contact) => (
-            <CustomersContactsPanelCard
-              key={contact.phone} contact={contact} boardFilter={boardFilter} assignees={assignees}
-              tableReady={tableReady} crmProReady={crmProReady} canOpenInbox={canOpenInbox}
-            />
+            <CustomersContactsPanelCard key={contact.phone} contact={contact} boardFilter={boardFilter} assignees={assignees} tableReady={tableReady} crmProReady={crmProReady} canOpenInbox={canOpenInbox} />
           ))}
         </ul>
       )}

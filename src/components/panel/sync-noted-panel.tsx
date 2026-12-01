@@ -1,6 +1,6 @@
 import { canNoteDropiNumber, normalizeProviderRef, type StoreOrder } from "@/lib/store-order";
 import { matchesSync } from "@/components/panel/sync-screen-shared";
-import { SyncHead, SyncRow } from "@/components/panel/sync-table";
+import { SyncNotedPanelList } from "@/components/panel/sync-noted-panel-list";
 
 export function SyncNotedPanel({ orders, query }: { orders: StoreOrder[]; query: string }) {
   const noted = orders.filter((order) => canNoteDropiNumber(order) && Boolean(normalizeProviderRef(order.providerRef ?? "")));
@@ -16,16 +16,7 @@ export function SyncNotedPanel({ orders, query }: { orders: StoreOrder[]; query:
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
           <p className="mt-0.5 text-sm text-muted">{query && noted.length > 0 ? "Ningún pedido de esta lista coincide con la búsqueda." : "Todavía no hay un número anotado."}</p>
         </div>
-      ) : (
-        <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
-          <SyncHead />
-          <ul className="divide-y divide-line">
-            {visible.map((order) => (
-              <SyncRow key={order.id} order={order} number={order.providerRef ?? ""} cta="Ver" />
-            ))}
-          </ul>
-        </div>
-      )}
+      ) : <SyncNotedPanelList orders={visible} />}
     </section>
   );
 }

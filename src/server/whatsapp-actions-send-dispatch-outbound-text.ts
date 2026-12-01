@@ -1,12 +1,7 @@
-import {
-  readWhatsAppConnection,
-} from "@/server/whatsapp/connection";
+import { readWhatsAppConnection } from "@/server/whatsapp/connection";
 import { requireMetaWaEnv } from "@/server/whatsapp/env";
 import { sendWhatsAppText } from "@/server/whatsapp/meta-client";
-import {
-  emptyWhatsAppActionState,
-  type WhatsAppActionState,
-} from "@/server/whatsapp-actions-types";
+import { emptyWhatsAppActionState, type WhatsAppActionState } from "@/server/whatsapp-actions-types";
 
 export { sendTestOutboundTemplate } from "@/server/whatsapp-actions-send-dispatch-outbound-template";
 

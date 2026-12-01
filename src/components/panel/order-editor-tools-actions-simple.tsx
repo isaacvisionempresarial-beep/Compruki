@@ -15,11 +15,7 @@ export function OrderEditorToolsActionsSimple({ order, actions, canManageOrderMo
         <form key={item.id} action={action} className="contents">
           <input type="hidden" name="orderId" value={order.id} />
           <input type="hidden" name="intent" value={item.id} />
-          <button
-            type="submit" title="No cambia el total guardado ni cobra en esta pantalla."
-            disabled={pending || (moneyStatusAction(item.id) && !canManageOrderMoney)}
-            className={`inline-flex h-9 items-center justify-center rounded-[10px] px-3 text-sm font-semibold ${pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"} ${buttonTone[item.tone]}`}
-          >
+          <button type="submit" title="No cambia el total guardado ni cobra en esta pantalla." disabled={pending || (moneyStatusAction(item.id) && !canManageOrderMoney)} className={`inline-flex h-9 items-center justify-center rounded-[10px] px-3 text-sm font-semibold ${pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"} ${buttonTone[item.tone]}`}>
             {item.label}
           </button>
         </form>

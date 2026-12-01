@@ -6,9 +6,7 @@ import { saveIncidenceReason, saveReturnReason } from "@/server/order-store";
 import { refreshOrderScreens } from "@/server/store-actions-shared";
 import type { UpdateOrderState } from "@/server/store-actions-types";
 
-async function saveReasonFromForm(
-  save: typeof saveIncidenceReason | typeof saveReturnReason, formData: FormData,
-): Promise<UpdateOrderState> {
+async function saveReasonFromForm(save: typeof saveIncidenceReason | typeof saveReturnReason, formData: FormData): Promise<UpdateOrderState> {
   const orderId = String(formData.get("orderId") ?? "");
   const access = await assertPanelAccess();
   if (!access) return { error: "Tu sesión no permite anotar en este pedido.", orderId };
@@ -21,10 +19,6 @@ async function saveReasonFromForm(
   return { error: null, orderId };
 }
 
-export async function saveIncidenceReasonAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
-  return saveReasonFromForm(saveIncidenceReason, formData);
-}
+export async function saveIncidenceReasonAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> { return saveReasonFromForm(saveIncidenceReason, formData); }
 
-export async function saveReturnReasonAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
-  return saveReasonFromForm(saveReturnReason, formData);
-}
+export async function saveReturnReasonAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> { return saveReasonFromForm(saveReturnReason, formData); }

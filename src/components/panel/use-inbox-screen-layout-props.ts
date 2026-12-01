@@ -22,10 +22,7 @@ export type BuildInboxScreenLayoutPropsInput = {
 export function buildInboxScreenLayoutProps(input: BuildInboxScreenLayoutPropsInput): InboxScreenLayoutProps {
   const { session, navigation, activeThread } = input;
   const chrome = buildInboxScreenToolbarNotices({ roleLabel: input.roleLabel, session, navigation, activeThread });
-  const panes = buildInboxScreenAsideThread({
-    actorUserId: input.actorUserId, assignees: input.assignees, businessPhoneLabel: input.businessPhoneLabel,
-    templates: input.templates, quickReplies: input.quickReplies, session, navigation, activeThread,
-  });
+  const panes = buildInboxScreenAsideThread({ actorUserId: input.actorUserId, assignees: input.assignees, businessPhoneLabel: input.businessPhoneLabel, templates: input.templates, quickReplies: input.quickReplies, session, navigation, activeThread });
 
   return { ...chrome, ...panes };
 }

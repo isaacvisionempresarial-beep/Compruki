@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { HighlightPiece } from "@/components/store/product-screen-shared-types";
+import { HighlightBenefitList, type HighlightBenefit } from "@/components/store/product-screen-shared-benefits";
 
 export function renderHighlightPieces(pieces: HighlightPiece[]) {
   const nodes: ReactNode[] = [];
@@ -13,18 +14,9 @@ export function renderHighlightPieces(pieces: HighlightPiece[]) {
       index += 1; continue;
     }
     const start = index;
-    const rows: Extract<HighlightPiece, { kind: "benefit" }>[] = [];
-    while (index < pieces.length && pieces[index].kind === "benefit") rows.push(pieces[index++] as Extract<HighlightPiece, { kind: "benefit" }>);
-    nodes.push(
-      <ul key={start} className="divide-y divide-line overflow-hidden rounded-[14px] border border-line bg-card">
-        {rows.map((row) => (
-          <li key={`${start}-${row.title}`} className="px-3 py-2">
-            <p className="text-sm font-bold text-ink">{row.title}</p>
-            <p className="mt-0.5 text-sm leading-5 text-muted">{row.detail}</p>
-          </li>
-        ))}
-      </ul>,
-    );
+    const rows: HighlightBenefit[] = [];
+    while (index < pieces.length && pieces[index].kind === "benefit") rows.push(pieces[index++] as HighlightBenefit);
+    nodes.push(<HighlightBenefitList key={start} start={start} rows={rows} />);
   }
   return nodes;
 }

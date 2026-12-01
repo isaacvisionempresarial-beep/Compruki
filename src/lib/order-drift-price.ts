@@ -20,11 +20,7 @@ export function orderPriceStayNote(order: { status: OrderStatus; lines: DriftLin
   const note = priceDriftNote(priceDrift(order, guides));
   if (!note) return "";
   const scope = skuCostScope(order.status);
-  if (scope === "fuera") {
-    return `${note} No hay botón para reescribir ese precio. Este pedido sigue fuera: el margen estimado y la utilidad no lo usan.`;
-  }
-  if (scope === "cuentan") {
-    return `${note} No hay botón para reescribir ese precio. Este pedido ya cuenta: el margen estimado y la utilidad siguen con el precio guardado.`;
-  }
+  if (scope === "fuera") return `${note} No hay botón para reescribir ese precio. Este pedido sigue fuera: el margen estimado y la utilidad no lo usan.`;
+  if (scope === "cuentan") return `${note} No hay botón para reescribir ese precio. Este pedido ya cuenta: el margen estimado y la utilidad siguen con el precio guardado.`;
   return `${note} No hay botón para reescribir ese precio.`;
 }

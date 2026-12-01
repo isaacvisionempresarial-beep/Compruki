@@ -2,15 +2,8 @@ import type { CatalogProduct } from "@/lib/catalog";
 import type { CatalogFilterId } from "@/components/panel/catalog-screen-shared";
 
 export type CatalogListRowDrift = {
-  note: string;
-  plan: string;
-  preview: string;
-  outside: string;
-  numbers: string[];
-  pending: string[];
-  cancel: string[];
-  incidence: string[];
-  returned: string[];
+  note: string; plan: string; preview: string; outside: string;
+  numbers: string[]; pending: string[]; cancel: string[]; incidence: string[]; returned: string[];
 };
 
 export type CatalogListSectionBodyProps = {

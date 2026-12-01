@@ -6,20 +6,12 @@ const blockedButtonClass =
 
 function BlockedToolButton({ label }: { label: string }) {
   return (
-    <button type="button" disabled title="Sigue bloqueado. No cobra ni cambia el total guardado." className={blockedButtonClass}>
-      {label}
-    </button>
+    <button type="button" disabled title="Sigue bloqueado. No cobra ni cambia el total guardado." className={blockedButtonClass}>{label}</button>
   );
 }
 
-export function OrderEditorToolsBlockedTools({
-  order,
-  confirmBlocked,
-  resolveBlocked,
-}: {
-  order: StoreOrder;
-  confirmBlocked: string | null;
-  resolveBlocked: string | null;
+export function OrderEditorToolsBlockedTools({ order, confirmBlocked, resolveBlocked }: {
+  order: StoreOrder; confirmBlocked: string | null; resolveBlocked: string | null;
 }) {
   return (
     <FormTools className="mt-2">

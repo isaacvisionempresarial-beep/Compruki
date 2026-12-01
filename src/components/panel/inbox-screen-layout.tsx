@@ -2,10 +2,7 @@
 
 import type { ComponentProps } from "react";
 import { InboxConversationAside } from "@/components/panel/inbox-aside";
-import {
-  InboxScreenNotices,
-  InboxScreenToolbar,
-} from "@/components/panel/inbox-screen-chrome";
+import { InboxScreenNotices, InboxScreenToolbar } from "@/components/panel/inbox-screen-chrome";
 import { InboxThreadPanel } from "@/components/panel/inbox-thread";
 import type { InboxThreadPanelProps } from "@/components/panel/inbox-thread-props";
 

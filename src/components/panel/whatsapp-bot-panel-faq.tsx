@@ -12,16 +12,8 @@ export function WhatsAppBotPanelFaq({
     <div className="mt-4 border-t border-line pt-3">
       <WhatsAppBotPanelFaqCreate faqReady={faqReady} faqAction={faqAction} savingFaq={savingFaq} seedAction={seedAction} seeding={seeding} faqCount={faq.length} />
       <WhatsAppBotPanelFaqList
-        faq={faq}
-        faqReady={faqReady}
-        faqAction={faqAction}
-        savingFaq={savingFaq}
-        deleteAction={deleteAction}
-        deleting={deleting}
-        toggleAction={toggleAction}
-        toggling={toggling}
-        editingId={editingId}
-        setEditingId={setEditingId}
+        faq={faq} faqReady={faqReady} faqAction={faqAction} savingFaq={savingFaq} deleteAction={deleteAction}
+        deleting={deleting} toggleAction={toggleAction} toggling={toggling} editingId={editingId} setEditingId={setEditingId}
       />
     </div>
   );

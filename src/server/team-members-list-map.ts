@@ -4,9 +4,7 @@ import { buildTeamMember } from "@/server/team-members-list-member";
 import { listTeamRoles } from "@/server/team-roles";
 import type { TeamMember } from "@/server/team-types";
 
-export async function mapMembers(
-  tenantId: string, rows: Array<Record<string, unknown>>, legacy: boolean,
-): Promise<TeamMember[]> {
+export async function mapMembers(tenantId: string, rows: Array<Record<string, unknown>>, legacy: boolean): Promise<TeamMember[]> {
   const admin = createAdminSupabase();
   const roles = await listTeamRoles(tenantId);
   const roleById = new Map(roles.map((role) => [role.id, role]));

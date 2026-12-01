@@ -2,9 +2,7 @@
 
 import { type StoreOrder } from "@/lib/store-order";
 
-export function ReasonActionFields({ order, itemId, reason, setReason }: {
-  order: StoreOrder; itemId: string; reason: string; setReason: (value: string) => void;
-}) {
+export function ReasonActionFields({ order, itemId, reason, setReason }: { order: StoreOrder; itemId: string; reason: string; setReason: (value: string) => void; }) {
   return (
     <>
       <input type="hidden" name="orderId" value={order.id} />

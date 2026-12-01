@@ -9,7 +9,6 @@ export function OrderEditorStatusMoney({ order, priceGuides, costGuides }: Order
   const costNote = costDriftNote(costDrift(order, costGuides));
   const copyNote = orderCostCopyNote(order, costGuides);
   const priceStay = orderPriceStayNote(order, priceGuides);
-
   return (
     <>
       <p className="mt-2 text-sm font-extrabold tabular-nums">Total guardado {formatCop(order.total)}</p>
@@ -17,14 +16,8 @@ export function OrderEditorStatusMoney({ order, priceGuides, costGuides }: Order
       {priceStay ? <p className="mt-2 text-sm leading-5 text-warning">{priceStay}</p> : null}
       {costNote ? <p className="mt-2 text-sm leading-5 text-warning">{costNote}</p> : null}
       {copyNote ? <p className="mt-1 text-sm leading-5">{copyNote}</p> : null}
-      {priceDrift(order, priceGuides).length > 0 || costNote ? (
-        accountHoldNote(order.status) ? (<p className="mt-2 text-sm leading-5 text-warning">{accountHoldNote(order.status)}</p>) : null
-      ) : null}
-      {order.campaignEntry ? (
-        <p className="mt-1 text-xs text-accent-strong">
-          Entró por campaña. No es gasto publicitario. El total guardado es el precio publicado de ese momento.
-        </p>
-      ) : null}
+      {priceDrift(order, priceGuides).length > 0 || costNote ? (accountHoldNote(order.status) ? <p className="mt-2 text-sm leading-5 text-warning">{accountHoldNote(order.status)}</p> : null) : null}
+      {order.campaignEntry ? <p className="mt-1 text-xs text-accent-strong">Entró por campaña. No es gasto publicitario. El total guardado es el precio publicado de ese momento.</p> : null}
     </>
   );
 }

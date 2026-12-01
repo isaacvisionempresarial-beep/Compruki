@@ -19,11 +19,7 @@ export function InboxCrmStripActiveToolbarNote({
         maxLength={400} placeholder="Nota…" aria-label="Nota del seguimiento"
         title="Nota del seguimiento. Enter o salir para guardar."
         disabled={savingCrmNote} className={cx(ctrl, "w-full max-w-[12rem]")}
-        onKeyDown={(event) => {
-          if (event.key !== "Enter") return;
-          event.preventDefault();
-          event.currentTarget.form?.requestSubmit();
-        }}
+        onKeyDown={(event) => { if (event.key !== "Enter") return; event.preventDefault(); event.currentTarget.form?.requestSubmit(); }}
       />
     </form>
   );

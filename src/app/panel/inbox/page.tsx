@@ -4,10 +4,7 @@ import { InboxScreen } from "@/components/panel/inbox-screen";
 import { loadInboxPageData, type InboxPageSearchParams } from "@/app/panel/inbox/inbox-page-load";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 
-export const metadata: Metadata = {
-  title: "Inbox WhatsApp",
-  description: "Bandeja de conversaciones Meta Cloud API con pipeline CRM.",
-};
+export const metadata: Metadata = { title: "Inbox WhatsApp", description: "Bandeja de conversaciones Meta Cloud API con pipeline CRM." };
 
 export const dynamic = "force-dynamic";
 
@@ -23,12 +20,8 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
       initialMessages={data.messages} initialActiveOrders={data.activeOrders} initialActiveOrderExtra={data.activeOrderExtra}
       initialActiveFollowup={data.activeFollowup} initialActiveFollowups={data.activeFollowups}
       initialCrmById={data.crmById} assignees={data.assignees} templates={data.templates} actorUserId={data.actorUserId}
-      roleLabel={data.roleLabel || access.roleLabel}
-      bootError={data.bootError}
-      businessPhoneLabel={data.businessPhoneLabel}
-      initialFilter={initialFilter}
-      filterBadges={data.filterBadges}
-      quickReplies={data.quickReplies}
+      roleLabel={data.roleLabel || access.roleLabel} bootError={data.bootError} businessPhoneLabel={data.businessPhoneLabel}
+      initialFilter={initialFilter} filterBadges={data.filterBadges} quickReplies={data.quickReplies}
     />
   );
 }

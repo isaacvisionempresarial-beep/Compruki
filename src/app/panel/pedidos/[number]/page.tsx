@@ -15,13 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ number: s
   return { title: order ? `Pedido ${order.number}` : "No encontrado" };
 }
 
-export default async function OrderPage({ params, searchParams }: {
-  params: Promise<{ number: string }>;
-  searchParams: Promise<OrderPageQuery>;
-}) {
-  const { number } = await params;
+export default async function OrderPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Promise<OrderPageQuery> }) {
+  const decoded = decodeURIComponent((await params).number);
   const query = await searchParams;
-  const decoded = decodeURIComponent(number);
   const data = await loadOrderPageData();
   const order = data.orders.find((item) => item.number === decoded);
   if (!order) notFound();

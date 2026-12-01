@@ -16,10 +16,7 @@ export function DeliveryFormFooter({ orderId, previewText, deliveryStateOrderId,
       ) : null}
       {deliveryStateOrderId === orderId && deliveryError ? <p role="alert" className="text-sm font-semibold text-danger">{deliveryError}</p> : null}
       <FormTools>
-        <button
-          type="submit" disabled={deliveryPending || !canSave}
-          className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold ${deliveryPending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"}`}
-        >
+        <button type="submit" disabled={deliveryPending || !canSave} className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold ${deliveryPending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"}`}>
           {deliveryPending ? "Guardando…" : "Guardar entrega"}
         </button>
       </FormTools>

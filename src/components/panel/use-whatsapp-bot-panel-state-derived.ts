@@ -1,14 +1,6 @@
 import type { BotPanelState } from "@/server/whatsapp-bot-actions";
 
-export function whatsAppBotPanelFlashError(
-  settingsState: BotPanelState,
-  faqState: BotPanelState,
-  deleteState: BotPanelState,
-  toggleState: BotPanelState,
-  seedState: BotPanelState,
-  maintState: BotPanelState,
-  seedNote: string | null,
-) {
+export function whatsAppBotPanelFlashError( settingsState: BotPanelState, faqState: BotPanelState, deleteState: BotPanelState, toggleState: BotPanelState, seedState: BotPanelState, maintState: BotPanelState, seedNote: string | null ) {
   const flash =
     settingsState.ok ||
     faqState.ok ||

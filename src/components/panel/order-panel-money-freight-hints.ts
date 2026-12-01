@@ -17,9 +17,7 @@ export function collectionFreightHint(canManageOrderMoney: boolean, withoutCost:
 }
 
 export function returnFreightHint(canManageOrderMoney: boolean, canSaveReturn: boolean, returnReady: boolean) {
-  if (!canManageOrderMoney) {
-    return "Lo anota el propietario. Vacío no resta. El total guardado no cambia.";
-  }
+  if (!canManageOrderMoney) { return "Lo anota el propietario. Vacío no resta. El total guardado no cambia."; }
   if (canSaveReturn) return "Es un gasto. Resta de la utilidad realizada. El total guardado no cambia.";
   if (returnReady) {
     return "Es el mismo valor ya anotado: el botón queda bloqueado hasta que lo cambies. El total guardado no cambia.";

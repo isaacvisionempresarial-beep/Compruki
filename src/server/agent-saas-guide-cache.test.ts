@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  clearSaasGuideCache,
-  getSaasGuidePreview,
-  rememberSaasGuide,
-  type SaasGuide,
-} from "@/server/agent-saas-guide";
+import { clearSaasGuideCache, getSaasGuidePreview, rememberSaasGuide, type SaasGuide } from "@/server/agent-saas-guide";
 import { saasGuideTestProgress as progress } from "@/server/agent-saas-guide-test-progress";
 
 describe("cache saas", () => {

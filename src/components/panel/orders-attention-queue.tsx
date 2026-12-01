@@ -5,12 +5,7 @@ import { type CostGuide, type PriceGuide } from "@/lib/store-order";
 
 type AttentionQueue = ReturnType<typeof workQueues>[number];
 
-export function OrdersAttentionQueueSection({ queue, costGuides, canManageOrderMoney, priceGuides }: {
-  queue: AttentionQueue;
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-  priceGuides: PriceGuide[];
-}) {
+export function OrdersAttentionQueueSection({ queue, costGuides, canManageOrderMoney, priceGuides }: { queue: AttentionQueue; costGuides: CostGuide[]; canManageOrderMoney: boolean; priceGuides: PriceGuide[] }) {
   return (
     <section className="mt-3 first:mt-0" aria-labelledby={queue.id}>
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Paso</p>

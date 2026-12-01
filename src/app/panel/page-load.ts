@@ -15,15 +15,10 @@ export async function loadPanelPageData(access: { actorName: string; tenantId: s
   const pendingSummary = buildPanelPendingSummary(pendingApprovals);
 
   return {
-    storeOrders,
-    sizeGuides,
-    priceGuides,
-    costGuides,
+    storeOrders, sizeGuides, priceGuides, costGuides,
     today: bogotaNow().slice(0, 10),
     greetingName: access.actorName.split(/\s+/)[0] || access.actorName,
-    agentPendingCount: pendingSummary.total,
-    agentPendingSummary: pendingSummary,
-    agentHome,
-    ops,
+    agentPendingCount: pendingSummary.total, agentPendingSummary: pendingSummary,
+    agentHome, ops,
   };
 }

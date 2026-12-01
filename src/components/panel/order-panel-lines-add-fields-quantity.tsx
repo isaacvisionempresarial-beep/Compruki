@@ -4,12 +4,7 @@ import { formatCop } from "@/lib/format";
 import { freightInput } from "@/components/panel/order-panel-shared";
 
 export function AddProductQuantityField({ orderId, quantity, setQuantity, quantityReady, alreadyOnOrder, preview }: {
-  orderId: string;
-  quantity: string;
-  setQuantity: (value: string) => void;
-  quantityReady: boolean;
-  alreadyOnOrder: boolean;
-  preview: number | null;
+  orderId: string; quantity: string; setQuantity: (value: string) => void; quantityReady: boolean; alreadyOnOrder: boolean; preview: number | null;
 }) {
   return (
     <label className="text-sm font-semibold" htmlFor={`agregar-cantidad-${orderId}`}>

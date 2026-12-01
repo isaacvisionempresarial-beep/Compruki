@@ -4,13 +4,7 @@ export function computeCrmBoardCounts(
   openTasks: FollowupTask[],
   actorUserId: string,
   today: string,
-  boardBadges: {
-    all: number;
-    mine: number;
-    overdue: number;
-    today: number;
-    high: number;
-  } | null,
+  boardBadges: { all: number; mine: number; overdue: number; today: number; high: number; } | null,
 ) {
   const local = {
     all: openTasks.length,

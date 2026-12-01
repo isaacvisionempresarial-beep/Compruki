@@ -12,17 +12,11 @@ export function buildSupportDraftTemplate(order: StoreOrder): SupportResolutionD
   const bullets = [
     `${order.number} está en «${status}». Revisar motivo: ${reason.slice(0, 120)}`,
     `Total guardado ${formatCop(order.total)}. Resolver o devolver no cobra en el sitio.`,
-    order.providerRef?.trim()
-      ? "Hay número de sincronización anotado: contrastar con el proveedor a mano."
-      : "Sin número de sincronización: anótalo si aplica antes de cerrar el caso.",
+    order.providerRef?.trim() ? "Hay número de sincronización anotado: contrastar con el proveedor a mano." : "Sin número de sincronización: anótalo si aplica antes de cerrar el caso.",
   ];
-  if (order.status === "incidencia" && !order.customerReason?.trim()) {
-    bullets.push("Falta el motivo de la incidencia antes de resolverla.");
-  }
-  const first = order.customerName.trim().split(/\s+/)[0] ?? "";
-  const hello = first.length >= 2 ? `Hola ${first}.` : "Hola.";
-  const customerNote =
-    order.status === "incidencia"
+  if (order.status === "incidencia" && !order.customerReason?.trim()) bullets.push("Falta el motivo de la incidencia antes de resolverla.");
+  const first = order.customerName.trim().split(/\s+/)[0] ?? "", hello = first.length >= 2 ? `Hola ${first}.` : "Hola.";
+  const customerNote = order.status === "incidencia"
       ? `${hello} Estamos revisando tu pedido ${order.number}. Te avisamos cuando quede resuelto. Nadie cobra en la tienda web.`
       : order.status === "devuelto"
         ? `${hello} Tu pedido ${order.number} quedó marcado como devolución. Si necesitas algo más, escríbenos.`

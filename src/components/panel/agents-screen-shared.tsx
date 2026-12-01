@@ -6,11 +6,7 @@ export function agentIsOn(view: AgentCenterView, agentId: string) {
   return role.config.enabled === true;
 }
 
-export function StatusChip({
-  label,
-  ok,
-  positive = false,
-}: { label: string; ok: boolean; positive?: boolean }) {
+export function StatusChip({ label, ok, positive = false }: { label: string; ok: boolean; positive?: boolean }) {
   const tone = ok || positive ? "border-line text-ink" : "border-line text-muted";
   return (
     <span className={`inline-flex h-9 items-center rounded-[10px] border bg-card px-3 text-xs font-semibold ${tone}`}>

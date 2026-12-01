@@ -2,13 +2,7 @@ import { OrderListPhrase } from "@/components/panel/dashboard-shared";
 import { formatCop } from "@/lib/format";
 import type { DashboardStoreSummary } from "@/components/panel/dashboard-store-panel-shared";
 
-export function DashboardStorePanelAccountMargin({
-  storeSummary,
-  canManageOrderMoney,
-}: {
-  storeSummary: DashboardStoreSummary;
-  canManageOrderMoney: boolean;
-}) {
+export function DashboardStorePanelAccountMargin({ storeSummary, canManageOrderMoney }: { storeSummary: DashboardStoreSummary; canManageOrderMoney: boolean }) {
   return (
     <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2">
       <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Margen estimado</dt>

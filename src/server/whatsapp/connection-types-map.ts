@@ -7,18 +7,13 @@ export function mapConnectionRow(row: ConnectionRow | null): WhatsAppConnectionS
     return {
       id: null, status: env.ready ? "configurada" : "sin_configurar",
       phoneNumberId: readMetaWaEnv().phoneNumberId || "", businessAccountId: readMetaWaEnv().businessAccountId || "",
-      displayPhoneNumber: "", verifiedName: "", qualityRating: "",
-      lastCheckedAt: null, lastInboundAt: null, lastError: "",
-      detail: env.ready
-        ? "Credenciales en Railway. Aún no se verificó el número con Meta."
-        : "Faltan variables META_WA_* en Railway.",
+      displayPhoneNumber: "", verifiedName: "", qualityRating: "", lastCheckedAt: null, lastInboundAt: null, lastError: "",
+      detail: env.ready ? "Credenciales en Railway. Aún no se verificó el número con Meta." : "Faltan variables META_WA_* en Railway.",
       env,
     };
   }
 
-  let status = row.status as WhatsAppConnectionStatus;
-  if (!env.ready) status = "sin_configurar";
-  else if (status === "sin_configurar") status = "configurada";
+  const status: WhatsAppConnectionStatus = !env.ready ? "sin_configurar" : row.status === "sin_configurar" ? "configurada" : (row.status as WhatsAppConnectionStatus);
 
   return {
     id: row.id, status,

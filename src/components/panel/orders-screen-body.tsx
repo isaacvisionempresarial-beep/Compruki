@@ -9,14 +9,8 @@ export function OrdersScreenBody({ orders, sizeGuides, priceGuides, costGuides, 
   return (
     <>
       <OrdersSummarySection
-        spanOrders={screen.spanOrders}
-        orders={orders}
-        span={screen.span}
-        basis={screen.basis}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        periodShift={screen.periodShift}
+        spanOrders={screen.spanOrders} orders={orders} span={screen.span} basis={screen.basis}
+        sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} periodShift={screen.periodShift}
       />
       <OrdersAttentionSection orders={orders} {...guides} />
       {orders.length === 0 ? (

@@ -1,19 +1,9 @@
-import {
-  attentionQueueIsOwnerMoney,
-  awaitsDropiNumber,
-  needsClosedDropiNumber,
-  needsIncidenceDropiNumber,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { attentionQueueIsOwnerMoney, awaitsDropiNumber, needsClosedDropiNumber, needsIncidenceDropiNumber, type StoreOrder } from "@/lib/store-order";
 
 type AttentionQueue = { id: string; rows: unknown[] };
 
-export function dashboardAttentionOrderWork(
-  attention: AttentionQueue[],
-  canManageOrderMoney: boolean,
-) {
-  let yours = 0;
-  let ownerMoney = 0;
+export function dashboardAttentionOrderWork(attention: AttentionQueue[], canManageOrderMoney: boolean) {
+  let yours = 0; let ownerMoney = 0;
   for (const queue of attention) {
     const money = attentionQueueIsOwnerMoney(queue.id);
     if (!canManageOrderMoney && money) ownerMoney += queue.rows.length;

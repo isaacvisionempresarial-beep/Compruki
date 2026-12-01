@@ -2,13 +2,7 @@
 
 import { freightInput } from "@/components/panel/order-panel-shared";
 
-export function DeliveryContactNamePhoneFields({ orderId, name, phone, setName, setPhone }: {
-  orderId: string;
-  name: string;
-  phone: string;
-  setName: (value: string) => void;
-  setPhone: (value: string) => void;
-}) {
+export function DeliveryContactNamePhoneFields({ orderId, name, phone, setName, setPhone }: { orderId: string; name: string; phone: string; setName: (value: string) => void; setPhone: (value: string) => void }) {
   return (
     <>
       <label className="text-sm font-semibold" htmlFor={`entrega-nombre-${orderId}`}>

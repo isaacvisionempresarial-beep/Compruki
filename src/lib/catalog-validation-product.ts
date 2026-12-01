@@ -1,5 +1,6 @@
 import type { CatalogProduct, ProductDraft } from "@/lib/catalog-types";
 import { validateVariants } from "@/lib/catalog-validation-variants";
+import { validateProductMoney } from "@/lib/catalog-validation-product-money";
 
 export function validateProduct(draft: ProductDraft, products: CatalogProduct[]) {
   const title = draft.title.trim();
@@ -22,9 +23,5 @@ export function validateProduct(draft: ProductDraft, products: CatalogProduct[])
 
   const variantError = validateVariants(draft);
   if (variantError) return variantError;
-  if (!Number.isInteger(draft.price) || draft.price <= 0) return "Escribe un precio de venta mayor que cero, en pesos y sin centavos.";
-  if (!Number.isInteger(draft.cost) || draft.cost < 0) return "Escribe el costo del producto en pesos.";
-  if (!Number.isInteger(draft.shipping) || draft.shipping < 0) return "Escribe el envío estimado en pesos.";
-  if (!Number.isInteger(draft.commissions) || draft.commissions < 0) return "Escribe las comisiones estimadas en pesos.";
-  return null;
+  return validateProductMoney(draft);
 }

@@ -2,11 +2,7 @@
 
 import type { CatalogProduct } from "@/lib/catalog";
 
-export function ProductDangerZoneDeactivate({
-  product,
-  deactivateAction,
-  deactivatePending,
-}: {
+export function ProductDangerZoneDeactivate({ product, deactivateAction, deactivatePending }: {
   product: CatalogProduct;
   deactivateAction: (payload: FormData) => void;
   deactivatePending: boolean;

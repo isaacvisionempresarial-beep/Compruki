@@ -1,22 +1,9 @@
-import {
-  resultDriftNote,
-  resultsByProduct,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { resultDriftNote, resultsByProduct, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 import { outsideCopyNote, periodCostPreview } from "@/components/panel/profitability-screen-shared";
 
 type ResultRow = ReturnType<typeof resultsByProduct>[number];
 
-export function filterProfitabilityVisible(
-  results: ResultRow[],
-  query: string,
-  spanOrders: StoreOrder[],
-  orders: StoreOrder[],
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
-) {
+export function filterProfitabilityVisible(results: ResultRow[], query: string, spanOrders: StoreOrder[], orders: StoreOrder[], priceGuides: PriceGuide[], costGuides: CostGuide[]) {
   return results.filter(
     (row) =>
       !query ||

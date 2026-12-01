@@ -10,9 +10,7 @@ export function WhatsAppTemplatesListRow({ item }: { item: WhatsAppTemplateRow }
   const isSaludo = /^saludo/i.test(item.name);
   const statusClassName = templateStatusClassName(status);
   return (
-    <li
-      className={cx("rounded-[6px] border px-2 py-1.5 text-[11px]", isSaludo || (isEs && status === "APPROVED") ? "border-accent/40 bg-accent-tint/20" : "border-line")}
-    >
+    <li className={cx("rounded-[6px] border px-2 py-1.5 text-[11px]", isSaludo || (isEs && status === "APPROVED") ? "border-accent/40 bg-accent-tint/20" : "border-line")} >
       <p className="font-semibold">
         {item.name} · {item.language}
         {isEs ? <span className="ml-1 rounded-[4px] bg-subtle px-1 text-[9px] font-bold text-muted">ES</span> : null}

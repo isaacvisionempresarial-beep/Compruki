@@ -5,11 +5,7 @@ export function OrderEditorDeliverySummary({ order }: { order: StoreOrder }) {
   return (
     <>
       <p className="mt-2 text-sm text-muted">
-        {order.phone}
-        {order.document ? ` · Cédula ${order.document}` : ""}
-        {" · "}
-        {order.address}
-        {order.reference ? ` · ${order.reference}` : ""}
+        {order.phone}{order.document ? ` · Cédula ${order.document}` : ""}{" · "}{order.address}{order.reference ? ` · ${order.reference}` : ""}
       </p>
       {order.phone ? (
         <p className="mt-2">

@@ -10,10 +10,7 @@ import { inboxBtn as btn } from "@/lib/inbox-shared";
 
 export type { InboxAsideToolbarProps } from "@/components/panel/inbox-aside-toolbar-types";
 
-export function InboxAsideToolbar({
-  openAction, opening, query, setQuery, panelQuery, filter, navigateInboxFilter,
-  filterCounts, stageFilter, setStageFilter, unreadTotal, readAction, markingRead,
-}: InboxAsideToolbarProps) {
+export function InboxAsideToolbar({ openAction, opening, query, setQuery, panelQuery, filter, navigateInboxFilter, filterCounts, stageFilter, setStageFilter, unreadTotal, readAction, markingRead }: InboxAsideToolbarProps) {
   return (
     <div className="shrink-0 space-y-1 border-b border-line p-1.5">
       <InboxAsideToolbarOpen openAction={openAction} opening={opening} />
@@ -21,9 +18,7 @@ export function InboxAsideToolbar({
       <InboxAsideFilterTabs filter={filter} navigateInboxFilter={navigateInboxFilter} filterCounts={filterCounts} />
       <InboxAsideToolbarStage stageFilter={stageFilter} setStageFilter={setStageFilter} />
       {unreadTotal > 0 ? (
-        <form action={readAction}>
-          <button type="submit" disabled={markingRead} className={cx(btn, "w-full")}>{markingRead ? "…" : `Leídos (${unreadTotal})`}</button>
-        </form>
+        <form action={readAction}><button type="submit" disabled={markingRead} className={cx(btn, "w-full")}>{markingRead ? "…" : `Leídos (${unreadTotal})`}</button></form>
       ) : null}
     </div>
   );

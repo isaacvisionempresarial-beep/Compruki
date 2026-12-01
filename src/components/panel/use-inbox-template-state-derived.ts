@@ -14,9 +14,7 @@ export function useInboxTemplateStateDerived({ templates, templateKey, templateV
 
   const templatePositions = useMemo(() => {
     const body = selectedTemplate?.body || "";
-    return [
-      ...new Set([...body.matchAll(/{{(\d+)}}/g)].map((match) => Number(match[1]))),
-    ].sort((a, b) => a - b);
+    return [...new Set([...body.matchAll(/{{(\d+)}}/g)].map((match) => Number(match[1])))].sort((a, b) => a - b);
   }, [selectedTemplate]);
 
   const templateValuesJoined = useMemo(() => {

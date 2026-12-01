@@ -15,14 +15,7 @@ export function CatalogProductRow({ product, hasOrders, hold, drift, openQuestio
       <div className="flex items-start gap-3">
         <CatalogProductRowFigure product={product} />
         <div className="min-w-0 flex-1">
-          <CatalogProductRowIdentity
-            product={product}
-            meta={meta}
-            hold={hold}
-            openQuestionCount={openQuestionCount}
-            hasOrders={hasOrders}
-            canManageCommerce={canManageCommerce}
-          />
+          <CatalogProductRowIdentity product={product} meta={meta} hold={hold} openQuestionCount={openQuestionCount} hasOrders={hasOrders} canManageCommerce={canManageCommerce} />
           <CatalogProductRowEconomics product={product} />
           {drift ? <CatalogProductRowDrift drift={drift} /> : null}
         </div>

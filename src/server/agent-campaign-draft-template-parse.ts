@@ -10,12 +10,8 @@ export function parseOpenAICampaignDraft(raw: string, facts: ProductFacts): Omit
   try {
     const data = JSON.parse(raw) as Record<string, unknown>;
     const field = (key: string, max: number) => scrub(String(data[key] ?? "")).slice(0, max);
-    const hypothesis = field("hypothesis", 320);
-    const headline = field("headline", 80);
-    const primaryText = field("primaryText", 500);
-    const audienceHint = field("audienceHint", 220);
-    const budgetNote = field("budgetNote", 280);
-    const cta = field("cta", 40);
+    const [hypothesis, headline, primaryText] = [field("hypothesis", 320), field("headline", 80), field("primaryText", 500)];
+    const [audienceHint, budgetNote, cta] = [field("audienceHint", 220), field("budgetNote", 280), field("cta", 40)];
     if (hypothesis.length < 20 || headline.length < 4 || primaryText.length < 20) return null;
     return {
       hypothesis, headline, primaryText,
@@ -25,7 +21,5 @@ export function parseOpenAICampaignDraft(raw: string, facts: ProductFacts): Omit
         : "Tope sugerido de prueba: confirma tú el máximo antes de gastar. Generar no compra anuncios.",
       cta: cta || "Ver producto",
     };
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }

@@ -24,12 +24,7 @@ export function ProductEditor({
     <div ref={panelRef} className="scroll-mt-16">
       <ProductEditorHeader product={product} published={form.published} unavailable={form.unavailable} margin={form.margin} />
 
-      <form action={formAction} className="mt-3 space-y-2.5">
-        <ProductEditorFormBody
-          product={product} form={form} media={media} canManageCommerce={canManageCommerce}
-          storedLines={storedLines} costPreview={costPreview} error={error} pending={pending}
-        />
-      </form>
+      <form action={formAction} className="mt-3 space-y-2.5"><ProductEditorFormBody product={product} form={form} media={media} canManageCommerce={canManageCommerce} storedLines={storedLines} costPreview={costPreview} error={error} pending={pending} /></form>
     </div>
   );
 }

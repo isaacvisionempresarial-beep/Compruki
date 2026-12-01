@@ -23,10 +23,6 @@ export function usePanelShellMobileMenu(
     }
 
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      document.removeEventListener("keydown", onKey);
-      (previouslyFocused ?? menuButton.current)?.focus();
-    };
+    return () => { document.body.style.overflow = previous; document.removeEventListener("keydown", onKey); (previouslyFocused ?? menuButton.current)?.focus(); };
   }, [open, menuRef, menuButtonRef, setOpen]);
 }

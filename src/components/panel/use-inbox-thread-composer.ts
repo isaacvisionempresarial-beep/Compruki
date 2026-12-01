@@ -4,14 +4,7 @@ import type { UseInboxThreadComposerInput } from "@/components/panel/use-inbox-t
 import { useInboxThreadComposerRuntime } from "@/components/panel/use-inbox-thread-composer-runtime";
 import { useInboxThreadComposerState } from "@/components/panel/use-inbox-thread-composer-state";
 
-export function useInboxThreadComposer({
-  activeId,
-  messages,
-  nowTick,
-  sendState,
-  draftState,
-  typingAction,
-}: UseInboxThreadComposerInput) {
+export function useInboxThreadComposer({ activeId, messages, nowTick, sendState, draftState, typingAction }: UseInboxThreadComposerInput) {
   const { setComposerKey, ...state } = useInboxThreadComposerState(messages, nowTick);
   const maybeSignalTyping = useInboxThreadComposerRuntime({
     activeId,

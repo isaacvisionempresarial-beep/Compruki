@@ -8,16 +8,12 @@ export { getAuthUser, userHasPanelMembership } from "@/server/customer-auth-sess
 
 export async function getCustomerSession(): Promise<CustomerSession | null> {
   const user = await getAuthUser();
-  if (!user) return null;
-  if (await userHasPanelMembership(user.id)) return null;
+  if (!user || (await userHasPanelMembership(user.id))) return null;
   const profile = await ensureCustomerProfile(user);
-  if (!profile) return null;
-  return { user, profile };
+  return profile ? { user, profile } : null;
 }
 
-export async function assertCustomerSession(): Promise<CustomerSession | null> {
-  return getCustomerSession();
-}
+export async function assertCustomerSession(): Promise<CustomerSession | null> { return getCustomerSession(); }
 
 export async function requireCustomerSession(nextPath = "/tienda/pagar"): Promise<CustomerSession> {
   const session = await getCustomerSession();

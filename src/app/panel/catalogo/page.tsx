@@ -4,6 +4,7 @@ import { listProducts } from "@/server/catalog-store";
 import { listOrders } from "@/server/order-store";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 import { listOpenProductQuestionCountBySku } from "@/server/product-questions";
+import { parseCatalogFilter } from "@/app/panel/catalogo/page-filter";
 
 export const metadata: Metadata = {
   title: "Catálogo",
@@ -13,11 +14,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ filtro?: string }> }) {
-  const params = await searchParams;
-  const filtro = params.filtro?.trim() ?? "todos";
-  const initialFilter = ["diferencia", "preguntas", "tienda", "agotados", "ocultos"].includes(filtro)
-    ? (filtro as "diferencia" | "preguntas" | "tienda" | "agotados" | "ocultos")
-    : "todos";
+  const initialFilter = parseCatalogFilter((await searchParams).filtro);
   const [products, orders, access, openQuestionCounts] = await Promise.all([
     listProducts(), listOrders(), requirePanelAccess(), listOpenProductQuestionCountBySku(),
   ]);

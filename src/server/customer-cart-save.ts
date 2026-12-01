@@ -9,11 +9,7 @@ export async function saveCustomerCart(userId: string, lines: CustomerCartLine[]
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { error: delError } = await supabase
-      .from("customer_cart_items")
-      .delete()
-      .eq("user_id", userId)
-      .eq("tenant_id", tenantId);
+    const { error: delError } = await supabase.from("customer_cart_items").delete().eq("user_id", userId).eq("tenant_id", tenantId);
     if (delError) {
       if (missingCartTable(delError.message)) return { error: null as string | null, skipped: true };
       return { error: delError.message, skipped: false };
@@ -22,8 +18,7 @@ export async function saveCustomerCart(userId: string, lines: CustomerCartLine[]
     if (lines.length === 0) return { error: null, skipped: false };
 
     const { error } = await supabase.from("customer_cart_items").insert(buildCartRows(userId, tenantId, lines));
-    if (error) return { error: error.message, skipped: false };
-    return { error: null, skipped: false };
+    return { error: error ? error.message : null, skipped: false };
   } catch (err) {
     return { error: err instanceof Error ? err.message : "No se pudo guardar el carrito.", skipped: false };
   }

@@ -7,10 +7,7 @@ export function buildPrecioDriftCase() {
   const countedPrice = order({ status: "confirmado", number: "P-2112", providerRef: "DP-2112", customerNotifiedAt: "2026-11-20T16:00:00.000Z", id: "abababab-abab-4bab-8bab-abababababab" });
   const moved = priceDrift(current, [{ sku: "SKU-1", price: 90_000 }]);
   return {
-    current,
-    pending,
-    countedPrice,
-    moved,
+    current, pending, countedPrice, moved,
     movedNote: priceDriftNote(moved),
     sameSheet: attentionSheetText([pending], [], true, [{ sku: "SKU-1", price: 80_000 }]),
     movedSheet: attentionSheetText([pending], [], true, [{ sku: "SKU-1", price: 90_000 }]),

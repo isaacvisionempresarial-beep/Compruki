@@ -10,15 +10,11 @@ export function WhatsAppRecentMessagesPanelRow({ msg }: { msg: RecentWaMessage }
           {msg.contactName ? ` · ${msg.contactName}` : ""}
         </p>
         <div className="flex shrink-0 items-center gap-1.5">
-          <p className="text-[10px] text-muted tabular-nums">
-            {new Date(msg.createdAt).toLocaleString("es-CO")}
-          </p>
+          <p className="text-[10px] text-muted tabular-nums">{new Date(msg.createdAt).toLocaleString("es-CO")}</p>
           {msg.phone ? (<Link href={`/panel/inbox?phone=${encodeURIComponent(msg.phone)}&name=${encodeURIComponent(msg.contactName || "")}`} className="text-[10px] font-semibold text-accent-strong hover:underline" > Abrir </Link>) : null}
         </div>
       </div>
-      <p className="mt-0.5 truncate text-muted" title={msg.body}>
-        {msg.body}
-      </p>
+      <p className="mt-0.5 truncate text-muted" title={msg.body}>{msg.body}</p>
       <p className="mt-0.5 text-[10px] text-muted">
         {msg.messageType} · {msg.deliveryStatus}
         {msg.createdBy ? ` · ${msg.createdBy}` : ""}

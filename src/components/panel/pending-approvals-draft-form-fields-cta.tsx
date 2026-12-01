@@ -1,11 +1,6 @@
 "use client";
 
-export function PendingApprovalsDraftFormFieldsCta({
-  cta,
-  setCta,
-  canApproveCatalog,
-  inputClass,
-}: {
+export function PendingApprovalsDraftFormFieldsCta({ cta, setCta, canApproveCatalog, inputClass }: {
   cta: string;
   setCta: (value: string) => void;
   canApproveCatalog: boolean;

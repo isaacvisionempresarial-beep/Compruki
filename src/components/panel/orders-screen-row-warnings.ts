@@ -1,8 +1,4 @@
-import {
-  confirmQueueNote, costQueueWarning, dispatchQueueNote, missingDepartmentNote, missingSizeNote,
-  needsCatalogCost, needsCustomerNotice, needsIncidenceReason, needsReturnFreight, needsReturnReason,
-  prepareQueueNote, readyToDispatch, readyToPrepare, type SizeGuide, type StoreOrder,
-} from "@/lib/store-order";
+import { confirmQueueNote, costQueueWarning, dispatchQueueNote, missingDepartmentNote, missingSizeNote, needsCatalogCost, needsCustomerNotice, needsIncidenceReason, needsReturnFreight, needsReturnReason, prepareQueueNote, readyToDispatch, readyToPrepare, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export function rowWarnings(order: StoreOrder, guides: SizeGuide[], canManageOrderMoney = true) {
   const notes: string[] = [];

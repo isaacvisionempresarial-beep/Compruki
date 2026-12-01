@@ -4,10 +4,7 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { CartLine } from "@/components/store/cart-state";
 import { sizeChoiceLabel, type SizeKind } from "@/lib/catalog";
 
-type Props = {
-  line: CartLine; product: PublicProduct;
-  onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void;
-};
+type Props = { line: CartLine; product: PublicProduct; onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void };
 
 export function CartItemRowVariant({ line, product, onSetVariant }: Props) {
   if (!product.available || product.variants.length === 0 || !product.sizeKind) return null;
@@ -21,9 +18,7 @@ export function CartItemRowVariant({ line, product, onSetVariant }: Props) {
         onChange={(event) => onSetVariant(line.sku, line.variant, event.target.value, product.sizeKind ?? undefined)}
         className="mt-1 h-8 w-full max-w-[13rem] rounded-[8px] border border-line bg-canvas px-2 text-sm font-semibold"
       >
-        {product.variants.includes(line.variant) ? null : (
-          <option value="">{product.sizeKind === "tamano" ? "Elige el tamaño" : "Elige la talla"}</option>
-        )}
+        {product.variants.includes(line.variant) ? null : <option value="">{product.sizeKind === "tamano" ? "Elige el tamaño" : "Elige la talla"}</option>}
         {product.variants.map((name) => (
           <option key={name} value={name}>{sizeChoiceLabel(product.sizeKind ?? undefined, name)}</option>
         ))}

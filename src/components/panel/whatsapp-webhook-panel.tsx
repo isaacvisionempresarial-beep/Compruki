@@ -7,10 +7,7 @@ export function WhatsAppWebhookPanel({ webhookUrl }: { webhookUrl: string }) {
   const [webhookCopied, setWebhookCopied] = useState(false);
 
   async function copyWebhookUrl() {
-    try {
-      await navigator.clipboard.writeText(webhookUrl);
-      setWebhookCopied(true); window.setTimeout(() => setWebhookCopied(false), 1600);
-    } catch { setWebhookCopied(false); }
+    try { await navigator.clipboard.writeText(webhookUrl); setWebhookCopied(true); window.setTimeout(() => setWebhookCopied(false), 1600); } catch { setWebhookCopied(false); }
   }
 
   return (
@@ -20,8 +17,7 @@ export function WhatsAppWebhookPanel({ webhookUrl }: { webhookUrl: string }) {
           <p className={labelCap}>Webhook</p>
           <h2 id="wa-webhook" className="mt-0.5 text-sm font-semibold">URL Meta Developer</h2>
           <p className="mt-0.5 text-[11px] leading-4 text-muted">
-            Verify = <code className="text-ink">META_WA_VERIFY_TOKEN</code> · fields{" "}
-            <code className="text-ink">messages</code>
+            Verify = <code className="text-ink">META_WA_VERIFY_TOKEN</code> · fields{" "}<code className="text-ink">messages</code>
           </p>
         </div>
         <button type="button" className={btn} onClick={() => void copyWebhookUrl()}>{webhookCopied ? "Copiado" : "Copiar URL"}</button>

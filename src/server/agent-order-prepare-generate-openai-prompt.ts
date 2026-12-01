@@ -15,15 +15,8 @@ export const ORDER_PREPARE_SYSTEM = [
 
 export function orderPrepareUserPayload(order: StoreOrder, template: OrderPreparePack) {
   return {
-    number: order.number,
-    status: order.status,
-    statusLabel: STATUS_LABEL[order.status],
-    totalLabel: formatCop(order.total),
-    hasProviderRef: Boolean(order.providerRef?.trim()),
-    city: order.city,
-    department: order.department ?? null,
-    lineCount: order.lines.length,
-    localBlockers: template.blockers,
-    readyToPrepare: readyToPrepare(order),
+    number: order.number, status: order.status, statusLabel: STATUS_LABEL[order.status], totalLabel: formatCop(order.total),
+    hasProviderRef: Boolean(order.providerRef?.trim()), city: order.city, department: order.department ?? null,
+    lineCount: order.lines.length, localBlockers: template.blockers, readyToPrepare: readyToPrepare(order),
   };
 }

@@ -11,15 +11,8 @@ export type CloseOrder = {
   total: number;
   history?: Array<{ at: string; summary: string }>;
   lines: Array<{
-    sku: string;
-    title: string;
-    unitPrice: number;
-    quantity: number;
-    variant?: string;
-    sizeKind?: SizeKind;
-    unitCost?: number;
-    unitShipping?: number;
-    unitCommissions?: number;
+    sku: string; title: string; unitPrice: number; quantity: number; variant?: string; sizeKind?: SizeKind;
+    unitCost?: number; unitShipping?: number; unitCommissions?: number;
   }>;
   actualShipping?: number;
   collectionCost?: number;

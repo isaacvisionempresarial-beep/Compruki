@@ -1,16 +1,8 @@
 export type SaasGuideSource = "plantilla" | "openai";
 
 export type OnboardingProgress = {
-  tenantLabel: string;
-  publishedProducts: number;
-  availableProducts: number;
-  openOrders: number;
-  pendingApprovals: number;
-  openaiConnected: boolean;
-  openaiKeyPresent: boolean;
-  dropiConnected: false;
-  planLabel: string;
-  planLimits: string[];
+  tenantLabel: string; publishedProducts: number; availableProducts: number; openOrders: number; pendingApprovals: number;
+  openaiConnected: boolean; openaiKeyPresent: boolean; dropiConnected: false; planLabel: string; planLimits: string[];
 };
 
 export type SaasGuide = {

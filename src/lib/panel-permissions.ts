@@ -11,17 +11,13 @@ export function normalizePermissions(raw: unknown): PanelPermissions {
   const base = emptyPermissions(false);
   if (!raw || typeof raw !== "object") return base;
   const obj = raw as Record<string, unknown>;
-  for (const key of PANEL_PERMISSION_KEYS) {
-    base[key] = Boolean(obj[key]);
-  }
+  for (const key of PANEL_PERMISSION_KEYS) base[key] = Boolean(obj[key]);
   return base;
 }
 
 export function permissionsForRoleKey(key: string): PanelPermissions {
   if (key === "owner") return emptyPermissions(true);
-  if (key === "operator" || key === "atencion") {
-    return { ...emptyPermissions(false), whatsapp_manage: true };
-  }
+  if (key === "operator" || key === "atencion") return { ...emptyPermissions(false), whatsapp_manage: true };
   return emptyPermissions(false);
 }
 

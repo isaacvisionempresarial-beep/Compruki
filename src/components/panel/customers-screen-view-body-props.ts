@@ -5,10 +5,7 @@ import type { useCustomersScreenState } from "@/components/panel/customers-scree
 type State = ReturnType<typeof useCustomersScreenState>;
 
 export function customersScreenBodyProps(props: CustomersScreenProps, state: State) {
-  const {
-    accounts = [], contacts, openTasks, assignees = [], tableReady, pipelineReady = true,
-    crmProReady = false, priority = null, ag07Enabled = true, canOpenInbox = true,
-  } = props;
+  const { accounts = [], contacts, openTasks, assignees = [], tableReady, pipelineReady = true, crmProReady = false, priority = null, ag07Enabled = true, canOpenInbox = true } = props;
 
   return {
     accounts,

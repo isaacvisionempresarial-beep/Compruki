@@ -4,13 +4,8 @@ import { useDashboardPeriodShift } from "@/components/panel/use-dashboard-data-p
 import type { UseDashboardDataPeriodArgs } from "@/components/panel/use-dashboard-data-period-args";
 import { ordersInSpan, summarizeStoreOrders, widerPeriodWithResults } from "@/lib/store-order";
 
-export function useDashboardDataPeriod({
-  storeOrders, sizeGuides, priceGuides, costGuides, today, storePeriod, basis, query,
-}: UseDashboardDataPeriodArgs) {
-  const storeInPeriod = useMemo(
-    () => ordersInSpan(storeOrders, storePeriod, today, basis),
-    [storeOrders, storePeriod, today, basis],
-  );
+export function useDashboardDataPeriod({ storeOrders, sizeGuides, priceGuides, costGuides, today, storePeriod, basis, query }: UseDashboardDataPeriodArgs) {
+  const storeInPeriod = useMemo(() => ordersInSpan(storeOrders, storePeriod, today, basis), [storeOrders, storePeriod, today, basis]);
   const storeSummary = useMemo(() => summarizeStoreOrders(storeInPeriod), [storeInPeriod]);
   const periodShift = useDashboardPeriodShift(storeInPeriod, storeOrders, costGuides);
   const { productRows, productResults } = useDashboardPeriodProductResults({

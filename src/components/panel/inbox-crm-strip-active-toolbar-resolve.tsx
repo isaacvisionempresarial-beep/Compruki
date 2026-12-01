@@ -7,10 +7,8 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 type ActionFn = (payload: FormData) => void;
 
 export function InboxCrmStripActiveToolbarResolve({ active, activeFollowup, resolveFollowAction, resolvingFollow }: {
-  active: InboxConversation | null;
-  activeFollowup: PhoneFollowupChip;
-  resolveFollowAction: ActionFn;
-  resolvingFollow: boolean;
+  active: InboxConversation | null; activeFollowup: PhoneFollowupChip;
+  resolveFollowAction: ActionFn; resolvingFollow: boolean;
 }) {
   return (
     <form action={resolveFollowAction} className="ml-auto flex shrink-0 items-center gap-1">
@@ -19,12 +17,7 @@ export function InboxCrmStripActiveToolbarResolve({ active, activeFollowup, reso
       <button type="submit" name="status" value="done" disabled={resolvingFollow} className={btnDark} title="Marcar hecho (tecla H)">
         {resolvingFollow ? "…" : "Hecho"}
       </button>
-      <button
-        type="submit" name="status" value="dismissed" disabled={resolvingFollow} className={btn}
-        title="Descartar (tecla D)" aria-label="Descartar seguimiento"
-      >
-        ×
-      </button>
+      <button type="submit" name="status" value="dismissed" disabled={resolvingFollow} className={btn} title="Descartar (tecla D)" aria-label="Descartar seguimiento">×</button>
     </form>
   );
 }

@@ -1,17 +1,11 @@
 import type { DropiAdvertisement } from "@/server/dropi-read-types";
 
 export function advertisementTimeout(): DropiAdvertisement {
-  return {
-    state: "sin_respuesta",
-    detail: "El servidor oficial no contestó a tiempo. Conectar sigue bloqueado. La contraseña no se pide aquí.",
-  };
+  return { state: "sin_respuesta", detail: "El servidor oficial no contestó a tiempo. Conectar sigue bloqueado. La contraseña no se pide aquí." };
 }
 
 export function advertisementUnusable(): DropiAdvertisement {
-  return {
-    state: "respuesta_no_usable",
-    detail: "La respuesta salió del servidor oficial o redirigió. No la seguí. Conectar sigue bloqueado.",
-  };
+  return { state: "respuesta_no_usable", detail: "La respuesta salió del servidor oficial o redirigió. No la seguí. Conectar sigue bloqueado." };
 }
 
 export function advertisementNamedHost(named: string): DropiAdvertisement {

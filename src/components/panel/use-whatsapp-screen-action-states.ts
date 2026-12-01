@@ -12,18 +12,5 @@ export function useWhatsAppScreenActionStates() {
   const [sendState, sendAction, sending] = useActionState(sendWhatsAppTestAction, verifyInitial);
   const [tplState, tplAction, tplBusy] = useActionState(submitWhatsAppTemplateAction, verifyInitial);
   const [listState, listAction, listing] = useActionState(refreshWhatsAppTemplatesAction, verifyInitial);
-  return {
-    verifyState,
-    verifyAction,
-    verifying,
-    sendState,
-    sendAction,
-    sending,
-    tplState,
-    tplAction,
-    tplBusy,
-    listState,
-    listAction,
-    listing,
-  };
+  return { verifyState, verifyAction, verifying, sendState, sendAction, sending, tplState, tplAction, tplBusy, listState, listAction, listing };
 }

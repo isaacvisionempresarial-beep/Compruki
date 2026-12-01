@@ -10,15 +10,10 @@ function candidates(orders: StoreOrder[]): FollowupSuggestion[] {
     if (["cancelado", "devuelto"].includes(order.status)) continue;
     let reason = "";
     if (needsBuyerNoteReview(order)) reason = "El comprador dejó un aviso sin leer en el pedido.";
-    else if (order.status === "incidencia") {
-      reason = needsIncidenceReason(order) ? "Incidencia sin motivo anotado: conviene contactar." : "Incidencia abierta: avisar avance al cliente.";
-    } else if (needsCustomerNotice(order)) {
-      reason = "Falta marcar el aviso al cliente tras un cambio.";
-    } else if (order.status === "pendiente_confirmacion") {
-      reason = "Pendiente de confirmación: verificar datos o interés.";
-    } else if (order.status === "entregado" && !order.customerNotifiedAt) {
-      reason = "Entregado: seguimiento breve de satisfacción (opcional).";
-    }
+    else if (order.status === "incidencia") reason = needsIncidenceReason(order) ? "Incidencia sin motivo anotado: conviene contactar." : "Incidencia abierta: avisar avance al cliente.";
+    else if (needsCustomerNotice(order)) reason = "Falta marcar el aviso al cliente tras un cambio.";
+    else if (order.status === "pendiente_confirmacion") reason = "Pendiente de confirmación: verificar datos o interés.";
+    else if (order.status === "entregado" && !order.customerNotifiedAt) reason = "Entregado: seguimiento breve de satisfacción (opcional).";
     if (!reason) continue;
     out.push({ orderNumber: order.number, customerName: order.customerName.trim() || "Sin nombre", phone: order.phone, reason });
   }

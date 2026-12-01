@@ -14,9 +14,7 @@ export function InboxCrmStripActiveMetaFormDuePreset({ activeFollowup, savingCrm
       className={cx(ctrl, "w-[6.5rem]", activeFollowup.overdue ? "border-danger text-danger" : "")}
       onChange={(event) => { if (event.currentTarget.value) event.currentTarget.form?.requestSubmit(); }}
     >
-      <option value="">
-        {activeFollowup.dueLabel ? (activeFollowup.overdue ? `Venc. ${activeFollowup.dueLabel}` : activeFollowup.dueLabel) : "Vence…"}
-      </option>
+      <option value="">{activeFollowup.dueLabel ? (activeFollowup.overdue ? `Venc. ${activeFollowup.dueLabel}` : activeFollowup.dueLabel) : "Vence…"}</option>
       <option value="today">Hoy</option>
       <option value="tomorrow">Mañana</option>
       <option value="plus2">+2 días</option>

@@ -4,9 +4,7 @@ import { restoreEnv } from "@/server/openai-client-test-env";
 
 const listMock = vi.fn();
 
-vi.mock("openai", () => ({
-  default: class { models = { list: listMock }; constructor(_opts: unknown) {} },
-}));
+vi.mock("openai", () => ({ default: class { models = { list: listMock }; constructor(_opts: unknown) {} } }));
 
 describe("openai-client AG-0 (ok)", () => {
   const [originalKey, originalModel] = [process.env.OPENAI_API_KEY, process.env.OPENAI_MODEL];
@@ -15,10 +13,7 @@ describe("openai-client AG-0 (ok)", () => {
     listMock.mockReset();
     vi.resetModules();
   });
-  afterEach(() => {
-    restoreEnv("OPENAI_API_KEY", originalKey);
-    restoreEnv("OPENAI_MODEL", originalModel);
-  });
+  afterEach(() => { restoreEnv("OPENAI_API_KEY", originalKey); restoreEnv("OPENAI_MODEL", originalModel); });
 
   it("marca ok cuando models.list responde", async () => {
     process.env.OPENAI_API_KEY = "sk-test-not-real"; process.env.OPENAI_MODEL = "gpt-4.1-mini";

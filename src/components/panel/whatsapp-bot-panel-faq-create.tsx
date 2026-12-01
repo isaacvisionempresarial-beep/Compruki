@@ -4,12 +4,7 @@ import { botPanelBtn, botPanelLabelCap } from "@/components/panel/whatsapp-bot-p
 import { WhatsAppBotPanelFaqCreateForm } from "@/components/panel/whatsapp-bot-panel-faq-create-form";
 
 export function WhatsAppBotPanelFaqCreate({ faqReady, faqAction, savingFaq, seedAction, seeding, faqCount }: {
-  faqReady: boolean;
-  faqAction: (payload: FormData) => void;
-  savingFaq: boolean;
-  seedAction: (payload: FormData) => void;
-  seeding: boolean;
-  faqCount: number;
+  faqReady: boolean; faqAction: (payload: FormData) => void; savingFaq: boolean; seedAction: (payload: FormData) => void; seeding: boolean; faqCount: number;
 }) {
   return (
     <>
@@ -20,9 +15,7 @@ export function WhatsAppBotPanelFaqCreate({ faqReady, faqAction, savingFaq, seed
           <p className="mt-0.5 text-[11px] text-muted">Edita, pausa o elimina. Si faltan las sugeridas Dropi, pulsa sincronizar. Producto = ficha.</p>
         </div>
         <form action={seedAction}>
-          <button type="submit" disabled={seeding || !faqReady} className={botPanelBtn}>
-            {seeding ? "Sincronizando…" : "Sincronizar Dropi"}
-          </button>
+          <button type="submit" disabled={seeding || !faqReady} className={botPanelBtn}>{seeding ? "Sincronizando…" : "Sincronizar Dropi"}</button>
         </form>
       </div>
 

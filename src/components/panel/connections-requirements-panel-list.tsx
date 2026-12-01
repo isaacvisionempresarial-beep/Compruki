@@ -9,10 +9,7 @@ export function ConnectionsRequirementsPanelList({ plannedDomain, connection, jo
       </li>
       <li className="rounded-[10px] border border-line px-3 py-2">
         <p className="font-semibold">Registro de esta aplicación</p>
-        <p className="mt-0.5 text-xs leading-5 text-muted">
-          Falta el client_id que Dropi tendría que entregar. Sin eso no se abre la autorización. El dominio previsto
-          es {plannedDomain}.
-        </p>
+        <p className="mt-0.5 text-xs leading-5 text-muted">Falta el client_id que Dropi tendría que entregar. Sin eso no se abre la autorización. El dominio previsto es {plannedDomain}.</p>
       </li>
       <li className="rounded-[10px] border border-line px-3 py-2">
         <p className="font-semibold">Cola de envío</p>

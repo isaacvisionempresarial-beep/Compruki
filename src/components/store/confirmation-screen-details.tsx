@@ -18,11 +18,7 @@ export function ConfirmationScreenDetails({ order, images, sizes, token, editabl
       <div className="grid gap-2.5 lg:grid-cols-2">
         {editable ? <CustomerDelivery order={order} token={token} /> : <ConfirmationReadonlyDelivery order={order} />}
 
-        {editable ? (
-          <CustomerProducts order={order} token={token} images={images} sizes={sizes} />
-        ) : (
-          <ProductList order={order} images={images} />
-        )}
+        {editable ? <CustomerProducts order={order} token={token} images={images} sizes={sizes} /> : <ProductList order={order} images={images} />}
       </div>
 
       <ConfirmationCare order={order} token={token} />

@@ -8,19 +8,13 @@ export async function finalizeContentDraftReview(input: {
   title: string; body: string; cta: string; reviewedBy: string; reviewedAt: string;
 }): Promise<{ error: string | null; draft: PendingContentDraftRow | null }> {
   const supabase = createAdminSupabase();
-  let { data, error } = await supabase
-    .from("content_drafts")
-    .update({
-      review_status: input.reviewStatus, title: input.title, body: input.body, cta: input.cta,
-      reviewed_by: input.reviewedBy, reviewed_at: input.reviewedAt,
-    })
+  let { data, error } = await supabase.from("content_drafts")
+    .update({ review_status: input.reviewStatus, title: input.title, body: input.body, cta: input.cta, reviewed_by: input.reviewedBy, reviewed_at: input.reviewedAt })
     .eq("tenant_id", input.tenantId).eq("id", input.id).eq("review_status", "pending")
-    .select("id, product_sku, channel, title, body, cta")
-    .maybeSingle();
+    .select("id, product_sku, channel, title, body, cta").maybeSingle();
   if (error && (error.message.includes("reviewed_by") || error.message.includes("reviewed_at"))) {
     const retry = await updateContentDraftReviewWithoutReviewedBy(input);
-    data = retry.data;
-    error = retry.error;
+    data = retry.data; error = retry.error;
   }
   if (error) return { error: draftReviewSchemaHint(error.message) ?? error.message, draft: null };
   if (!data) return { error: "Ese borrador ya no está pendiente.", draft: null };

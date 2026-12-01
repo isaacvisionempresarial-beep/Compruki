@@ -9,17 +9,9 @@ import type { UseInboxScreenActiveThreadStateFields } from "@/components/panel/u
 
 export type UseInboxScreenActiveThreadInput = UseInboxScreenActiveThreadCrmInput &
   UseInboxScreenActiveThreadStateFields & {
-    bootError: string | null;
-    templates?: InboxTemplateOption[];
-    quickReplies?: InboxQuickReply[];
-    businessPhoneLabel?: string;
-    actorUserId: string;
-    filter: FilterId;
-    conversations: InboxConversation[];
-    activeId: string | null;
-    messages: InboxMessage[];
-    bundle: InboxBundle;
-    nowTick: number;
+    bootError: string | null; templates?: InboxTemplateOption[]; quickReplies?: InboxQuickReply[]; businessPhoneLabel?: string;
+    actorUserId: string; filter: FilterId; conversations: InboxConversation[]; activeId: string | null;
+    messages: InboxMessage[]; bundle: InboxBundle; nowTick: number;
     phoneCopied: boolean; setPhoneCopied: Dispatch<SetStateAction<boolean>>;
     copiedMsgId: string | null; setCopiedMsgId: Dispatch<SetStateAction<string | null>>;
     brokenMediaIds: Record<string, true>; setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;

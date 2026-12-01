@@ -15,15 +15,8 @@ export type UseInboxScreenActiveThreadStateInput = {
 
 export function useInboxScreenActiveThreadState(input: UseInboxScreenActiveThreadStateInput) {
   return useInboxThreadState({
-    activeId: input.activeId,
-    active: input.active,
-    messages: input.messages,
-    nowTick: input.nowTick,
-    sendState: input.sendState,
-    draftState: input.draftState,
-    typingAction: input.typingAction,
-    setPhoneCopied: input.setPhoneCopied,
-    setCopiedMsgId: input.setCopiedMsgId,
-    setBrokenMediaIds: input.setBrokenMediaIds,
+    activeId: input.activeId, active: input.active, messages: input.messages, nowTick: input.nowTick,
+    sendState: input.sendState, draftState: input.draftState, typingAction: input.typingAction,
+    setPhoneCopied: input.setPhoneCopied, setCopiedMsgId: input.setCopiedMsgId, setBrokenMediaIds: input.setBrokenMediaIds,
   });
 }

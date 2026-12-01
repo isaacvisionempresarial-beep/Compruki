@@ -17,14 +17,8 @@ export function useCampaignLinkCopy(path: string) {
     let copiedByCommand = false;
     try { copiedByCommand = document.execCommand("copy"); } catch { copiedByCommand = false; }
     area.remove();
-    if (copiedByCommand) {
-      setCopied("ok");
-      return;
-    }
-    void navigator.clipboard.writeText(url).then(
-      () => setCopied("ok"),
-      () => setCopied("fail"),
-    );
+    if (copiedByCommand) { setCopied("ok"); return; }
+    void navigator.clipboard.writeText(url).then(() => setCopied("ok"), () => setCopied("fail"));
   }
 
   return { copied, copy };

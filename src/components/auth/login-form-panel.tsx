@@ -13,9 +13,7 @@ export function LoginFormPanel({ onRecover, accessDenied, otherStore }: {
       <h1 className="store-display mt-1 text-[1.9rem] leading-tight font-extrabold tracking-[-0.03em]">Iniciar sesión</h1>
       <p className="mt-1.5 text-sm leading-5 text-muted">Entra al panel de tu tienda con tu correo.</p>
 
-      {otherStore ? (
-        <LoginAccessAlert message="Tu cuenta pertenece a otra tienda. Este panel solo abre COMPRUKÍ." actionLabel="Cerrar sesión" />
-      ) : null}
+      {otherStore ? <LoginAccessAlert message="Tu cuenta pertenece a otra tienda. Este panel solo abre COMPRUKÍ." actionLabel="Cerrar sesión" /> : null}
 
       {accessDenied ? (
         <LoginAccessAlert

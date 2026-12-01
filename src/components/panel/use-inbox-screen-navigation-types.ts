@@ -14,14 +14,12 @@ export type UseInboxScreenNavigationInput = {
   setFilter: Dispatch<SetStateAction<FilterId>>;
   stageFilter: StageFilter;
   setStageFilter: Dispatch<SetStateAction<StageFilter>>;
-  query: string;
-  panelQuery: string;
+  query: string; panelQuery: string;
   assignees: InboxAssignee[];
   setBundle: Dispatch<SetStateAction<InboxBundle>>;
   setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;
   setQueueNotice: Dispatch<SetStateAction<string | null>>;
-  selectAction: (formData: FormData) => void;
-  assignAction: (formData: FormData) => void;
+  selectAction: (formData: FormData) => void; assignAction: (formData: FormData) => void;
   sendState: InboxActionState;
   openFromNoticeRef: MutableRefObject<(conversationId: string) => void>;
 };

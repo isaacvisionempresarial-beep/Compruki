@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import { StatusPage } from "@/components/status-page";
 
 export const metadata: Metadata = {
-  title: "No encontrado",
-  description: "Ese pedido o producto no está en el panel. Puedes volver a pedidos o al catálogo. Dropi no está conectado.",
+  title: "No encontrado", description: "Ese pedido o producto no está en el panel. Puedes volver a pedidos o al catálogo. Dropi no está conectado.",
 };
 
 export default function PanelNotFound() {
   return (
     <StatusPage
-      wide
-      eyebrow="Tienda"
-      title="No está en este panel"
+      wide eyebrow="Tienda" title="No está en este panel"
       body="El pedido o el producto no aparece con esa dirección. No se anotó ni se borró nada. No cobra ni cambia pedidos. Dropi no está conectado."
       actions={[
         { href: "/panel/pedidos", label: "Ir a pedidos", title: "", primary: true },

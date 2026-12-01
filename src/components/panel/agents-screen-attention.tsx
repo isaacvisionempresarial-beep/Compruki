@@ -20,12 +20,7 @@ export function AgentsScreenAttention({ view, central, ag01, canApproveCatalog }
         followupsReady={view.followupsReady}
       />
 
-      <CentralRouterPanel
-        route={central.route}
-        defaultIntent={central.defaultIntent}
-        enabled={ag01}
-        canTurnOn={canApproveCatalog}
-      />
+      <CentralRouterPanel route={central.route} defaultIntent={central.defaultIntent} enabled={ag01} canTurnOn={canApproveCatalog} />
     </>
   );
 }

@@ -11,10 +11,7 @@ export function isPressureFilter(filter: InboxFilterId) {
   return filter === "mine" || filter === "unassigned" || filter === "unread" || filter === "awaiting" || filter === "urgent" || filter === "template" || filter === "bot";
 }
 
-export function sortConversationsByCrm(
-  rows: InboxConversation[],
-  crmById: Record<string, PhoneFollowupChip>,
-) {
+export function sortConversationsByCrm(rows: InboxConversation[], crmById: Record<string, PhoneFollowupChip>) {
   return [...rows]
     .filter((item) => Boolean(crmById[item.id]))
     .sort((a, b) => {
@@ -22,8 +19,7 @@ export function sortConversationsByCrm(
       const right = crmById[b.id];
       if (Boolean(left?.overdue) !== Boolean(right?.overdue)) return left?.overdue ? -1 : 1;
       if (Boolean(left?.high) !== Boolean(right?.high)) return left?.high ? -1 : 1;
-      const leftDue = left?.dueLabel || "";
-      const rightDue = right?.dueLabel || "";
+      const [leftDue, rightDue] = [left?.dueLabel || "", right?.dueLabel || ""];
       if (leftDue !== rightDue) return leftDue.localeCompare(rightDue);
       return (a.lastMessageAt || "").localeCompare(b.lastMessageAt || "");
     });

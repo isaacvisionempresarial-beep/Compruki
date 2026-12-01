@@ -13,12 +13,8 @@ export function CloseSheetProductsRowMetrics({ row }: { row: ProductResultRow })
       </div>
       <div>
         <dt className="font-bold tracking-[0.06em] text-muted uppercase">Utilidad</dt>
-        <dd className="mt-0.5 font-semibold tabular-nums">
-          {row.realizedUnits > 0 && row.realizedMissingUnits === row.realizedUnits ? "Sin costo" : row.realizedUnits > 0 ? formatCop(row.realizedMargin) : "—"}
-        </dd>
-        <dd className="text-muted">
-          {row.realizedUnits > 0 ? `${row.realizedUnits} u. entregada${row.realizedUnits === 1 ? "" : "s"} cobrada${row.realizedUnits === 1 ? "" : "s"}` : "Todavía no entra"}
-        </dd>
+        <dd className="mt-0.5 font-semibold tabular-nums">{row.realizedUnits > 0 && row.realizedMissingUnits === row.realizedUnits ? "Sin costo" : row.realizedUnits > 0 ? formatCop(row.realizedMargin) : "—"}</dd>
+        <dd className="text-muted">{row.realizedUnits > 0 ? `${row.realizedUnits} u. entregada${row.realizedUnits === 1 ? "" : "s"} cobrada${row.realizedUnits === 1 ? "" : "s"}` : "Todavía no entra"}</dd>
       </div>
       <div>
         <dt className="font-bold tracking-[0.06em] text-muted uppercase">Devuelto</dt>

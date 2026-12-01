@@ -5,12 +5,8 @@ import { SaasGuidePanelOff } from "@/components/panel/saas-guide-panel-off";
 import { SaasGuidePanelForm } from "@/components/panel/saas-guide-panel-form";
 import { SaasGuidePanelResult } from "@/components/panel/saas-guide-panel-result";
 
-export function SaasGuidePanel({
-  guide = null, preserveQuery = "", preserveCategory = "", preserveContentSku = "",
-  preserveCampaignSku = "", enabled = true, canTurnOn = false,
-}: {
-  guide?: SaasGuide | null; preserveQuery?: string; preserveCategory?: string; preserveContentSku?: string;
-  preserveCampaignSku?: string; enabled?: boolean; canTurnOn?: boolean;
+export function SaasGuidePanel({ guide = null, preserveQuery = "", preserveCategory = "", preserveContentSku = "", preserveCampaignSku = "", enabled = true, canTurnOn = false }: {
+  guide?: SaasGuide | null; preserveQuery?: string; preserveCategory?: string; preserveContentSku?: string; preserveCampaignSku?: string; enabled?: boolean; canTurnOn?: boolean;
 }) {
   return (
     <section className="mt-6" aria-labelledby="saas">

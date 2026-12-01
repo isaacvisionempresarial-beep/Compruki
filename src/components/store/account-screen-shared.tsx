@@ -8,17 +8,7 @@ export const fieldClass =
 
 export type AccountMode = "login" | "register" | "recovery" | "nueva-clave";
 
-export function AccountField({
-  label,
-  htmlFor,
-  hint,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  hint?: string;
-  children: ReactNode;
-}) {
+export function AccountField({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: ReactNode; }) {
   return (
     <label className="block text-sm font-semibold" htmlFor={htmlFor}>
       {label}

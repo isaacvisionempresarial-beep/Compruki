@@ -7,10 +7,8 @@ import { CatalogPhoto } from "@/components/store/product-thumb";
 import { CartItemRowBodyDetails } from "@/components/store/cart-item-row-body-details";
 import { cartItemPayable } from "@/components/store/cart-item-row-info";
 
-type Props = {
-  line: CartLine; product: PublicProduct | null; onRemove: (sku: string, variant: string) => void;
-  onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void; onSetQuantity: (sku: string, variant: string, amount: number) => void;
-};
+type Props = { line: CartLine; product: PublicProduct | null; onRemove: (sku: string, variant: string) => void;
+  onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void; onSetQuantity: (sku: string, variant: string, amount: number) => void };
 
 export function CartItemRowBody({ line, product, onRemove, onSetVariant, onSetQuantity }: Props) {
   const { payableLine, unit, lineTotal } = cartItemPayable(product, line);
@@ -18,16 +16,9 @@ export function CartItemRowBody({ line, product, onRemove, onSetVariant, onSetQu
 
   return (
     <div className="flex flex-col sm:flex-row">
-      <CatalogPhoto
-        sku={line.sku} alt={product?.title ?? ""} note="Sin foto en el catálogo."
-        query={primaryImage ? `m=${primaryImage.id}` : undefined}
-        frameClassName="h-36 w-full shrink-0 bg-subtle sm:h-auto sm:w-36 lg:w-40"
-        imgClassName="h-full w-full object-cover sm:min-h-[9.5rem]"
-      />
-      <CartItemRowBodyDetails
-        line={line} product={product} payableLine={payableLine} unit={unit} lineTotal={lineTotal}
-        onRemove={onRemove} onSetVariant={onSetVariant} onSetQuantity={onSetQuantity}
-      />
+      <CatalogPhoto sku={line.sku} alt={product?.title ?? ""} note="Sin foto en el catálogo." query={primaryImage ? `m=${primaryImage.id}` : undefined}
+        frameClassName="h-36 w-full shrink-0 bg-subtle sm:h-auto sm:w-36 lg:w-40" imgClassName="h-full w-full object-cover sm:min-h-[9.5rem]" />
+      <CartItemRowBodyDetails line={line} product={product} payableLine={payableLine} unit={unit} lineTotal={lineTotal} onRemove={onRemove} onSetVariant={onSetVariant} onSetQuantity={onSetQuantity} />
     </div>
   );
 }

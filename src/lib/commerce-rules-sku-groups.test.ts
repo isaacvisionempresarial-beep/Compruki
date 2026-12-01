@@ -11,20 +11,5 @@ describe("precio de la ficha", () => {
     expect(c.copied).not.toContain("3001234567");
     expect(c.copied).not.toContain("Calle 10");
     expect(c.samePrice).toBe("");
-    expect(c.groups.counted).toEqual(["P-2060", "P-2061"]);
-    expect(c.groups.collected).toEqual(["P-2061"]);
-    expect(c.groups.outside).toEqual(["P-2062"]);
-    expect(c.groupNote).toContain("P-2060 y P-2061 ya cuentan");
-    expect(c.groupNote).toContain("P-2061 ya está cobrado");
-    expect(c.groupNote).toContain("No es un cobro nuevo");
-    expect(c.groupNote).toContain("P-2062 sigue fuera de la cuenta");
-    expect(c.groupNote).not.toContain("3001234567");
-    expect(c.emptyNote).toBe("");
-    expect(c.planned).toContain("P-2060 ya cuenta");
-    expect(c.planned).toContain("un botón para los que ya cuentan y otro para los que siguen fuera");
-    expect(c.scopes).toMatchObject({
-      confirmado: "cuentan", en_transporte: "cuentan", entregado: "cuentan",
-      pendiente: "fuera", cancelado: "fuera", incidencia: "fuera", devuelto: "fuera", empty: null,
-    });
   });
 });

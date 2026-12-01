@@ -1,11 +1,6 @@
 "use client";
 
-export function AttentionSheetFullCopyNav({ copied, showAll, onCopy, onToggle }: {
-  copied: boolean;
-  showAll: boolean;
-  onCopy: () => void;
-  onToggle: () => void;
-}) {
+export function AttentionSheetFullCopyNav({ copied, showAll, onCopy, onToggle }: { copied: boolean; showAll: boolean; onCopy: () => void; onToggle: () => void; }) {
   return (
     <nav aria-label="Cola completa" className="mt-2 flex flex-wrap items-center gap-2">
       <button

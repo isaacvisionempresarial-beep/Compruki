@@ -1,12 +1,6 @@
 "use client";
 
-export function ProductEditorPageAlerts({
-  canManageCommerce,
-  message,
-}: {
-  canManageCommerce: boolean;
-  message: string | null;
-}) {
+export function ProductEditorPageAlerts({ canManageCommerce, message }: { canManageCommerce: boolean; message: string | null }) {
   return (
     <>
       {!canManageCommerce ? (

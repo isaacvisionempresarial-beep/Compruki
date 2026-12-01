@@ -1,19 +1,10 @@
 "use client";
 
-import {
-  attentionQueues,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { attentionQueues, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 
 type AttentionSheetQueueRow = ReturnType<typeof attentionQueues<StoreOrder>>[number]["rows"][number];
 
-export function AttentionSheetQueueRowBody({
-  row,
-}: {
-  row: AttentionSheetQueueRow;
-}) {
+export function AttentionSheetQueueRowBody({ row }: { row: AttentionSheetQueueRow }) {
   return (
     <div className="min-w-0">
       <p className="text-sm font-bold">{row.order.number}</p>

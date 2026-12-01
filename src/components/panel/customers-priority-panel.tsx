@@ -3,13 +3,7 @@ import { CustomersPriorityPanelList } from "@/components/panel/customers-priorit
 import type { FollowupPriority as AgentPriority } from "@/server/agent-followup-priority";
 import { prioritizeFollowupsAction } from "@/server/followup-actions";
 
-export function CustomersPriorityPanel({ priority, ag07Enabled, tableReady, boardFilter, canOpenInbox }: {
-  priority: AgentPriority | null;
-  ag07Enabled: boolean;
-  tableReady: boolean;
-  boardFilter: BoardFilter;
-  canOpenInbox: boolean;
-}) {
+export function CustomersPriorityPanel({ priority, ag07Enabled, tableReady, boardFilter, canOpenInbox }: { priority: AgentPriority | null; ag07Enabled: boolean; tableReady: boolean; boardFilter: BoardFilter; canOpenInbox: boolean; }) {
   return (
     <section className="mt-4" aria-labelledby="prioridad">
       <div className="flex flex-wrap items-center justify-between gap-2">

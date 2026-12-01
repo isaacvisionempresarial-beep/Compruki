@@ -1,12 +1,7 @@
 import { normalizeCrmPhone } from "@/lib/crm-contacts";
 import type { StoreIdentity } from "@/lib/store-identity";
 
-export function mapStoreIdentityRow(data: {
-  name?: unknown;
-  slug?: unknown;
-  public_tagline?: unknown;
-  public_whatsapp?: unknown;
-}, tableReady: boolean): StoreIdentity {
+export function mapStoreIdentityRow(data: { name?: unknown; slug?: unknown; public_tagline?: unknown; public_whatsapp?: unknown }, tableReady: boolean): StoreIdentity {
   return {
     name: String(data.name ?? "").trim() || "Tienda piloto",
     slug: String(data.slug ?? "tienda-piloto"),
@@ -16,10 +11,7 @@ export function mapStoreIdentityRow(data: {
   };
 }
 
-export function mapBasicStoreIdentity(data: {
-  name?: unknown;
-  slug?: unknown;
-} | null | undefined): StoreIdentity {
+export function mapBasicStoreIdentity(data: { name?: unknown; slug?: unknown } | null | undefined): StoreIdentity {
   return {
     name: String(data?.name ?? "").trim() || "Tienda piloto",
     slug: String(data?.slug ?? "tienda-piloto"),

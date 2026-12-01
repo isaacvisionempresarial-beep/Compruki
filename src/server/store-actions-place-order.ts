@@ -17,10 +17,7 @@ export async function placeOrderAction(_state: PlaceOrderState, formData: FormDa
   const parsed = parsePlaceOrderLines(formData);
   if ("error" in parsed) return { error: parsed.error };
 
-  const result = await placeOrder(
-    placeOrderCheckoutInput(formData, parsed.lines),
-    { userId: session.user.id, email: session.profile.email || session.user.email || "" },
-  );
+  const result = await placeOrder(placeOrderCheckoutInput(formData, parsed.lines), { userId: session.user.id, email: session.profile.email || session.user.email || "" });
 
   if (result.error || !result.order) return { error: result.error ?? "No se pudo registrar el pedido." };
 

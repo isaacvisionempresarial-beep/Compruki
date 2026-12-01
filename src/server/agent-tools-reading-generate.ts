@@ -1,8 +1,4 @@
-import {
-  calculateMargin,
-  comparePriceScenarios,
-  getOrderFinancials,
-} from "@/server/agent-tools-margin";
+import { calculateMargin, comparePriceScenarios, getOrderFinancials } from "@/server/agent-tools-margin";
 import { rememberAnalystReading } from "@/server/agent-tools-reading-cache";
 import { buildCifrasReading } from "@/server/agent-tools-reading-cifras";
 import type { AnalystReading } from "@/server/agent-tools-reading-types";

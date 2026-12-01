@@ -7,20 +7,13 @@ export function buildRankedExplorerShortlist(local: ExplorerShortlist, parsed: {
   const ranked: ExplorerProduct[] = [];
   for (const sku of parsed.skus) {
     const row = bySku.get(sku);
-    if (row) {
-      ranked.push(row);
-      bySku.delete(sku);
-    }
+    if (row) { ranked.push(row); bySku.delete(sku); }
   }
-  for (const row of local.results) {
-    if (bySku.has(row.sku)) ranked.push(row);
-  }
+  for (const row of local.results) if (bySku.has(row.sku)) ranked.push(row);
 
   const shortlist: ExplorerShortlist = {
     ...local,
-    results: ranked,
-    via: "openai",
-    costEstimateCop,
+    results: ranked, via: "openai", costEstimateCop,
     bullets: parsed.bullets.length > 0 ? parsed.bullets : buildLocalExplorerBullets(ranked, local.query, local.category),
   };
   rememberExplorerShortlist(shortlist);

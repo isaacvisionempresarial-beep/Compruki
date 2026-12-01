@@ -1,12 +1,7 @@
 import { AgentsScreenHeaderStatus } from "@/components/panel/agents-screen-header-status";
 import type { AgentsScreenHeaderProps } from "@/components/panel/agents-screen-header-props";
 
-export function AgentsScreenHeader({
-  status,
-  roleLabel,
-  canApproveCatalog,
-  policyError = null,
-}: AgentsScreenHeaderProps) {
+export function AgentsScreenHeader({ status, roleLabel, canApproveCatalog, policyError = null }: AgentsScreenHeaderProps) {
   return (
     <>
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Sistema</p>

@@ -14,13 +14,7 @@ export async function listPublicProducts(): Promise<PublicProduct[]> {
 export async function listOrderableProducts(): Promise<OrderableProduct[]> {
   return (await listProducts())
     .filter((product) => product.published && product.available)
-    .map((product) => ({
-      sku: product.sku,
-      title: product.title,
-      price: product.price,
-      variants: product.variants,
-      sizeKind: product.sizeKind ?? null,
-    }))
+    .map((product) => ({ sku: product.sku, title: product.title, price: product.price, variants: product.variants, sizeKind: product.sizeKind ?? null }))
     .sort((a, b) => a.title.localeCompare(b.title, "es"));
 }
 

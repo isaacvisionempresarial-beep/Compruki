@@ -9,19 +9,11 @@ import type { useInboxScreenSession } from "@/components/panel/use-inbox-screen-
 import type { InboxQuickReply } from "@/lib/inbox-quick-replies";
 import type { InboxAssignee, InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 
-type Session = ReturnType<typeof useInboxScreenSession>;
-type Navigation = ReturnType<typeof useInboxScreenNavigation>;
-type ActiveThread = ReturnType<typeof useInboxScreenActiveThread>;
-
 export type BuildInboxScreenAsideThreadInput = {
-  actorUserId: string;
-  assignees: InboxAssignee[];
-  businessPhoneLabel?: string;
-  templates?: InboxTemplateOption[];
-  quickReplies?: InboxQuickReply[];
-  session: Session;
-  navigation: Navigation;
-  activeThread: ActiveThread;
+  actorUserId: string; assignees: InboxAssignee[]; businessPhoneLabel?: string; templates?: InboxTemplateOption[]; quickReplies?: InboxQuickReply[];
+  session: ReturnType<typeof useInboxScreenSession>;
+  navigation: ReturnType<typeof useInboxScreenNavigation>;
+  activeThread: ReturnType<typeof useInboxScreenActiveThread>;
 };
 
 export function buildInboxScreenAsideThread(input: BuildInboxScreenAsideThreadInput): Pick<InboxScreenLayoutProps, "aside" | "thread"> {

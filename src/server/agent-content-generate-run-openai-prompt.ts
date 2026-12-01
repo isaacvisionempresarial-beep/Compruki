@@ -12,14 +12,8 @@ export const CONTENT_DRAFT_SYSTEM = [
 
 export function contentDraftUserPayload(facts: ProductFacts) {
   return JSON.stringify({
-    sku: facts.sku,
-    title: facts.title,
-    category: facts.category,
-    priceLabel: facts.priceLabel,
-    published: facts.published,
-    available: facts.available,
-    variants: facts.variants,
-    sizeKind: facts.sizeKind,
+    sku: facts.sku, title: facts.title, category: facts.category, priceLabel: facts.priceLabel,
+    published: facts.published, available: facts.available, variants: facts.variants, sizeKind: facts.sizeKind,
     description: facts.description.slice(0, 800),
     highlights: facts.highlights.slice(0, 500),
     brandNotes: facts.brandNotes,

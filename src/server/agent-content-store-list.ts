@@ -5,14 +5,11 @@ import { type DraftListRow, isOptionalDraftColumn, mapSavedDraft } from "@/serve
 
 const DRAFT_BASE_COLUMNS = "id, product_sku, channel, title, body, cta, source, review_status";
 const DRAFT_LIST_COLUMNS = `${DRAFT_BASE_COLUMNS}, reviewed_by, reviewed_at, author_name, created_at`;
-const DRAFT_LIST_COLUMNS_WITHOUT_AUTHOR = `${DRAFT_BASE_COLUMNS}, reviewed_by, reviewed_at, created_at`;
-const DRAFT_LIST_COLUMNS_WITHOUT_REVIEWER = `${DRAFT_BASE_COLUMNS}, created_at`;
+const DRAFT_COLUMN_SETS = [DRAFT_LIST_COLUMNS, `${DRAFT_BASE_COLUMNS}, reviewed_by, reviewed_at, created_at`, `${DRAFT_BASE_COLUMNS}, created_at`];
 
 async function loadDraftRows(options: { sku?: string; pendingOnly?: boolean; limit: number }) {
-  const tenantId = await getPilotTenantId();
-  const supabase = createAdminSupabase();
-  const columnSets = [DRAFT_LIST_COLUMNS, DRAFT_LIST_COLUMNS_WITHOUT_AUTHOR, DRAFT_LIST_COLUMNS_WITHOUT_REVIEWER];
-  for (const columns of columnSets) {
+  const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
+  for (const columns of DRAFT_COLUMN_SETS) {
     let query = supabase.from("content_drafts").select(columns).eq("tenant_id", tenantId).order("created_at", { ascending: false }).limit(options.limit);
     if (options.pendingOnly) query = query.eq("review_status", "pending");
     if (options.sku?.trim()) query = query.eq("product_sku", options.sku.trim().toUpperCase());

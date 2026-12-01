@@ -12,19 +12,13 @@ export type { CatalogRowDrift } from "@/components/panel/catalog-screen-derived-
 export function useCatalogScreenDerived({ products, orders, query, filter, openQuestionCounts }: UseCatalogScreenDerivedProps) {
   const skusInOrders = useMemo(() => skusFromOrders(orders), [orders]);
 
-  const holds = useMemo(
-    () => pendingSizeHolds(orders, products.map((product) => ({ sku: product.sku, variants: product.variants, sizeKind: product.sizeKind ?? null }))),
-    [orders, products],
-  );
+  const holds = useMemo(() => pendingSizeHolds(orders, products.map((product) => ({ sku: product.sku, variants: product.variants, sizeKind: product.sizeKind ?? null }))), [orders, products]);
 
   const rowDrift = useMemo(() => buildCatalogRowDrift(orders, products), [orders, products]);
 
   const driftText = useMemo(() => catalogDriftText(products, orders), [orders, products]);
 
-  const searched = useMemo(
-    () => products.filter((product) => catalogProductMatchesQuery({ product, query, holds, rowDrift, openQuestionCounts })),
-    [products, query, holds, rowDrift, openQuestionCounts],
-  );
+  const searched = useMemo(() => products.filter((product) => catalogProductMatchesQuery({ product, query, holds, rowDrift, openQuestionCounts })), [products, query, holds, rowDrift, openQuestionCounts]);
 
   const visible = useMemo(
     () =>

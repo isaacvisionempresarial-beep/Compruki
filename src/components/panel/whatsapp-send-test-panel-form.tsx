@@ -7,10 +7,7 @@ export function WhatsAppSendTestForm({ connection, templates, sendAction, sendin
   return (
     <form action={sendAction} className="mt-2 grid gap-1.5">
       <div className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <label className="grid gap-0.5">
-          <span className={labelCap}>Celular</span>
-          <input name="phone" required inputMode="tel" placeholder="573001112233" className={ctrl} />
-        </label>
+        <label className="grid gap-0.5"><span className={labelCap}>Celular</span><input name="phone" required inputMode="tel" placeholder="573001112233" className={ctrl} /></label>
         <fieldset className="flex items-end gap-3 pb-0.5">
           <legend className="sr-only">Tipo</legend>
           <label className="flex items-center gap-1 text-[11px] font-semibold"><input type="radio" name="mode" value="text" defaultChecked />Texto</label>
@@ -20,9 +17,7 @@ export function WhatsAppSendTestForm({ connection, templates, sendAction, sendin
 
       <WhatsAppSendTestFormFields templates={templates} />
 
-      <button type="submit" disabled={sending || !connection.env.ready} className={btnDark}>
-        {sending ? "Enviando…" : "Enviar prueba"}
-      </button>
+      <button type="submit" disabled={sending || !connection.env.ready} className={btnDark}>{sending ? "Enviando…" : "Enviar prueba"}</button>
     </form>
   );
 }

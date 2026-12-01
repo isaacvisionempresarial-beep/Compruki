@@ -18,12 +18,7 @@ export function ProductEditorHeader({ product, published, unavailable, margin }:
         </p>
         {product ? <CampaignLink product={product} compact /> : null}
       </div>
-      <Link
-        href="/panel/catalogo"
-        className="inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle"
-      >
-        Volver al catálogo
-      </Link>
+      <Link href="/panel/catalogo" className="inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle">Volver al catálogo</Link>
     </div>
   );
 }

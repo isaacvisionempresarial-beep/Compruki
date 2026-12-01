@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
+import { filterStoreHomeProducts } from "@/components/store/store-home-filter-products";
 
 export function useStoreHomeFilters(products: PublicProduct[]) {
   const [query, setQuery] = useState(""), [category, setCategory] = useState("todas");
@@ -13,18 +14,6 @@ export function useStoreHomeFilters(products: PublicProduct[]) {
     return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1], "es"));
   }, [products]);
   const hasUncategorized = products.some((product) => !product.category.trim());
-  const visible = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase("es");
-    return products.filter((product) => {
-      const key = product.category.trim().toLocaleLowerCase("es");
-      if (category === "sin" && key) return false;
-      if (category !== "todas" && category !== "sin" && key !== category) return false;
-      if (!needle) return true;
-      const sizes = product.variants.join(" ");
-      const sizeWord = product.sizeKind === "tamano" ? "tamaño tamaños" : product.sizeKind === "talla" ? "talla tallas" : "";
-      const fields = [key, product.title, product.sku, product.highlights, product.answers, sizes];
-      return fields.some((field) => field.toLocaleLowerCase("es").includes(needle)) || sizeWord.includes(needle);
-    });
-  }, [products, query, category]);
+  const visible = useMemo(() => filterStoreHomeProducts(products, query, category), [products, query, category]);
   return { query, setQuery, category, setCategory, categories, hasUncategorized, visible };
 }

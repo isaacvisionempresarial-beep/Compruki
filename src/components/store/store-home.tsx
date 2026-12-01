@@ -18,16 +18,11 @@ export function StoreHome({ products, identity }: { products: PublicProduct[]; i
     <div className="store-home space-y-3">
       <StoreHomeHeroSection identity={identity} tagline={tagline} contactHref={contactHref} heroProduct={heroProduct} />
 
-      <div
-        className="store-rise grid gap-3 lg:grid-cols-[minmax(14.5rem,16.5rem)_minmax(0,1fr)] lg:items-start"
-        style={{ animationDelay: "140ms" }}
-      >
+      <div className="store-rise grid gap-3 lg:grid-cols-[minmax(14.5rem,16.5rem)_minmax(0,1fr)] lg:items-start" style={{ animationDelay: "140ms" }}>
         <StoreHomeHowToSection />
 
-        <StoreHomeCatalogSection
-          products={products} visible={visible} query={query} setQuery={setQuery}
-          category={category} setCategory={setCategory} categories={categories} hasUncategorized={hasUncategorized}
-        />
+        <StoreHomeCatalogSection products={products} visible={visible} query={query} setQuery={setQuery}
+          category={category} setCategory={setCategory} categories={categories} hasUncategorized={hasUncategorized} />
       </div>
     </div>
   );

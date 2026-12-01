@@ -5,13 +5,9 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { InboxAsideListItem } from "@/components/panel/inbox-aside-list-item";
 
 export function InboxAsideConversationList({ visible, conversations, crmById, activeId, nowTick, openConversation, assigneeName }: {
-  visible: InboxConversation[];
-  conversations: InboxConversation[];
-  crmById: Record<string, PhoneFollowupChip>;
-  activeId: string | null;
-  nowTick: number;
+  visible: InboxConversation[]; conversations: InboxConversation[]; crmById: Record<string, PhoneFollowupChip>;
+  activeId: string | null; nowTick: number; assigneeName: (userId: string) => string;
   openConversation: (conversationId: string, opts?: { claimIfFree?: boolean }) => void;
-  assigneeName: (userId: string) => string;
 }) {
   return (
     <ul className="min-h-0 flex-1 overflow-y-auto">

@@ -1,23 +1,13 @@
 import { NextResponse } from "next/server";
-import { metaWaConfigured } from "@/server/whatsapp/env";
-import { verifyWebhookChallenge } from "@/server/whatsapp/signature";
+import { verifyWebhookGet } from "@/app/api/whatsapp/webhook/route-get";
 import { reportWhatsAppWebhookError } from "@/app/api/whatsapp/webhook/route-post-error";
 import { readSignedWebhookPayload } from "@/app/api/whatsapp/webhook/route-post-parse";
-import { plain } from "@/app/api/whatsapp/webhook/route-plain";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-/** Verificación del webhook (Meta → Compruki). Responde el challenge sin Supabase: si este GET se cuelga, el edge da 504 y Meta no guarda el callback. */
-export async function GET(request: Request) {
-  try {
-    if (!metaWaConfigured()) return plain("WhatsApp no configurado", 503);
-
-    const challenge = verifyWebhookChallenge(new URL(request.url).searchParams);
-    if (!challenge) return plain("Forbidden", 403);
-    return plain(challenge, 200);
-  } catch { return plain("Forbidden", 403); }
-}
+/** Verificación del webhook (Meta → Compruki). */
+export const GET = verifyWebhookGet;
 
 /** Eventos entrantes (mensajes y estados de entrega). */
 export async function POST(request: Request) {

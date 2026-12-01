@@ -17,11 +17,8 @@ export function catalogCostSummary(mode: "anotar" | "reemplazar", order?: CostOr
   const next = { ...order, lines: nextLines, total: order.total };
   const scope = skuCostScope(order.status);
   const parts = [action];
-  if (scope === "fuera") {
-    parts.push("El pedido sigue fuera de la cuenta. El margen estimado y la utilidad no se movieron.");
-  } else if (scope === "cuentan") {
-    parts.push(...countedSummaryParts(order, next));
-  }
+  if (scope === "fuera") parts.push("El pedido sigue fuera de la cuenta. El margen estimado y la utilidad no se movieron.");
+  else if (scope === "cuentan") parts.push(...countedSummaryParts(order, next));
   parts.push(kept);
   return parts.join(" ");
 }

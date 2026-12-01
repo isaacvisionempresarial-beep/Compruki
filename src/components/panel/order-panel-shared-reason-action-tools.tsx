@@ -2,16 +2,8 @@
 
 import { buttonTone } from "@/components/panel/order-panel-shared-primitives";
 
-export function ReasonActionTools({
-  label,
-  tone,
-  pending,
-  canApply,
-}: {
-  label: string;
-  tone: keyof typeof buttonTone;
-  pending: boolean;
-  canApply: boolean;
+export function ReasonActionTools({ label, tone, pending, canApply }: {
+  label: string; tone: keyof typeof buttonTone; pending: boolean; canApply: boolean;
 }) {
   return (
     <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">

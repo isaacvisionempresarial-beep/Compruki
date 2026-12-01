@@ -16,13 +16,8 @@ export function ProfitabilityResultRowMetaSources({ row }: { row: ProductResult 
       <ul className="mt-2 space-y-1 text-sm leading-5">
         {row.sources.map((source) => (
           <li key={source.number}>
-            <a href={orderFocusHref(source.number)} className="font-semibold text-accent-strong">
-              {source.number}
-            </a>
-            <span className="text-muted">
-              {" "}
-              · {STATUS_LABEL[source.status]}. {sourceNote(source)}
-            </span>
+            <a href={orderFocusHref(source.number)} className="font-semibold text-accent-strong">{source.number}</a>
+            <span className="text-muted">{" "}· {STATUS_LABEL[source.status]}. {sourceNote(source)}</span>
           </li>
         ))}
       </ul>

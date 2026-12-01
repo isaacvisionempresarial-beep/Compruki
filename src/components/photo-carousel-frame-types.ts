@@ -2,13 +2,8 @@ import type { PointerEvent, ReactNode } from "react";
 import type { PhotoSlide } from "@/components/photo-carousel-types";
 
 export type PhotoCarouselFrameProps = {
-  label: string;
-  frameClassName: string;
-  roundedClassName: string;
-  multiple: boolean;
-  moveTitle: string;
-  openTitle: string;
-  photoTitle: string;
+  label: string; frameClassName: string; roundedClassName: string; multiple: boolean;
+  moveTitle: string; openTitle: string; photoTitle: string;
   onOpen?: () => void;
   openLabel: string;
   onPointerDown: (event: PointerEvent<HTMLDivElement>) => void;
@@ -19,8 +14,5 @@ export type PhotoCarouselFrameProps = {
   photo: ReactNode;
   corner?: ReactNode;
   slides: PhotoSlide[];
-  current: number;
-  count: number;
-  dense: boolean;
-  compact: boolean;
+  current: number; count: number; dense: boolean; compact: boolean;
 };

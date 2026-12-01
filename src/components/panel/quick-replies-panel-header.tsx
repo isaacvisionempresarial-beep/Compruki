@@ -2,12 +2,7 @@
 
 import { quickRepliesCard as card, quickRepliesLabelCap as labelCap } from "@/components/panel/quick-replies-panel-shared";
 
-export function QuickRepliesPanelHeader({ replyCount, ready, error, flash }: {
-  replyCount: number;
-  ready: boolean;
-  error: string | null | undefined;
-  flash: string | null | undefined;
-}) {
+export function QuickRepliesPanelHeader({ replyCount, ready, error, flash }: { replyCount: number; ready: boolean; error: string | null | undefined; flash: string | null | undefined; }) {
   return (
     <>
       <p className={labelCap}>Inbox</p>

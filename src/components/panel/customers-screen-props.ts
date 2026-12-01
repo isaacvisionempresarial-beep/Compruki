@@ -11,14 +11,10 @@ export type CustomersScreenProps = {
   assignees?: CrmAssignee[];
   actorUserId?: string;
   initialBoardFilter?: BoardFilter;
-  tableReady: boolean;
-  pipelineReady?: boolean;
-  crmProReady?: boolean;
+  tableReady: boolean; pipelineReady?: boolean; crmProReady?: boolean;
   priority?: AgentPriority | null;
   ag07Enabled?: boolean;
-  flash?: string | null;
-  error?: string | null;
-  policyError?: string | null;
+  flash?: string | null; error?: string | null; policyError?: string | null;
   /** Quién tiene whatsapp_manage; sin eso el Inbox redirige y frustra. */
   canOpenInbox?: boolean;
   /** Conteos exactos del tablero (DB); el listado local puede ser un subset del tope 400. */

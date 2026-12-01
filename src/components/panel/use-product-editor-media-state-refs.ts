@@ -8,15 +8,11 @@ export function useProductEditorMediaStateRefs() {
   const previewsRef = useRef<string[]>([]), videoUrlRef = useRef<string | null>(null);
   const [pendingPreviews, setPendingPreviews] = useState<string[]>([]);
   const [videoPreview, setVideoPreview] = useState<string | null>(null);
-  const [imageNote, setImageNote] = useState<string | null>(null);
-  const [imageError, setImageError] = useState<string | null>(null);
-  const [removed, setRemoved] = useState<string[]>([]);
-  const [photoIndex, setPhotoIndex] = useState(0);
-  const [clearVideo, setClearVideo] = useState(false);
+  const [imageNote, setImageNote] = useState<string | null>(null), [imageError, setImageError] = useState<string | null>(null);
+  const [removed, setRemoved] = useState<string[]>([]), [photoIndex, setPhotoIndex] = useState(0), [clearVideo, setClearVideo] = useState(false);
 
   useEffect(() => {
-    const previews = previewsRef;
-    const videoUrl = videoUrlRef;
+    const previews = previewsRef, videoUrl = videoUrlRef;
     return () => {
       for (const url of previews.current) URL.revokeObjectURL(url);
       if (videoUrl.current) URL.revokeObjectURL(videoUrl.current);

@@ -14,14 +14,9 @@ export function InboxThreadMessageBubble({ msg, brokenMediaIds, setBrokenMediaId
   const author = msg.direction === "outbound" ? outboundAuthor(msg.createdBy) : null;
   const mark = deliveryMark(msg.deliveryStatus, msg.direction === "outbound", msg.deliveryDetail);
   const copied = copiedMsgId === msg.id;
-
+  const tone = cx("block w-full max-w-[min(88%,26rem)] rounded-[10px] px-2.5 py-1.5 text-left text-[13px] leading-snug", inboxBubbleTone(msg.direction === "outbound", failed, author?.kind === "bot"));
   return (
-    <button
-      type="button"
-      className={cx("block w-full max-w-[min(88%,26rem)] rounded-[10px] px-2.5 py-1.5 text-left text-[13px] leading-snug", inboxBubbleTone(msg.direction === "outbound", failed, author?.kind === "bot"))}
-      title={copied ? "Copiado" : "Clic para copiar"}
-      onClick={() => void copyMessageBody(msg.id, msg.body)}
-    >
+    <button type="button" className={tone} title={copied ? "Copiado" : "Clic para copiar"} onClick={() => void copyMessageBody(msg.id, msg.body)}>
       <InboxThreadMessageBubbleAuthor msg={msg} />
       <InboxThreadMessageMedia msg={msg} brokenMediaIds={brokenMediaIds} setBrokenMediaIds={setBrokenMediaIds} />
       <p className="whitespace-pre-wrap">{msg.body}</p>

@@ -3,15 +3,8 @@
 import { startTransition } from "react";
 import type { CreateInboxCrmMutationsInput } from "@/components/panel/use-inbox-crm-mutations-factory-types";
 
-export function createInboxCrmSnoozeHelper({
-  active,
-  activeFollowup,
-  savingCrmMeta,
-  crmMetaAction,
-  crmTriageAdvanceIntentRef,
-}: Pick<
-  CreateInboxCrmMutationsInput,
-  "active" | "activeFollowup" | "savingCrmMeta" | "crmMetaAction" | "crmTriageAdvanceIntentRef"
+export function createInboxCrmSnoozeHelper({ active, activeFollowup, savingCrmMeta, crmMetaAction, crmTriageAdvanceIntentRef }: Pick<
+  CreateInboxCrmMutationsInput, "active" | "activeFollowup" | "savingCrmMeta" | "crmMetaAction" | "crmTriageAdvanceIntentRef"
 >) {
   return function snoozeActiveCrm(duePreset: "today" | "tomorrow" | "plus2" | "plus7" | "clear") {
     if (!active?.id || !activeFollowup || savingCrmMeta) return;
@@ -22,8 +15,6 @@ export function createInboxCrmSnoozeHelper({
     fd.set("assignedTo", activeFollowup.assignedTo);
     fd.set("duePreset", duePreset);
     crmTriageAdvanceIntentRef.current = true;
-    startTransition(() => {
-      crmMetaAction(fd);
-    });
+    startTransition(() => { crmMetaAction(fd); });
   };
 }

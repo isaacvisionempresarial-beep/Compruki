@@ -1,11 +1,6 @@
 import { normalizePriority, type FollowupPriority } from "@/server/followups-core";
 
-export function buildFollowupMetaPatch(input: {
-  assignedTo?: string;
-  dueAt?: string | null;
-  priority?: FollowupPriority;
-  note?: string;
-}): { error: string | null; patch: Record<string, unknown> } {
+export function buildFollowupMetaPatch(input: { assignedTo?: string; dueAt?: string | null; priority?: FollowupPriority; note?: string }): { error: string | null; patch: Record<string, unknown> } {
   const patch: Record<string, unknown> = {};
   if (input.assignedTo !== undefined) patch.assigned_to = input.assignedTo.trim().slice(0, 80);
   if (input.priority !== undefined) patch.priority = normalizePriority(input.priority);

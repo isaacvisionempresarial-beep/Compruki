@@ -4,14 +4,7 @@ import { OrderEditorToolsActionsReason } from "@/components/panel/order-editor-t
 import { OrderEditorToolsActionsSimple } from "@/components/panel/order-editor-tools-actions-simple";
 import type { OrderEditorToolsActionsProps } from "@/components/panel/order-editor-tools-actions-props";
 
-export function OrderEditorToolsActions({
-  order,
-  sizeGuides,
-  canManageOrderMoney,
-  action,
-  pending,
-  error,
-}: OrderEditorToolsActionsProps) {
+export function OrderEditorToolsActions({ order, sizeGuides, canManageOrderMoney, action, pending, error }: OrderEditorToolsActionsProps) {
   const actions = actionsFor(order, sizeGuides);
 
   return (

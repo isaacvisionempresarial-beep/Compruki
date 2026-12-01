@@ -10,25 +10,20 @@ export async function inviteTeamMember(tenantId: string, input: { email: string;
   const admin = createAdminSupabase();
   const role = await loadInviteRole(admin, tenantId, input.roleId);
 
-  let userId = await findAuthUserIdByEmail(email);
-  let invited = false;
+  let userId = await findAuthUserIdByEmail(email), invited = false;
 
   if (userId) {
-    const { data: existing } = await admin.from("memberships").select("id")
-      .eq("tenant_id", tenantId).eq("user_id", userId).maybeSingle();
+    const { data: existing } = await admin.from("memberships").select("id").eq("tenant_id", tenantId).eq("user_id", userId).maybeSingle();
     if (existing?.id) throw new Error("Ese correo ya tiene acceso al panel.");
   } else {
     const { data, error } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: siteUrl("/auth/callback?next=/panel") });
     if (error || !data.user) throw new Error(error?.message || "No se pudo enviar la invitación.");
-    userId = data.user.id;
-    invited = true;
+    userId = data.user.id; invited = true;
   }
 
   const membership = await insertTeamMembership({
-    tenantId, userId, roleId: role.id,
-    mirrorRole: role.key === "owner" ? "owner" : "operator",
-    inviteStatus: invited ? "pending" : "active",
-    email,
+    tenantId, userId, roleId: role.id, email,
+    mirrorRole: role.key === "owner" ? "owner" : "operator", inviteStatus: invited ? "pending" : "active",
   });
 
   return { invited, membershipId: membership.id, userId };

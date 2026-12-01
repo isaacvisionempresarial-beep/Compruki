@@ -15,18 +15,13 @@ export function useInboxOpenNavigate({ filter, setFilter, activeId, router }: { 
     else url.searchParams.set("f", nextFilter);
     if (activeId) url.searchParams.set("c", activeId);
     else url.searchParams.delete("c");
-    url.searchParams.delete("phone");
-    url.searchParams.delete("name");
+    url.searchParams.delete("phone"); url.searchParams.delete("name");
     const next = `${url.pathname}${url.search}${url.hash}`;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (next === current) return;
     // Presión WA: remount RSC para hidratar la cola; resto: solo URL.
-    if (isPressureFilter(nextFilter) || isPressureFilter(filter)) {
-      router.replace(next);
-    } else {
-      window.history.replaceState(null, "", next);
-    }
+    if (isPressureFilter(nextFilter) || isPressureFilter(filter)) router.replace(next);
+    else window.history.replaceState(null, "", next);
   }
-
   return { navigateInboxFilter };
 }

@@ -10,10 +10,7 @@ export function AgentsLiteRoles({ ag05, ag06, ag07, ag08, ag09, ag10, ag11 }: Ag
   if (!ag05 && !ag06 && !ag07 && !ag08 && !ag09 && !ag10 && !ag11) return null;
 
   return (
-    <section
-      className="elevate-1 mt-4 space-y-3 rounded-[14px] border border-line bg-card px-4 py-3"
-      aria-labelledby="en-uso-lite"
-    >
+    <section className="elevate-1 mt-4 space-y-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="en-uso-lite">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">En uso</p>
       <h2 id="en-uso-lite" className="sr-only">Roles lite activos</h2>
       {ag05 ? <AgentsLiteRoleAg05 role={ag05} /> : null}

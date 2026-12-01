@@ -12,13 +12,8 @@ export function CloseBasisControl({ basis, onChange, name, wide = false }: Close
           <label key={item.id} className="cursor-pointer">
             <input
               type="radio" name={name} value={item.id} checked={basis === item.id}
-              title={
-                item.id === "movidos"
-                  ? "Movidos incluye un pedido viejo si cambió en el período. El total guardado sigue siendo el del pedido. No cobra."
-                  : "Creados mira solo la fecha en que entró el pedido. No cobra ni cambia el total guardado."
-              }
-              onChange={() => onChange(item.id)}
-              className="peer sr-only"
+              title={item.id === "movidos" ? "Movidos incluye un pedido viejo si cambió en el período. El total guardado sigue siendo el del pedido. No cobra." : "Creados mira solo la fecha en que entró el pedido. No cobra ni cambia el total guardado."}
+              onChange={() => onChange(item.id)} className="peer sr-only"
             />
             <span className={cx("flex min-h-8 items-center justify-center rounded-[8px] px-2.5 text-sm font-semibold peer-focus-visible:outline peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#25C7A5]", basis === item.id ? "bg-primary text-on-dark" : "text-muted")}>
               {item.label}

@@ -8,9 +8,7 @@ export function OrderPreparePanelPackBody({ pack, copied, onCopyHandoff }: Order
       <OrderPreparePanelPackBodyBlockers pack={pack} />
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Checklist</p>
-        <ul className="mt-1 space-y-1.5 text-sm text-muted">
-          {pack.checklist.map((line) => <li key={line}>{line}</li>)}
-        </ul>
+        <ul className="mt-1 space-y-1.5 text-sm text-muted">{pack.checklist.map((line) => <li key={line}>{line}</li>)}</ul>
       </div>
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Texto para sync</p>
@@ -18,9 +16,7 @@ export function OrderPreparePanelPackBody({ pack, copied, onCopyHandoff }: Order
       </div>
       <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        <button type="button" title="Copiarlo no crea el pedido en el proveedor." onClick={onCopyHandoff} className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">
-          {copied === "ok" ? "Texto copiado" : "Copiar texto"}
-        </button>
+        <button type="button" title="Copiarlo no crea el pedido en el proveedor." onClick={onCopyHandoff} className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">{copied === "ok" ? "Texto copiado" : "Copiar texto"}</button>
       </nav>
       <OrderPreparePanelPackBodyCopyStatus copied={copied} />
     </>

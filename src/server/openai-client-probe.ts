@@ -3,10 +3,7 @@ import { runOpenAIProbe } from "@/server/openai-client-probe-run";
 
 const PROBE_CACHE_MS = 60_000;
 
-type CacheEntry = {
-  at: number;
-  result: OpenAIProbeResult;
-};
+type CacheEntry = { at: number; result: OpenAIProbeResult };
 
 let probeCache: CacheEntry | null = null;
 
@@ -17,9 +14,7 @@ let probeCache: CacheEntry | null = null;
 export async function probeOpenAI(options?: { force?: boolean }): Promise<OpenAIProbeResult> {
   const now = Date.now();
 
-  if (!options?.force && probeCache && now - probeCache.at < PROBE_CACHE_MS) {
-    return probeCache.result;
-  }
+  if (!options?.force && probeCache && now - probeCache.at < PROBE_CACHE_MS) return probeCache.result;
 
   const result = await runOpenAIProbe();
   probeCache = { at: Date.now(), result };

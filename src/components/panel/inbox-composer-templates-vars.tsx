@@ -14,12 +14,7 @@ export function InboxComposerTemplatesVars({ templatePositions, templateVarValue
           <span className="text-[10px] font-bold tracking-wide text-muted uppercase">{`{{${position}}}`}</span>
           <input
             value={templateVarValues[String(position)] || ""}
-            onChange={(event) =>
-              setTemplateVarValues((prev) => ({
-                ...prev,
-                [String(position)]: event.target.value,
-              }))
-            }
+            onChange={(event) => setTemplateVarValues((prev) => ({ ...prev, [String(position)]: event.target.value }))}
             placeholder={position === 1 ? "Nombre" : `Valor ${position}`}
             className={cx(ctrl, "w-[8.5rem]")}
             required

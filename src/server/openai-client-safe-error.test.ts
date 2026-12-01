@@ -9,16 +9,9 @@ vi.mock("openai", () => ({
 describe("openai-client safe error", () => {
   const originalKey = process.env.OPENAI_API_KEY;
 
-  beforeEach(() => {
-    listMock.mockReset();
-    delete process.env.OPENAI_API_KEY;
-    vi.resetModules();
-  });
+  beforeEach(() => { listMock.mockReset(); delete process.env.OPENAI_API_KEY; vi.resetModules(); });
 
-  afterEach(() => {
-    if (originalKey === undefined) delete process.env.OPENAI_API_KEY;
-    else process.env.OPENAI_API_KEY = originalKey;
-  });
+  afterEach(() => { if (originalKey === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = originalKey; });
 
   it("no filtra la clave en errores de autenticación", async () => {
     process.env.OPENAI_API_KEY = "sk-secret-should-not-leak";

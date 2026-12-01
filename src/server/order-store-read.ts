@@ -6,9 +6,7 @@ export { allocateOrderId } from "@/server/order-store-io";
 export { appendOrderHistory } from "@/server/order-store-read-history";
 export { getOrder, findOrderForCustomer } from "@/server/order-store-read-lookup";
 
-export async function listOrders() {
-  return (await readOrders()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-}
+export async function listOrders() { return (await readOrders()).sort((a, b) => b.createdAt.localeCompare(a.createdAt)); }
 
 /** Conteos por estado vía columnas 028; si falta migración, cuenta en memoria. */
 export async function countOrdersByStatus() {
@@ -21,14 +19,11 @@ export async function countOrdersByStatus() {
 
 export async function countOrdersForSku(sku: string) {
   const needle = sku.trim().toUpperCase();
-  if (!needle) return 0;
-  return (await readOrders()).filter((order) => order.lines.some((line) => line.sku === needle)).length;
+  return needle ? (await readOrders()).filter((order) => order.lines.some((line) => line.sku === needle)).length : 0;
 }
 
 export async function storedLinesForSku(sku: string) { return storedSkuLines(await readOrders(), sku); }
 
 export async function skusWithOrders() {
-  const skus = new Set<string>();
-  for (const order of await readOrders()) for (const line of order.lines) skus.add(line.sku);
-  return skus;
+  return new Set<string>((await readOrders()).flatMap((order) => order.lines.map((line) => line.sku)));
 }

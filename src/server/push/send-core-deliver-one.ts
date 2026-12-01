@@ -9,22 +9,14 @@ export async function deliverPushToSubscription(
 ): Promise<boolean> {
   try {
     await sendNotification(
-      {
-        endpoint: row.endpoint,
-        keys: { p256dh: row.p256dh, auth: row.auth },
-      },
+      { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
       body,
       { TTL: 60 * 60, urgency: payload.kind === "order_incidencia" ? "high" : "normal" },
     );
     return true;
   } catch (error) {
-    const status =
-      error && typeof error === "object" && "statusCode" in error
-        ? Number((error as { statusCode?: number }).statusCode)
-        : 0;
-    if (status === 404 || status === 410) {
-      await deletePushSubscriptionByEndpoint(row.endpoint);
-    }
+    const status = error && typeof error === "object" && "statusCode" in error ? Number((error as { statusCode?: number }).statusCode) : 0;
+    if (status === 404 || status === 410) await deletePushSubscriptionByEndpoint(row.endpoint);
     return false;
   }
 }

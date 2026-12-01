@@ -6,25 +6,21 @@ export { filterExplorerProducts, buildLocalExplorerBullets } from "@/server/agen
 
 /** AG-02 · get_catalog_categories — solo catálogo propio. */
 export async function getCatalogCategories(): Promise<string[]> {
-  const products = await listProducts();
-  const names = products.map((product) => product.category.trim()).filter(Boolean);
+  const names = (await listProducts()).map((product) => product.category.trim()).filter(Boolean);
   return [...new Set(names)].sort((a, b) => a.localeCompare(b, "es"));
 }
 
 /** AG-02 · get_product_details — ficha local por SKU. */
 export async function getProductDetails(sku: string): Promise<ExplorerProduct | null> {
-  const products = await listProducts();
-  const product = products.find((item) => item.sku === sku.trim().toUpperCase());
+  const product = (await listProducts()).find((item) => item.sku === sku.trim().toUpperCase());
   return product ? toExplorer(product) : null;
 }
 
 /** AG-02 · search_provider_products (modo local). No consulta Dropi. Deja trazado source=catalogo_local. */
 export async function searchLocalCatalog(query = "", category = ""): Promise<ExplorerShortlist> {
-  const products = await listProducts();
   const categories = await getCatalogCategories();
-  const results = filterExplorerProducts(products.map(toExplorer), query, category);
-  const q = query.trim();
-  const cat = category.trim();
+  const results = filterExplorerProducts((await listProducts()).map(toExplorer), query, category);
+  const [q, cat] = [query.trim(), category.trim()];
 
   return {
     query: q, category: cat, sourceLabel: "Catálogo local de la tienda piloto", dropiLive: false,

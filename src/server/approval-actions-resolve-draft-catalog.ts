@@ -1,12 +1,8 @@
 import { revalidatePath } from "next/cache";
 import { applyApprovedContentDraft } from "@/server/catalog-store";
-import type { PendingContentDraftRow } from "@/server/approval-actions-resolve-draft-persist";
-import { revertContentDraftToPending } from "@/server/approval-actions-resolve-draft-persist";
+import { revertContentDraftToPending, type PendingContentDraftRow } from "@/server/approval-actions-resolve-draft-persist";
 
-export async function applyResolvedDraftToCatalog(
-  draft: PendingContentDraftRow, title: string, body: string, cta: string,
-  actorName: string, tenantId: string, id: string,
-): Promise<{ error: string | null; applyNote: string }> {
+export async function applyResolvedDraftToCatalog(draft: PendingContentDraftRow, title: string, body: string, cta: string, actorName: string, tenantId: string, id: string): Promise<{ error: string | null; applyNote: string }> {
   const channel = String(draft.channel) as "ficha" | "anuncio" | "whatsapp";
   const sku = String(draft.product_sku);
   const applied = await applyApprovedContentDraft({ sku, channel, title, body, cta }, actorName);

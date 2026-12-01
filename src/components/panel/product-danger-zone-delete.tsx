@@ -5,14 +5,7 @@ import type { ProductDangerZoneDeleteProps } from "@/components/panel/product-da
 
 export function ProductDangerZoneDelete({ product, confirmDelete, setConfirmDelete, deleteAction, deletePending }: ProductDangerZoneDeleteProps) {
   if (confirmDelete) {
-    return (
-      <ProductDangerZoneDeleteConfirm
-        product={product}
-        setConfirmDelete={setConfirmDelete}
-        deleteAction={deleteAction}
-        deletePending={deletePending}
-      />
-    );
+    return <ProductDangerZoneDeleteConfirm product={product} setConfirmDelete={setConfirmDelete} deleteAction={deleteAction} deletePending={deletePending} />;
   }
   return (
     <button

@@ -8,16 +8,9 @@ export function getBrandGuidelines() {
 
 export function factsFromProduct(product: CatalogProduct): ProductFacts {
   return {
-    sku: product.sku,
-    title: product.title,
-    category: product.category.trim(),
-    price: product.price,
-    priceLabel: formatCop(product.price),
-    margin: productMargin(product),
-    published: product.published,
-    available: product.available,
-    variants: product.variants,
-    sizeKind: product.sizeKind ?? null,
+    sku: product.sku, title: product.title, category: product.category.trim(),
+    price: product.price, priceLabel: formatCop(product.price), margin: productMargin(product),
+    published: product.published, available: product.available, variants: product.variants, sizeKind: product.sizeKind ?? null,
     description: product.description,
     highlights: product.highlights,
     externalRef: product.externalRef.trim(),

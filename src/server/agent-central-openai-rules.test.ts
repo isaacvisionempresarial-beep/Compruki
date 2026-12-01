@@ -9,8 +9,7 @@ describe("planRouteFromRules", () => {
   });
 
   it("detecta borrador de contenido", () => {
-    const plan = planRouteFromRules("borrador anuncio faja");
-    expect(plan.wantsContent).toBe(true); expect(plan.wantsMargin).toBe(false);
+    expect(planRouteFromRules("borrador anuncio faja")).toMatchObject({ wantsContent: true, wantsMargin: false });
   });
 
   it("enruta Inbox y bot sin activar solo catálogo", () => {
@@ -24,8 +23,5 @@ describe("planRouteFromRules", () => {
     expect(plan.orderNumber).toMatch(/PED-?120/i);
   });
 
-  it("enruta preguntas de ficha", () => {
-    const plan = planRouteFromRules("pregunta abierta asesor AG-05");
-    expect(plan.wantsQuestions).toBe(true);
-  });
+  it("enruta preguntas de ficha", () => expect(planRouteFromRules("pregunta abierta asesor AG-05").wantsQuestions).toBe(true));
 });

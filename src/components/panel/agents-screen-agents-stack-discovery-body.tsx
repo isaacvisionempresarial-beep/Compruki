@@ -7,22 +7,11 @@ export function AgentsScreenAgentsStackDiscoveryBody(props: AgentsScreenAgentsSt
   const { explorer, creator, ag02, ag03, canApproveCatalog } = props;
   return (
     <>
-      <AgentsExplorerPanel
-        explorer={explorer}
-        creatorSku={creator.selectedSku}
-        enabled={ag02}
-        canApproveCatalog={canApproveCatalog}
-      />
+      <AgentsExplorerPanel explorer={explorer} creatorSku={creator.selectedSku} enabled={ag02} canApproveCatalog={canApproveCatalog} />
       <ContentCreatorPanel
-        products={creator.products}
-        selectedSku={creator.selectedSku}
-        facts={creator.facts}
-        drafts={creator.drafts}
-        saved={creator.saved}
-        preserveQuery={explorer.query}
-        preserveCategory={explorer.category}
-        enabled={ag03}
-        canTurnOn={canApproveCatalog}
+        products={creator.products} selectedSku={creator.selectedSku} facts={creator.facts}
+        drafts={creator.drafts} saved={creator.saved} preserveQuery={explorer.query}
+        preserveCategory={explorer.category} enabled={ag03} canTurnOn={canApproveCatalog}
       />
       <AgentsScreenAgentsStackDiscoveryExtras {...props} />
     </>

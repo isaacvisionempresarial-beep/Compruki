@@ -4,20 +4,9 @@ import { CustomersContactsPanelCardFormActions } from "@/components/panel/custom
 import { CustomersContactsPanelCardFormFields } from "@/components/panel/customers-contacts-panel-card-form-fields";
 import { createFollowupAction } from "@/server/followup-actions";
 
-export function CustomersContactsPanelCardForm({
-  contact,
-  boardFilter,
-  assignees,
-  tableReady,
-  crmProReady,
-  canOpenInbox,
-}: {
-  contact: CrmContact;
-  boardFilter: BoardFilter;
-  assignees: CrmAssignee[];
-  tableReady: boolean;
-  crmProReady: boolean;
-  canOpenInbox: boolean;
+export function CustomersContactsPanelCardForm({ contact, boardFilter, assignees, tableReady, crmProReady, canOpenInbox }: {
+  contact: CrmContact; boardFilter: BoardFilter; assignees: CrmAssignee[];
+  tableReady: boolean; crmProReady: boolean; canOpenInbox: boolean;
 }) {
   return (
     <form action={createFollowupAction} className="mt-1.5 space-y-1">

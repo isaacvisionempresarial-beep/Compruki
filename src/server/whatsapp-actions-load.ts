@@ -1,7 +1,5 @@
 import { assertPanelAccess } from "@/server/panel-auth";
-import {
-  listRecentWhatsAppMessages, readWhatsAppConnection, type RecentWaMessage, type WhatsAppConnectionState,
-} from "@/server/whatsapp/connection";
+import { listRecentWhatsAppMessages, readWhatsAppConnection, type RecentWaMessage, type WhatsAppConnectionState } from "@/server/whatsapp/connection";
 import { siteUrl } from "@/lib/site-url";
 import { loadManagedTemplates } from "@/server/whatsapp-actions-load-templates";
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions-types";

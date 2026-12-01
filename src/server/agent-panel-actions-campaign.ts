@@ -1,9 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { generateCampaignDraft } from "@/server/agent-campaign-draft";
-import { agentDeniedRedirect, evaluateAgentPolicy } from "@/server/agent-policy";
-import { recordAgentRun } from "@/server/agent-runs";
+import { runCampaignDraft } from "@/server/agent-panel-actions-campaign-run";
 import { agentesRedirect, requireAgentsAccess } from "@/server/agent-panel-actions-shared";
 
 export async function generateCampaignDraftAction(formData: FormData) {
@@ -17,21 +15,5 @@ export async function generateCampaignDraftAction(formData: FormData) {
   const who = { createdBy: access.user.id, actorName: access.actorName };
 
   if (!campanaSku) redirect(agentesRedirect({ q, categoria, sku }));
-
-  const policy = await evaluateAgentPolicy("AG-08");
-  if (!policy.ok) {
-    await recordAgentRun({ agentId: "AG-08", status: "cancelled", summary: policy.reason, ...who });
-    redirect(agentDeniedRedirect("AG-08", policy.reason, { q, categoria, sku, campanaSku }));
-  }
-
-  const draft = await generateCampaignDraft(campanaSku);
-
-  await recordAgentRun({
-    agentId: "AG-08", status: draft ? "succeeded" : "failed", costEstimateCop: draft?.costEstimateCop ?? 0,
-    summary: draft
-      ? `Publicidad ${draft.via === "openai" ? "openai" : "plantilla"} · ${draft.sku} · ${draft.headline.slice(0, 80)} · no compró anuncios ni publicó`
-      : `Publicidad · SKU ${campanaSku} no encontrado en catálogo local`, ...who,
-  });
-
-  redirect(agentesRedirect({ q, categoria, sku, campanaSku, campana: "1" }));
+  redirect(await runCampaignDraft(campanaSku, { q, categoria, sku }, who));
 }

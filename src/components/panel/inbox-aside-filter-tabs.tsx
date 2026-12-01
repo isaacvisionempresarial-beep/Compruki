@@ -16,13 +16,7 @@ export function InboxAsideFilterTabs({
   return (
     <>
       {INBOX_ASIDE_FILTER_GROUPS.map((group) => (
-        <InboxAsideFilterTabsGroup
-          key={group.label}
-          group={group}
-          filter={filter}
-          navigateInboxFilter={navigateInboxFilter}
-          filterCounts={filterCounts}
-        />
+        <InboxAsideFilterTabsGroup key={group.label} group={group} filter={filter} navigateInboxFilter={navigateInboxFilter} filterCounts={filterCounts} />
       ))}
     </>
   );

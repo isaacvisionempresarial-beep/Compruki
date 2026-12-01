@@ -1,15 +1,8 @@
 import { cx } from "@/lib/cx";
 
 /** Logotipo oficial COMPRUKÍ (PNG con fondo transparente). */
-export function BrandLogo({
-  className,
-  priority = false,
-  title,
-  onDark = false,
-}: {
-  className?: string;
-  priority?: boolean;
-  title?: string;
+export function BrandLogo({ className, priority = false, title, onDark = false }: {
+  className?: string; priority?: boolean; title?: string;
   /** Versión clara para fondos oscuros (panel). */
   onDark?: boolean;
 }) {

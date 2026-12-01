@@ -1,10 +1,6 @@
 "use client";
 import { inputClass, LoginField } from "@/components/auth/login-screen-shared";
-type Props = {
-  email: string; setEmail: (value: string) => void;
-  currentPassword: string; setCurrentPassword: (value: string) => void;
-  visible: boolean;
-};
+type Props = { email: string; setEmail: (value: string) => void; currentPassword: string; setCurrentPassword: (value: string) => void; visible: boolean };
 export function LoginNewPasswordPanelCurrent({ email, setEmail, currentPassword, setCurrentPassword, visible }: Props) {
   return (
     <>

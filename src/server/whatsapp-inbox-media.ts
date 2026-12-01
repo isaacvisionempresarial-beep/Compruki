@@ -1,15 +1,8 @@
 import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
 import { downloadWhatsAppMedia } from "@/server/whatsapp/meta-client";
-import {
-  loadCachedInboxMedia,
-  saveCachedInboxMedia,
-} from "@/server/whatsapp-inbox-media-cache";
+import { loadCachedInboxMedia, saveCachedInboxMedia } from "@/server/whatsapp-inbox-media-cache";
 
-export {
-  WHATSAPP_INBOX_MEDIA_BUCKET,
-  loadCachedInboxMedia,
-  saveCachedInboxMedia,
-} from "@/server/whatsapp-inbox-media-cache";
+export { WHATSAPP_INBOX_MEDIA_BUCKET, loadCachedInboxMedia, saveCachedInboxMedia } from "@/server/whatsapp-inbox-media-cache";
 
 /** Baja de Meta y guarda en cache (webhook / primer acceso). No lanza. */
 export async function prefetchInboxMediaFromMeta(

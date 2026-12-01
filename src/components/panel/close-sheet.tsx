@@ -7,24 +7,14 @@ import { CloseSheetTotalsSection } from "@/components/panel/close-sheet-totals-s
 import { useCloseSheetDerived } from "@/components/panel/close-sheet-derived";
 import type { CloseSheetProps } from "@/components/panel/close-sheet-props";
 
-export function CloseSheet({
-  orders, rest = [], period, basis, guides = [], priceGuides = [], costGuides = [], fieldId,
-}: CloseSheetProps) {
-  const { text, summary, products, periodShift, drifted, costDrifted } = useCloseSheetDerived({
-    orders, rest, period, basis, guides, priceGuides, costGuides,
-  });
+export function CloseSheet({ orders, rest = [], period, basis, guides = [], priceGuides = [], costGuides = [], fieldId }: CloseSheetProps) {
+  const { text, summary, products, periodShift, drifted, costDrifted } = useCloseSheetDerived({ orders, rest, period, basis, guides, priceGuides, costGuides });
 
   return (
     <section className="mt-3" aria-labelledby={`${fieldId}-titulo`}>
       <CloseSheetIntro fieldId={fieldId} period={period} basis={basis} drifted={drifted} costDrifted={costDrifted} periodShift={periodShift} />
       <CloseSheetTotalsSection summary={summary} />
-      <CloseSheetProductsSection
-        period={period}
-        products={products}
-        orders={orders}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-      />
+      <CloseSheetProductsSection period={period} products={products} orders={orders} priceGuides={priceGuides} costGuides={costGuides} />
       <CloseSheetCopySection fieldId={fieldId} text={text} />
     </section>
   );

@@ -15,14 +15,10 @@ export async function applyCatalogCosts(id: string, actorName: string) {
   if (adopted.error) return { error: adopted.error, order: null, saved: false };
   if (adopted.mode === "igual") return { error: null, order: current, saved: false };
 
+  const summary = catalogCostSummary(adopted.mode, current, adopted.lines);
   const order: StoreOrder = {
-    ...current,
-    lines: adopted.lines,
-    total: current.total,
-    history: [
-      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: catalogCostSummary(adopted.mode, current, adopted.lines) },
-      ...current.history,
-    ],
+    ...current, lines: adopted.lines, total: current.total,
+    history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary }, ...current.history],
   };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order, saved: true };

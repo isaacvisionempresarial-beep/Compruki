@@ -9,10 +9,7 @@ export function ClosedDepartmentFormFields({ orderId, department, setDepartment,
     <>
       <label className="text-sm font-semibold" htmlFor={`departamento-cerrado-${orderId}`}>
         Departamento
-        <select
-          id={`departamento-cerrado-${orderId}`} name="department" autoComplete="address-level1"
-          value={department} onChange={(event) => setDepartment(event.target.value)} className={freightInput}
-        >
+        <select id={`departamento-cerrado-${orderId}`} name="department" autoComplete="address-level1" value={department} onChange={(event) => setDepartment(event.target.value)} className={freightInput}>
           <option value="">Elegir</option>
           {colombiaDepartments.map((name) => <option key={name} value={name}>{name}</option>)}
         </select>

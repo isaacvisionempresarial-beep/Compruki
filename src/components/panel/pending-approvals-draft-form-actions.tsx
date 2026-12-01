@@ -3,12 +3,7 @@
 import type { ResolveApprovalState } from "@/server/approval-actions";
 import { PendingApprovalsDraftFormActionsTools } from "@/components/panel/pending-approvals-draft-form-actions-tools";
 
-export function PendingApprovalsDraftFormActions({ pending, approveDisabled, canApproveCatalog, state }: {
-  pending: boolean;
-  approveDisabled: boolean;
-  canApproveCatalog: boolean;
-  state: ResolveApprovalState;
-}) {
+export function PendingApprovalsDraftFormActions({ pending, approveDisabled, canApproveCatalog, state }: { pending: boolean; approveDisabled: boolean; canApproveCatalog: boolean; state: ResolveApprovalState }) {
   return (
     <>
       {approveDisabled ? (<p role="status" className="text-sm font-medium text-coral"> No se puede aprobar: el SKU no está en el catálogo local. Puedes rechazar el borrador. </p>) : null}

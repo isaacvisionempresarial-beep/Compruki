@@ -5,12 +5,7 @@ import { emptyMedia, readProducts, writeProducts, type MediaUpdate } from "@/ser
 import { buildSavedProduct } from "@/server/catalog-store-mutate-save-build";
 import { applyAndUploadProductMedia, unlinkLocalRemovedAssets } from "@/server/catalog-store-mutate-save-media";
 
-export async function saveProduct(
-  draft: ProductDraft,
-  actorName = DEMO_USER.name,
-  media: MediaUpdate = emptyMedia(),
-  historyLead = "",
-) {
+export async function saveProduct(draft: ProductDraft, actorName = DEMO_USER.name, media: MediaUpdate = emptyMedia(), historyLead = "") {
   const products = await readProducts();
   const error = validateProduct(draft, products);
   if (error) return { error, product: null };

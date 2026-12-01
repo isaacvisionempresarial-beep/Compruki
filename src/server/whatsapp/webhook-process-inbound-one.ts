@@ -19,9 +19,6 @@ export async function processOneWebhookInboundMessage(
     body: extracted.body, messageType: extracted.messageType, deliveryStatus: "received",
     deliveryDetail: extracted.mediaId ? `media:${extracted.mediaId}` : "",
   });
-  await afterInboundMessageStored({
-    tenantId, rowId, fromPhone, contactName,
-    body: extracted.body, mediaId: extracted.mediaId,
-  });
+  await afterInboundMessageStored({ tenantId, rowId, fromPhone, contactName, body: extracted.body, mediaId: extracted.mediaId });
   return true;
 }

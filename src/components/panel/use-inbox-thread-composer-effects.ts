@@ -17,9 +17,7 @@ export function useInboxThreadComposerEffects({ sendState, draftState, activeId,
     window.requestAnimationFrame(() => composerRef.current?.focus({ preventScroll: true }));
   }, [draftState.draft, draftState.ok, setDraft, composerRef]);
 
-  useEffect(() => {
-    setDraft("");
-  }, [activeId, composerKey, setDraft]);
+  useEffect(() => { setDraft(""); }, [activeId, composerKey, setDraft]);
 
   useEffect(() => {
     if (!withinCustomerWindow) return;

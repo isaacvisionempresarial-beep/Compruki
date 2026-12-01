@@ -11,24 +11,18 @@ export async function searchExplorerAction(formData: FormData) {
   const access = await requireAgentsAccess();
   if (!access) redirect("/ingresar?error=sin-acceso");
 
-  const q = String(formData.get("q") ?? "").trim();
-  const categoria = String(formData.get("categoria") ?? "").trim();
-  const sku = String(formData.get("sku") ?? "").trim();
+  const [q, categoria, sku] = ["q", "categoria", "sku"].map((key) => String(formData.get(key) ?? "").trim()) as [string, string, string];
 
   const policy = await evaluateAgentPolicy("AG-02");
   if (!policy.ok) {
-    await recordAgentRun({
-      agentId: "AG-02", status: "cancelled", summary: policy.reason,
-      createdBy: access.user.id, actorName: access.actorName,
-    });
+    await recordAgentRun({ agentId: "AG-02", status: "cancelled", summary: policy.reason, createdBy: access.user.id, actorName: access.actorName });
     redirect(agentDeniedRedirect("AG-02", policy.reason, { q, categoria, sku }));
   }
 
   const shortlist = await exploreCatalog(q, categoria);
   await recordAgentRun({
     agentId: "AG-02", status: "succeeded", costEstimateCop: shortlist.costEstimateCop,
-    summary: explorerRunSummary(shortlist, q, categoria),
-    createdBy: access.user.id, actorName: access.actorName,
+    summary: explorerRunSummary(shortlist, q, categoria), createdBy: access.user.id, actorName: access.actorName,
   });
 
   redirect(agentesRedirect({ q, categoria, sku, explorado: "1" }));

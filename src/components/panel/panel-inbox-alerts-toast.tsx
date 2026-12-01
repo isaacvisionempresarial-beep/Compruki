@@ -3,13 +3,7 @@
 import Link from "next/link";
 import type { PanelInboxPulseLatest } from "@/components/panel/panel-inbox-alerts-types";
 
-export function PanelInboxAlertsToast({
-  toast,
-  onDismiss,
-}: {
-  toast: PanelInboxPulseLatest;
-  onDismiss: () => void;
-}) {
+export function PanelInboxAlertsToast({ toast, onDismiss }: { toast: PanelInboxPulseLatest; onDismiss: () => void }) {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-14 z-40 flex justify-center px-3 sm:top-16 lg:justify-end lg:pr-8">
       <Link

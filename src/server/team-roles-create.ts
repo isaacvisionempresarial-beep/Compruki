@@ -3,15 +3,11 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { mapRole, type RoleRow } from "@/server/team-types";
 import { slugifyRoleKey } from "@/server/team-roles-create-slug";
 
-export async function createTeamRole(
-  tenantId: string,
-  input: { label: string; description?: string; permissions?: Partial<PanelPermissions> },
-) {
+export async function createTeamRole(tenantId: string, input: { label: string; description?: string; permissions?: Partial<PanelPermissions> }) {
   const label = input.label.trim();
   if (label.length < 2) throw new Error("El nombre del rol es muy corto.");
   const permissions = { ...emptyPermissions(false), ...normalizePermissions(input.permissions ?? {}) };
-  const admin = createAdminSupabase();
-  let key = slugifyRoleKey(label);
+  const admin = createAdminSupabase(), key = slugifyRoleKey(label);
   for (let i = 0; i < 5; i += 1) {
     const candidate = i === 0 ? key : `${key}_${i + 1}`;
     const { data, error } = await admin.from("panel_roles")

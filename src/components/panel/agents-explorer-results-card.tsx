@@ -3,10 +3,9 @@ import { publicationLabel } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 import type { ExplorerShortlist } from "@/server/agent-explorer";
 
-type Product = ExplorerShortlist["results"][number];
 const linkCls = "inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle";
 
-export function AgentsExplorerResultsCard({ product }: { product: Product }) {
+export function AgentsExplorerResultsCard({ product }: { product: ExplorerShortlist["results"][number] }) {
   return (
     <li className="elevate-1 rounded-[14px] border border-line bg-card px-4 py-3">
       <div className="flex items-start justify-between gap-3">
@@ -18,12 +17,9 @@ export function AgentsExplorerResultsCard({ product }: { product: Product }) {
         <span className="shrink-0 rounded-[10px] border border-line px-2 py-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Local</span>
       </div>
       <p className="mt-2 text-sm text-muted">{product.category} · {publicationLabel(product)} · Precio de la ficha {formatCop(product.price)}</p>
-      <p className="mt-1 text-sm">
-        Margen estimado {formatCop(product.margin)}. No es dinero cobrado.{product.variants.length > 0 ? ` · ${product.variants.length} variantes` : ""}
-      </p>
+      <p className="mt-1 text-sm">Margen estimado {formatCop(product.margin)}. No es dinero cobrado.{product.variants.length > 0 ? ` · ${product.variants.length} variantes` : ""}</p>
       <nav aria-label="Línea" className="mt-2 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Línea</span>
-        <Link href={`/panel/catalogo/${encodeURIComponent(product.sku)}`} className={linkCls}>Abrir en catálogo</Link>
+        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Línea</span><Link href={`/panel/catalogo/${encodeURIComponent(product.sku)}`} className={linkCls}>Abrir en catálogo</Link>
       </nav>
     </li>
   );

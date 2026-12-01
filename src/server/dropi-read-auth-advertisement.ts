@@ -5,11 +5,8 @@ import { advertisementMissingDocument, advertisementNamedHost, advertisementNoAu
 
 export async function readAuthorizationAdvertisement(): Promise<DropiAdvertisement> {
   const headerUrl = await metadataUrlFromMcp();
-  const candidates = [
-    headerUrl,
-    `https://${DROPI_MCP_HOST}/.well-known/oauth-protected-resource`,
-    `https://${DROPI_MCP_HOST}/.well-known/oauth-protected-resource/mcp`,
-  ].filter((value): value is string => Boolean(value));
+  const wellKnown = `https://${DROPI_MCP_HOST}/.well-known/oauth-protected-resource`;
+  const candidates = [headerUrl, wellKnown, `${wellKnown}/mcp`].filter((value): value is string => Boolean(value));
   let sawDocument = false;
   for (const candidate of candidates) {
     if (!officialDropiHost(candidate)) continue;
@@ -19,10 +16,7 @@ export async function readAuthorizationAdvertisement(): Promise<DropiAdvertiseme
     if (!body) continue;
     sawDocument = true;
     const hosts = authorizationHosts(body);
-    if (hosts.length > 0) {
-      const named = hosts.includes(DROPI_OAUTH_HOST) ? DROPI_OAUTH_HOST : hosts[0];
-      return advertisementNamedHost(named);
-    }
+    if (hosts.length > 0) return advertisementNamedHost(hosts.includes(DROPI_OAUTH_HOST) ? DROPI_OAUTH_HOST : hosts[0]);
   }
   return sawDocument ? advertisementNoAuthServer() : advertisementMissingDocument();
 }

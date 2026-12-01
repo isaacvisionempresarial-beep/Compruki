@@ -8,10 +8,7 @@ type ThreadStateSlice = Pick<
   "threadQuery" | "setThreadQuery"
 >;
 
-export function buildInboxScreenActiveThreadUiFeedbackArgs(
-  input: UseInboxScreenActiveThreadUiInput,
-  threadState: ThreadStateSlice,
-): UseInboxScreenActiveThreadFeedbackHotkeysInput {
+export function buildInboxScreenActiveThreadUiFeedbackArgs( input: UseInboxScreenActiveThreadUiInput, threadState: ThreadStateSlice ): UseInboxScreenActiveThreadFeedbackHotkeysInput {
   return {
     bootError: input.bootError, sendState: input.sendState, draftState: input.draftState,
     resolveFollowState: input.resolveFollowState, crmStageState: input.crmStageState,

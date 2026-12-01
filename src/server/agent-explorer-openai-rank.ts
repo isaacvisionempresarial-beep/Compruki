@@ -4,10 +4,7 @@ import { buildRankedExplorerShortlist } from "@/server/agent-explorer-openai-ran
 import { EXPLORER_RANK_SYSTEM } from "@/server/agent-explorer-openai-rank-system";
 
 export async function rankExplorerWithOpenAI(local: ExplorerShortlist): Promise<ExplorerShortlist> {
-  const keepLocal = () => {
-    rememberExplorerShortlist(local);
-    return local;
-  };
+  const keepLocal = () => { rememberExplorerShortlist(local); return local; };
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const payload = local.results.slice(0, 24).map((row) => ({
@@ -23,7 +20,5 @@ export async function rankExplorerWithOpenAI(local: ExplorerShortlist): Promise<
     const parsed = parseOpenAIExplorerPlan(completion.text, local.results);
     if (!parsed) return keepLocal();
     return buildRankedExplorerShortlist(local, parsed, completion.costEstimateCop);
-  } catch {
-    return keepLocal();
-  }
+  } catch { return keepLocal(); }
 }

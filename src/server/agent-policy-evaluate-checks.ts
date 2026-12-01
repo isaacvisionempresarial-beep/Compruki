@@ -1,15 +1,8 @@
 import { formatCop } from "@/lib/format";
 import type { AgentPolicy } from "@/server/agent-policy-types";
 
-export function agentPolicyFromConfig(input: {
-  agentId: string; enabled: boolean; monthlyBudgetCop: number; monthSpendCop: number;
-}): AgentPolicy {
-  if (!input.enabled) {
-    return {
-      ok: false, code: "disabled",
-      reason: `${input.agentId} está apagado. Actívalo en Presupuesto y activación (P0-IA).`,
-    };
-  }
+export function agentPolicyFromConfig(input: { agentId: string; enabled: boolean; monthlyBudgetCop: number; monthSpendCop: number }): AgentPolicy {
+  if (!input.enabled) return { ok: false, code: "disabled", reason: `${input.agentId} está apagado. Actívalo en Presupuesto y activación (P0-IA).` };
 
   if (input.monthlyBudgetCop > 0 && input.monthSpendCop >= input.monthlyBudgetCop) {
     return {

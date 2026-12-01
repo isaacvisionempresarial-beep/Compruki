@@ -11,13 +11,10 @@ export { updateMemberRoleAction } from "@/server/team-actions-members-role";
 export async function inviteTeamMemberAction(_state: TeamActionState, formData: FormData): Promise<TeamActionState> {
   const access = await assertPermission("users_manage");
   if (!access) return { error: "No tienes permiso para invitar usuarios.", ok: null, members: [], roles: [] };
-  const reply = async (error: string | null, ok: string | null): Promise<TeamActionState> => ({
-    error, ok, ...(await teamActionsSnapshot(access.tenantId)),
-  });
+  const reply = async (error: string | null, ok: string | null): Promise<TeamActionState> => ({ error, ok, ...(await teamActionsSnapshot(access.tenantId)) });
 
   try {
-    const email = String(formData.get("email") || "");
-    const roleId = String(formData.get("roleId") || "");
+    const [email, roleId] = [String(formData.get("email") || ""), String(formData.get("roleId") || "")];
     if (!roleId) return await reply("Elige un rol.", null);
     const result = await inviteTeamMember(access.tenantId, { email, roleId });
     revalidatePath("/panel/usuarios");

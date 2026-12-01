@@ -16,9 +16,7 @@ export function AgentsAnalystPanelScenariosBody({ scenarios }: AgentsAnalystPane
           </tr>
         </thead>
         <tbody>
-          {scenarios.map((row) => (
-            <AgentsAnalystPanelScenariosRow key={row.sku} row={row} />
-          ))}
+          {scenarios.map((row) => <AgentsAnalystPanelScenariosRow key={row.sku} row={row} />)}
         </tbody>
       </table>
     </div>

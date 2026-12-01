@@ -14,12 +14,7 @@ export function ConfirmationDeliveryDepartmentField({ department, setDepartment,
           : "Opcional. Lista de Colombia. La tienda puede confirmar sin él. El total guardado no cambia."
       }
     >
-      <select
-        id="department" name="department" autoComplete="address-level1"
-        value={department}
-        onChange={(event) => { setDepartment(event.target.value); setCity(""); }}
-        className={selectClass}
-      >
+      <select id="department" name="department" autoComplete="address-level1" value={department} onChange={(event) => { setDepartment(event.target.value); setCity(""); }} className={selectClass}>
         <option value="">Sin departamento</option>
         {departments.map((name) => <option key={name} value={name}>{name}</option>)}
       </select>

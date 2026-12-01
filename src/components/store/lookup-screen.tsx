@@ -11,10 +11,8 @@ const initialState: LookupOrderState = { error: null };
 
 export function LookupScreen() {
   const [state, formAction, pending] = useActionState(lookupOrderAction, initialState);
-  const [number, setNumber] = useState("");
-  const [phone, setPhone] = useState("");
-  const orderNumber = normalizeOrderNumber(number);
-  const phoneNumber = normalizePhone(phone);
+  const [number, setNumber] = useState(""), [phone, setPhone] = useState("");
+  const orderNumber = normalizeOrderNumber(number), phoneNumber = normalizePhone(phone);
   const canSearch = /^P-\d{4,6}$/.test(orderNumber) && /^3\d{9}$/.test(phoneNumber);
 
   return (

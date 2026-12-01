@@ -27,7 +27,4 @@ export function confirmedLabel(count: number) { return count === 1 ? "1 unidad c
 
 export function realizedLabel(count: number) { return count === 1 ? "1 unidad entregada y cobrada" : `${count} unidades entregadas y cobradas`; }
 
-export function figureValue(units: number, missing: number, amount: number) {
-  if (units > 0 && missing === units) return "Sin costo guardado";
-  return formatCop(amount);
-}
+export function figureValue(units: number, missing: number, amount: number) { if (units > 0 && missing === units) return "Sin costo guardado"; return formatCop(amount); }

@@ -10,21 +10,17 @@ export async function applySkuCatalogCosts(sku: string, actorName: string, scope
   if (!needle) return { error: "Falta el SKU.", saved: 0 };
   const product = (await listProducts()).find((item) => item.sku === needle);
   if (!product) return { error: "No encontré esa ficha.", saved: 0 };
+
   const guide = { sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions };
-  const orders = await readOrders();
-  const plans = orders.map((current) => ({ current, adopted: adoptSkuCosts(current, needle, guide) }));
-  const blocked = plans.find((plan) => plan.adopted.error)?.adopted.error;
-  if (blocked) return { error: blocked, saved: 0 };
+  const plans = (await readOrders()).map((current) => ({ current, adopted: adoptSkuCosts(current, needle, guide) }));
+  const blocked = plans.find((plan) => plan.adopted.error)?.adopted.error; if (blocked) return { error: blocked, saved: 0 };
   let saved = 0;
   const next = plans.map(({ current, adopted }) => {
     if (adopted.mode !== "reemplazar" || skuCostScope(current.status) !== scope) return current;
     saved += 1;
-    return {
-      ...current, lines: adopted.lines, total: current.total,
-      history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary: skuCostReplaceNote(scope) }, ...current.history],
-    } satisfies StoreOrder;
+    const entry = { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: skuCostReplaceNote(scope) };
+    return { ...current, lines: adopted.lines, total: current.total, history: [entry, ...current.history] } satisfies StoreOrder;
   });
-  if (saved === 0) return { error: null, saved: 0 };
-  await writeOrders(next);
+  if (saved > 0) await writeOrders(next);
   return { error: null, saved };
 }

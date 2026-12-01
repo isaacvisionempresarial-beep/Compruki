@@ -1,17 +1,6 @@
-export type AddLineProduct = {
-  sku: string;
-  title: string;
-  price: number;
-  cost: number;
-  shipping: number;
-  commissions: number;
-  sizeKind?: "talla" | "tamano";
-};
+export type AddLineProduct = { sku: string; title: string; price: number; cost: number; shipping: number; commissions: number; sizeKind?: "talla" | "tamano" };
 
-export function buildLineFromProduct(
-  product: AddLineProduct,
-  input: { variant: string; quantity: number },
-) {
+export function buildLineFromProduct(product: AddLineProduct, input: { variant: string; quantity: number }) {
   const variant = input.variant.trim();
   return {
     sku: product.sku,

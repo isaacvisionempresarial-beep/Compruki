@@ -16,10 +16,7 @@ export function getCustomerDraftPreview(orderNumber: string): CustomerMessageDra
 /** Solo tests. */
 export function clearCustomerDraftCache() { draftCache.clear(); }
 
-/**
- * AG-07 lite · borrador de mensaje al cliente.
- * No envía WhatsApp ni cambia el pedido.
- */
+/** AG-07 lite · borrador de mensaje al cliente. No envía WhatsApp ni cambia el pedido. */
 export async function generateCustomerMessageDraft(orderNumber: string): Promise<CustomerMessageDraft | null> {
   const needle = orderNumber.trim();
   if (!needle) return null;

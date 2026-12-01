@@ -4,11 +4,7 @@ import { inboxOpenCountQuery } from "@/server/whatsapp-inbox-read-counts-pressur
 
 const URGENT_WINDOW_LEFT_MS = 2 * 60 * 60 * 1000;
 
-export async function queryInboxOpsPressureRows(
-  tenantId: string,
-  actorUserId: string,
-  now: number,
-) {
+export async function queryInboxOpsPressureRows(tenantId: string, actorUserId: string, now: number) {
   const openCount = inboxOpenCountQuery(tenantId);
   const awaitingCount = () => openCount().eq("last_direction", "inbound");
   const windowClosedAt = new Date(now - CUSTOMER_WINDOW_MS).toISOString();

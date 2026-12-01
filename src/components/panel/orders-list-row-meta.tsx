@@ -6,9 +6,7 @@ export function OrdersListRowMeta({ order }: { order: StoreOrder }) {
   return (
     <>
       <span className="text-sm font-semibold tabular-nums md:pt-0.5 md:text-right">
-        <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-          Total guardado
-        </span>
+        <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Total guardado</span>
         {formatCop(order.total)}
       </span>
       <span className="md:pt-0.5">

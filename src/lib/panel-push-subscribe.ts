@@ -12,13 +12,8 @@ export async function subscribePanelPush(): Promise<{ ok: true } | { ok: false; 
   if (!publicKey) return { ok: false, error: "Push no está configurado en el servidor." };
 
   const registration = await navigator.serviceWorker.ready;
-  let subscription = await registration.pushManager.getSubscription();
-  if (!subscription) {
-    subscription = await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(publicKey),
-    });
-  }
+  const subscription = (await registration.pushManager.getSubscription())
+    ?? (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(publicKey) }));
 
   const json = subscription.toJSON();
   const res = await fetch("/api/push/subscribe", {

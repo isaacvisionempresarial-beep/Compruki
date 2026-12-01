@@ -12,15 +12,11 @@ export function pendingDraftApproval(draft: Draft, comparison: Comparison): Pend
     id: draft.id,
     kind: "borrador" as const,
     label: `${draft.productSku} · ${draft.channel}`,
-    detail: `${authorLine(draft.authorName)} ${
-      comparison.error || `Al aprobar se escribe en ${comparison.applyTarget}${note}.`
-    }`,
+    detail: `${authorLine(draft.authorName)} ${comparison.error || `Al aprobar se escribe en ${comparison.applyTarget}${note}.`}`,
     href: `/panel/agentes?sku=${encodeURIComponent(draft.productSku)}`,
     actionable: true,
     preview: {
-      title: draft.title || "(sin título)",
-      body: draft.body || "(sin cuerpo)",
-      cta: draft.cta || "",
+      title: draft.title || "(sin título)", body: draft.body || "(sin cuerpo)", cta: draft.cta || "",
       applyTarget: comparison.applyTarget, diffs: comparison.diffs,
       catalogError: comparison.error, fallbackTitle: comparison.fallbackTitle,
     },

@@ -14,9 +14,7 @@ export async function getOrderFinancials(): Promise<OrderFinancials> {
         estimatedCost += line.unitCost * line.quantity;
         estimatedShipping += (line.unitShipping ?? 0) * line.quantity;
         estimatedCommissions += (line.unitCommissions ?? 0) * line.quantity;
-      } else {
-        missingCostLines += 1;
-      }
+      } else missingCostLines += 1;
     }
   }
   const estimatedMargin = revenue - estimatedCost - estimatedShipping - estimatedCommissions;

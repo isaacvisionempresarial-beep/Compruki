@@ -1,7 +1,4 @@
-import {
-  confirmSizeError, needsCustomerReason, prepareDropiError, resolveIncidenceError, validateCustomerReason,
-  type OrderAction, type StoreOrder,
-} from "@/lib/store-order";
+import { confirmSizeError, needsCustomerReason, prepareDropiError, resolveIncidenceError, validateCustomerReason, type OrderAction, type StoreOrder } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
 
 export async function validateOrderUpdate(current: StoreOrder, action: OrderAction, rawReason: string) {
@@ -16,10 +13,7 @@ export async function validateOrderUpdate(current: StoreOrder, action: OrderActi
   }
 
   if (action === "confirmar") {
-    const sizeError = confirmSizeError(
-      current,
-      (await listProducts()).map((product) => ({ sku: product.sku, variants: product.variants, sizeKind: product.sizeKind ?? null })),
-    );
+    const sizeError = confirmSizeError(current, (await listProducts()).map((product) => ({ sku: product.sku, variants: product.variants, sizeKind: product.sizeKind ?? null })));
     if (sizeError) return { error: sizeError, customerReason: undefined };
   }
 

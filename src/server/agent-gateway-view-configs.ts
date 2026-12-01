@@ -5,16 +5,10 @@ import { getPilotTenantId } from "@/server/tenant";
 export async function loadAgentConfigs(): Promise<AgentConfigRow[]> {
   try {
     const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const { data, error } = await supabase
-      .from("agent_configs")
-      .select("agent_id, enabled, monthly_budget_cop, notes")
-      .eq("tenant_id", tenantId);
+    const { data, error } = await createAdminSupabase()
+      .from("agent_configs").select("agent_id, enabled, monthly_budget_cop, notes").eq("tenant_id", tenantId);
 
-    if (error) {
-      // Tabla aún no creada: el UI sigue con roles de diseño.
-      return [];
-    }
+    if (error) return []; // Tabla aún no creada: el UI sigue con roles de diseño.
 
     return (data ?? []).map((row) => ({
       agentId: String(row.agent_id),

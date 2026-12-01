@@ -14,18 +14,13 @@ export async function authAllowed(email: string) {
 
 export function safeNext(raw: string | null | undefined) {
   const value = (raw ?? "").trim();
-  if (!value.startsWith("/") || value.startsWith("//") || value.startsWith("/panel") || value.startsWith("/ingresar")) {
-    return "/tienda";
-  }
-  return value;
+  const unsafe = !value.startsWith("/") || value.startsWith("//") || value.startsWith("/panel") || value.startsWith("/ingresar");
+  return unsafe ? "/tienda" : value;
 }
 
 export async function siteOrigin() {
   const headerList = await headers();
-  return publicSiteOrigin({
-    headers: headerList,
-    url: `${configuredSiteOrigin()}/`,
-  });
+  return publicSiteOrigin({ headers: headerList, url: `${configuredSiteOrigin()}/` });
 }
 
 export { AUTH_BURST_ERROR };

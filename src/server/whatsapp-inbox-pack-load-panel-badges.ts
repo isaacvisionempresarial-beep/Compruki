@@ -1,14 +1,7 @@
 import type { InboxFilterBadgeCounts } from "@/server/whatsapp-inbox-pack-types";
 
 export function inboxPanelFilterBadges(input: {
-  waPressure: {
-    myChats: number;
-    freeChats: number;
-    awaitingReply: number;
-    urgentWindow: number;
-    needsTemplate: number;
-    botQueue: number;
-  } | null;
+  waPressure: { myChats: number; freeChats: number; awaitingReply: number; urgentWindow: number; needsTemplate: number; botQueue: number } | null;
   unreadChats: number;
   crmOps: { open: number; overdue: number; high: number; mine: number; today: number } | null;
 }): InboxFilterBadgeCounts {

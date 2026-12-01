@@ -2,17 +2,10 @@
 
 import Link from "next/link";
 
-export function AttentionSheetQueueRowActions({ href, copied, onCopy }: {
-  href: string;
-  copied: boolean;
-  onCopy: () => void;
-}) {
+export function AttentionSheetQueueRowActions({ href, copied, onCopy }: { href: string; copied: boolean; onCopy: () => void }) {
   return (
     <div className="flex shrink-0 flex-wrap gap-2">
-      <Link
-        href={href}
-        className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle"
-      >
+      <Link href={href} className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle">
         Abrir
       </Link>
       <button

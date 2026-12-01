@@ -6,13 +6,10 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 type ActionFn = (payload: FormData) => void;
 
 export type InboxComposerFormSendFeedbackProps = {
-  sendError: string | null;
-  sendOk: string | null;
+  sendError: string | null; sendOk: string | null;
   active: InboxConversation;
   activeFollowup: PhoneFollowupChip | null;
-  following: boolean;
-  createCrmHoy: () => void;
-  createCrmTomorrow: () => void;
+  following: boolean; createCrmHoy: () => void; createCrmTomorrow: () => void;
   resolvingFollow: boolean;
   resolveFollowAction: ActionFn;
   advanceActiveCrmStage: (stage?: FollowupStageId | null) => void;

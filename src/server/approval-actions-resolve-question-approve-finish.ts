@@ -2,12 +2,7 @@ import { revalidatePath } from "next/cache";
 import { recordAgentRun } from "@/server/agent-runs";
 import type { ResolveApprovalState } from "@/server/approval-actions-types";
 
-export async function finishApprovedQuestion(input: {
-  userId: string;
-  actorName: string;
-  productSku: string;
-  question: string;
-}): Promise<ResolveApprovalState> {
+export async function finishApprovedQuestion(input: { userId: string; actorName: string; productSku: string; question: string }): Promise<ResolveApprovalState> {
   await recordAgentRun({
     agentId: "AG-05",
     status: "succeeded",

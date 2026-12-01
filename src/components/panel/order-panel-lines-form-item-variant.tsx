@@ -18,9 +18,7 @@ export function LinesFormItemVariant({ line, index, orderId, product, choiceEpoc
         )))}
         className={freightInput}
       >
-        {line.sourceVariant === "" || !product.variants.includes(line.variant ?? "") ? (
-          <option value="">{sizeKind === "tamano" ? "Sin tamaño anotado" : "Sin talla anotada"}</option>
-        ) : null}
+        {line.sourceVariant === "" || !product.variants.includes(line.variant ?? "") ? <option value="">{sizeKind === "tamano" ? "Sin tamaño anotado" : "Sin talla anotada"}</option> : null}
         {product.variants.map((name) => <option key={name} value={name}>{sizeChoiceLabel(product.sizeKind ?? undefined, name)}</option>)}
       </select>
     </label>

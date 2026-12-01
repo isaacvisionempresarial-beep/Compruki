@@ -5,12 +5,7 @@ import { InboxThreadEmpty } from "@/components/panel/inbox-thread-empty";
 import type { InboxThreadPanelProps } from "@/components/panel/inbox-thread-props";
 import { cx } from "@/lib/cx";
 
-export function InboxThreadPanel({
-  activeId,
-  mobilePane,
-  active,
-  ...body
-}: InboxThreadPanelProps) {
+export function InboxThreadPanel({ activeId, mobilePane, active, ...body }: InboxThreadPanelProps) {
   return (
     <section
       className={cx(
@@ -18,11 +13,7 @@ export function InboxThreadPanel({
         !activeId || mobilePane === "list" ? "hidden lg:flex" : "flex",
       )}
     >
-      {!active ? (
-        <InboxThreadEmpty />
-      ) : (
-        <InboxThreadActive active={active} {...body} />
-      )}
+      {!active ? <InboxThreadEmpty /> : <InboxThreadActive active={active} {...body} />}
     </section>
   );
 }

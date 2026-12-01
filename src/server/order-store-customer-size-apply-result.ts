@@ -11,21 +11,13 @@ export function buildCustomerSizeApplyResult(current: StoreOrder, lines: OrderLi
     : "Actualizó las tallas o tamaños del pedido.";
 
   return {
-    error: null,
-    saved: true as const,
-    lines,
+    error: null, saved: true as const, lines,
     order: {
-      ...current,
-      lines,
-      history: [
-        {
-          id: newHistoryEventId(),
-          at: bogotaNow(),
-          actorName: current.customerName,
-          summary: `${lead} El total guardado no cambió. El precio de la línea tampoco. Nadie cobra en la tienda. El catálogo no cambió.`,
-        },
-        ...current.history,
-      ],
+      ...current, lines,
+      history: [{
+        id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName,
+        summary: `${lead} El total guardado no cambió. El precio de la línea tampoco. Nadie cobra en la tienda. El catálogo no cambió.`,
+      }, ...current.history],
     },
   };
 }

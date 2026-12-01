@@ -8,15 +8,10 @@ import { upsertAgentConfig } from "@/server/agent-config-actions-upsert";
 
 export type { SaveAgentConfigState } from "@/server/agent-config-actions-ids";
 
-export async function saveAgentConfigAction(
-  _state: SaveAgentConfigState,
-  formData: FormData,
-): Promise<SaveAgentConfigState> {
+export async function saveAgentConfigAction(_state: SaveAgentConfigState, formData: FormData): Promise<SaveAgentConfigState> {
   const access = await assertPanelAccess();
   if (!access) return { error: "Tu sesión no permite guardar la configuración.", message: null };
-  if (!hasPermission(access, "agents_manage")) {
-    return { error: "Tu rol no permite cambiar activación y presupuesto.", message: null };
-  }
+  if (!hasPermission(access, "agents_manage")) return { error: "Tu rol no permite cambiar activación y presupuesto.", message: null };
 
   const parsed = parseAgentConfigForm(formData);
   if (!editableAgentConfigIds.has(parsed.agentId)) {

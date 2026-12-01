@@ -8,19 +8,13 @@ import { signIn } from "@/server/auth";
 import { useActionState, useState } from "react";
 
 export function LoginFormPanelFields({ onRecover }: { onRecover: () => void }) {
-  const [state, formAction, pending] = useActionState(signIn, initialState);
-  const [visible, setVisible] = useState(false);
+  const [state, formAction, pending] = useActionState(signIn, initialState), [visible, setVisible] = useState(false);
 
   return (
     <form action={formAction} className="mt-5 space-y-3.5">
       <LoginField label="Correo" htmlFor="email">
-        <input
-          id="email" name="email" type="email"
-          autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false}
-          required defaultValue=""
-          aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "login-error" : undefined}
-          className={inputClass}
-        />
+        <input id="email" name="email" type="email" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+          required defaultValue="" aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "login-error" : undefined} className={inputClass} />
       </LoginField>
       <LoginFormPanelFieldsPassword visible={visible} onToggleVisible={() => setVisible((current) => !current)} hasError={Boolean(state.error)} />
       {state.error ? <p id="login-error" role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p> : null}

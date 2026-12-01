@@ -5,8 +5,7 @@ import type { InboxHotkeyContext } from "@/components/panel/inbox-hotkey-dispatc
 export function dispatchInboxCrmHotkey(event: KeyboardEvent, ctx: InboxHotkeyContext, key: string): boolean {
   if ((key === "n" || key === "t") && ctx.active?.id && !ctx.activeFollowup) {
     event.preventDefault();
-    if (key === "t") ctx.createCrmHoy();
-    else ctx.createCrmTomorrow();
+    if (key === "t") ctx.createCrmHoy(); else ctx.createCrmTomorrow();
     return true;
   }
   if (key === "s" && ctx.activeFollowup && ctx.active?.id) { event.preventDefault(); ctx.advanceActiveCrmStage(); return true; }
@@ -16,12 +15,9 @@ export function dispatchInboxCrmHotkey(event: KeyboardEvent, ctx: InboxHotkeyCon
     event.preventDefault();
     if (key === "h" || key === "d") {
       if (ctx.resolvingFollow) return true;
-      const fd = new FormData();
-      fd.set("conversationId", ctx.active.id);
-      fd.set("followupId", ctx.activeFollowup.id);
+      const fd = new FormData(); fd.set("conversationId", ctx.active.id); fd.set("followupId", ctx.activeFollowup.id);
       fd.set("status", key === "d" ? "dismissed" : "done");
-      startTransition(() => { ctx.resolveFollowAction(fd); });
-      return true;
+      startTransition(() => { ctx.resolveFollowAction(fd); }); return true;
     }
     ctx.snoozeActiveCrm(key === "t" ? "today" : "tomorrow"); return true;
   }

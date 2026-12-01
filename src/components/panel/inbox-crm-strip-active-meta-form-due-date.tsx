@@ -4,13 +4,7 @@ import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 
-export function InboxCrmStripActiveMetaFormDueDate({
-  activeFollowup,
-  savingCrmMeta,
-}: {
-  activeFollowup: PhoneFollowupChip;
-  savingCrmMeta: boolean;
-}) {
+export function InboxCrmStripActiveMetaFormDueDate({ activeFollowup, savingCrmMeta }: { activeFollowup: PhoneFollowupChip; savingCrmMeta: boolean }) {
   return (
     <input
       type="date"

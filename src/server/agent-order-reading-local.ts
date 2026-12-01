@@ -18,14 +18,9 @@ export function buildOrderCifrasReading(order: StoreOrder): OrderReading {
       order.department ? ` (${order.department})` : ""
     }.`,
   ];
-  if (order.providerRef?.trim()) {
-    bullets.push(`Hay número de sincronización anotado. Anotarlo no crea el pedido en el proveedor.`);
-  } else if (order.status !== "pendiente_confirmacion" && order.status !== "cancelado") {
-    bullets.push(`Sin número de sincronización anotado. La sync manual no cambia el total guardado.`);
-  }
+  if (order.providerRef?.trim()) bullets.push(`Hay número de sincronización anotado. Anotarlo no crea el pedido en el proveedor.`);
+  else if (order.status !== "pendiente_confirmacion" && order.status !== "cancelado") bullets.push(`Sin número de sincronización anotado. La sync manual no cambia el total guardado.`);
   const missingCost = order.lines.filter((line) => typeof line.unitCost !== "number").length;
-  if (missingCost > 0) {
-    bullets.push(`${missingCost} línea${missingCost === 1 ? "" : "s"} sin costo de ficha. El margen estimado no es utilidad realizada.`);
-  }
+  if (missingCost > 0) bullets.push(`${missingCost} línea${missingCost === 1 ? "" : "s"} sin costo de ficha. El margen estimado no es utilidad realizada.`);
   return { orderNumber: order.number, bullets, via: "cifras", costEstimateCop: 0 };
 }

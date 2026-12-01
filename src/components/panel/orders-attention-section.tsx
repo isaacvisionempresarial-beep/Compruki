@@ -16,9 +16,7 @@ export function OrdersAttentionSection({
         Por atender
       </h2>
       <OrdersAttentionSectionIntro canManageOrderMoney={canManageOrderMoney} />
-      <OrdersAttentionSectionQueues
-        work={work} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
-      />
+      <OrdersAttentionSectionQueues work={work} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
       <AttentionSheet
         orders={orders} guides={sizeGuides} priceGuides={priceGuides}
         costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}

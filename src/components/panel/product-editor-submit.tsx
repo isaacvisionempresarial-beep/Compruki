@@ -1,14 +1,6 @@
 "use client";
 
-export function ProductEditorSubmit({
-  pending,
-  canSave,
-  fieldsReady,
-}: {
-  pending: boolean;
-  canSave: boolean;
-  fieldsReady: boolean;
-}) {
+export function ProductEditorSubmit({ pending, canSave, fieldsReady }: { pending: boolean; canSave: boolean; fieldsReady: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <button

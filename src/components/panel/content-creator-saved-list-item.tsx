@@ -16,13 +16,9 @@ export function ContentCreatorSavedListItem({ item }: { item: SavedContentDraft 
       ) : item.reviewStatus === "rejected" ? null : (
         <p className="mt-0.5 text-xs text-muted">Guardado para revisión. No se publicó. El precio no cambia.</p>
       )}
-      <p className="mt-0.5 text-xs text-muted">
-        Guardó {item.authorName || "el panel"} · <time dateTime={item.createdAt}>{fmt(item.createdAt)}</time>
-      </p>
+      <p className="mt-0.5 text-xs text-muted">Guardó {item.authorName || "el panel"} · <time dateTime={item.createdAt}>{fmt(item.createdAt)}</time></p>
       {item.reviewedAt ? (
-        <p className="mt-0.5 text-xs text-muted">
-          {item.reviewStatus === "rejected" ? "Rechazó" : "Aprobó"} {item.reviewedBy || "el panel"} · <time dateTime={item.reviewedAt}>{fmt(item.reviewedAt)}</time>
-        </p>
+        <p className="mt-0.5 text-xs text-muted">{item.reviewStatus === "rejected" ? "Rechazó" : "Aprobó"} {item.reviewedBy || "el panel"} · <time dateTime={item.reviewedAt}>{fmt(item.reviewedAt)}</time></p>
       ) : null}
     </li>
   );

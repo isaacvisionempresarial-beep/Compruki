@@ -14,15 +14,7 @@ export function ProductEditorFieldsIdentityCore({
           <input id="title" name="title" required value={title} maxLength={120} className={inputClass} onChange={(event) => setTitle(event.target.value)} />
         </Field>
       </div>
-      <ProductEditorFieldsIdentityCoreSku
-        sku={sku}
-        setSku={setSku}
-        externalRef={externalRef}
-        setExternalRef={setExternalRef}
-        category={category}
-        setCategory={setCategory}
-        canManageCommerce={canManageCommerce}
-      />
+      <ProductEditorFieldsIdentityCoreSku sku={sku} setSku={setSku} externalRef={externalRef} setExternalRef={setExternalRef} category={category} setCategory={setCategory} canManageCommerce={canManageCommerce} />
     </>
   );
 }

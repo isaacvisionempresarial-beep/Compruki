@@ -12,20 +12,15 @@ import { loadAgentConfigs } from "@/server/agent-gateway-view-configs";
 export async function getAgentCenterView(): Promise<AgentCenterView> {
   const configById = new Map((await loadAgentConfigs()).map((row) => [row.agentId, row]));
 
-  const [status, products, orders, recentRuns, monthSpend, pendingApprovals, productQuestionsReady, followupsReady] =
-    await Promise.all([
-      getAgentGatewayStatus(), listProducts(), listOrders(), loadRecentRuns(),
-      loadMonthSpend(), listPendingApprovals(), probeProductQuestionsTable(), probeFollowupsTable(),
-    ]);
+  const [status, products, orders, recentRuns, monthSpend, pendingApprovals, productQuestionsReady, followupsReady] = await Promise.all([
+    getAgentGatewayStatus(), listProducts(), listOrders(), loadRecentRuns(), loadMonthSpend(), listPendingApprovals(), probeProductQuestionsTable(), probeFollowupsTable(),
+  ]);
 
   return {
-    status,
-    roles: AGENT_ROLES.map((role) => ({ ...role, config: configById.get(role.id) ?? null })),
+    status, roles: AGENT_ROLES.map((role) => ({ ...role, config: configById.get(role.id) ?? null })),
     storeSummary: {
-      publishedProducts: products.filter((product) => product.published).length,
-      availableProducts: products.filter((product) => product.published && product.available).length,
-      openOrders: orders.filter((order) => !["entregado", "cancelado", "devuelto"].includes(order.status)).length,
-      pendingConfirmation: orders.filter((order) => order.status === "pendiente_confirmacion").length,
+      publishedProducts: products.filter((product) => product.published).length, availableProducts: products.filter((product) => product.published && product.available).length,
+      openOrders: orders.filter((order) => !["entregado", "cancelado", "devuelto"].includes(order.status)).length, pendingConfirmation: orders.filter((order) => order.status === "pendiente_confirmacion").length,
     },
     monthSpend, pendingApprovals, productQuestionsReady, followupsReady, recentRuns,
   };

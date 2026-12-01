@@ -1,12 +1,6 @@
 import { CheckoutPaymentMethodAccept } from "@/components/store/checkout-payment-method-accept";
 
-export function CheckoutPaymentMethod({
-  accepted,
-  setAccepted,
-}: {
-  accepted: boolean;
-  setAccepted: (value: boolean) => void;
-}) {
+export function CheckoutPaymentMethod({ accepted, setAccepted }: { accepted: boolean; setAccepted: (value: boolean) => void }) {
   return (
     <>
       <fieldset className="mt-3 space-y-2">

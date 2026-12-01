@@ -9,8 +9,7 @@ export function PendingApprovalRow({ item, canApproveCatalog }: PendingApprovalR
   return (
     <li className="elevate-1 rounded-[14px] border border-line bg-card px-4 py-2.5 text-sm">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className="rounded-[8px] border border-line px-1.5 py-0.5 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{item.kind}</span>
-        {item.href ? <Link href={item.href} className="font-semibold text-accent-strong">{item.label}</Link> : <span className="font-semibold">{item.label}</span>}
+        <span className="rounded-[8px] border border-line px-1.5 py-0.5 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{item.kind}</span>{item.href ? <Link href={item.href} className="font-semibold text-accent-strong">{item.label}</Link> : <span className="font-semibold">{item.label}</span>}
       </div>
       <p className="mt-0.5 text-muted">{item.detail}</p>
       {item.kind === "borrador" && item.preview ? (
@@ -19,10 +18,7 @@ export function PendingApprovalRow({ item, canApproveCatalog }: PendingApprovalR
         <QuestionReviewForm id={item.id} preview={item.questionPreview} canApproveCatalog={canApproveCatalog} />
       ) : item.kind === "seguimiento" ? (
         <nav aria-label="Vista" className="mt-2 flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-          <Link href="/panel/clientes" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">
-            Abrir Clientes
-          </Link>
+          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span><Link href="/panel/clientes" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Abrir Clientes</Link>
         </nav>
       ) : null}
     </li>

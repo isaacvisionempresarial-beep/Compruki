@@ -16,11 +16,8 @@ export function SyncAnnotatePanelGroup({ group, query }: { group: ReturnType<typ
           <p className="mt-0.5 text-sm text-muted">{query && group.rows.length > 0 ? "Ningún pedido de esta lista coincide con la búsqueda." : group.empty}</p>
         </div>
       ) : (
-        <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
-          <SyncHead />
-          <ul className="divide-y divide-line">
-            {visible.map((order) => <SyncRow key={order.id} order={order} note={group.warning(order)} cta={group.cta} />)}
-          </ul>
+        <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card"><SyncHead />
+          <ul className="divide-y divide-line">{visible.map((order) => <SyncRow key={order.id} order={order} note={group.warning(order)} cta={group.cta} />)}</ul>
         </div>
       )}
     </section>

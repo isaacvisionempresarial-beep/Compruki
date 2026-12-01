@@ -2,13 +2,7 @@
 
 import { cx } from "@/lib/cx";
 
-export function ProductMarks({
-  product,
-  inline = false,
-}: {
-  product: { published: boolean; available: boolean };
-  inline?: boolean;
-}) {
+export function ProductMarks({ product, inline = false }: { product: { published: boolean; available: boolean }; inline?: boolean }) {
   const mark = catalogMark(product);
   return (
     <span

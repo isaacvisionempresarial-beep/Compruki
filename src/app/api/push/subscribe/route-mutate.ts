@@ -4,10 +4,7 @@ import { upsertPushSubscription } from "@/server/push/subscriptions";
 
 export { deletePushSubscribe } from "@/app/api/push/subscribe/route-mutate-delete";
 
-type Body = {
-  endpoint?: string;
-  keys?: { p256dh?: string; auth?: string };
-};
+type Body = { endpoint?: string; keys?: { p256dh?: string; auth?: string } };
 
 export async function postPushSubscribe(request: Request) {
   const access = await getPanelAccess();

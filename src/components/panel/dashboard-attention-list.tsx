@@ -14,14 +14,7 @@ export function DashboardAttentionList({ waiting, attentionEmpty, storeOrders, p
   return (
     <ul className="elevate-1 mt-2 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-card">
       {waiting.map((row) => (
-        <DashboardAttentionRow
-          key={row.order.id}
-          row={row}
-          storeOrders={storeOrders}
-          priceGuides={priceGuides}
-          costGuides={costGuides}
-          canManageOrderMoney={canManageOrderMoney}
-        />
+        <DashboardAttentionRow key={row.order.id} row={row} storeOrders={storeOrders} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
       ))}
     </ul>
   );

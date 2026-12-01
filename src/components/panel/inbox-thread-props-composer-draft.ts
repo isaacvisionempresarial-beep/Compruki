@@ -4,22 +4,17 @@ import type { InboxActionState, InboxTemplateOption } from "@/server/whatsapp-in
 import type { InboxThreadActionFn } from "@/components/panel/inbox-thread-shared";
 
 export type InboxThreadComposerDraftProps = {
-  sendAction: InboxThreadActionFn;
-  sending: boolean;
+  sendAction: InboxThreadActionFn; sending: boolean;
   sendState: Pick<InboxActionState, "ok" | "error">;
-  draft: string;
-  setDraft: Dispatch<SetStateAction<string>>;
-  composerKey: number;
-  composerRef: RefObject<HTMLTextAreaElement | null>;
+  draft: string; setDraft: Dispatch<SetStateAction<string>>;
+  composerKey: number; composerRef: RefObject<HTMLTextAreaElement | null>;
   maybeSignalTyping: () => void;
   quickCategory: QuickReplyCategory | "";
   setQuickCategory: Dispatch<SetStateAction<QuickReplyCategory | "">>;
-  quickReplyId: string;
-  setQuickReplyId: Dispatch<SetStateAction<string>>;
+  quickReplyId: string; setQuickReplyId: Dispatch<SetStateAction<string>>;
   quickReplies: InboxQuickReply[];
   templates: InboxTemplateOption[];
-  templateKey: string;
-  setTemplateKey: Dispatch<SetStateAction<string>>;
+  templateKey: string; setTemplateKey: Dispatch<SetStateAction<string>>;
   selectedTemplate: InboxTemplateOption | null;
   templatePositions: number[];
   templateVarValues: Record<string, string>;

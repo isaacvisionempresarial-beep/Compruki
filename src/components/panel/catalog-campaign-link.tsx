@@ -2,10 +2,7 @@
 
 import type { CatalogProduct } from "@/lib/catalog";
 import { campaignPath } from "@/lib/campaign";
-import {
-  CampaignLinkCompactLayout,
-  CampaignLinkFullLayout,
-} from "@/components/panel/catalog-campaign-link-layouts";
+import { CampaignLinkCompactLayout, CampaignLinkFullLayout } from "@/components/panel/catalog-campaign-link-layouts";
 import { useCampaignLinkCopy } from "@/components/panel/use-campaign-link-copy";
 
 export function CampaignLink({ product, compact = false }: {

@@ -20,10 +20,7 @@ export async function saveFreight(id: string, input: { actualShipping: number | 
 
   const order: StoreOrder = {
     ...next,
-    history: [
-      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: `${notes.join(" ")} El total guardado no cambió. No es dinero cobrado.` },
-      ...current.history,
-    ],
+    history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary: `${notes.join(" ")} El total guardado no cambió. No es dinero cobrado.` }, ...current.history],
   };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };

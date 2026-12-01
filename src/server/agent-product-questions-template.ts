@@ -22,10 +22,6 @@ export function parseOpenAIOwnerAnswerDraft(raw: string): string | null {
     const data = JSON.parse(raw) as { draft?: unknown; handoff?: unknown };
     if (data.handoff === true) return null;
     const draft = typeof data.draft === "string" ? scrubDraft(data.draft).slice(0, 400) : "";
-    if (draft.length < 12) return null;
-    if (draft === PRODUCT_QUESTION_HANDOFF_REPLY) return null;
-    return draft;
-  } catch {
-    return null;
-  }
+    return draft.length < 12 || draft === PRODUCT_QUESTION_HANDOFF_REPLY ? null : draft;
+  } catch { return null; }
 }

@@ -12,16 +12,13 @@ export async function markBuyerNoteSeen(id: string, intent: "leer" | "quitar", a
   if (!current.buyerNote?.trim()) return { error: "Este pedido no tiene aviso del comprador.", order: null };
   if (intent === "quitar") {
     if (!current.buyerNoteSeenAt) return { error: null, order: current };
-    const cleared: StoreOrder = { ...current };
-    delete cleared.buyerNoteSeenAt;
-    const text = "Quitó la marca de lectura del aviso del comprador.";
-    const order: StoreOrder = { ...cleared, history: [noteEvent(actorName, text), ...current.history] };
+    const cleared: StoreOrder = { ...current }; delete cleared.buyerNoteSeenAt;
+    const order: StoreOrder = { ...cleared, history: [noteEvent(actorName, "Quitó la marca de lectura del aviso del comprador."), ...current.history] };
     await writeOrders(orders.map((item) => (item.id === id ? order : item)));
     return { error: null, order };
   }
   if (current.buyerNoteSeenAt) return { error: null, order: current };
-  const text = "Marcó que leyó el aviso del comprador. El aviso sigue en el pedido.";
-  const order: StoreOrder = { ...current, buyerNoteSeenAt: bogotaNow(), history: [noteEvent(actorName, text), ...current.history] };
+  const order: StoreOrder = { ...current, buyerNoteSeenAt: bogotaNow(), history: [noteEvent(actorName, "Marcó que leyó el aviso del comprador. El aviso sigue en el pedido."), ...current.history] };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };
 }

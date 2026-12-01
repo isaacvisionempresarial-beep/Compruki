@@ -19,10 +19,7 @@ export function StoreHomeCatalogToolbar({ products, query, setQuery, category, s
           className="h-10 w-full rounded-[12px] border border-line bg-canvas px-3 text-sm transition-[border-color,box-shadow] focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.14)] focus:outline-none"
         />
       </label>
-      <StoreHomeCatalogChips
-        products={products} category={category} setCategory={setCategory}
-        categories={categories} hasUncategorized={hasUncategorized}
-      />
+      <StoreHomeCatalogChips products={products} category={category} setCategory={setCategory} categories={categories} hasUncategorized={hasUncategorized} />
     </div>
   );
 }

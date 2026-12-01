@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  clearOrderPrepareCache,
-  getOrderPreparePreview,
-  rememberOrderPrepare,
-  type OrderPreparePack,
-} from "@/server/agent-order-prepare";
+import { clearOrderPrepareCache, getOrderPreparePreview, rememberOrderPrepare, type OrderPreparePack } from "@/server/agent-order-prepare";
 
 describe("cache prepare", () => {
   it("recuerda el paquete", () => {

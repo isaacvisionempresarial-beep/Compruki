@@ -3,9 +3,7 @@ import type { StoreOrder } from "@/lib/store-order";
 import { loadOrders, saveOrders } from "@/server/pg-persistence";
 import { normalizeLoadedOrder } from "@/server/order-store-io-normalize";
 
-export function newHistoryEventId() {
-  return `evt_${randomUUID().replaceAll("-", "")}`;
-}
+export function newHistoryEventId() { return `evt_${randomUUID().replaceAll("-", "")}`; }
 
 /** `ord_` + 32 hex; reintenta si choca con un id existente. */
 export function allocateOrderId(existingIds: Iterable<string>) {
@@ -17,15 +15,11 @@ export function allocateOrderId(existingIds: Iterable<string>) {
   return `ord_${randomUUID().replaceAll("-", "")}${Date.now().toString(16)}`;
 }
 
-export function keptTotalNote(summary: string) {
-  return `${summary} El total guardado no cambió. Nadie cobra en el sitio.`;
-}
+export function keptTotalNote(summary: string) { return `${summary} El total guardado no cambió. Nadie cobra en el sitio.`; }
 
 export async function readOrders() {
   const parsed = await loadOrders();
   return parsed.map(normalizeLoadedOrder);
 }
 
-export async function writeOrders(orders: StoreOrder[]) {
-  await saveOrders(orders);
-}
+export async function writeOrders(orders: StoreOrder[]) { await saveOrders(orders); }

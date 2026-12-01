@@ -7,16 +7,12 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 async function run(request: Request) {
-  if (!cronAuthorized(request)) {
-    return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
-  }
+  if (!cronAuthorized(request)) return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
   try {
     const tenantId = await getPilotTenantId();
     const result = await runWhatsAppBotMaintenance(tenantId, { reengageLimit: 20, handoffLimit: 30 });
     return NextResponse.json({
-      ok: true,
-      tenantId,
-      reengageSent: result.reengage.sent, reengageScanned: result.reengage.scanned,
+      ok: true, tenantId, reengageSent: result.reengage.sent, reengageScanned: result.reengage.scanned,
       handoffsEscalated: result.handoffs.escalated, handoffsScanned: result.handoffs.scanned,
       at: new Date().toISOString(),
     });

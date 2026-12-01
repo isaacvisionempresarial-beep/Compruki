@@ -1,14 +1,7 @@
-import type { OrderStatus } from "@/lib/demo-data";
 import { fichaDrift, fichaDriftNote, storedSkuLines } from "@/lib/order-drift";
 import { skuCostGroupNote, skuCostGroups } from "@/lib/order-sku-cost-groups";
+import type { Order, Product } from "@/lib/order-sku-cost-catalog-block-types";
 import { outsideCostCopyNote, skuCostPreviewNote } from "@/lib/order-sku-cost-notes";
-import type { SkuCostLine } from "@/lib/order-sku-cost-types";
-
-type Product = { sku: string; title: string; price: number; cost: number; shipping: number; commissions: number };
-type Order = {
-  number: string; status?: OrderStatus; collected?: boolean;
-  lines: Array<Pick<SkuCostLine, "sku" | "unitPrice" | "unitCost" | "unitShipping" | "unitCommissions">>;
-};
 
 export function catalogDriftBlock(product: Product, orders: Order[]) {
   const figures = { cost: product.cost, shipping: product.shipping, commissions: product.commissions };

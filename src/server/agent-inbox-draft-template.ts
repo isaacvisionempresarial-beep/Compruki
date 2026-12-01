@@ -2,24 +2,20 @@ import type { PhoneOrderChip } from "@/lib/crm-contacts";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 import type { InboxReplyDraft } from "@/server/agent-inbox-draft-types";
 import { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template-text";
+import { handoffReplyText } from "@/server/agent-inbox-draft-template-handoff";
 
 export { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template-text";
 
 /** Borrador local sin OpenAI (siempre disponible). */
 export function buildInboxReplyTemplate(input: {
-  contactName: string;
-  messages: InboxMessage[]; orders: PhoneOrderChip[]; botQueue?: null | "handoff" | "escalated";
+  contactName: string; messages: InboxMessage[]; orders: PhoneOrderChip[]; botQueue?: null | "handoff" | "escalated";
 }): InboxReplyDraft {
   const hello = firstNameFrom(input.contactName);
   const greet = hello ? `Hola ${hello}.` : "Hola.";
-  const lastInbound = [...input.messages].reverse().find((msg) => msg.direction === "inbound");
-  const order = input.orders[0];
+  const [lastInbound, order] = [[...input.messages].reverse().find((msg) => msg.direction === "inbound"), input.orders[0]];
   let text: string;
   if (input.botQueue === "handoff" || input.botQueue === "escalated") {
-    const snippet = lastInbound?.body?.trim().slice(0, 80);
-    text = snippet
-      ? `${greet} Ya te atiende un asesor. Sobre «${snippet}»: ¿me confirmas ciudad y qué necesitas para avanzar?`
-      : `${greet} Ya te atiende un asesor. ¿En qué te ayudamos para continuar?`;
+    text = handoffReplyText(greet, lastInbound?.body?.trim().slice(0, 80));
   } else if (order) {
     text = `${greet} Sobre tu pedido ${order.number} (${order.statusLabel}, ${order.totalLabel}): ¿en qué te ayudo?`;
   } else if (lastInbound?.body?.trim()) {

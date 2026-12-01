@@ -1,20 +1,13 @@
 "use client";
 
 import { cx } from "@/lib/cx";
-import {
-  quickRepliesArea as area,
-  quickRepliesBtnDark as btnDark,
-  quickRepliesLabelCap as labelCap,
-} from "@/components/panel/quick-replies-panel-shared";
+import { quickRepliesArea as area, quickRepliesBtnDark as btnDark, quickRepliesLabelCap as labelCap } from "@/components/panel/quick-replies-panel-shared";
 import { QuickRepliesPanelNewFormTop } from "@/components/panel/quick-replies-panel-new-form-top";
 import type { QuickRepliesPanelNewFormProps } from "@/components/panel/quick-replies-panel-new-form-props";
 
 export function QuickRepliesPanelNewForm({ saveAction, saving, ready }: QuickRepliesPanelNewFormProps) {
   return (
-    <form
-      action={saveAction}
-      className="mt-2 space-y-1.5 rounded-[8px] border border-line bg-canvas px-2 py-1.5"
-    >
+    <form action={saveAction} className="mt-2 space-y-1.5 rounded-[8px] border border-line bg-canvas px-2 py-1.5">
       <p className="text-[10px] font-bold text-muted uppercase">Nueva respuesta</p>
       <QuickRepliesPanelNewFormTop />
       <label className="block">

@@ -10,21 +10,14 @@ export async function runFollowupMetaUpdate(input: {
 }): Promise<{ error: string | null; syncWarning?: string | null }> {
   try {
     const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    let previousAssignee = "", phoneForSync = "";
-    if (input.assignedTo !== undefined) {
-      const ctx = await loadFollowupAssigneeContext(tenantId, input.id);
-      if (ctx.error) return { error: ctx.error };
-      ({ previousAssignee, phoneForSync } = ctx);
-    }
-    const { data, error } = await supabase.from("followup_tasks").update(input.patch)
+    const ctx = input.assignedTo !== undefined ? await loadFollowupAssigneeContext(tenantId, input.id) : null;
+    if (ctx?.error) return { error: ctx.error };
+    const [previousAssignee, phoneForSync] = [ctx?.previousAssignee ?? "", ctx?.phoneForSync ?? ""];
+    const { data, error } = await createAdminSupabase().from("followup_tasks").update(input.patch)
       .eq("tenant_id", tenantId).eq("id", input.id).eq("status", "open").select("phone").maybeSingle();
     if (error) return { error: followupMetaDbError(error.message) };
     const phone = phoneForSync || String(data?.phone ?? "");
-    let syncWarning: string | null = null;
-    if (phone && input.assignedTo !== undefined) syncWarning = await syncFollowupAssignee(tenantId, phone, input.assignedTo, previousAssignee);
+    const syncWarning = phone && input.assignedTo !== undefined ? await syncFollowupAssignee(tenantId, phone, input.assignedTo, previousAssignee) : null;
     return { error: null, syncWarning };
-  } catch (error) {
-    return { error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento." };
-  }
+  } catch (error) { return { error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento." }; }
 }

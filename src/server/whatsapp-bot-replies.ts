@@ -15,15 +15,10 @@ export async function buildReply(input: {
     return { intent, reply: name ? `Hola ${name}. ${GREETING_TAIL}` : `Hola. ${GREETING_TAIL}`, handoff: false };
   }
   if (intent === "handoff") {
-    return {
-      intent, handoff: true,
-      reply: "Claro. Te dejo con un asesor. Mientras llega, puedes contarnos el número de pedido o el producto que te interesa.",
-    };
+    const reply = "Claro. Te dejo con un asesor. Mientras llega, puedes contarnos el número de pedido o el producto que te interesa.";
+    return { intent, handoff: true, reply };
   }
-  const faqEntries = await listTenantFaq(input.tenantId);
-  const faqHit = matchTenantFaq(faqEntries, input.body);
+  const faqHit = matchTenantFaq(await listTenantFaq(input.tenantId), input.body);
   if (faqHit) return { intent: "faq", reply: faqHit.answer, handoff: false };
-  const orderReply = await buildOrderReply({ phone: input.phone, intent });
-  if (orderReply) return orderReply;
-  return buildProductReply({ body: input.body, intent });
+  return (await buildOrderReply({ phone: input.phone, intent })) ?? buildProductReply({ body: input.body, intent });
 }

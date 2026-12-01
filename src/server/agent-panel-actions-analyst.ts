@@ -5,16 +5,14 @@ import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { generateAnalystReading } from "@/server/agent-tools";
 import { requireAgentsAccess } from "@/server/agent-panel-actions-shared";
+import { readAnalystForm, recordAnalystRun } from "@/server/agent-panel-actions-analyst-form";
 import { redirectAnalystDenied, redirectAnalystSuccess } from "@/server/agent-panel-actions-analyst-redirect";
 
 export async function runAnalystAction(formData: FormData) {
   const access = await requireAgentsAccess();
   if (!access) redirect("/ingresar?error=sin-acceso");
 
-  const field = (name: string) => String(formData.get(name) ?? "").trim();
-  const focusSku = field("marginSku").toUpperCase();
-  const filters = { q: field("q"), categoria: field("categoria"), sku: field("sku") };
-  const toRentabilidad = field("returnTo") === "rentabilidad";
+  const { focusSku, filters, toRentabilidad } = readAnalystForm(formData);
   const who = { createdBy: access.user.id, actorName: access.actorName };
 
   const policy = await evaluateAgentPolicy("AG-04");
@@ -24,11 +22,6 @@ export async function runAnalystAction(formData: FormData) {
   }
 
   const reading = await generateAnalystReading(focusSku || undefined);
-  const missingFocus = Boolean(focusSku) && reading.bullets.some((line) => line.includes("no está en el catálogo"));
-  await recordAgentRun({
-    agentId: "AG-04", status: missingFocus ? "failed" : "succeeded", costEstimateCop: reading.costEstimateCop,
-    summary: [`Analista ${reading.via === "openai" ? "openai" : "cifras"}`, focusSku ? `SKU ${focusSku}` : "catálogo completo", ...reading.bullets.slice(0, 3)].join(" · "),
-    ...who,
-  });
+  await recordAnalystRun(reading, focusSku, who);
   redirectAnalystSuccess(toRentabilidad, focusSku, filters);
 }

@@ -18,10 +18,7 @@ export function DashboardHeader({
           </p>
         </div>
         <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto pb-0.5">
-          <DashboardHeaderNav
-            orderWorkYours={orderWorkYours} canOpenInbox={canOpenInbox} ops={ops}
-            agentPendingSummary={agentPendingSummary} agentPendingCount={agentPendingCount} syncWorkCount={syncWorkCount}
-          />
+          <DashboardHeaderNav orderWorkYours={orderWorkYours} canOpenInbox={canOpenInbox} ops={ops} agentPendingSummary={agentPendingSummary} agentPendingCount={agentPendingCount} syncWorkCount={syncWorkCount} />
         </div>
       </div>
     </header>

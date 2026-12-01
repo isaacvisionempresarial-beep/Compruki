@@ -8,14 +8,11 @@ import type { InboxActionState, InboxTemplateOption } from "@/server/whatsapp-in
 export type InboxComposerPropsDraft = {
   active: InboxConversation; withinCustomerWindow: boolean;
   customerWindow: { open: boolean; leftLabel: string; urgent: boolean }; businessPhoneLabel: string;
-  sendAction: InboxComposerActionFn; sending: boolean;
-  sendState: Pick<InboxActionState, "ok" | "error">;
+  sendAction: InboxComposerActionFn; sending: boolean; sendState: Pick<InboxActionState, "ok" | "error">;
   draft: string; setDraft: Dispatch<SetStateAction<string>>;
   composerKey: number; composerRef: RefObject<HTMLTextAreaElement | null>;
-  maybeSignalTyping: () => void;
-  draftAction: InboxComposerActionFn; drafting: boolean;
-  quickCategory: QuickReplyCategory | "";
-  setQuickCategory: Dispatch<SetStateAction<QuickReplyCategory | "">>;
+  maybeSignalTyping: () => void; draftAction: InboxComposerActionFn; drafting: boolean;
+  quickCategory: QuickReplyCategory | ""; setQuickCategory: Dispatch<SetStateAction<QuickReplyCategory | "">>;
   quickReplyId: string; setQuickReplyId: Dispatch<SetStateAction<string>>;
   quickReplies: InboxQuickReply[]; shownOrders: PhoneOrderChip[]; templates: InboxTemplateOption[];
   templateKey: string; setTemplateKey: Dispatch<SetStateAction<string>>;

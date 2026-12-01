@@ -11,11 +11,7 @@ export function UsersInvitePanelForm({ inviteAction, inviting, activeRoles }: Us
       </label>
       <label className="grid gap-1 text-sm">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Rol</span>
-        <select
-          name="roleId" required
-          defaultValue={activeRoles.find((r) => r.key === "operator")?.id || activeRoles[0]?.id || ""}
-          className="h-10 rounded-[10px] border border-line bg-canvas px-2"
-        >
+        <select name="roleId" required defaultValue={activeRoles.find((r) => r.key === "operator")?.id || activeRoles[0]?.id || ""} className="h-10 rounded-[10px] border border-line bg-canvas px-2">
           {activeRoles.map((role) => <option key={role.id} value={role.id}>{role.label}</option>)}
         </select>
       </label>

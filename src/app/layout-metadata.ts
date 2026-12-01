@@ -1,5 +1,7 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { siteOrigin } from "@/lib/site-url";
+
+export { rootViewport } from "@/app/layout-viewport";
 
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
@@ -19,12 +21,4 @@ export const rootMetadata: Metadata = {
     title: "COMPRUKI",
     description: "Tu negocio, en modo venta. Pagas al recibir.",
   },
-};
-
-export const rootViewport: Viewport = {
-  themeColor: "#222638",
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  colorScheme: "light",
 };

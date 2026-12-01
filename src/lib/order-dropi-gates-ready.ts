@@ -20,16 +20,13 @@ export function readyToDeliver(order: { status: OrderStatus }) { return order.st
 export function readyToCollect(order: { status: OrderStatus; collected: boolean }) { return order.status === "entregado" && !order.collected; }
 
 export function prepareQueueNote(order: { status: OrderStatus; providerRef?: string }) {
-  if (!readyToPrepare(order)) return "";
-  return "Ya tiene el número de Dropi. Se puede pasar a preparación. Dropi está en pausa: eso no lo envía. El total guardado no cambia.";
+  return readyToPrepare(order) ? "Ya tiene el número de Dropi. Se puede pasar a preparación. Dropi está en pausa: eso no lo envía. El total guardado no cambia." : "";
 }
 
 export function dispatchQueueNote(order: { status: OrderStatus }) {
-  if (!readyToDispatch(order)) return "";
-  return "Está en preparación. Anota el despacho a mano. Dropi está en pausa: sin guía automática. El total guardado no cambia.";
+  return readyToDispatch(order) ? "Está en preparación. Anota el despacho a mano. Dropi está en pausa: sin guía automática. El total guardado no cambia." : "";
 }
 
 export function needsLateDropiNumber(order: { status: OrderStatus; providerRef?: string }) {
-  if (awaitsDropiNumber(order)) return false;
-  return needsIncidenceDropiNumber(order) || needsClosedDropiNumber(order);
+  return !awaitsDropiNumber(order) && (needsIncidenceDropiNumber(order) || needsClosedDropiNumber(order));
 }

@@ -24,9 +24,5 @@ export async function probeOfficialDropi(_previous: DropiProbe | null = null): P
     });
     const text = (await response.text()).slice(0, 2000);
     return classifyDropiProbeResponse(response, text);
-  } catch {
-    return { state: "sin_respuesta", detail: "No contestó a tiempo. Esta aplicación no está conectada." };
-  } finally {
-    clearTimeout(timer);
-  }
+  } catch { return { state: "sin_respuesta", detail: "No contestó a tiempo. Esta aplicación no está conectada." }; } finally { clearTimeout(timer); }
 }

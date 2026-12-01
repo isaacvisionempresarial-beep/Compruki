@@ -3,16 +3,11 @@ import { parsePesos, parseVariants, type ProductDraft } from "@/lib/catalog";
 export { catalogSavePermissionError } from "@/server/catalog-actions-save-draft-permission";
 
 export function readProductDraftFromForm(formData: FormData): ProductDraft {
-  const price = parsePesos(String(formData.get("price") ?? ""));
-  const cost = parsePesos(String(formData.get("cost") ?? ""));
-  const shipping = parsePesos(String(formData.get("shipping") ?? ""));
-  const commissions = parsePesos(String(formData.get("commissions") ?? ""));
+  const [price, cost, shipping, commissions] = ["price", "cost", "shipping", "commissions"].map((key) => parsePesos(String(formData.get(key) ?? "")));
   return {
     id: String(formData.get("id") ?? "") || undefined,
-    title: String(formData.get("title") ?? ""),
-    description: String(formData.get("description") ?? ""),
-    highlights: String(formData.get("highlights") ?? ""),
-    answers: String(formData.get("answers") ?? ""),
+    title: String(formData.get("title") ?? ""), description: String(formData.get("description") ?? ""),
+    highlights: String(formData.get("highlights") ?? ""), answers: String(formData.get("answers") ?? ""),
     sku: String(formData.get("sku") ?? ""),
     externalRef: String(formData.get("externalRef") ?? ""),
     category: String(formData.get("category") ?? ""),

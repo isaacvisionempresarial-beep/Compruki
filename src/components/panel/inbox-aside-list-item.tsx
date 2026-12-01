@@ -11,16 +11,13 @@ export function InboxAsideListItem({ item, activeId, crmChip, nowTick, openConve
   return (
     <li className="border-b border-line/80 last:border-0">
       <button
-        type="button"
-        title={!item.assignedTo ? "Abrir y asignarme si está libre" : "Abrir conversación"}
+        type="button" title={!item.assignedTo ? "Abrir y asignarme si está libre" : "Abrir conversación"}
         onClick={() => openConversation(item.id, { claimIfFree: true })}
         className={inboxAsideListItemButtonClassName(item.id, activeId, awaiting, windowLeft)}
       >
         <div className="flex items-center justify-between gap-1">
           <span className="truncate text-[13px] font-semibold text-ink">{item.contactName || item.phone}</span>
-          <InboxAsideListItemBadges
-            item={item} activeId={activeId} crmChip={crmChip} nowTick={nowTick} awaiting={awaiting} windowLeft={windowLeft}
-          />
+          <InboxAsideListItemBadges item={item} activeId={activeId} crmChip={crmChip} nowTick={nowTick} awaiting={awaiting} windowLeft={windowLeft} />
         </div>
         <InboxAsideListItemMeta item={item} crmChip={crmChip} assigneeName={assigneeName} />
       </button>

@@ -1,13 +1,7 @@
-import type { OrderStatus } from "@/lib/demo-data";
-import type { DriftLine, StoredSkuLine } from "@/lib/order-drift-types";
+import type { StoredSkuLine } from "@/lib/order-drift-types";
+import type { StoredOrderInput } from "@/lib/order-drift-price-stored-types";
 
-export function storedSkuLines(
-  orders: Array<{
-    number: string; status?: OrderStatus; collected?: boolean;
-    lines: Array<Pick<DriftLine, "sku" | "unitPrice" | "unitCost" | "unitShipping" | "unitCommissions">>;
-  }>,
-  sku: string,
-): StoredSkuLine[] {
+export function storedSkuLines(orders: StoredOrderInput[], sku: string): StoredSkuLine[] {
   const needle = sku.trim().toUpperCase();
   if (!needle) return [];
   const lines: StoredSkuLine[] = [];

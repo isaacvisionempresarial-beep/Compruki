@@ -2,8 +2,7 @@ import { lineNeedsCatalogCost, type CostGuide, type CostLine } from "@/lib/order
 import { readyCostGuide } from "@/lib/order-costs-adopt-apply-guide";
 
 export function adoptCatalogCosts(order: { lines: CostLine[] }, guides: CostGuide[]) {
-  let filled = false;
-  let replaced = false;
+  let filled = false, replaced = false;
   const lines: CostLine[] = [];
   for (const line of order.lines) {
     const guide = guides.find((item) => item.sku === line.sku);
@@ -17,8 +16,7 @@ export function adoptCatalogCosts(order: { lines: CostLine[] }, guides: CostGuid
     if (!readyCostGuide(guide)) {
       return { lines: order.lines, mode: "igual" as const, error: `La ficha de ${line.title} ya no tiene el costo, el envío y las comisiones.` };
     }
-    if (missing) filled = true;
-    if (differs) replaced = true;
+    if (missing) filled = true; if (differs) replaced = true;
     lines.push({ ...line, unitCost: guide.cost, unitShipping: guide.shipping, unitCommissions: guide.commissions });
   }
   const mode: "igual" | "anotar" | "reemplazar" = replaced ? "reemplazar" : filled ? "anotar" : "igual";

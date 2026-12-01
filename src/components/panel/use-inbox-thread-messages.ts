@@ -2,10 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { filterInboxThreadMessages } from "@/components/panel/use-inbox-thread-messages-filter";
-import {
-  inboxThreadMessagesFailedCount,
-  syncInboxThreadScroll,
-} from "@/components/panel/use-inbox-thread-messages-derived";
+import { inboxThreadMessagesFailedCount, syncInboxThreadScroll } from "@/components/panel/use-inbox-thread-messages-derived";
 import type { UseInboxThreadMessagesProps } from "@/components/panel/use-inbox-thread-messages-hook-props";
 
 /** Filtrado del hilo, búsqueda local y scroll automático. */
@@ -16,10 +13,7 @@ export function useInboxThreadMessages({ activeId, messages, setPhoneCopied, set
 
   const failedCount = useMemo(() => inboxThreadMessagesFailedCount(messages), [messages]);
 
-  const threadMessages = useMemo(
-    () => filterInboxThreadMessages(messages, showFailed, failedCount, threadQuery),
-    [messages, showFailed, failedCount, threadQuery],
-  );
+  const threadMessages = useMemo(() => filterInboxThreadMessages(messages, showFailed, failedCount, threadQuery), [messages, showFailed, failedCount, threadQuery]);
 
   useEffect(() => {
     setShowFailed(false);

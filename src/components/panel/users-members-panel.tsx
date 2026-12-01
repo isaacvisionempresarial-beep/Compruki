@@ -3,9 +3,7 @@
 import { UsersMembersPanelRow } from "@/components/panel/users-members-panel-row";
 import type { UsersMembersPanelProps } from "@/components/panel/users-members-panel-props";
 
-export function UsersMembersPanel({
-  members, activeRoles, actorUserId, roleUpdateAction, updatingRole, resendAction, resending, removeAction, removing,
-}: UsersMembersPanelProps) {
+export function UsersMembersPanel({ members, activeRoles, actorUserId, roleUpdateAction, updatingRole, resendAction, resending, removeAction, removing }: UsersMembersPanelProps) {
   return (
     <section className="elevate-1 mt-5 rounded-[14px] border border-line bg-card px-3 py-3" aria-labelledby="equipo">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Equipo</p>
@@ -16,9 +14,7 @@ export function UsersMembersPanel({
         <ul className="mt-3 space-y-2">
           {members.map((member) => (
             <UsersMembersPanelRow
-              key={member.membershipId}
-              member={member} activeRoles={activeRoles} actorUserId={actorUserId}
-              roleUpdateAction={roleUpdateAction} updatingRole={updatingRole}
+              key={member.membershipId} member={member} activeRoles={activeRoles} actorUserId={actorUserId} roleUpdateAction={roleUpdateAction} updatingRole={updatingRole}
               resendAction={resendAction} resending={resending} removeAction={removeAction} removing={removing}
             />
           ))}

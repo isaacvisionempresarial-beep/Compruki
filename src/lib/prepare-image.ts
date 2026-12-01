@@ -1,5 +1,5 @@
-import { sniffImage } from "@/lib/catalog";
 import { MAX_BYTES, compress } from "@/lib/prepare-image-compress";
+import { jpegName, sniffFile } from "@/lib/prepare-image-names";
 
 export async function prepareProductImage(file: File): Promise<{ file: File; reduced: boolean } | { error: string }> {
   if (file.size === 0) return { error: "Ese archivo está vacío." };
@@ -19,14 +19,4 @@ export async function prepareProductImage(file: File): Promise<{ file: File; red
   } finally {
     bitmap.close();
   }
-}
-
-async function sniffFile(file: File) {
-  const bytes = new Uint8Array(await file.slice(0, 16).arrayBuffer());
-  return sniffImage(bytes) !== null;
-}
-
-function jpegName(original: string) {
-  const base = original.replace(/\.[^.]+$/, "").trim() || "producto";
-  return `${base.slice(0, 80)}.jpg`;
 }

@@ -13,14 +13,9 @@ export async function updateOrder(id: string, action: OrderAction, actorName: st
   if (checked.error) return { error: checked.error, order: null };
   const result = applyOrderAction(current, action);
   if (result.error || !result.order) return { error: result.error ?? "No se pudo actualizar el pedido.", order: null };
-  const summary =
-    action === "cobrar" || action === "quitar_cobro"
-      ? collectionMarkSummary(current, action === "cobrar")
-      : saleStopSummary(action, result.summary, current.collected);
-  const order: StoreOrder = {
-    ...result.order,
-    history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary }, ...current.history],
-  };
+  const summary = action === "cobrar" || action === "quitar_cobro"
+    ? collectionMarkSummary(current, action === "cobrar") : saleStopSummary(action, result.summary, current.collected);
+  const order: StoreOrder = { ...result.order, history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary }, ...current.history] };
   if (checked.customerReason) order.customerReason = checked.customerReason;
   else if (action !== "resolver") delete order.customerReason;
   if (order.status !== current.status || order.collected !== current.collected) delete order.customerNotifiedAt;

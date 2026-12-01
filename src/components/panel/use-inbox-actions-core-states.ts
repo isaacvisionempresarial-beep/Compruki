@@ -11,18 +11,5 @@ export function useInboxActionsCoreStates() {
   const [stageState, stageAction, staging] = useActionState(updateInboxStageAction, empty);
   const [assignState, assignAction, assigning] = useActionState(assignInboxConversationAction, empty);
   const more = useInboxActionsCoreStatesMore();
-  return {
-    selectState,
-    selectAction,
-    sendState,
-    sendAction,
-    sending,
-    stageState,
-    stageAction,
-    staging,
-    assignState,
-    assignAction,
-    assigning,
-    ...more,
-  };
+  return { selectState, selectAction, sendState, sendAction, sending, stageState, stageAction, staging, assignState, assignAction, assigning, ...more };
 }

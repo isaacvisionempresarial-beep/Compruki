@@ -3,15 +3,10 @@ function isProductionSite() {
   try {
     const host = new URL(site.includes("://") ? site : `https://${site}`).hostname.toLowerCase();
     return Boolean(host) && host !== "localhost" && host !== "127.0.0.1";
-  } catch {
-    return false;
-  }
+  } catch { return false; }
 }
 
-/**
- * Prod: solo CRON_SECRET por Authorization Bearer.
- * Local/dev: permite fallback a META_WA_VERIFY_TOKEN y ?secret= para pruebas.
- */
+/** Prod: solo CRON_SECRET por Authorization Bearer. Local/dev: fallback a META_WA_VERIFY_TOKEN y ?secret= para pruebas. */
 export function cronAuthorized(request: Request) {
   const production = isProductionSite();
   const secret = production

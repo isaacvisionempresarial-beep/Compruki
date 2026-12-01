@@ -2,8 +2,7 @@ import { officialDropiHost } from "@/lib/dropi-provider";
 
 export async function fetchOfficialJson(target: string): Promise<unknown | "timeout" | "redirect" | "offhost" | null> {
   if (!officialDropiHost(target)) return "offhost";
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 8000);
   try {
     const response = await fetch(target, { method: "GET", redirect: "manual", cache: "no-store", signal: controller.signal, headers: { accept: "application/json" } });
     if (response.status >= 300 && response.status < 400) return "redirect";
@@ -11,11 +10,8 @@ export async function fetchOfficialJson(target: string): Promise<unknown | "time
     if (!response.ok) return null;
     return JSON.parse((await response.text()).slice(0, 8000)) as unknown;
   } catch (error) {
-    if (error instanceof Error && error.name === "AbortError") return "timeout";
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+    return error instanceof Error && error.name === "AbortError" ? "timeout" : null;
+  } finally { clearTimeout(timer); }
 }
 
 export function authorizationHosts(body: unknown) {
@@ -23,8 +19,7 @@ export function authorizationHosts(body: unknown) {
   const record = body && typeof body === "object" ? (body as Record<string, unknown>) : null;
   const values = [record?.authorization_servers, record?.authorization_server, record?.issuer].flat();
   for (const value of values) {
-    if (typeof value !== "string") continue;
-    const host = officialDropiHost(value);
+    const host = typeof value === "string" ? officialDropiHost(value) : null;
     if (host) hosts.add(host);
   }
   return [...hosts];

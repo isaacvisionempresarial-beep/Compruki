@@ -6,10 +6,8 @@ export async function sendWhatsAppTemplate(
   env: MetaWaEnv,
   input: { toPhoneDigits: string; templateName: string; language: string; bodyValues?: string[] },
 ) {
-  const parameters = (input.bodyValues ?? [])
-    .map((value) => value.trim())
-    .filter(Boolean)
-    .map((text) => ({ type: "text" as const, text }));
+  const values = (input.bodyValues ?? []).map((value) => value.trim()).filter(Boolean);
+  const parameters = values.map((text) => ({ type: "text" as const, text }));
 
   const sent = await metaRequest(env, `${env.phoneNumberId}/messages`, "POST", {
     messaging_product: "whatsapp",
@@ -23,8 +21,6 @@ export async function sendWhatsAppTemplate(
     },
   });
   const messageId = sent.messages?.[0]?.id;
-  if (!messageId) {
-    throw new MetaApiError(502, "Meta aceptó la plantilla sin devolver el identificador.");
-  }
+  if (!messageId) throw new MetaApiError(502, "Meta aceptó la plantilla sin devolver el identificador.");
   return messageId;
 }

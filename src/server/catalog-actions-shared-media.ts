@@ -21,10 +21,5 @@ export async function readCatalogActionMedia(formData: FormData): Promise<MediaU
     video = Buffer.from(bytes);
   }
 
-  return {
-    addImages,
-    video,
-    clearVideo: formData.get("clearVideo") === "on",
-    removeIds: formData.getAll("removeAsset").map((value) => String(value)),
-  };
+  return { addImages, video, clearVideo: formData.get("clearVideo") === "on", removeIds: formData.getAll("removeAsset").map((value) => String(value)) };
 }

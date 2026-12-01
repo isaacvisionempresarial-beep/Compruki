@@ -3,15 +3,7 @@ import type { HealthChecks } from "@/server/health";
 import { SettingsOpsPendingItems } from "@/components/panel/settings-ops-pending-items";
 
 export function SettingsOpsPendingSection({ checks }: { checks: HealthChecks }) {
-  if (
-    checks.whatsappBotFaq &&
-    checks.quickReplies &&
-    checks.cronSecret &&
-    checks.pushVapid &&
-    checks.pushSubscriptions
-  ) {
-    return null;
-  }
+  if (checks.whatsappBotFaq && checks.quickReplies && checks.cronSecret && checks.pushVapid && checks.pushSubscriptions) return null;
 
   return (
     <section className="elevate-1 mt-4 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="ops-pendiente">

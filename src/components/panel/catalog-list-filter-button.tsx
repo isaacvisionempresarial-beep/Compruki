@@ -1,16 +1,6 @@
 import { cx } from "@/lib/cx";
 
-export function CatalogListFilterButton({
-  label,
-  count,
-  selected,
-  onSelect,
-}: {
-  label: string;
-  count: number;
-  selected: boolean;
-  onSelect: () => void;
-}) {
+export function CatalogListFilterButton({ label, count, selected, onSelect }: { label: string; count: number; selected: boolean; onSelect: () => void }) {
   return (
     <button
       type="button"

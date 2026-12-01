@@ -1,7 +1,6 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { publicSiteOrigin } from "@/lib/site-url";
-import { supabaseAnonKey, supabaseUrl } from "@/lib/supabase/env";
+import { callbackClient } from "@/app/auth/callback/route-client";
 import { finishAuthCallback } from "@/app/auth/callback/route-redirect";
 import { safeNext } from "@/app/auth/callback/route-safe-next";
 
@@ -14,21 +13,9 @@ export async function GET(request: NextRequest) {
 
   if (!code) return NextResponse.redirect(`${origin}/tienda/cuenta?error=enlace`);
 
-  let response = NextResponse.redirect(`${origin}${nextParam}`);
-
-  const supabase = createServerClient(supabaseUrl(), supabaseAnonKey(), {
-    cookies: {
-      getAll: () => request.cookies.getAll(),
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.redirect(`${origin}${nextParam}`);
-        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-      },
-    },
-  });
-
+  const { supabase, state } = callbackClient(request, origin, nextParam);
   const { data, error } = await supabase.auth.exchangeCodeForSession(code);
   const toLogin = nextParam.startsWith("/ingresar") || nextParam.includes("nueva-clave");
   if (error || !data.user) return NextResponse.redirect(`${origin}${toLogin ? "/ingresar" : "/tienda/cuenta"}?error=enlace`);
-  return finishAuthCallback(data.user, origin, nextParam, response);
+  return finishAuthCallback(data.user, origin, nextParam, state.response);
 }

@@ -1,13 +1,4 @@
-export function OrdersListRowNotes({ customerName, city, department, notes, drift, costNote, copyNote, hold }: {
-  customerName: string;
-  city: string;
-  department: string;
-  notes: string[];
-  drift: string;
-  costNote: string;
-  copyNote: string;
-  hold: string;
-}) {
+export function OrdersListRowNotes({ customerName, city, department, notes, drift, costNote, copyNote, hold }: { customerName: string; city: string; department: string; notes: string[]; drift: string; costNote: string; copyNote: string; hold: string; }) {
   return (
     <span className="min-w-0">
       <span className="block font-semibold">{customerName}</span>

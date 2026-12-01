@@ -5,9 +5,7 @@ import { loadPackConversations } from "@/server/whatsapp-inbox-pack-core-pack-lo
 import { loadSelectedPackContext } from "@/server/whatsapp-inbox-pack-core-pack-context";
 
 export async function pack(
-  tenantId: string,
-  activeId: string | null,
-  opts?: { pressureFilter?: InboxPressureFilter | null; actorUserId?: string },
+  tenantId: string, activeId: string | null, opts?: { pressureFilter?: InboxPressureFilter | null; actorUserId?: string },
 ): Promise<Omit<InboxActionState, "error" | "ok">> {
   const { conversations, followups, crmById } = await loadPackConversations(tenantId, activeId, opts);
   const selected = (activeId && conversations.find((item) => item.id === activeId)?.id) || conversations[0]?.id || null;
@@ -18,9 +16,7 @@ export async function pack(
     conversations: selected
       ? conversations.map((item) => (item.id === selected ? { ...item, unreadCount: 0 } : item))
       : conversations,
-    activeId: selected,
-    messages,
-    activeOrders: phoneContext.shown, activeOrderExtra: phoneContext.extra,
+    activeId: selected, messages, activeOrders: phoneContext.shown, activeOrderExtra: phoneContext.extra,
     activeFollowup: phoneContext.followups[0] ?? null, activeFollowups: phoneContext.followups,
     crmById, draft: null,
   };

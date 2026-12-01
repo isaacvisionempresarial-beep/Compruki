@@ -3,8 +3,7 @@ import path from "node:path";
 import { seedCatalog, type CatalogProduct } from "@/lib/catalog";
 import type { StoreOrder } from "@/lib/store-order";
 
-const catalogFile = path.join(process.cwd(), "data", "catalog.json");
-const ordersFile = path.join(process.cwd(), "data", "orders.json");
+const dataFile = (name: string) => path.join(process.cwd(), "data", name);
 
 /** En producción no se rehidrata desde data/*.json (evita split-brain). */
 export function allowLocalJsonBootstrap() {
@@ -12,20 +11,16 @@ export function allowLocalJsonBootstrap() {
   return !/compruki\.com/i.test(site);
 }
 
-export function loadLocalCatalogOrSeed(): CatalogProduct[] {
+function readJsonArray<T>(file: string): T[] | null {
   try {
-    if (existsSync(catalogFile)) {
-      const parsed = JSON.parse(readFileSync(catalogFile, "utf8")) as CatalogProduct[];
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch { /* cae al seed */ }
-  return seedCatalog();
+    const parsed: unknown = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+    return Array.isArray(parsed) ? (parsed as T[]) : null;
+  } catch { return null; /* cae al seed o a vacío */ }
 }
 
-export function loadLocalOrders(): StoreOrder[] {
-  try {
-    if (!existsSync(ordersFile)) return [];
-    const parsed = JSON.parse(readFileSync(ordersFile, "utf8")) as StoreOrder[];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch { return []; }
+export function loadLocalCatalogOrSeed(): CatalogProduct[] {
+  const parsed = readJsonArray<CatalogProduct>(dataFile("catalog.json"));
+  return parsed && parsed.length > 0 ? parsed : seedCatalog();
 }
+
+export function loadLocalOrders(): StoreOrder[] { return readJsonArray<StoreOrder>(dataFile("orders.json")) ?? []; }

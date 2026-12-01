@@ -8,20 +8,14 @@ export function CheckoutDeliveryPlaceAddressFields({ address, setAddress, refere
     <>
       <div className="col-span-12 sm:col-span-8 lg:col-span-7">
         <Field label="Dirección" htmlFor="address">
-          <input
-            id="address" name="address"
-            title="Escribirla no confirma el pedido ni cobra." required autoComplete="street-address"
-            value={address} onChange={(event) => setAddress(event.target.value)} className={inputClass}
-          />
+          <input id="address" name="address" title="Escribirla no confirma el pedido ni cobra." required autoComplete="street-address"
+            value={address} onChange={(event) => setAddress(event.target.value)} className={inputClass} />
         </Field>
       </div>
       <div className="col-span-12 sm:col-span-4 lg:col-span-5">
         <Field label="Barrio / ref." htmlFor="reference" hint="Opcional">
-          <input
-            id="reference" name="reference"
-            title="Escribirla no confirma el pedido ni cobra."
-            autoComplete="off" value={reference} onChange={(event) => setReference(event.target.value)} className={inputClass}
-          />
+          <input id="reference" name="reference" title="Escribirla no confirma el pedido ni cobra."
+            autoComplete="off" value={reference} onChange={(event) => setReference(event.target.value)} className={inputClass} />
         </Field>
       </div>
     </>

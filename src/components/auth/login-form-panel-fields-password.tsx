@@ -7,10 +7,7 @@ export function LoginFormPanelFieldsPassword({ visible, onToggleVisible, hasErro
     <LoginField label="Contraseña" htmlFor="password">
       <div className="relative">
         <input
-          id="password"
-          title="Escribirla no cobra ni cambia pedidos."
-          name="password"
-          type={visible ? "text" : "password"}
+          id="password" title="Escribirla no cobra ni cambia pedidos." name="password" type={visible ? "text" : "password"}
           autoComplete="current-password" required defaultValue=""
           aria-invalid={hasError ? true : undefined} aria-describedby={hasError ? "login-error" : undefined}
           className={`${inputClass} pr-20`}

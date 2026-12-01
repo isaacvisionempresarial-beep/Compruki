@@ -23,10 +23,6 @@ export async function listPriceGuides() {
   return (await listProducts()).map((product) => ({ sku: product.sku, price: product.price }));
 }
 
-export async function getCatalogProduct(sku: string) {
-  return (await readProducts()).find((product) => product.sku === sku.toUpperCase()) ?? null;
-}
+export async function getCatalogProduct(sku: string) { return (await readProducts()).find((product) => product.sku === sku.toUpperCase()) ?? null; }
 
-export async function getCatalogProductById(id: string) {
-  return (await readProducts()).find((product) => product.id === id) ?? null;
-}
+export async function getCatalogProductById(id: string) { return (await readProducts()).find((product) => product.id === id) ?? null; }

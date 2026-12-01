@@ -14,11 +14,7 @@ export async function deleteProduct(id: string, relatedOrderCount: number) {
   }
 
   await writeProducts(products.filter((product) => product.id !== current.id));
-  try {
-    await removeAllProductMedia(current.id);
-  } catch {
-    // Si el bucket aún no existe, al menos limpia disco local.
-  }
+  try { await removeAllProductMedia(current.id); } catch { /* Si el bucket aún no existe, al menos limpia disco local. */ }
   for (const asset of current.assets) {
     const local = localAssetPath(current.id, asset.id);
     if (local && existsSync(local)) unlinkSync(local);

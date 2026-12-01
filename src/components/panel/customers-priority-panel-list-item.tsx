@@ -14,14 +14,9 @@ export function CustomersPriorityPanelListItem({ item, tableReady, boardFilter, 
         <input type="hidden" name="phone" value={item.phone} />
         <input type="hidden" name="customerName" value={item.customerName} />
         <input type="hidden" name="orderNumber" value={item.orderNumber} />
-        <input type="hidden" name="note" value={item.reason} />
-        <input type="hidden" name="stage" value="nuevo" />
-        <button type="submit" disabled={!tableReady} className={btn}>
-          Guardar en Lead
-        </button>
-        {item.phone && canOpenInbox ? (
-          <Link href={`/panel/inbox?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.customerName)}`} className={btn}>Inbox</Link>
-        ) : null}
+        <input type="hidden" name="note" value={item.reason} /><input type="hidden" name="stage" value="nuevo" />
+        <button type="submit" disabled={!tableReady} className={btn}>Guardar en Lead</button>
+        {item.phone && canOpenInbox ? <Link href={`/panel/inbox?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.customerName)}`} className={btn}>Inbox</Link> : null}
         <Link href={orderFocusHref(item.orderNumber)} className={btn}>Pedido</Link>
       </form>
     </li>

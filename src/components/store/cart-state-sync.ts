@@ -6,18 +6,15 @@ import { readStoredLines, writeStoredLines, type CartLine } from "@/components/s
 
 export function useCartAccountSync(
   ready: boolean, lines: CartLine[], accountLinked: boolean,
-  setLines: Dispatch<SetStateAction<CartLine[]>>, setAccountLinked: Dispatch<SetStateAction<boolean>>,
-  skipPersist: MutableRefObject<boolean>,
+  setLines: Dispatch<SetStateAction<CartLine[]>>, setAccountLinked: Dispatch<SetStateAction<boolean>>, skipPersist: MutableRefObject<boolean>,
 ) {
   useEffect(() => {
     if (!ready) return;
     let cancelled = false;
     void syncCustomerCartAction(JSON.stringify(readStoredLines())).then((result) => {
       if (cancelled || !result.lines) return;
-      skipPersist.current = true;
-      setAccountLinked(true);
-      setLines(result.lines);
-      writeStoredLines(result.lines);
+      skipPersist.current = true; setAccountLinked(true);
+      setLines(result.lines); writeStoredLines(result.lines);
     });
     return () => { cancelled = true; };
   }, [ready, setAccountLinked, setLines, skipPersist]);
@@ -25,7 +22,6 @@ export function useCartAccountSync(
   useEffect(() => {
     if (!ready) return;
     if (skipPersist.current) { skipPersist.current = false; return; }
-    writeStoredLines(lines);
-    if (accountLinked) void persistCustomerCartAction(JSON.stringify(lines));
+    writeStoredLines(lines); if (accountLinked) void persistCustomerCartAction(JSON.stringify(lines));
   }, [lines, ready, accountLinked, skipPersist]);
 }

@@ -7,11 +7,7 @@ import type { InboxComposerSendSuccessProps } from "@/components/panel/inbox-com
 export function InboxComposerSendSuccessBody(props: InboxComposerSendSuccessProps) {
   if (!props.activeFollowup) {
     return (
-      <InboxComposerSendSuccessCrmCreate
-        following={props.following}
-        createCrmHoy={props.createCrmHoy}
-        createCrmTomorrow={props.createCrmTomorrow}
-      />
+      <InboxComposerSendSuccessCrmCreate following={props.following} createCrmHoy={props.createCrmHoy} createCrmTomorrow={props.createCrmTomorrow} />
     );
   }
   return (

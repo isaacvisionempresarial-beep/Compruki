@@ -12,19 +12,7 @@ export function buildInitialInboxBundle({
       : initialActiveFollowup
         ? [initialActiveFollowup]
         : [];
-  return {
-    conversations: initialConversations,
-    activeId: initialActiveId,
-    messages: initialMessages,
-    activeOrders: initialActiveOrders,
-    activeOrderExtra: initialActiveOrderExtra,
-    activeFollowup: initialActiveFollowup,
-    activeFollowups: followupsFallback,
-    crmById: initialCrmById,
-    ordersForId: initialActiveId,
-  };
+  return { conversations: initialConversations, activeId: initialActiveId, messages: initialMessages, activeOrders: initialActiveOrders, activeOrderExtra: initialActiveOrderExtra, activeFollowup: initialActiveFollowup, activeFollowups: followupsFallback, crmById: initialCrmById, ordersForId: initialActiveId };
 }
 
-export function initialInboxCrmFocusId(initialActiveFollowup: PhoneFollowupChip | null, initialActiveFollowups: PhoneFollowupChip[]) {
-  return initialActiveFollowup?.id ?? initialActiveFollowups[0]?.id ?? null;
-}
+export function initialInboxCrmFocusId(initialActiveFollowup: PhoneFollowupChip | null, initialActiveFollowups: PhoneFollowupChip[]) { return initialActiveFollowup?.id ?? initialActiveFollowups[0]?.id ?? null; }

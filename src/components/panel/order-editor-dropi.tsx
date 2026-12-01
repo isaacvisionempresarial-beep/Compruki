@@ -9,14 +9,11 @@ export function OrderEditorDropi({ order }: { order: StoreOrder }) {
       {canNoteDropiNumber(order) ? (
         <>
           <p className="mt-1.5 text-xs leading-5 text-ink">
-            {order.providerRef ? `Número: ${order.providerRef}. ` : "Falta el número de Dropi. "}
-            No se envía desde aquí.
+            {order.providerRef ? `Número: ${order.providerRef}. ` : "Falta el número de Dropi. "}No se envía desde aquí.
           </p>
           <nav aria-label="Vista" className="mt-3 flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-            <Link href={syncFocusHref(order.number)} className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">
-              Abrir sincronización
-            </Link>
+            <Link href={syncFocusHref(order.number)} className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Abrir sincronización</Link>
           </nav>
           <p className="mt-2 text-xs leading-5 text-muted"> El total guardado no cambia.</p>
         </>

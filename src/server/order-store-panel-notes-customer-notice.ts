@@ -14,13 +14,11 @@ export async function markCustomerNotice(id: string, intent: "avisar" | "quitar"
   let order: StoreOrder;
   if (intent === "quitar") {
     if (!current.customerNotifiedAt) return { error: null, order: current };
-    const cleared: StoreOrder = { ...current };
-    delete cleared.customerNotifiedAt;
+    const cleared: StoreOrder = { ...current }; delete cleared.customerNotifiedAt;
     order = withNoticeHistory(cleared, actorName, "Quitó la marca de aviso al cliente.");
   } else {
     if (current.customerNotifiedAt) return { error: null, order: current };
-    const summary = "Marcó que avisó al cliente. Desde aquí no se envió el mensaje.";
-    order = withNoticeHistory(current, actorName, summary, { customerNotifiedAt: bogotaNow() });
+    order = withNoticeHistory(current, actorName, "Marcó que avisó al cliente. Desde aquí no se envió el mensaje.", { customerNotifiedAt: bogotaNow() });
   }
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };

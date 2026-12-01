@@ -1,10 +1,7 @@
 "use client";
 
 import { InboxScreenLayout } from "@/components/panel/inbox-screen-layout";
-import {
-  useInboxScreenController,
-  type UseInboxScreenControllerInput,
-} from "@/components/panel/use-inbox-screen-controller";
+import { useInboxScreenController, type UseInboxScreenControllerInput } from "@/components/panel/use-inbox-screen-controller";
 import { INBOX_QUICK_REPLIES } from "@/lib/inbox-quick-replies";
 
 export function InboxScreen({

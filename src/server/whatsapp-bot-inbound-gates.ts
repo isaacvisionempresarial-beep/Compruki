@@ -10,9 +10,7 @@ export type BotInboundGateOk = { ok: true; conversationId: string; settings: Wha
 
 export type BotInboundGateFail = { ok: false; reason: string };
 
-export async function gateWhatsAppBotInbound(input: {
-  tenantId: string; conversationId: string | null; body: string;
-}): Promise<BotInboundGateOk | BotInboundGateFail> {
+export async function gateWhatsAppBotInbound(input: { tenantId: string; conversationId: string | null; body: string }): Promise<BotInboundGateOk | BotInboundGateFail> {
   if (!input.conversationId || !input.body.trim()) return { ok: false, reason: "sin-conversacion" };
   if (!metaWaConfigured()) return { ok: false, reason: "meta-off" };
 
@@ -28,8 +26,7 @@ export async function gateWhatsAppBotInbound(input: {
   if (state.botMode === "human" || state.humanTookOverAt) return { ok: false, reason: "humano" };
   if (state.botMode === "paused" || state.botEscalatedAt) return { ok: false, reason: "escalado" };
 
-  const sentToday = await countBotSendsToday(input.tenantId);
-  if (sentToday >= settings.dailySendCap) return { ok: false, reason: "cap-diario" };
+  if ((await countBotSendsToday(input.tenantId)) >= settings.dailySendCap) return { ok: false, reason: "cap-diario" };
 
   return { ok: true, conversationId: input.conversationId, settings, state };
 }

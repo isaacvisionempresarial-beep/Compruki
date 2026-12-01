@@ -20,15 +20,11 @@ export async function runOrderReadingAction(formData: FormData) {
     redirect(orderReadingHref(number, { agente: "AG-06", agenteError: policy.reason.slice(0, 280) }));
   }
 
-  const reading = await generateOrderReading(number);
-  const via = reading?.via === "openai" ? "openai" : "cifras";
+  const reading = await generateOrderReading(number), via = reading?.via === "openai" ? "openai" : "cifras";
 
   await recordAgentRun({
-    agentId: "AG-06", status: reading ? "succeeded" : "failed", costEstimateCop: reading?.costEstimateCop ?? 0,
-    summary: reading
-      ? [`Gestor ${via}`, reading.orderNumber, ...reading.bullets.slice(0, 2)].join(" · ")
-      : `Gestor · pedido ${number} no encontrado`,
-    createdBy: access.user.id, actorName: access.actorName,
+    agentId: "AG-06", status: reading ? "succeeded" : "failed", costEstimateCop: reading?.costEstimateCop ?? 0, createdBy: access.user.id, actorName: access.actorName,
+    summary: reading ? [`Gestor ${via}`, reading.orderNumber, ...reading.bullets.slice(0, 2)].join(" · ") : `Gestor · pedido ${number} no encontrado`,
   });
 
   redirect(orderReadingHref(number, { lecturaPedido: "1" }));

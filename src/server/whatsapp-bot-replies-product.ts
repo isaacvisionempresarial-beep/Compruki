@@ -3,20 +3,15 @@ import { listPublicProducts } from "@/server/catalog-store";
 import { pickProductForMessage, type BotIntent } from "@/server/whatsapp-bot-core";
 
 export async function buildProductReply(input: {
-  body: string;
-  intent: BotIntent;
+  body: string; intent: BotIntent;
 }): Promise<{ intent: BotIntent; reply: string | null; handoff: boolean }> {
   const products = await listPublicProducts().catch(() => []);
   const product = pickProductForMessage(products, input.body, []);
   if (product) {
     const reply = answerProductQuestion(product, input.body);
     if (productQuestionNeedsHandoff(reply)) {
-      return {
-        intent: "product",
-        reply:
-          "Eso no está en la ficha del producto. Un asesor te confirma. Mientras, ¿quieres precio, disponibilidad o envío?",
-        handoff: true,
-      };
+      const missing = "Eso no está en la ficha del producto. Un asesor te confirma. Mientras, ¿quieres precio, disponibilidad o envío?";
+      return { intent: "product", reply: missing, handoff: true };
     }
     return { intent: "product", reply, handoff: false };
   }

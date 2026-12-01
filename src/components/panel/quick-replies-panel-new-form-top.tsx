@@ -2,10 +2,7 @@
 
 import { QUICK_REPLY_CATEGORIES } from "@/lib/inbox-quick-replies";
 import { cx } from "@/lib/cx";
-import {
-  quickRepliesCtrl as ctrl,
-  quickRepliesLabelCap as labelCap,
-} from "@/components/panel/quick-replies-panel-shared";
+import { quickRepliesCtrl as ctrl, quickRepliesLabelCap as labelCap } from "@/components/panel/quick-replies-panel-shared";
 
 export function QuickRepliesPanelNewFormTop() {
   return (

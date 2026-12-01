@@ -6,9 +6,7 @@ export async function saveBuyerNoteByCustomer(id: string, token: string, raw: st
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current || !token || current.viewToken !== token) return { error: "No encontré ese pedido.", order: null };
-  if (current.status !== "pendiente_confirmacion") {
-    return { error: "La tienda ya está atendiendo este pedido. Para avisarle, escríbele.", order: null };
-  }
+  if (current.status !== "pendiente_confirmacion") return { error: "La tienda ya está atendiendo este pedido. Para avisarle, escríbele.", order: null };
 
   const checked = validateBuyerNote(raw);
   if (checked.error || checked.value === null) return { error: checked.error ?? "No se pudo guardar el aviso.", order: null };

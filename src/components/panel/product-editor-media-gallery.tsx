@@ -7,23 +7,15 @@ import { productEditorMediaGallerySlides } from "@/components/panel/product-edit
 import type { ProductEditorMediaGalleryProps } from "@/components/panel/product-editor-media-gallery-props";
 
 export function ProductEditorMediaGallery({ product, savedImages, pendingPreviews, shownPhoto, setPhotoIndex, removed, setRemoved }: ProductEditorMediaGalleryProps) {
-  if (savedImages.length === 0 && pendingPreviews.length === 0) {
-    return <ProductEditorMediaGalleryEmpty />;
-  }
+  if (savedImages.length === 0 && pendingPreviews.length === 0) return <ProductEditorMediaGalleryEmpty />;
 
   return (
     <div className="mt-2">
       <PhotoCarousel
         slides={productEditorMediaGallerySlides(product?.sku, savedImages, pendingPreviews)}
-        label="Fotos del producto"
-        photoTitle="Foto del producto"
-        moveTitle="Pasar foto"
-        brokenNote="No se pudo cargar"
-        frameClassName="h-[min(16rem,40vh)] w-full max-w-md"
-        singleClassName="max-h-[16rem] w-full object-contain"
-        roundedClassName="rounded-[10px]"
-        index={shownPhoto}
-        onIndexChange={setPhotoIndex}
+        label="Fotos del producto" photoTitle="Foto del producto" moveTitle="Pasar foto" brokenNote="No se pudo cargar"
+        frameClassName="h-[min(16rem,40vh)] w-full max-w-md" singleClassName="max-h-[16rem] w-full object-contain"
+        roundedClassName="rounded-[10px]" index={shownPhoto} onIndexChange={setPhotoIndex}
       />
       <ProductEditorMediaGalleryRemove savedImages={savedImages} shownPhoto={shownPhoto} removed={removed} setRemoved={setRemoved} />
     </div>

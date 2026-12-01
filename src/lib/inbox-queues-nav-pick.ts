@@ -11,16 +11,9 @@ export function pickNavQueue(
   const navIsCrm = isCrmNavFilter(filter);
   const replyQueue = filter === "urgent" ? queues.urgentQueue : filter === "template" ? queues.templateQueue : queues.awaitingQueue;
   const replyFilter: InboxFilterId = filter === "urgent" ? "urgent" : filter === "template" ? "template" : "awaiting";
-  const crmNavQueue =
-    filter === "overdue"
-      ? queues.overdueQueue
-      : filter === "crmhigh"
-        ? queues.crmHighQueue
-        : filter === "crmmine"
-          ? queues.crmMineQueue
-          : filter === "crmtoday"
-            ? queues.crmTodayQueue
-            : queues.crmQueue;
-  const navQueue = navIsCrm ? crmNavQueue : replyQueue;
+  const crmByFilter: Partial<Record<InboxFilterId, InboxConversation[]>> = {
+    overdue: queues.overdueQueue, crmhigh: queues.crmHighQueue, crmmine: queues.crmMineQueue, crmtoday: queues.crmTodayQueue,
+  };
+  const navQueue = navIsCrm ? crmByFilter[filter] ?? queues.crmQueue : replyQueue;
   return { navIsCrm, replyQueue, replyFilter, navQueue };
 }

@@ -11,13 +11,9 @@ function subscribe(onStoreChange: () => void) {
   };
 }
 
-function getSnapshot() {
-  return !navigator.onLine;
-}
+function getSnapshot() { return !navigator.onLine; }
 
-function getServerSnapshot() {
-  return false;
-}
+function getServerSnapshot() { return false; }
 
 /** Aviso corto cuando el navegador pierde red. */
 export function OfflineNotice() {
@@ -26,10 +22,7 @@ export function OfflineNotice() {
   if (!offline) return null;
 
   return (
-    <div
-      role="status"
-      className="border-b border-line bg-warning-tint px-4 py-1.5 text-center text-xs leading-5 text-warning"
-    >
+    <div role="status" className="border-b border-line bg-warning-tint px-4 py-1.5 text-center text-xs leading-5 text-warning">
       Sin conexión. No cobra. El carrito de este navegador puede seguir aquí; no se confirma ni se envía un pedido.
     </div>
   );

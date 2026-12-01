@@ -19,12 +19,7 @@ export function ConfirmationDeliveryAddressContact({
   return (
     <>
       <ConfirmationDeliveryAddressContactName customerName={customerName} setCustomerName={setCustomerName} />
-      <ConfirmationDeliveryAddressContactIds
-        phone={phone}
-        setPhone={setPhone}
-        documentId={documentId}
-        setDocumentId={setDocumentId}
-      />
+      <ConfirmationDeliveryAddressContactIds phone={phone} setPhone={setPhone} documentId={documentId} setDocumentId={setDocumentId} />
     </>
   );
 }

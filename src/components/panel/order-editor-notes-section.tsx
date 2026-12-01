@@ -1,9 +1,4 @@
-import {
-  CustomerNote,
-  IncidenceReasonForm,
-  InternalNoteForm,
-  ReturnReasonForm,
-} from "@/components/panel/order-panel-forms";
+import { CustomerNote, IncidenceReasonForm, InternalNoteForm, ReturnReasonForm } from "@/components/panel/order-panel-forms";
 import type { StoreOrder } from "@/lib/store-order";
 
 export function OrderEditorNotes({ order }: { order: StoreOrder }) {

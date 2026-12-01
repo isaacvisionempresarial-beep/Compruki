@@ -1,20 +1,16 @@
 import { sizeChoiceLabel } from "@/lib/catalog";
 import type { LineEdit, StoreOrder } from "@/lib/store-order";
 
-export function lineMoneyTouched(lines: StoreOrder["lines"], drafts: LineEdit[]) {
-  if (drafts.length !== lines.length) return true;
-  return drafts.some((draft) => {
-    const previous = lines.find((item) => item.sku === draft.sku.trim() && (item.variant ?? "") === draft.variant.trim());
-    return previous !== undefined && previous.quantity !== draft.quantity;
-  });
-}
+const quantityChanged = (lines: StoreOrder["lines"], drafts: LineEdit[]) => drafts.some((draft) => {
+  const previous = lines.find((item) => item.sku === draft.sku.trim() && (item.variant ?? "") === draft.variant.trim());
+  return previous !== undefined && previous.quantity !== draft.quantity;
+});
+
+export function lineMoneyTouched(lines: StoreOrder["lines"], drafts: LineEdit[]) { return drafts.length !== lines.length || quantityChanged(lines, drafts); }
 
 export function orderLinesSaveLead(current: StoreOrder, lines: StoreOrder["lines"], drafts: LineEdit[]) {
   const removed = current.lines.length - lines.length;
-  const changedQuantity = drafts.some((draft) => {
-    const previous = current.lines.find((item) => item.sku === draft.sku.trim() && (item.variant ?? "") === draft.variant.trim());
-    return previous !== undefined && previous.quantity !== draft.quantity;
-  });
+  const changedQuantity = quantityChanged(current.lines, drafts);
   const sizeChanges = drafts.flatMap((draft) => {
     const next = (draft.nextVariant ?? draft.variant).trim();
     if (next === draft.variant.trim()) return [];

@@ -7,12 +7,7 @@ import type { UseInboxScreenControllerInput } from "@/components/panel/use-inbox
 
 export type { UseInboxScreenControllerInput } from "@/components/panel/use-inbox-screen-controller-props";
 
-export function useInboxScreenController({
-  roleLabel,
-  businessPhoneLabel = "",
-  quickReplies = [],
-  ...sliceInput
-}: UseInboxScreenControllerInput): InboxScreenLayoutProps {
+export function useInboxScreenController({ roleLabel, businessPhoneLabel = "", quickReplies = [], ...sliceInput }: UseInboxScreenControllerInput): InboxScreenLayoutProps {
   const { session, navigation, activeThread } = useInboxScreenControllerSlices(sliceInput);
 
   return buildInboxScreenLayoutProps({

@@ -13,14 +13,10 @@ const emptySubscribe = () => () => {};
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const client = useSyncExternalStore(emptySubscribe, () => true, () => false);
-  const [lines, setLines] = useState<CartLine[]>([]);
-  const [ready, setReady] = useState(false), [accountLinked, setAccountLinked] = useState(false);
-  const skipPersist = useRef(false);
-  const { add, setQuantity, setVariant, remove, clear } = useCartMutations(setLines);
+  const [lines, setLines] = useState<CartLine[]>([]), [ready, setReady] = useState(false), [accountLinked, setAccountLinked] = useState(false);
+  const skipPersist = useRef(false), { add, setQuantity, setVariant, remove, clear } = useCartMutations(setLines);
 
-  if (client && !ready) {
-    setLines(readStoredLines()); setReady(true);
-  }
+  if (client && !ready) { setLines(readStoredLines()); setReady(true); }
 
   useCartAccountSync(ready, lines, accountLinked, setLines, setAccountLinked, skipPersist);
 

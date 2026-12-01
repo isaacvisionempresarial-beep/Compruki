@@ -13,9 +13,7 @@ export function PendingApprovalsDraftComparisonBody({ preview, canApproveCatalog
       {preview.catalogError ? (
         <p role="alert" className="font-medium text-danger">{preview.catalogError}</p>
       ) : (
-        diffs.map((diff) => (
-          <PendingApprovalsDraftComparisonRow key={diff.field} diff={diff} canApproveCatalog={canApproveCatalog} />
-        ))
+        diffs.map((diff) => (<PendingApprovalsDraftComparisonRow key={diff.field} diff={diff} canApproveCatalog={canApproveCatalog} />))
       )}
       <p className="border-t border-line pt-2 text-xs text-muted">
         {canApproveCatalog

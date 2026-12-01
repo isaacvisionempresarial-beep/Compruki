@@ -1,12 +1,6 @@
 import Link from "next/link";
 import { blockedDropiAnswer } from "@/lib/dropi-provider";
-import {
-  customerMessage,
-  orderDetailSectionHref,
-  prepareDropiError,
-  syncFocusHref,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { customerMessage, orderDetailSectionHref, prepareDropiError, syncFocusHref, type StoreOrder } from "@/lib/store-order";
 
 export function OrderEditorToolsBlockedPrepare({ order }: { order: StoreOrder }) {
   if (!prepareDropiError(order)) return null;

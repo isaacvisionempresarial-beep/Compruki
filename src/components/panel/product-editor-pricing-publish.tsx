@@ -2,10 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 
-export function ProductEditorPricingPublish({ published, setPublished, unavailable, setUnavailable, canManageCommerce }: {
-  published: boolean; setPublished: Dispatch<SetStateAction<boolean>>;
-  unavailable: boolean; setUnavailable: Dispatch<SetStateAction<boolean>>; canManageCommerce: boolean;
-}) {
+export function ProductEditorPricingPublish({ published, setPublished, unavailable, setUnavailable, canManageCommerce }: { published: boolean; setPublished: Dispatch<SetStateAction<boolean>>; unavailable: boolean; setUnavailable: Dispatch<SetStateAction<boolean>>; canManageCommerce: boolean }) {
   return (
     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-2 text-sm">
       {canManageCommerce ? (

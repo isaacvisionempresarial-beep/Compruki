@@ -11,12 +11,10 @@ export function InboxComposerQuickRepliesPicksReply({ active, maybeSignalTyping,
       value={quickReplyId} aria-label="Respuesta rápida" title="Elige una respuesta para pegarla en el mensaje" disabled={!quickCategory}
       className={cx(ctrl, "min-w-0 flex-1 basis-[10rem]")}
       onChange={(event) => {
-        const id = event.target.value;
-        setQuickReplyId(id);
+        const id = event.target.value; setQuickReplyId(id);
         const item = quickReplies.find((row) => row.id === id);
         if (!item) return;
-        setDraft(fillInboxQuickReply(item.text, active.contactName || ""));
-        maybeSignalTyping();
+        setDraft(fillInboxQuickReply(item.text, active.contactName || "")); maybeSignalTyping();
       }}
     >
       <option value="">{quickCategory ? "Respuesta…" : "Elige categoría"}</option>

@@ -1,18 +1,12 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  mapProductQuestionRow,
-  missingProductQuestionsTable,
-  PRODUCT_QUESTION_SELECT,
-  type ProductQuestionRow,
-} from "@/server/product-questions-types";
+import { mapProductQuestionRow, missingProductQuestionsTable, PRODUCT_QUESTION_SELECT, type ProductQuestionRow } from "@/server/product-questions-types";
 
 export { getOpenProductQuestion } from "@/server/product-questions-read-get-open";
 
 export async function listOpenProductQuestions(limit = 8): Promise<ProductQuestionRow[]> {
   try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
+    const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
     const { data, error } = await supabase
       .from("product_questions")
       .select(PRODUCT_QUESTION_SELECT)

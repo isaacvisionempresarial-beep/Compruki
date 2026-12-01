@@ -13,13 +13,8 @@ export function useInboxCrmFocus({ contextReady, openFollowups, activeFollowupId
 }) {
   useEffect(() => {
     if (!contextReady) return;
-    if (openFollowups.length === 0) {
-      if (crmFocusId) setCrmFocusId(null);
-      return;
-    }
-    if (!openFollowups.some((item) => item.id === crmFocusId)) {
-      setCrmFocusId(openFollowups[0]?.id ?? null);
-    }
+    if (openFollowups.length === 0) { if (crmFocusId) setCrmFocusId(null); return; }
+    if (!openFollowups.some((item) => item.id === crmFocusId)) { setCrmFocusId(openFollowups[0]?.id ?? null); }
   }, [contextReady, openFollowups, crmFocusId, setCrmFocusId]);
 
   const cycleCrmFollowup = useCallback(() => {

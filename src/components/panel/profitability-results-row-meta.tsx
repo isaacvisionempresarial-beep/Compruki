@@ -17,11 +17,7 @@ export function ProfitabilityResultRowMeta({ row, spanOrders, orders, priceGuide
       {outsideCopy ? <p className="mt-1 text-xs leading-5">{outsideCopy}</p> : null}
       {row.sizes.length > 0 ? (
         <ul className="mt-2 grid gap-1 text-sm leading-5" aria-label={`Tallas o tamaños de ${row.title}`}>
-          {row.sizes.map((size) => (
-            <li key={size.label}>
-              <span className="font-semibold">{size.label}.</span> {sizeCountPhrase(size)}
-            </li>
-          ))}
+          {row.sizes.map((size) => <li key={size.label}><span className="font-semibold">{size.label}.</span> {sizeCountPhrase(size)}</li>)}
         </ul>
       ) : null}
       {holdPhrase ? <p className="mt-2 text-sm leading-5 text-warning">{holdPhrase}</p> : null}

@@ -4,21 +4,13 @@ import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
 import { emptyWhatsAppActionState, type WhatsAppActionState } from "@/server/whatsapp-actions-types";
 import { failWhatsAppVerifyGraph, runWhatsAppVerifyGraph } from "@/server/whatsapp-actions-verify-run";
 
-export async function verifyWhatsAppConnectionAction(
-  _state: WhatsAppActionState, _formData: FormData,
-): Promise<WhatsAppActionState> {
+export async function verifyWhatsAppConnectionAction(_state: WhatsAppActionState, _formData: FormData): Promise<WhatsAppActionState> {
   const access = await assertPanelAccess();
   if (!access) return { ...emptyWhatsAppActionState(), error: "Tu sesión no permite verificar WhatsApp." };
-  if (!hasPermission(access, "whatsapp_manage")) {
-    return { ...emptyWhatsAppActionState(), error: "Tu rol no permite verificar WhatsApp." };
-  }
+  if (!hasPermission(access, "whatsapp_manage")) return { ...emptyWhatsAppActionState(), error: "Tu rol no permite verificar WhatsApp." };
   if (!metaWaConfigured()) {
     const connection = await readWhatsAppConnection(access.tenantId);
-    return {
-      ...emptyWhatsAppActionState(),
-      error: "Faltan META_WA_* en Railway (token, phone number id, verify token, app secret).",
-      connection,
-    };
+    return { ...emptyWhatsAppActionState(), error: "Faltan META_WA_* en Railway (token, phone number id, verify token, app secret).", connection };
   }
   try {
     return await runWhatsAppVerifyGraph(access.tenantId, requireMetaWaEnv());

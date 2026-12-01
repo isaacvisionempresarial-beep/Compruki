@@ -1,29 +1,10 @@
-import { adoptSkuCosts, orderMargin, orderRealizedMargin, skuCostScope, type CostGuide } from "@/lib/order-costs";
-import type { SkuCostLine, SkuCostOrder } from "@/lib/order-sku-cost-types";
+import type { CostGuide } from "@/lib/order-costs";
 import { buildCostPreviewParts } from "@/lib/order-sku-cost-notes-preview-parts-build";
+import { scanCostPreview } from "@/lib/order-sku-cost-notes-preview-parts-scan";
 import type { CostPreviewOrder } from "@/lib/order-sku-cost-notes-preview-parts-type";
 
 export type { CostPreviewOrder } from "@/lib/order-sku-cost-notes-preview-parts-type";
 
 export function costPreviewParts(orders: CostPreviewOrder[], sku: string, guide: CostGuide, place: string) {
-  const margins: Array<{ number: string; before: number | null; after: number }> = [];
-  const realized: Array<{ number: string; before: number | null; after: number }> = [];
-  const open: string[] = [], realizedOpen: string[] = [];
-  for (const order of orders) {
-    if (skuCostScope(order.status) !== "cuentan") continue;
-    if (order.lines.some((line) => typeof line.quantity !== "number")) continue;
-    const adopted = adoptSkuCosts({ lines: order.lines as SkuCostLine[], total: order.total ?? 0 }, sku, guide);
-    if (adopted.error || adopted.mode !== "reemplazar") continue;
-    const current = { ...order, total: order.total ?? 0 } as SkuCostOrder;
-    const next = { ...order, lines: adopted.lines, total: order.total ?? 0 } as SkuCostOrder;
-    const after = orderMargin(next);
-    if (after === null) open.push(order.number);
-    else margins.push({ number: order.number, before: orderMargin(current), after });
-    if (order.status === "entregado" && order.collected) {
-      const profit = typeof order.total === "number" ? orderRealizedMargin(next) : null;
-      if (profit === null) realizedOpen.push(order.number);
-      else realized.push({ number: order.number, before: orderRealizedMargin(current), after: profit });
-    }
-  }
-  return buildCostPreviewParts({ margins, open, realized, realizedOpen, countedWhere: place ? ` de ${place}` : "" });
+  return buildCostPreviewParts({ ...scanCostPreview(orders, sku, guide), countedWhere: place ? ` de ${place}` : "" });
 }

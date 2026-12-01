@@ -12,17 +12,11 @@ export function useInboxBundleReconcileRepoll({ initialConversations, activeId, 
   useEffect(() => {
     const currentId = activeId;
     if (!currentId) return;
-    if (prevActiveForStampRef.current !== currentId) {
-      prevActiveForStampRef.current = currentId;
-      activeStampRef.current = "";
-    }
+    if (prevActiveForStampRef.current !== currentId) { prevActiveForStampRef.current = currentId; activeStampRef.current = ""; }
     const row = initialConversations.find((item) => item.id === currentId);
     if (!row) return;
     const stamp = `${row.id}|${row.lastMessageAt}|${row.lastMessagePreview}|${row.unreadCount}`;
-    if (!activeStampRef.current) {
-      activeStampRef.current = stamp;
-      return;
-    }
+    if (!activeStampRef.current) { activeStampRef.current = stamp; return; }
     if (stamp === activeStampRef.current) return;
     activeStampRef.current = stamp;
     const fd = new FormData();

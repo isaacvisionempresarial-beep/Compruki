@@ -10,16 +10,11 @@ export function ProductBuyBoxVariantOptions({ product, variant, onVariantChange 
         return (
           <label
             key={name}
-            className={`inline-flex cursor-pointer items-center rounded-[10px] border px-3 py-2 text-sm font-bold transition-colors ${
-              selected
-                ? "border-primary bg-accent-tint text-ink shadow-[0_0_0_1px_#222638]"
-                : "border-line bg-card text-muted hover:border-primary-soft"
-            }`}
+            className={`inline-flex cursor-pointer items-center rounded-[10px] border px-3 py-2 text-sm font-bold transition-colors ${selected ? "border-primary bg-accent-tint text-ink shadow-[0_0_0_1px_#222638]" : "border-line bg-card text-muted hover:border-primary-soft"}`}
           >
             <input
-              type="radio" name="variant" value={name} checked={selected}
+              type="radio" name="variant" value={name} checked={selected} className="sr-only" onChange={() => onVariantChange(name)}
               title={`Elegir${product.sizeKind === "tamano" ? "lo" : "la"} no cambia el precio publicado ni crea un pedido.`}
-              className="sr-only" onChange={() => onVariantChange(name)}
             />
             {product.sizeKind === "tamano" ? `Tamaño ${name}` : `Talla ${name}`}
           </label>

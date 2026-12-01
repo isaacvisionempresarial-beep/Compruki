@@ -14,15 +14,8 @@ export function ConfirmationNextStep({ order, contactHref }: { order: CustomerOr
           <p className="mt-1 text-xs leading-5 text-muted">{deliveryFollowUp(order.status, Boolean(contactHref))}</p>
         </div>
         {contactHref ? (
-          <a
-            href={contactHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Abre WhatsApp a mano. Compruki no envía. El total guardado no cambia."
-            className="inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-          >
-            WhatsApp
-          </a>
+          <a href={contactHref} target="_blank" rel="noopener noreferrer" title="Abre WhatsApp a mano. Compruki no envía. El total guardado no cambia."
+            className="inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">WhatsApp</a>
         ) : null}
       </div>
     </section>

@@ -9,24 +9,13 @@ type Access = { tenantId: string; user: { id: string }; actorName: string };
 export async function draftInboxReplyAfterPolicy(access: Access, conversationId: string): Promise<InboxActionState> {
   const conversation = await getInboxConversation(access.tenantId, conversationId);
   if (!conversation) return emptyInboxAction("Conversación no encontrada.");
-  const [messages, phoneOrders] = await Promise.all([
-    listInboxMessages(access.tenantId, conversationId, 40),
-    contextForActivePhone(conversation.phone, []),
-  ]);
+  const [messages, phoneOrders] = await Promise.all([listInboxMessages(access.tenantId, conversationId, 40), contextForActivePhone(conversation.phone, [])]);
   const { generateInboxReplyDraft } = await import("@/server/agent-inbox-draft");
-  const draft = await generateInboxReplyDraft({
-    contactName: conversation.contactName,
-    messages,
-    orders: phoneOrders.shown,
-    botQueue: conversation.botQueue,
-  });
+  const draft = await generateInboxReplyDraft({ contactName: conversation.contactName, messages, orders: phoneOrders.shown, botQueue: conversation.botQueue });
   await recordInboxDraftRun(access, conversation.phone, draft);
   const data = await pack(access.tenantId, conversationId);
   return {
     ...data, error: null, draft: draft.text,
-    ok:
-      draft.via === "openai"
-        ? "Borrador AG-07 listo (revisa antes de enviar)."
-        : "Borrador AG-07 (plantilla). Revisa antes de enviar.",
+    ok: draft.via === "openai" ? "Borrador AG-07 listo (revisa antes de enviar)." : "Borrador AG-07 (plantilla). Revisa antes de enviar.",
   };
 }

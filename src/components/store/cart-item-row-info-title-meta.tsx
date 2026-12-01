@@ -3,15 +3,7 @@ import type { CartLine } from "@/components/store/cart-state";
 import { sizeChoiceLabel } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 
-export function CartItemRowInfoTitleMeta({
-  line,
-  product,
-  unit,
-}: {
-  line: CartLine;
-  product: PublicProduct | null;
-  unit: number | null;
-}) {
+export function CartItemRowInfoTitleMeta({ line, product, unit }: { line: CartLine; product: PublicProduct | null; unit: number | null; }) {
   return (
     <>
       <p className="mt-0.5 text-[11px] text-muted">

@@ -7,16 +7,11 @@ import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } 
 export async function updateInboxFollowupNoteAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
-  const conversationId = String(formData.get("conversationId") || "");
-  const followupId = String(formData.get("followupId") || "");
-  const note = String(formData.get("note") || "");
+  const conversationId = String(formData.get("conversationId") || ""), followupId = String(formData.get("followupId") || ""), note = String(formData.get("note") || "");
   if (!followupId) return emptyInboxAction("Falta el seguimiento.");
   try {
     const result = await updateFollowupMeta({ id: followupId, note });
-    if (result.error) {
-      const data = await pack(access.tenantId, conversationId || null);
-      return { ...data, error: result.error, ok: null, draft: null };
-    }
+    if (result.error) return { ...(await pack(access.tenantId, conversationId || null)), error: result.error, ok: null, draft: null };
     revalidateInboxCrm();
     const data = await pack(access.tenantId, conversationId || null);
     return { ...data, error: null, ok: "Nota CRM actualizada.", draft: null };

@@ -1,4 +1,5 @@
 import { orderHistoryGrid } from "@/components/panel/order-editor-shared";
+import { OrderEditorHistoryEmpty } from "@/components/panel/order-editor-history-empty";
 import { OrderEditorHistoryRows } from "@/components/panel/order-editor-history-rows";
 import { cx } from "@/lib/cx";
 import { storedUtilityCaveat, type StoreOrder } from "@/lib/store-order";
@@ -18,12 +19,7 @@ export function OrderEditorHistory({ order }: { order: StoreOrder }) {
           </div>
           <OrderEditorHistoryRows history={order.history} />
         </div>
-      ) : (
-        <div className="mt-2 rounded-[10px] border border-line bg-canvas px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">Todavía no hay movimientos anotados.</p>
-        </div>
-      )}
+      ) : <OrderEditorHistoryEmpty />}
     </section>
   );
 }

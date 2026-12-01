@@ -5,14 +5,8 @@ export function LookupScreenFormSubmit({ pending, canSearch, orderNumber, phoneN
 }) {
   return (
     <>
-      {canSearch ? (
-        <p className="text-sm leading-5 text-ink">
-          Se abre {orderNumber} solo si el celular {phoneNumber} coincide. No cobra ni cambia el total guardado.
-        </p>
-      ) : null}
-      {state.error ? (
-        <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p>
-      ) : null}
+      {canSearch ? <p className="text-sm leading-5 text-ink">Se abre {orderNumber} solo si el celular {phoneNumber} coincide. No cobra ni cambia el total guardado.</p> : null}
+      {state.error ? <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p> : null}
       <nav aria-label="Consulta" className="flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
         <button

@@ -1,9 +1,4 @@
-import {
-  awaitsDropiNumber, catalogCostQueueNote, collectedWithoutCost, missingSizeNote, needsBuyerNoteReview,
-  needsClosedDepartment, needsClosedDropiNumber, needsCustomerNotice, needsDepartment,
-  needsIncidenceDropiNumber, needsIncidenceReason, needsReturnFreight, needsReturnReason,
-  readyToConfirm, readyToDispatch, readyToPrepare, type SizeGuide, type StoreOrder,
-} from "@/lib/store-order";
+import { awaitsDropiNumber, catalogCostQueueNote, collectedWithoutCost, missingSizeNote, needsBuyerNoteReview, needsClosedDepartment, needsClosedDropiNumber, needsCustomerNotice, needsDepartment, needsIncidenceDropiNumber, needsIncidenceReason, needsReturnFreight, needsReturnReason, readyToConfirm, readyToDispatch, readyToPrepare, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export function orderMatchHaystackFlags(order: StoreOrder, guides: SizeGuide[]) {
   return [

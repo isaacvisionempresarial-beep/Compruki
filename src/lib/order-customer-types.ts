@@ -8,21 +8,10 @@ export type CustomerOrderLine = {
 };
 
 export type CustomerOrder = {
-  id: string;
-  number: string;
-  status: OrderStatus;
-  createdAt: string;
-  customerName: string;
-  phone: string;
-  document: string;
-  city: string;
-  department: string;
-  address: string;
-  reference: string;
-  customerReason: string;
-  buyerNote: string;
-  cancelledByCustomer: boolean;
-  collected: boolean;
+  id: string; number: string; status: OrderStatus; createdAt: string;
+  customerName: string; phone: string; document: string; city: string; department: string;
+  address: string; reference: string; customerReason: string; buyerNote: string;
+  cancelledByCustomer: boolean; collected: boolean;
   lines: CustomerOrderLine[];
   total: number;
   payment: "contra_entrega";

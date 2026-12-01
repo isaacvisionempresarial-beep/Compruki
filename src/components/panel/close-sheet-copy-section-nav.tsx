@@ -1,11 +1,6 @@
 "use client";
 
-export function CloseSheetCopySectionNav({ copied, showAll, onCopy, onToggle }: {
-  copied: "ok" | "fail" | null;
-  showAll: boolean;
-  onCopy: () => void;
-  onToggle: () => void;
-}) {
+export function CloseSheetCopySectionNav({ copied, showAll, onCopy, onToggle }: { copied: "ok" | "fail" | null; showAll: boolean; onCopy: () => void; onToggle: () => void }) {
   return (
     <nav aria-label="Consulta" className="mt-2 flex flex-wrap items-center gap-2">
       <button

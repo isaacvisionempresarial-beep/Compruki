@@ -17,11 +17,7 @@ export function CampaignDraftPanel({
         products={products} selectedSku={selectedSku} preserveQuery={preserveQuery}
         preserveCategory={preserveCategory} preserveContentSku={preserveContentSku} enabled={enabled}
       />
-      {draft ? (
-        <CampaignDraftPanelResult draft={draft} />
-      ) : (
-        <CampaignDraftPanelEmpty selectedSku={selectedSku} />
-      )}
+      {draft ? <CampaignDraftPanelResult draft={draft} /> : <CampaignDraftPanelEmpty selectedSku={selectedSku} />}
     </section>
   );
 }

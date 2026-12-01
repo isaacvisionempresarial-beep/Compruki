@@ -14,13 +14,7 @@ export function OrdersSummaryCardsRegistered({ summary }: { summary: OrdersSumma
   return (
     <>
       {CARDS.map(([label, key, note]) => (
-        <SummaryCard
-          key={key}
-          label={label}
-          value={formatCop(summary[key].amount)}
-          detail={`${countLabel(summary[key].count)}. Total guardado.${note}`}
-          numbers={summary[key].numbers}
-        />
+        <SummaryCard key={key} label={label} value={formatCop(summary[key].amount)} detail={`${countLabel(summary[key].count)}. Total guardado.${note}`} numbers={summary[key].numbers} />
       ))}
     </>
   );

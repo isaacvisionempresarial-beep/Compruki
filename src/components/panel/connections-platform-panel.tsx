@@ -2,10 +2,7 @@ import { ConnectionsPlatformOpenAI } from "@/components/panel/connections-platfo
 import { ConnectionsPlatformPanelAgents } from "@/components/panel/connections-platform-panel-agents";
 import type { ConnectionsPlatformPanelProps } from "@/components/panel/connections-platform-panel-props";
 
-export function ConnectionsPlatformPanel({
-  healthOk, tenantPilotOk, openaiConnected, openaiKeyConfigured, canProbeOpenAI, openaiProbe, openaiAction,
-  openaiPending,
-}: ConnectionsPlatformPanelProps) {
+export function ConnectionsPlatformPanel({ healthOk, tenantPilotOk, openaiConnected, openaiKeyConfigured, canProbeOpenAI, openaiProbe, openaiAction, openaiPending }: ConnectionsPlatformPanelProps) {
   return (
     <section className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="plataforma">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Local</p>

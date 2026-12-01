@@ -9,11 +9,7 @@ import { buildInboxScreenControllerSlicesThreadActions } from "@/components/pane
 type Session = ReturnType<typeof useInboxScreenSession>;
 type Navigation = ReturnType<typeof useInboxScreenNavigation>;
 
-export function buildInboxScreenControllerSlicesThreadInput(
-  input: UseInboxScreenControllerSlicesInput,
-  session: Session,
-  navigation: Navigation,
-): UseInboxScreenActiveThreadInput {
+export function buildInboxScreenControllerSlicesThreadInput(input: UseInboxScreenControllerSlicesInput, session: Session, navigation: Navigation): UseInboxScreenActiveThreadInput {
   return {
     bootError: input.bootError, templates: input.templates, actorUserId: input.actorUserId, filter: session.filter,
     conversations: session.conversations, activeId: session.activeId, messages: session.messages,

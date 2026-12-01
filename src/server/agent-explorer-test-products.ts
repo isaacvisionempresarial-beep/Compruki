@@ -1,31 +1,8 @@
 import type { ExplorerProduct } from "@/server/agent-explorer";
 
-export const products: ExplorerProduct[] = [
-  {
-    sku: "LAM-MES-01",
-    title: "Lámpara",
-    category: "Hogar",
-    price: 80_000,
-    margin: 38_000,
-    published: true,
-    available: true,
-    variants: [],
-    sizeKind: null,
-    externalRef: "",
-    source: "catalogo_local",
-  },
-  {
-    sku: "FAJ-MOL-02",
-    title: "Faja",
-    category: "Ropa",
-    price: 60_000,
-    margin: 20_000,
-    published: true,
-    available: true,
-    variants: ["M"],
-    sizeKind: "letra",
-    externalRef: "",
-    source: "catalogo_local",
-  },
-];
+const base = { published: true, available: true, externalRef: "", source: "catalogo_local" } as const;
 
+export const products: ExplorerProduct[] = [
+  { ...base, sku: "LAM-MES-01", title: "Lámpara", category: "Hogar", price: 80_000, margin: 38_000, variants: [], sizeKind: null },
+  { ...base, sku: "FAJ-MOL-02", title: "Faja", category: "Ropa", price: 60_000, margin: 20_000, variants: ["M"], sizeKind: "letra" },
+];

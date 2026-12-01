@@ -16,16 +16,8 @@ export function useInboxThreadComposerState(messages: InboxMessage[], nowTick: n
   const withinCustomerWindow = customerWindow.open;
 
   return {
-    composerRef,
-    composerKey,
-    setComposerKey,
-    draft,
-    setDraft,
-    quickCategory,
-    setQuickCategory,
-    quickReplyId,
-    setQuickReplyId,
-    customerWindow,
-    withinCustomerWindow,
+    composerRef, composerKey, setComposerKey, draft, setDraft,
+    quickCategory, setQuickCategory, quickReplyId, setQuickReplyId,
+    customerWindow, withinCustomerWindow,
   };
 }

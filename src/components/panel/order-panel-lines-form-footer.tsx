@@ -2,12 +2,7 @@
 
 import { FormTools } from "@/components/panel/order-panel-shared";
 
-export function LinesFormFooter({ helpCopy, error, linesPending, canSave }: {
-  helpCopy: string;
-  error: string | null;
-  linesPending: boolean;
-  canSave: boolean;
-}) {
+export function LinesFormFooter({ helpCopy, error, linesPending, canSave }: { helpCopy: string; error: string | null; linesPending: boolean; canSave: boolean; }) {
   return (
     <>
       <p className="text-sm leading-5 text-muted">{helpCopy}</p>

@@ -3,9 +3,7 @@ import { FAQ_CATEGORIES } from "@/server/tenant-faq-types-core";
 
 export function mapFaqRow(row: Record<string, unknown>): TenantFaqEntry {
   const categoryRaw = String(row.category ?? "general");
-  const category = FAQ_CATEGORIES.has(categoryRaw as FaqCategory)
-    ? (categoryRaw as FaqCategory)
-    : "general";
+  const category = FAQ_CATEGORIES.has(categoryRaw as FaqCategory) ? (categoryRaw as FaqCategory) : "general";
   return {
     id: String(row.id),
     category,
@@ -23,8 +21,5 @@ export function missingFaqTable(message: string) {
 }
 
 export function foldFaqText(raw: string) {
-  return raw
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase();
+  return raw.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }

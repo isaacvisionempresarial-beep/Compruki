@@ -3,10 +3,7 @@ import { getPilotTenantId } from "@/server/tenant";
 import { missingFaqTable } from "@/server/tenant-faq-types";
 import { buildTenantFaqPayload } from "@/server/tenant-faq-crud-write-payload";
 
-function faqFail(message: string) {
-  const error = missingFaqTable(message) ? "Falta la migración 024_whatsapp_bot_faq.sql." : message;
-  return { error, id: null };
-}
+const faqFail = (message: string) => ({ error: missingFaqTable(message) ? "Falta la migración 024_whatsapp_bot_faq.sql." : message, id: null });
 export async function upsertTenantFaqEntry(input: {
   id?: string; tenantId?: string; category: string; question: string; answer: string;
   keywords?: string; enabled?: boolean; sortOrder?: number;
@@ -15,19 +12,15 @@ export async function upsertTenantFaqEntry(input: {
   const built = buildTenantFaqPayload({ ...input, tenantId });
   if (built.error || !built.payload) return { error: built.error, id: null };
 
-  const supabase = createAdminSupabase();
-  const payload = built.payload;
+  const [supabase, payload] = [createAdminSupabase(), built.payload];
 
   if (input.id) {
-    const { error } = await supabase
-      .from("tenant_faq_entries").update(payload)
-      .eq("tenant_id", tenantId).eq("id", input.id);
+    const { error } = await supabase.from("tenant_faq_entries").update(payload).eq("tenant_id", tenantId).eq("id", input.id);
     if (error) return faqFail(error.message);
     return { error: null, id: input.id };
   }
 
-  const { data, error } = await supabase
-    .from("tenant_faq_entries").insert(payload).select("id").maybeSingle();
+  const { data, error } = await supabase.from("tenant_faq_entries").insert(payload).select("id").maybeSingle();
   if (error) return faqFail(error.message);
   return { error: null, id: data?.id ? String(data.id) : null };
 }

@@ -8,9 +8,7 @@ export function CatalogSkuCostApplyActionsStatus({ savedCostNumbers, state }: { 
       {savedCostNumbers.length > 0 ? (
         <p className="mt-1 text-sm leading-5">
           {savedCostNumbers.map((number) => (
-            <Link key={number} href={orderFocusHref(number)} className="mr-2 font-semibold text-accent-strong">
-              {number}
-            </Link>
+            <Link key={number} href={orderFocusHref(number)} className="mr-2 font-semibold text-accent-strong">{number}</Link>
           ))}
         </p>
       ) : null}

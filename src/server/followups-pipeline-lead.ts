@@ -13,15 +13,12 @@ export async function ensureLeadFromInbound(input: { tenantId: string; phone: st
   const candidates = inboundPhoneCandidates(phone, waPhone);
   try {
     const supabase = createAdminSupabase();
-    const { data: existing } = await supabase.from("followup_tasks").select("id, phone")
-      .eq("tenant_id", input.tenantId).eq("status", "open").in("phone", candidates).limit(1);
+    const { data: existing } = await supabase.from("followup_tasks").select("id, phone").eq("tenant_id", input.tenantId).eq("status", "open").in("phone", candidates).limit(1);
     const leadPhone = phone.length >= 7 ? phone : waPhone!;
     await advancePipelineOnCustomerReply({ tenantId: input.tenantId, phone: leadPhone }).catch(() => undefined);
     if (existing && existing.length > 0) return { created: false };
-    const result = await createFollowup({
-      phone: leadPhone, customerName: (input.customerName || "").trim().slice(0, 120),
-      note: inboundLeadNote(input.preview), stage: "nuevo", priority: "normal", createdBy: "whatsapp-inbound",
-    });
+    const customerName = (input.customerName || "").trim().slice(0, 120);
+    const result = await createFollowup({ phone: leadPhone, customerName, note: inboundLeadNote(input.preview), stage: "nuevo", priority: "normal", createdBy: "whatsapp-inbound" });
     return { created: !result.error };
   } catch { return { created: false }; }
 }

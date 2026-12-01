@@ -22,14 +22,7 @@ export async function createFollowupAction(formData: FormData) {
   const priority = readFollowupPriority(String(formData.get("priority") ?? "normal"));
   const from = String(formData.get("from") ?? "").trim();
 
-  const result = await createFollowup({
-    phone, customerName, orderNumber, note,
-    stage, assignedTo, dueAt, priority,
-    createdBy: access.actorName,
-  });
+  const result = await createFollowup({ phone, customerName, orderNumber, note, stage, assignedTo, dueAt, priority, createdBy: access.actorName });
 
-  redirectAfterCreateFollowup({
-    from, orderNumber, error: result.error,
-    syncWarning: result.syncWarning, formData,
-  });
+  redirectAfterCreateFollowup({ from, orderNumber, error: result.error, syncWarning: result.syncWarning, formData });
 }

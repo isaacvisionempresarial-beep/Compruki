@@ -16,10 +16,7 @@ export function pickInboxArrivalNotice(conversations: InboxConversation[]): Inbo
   };
 }
 
-export function claimInboxArrivalNotice(
-  conversations: InboxConversation[],
-  unreadTotal: number,
-): InboxArrivalNotice | null {
+export function claimInboxArrivalNotice( conversations: InboxConversation[], unreadTotal: number ): InboxArrivalNotice | null {
   const notice = pickInboxArrivalNotice(conversations);
   if (!notice) return null;
   const candidate = conversations.find((item) => item.id === notice.id);

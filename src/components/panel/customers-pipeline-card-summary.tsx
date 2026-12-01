@@ -1,10 +1,7 @@
 import { dueLabel, priorityDot } from "@/components/panel/customers-screen-shared";
 import type { FollowupTask } from "@/server/followups";
 
-export function PipelineCardSummary({ task, assigneeLabel }: {
-  task: FollowupTask;
-  assigneeLabel: string;
-}) {
+export function PipelineCardSummary({ task, assigneeLabel }: { task: FollowupTask; assigneeLabel: string }) {
   const due = dueLabel(task.dueAt);
   return (
     <div className="flex items-start gap-1">
@@ -18,10 +15,7 @@ export function PipelineCardSummary({ task, assigneeLabel }: {
         <p className="mt-0.5 text-[9px] text-muted">
           {assigneeLabel}
           {due ? (
-            <span className={due.overdue ? " text-danger font-semibold" : ""}>
-              {" · "}
-              {due.day}
-            </span>
+            <span className={due.overdue ? " text-danger font-semibold" : ""}>{` · ${due.day}`}</span>
           ) : null}
         </p>
       </div>

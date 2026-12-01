@@ -6,9 +6,7 @@ export function AddProductFormSubmit({ orderId, error, addPending, canAdd }: {
   return (
     <>
       {error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {error}
-        </p>
+        <p role="alert" className="text-sm font-semibold text-danger">{error}</p>
       ) : null}
       <FormTools>
         <button

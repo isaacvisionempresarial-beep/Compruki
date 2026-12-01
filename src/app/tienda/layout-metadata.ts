@@ -8,23 +8,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const identity = await getStoreIdentity();
   const description = storePublicTagline(identity);
   return {
-    title: {
-      default: identity.name,
-      template: `%s · ${identity.name}`,
-    },
+    title: { default: identity.name, template: `%s · ${identity.name}` },
     description,
     robots: { index: false, follow: false },
-    openGraph: {
-      title: `${identity.name} · COMPRUKI`,
-      description,
-      locale: "es_CO",
-      type: "website",
-      url: "/tienda",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${identity.name} · COMPRUKI`,
-      description,
-    },
+    openGraph: { title: `${identity.name} · COMPRUKI`, description, locale: "es_CO", type: "website", url: "/tienda" },
+    twitter: { card: "summary_large_image", title: `${identity.name} · COMPRUKI`, description },
   };
 }

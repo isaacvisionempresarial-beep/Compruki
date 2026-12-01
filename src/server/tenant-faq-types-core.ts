@@ -1,10 +1,4 @@
-export type FaqCategory =
-  | "pedidos"
-  | "envios"
-  | "pagos"
-  | "horarios"
-  | "postventa"
-  | "general";
+export type FaqCategory = "pedidos" | "envios" | "pagos" | "horarios" | "postventa" | "general";
 
 export type TenantFaqEntry = {
   id: string;
@@ -17,11 +11,4 @@ export type TenantFaqEntry = {
   updatedAt: string;
 };
 
-export const FAQ_CATEGORIES = new Set<FaqCategory>([
-  "pedidos",
-  "envios",
-  "pagos",
-  "horarios",
-  "postventa",
-  "general",
-]);
+export const FAQ_CATEGORIES = new Set<FaqCategory>(["pedidos", "envios", "pagos", "horarios", "postventa", "general"]);

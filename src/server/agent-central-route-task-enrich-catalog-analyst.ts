@@ -8,17 +8,12 @@ export async function enrichCatalogAnalyst(sku: string, uniqueAgents: RoutedAgen
   if (sku) {
     const [margins, scenarios] = await Promise.all([calculateMargin(sku), comparePriceScenarios(sku)]);
     const row = margins[0];
-    const down = scenarios[0]?.scenarios[0];
-    const up = scenarios[0]?.scenarios[2];
+    const [down, up] = [scenarios[0]?.scenarios[0], scenarios[0]?.scenarios[2]];
     if (row) {
       marginNote = `${row.sku}: margen estimado ${formatCop(row.margin)} sobre el precio de la ficha ${formatCop(row.price)}. No es dinero cobrado.`;
       summary.push(`Analista: ${marginNote}`);
-      if (down && up) {
-        summary.push(`Escenarios ±10 %: ${formatCop(down.margin)} / ${formatCop(up.margin)} (lectura: no guarda el precio ni es utilidad realizada).`);
-      }
-    } else {
-      summary.push(`Analista: no hay SKU ${sku} en el catálogo local.`);
-    }
+      if (down && up) summary.push(`Escenarios ±10 %: ${formatCop(down.margin)} / ${formatCop(up.margin)} (lectura: no guarda el precio ni es utilidad realizada).`);
+    } else summary.push(`Analista: no hay SKU ${sku} en el catálogo local.`);
   } else {
     const margins = await calculateMargin();
     const positive = margins.filter((row) => row.margin > 0).length;

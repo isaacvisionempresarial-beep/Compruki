@@ -16,12 +16,8 @@ export function InboxCrmStrip(props: InboxCrmStripProps) {
         <InboxCrmStripActive {...props} activeFollowup={activeFollowup} />
       ) : (
         <InboxCrmStripEmpty
-          shownOrders={props.shownOrders}
-          extraOrders={props.extraOrders}
-          phoneKey={props.phoneKey}
-          following={props.following}
-          createCrmHoy={props.createCrmHoy}
-          createCrmTomorrow={props.createCrmTomorrow}
+          shownOrders={props.shownOrders} extraOrders={props.extraOrders} phoneKey={props.phoneKey}
+          following={props.following} createCrmHoy={props.createCrmHoy} createCrmTomorrow={props.createCrmTomorrow}
         />
       )}
     </div>

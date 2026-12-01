@@ -4,11 +4,9 @@ import { getPilotTenantId } from "@/server/tenant";
 import { refuseForeignIds } from "@/server/pg-persistence-guard";
 
 export async function saveProducts(products: CatalogProduct[]): Promise<void> {
-  const tenantId = await getPilotTenantId();
-  const supabase = createAdminSupabase();
+  const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
   const rows = products.map((product) => ({
-    id: product.id, tenant_id: tenantId, sku: product.sku,
-    published: product.published, available: product.available,
+    id: product.id, tenant_id: tenantId, sku: product.sku, published: product.published, available: product.available,
     updated_at: product.updatedAt, document: product,
   }));
   if (rows.length > 0) {

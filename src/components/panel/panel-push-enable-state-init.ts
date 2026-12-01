@@ -12,14 +12,8 @@ export function usePanelPushEnableInit(setStatus: (status: PanelPushStatus) => v
     }
     let cancelled = false;
     void panelPushIsSubscribed()
-      .then((on) => {
-        if (cancelled) return;
-        setStatus(on ? "on" : "off");
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setStatus("off");
-      });
+      .then((on) => { if (!cancelled) setStatus(on ? "on" : "off"); })
+      .catch(() => { if (!cancelled) setStatus("off"); });
     return () => {
       cancelled = true;
     };

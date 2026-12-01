@@ -1,9 +1,6 @@
 import { formatCop } from "@/lib/format";
 import type { StoreOrder } from "@/lib/store-order";
-import {
-  moneyNoteDelivered,
-  moneyNoteStatusLead,
-} from "@/components/panel/order-panel-shared-money-note-status";
+import { moneyNoteDelivered, moneyNoteStatusLead } from "@/components/panel/order-panel-shared-money-note-status";
 
 export function moneyNote(order: StoreOrder, margin: number | null) {
   const statusLead = moneyNoteStatusLead(order, margin);

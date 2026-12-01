@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import { AgentsScreen } from "@/components/panel/agents-screen";
 import { hasPermission } from "@/server/panel-auth";
 import { parseAgentsPageParams, type AgentsPageSearchParams } from "@/app/panel/agentes/page-params";
-
+import { agentsMetadata } from "@/app/panel/agentes/page-metadata";
 import { loadAgentsPageData } from "@/app/panel/agentes/page-load";
 
-export const metadata: Metadata = {
-  title: "Centro de agentes", description: "Centro P0-IA. OpenAI cuando responde; si no, reglas o plantilla local. Dropi no está conectado.",
-};
+export const metadata = agentsMetadata;
 
 export const dynamic = "force-dynamic";
 
@@ -19,16 +16,12 @@ export default async function AgentsPage({ searchParams }: { searchParams: Promi
     <AgentsScreen
       view={data.view} analyst={data.analyst} analystReading={data.reading}
       marginSku={parsed.marginSku} explorer={data.explorer}
-      creator={{
-        products: data.products, selectedSku: parsed.selectedSku,
-        facts: data.packed?.facts ?? null, drafts: data.packed?.drafts ?? [], saved: data.saved,
-      }}
+      creator={{ products: data.products, selectedSku: parsed.selectedSku, saved: data.saved,
+        facts: data.packed?.facts ?? null, drafts: data.packed?.drafts ?? [] }}
       campaign={{ products: data.products, selectedSku: parsed.campaignSku, draft: data.campaignDraft }}
-      saasGuide={data.saasGuide}
-      central={{ route: data.central, defaultIntent: parsed.intent }}
-      policyError={parsed.policyError}
+      saasGuide={data.saasGuide} central={{ route: data.central, defaultIntent: parsed.intent }}
+      policyError={parsed.policyError} roleLabel={data.access.roleLabel}
       canApproveCatalog={hasPermission(data.access, "catalog_manage")}
-      roleLabel={data.access.roleLabel}
     />
   );
 }

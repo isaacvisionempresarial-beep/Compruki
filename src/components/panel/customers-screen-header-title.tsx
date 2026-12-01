@@ -2,10 +2,7 @@
 
 import Link from "next/link";
 
-export function CustomersScreenHeaderTitle({
-  openCount,
-  canOpenInbox,
-}: {
+export function CustomersScreenHeaderTitle({ openCount, canOpenInbox }: {
   openCount: number;
   canOpenInbox: boolean;
 }) {

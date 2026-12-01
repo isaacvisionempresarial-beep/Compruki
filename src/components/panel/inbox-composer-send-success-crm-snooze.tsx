@@ -18,10 +18,7 @@ export function InboxComposerSendSuccessCrmSnooze({ activeFollowup, snoozeActive
       <button type="button" className={btn} title="Posponer 2 días" disabled={savingCrmMeta} onClick={() => snoozeActiveCrm("plus2")}>
         {savingCrmMeta ? "…" : "+2d"}
       </button>
-      <InboxComposerSendSuccessCrmSnoozeExtra
-        activeFollowup={activeFollowup} snoozeActiveCrm={snoozeActiveCrm}
-        markActiveCrmHigh={markActiveCrmHigh} savingCrmMeta={savingCrmMeta}
-      />
+      <InboxComposerSendSuccessCrmSnoozeExtra activeFollowup={activeFollowup} snoozeActiveCrm={snoozeActiveCrm} markActiveCrmHigh={markActiveCrmHigh} savingCrmMeta={savingCrmMeta} />
     </>
   );
 }

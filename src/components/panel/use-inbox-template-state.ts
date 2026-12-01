@@ -11,8 +11,7 @@ export function useInboxTemplateState({ templates, activeContactName }: { templa
   const [templateVarValues, setTemplateVarValues] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    if (!defaultTemplateKey) return;
-    setTemplateKey((current) => current || defaultTemplateKey);
+    if (defaultTemplateKey) setTemplateKey((current) => current || defaultTemplateKey);
   }, [defaultTemplateKey]);
 
   const { selectedTemplate, templatePositions, templateValuesJoined } = useInboxTemplateStateDerived({ templates, templateKey, templateVarValues });
@@ -21,10 +20,7 @@ export function useInboxTemplateState({ templates, activeContactName }: { templa
     const firstName = (activeContactName || "").trim().split(/\s+/).filter(Boolean)[0] || "";
     setTemplateVarValues((prev) => {
       const next: Record<string, string> = {};
-      for (const position of templatePositions) {
-        const key = String(position);
-        next[key] = prev[key]?.trim() ? prev[key] : position === 1 && firstName && !/^\d+$/.test(firstName) ? firstName : "";
-      }
+      for (const position of templatePositions) { const key = String(position); next[key] = prev[key]?.trim() ? prev[key] : position === 1 && firstName && !/^\d+$/.test(firstName) ? firstName : ""; }
       return next;
     });
   }, [templateKey, selectedTemplate?.body, activeContactName, templatePositions]);

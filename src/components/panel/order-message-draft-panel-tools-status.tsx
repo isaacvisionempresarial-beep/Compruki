@@ -2,10 +2,7 @@
 
 import type { OrderMessageDraftPanelToolsProps } from "@/components/panel/order-message-draft-panel-tools-props";
 
-export function OrderMessageDraftPanelToolsStatus({
-  copied,
-  waHref,
-}: Pick<OrderMessageDraftPanelToolsProps, "copied" | "waHref">) {
+export function OrderMessageDraftPanelToolsStatus({ copied, waHref }: Pick<OrderMessageDraftPanelToolsProps, "copied" | "waHref">) {
   return (
     <>
       {!waHref ? (
@@ -19,9 +16,7 @@ export function OrderMessageDraftPanelToolsStatus({
         </p>
       ) : null}
       {copied === "fail" ? (
-        <p role="alert" className="mt-1 text-xs text-danger">
-          No se pudo copiar.
-        </p>
+        <p role="alert" className="mt-1 text-xs text-danger">No se pudo copiar.</p>
       ) : null}
     </>
   );

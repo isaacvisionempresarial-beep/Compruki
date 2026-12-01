@@ -1,32 +1,16 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { assertPanelAccess } from "@/server/panel-auth";
 import { saveClosedDepartment, saveDelivery } from "@/server/order-store";
-import { refreshOrderScreens } from "@/server/store-actions-shared";
 import { readDeliveryForm } from "@/server/store-actions-order-delivery-read";
+import { runOrderDeliverySave } from "@/server/store-actions-order-delivery-run";
 import type { UpdateOrderState } from "@/server/store-actions-types";
 
 export async function saveClosedDepartmentAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
-  const orderId = String(formData.get("orderId") ?? "");
-  const access = await assertPanelAccess();
-  if (!access) return { error: "Tu sesión no permite anotar en este pedido.", orderId };
-  const result = await saveClosedDepartment(orderId, String(formData.get("department") ?? ""), access.actorName);
-  if (result.error || !result.order) return { error: result.error ?? "No se pudo anotar el departamento.", orderId };
-  refreshOrderScreens();
-  revalidatePath("/panel");
-  revalidatePath(`/tienda/pedido/${orderId}`);
-  return { error: null, orderId };
+  return runOrderDeliverySave(formData, "Tu sesión no permite anotar en este pedido.", "No se pudo anotar el departamento.",
+    (orderId, actor) => saveClosedDepartment(orderId, String(formData.get("department") ?? ""), actor));
 }
 
 export async function saveDeliveryAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
-  const orderId = String(formData.get("orderId") ?? "");
-  const access = await assertPanelAccess();
-  if (!access) return { error: "Tu sesión no permite corregir este pedido.", orderId };
-  const result = await saveDelivery(orderId, readDeliveryForm(formData), access.actorName);
-  if (result.error || !result.order) return { error: result.error ?? "No se pudieron guardar los datos de entrega.", orderId };
-  refreshOrderScreens();
-  revalidatePath("/panel");
-  revalidatePath(`/tienda/pedido/${orderId}`);
-  return { error: null, orderId };
+  return runOrderDeliverySave(formData, "Tu sesión no permite corregir este pedido.", "No se pudieron guardar los datos de entrega.",
+    (orderId, actor) => saveDelivery(orderId, readDeliveryForm(formData), actor));
 }

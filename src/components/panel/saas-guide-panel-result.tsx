@@ -9,12 +9,7 @@ export function SaasGuidePanelResult({ guide }: { guide: SaasGuide | null }) {
 
   async function copySupport() {
     if (!guide?.supportNote) return;
-    try {
-      await navigator.clipboard.writeText(guide.supportNote);
-      setCopied("ok");
-    } catch {
-      setCopied("fail");
-    }
+    try { await navigator.clipboard.writeText(guide.supportNote); setCopied("ok"); } catch { setCopied("fail"); }
   }
 
   if (!guide) {

@@ -1,10 +1,7 @@
 import { isCrmNavFilter, type InboxFilterId as FilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function createOpenCrmQueue(
-  setFilter: (filter: FilterId) => void,
-  openConversation: (conversationId: string, opts?: { claimIfFree?: boolean }) => void,
-) {
+export function createOpenCrmQueue(setFilter: (filter: FilterId) => void, openConversation: (conversationId: string, opts?: { claimIfFree?: boolean }) => void) {
   return function openCrmQueue(conversationId: string, preferFilter: FilterId = "crm") {
     setFilter(isCrmNavFilter(preferFilter) ? preferFilter : "crm");
     openConversation(conversationId, { claimIfFree: true });

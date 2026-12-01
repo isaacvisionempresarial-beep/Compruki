@@ -14,10 +14,7 @@ export function CustomersScreenHeaderFilters({ filterCounts, boardFilter, setBoa
       {FILTER_TABS.map(([id, label]) => {
         const count = filterCounts[id];
         return (
-          <button
-            key={id} type="button" role="tab" aria-selected={boardFilter === id} onClick={() => setBoardFilter(id)}
-            className={customersScreenHeaderFilterTabClass(id, boardFilter, count)}
-          >
+          <button key={id} type="button" role="tab" aria-selected={boardFilter === id} onClick={() => setBoardFilter(id)} className={customersScreenHeaderFilterTabClass(id, boardFilter, count)} >
             {label}
             <span className="tabular-nums opacity-80">{count}</span>
           </button>

@@ -1,4 +1,4 @@
-import type { CatalogAsset, CatalogProduct, PriceHistoryEntry } from "@/lib/catalog-types";
+import type { CatalogProduct, PriceHistoryEntry } from "@/lib/catalog-types";
 import type { CatalogSeedDef } from "@/lib/catalog-seed-products";
 
 export function seedHistoryEntry(
@@ -18,16 +18,5 @@ export function withSkuFields(def: CatalogSeedDef, available = def.available) {
   return { ...def, available, description: def.description, sku: def.sku, externalRef: "" };
 }
 
-export const seedCatalogBase = {
-  externalRef: "",
-  category: "",
-  image: null,
-  assets: [] as CatalogAsset[],
-  variants: [] as string[],
-  highlights: "",
-  answers: "",
-  createdAt: "2026-11-01T09:00:00-05:00",
-  updatedAt: "2026-11-02T11:30:00-05:00",
-};
-
+export { seedCatalogBase } from "@/lib/catalog-seed-base";
 export { buildSeedCatalogProducts } from "@/lib/catalog-seed-products-list";

@@ -14,13 +14,8 @@ export function InboxThreadMediaPlayers({ msg }: { msg: InboxMessage }) {
         </video>
       ) : null}
       {msg.messageType === "document" ? (
-        <a
-          href={`/panel/inbox/media/${msg.id}`}
-          target="_blank"
-          rel="noreferrer"
-          className={cx("mb-1 inline-flex text-[11px] font-semibold underline", msg.direction === "outbound" ? "text-on-dark/90" : "text-accent-strong")}
-          onClick={(event) => event.stopPropagation()}
-        >
+        <a href={`/panel/inbox/media/${msg.id}`} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}
+          className={cx("mb-1 inline-flex text-[11px] font-semibold underline", msg.direction === "outbound" ? "text-on-dark/90" : "text-accent-strong")}>
           Abrir archivo
         </a>
       ) : null}

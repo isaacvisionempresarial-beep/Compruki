@@ -2,12 +2,7 @@ import { bogotaNow } from "@/lib/catalog";
 import { validateCustomerReason, type StoreOrder } from "@/lib/store-order";
 import { keptTotalNote, newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 
-export async function saveOrderCustomerReason(
-  id: string,
-  rawReason: string,
-  actorName: string,
-  opts: { expectedStatus: "incidencia" | "devuelto"; wrongStatusError: string; historySummary: string },
-) {
+export async function saveOrderCustomerReason(id: string, rawReason: string, actorName: string, opts: { expectedStatus: "incidencia" | "devuelto"; wrongStatusError: string; historySummary: string }) {
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null, saved: false };

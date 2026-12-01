@@ -22,16 +22,11 @@ export async function deleteProductAction(_state: ProductLifecycleState, formDat
   if (!current) return { error: "Ese producto ya no está en el catálogo.", message: null };
 
   const result = await deleteProduct(id, await countOrdersForSku(current.sku));
-  if (result.error || !result.deleted) {
-    return { error: result.error ?? "No se pudo eliminar el producto.", message: null };
-  }
+  if (result.error || !result.deleted) return { error: result.error ?? "No se pudo eliminar el producto.", message: null };
 
-  revalidatePath("/panel/catalogo");
-  revalidatePath("/panel/rentabilidad");
-  revalidatePath("/tienda");
+  revalidatePath("/panel/catalogo"); revalidatePath("/panel/rentabilidad"); revalidatePath("/tienda");
   if (result.sku) {
-    revalidatePath(`/panel/catalogo/${result.sku}`);
-    revalidatePath(`/tienda/producto/${result.sku}`);
+    revalidatePath(`/panel/catalogo/${result.sku}`); revalidatePath(`/tienda/producto/${result.sku}`);
   }
   redirect("/panel/catalogo");
 }

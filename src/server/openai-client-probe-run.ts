@@ -13,16 +13,8 @@ export async function runOpenAIProbe(): Promise<OpenAIProbeResult> {
   try {
     const client = createClient(apiKey);
     await client.models.list();
-    return {
-      ok: true, keyConfigured: true,
-      detail: `OpenAI respondió. Modelo configurado: ${model}.`,
-      model, checkedAt,
-    };
+    return { ok: true, keyConfigured: true, detail: `OpenAI respondió. Modelo configurado: ${model}.`, model, checkedAt };
   } catch (error) {
-    return {
-      ok: false, keyConfigured: true,
-      detail: `${safeOpenAIError(error)} El checkout no depende de OpenAI.`,
-      model, checkedAt,
-    };
+    return { ok: false, keyConfigured: true, detail: `${safeOpenAIError(error)} El checkout no depende de OpenAI.`, model, checkedAt };
   }
 }

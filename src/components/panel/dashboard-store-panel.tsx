@@ -10,14 +10,10 @@ import { type CloseBasis } from "@/lib/store-order";
 export function DashboardStorePanel({
   storePeriod, basis, onPeriodChange, onBasisChange, storeCards, storeSummary, periodShift, canManageOrderMoney,
 }: {
-  storePeriod: Period;
-  basis: CloseBasis;
-  onPeriodChange: (period: Period) => void;
-  onBasisChange: (basis: CloseBasis) => void;
-  storeCards: DashboardStoreStatCard[];
-  storeSummary: DashboardStoreSummary;
-  periodShift: string | null;
-  canManageOrderMoney: boolean;
+  storePeriod: Period; basis: CloseBasis;
+  onPeriodChange: (period: Period) => void; onBasisChange: (basis: CloseBasis) => void;
+  storeCards: DashboardStoreStatCard[]; storeSummary: DashboardStoreSummary;
+  periodShift: string | null; canManageOrderMoney: boolean;
 }) {
   return (
     <section className="mt-4" aria-labelledby="tienda-titulo">

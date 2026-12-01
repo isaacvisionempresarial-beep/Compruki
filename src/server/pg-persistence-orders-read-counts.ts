@@ -13,9 +13,7 @@ export async function countOrdersByStatusColumn(): Promise<OrderStatusCount[] | 
     const map = new Map<string, number>();
     for (const row of data ?? []) { const status = String(row.status || "pendiente_confirmacion"); map.set(status, (map.get(status) ?? 0) + 1); }
     return [...map.entries()].map(([status, count]) => ({ status, count })).sort((a, b) => a.status.localeCompare(b.status, "es"));
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
 export async function probeOrdersIndexedColumns(): Promise<boolean> {
@@ -24,7 +22,5 @@ export async function probeOrdersIndexedColumns(): Promise<boolean> {
     const { error } = await supabase.from("orders").select("id, status, customer_name, total, collected").limit(1);
     if (!error) return true;
     return !/status|customer_name|schema cache|does not exist/i.test(error.message);
-  } catch {
-    return false;
-  }
+  } catch { return false; }
 }

@@ -13,10 +13,7 @@ export function useOrdersScreenState({ orders, sizeGuides, priceGuides, costGuid
   const [span, setSpan] = useState<OrderSpan>("todo");
   const [basis, setBasis] = useState<CloseBasis>("creados");
   const query = usePanelQuery().trim().toLocaleLowerCase("es");
-  const spanOrders = useMemo(
-    () => ordersInSpan(orders, span, today, basis),
-    [orders, span, today, basis],
-  );
+  const spanOrders = useMemo(() => ordersInSpan(orders, span, today, basis), [orders, span, today, basis]);
   const periodShift = useOrdersScreenPeriodShift(orders, spanOrders, costGuides, span);
   const searched = useOrdersScreenSearched(spanOrders, query, { sizeGuides, priceGuides, costGuides });
   const present = STATUS_SEQUENCE.filter((item) => spanOrders.some((order) => order.status === item));

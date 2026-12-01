@@ -11,9 +11,7 @@ export async function resolveRoutePlan(rawIntent: string): Promise<RoutePlan> {
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const completion = await chatJsonCompletion({
-      system: ROUTE_PLAN_SYSTEM,
-      user: JSON.stringify({ intent: rawIntent.trim() || "(resumen general)" }),
-      maxTokens: 280,
+      system: ROUTE_PLAN_SYSTEM, user: JSON.stringify({ intent: rawIntent.trim() || "(resumen general)" }), maxTokens: 280,
     });
     if (!completion.ok) return rules;
     const parsed = parseOpenAIRoutePlan(completion.text, rules.sku, rules.orderNumber);
@@ -22,7 +20,5 @@ export async function resolveRoutePlan(rawIntent: string): Promise<RoutePlan> {
       return { ...rules, via: "openai", costEstimateCop: completion.costEstimateCop, focus: parsed.focus };
     }
     return { ...parsed, via: "openai", costEstimateCop: completion.costEstimateCop };
-  } catch {
-    return rules;
-  }
+  } catch { return rules; }
 }

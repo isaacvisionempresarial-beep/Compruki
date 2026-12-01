@@ -2,11 +2,7 @@
 
 import { freightInput } from "@/components/panel/order-panel-shared";
 
-export function DeliveryContactDocumentField({ orderId, documentId, setDocumentId }: {
-  orderId: string;
-  documentId: string;
-  setDocumentId: (value: string) => void;
-}) {
+export function DeliveryContactDocumentField({ orderId, documentId, setDocumentId }: { orderId: string; documentId: string; setDocumentId: (value: string) => void; }) {
   return (
     <label className="text-sm font-semibold" htmlFor={`entrega-cedula-${orderId}`}>
       Cédula de quien recibe

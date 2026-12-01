@@ -15,20 +15,12 @@ export function readStoredLines(): CartLine[] {
     return parsed
       .filter((line) => typeof line.sku === "string" && Number.isInteger(line.quantity) && line.quantity > 0)
       .map((line) => ({
-        sku: line.sku,
-        quantity: line.quantity,
-        variant: typeof line.variant === "string" ? line.variant : "",
+        sku: line.sku, quantity: line.quantity, variant: typeof line.variant === "string" ? line.variant : "",
         ...(isSizeKind(line.sizeKind) ? { sizeKind: line.sizeKind } : {}),
       }));
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }
 
 export function writeStoredLines(lines: CartLine[]) {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(lines));
-  } catch {
-    /* modo privado / storage lleno: el carrito sigue en memoria */
-  }
+  try { localStorage.setItem(storageKey, JSON.stringify(lines)); } catch { /* modo privado / storage lleno: el carrito sigue en memoria */ }
 }

@@ -11,16 +11,7 @@ export function buildCheckoutRowsPayload({
   const payload = payable.map(({ line }) => ({ sku: line.sku, quantity: line.quantity, variant: line.variant }));
   const blocked = rows.some((row) => !payable.includes(row));
   const checkoutError = validateCheckout({
-    idempotencyKey,
-    customerName,
-    phone,
-    document: documentId,
-    city,
-    department,
-    address,
-    reference,
-    accepted,
-    lines: payload,
+    idempotencyKey, customerName, phone, document: documentId, city, department, address, reference, accepted, lines: payload,
   });
   return { payable, total, payload, blocked, canConfirm: !checkoutError };
 }

@@ -4,9 +4,7 @@ import { restoreEnv } from "@/server/openai-client-test-env";
 
 const listMock = vi.fn();
 
-vi.mock("openai", () => ({
-  default: class { models = { list: listMock }; constructor(_opts: unknown) {} },
-}));
+vi.mock("openai", () => ({ default: class { models = { list: listMock }; constructor(_opts: unknown) {} } }));
 
 describe("openai-client AG-0", () => {
   const [originalKey, originalModel] = [process.env.OPENAI_API_KEY, process.env.OPENAI_MODEL];
@@ -16,10 +14,7 @@ describe("openai-client AG-0", () => {
     delete process.env.OPENAI_API_KEY; delete process.env.OPENAI_MODEL;
     vi.resetModules();
   });
-  afterEach(() => {
-    restoreEnv("OPENAI_API_KEY", originalKey);
-    restoreEnv("OPENAI_MODEL", originalModel);
-  });
+  afterEach(() => { restoreEnv("OPENAI_API_KEY", originalKey); restoreEnv("OPENAI_MODEL", originalModel); });
 
   it("reporta falta de clave sin llamar a la red", async () => {
     const { probeOpenAI, openAIKeyConfigured, openAIModel } = await import("@/server/openai-client");

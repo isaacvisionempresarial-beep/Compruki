@@ -6,17 +6,12 @@ type AgentConfigInput = { agentId: string; enabled: boolean; monthlyBudgetCop: n
 
 export async function upsertAgentConfig(input: AgentConfigInput): Promise<SaveAgentConfigState | null> {
   try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const defaultNotes = input.enabled
-      ? "Piloto: OpenAI si responde; si no, reglas o plantilla local."
-      : "Apagado. OpenAI no se usa en este rol.";
+    const tenantId = await getPilotTenantId(); const supabase = createAdminSupabase();
+    const defaultNotes = input.enabled ? "Piloto: OpenAI si responde; si no, reglas o plantilla local." : "Apagado. OpenAI no se usa en este rol.";
     const { error } = await supabase.from("agent_configs").upsert(
       {
-        tenant_id: tenantId, agent_id: input.agentId,
-        enabled: input.enabled, monthly_budget_cop: input.monthlyBudgetCop,
-        notes: input.notes || defaultNotes,
-        updated_at: new Date().toISOString(),
+        tenant_id: tenantId, agent_id: input.agentId, enabled: input.enabled, monthly_budget_cop: input.monthlyBudgetCop,
+        notes: input.notes || defaultNotes, updated_at: new Date().toISOString(),
       },
       { onConflict: "tenant_id,agent_id" },
     );

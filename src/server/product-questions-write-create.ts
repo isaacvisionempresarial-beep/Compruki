@@ -8,20 +8,14 @@ export async function createProductQuestion(input: { productSku: string; questio
   if (duplicate) return { error: null, id: duplicate.id, duplicate: true };
   try {
     const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const { data, error } = await supabase.from("product_questions").insert({
-      tenant_id: tenantId,
-      product_sku: input.productSku.trim().toUpperCase().slice(0, 40),
+    const { data, error } = await createAdminSupabase().from("product_questions").insert({
+      tenant_id: tenantId, product_sku: input.productSku.trim().toUpperCase().slice(0, 40),
       question: input.question.trim().replace(/\s+/g, " ").slice(0, 200),
-      auto_reply: input.autoReply.trim().slice(0, 500),
-      status: "open",
+      auto_reply: input.autoReply.trim().slice(0, 500), status: "open",
     }).select("id").single();
     if (error) {
       const missing = missingProductQuestionsTable(error.message);
-      return {
-        error: missing ? "Falta product_questions. Ejecuta supabase/migrations/012_product_questions.sql." : error.message,
-        id: null, duplicate: false,
-      };
+      return { error: missing ? "Falta product_questions. Ejecuta supabase/migrations/012_product_questions.sql." : error.message, id: null, duplicate: false };
     }
     return { error: null, id: data?.id ? String(data.id) : null, duplicate: false };
   } catch (error) {

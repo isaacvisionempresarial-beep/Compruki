@@ -12,16 +12,9 @@ export function useCustomersScreenStateMemos({ openTasks, contacts, actorUserId,
   actorUserId: string; boardFilter: BoardFilter; today: string; panelQuery: string; panelDigits: string;
   boardBadges: UseCustomersScreenStateProps["boardBadges"];
 }) {
-  const filteredTasks = useMemo(
-    () =>
-      filterCustomersBoardTasks({ openTasks, boardFilter, actorUserId, today, panelQuery, panelDigits }),
-    [openTasks, boardFilter, actorUserId, today, panelQuery, panelDigits],
-  );
+  const filteredTasks = useMemo(() => filterCustomersBoardTasks({ openTasks, boardFilter, actorUserId, today, panelQuery, panelDigits }), [openTasks, boardFilter, actorUserId, today, panelQuery, panelDigits]);
 
-  const visibleContacts = useMemo(
-    () => filterCustomersVisibleContacts(contacts, panelQuery, panelDigits),
-    [contacts, panelQuery, panelDigits],
-  );
+  const visibleContacts = useMemo(() => filterCustomersVisibleContacts(contacts, panelQuery, panelDigits), [contacts, panelQuery, panelDigits]);
 
   const byStage = groupFollowupsByStage(filteredTasks);
   const filterCounts = useCustomersScreenStateFilterCounts(openTasks, actorUserId, today, boardBadges);

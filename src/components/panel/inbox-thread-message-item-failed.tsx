@@ -3,8 +3,7 @@ import { InboxThreadMessageBubble } from "@/components/panel/inbox-thread-messag
 import { InboxThreadMessageItemRetry } from "@/components/panel/inbox-thread-message-item-retry";
 import type { InboxThreadMessageItemProps } from "@/components/panel/inbox-thread-message-item-props";
 
-type FailedProps = Pick<
-  InboxThreadMessageItemProps,
+type FailedProps = Pick<InboxThreadMessageItemProps,
   | "msg" | "brokenMediaIds" | "setBrokenMediaIds" | "copyMessageBody" | "copiedMsgId"
   | "deliveryMark" | "withinCustomerWindow" | "setDraft" | "composerRef"
 >;
@@ -12,12 +11,8 @@ type FailedProps = Pick<
 export function InboxThreadMessageItemFailed(props: FailedProps) {
   const bubble = (
     <InboxThreadMessageBubble
-      msg={props.msg}
-      brokenMediaIds={props.brokenMediaIds}
-      setBrokenMediaIds={props.setBrokenMediaIds}
-      copyMessageBody={props.copyMessageBody}
-      copiedMsgId={props.copiedMsgId}
-      deliveryMark={props.deliveryMark}
+      msg={props.msg} brokenMediaIds={props.brokenMediaIds} setBrokenMediaIds={props.setBrokenMediaIds}
+      copyMessageBody={props.copyMessageBody} copiedMsgId={props.copiedMsgId} deliveryMark={props.deliveryMark}
     />
   );
   return (

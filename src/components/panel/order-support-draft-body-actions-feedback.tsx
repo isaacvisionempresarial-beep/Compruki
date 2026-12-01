@@ -1,12 +1,6 @@
 "use client";
 
-export function OrderSupportDraftBodyActionsFeedback({
-  copied,
-  waHref,
-}: {
-  copied: "ok" | "fail" | null;
-  waHref: string | null;
-}) {
+export function OrderSupportDraftBodyActionsFeedback({ copied, waHref }: { copied: "ok" | "fail" | null; waHref: string | null }) {
   return (
     <>
       {!waHref ? (

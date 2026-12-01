@@ -10,15 +10,7 @@ export type AgentCenterView = {
   pendingApprovals: PendingApproval[];
   productQuestionsReady: boolean;
   followupsReady: boolean;
-  recentRuns: Array<{
-    id: string;
-    agentId: string;
-    status: string;
-    summary: string;
-    costEstimateCop: number;
-    createdAt: string;
-    actorName: string;
-  }>;
+  recentRuns: Array<{ id: string; agentId: string; status: string; summary: string; costEstimateCop: number; createdAt: string; actorName: string }>;
 };
 
 export type AgentHomeBrief = {

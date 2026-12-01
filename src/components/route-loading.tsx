@@ -1,14 +1,4 @@
-export function RouteLoading({
-  eyebrow,
-  title,
-  hint,
-  wide = false,
-}: {
-  eyebrow: string;
-  title: string;
-  hint: string;
-  wide?: boolean;
-}) {
+export function RouteLoading({ eyebrow, title, hint, wide = false }: { eyebrow: string; title: string; hint: string; wide?: boolean; }) {
   return (
     <div className={wide ? "mx-auto max-w-[1600px] pb-8" : undefined} aria-busy="true">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{eyebrow}</p>

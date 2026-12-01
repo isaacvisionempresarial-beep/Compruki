@@ -16,15 +16,12 @@ export const dynamic = "force-dynamic";
 export default async function ProfitabilityPage({ searchParams }: { searchParams: Promise<ProfitabilitySearchParams> }) {
   const { today, marginSku, showReading, agentError } = parseProfitabilityParams(await searchParams);
 
-  const [products, orders, access, analyst] = await Promise.all([
-    listProducts(), listOrders(), requirePanelAccess(), getAnalystToolkit(),
-  ]);
+  const [products, orders, access, analyst] = await Promise.all([listProducts(), listOrders(), requirePanelAccess(), getAnalystToolkit()]);
   const reading = showReading ? getAnalystReadingPreview(marginSku || undefined) : null;
 
   return (
     <ProfitabilityScreen
-      products={products} orders={orders} today={today}
-      canManageOrderMoney={hasPermission(access, "orders_money")}
+      products={products} orders={orders} today={today} canManageOrderMoney={hasPermission(access, "orders_money")}
       analystReading={reading} analystMarginSku={marginSku}
       analystError={agentError} analystOrders={analyst.orders}
     />

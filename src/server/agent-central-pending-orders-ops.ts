@@ -2,10 +2,7 @@ import { readyToDispatch, readyToPrepare, type StoreOrder } from "@/lib/store-or
 import type { PendingApproval } from "@/server/agent-central-types";
 import { mapPendingOrderApprovals } from "@/server/agent-central-pending-orders-ops-map";
 
-export {
-  pendingCollectApprovals,
-  pendingDeliverApprovals,
-} from "@/server/agent-central-pending-orders-ops-late";
+export { pendingCollectApprovals, pendingDeliverApprovals } from "@/server/agent-central-pending-orders-ops-late";
 
 export function pendingPrepareApprovals(orders: StoreOrder[]): PendingApproval[] {
   return mapPendingOrderApprovals(

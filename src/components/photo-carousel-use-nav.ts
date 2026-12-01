@@ -1,35 +1,18 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import { useState } from "react";
+import { usePhotoCarouselSwipe } from "@/components/photo-carousel-use-swipe";
 
 export function usePhotoCarouselNav({ count, index, onIndexChange }: { count: number; index?: number; onIndexChange?: (index: number) => void }) {
   const [inner, setInner] = useState(0);
-  const start = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false), multiple = count > 1;
+  const multiple = count > 1;
   const current = (((index ?? inner) % count) + count) % count;
   const go = (delta: number) => select((current + delta + count) % count);
+  const { onPointerDown, onPointerUp, consumeSwipeOnOpen } = usePhotoCarouselSwipe(multiple, go);
 
   function select(itemIndex: number) {
     onIndexChange?.(itemIndex);
     if (index === undefined) setInner(itemIndex);
-  }
-
-  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (!multiple || (event.target as HTMLElement).closest("[data-carousel-control]")) return;
-    start.current = { x: event.clientX, y: event.clientY };
-  }
-
-  function onPointerUp(event: PointerEvent<HTMLDivElement>) {
-    if (!start.current) return;
-    const dx = event.clientX - start.current.x, dy = event.clientY - start.current.y;
-    start.current = null;
-    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
-    swiped.current = true; go(dx < 0 ? 1 : -1);
-  }
-
-  function consumeSwipeOnOpen(): boolean {
-    const wasSwiped = swiped.current; swiped.current = false;
-    return wasSwiped;
   }
 
   return { current, multiple, go, select, onPointerDown, onPointerUp, consumeSwipeOnOpen };

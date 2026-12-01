@@ -2,9 +2,7 @@ import { CampaignDraftPanel } from "@/components/panel/campaign-draft-panel";
 import type { AgentsScreenAgentsStackDiscoveryProps } from "@/components/panel/agents-screen-agents-stack-discovery-props";
 import { SaasGuidePanel } from "@/components/panel/saas-guide-panel";
 
-export function AgentsScreenAgentsStackDiscoveryExtras({
-  explorer, creator, campaign, saasGuide, ag08On, ag10On, canApproveCatalog,
-}: AgentsScreenAgentsStackDiscoveryProps) {
+export function AgentsScreenAgentsStackDiscoveryExtras({ explorer, creator, campaign, saasGuide, ag08On, ag10On, canApproveCatalog }: AgentsScreenAgentsStackDiscoveryProps) {
   return (
     <>
       <CampaignDraftPanel

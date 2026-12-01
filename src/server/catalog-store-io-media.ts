@@ -1,10 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { MAX_PRODUCT_IMAGES, type CatalogProduct } from "@/lib/catalog";
-import type { MediaContentType } from "@/server/product-media";
 import type { MediaUpdate } from "@/server/catalog-store-io-types";
 import { mediaRemovals } from "@/server/catalog-store-io-media-removes";
-
-type MediaWrite = { assetId: string; bytes: Buffer; contentType: MediaContentType };
+import { applyVideoAndCover, type MediaWrite } from "@/server/catalog-store-io-media-video";
 
 export function applyMedia(current: CatalogProduct | undefined, productId: string, media: MediaUpdate) {
   const removeIds = new Set(media.removeIds);
@@ -24,11 +22,6 @@ export function applyMedia(current: CatalogProduct | undefined, productId: strin
   if (media.addImages.length === 1) notes.push("Quedó una imagen del producto.");
   else if (media.addImages.length > 1) notes.push(`Quedaron ${media.addImages.length} imágenes del producto.`);
 
-  if (media.video) {
-    assets.push({ id: "video", kind: "video", type: "video/mp4" }); writes.push({ assetId: "video", bytes: media.video, contentType: "video/mp4" });
-    notes.push("Quedó un video del producto.");
-  } else if (media.clearVideo && current?.assets.some((asset) => asset.kind === "video")) notes.push("Quitó el video del producto.");
-
-  const cover = assets.find((asset) => asset.kind === "image");
-  return { error: null, assets, image: cover && cover.type !== "video/mp4" ? cover.type : null, notes, writes, removes };
+  const image = applyVideoAndCover(current, media, assets, writes, notes);
+  return { error: null, assets, image, notes, writes, removes };
 }

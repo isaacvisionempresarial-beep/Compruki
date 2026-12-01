@@ -20,9 +20,4 @@ export type AgentHomeBriefView = {
   monthCostEstimateCop: number;
 };
 
-export type DashboardOpsCard = {
-  label: string;
-  value: number;
-  href: string;
-  tone: "ok" | "warn" | "danger";
-};
+export type DashboardOpsCard = { label: string; value: number; href: string; tone: "ok" | "warn" | "danger"; };

@@ -1,18 +1,10 @@
 "use client";
 
-import {
-  quickRepliesBtn as btn,
-  quickRepliesBtnDark as btnDark,
-} from "@/components/panel/quick-replies-panel-shared";
+import { quickRepliesBtn as btn, quickRepliesBtnDark as btnDark } from "@/components/panel/quick-replies-panel-shared";
 import { QuickRepliesPanelRowEditFields } from "@/components/panel/quick-replies-panel-row-edit-fields";
 import type { QuickRepliesPanelRowEditProps } from "@/components/panel/quick-replies-panel-row-edit-props";
 
-export function QuickRepliesPanelRowEdit({
-  entry,
-  saveAction,
-  saving,
-  setEditingId,
-}: QuickRepliesPanelRowEditProps) {
+export function QuickRepliesPanelRowEdit({ entry, saveAction, saving, setEditingId }: QuickRepliesPanelRowEditProps) {
   return (
     <form action={saveAction} className="space-y-1.5" onSubmit={() => setEditingId(null)}>
       <input type="hidden" name="id" value={entry.id} />

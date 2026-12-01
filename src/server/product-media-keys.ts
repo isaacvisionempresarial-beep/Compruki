@@ -8,10 +8,7 @@ export const localImagesDir = path.join(process.cwd(), "data", "images");
 export type MediaContentType = ProductImageType | "video/mp4";
 
 export function extensionFor(contentType: MediaContentType) {
-  if (contentType === "image/png") return ".png";
-  if (contentType === "image/webp") return ".webp";
-  if (contentType === "video/mp4") return ".mp4";
-  return ".jpg";
+  return contentType === "image/png" ? ".png" : contentType === "image/webp" ? ".webp" : contentType === "video/mp4" ? ".mp4" : ".jpg";
 }
 
 export function mediaObjectKey(tenantId: string, productId: string, assetId: string, contentType: MediaContentType) {
@@ -30,6 +27,4 @@ export function localAssetPath(productId: string, assetId: string) {
   return null;
 }
 
-export function localImagesDirectory() {
-  return localImagesDir;
-}
+export function localImagesDirectory() { return localImagesDir; }

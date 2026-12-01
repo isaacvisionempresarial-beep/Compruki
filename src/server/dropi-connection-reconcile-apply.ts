@@ -6,10 +6,7 @@ type Supabase = ReturnType<typeof createAdminSupabase>;
 
 export { clearNotedDropiNumber } from "@/server/dropi-connection-reconcile-apply-clear";
 
-export async function applyNotedDropiNumber(
-  supabase: Supabase, tenantId: string, order: { id: string; number: string },
-  noted: string, link: LinkRow | undefined, idempotencyKey: string,
-) {
+export async function applyNotedDropiNumber(supabase: Supabase, tenantId: string, order: { id: string; number: string }, noted: string, link: LinkRow | undefined, idempotencyKey: string) {
   if (link?.external_order_id === noted) {
     await supabase.from("integration_jobs").update({ status: "bloqueado", next_run_at: null, last_detail: RECONCILED_DETAIL })
       .eq("tenant_id", tenantId).eq("idempotency_key", idempotencyKey).neq("last_detail", RECONCILED_DETAIL);
