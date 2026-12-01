@@ -2,11 +2,11 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { FollowupStageId } from "@/lib/crm-pipeline";
 import {
   missingCrmProColumn,
-  missingStageColumn,
   missingTable,
   syncInboxStageByPhone,
   type FollowupPriority,
 } from "@/server/followups-core";
+import { insertFollowupWithoutProColumns } from "@/server/followups-mutate-create-insert-fallback";
 
 export async function insertFollowupWithFallback(input: {
   tenantId: string;
@@ -49,34 +49,11 @@ export async function insertFollowupWithFallback(input: {
   }
 
   if (missingCrmProColumn(proInsert.error.message)) {
-    const stageInsert = await supabase.from("followup_tasks").insert(base).select("id").single();
-    if (!stageInsert.error) {
-      const sync = await syncInboxStageByPhone(input.tenantId, input.phone, input.stage);
-      return {
-        error: null,
-        id: stageInsert.data?.id ? String(stageInsert.data.id) : null,
-        syncWarning: sync.error ? "Seguimiento creado; no se pudo espejar la etapa al Inbox." : null,
-      };
-    }
-    if (missingStageColumn(stageInsert.error.message)) {
-      const { stage: _stage, ...legacyPayload } = base;
-      const legacy = await supabase.from("followup_tasks").insert(legacyPayload).select("id").single();
-      if (legacy.error) {
-        return {
-          error: missingTable(legacy.error.message)
-            ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-            : legacy.error.message,
-          id: null,
-        };
-      }
-      return { error: null, id: legacy.data?.id ? String(legacy.data.id) : null };
-    }
-    return {
-      error: missingTable(stageInsert.error.message)
-        ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-        : stageInsert.error.message,
-      id: null,
-    };
+    return insertFollowupWithoutProColumns({
+      tenantId: input.tenantId,
+      phone: input.phone,
+      base,
+    });
   }
 
   return {

@@ -1,61 +1,20 @@
+import type { PhoneFollowupChip, PhoneOrderChip } from "@/lib/crm-contacts";
 import {
-  indexOpenFollowupChipsByPhone,
-  missingCrmPhonesNotInList,
-  normalizeCrmPhone,
-  type PhoneFollowupChip,
-} from "@/lib/crm-contacts";
-import { listOpenFollowups } from "@/server/followups";
-import {
-  getInboxConversation,
-  listInboxConversations,
-  listInboxConversationsByPhones,
-  listInboxConversationsForPressure,
   listInboxMessages,
-  mergeInboxConversationLists,
   type InboxPressureFilter,
 } from "@/server/whatsapp-inbox";
-import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox-core";
+import type { InboxMessage } from "@/server/whatsapp-inbox-core";
 import { markConversationRead } from "@/server/whatsapp-inbox-mutate";
 import type { InboxActionState } from "@/server/whatsapp-inbox-pack-types";
 import { contextForActivePhone } from "@/server/whatsapp-inbox-pack-core-access";
+import { loadPackConversations } from "@/server/whatsapp-inbox-pack-core-pack-load";
 
 export async function pack(
   tenantId: string,
   activeId: string | null,
   opts?: { pressureFilter?: InboxPressureFilter | null; actorUserId?: string },
 ): Promise<Omit<InboxActionState, "error" | "ok">> {
-  const pressureFilter = opts?.pressureFilter ?? null;
-  const actorUserId = opts?.actorUserId ?? "";
-  const [recentConversations, followups, pressureRows] = await Promise.all([
-    listInboxConversations(tenantId),
-    listOpenFollowups(400).catch(() => []),
-    pressureFilter
-      ? listInboxConversationsForPressure(tenantId, pressureFilter, actorUserId, 80).catch(() => [])
-      : Promise.resolve([] as InboxConversation[]),
-  ]);
-  const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
-  const missingPhones = missingCrmPhonesNotInList(
-    chipsByPhone,
-    recentConversations.map((item) => item.phone),
-    80,
-  );
-  const pinnedConversations =
-    missingPhones.length > 0
-      ? await listInboxConversationsByPhones(tenantId, missingPhones).catch(() => [])
-      : [];
-  let conversations = mergeInboxConversationLists(
-    mergeInboxConversationLists(recentConversations, pressureRows),
-    pinnedConversations,
-  );
-  if (activeId && !conversations.some((item) => item.id === activeId)) {
-    const orphan = await getInboxConversation(tenantId, activeId).catch(() => null);
-    if (orphan) conversations = mergeInboxConversationLists([orphan], conversations);
-  }
-  const crmById: Record<string, PhoneFollowupChip> = {};
-  for (const item of conversations) {
-    const chip = chipsByPhone[normalizeCrmPhone(item.phone)];
-    if (chip) crmById[item.id] = chip;
-  }
+  const { conversations, followups, crmById } = await loadPackConversations(tenantId, activeId, opts);
   const selected =
     (activeId && conversations.find((item) => item.id === activeId)?.id) ||
     conversations[0]?.id ||
@@ -66,7 +25,7 @@ export async function pack(
     activePhone
       ? contextForActivePhone(activePhone, followups)
       : Promise.resolve({
-          shown: [] as import("@/lib/crm-contacts").PhoneOrderChip[],
+          shown: [] as PhoneOrderChip[],
           extra: 0,
           followups: [] as PhoneFollowupChip[],
         }),

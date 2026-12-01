@@ -1,12 +1,12 @@
 "use client";
 
-import type { PublicProduct } from "@/server/catalog-store";
 import { useCart } from "@/components/store/cart-state";
 import { formatCop } from "@/lib/format";
 import { ProductBuyBoxUnavailable } from "@/components/store/product-buy-box-unavailable";
 import { ProductBuyBoxVariantField } from "@/components/store/product-buy-box-variant-field";
 import { ProductBuyBoxQuantityField } from "@/components/store/product-buy-box-quantity-field";
 import { ProductBuyBoxFormTools } from "@/components/store/product-buy-box-form-tools";
+import type { ProductBuyBoxFormProps } from "@/components/store/product-buy-box-form-types";
 
 export function ProductBuyBoxForm({
   product,
@@ -25,24 +25,7 @@ export function ProductBuyBoxForm({
   already,
   onAddToCart,
   onGoCheckout,
-}: {
-  product: PublicProduct;
-  buyFormId: string;
-  quantity: number;
-  onQuantityChange: (value: number) => void;
-  variant: string;
-  onVariantChange: (value: string) => void;
-  variantError: boolean;
-  added: boolean;
-  needsSizeChoice: boolean;
-  canBuy: boolean;
-  sizeLabelCap: string;
-  nextQuantity: number;
-  capped: boolean;
-  already: number;
-  onAddToCart: () => void;
-  onGoCheckout: () => void;
-}) {
+}: ProductBuyBoxFormProps) {
   const cart = useCart();
 
   if (!product.available) {

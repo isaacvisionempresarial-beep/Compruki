@@ -2,12 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { ProductEditorHeader } from "@/components/panel/product-editor-header";
-import { ProductEditorHistory } from "@/components/panel/product-editor-history";
-import { ProductEditorMediaSection } from "@/components/panel/product-editor-media";
-import { ProductEditorPricingFields } from "@/components/panel/product-editor-pricing-fields";
-import { ProductEditorProductFields } from "@/components/panel/product-editor-product-fields";
+import { ProductEditorFormBody } from "@/components/panel/product-editor-form-body";
 import type { ProductEditorProps } from "@/components/panel/product-editor-props";
-import { ProductEditorSubmit } from "@/components/panel/product-editor-submit";
 import { useProductEditorForm } from "@/components/panel/use-product-editor-form";
 import { useProductEditorMedia } from "@/components/panel/use-product-editor-media";
 
@@ -35,56 +31,16 @@ export function ProductEditor({
       <ProductEditorHeader product={product} published={form.published} unavailable={form.unavailable} margin={form.margin} />
 
       <form action={formAction} className="mt-3 space-y-2.5">
-        {product ? <input type="hidden" name="id" value={product.id} /> : null}
-        {product ? <input type="hidden" name="previousSku" value={product.sku} /> : null}
-
-        <ProductEditorProductFields
-          title={form.title}
-          setTitle={form.setTitle}
-          description={form.description}
-          setDescription={form.setDescription}
-          highlights={form.highlights}
-          setHighlights={form.setHighlights}
-          answers={form.answers}
-          setAnswers={form.setAnswers}
-          sku={form.sku}
-          setSku={form.setSku}
-          externalRef={form.externalRef}
-          setExternalRef={form.setExternalRef}
-          category={form.category}
-          setCategory={form.setCategory}
-          variantsText={form.variantsText}
-          setVariantsText={form.setVariantsText}
-          sizeKind={form.sizeKind}
-          setSizeKind={form.setSizeKind}
-          canManageCommerce={canManageCommerce}
-        />
-
-        <ProductEditorPricingFields
-          amounts={form.amounts}
-          setAmounts={form.setAmounts}
-          margin={form.margin}
-          published={form.published}
-          setPublished={form.setPublished}
-          unavailable={form.unavailable}
-          setUnavailable={form.setUnavailable}
+        <ProductEditorFormBody
+          product={product}
+          form={form}
+          media={media}
           canManageCommerce={canManageCommerce}
           storedLines={storedLines}
-          product={product}
           costPreview={costPreview}
+          error={error}
+          pending={pending}
         />
-
-        <ProductEditorMediaSection product={product} media={media} />
-
-        {error ? (
-          <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-            {error}
-          </p>
-        ) : null}
-
-        {product ? <ProductEditorHistory product={product} /> : null}
-
-        <ProductEditorSubmit pending={pending} canSave={form.canSave} fieldsReady={form.fieldsReady} />
       </form>
     </div>
   );

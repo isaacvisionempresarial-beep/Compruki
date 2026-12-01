@@ -5,31 +5,11 @@ import { useInboxAssigneeName } from "@/components/panel/use-inbox-assignee-name
 import { useInboxQueues } from "@/components/panel/use-inbox-queues";
 import { useInboxNowTick, useInboxPollRefresh } from "@/components/panel/use-inbox-refresh";
 import { useInboxUrlSync } from "@/components/panel/use-inbox-url-sync";
-import { type PhoneFollowupChip } from "@/lib/crm-contacts";
 import {
-  type InboxFilterBadgeCounts,
-  type InboxAssignee,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-actions";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-import {
-  type InboxFilterId as FilterId,
-  type InboxStageFilter as StageFilter,
-} from "@/lib/inbox-shared";
+  type UseInboxScreenNavigationQueuesInput,
+} from "@/components/panel/use-inbox-screen-navigation-queues-types";
 
-export type UseInboxScreenNavigationQueuesInput = {
-  conversations: InboxConversation[];
-  activeId: string | null;
-  actorUserId: string;
-  crmById: Record<string, PhoneFollowupChip>;
-  filterBadges?: InboxFilterBadgeCounts | null;
-  filter: FilterId;
-  stageFilter: StageFilter;
-  query: string;
-  panelQuery: string;
-  assignees: InboxAssignee[];
-  sendState: InboxActionState;
-};
+export type { UseInboxScreenNavigationQueuesInput } from "@/components/panel/use-inbox-screen-navigation-queues-types";
 
 export function useInboxScreenNavigationQueues({
   conversations,

@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { citiesForDepartment, listColombiaDepartments } from "@/lib/colombia-places";
-import { dropiHandoffText, validateDelivery, type StoreOrder } from "@/lib/store-order";
+import { type StoreOrder } from "@/lib/store-order";
+import { buildDeliveryFormDraft } from "@/components/panel/use-delivery-form-state-draft";
 
 const colombiaDepartments = listColombiaDepartments();
 
@@ -37,39 +38,15 @@ export function useDeliveryFormState(order: StoreOrder) {
     return listed;
   }, [department, city]);
 
-  const checked = validateDelivery({
-    customerName: name,
+  const { canSave, previewText } = buildDeliveryFormDraft(order, {
+    name,
     phone,
+    documentId,
     city,
     department,
     address,
     reference,
-    document: documentId,
   });
-  const draft = checked.value;
-  const unchanged =
-    Boolean(draft) &&
-    draft!.customerName === order.customerName &&
-    draft!.phone === order.phone &&
-    draft!.city === order.city &&
-    draft!.department === (order.department ?? "") &&
-    draft!.address === order.address &&
-    draft!.reference === order.reference &&
-    draft!.document === (order.document ?? "");
-  const canSave = Boolean(draft) && !unchanged;
-  const previewText =
-    canSave && draft
-      ? dropiHandoffText({
-          ...order,
-          customerName: draft.customerName,
-          phone: draft.phone,
-          document: draft.document || undefined,
-          department: draft.department || undefined,
-          city: draft.city,
-          address: draft.address,
-          reference: draft.reference,
-        })
-      : null;
 
   return {
     name,

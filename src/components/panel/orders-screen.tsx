@@ -1,12 +1,8 @@
 "use client";
 
-import { OrdersAttentionSection } from "@/components/panel/orders-attention-section";
-import { DispatchSheet } from "@/components/panel/orders-dispatch-sheet";
-import { OrdersListSection } from "@/components/panel/orders-list-section";
 import { OrdersScreenIntro, OrdersScreenPeriod } from "@/components/panel/orders-screen-period";
-import { OrdersScreenEmpty } from "@/components/panel/orders-screen-empty";
 import { OrdersScreenTitleBlock } from "@/components/panel/orders-screen-intro";
-import { OrdersSummarySection } from "@/components/panel/orders-summary-section";
+import { OrdersScreenBody } from "@/components/panel/orders-screen-body";
 import { useOrdersScreenHashFocus } from "@/components/panel/use-orders-screen-hash";
 import { useOrdersScreenState } from "@/components/panel/use-orders-screen-state";
 import { usePanelSectionHash } from "@/lib/use-panel-section-hash";
@@ -46,47 +42,14 @@ export function OrdersScreen({
         basis={screen.basis}
         setBasis={screen.setBasis}
       />
-
-      <OrdersSummarySection
-        spanOrders={screen.spanOrders}
-        orders={orders}
-        span={screen.span}
-        basis={screen.basis}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        periodShift={screen.periodShift}
-      />
-
-      <OrdersAttentionSection
+      <OrdersScreenBody
         orders={orders}
         sizeGuides={sizeGuides}
         priceGuides={priceGuides}
         costGuides={costGuides}
         canManageOrderMoney={canManageOrderMoney}
+        screen={screen}
       />
-
-      {orders.length === 0 ? (
-        <OrdersScreenEmpty />
-      ) : (
-        <>
-          <DispatchSheet orders={screen.spanOrders} moved={screen.span !== "todo" && screen.basis === "movidos"} />
-          <OrdersListSection
-            span={screen.span}
-            basis={screen.basis}
-            status={screen.status}
-            setStatus={screen.setStatus}
-            query={screen.query}
-            searched={screen.searched}
-            present={screen.present}
-            visible={screen.visible}
-            sizeGuides={sizeGuides}
-            priceGuides={priceGuides}
-            costGuides={costGuides}
-            canManageOrderMoney={canManageOrderMoney}
-          />
-        </>
-      )}
     </div>
   );
 }

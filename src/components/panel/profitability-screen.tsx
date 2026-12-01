@@ -3,10 +3,9 @@
 import { useState } from "react";
 import type { CatalogProduct } from "@/lib/catalog";
 import { type Period } from "@/lib/demo-data";
-import { closePhrase, type CloseBasis, type StoreOrder } from "@/lib/store-order";
+import { type CloseBasis, type StoreOrder } from "@/lib/store-order";
 import { ProfitabilityAnalystPanel } from "@/components/panel/profitability-analyst-panel";
-import { ProfitabilityFilters } from "@/components/panel/profitability-filters";
-import { ProfitabilityResultsPanel } from "@/components/panel/profitability-results-panel";
+import { ProfitabilityScreenResults } from "@/components/panel/profitability-screen-results";
 import { useProfitabilityScreenData } from "@/components/panel/use-profitability-screen-data";
 import type { AnalystReading } from "@/server/agent-tools";
 
@@ -58,35 +57,15 @@ export function ProfitabilityScreen({
         />
       ) : null}
 
-      <section className="mt-5" aria-labelledby="resultados-reales">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuenta</p>
-        <h2 id="resultados-reales" className="mt-0.5 text-base font-bold">Qué dejaron los pedidos</h2>
-        <p className="mt-0.5 max-w-2xl text-xs leading-5 text-muted">
-          Cifras de {closePhrase(storePeriod, basis)}. Entran confirmados y devoluciones. Devuelto es el total guardado, no el margen. La muestra no entra.
-          {basis === "movidos" ? " El total guardado es el del pedido, no lo cobrado en ese día." : ""}
-        </p>
-        <ProfitabilityFilters
-          basis={basis}
-          storePeriod={storePeriod}
-          onBasisChange={setBasis}
-          onPeriodChange={setStorePeriod}
-        />
-        <ProfitabilityResultsPanel
-          results={data.results}
-          visible={data.visible}
-          wider={data.wider}
-          storePeriod={storePeriod}
-          basis={basis}
-          spanOrders={data.spanOrders}
-          orders={orders}
-          guides={data.guides}
-          priceGuides={data.priceGuides}
-          costGuides={data.costGuides}
-          holds={data.holds}
-          periodShift={data.periodShift}
-          canManageOrderMoney={canManageOrderMoney}
-        />
-      </section>
+      <ProfitabilityScreenResults
+        storePeriod={storePeriod}
+        basis={basis}
+        onBasisChange={setBasis}
+        onPeriodChange={setStorePeriod}
+        data={data}
+        orders={orders}
+        canManageOrderMoney={canManageOrderMoney}
+      />
       <p className="mt-3 text-xs leading-5 text-muted">Cifras de COMPRUKI. Dropi no está conectado.</p>
     </div>
   );
