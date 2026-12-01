@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  CustomersAccountsPanel,
-  CustomersContactsPanel,
-} from "@/components/panel/customers-contacts-panel";
-import { CustomersPriorityPanel } from "@/components/panel/customers-priority-panel";
-import { CustomersScreenBoard } from "@/components/panel/customers-screen-board";
+import { CustomersScreenBody } from "@/components/panel/customers-screen-body";
 import { CustomersScreenHeader } from "@/components/panel/customers-screen-header";
 import { useCustomersScreenState } from "@/components/panel/customers-screen-state";
 import {
@@ -89,9 +84,12 @@ export function CustomersScreen({
         policyError={policyError}
       />
 
-      <CustomersScreenBoard
+      <CustomersScreenBody
+        accounts={accounts}
         openTasks={openTasks}
         filteredTasks={filteredTasks}
+        visibleContacts={visibleContacts}
+        contacts={contacts}
         byStage={byStage}
         pipelineReady={pipelineReady}
         crmProReady={crmProReady}
@@ -99,27 +97,10 @@ export function CustomersScreen({
         assigneeLabel={assigneeLabel}
         canOpenInbox={canOpenInbox}
         boardFilter={boardFilter}
-      />
-
-      <CustomersPriorityPanel
+        tableReady={tableReady}
         priority={priority}
         ag07Enabled={ag07Enabled}
-        tableReady={tableReady}
-        boardFilter={boardFilter}
-        canOpenInbox={canOpenInbox}
       />
-
-      <CustomersContactsPanel
-        contacts={visibleContacts}
-        allContactsEmpty={contacts.length === 0}
-        assignees={assignees}
-        tableReady={tableReady}
-        crmProReady={crmProReady}
-        boardFilter={boardFilter}
-        canOpenInbox={canOpenInbox}
-      />
-
-      <CustomersAccountsPanel accounts={accounts} />
     </div>
   );
 }

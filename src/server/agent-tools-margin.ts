@@ -1,45 +1,14 @@
-import { formatCop } from "@/lib/format";
 import { productMargin, type CatalogProduct } from "@/lib/catalog";
 import { listProducts } from "@/server/catalog-store";
 import { listOrders } from "@/server/order-store";
+import type {
+  MarginBreakdown,
+  OrderFinancials,
+  PriceScenario,
+  ProductScenarios,
+} from "@/server/agent-tools-margin-types";
 
-export type MarginBreakdown = {
-  sku: string;
-  title: string;
-  price: number;
-  cost: number;
-  shipping: number;
-  commissions: number;
-  margin: number;
-  marginRate: number | null;
-  published: boolean;
-  available: boolean;
-};
-
-export type PriceScenario = {
-  label: string;
-  price: number;
-  margin: number;
-  marginRate: number | null;
-};
-
-export type ProductScenarios = {
-  sku: string;
-  title: string;
-  base: MarginBreakdown;
-  scenarios: PriceScenario[];
-};
-
-export type OrderFinancials = {
-  orderCount: number;
-  lineCount: number;
-  revenue: number;
-  estimatedCost: number;
-  estimatedShipping: number;
-  estimatedCommissions: number;
-  estimatedMargin: number;
-  missingCostLines: number;
-};
+export type { MarginBreakdown, OrderFinancials, PriceScenario, ProductScenarios } from "@/server/agent-tools-margin-types";
 
 function rate(margin: number, price: number) {
   if (price <= 0) return null;
@@ -129,4 +98,3 @@ export async function getOrderFinancials(): Promise<OrderFinancials> {
     missingCostLines,
   };
 }
-

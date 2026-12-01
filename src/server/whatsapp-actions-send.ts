@@ -1,20 +1,11 @@
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
-import {
-  insertWhatsAppMessage,
-  listRecentWhatsAppMessages,
-  normalizeWaPhone,
-  readWhatsAppConnection,
-} from "@/server/whatsapp/connection";
-import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
-import {
-  MetaApiError,
-  sendWhatsAppTemplate,
-  sendWhatsAppText,
-} from "@/server/whatsapp/meta-client";
+import { normalizeWaPhone, readWhatsAppConnection } from "@/server/whatsapp/connection";
+import { metaWaConfigured } from "@/server/whatsapp/env";
 import {
   emptyWhatsAppActionState,
   type WhatsAppActionState,
 } from "@/server/whatsapp-actions-types";
+import { dispatchWhatsAppTestSend } from "@/server/whatsapp-actions-send-dispatch";
 
 export async function sendWhatsAppTestAction(
   _state: WhatsAppActionState,
@@ -52,75 +43,14 @@ export async function sendWhatsAppTestAction(
     };
   }
 
-  try {
-    const env = requireMetaWaEnv();
-    let messageId: string;
-    let storedBody: string;
-    let messageType: string;
-
-    if (mode === "template") {
-      if (!templateName) {
-        return {
-          ...emptyWhatsAppActionState(),
-          error: "Indica el nombre de la plantilla aprobada en Meta.",
-          connection: await readWhatsAppConnection(access.tenantId),
-        };
-      }
-      messageId = await sendWhatsAppTemplate(env, {
-        toPhoneDigits: phone,
-        templateName,
-        language,
-        bodyValues: templateValues,
-      });
-      storedBody = `Plantilla ${templateName} (${language})${templateValues.length ? `: ${templateValues.join(", ")}` : ""}`;
-      messageType = "template";
-    } else {
-      if (!body || body.length > 4096) {
-        return {
-          ...emptyWhatsAppActionState(),
-          error: "Escribe un texto de prueba (1–4096 caracteres). Solo funciona dentro de la ventana 24 h.",
-          connection: await readWhatsAppConnection(access.tenantId),
-        };
-      }
-      messageId = await sendWhatsAppText(env, phone, body);
-      storedBody = body;
-      messageType = "text";
-    }
-
-    await insertWhatsAppMessage(access.tenantId, {
-      waMessageId: messageId,
-      direction: "outbound",
-      phone,
-      body: storedBody,
-      messageType,
-      deliveryStatus: "sent",
-      createdBy: access.actorName,
-    });
-
-    const [connection, recent] = await Promise.all([
-      readWhatsAppConnection(access.tenantId),
-      listRecentWhatsAppMessages(access.tenantId, 25),
-    ]);
-
-    return {
-      error: null,
-      ok: `Enviado a ${phone} · id ${messageId.slice(0, 18)}…`,
-      connection,
-      templates: [],
-      recent,
-    };
-  } catch (error) {
-    const message =
-      error instanceof MetaApiError
-        ? error.message
-        : error instanceof Error
-          ? error.message
-          : "No se pudo enviar el mensaje.";
-    return {
-      ...emptyWhatsAppActionState(),
-      error: message,
-      connection: await readWhatsAppConnection(access.tenantId),
-      recent: await listRecentWhatsAppMessages(access.tenantId, 25),
-    };
-  }
+  return dispatchWhatsAppTestSend(
+    access.tenantId,
+    access.actorName,
+    phone,
+    mode,
+    body,
+    templateName,
+    language,
+    templateValues,
+  );
 }

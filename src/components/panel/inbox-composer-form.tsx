@@ -1,8 +1,8 @@
 "use client";
 
 import { InboxComposerDraft } from "@/components/panel/inbox-composer-draft";
+import { InboxComposerFormSendFeedback } from "@/components/panel/inbox-composer-form-send-feedback";
 import { InboxComposerQuickReplies } from "@/components/panel/inbox-composer-quick-replies";
-import { InboxComposerSendSuccess } from "@/components/panel/inbox-composer-send-success";
 import { InboxComposerTemplates } from "@/components/panel/inbox-composer-templates";
 import type { InboxComposerProps } from "@/components/panel/inbox-composer-props";
 
@@ -77,30 +77,26 @@ export function InboxComposerForm({
         maybeSignalTyping={maybeSignalTyping}
         sending={sending}
       />
-      {sendState.error ? (
-        <p className="text-[11px] leading-4 text-danger">{sendState.error}</p>
-      ) : null}
-      {sendState.ok ? (
-        <InboxComposerSendSuccess
-          okMessage={sendState.ok}
-          active={active}
-          activeFollowup={activeFollowup}
-          following={following}
-          createCrmHoy={createCrmHoy}
-          createCrmTomorrow={createCrmTomorrow}
-          resolvingFollow={resolvingFollow}
-          resolveFollowAction={resolveFollowAction}
-          advanceActiveCrmStage={advanceActiveCrmStage}
-          snoozeActiveCrm={snoozeActiveCrm}
-          markActiveCrmHigh={markActiveCrmHigh}
-          movingCrmStage={movingCrmStage}
-          savingCrmMeta={savingCrmMeta}
-          navIsCrm={navIsCrm}
-          filter={filter}
-          nextReply={nextReply}
-          openNextReply={openNextReply}
-        />
-      ) : null}
+      <InboxComposerFormSendFeedback
+        sendError={sendState.error}
+        sendOk={sendState.ok}
+        active={active}
+        activeFollowup={activeFollowup}
+        following={following}
+        createCrmHoy={createCrmHoy}
+        createCrmTomorrow={createCrmTomorrow}
+        resolvingFollow={resolvingFollow}
+        resolveFollowAction={resolveFollowAction}
+        advanceActiveCrmStage={advanceActiveCrmStage}
+        snoozeActiveCrm={snoozeActiveCrm}
+        markActiveCrmHigh={markActiveCrmHigh}
+        movingCrmStage={movingCrmStage}
+        savingCrmMeta={savingCrmMeta}
+        navIsCrm={navIsCrm}
+        filter={filter}
+        nextReply={nextReply}
+        openNextReply={openNextReply}
+      />
       <InboxComposerTemplates
         withinCustomerWindow={withinCustomerWindow}
         templates={templates}

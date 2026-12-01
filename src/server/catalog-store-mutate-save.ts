@@ -1,15 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, unlinkSync } from "node:fs";
-import {
-  bogotaNow,
-  changeSummary,
-  isSizeKind,
-  normalizeAssets,
-  validateProduct,
-  type CatalogProduct,
-  type ProductDraft,
-} from "@/lib/catalog";
 import { DEMO_USER } from "@/lib/demo-account";
+import { validateProduct, type ProductDraft } from "@/lib/catalog";
 import {
   applyMedia,
   emptyMedia,
@@ -17,6 +9,7 @@ import {
   writeProducts,
   type MediaUpdate,
 } from "@/server/catalog-store-io";
+import { buildSavedProduct } from "@/server/catalog-store-mutate-save-build";
 import {
   localAssetPath,
   mediaObjectKey,
@@ -38,75 +31,20 @@ export async function saveProduct(
   const current = draft.id ? products.find((product) => product.id === draft.id) : undefined;
   if (draft.id && !current) return { error: "Ese producto ya no está en el catálogo.", product: null };
 
-  const now = bogotaNow();
   const productId = current?.id ?? `prd_${randomUUID().slice(0, 8)}`;
   const applied = applyMedia(current, productId, media);
   if (applied.error) return { error: applied.error, product: null };
 
-  const parts = [historyLead.trim(), changeSummary(current ?? null, draft), ...applied.notes];
-  const moneySame =
-    !!current &&
-    current.price === draft.price &&
-    current.cost === draft.cost &&
-    current.shipping === draft.shipping &&
-    current.commissions === draft.commissions &&
-    current.published === draft.published;
-  if (moneySame && parts.some((part) => part.trim())) {
-    parts.push("El precio y la publicación no cambiaron.");
-  }
-  const note = parts.filter(Boolean).join(" ");
-  const cashNote = "No es dinero cobrado. Los pedidos ya anotados siguen con sus cifras.";
-  const summary = note ? `${note} ${cashNote}` : `Alta del producto. ${cashNote}`;
-  const next: CatalogProduct = {
-    id: productId,
-    title: draft.title.trim(),
-    description: draft.description.trim(),
-    highlights: draft.highlights.trim(),
-    answers: draft.answers.trim(),
-    sku: draft.sku.trim().toUpperCase(),
-    externalRef: draft.externalRef.trim(),
-    category: draft.category.trim(),
-    price: draft.price,
-    cost: draft.cost,
-    shipping: draft.shipping,
-    commissions: draft.commissions,
-    published: draft.published,
-    available: draft.available,
-    image: applied.image,
-    assets: applied.assets,
-    variants: draft.variants,
-    ...(draft.variants.length > 0 && isSizeKind(draft.sizeKind) ? { sizeKind: draft.sizeKind } : {}),
-    createdAt: current?.createdAt ?? now,
-    updatedAt: now,
-    history: current?.history ?? [],
-  };
-
-  if (!current || note) {
-    next.history = [
-      ...next.history,
-      {
-        id: `his_${randomUUID().slice(0, 8)}`,
-        changedAt: now,
-        actorName,
-        price: next.price,
-        cost: next.cost,
-        shipping: next.shipping,
-        commissions: next.commissions,
-        published: next.published,
-        available: next.available,
-        summary,
-      },
-    ];
-  }
+  const next = buildSavedProduct(draft, current, productId, applied, actorName, historyLead);
 
   try {
     for (const file of applied.writes) {
-      await uploadProductMedia(productId, file.assetId, file.bytes, file.contentType);
+      await uploadProductMedia(next.id, file.assetId, file.bytes, file.contentType);
     }
     if (applied.removes.length > 0) {
       const tenantId = await getPilotTenantId();
       await removeProductMediaKeys(
-        applied.removes.map((item) => mediaObjectKey(tenantId, productId, item.assetId, item.contentType)),
+        applied.removes.map((item) => mediaObjectKey(tenantId, next.id, item.assetId, item.contentType)),
       );
     }
   } catch (error) {
@@ -117,7 +55,7 @@ export async function saveProduct(
   const stored = current ? products.map((product) => (product.id === current.id ? next : product)) : [next, ...products];
   await writeProducts(stored);
   for (const item of applied.removes) {
-    const local = localAssetPath(productId, item.assetId);
+    const local = localAssetPath(next.id, item.assetId);
     if (local && existsSync(local)) unlinkSync(local);
   }
   return { error: null, product: next };

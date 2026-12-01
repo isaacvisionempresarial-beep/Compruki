@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { MAX_PRODUCT_IMAGES, type CatalogProduct } from "@/lib/catalog";
-import { prepareProductImage } from "@/lib/prepare-image";
+import { type CatalogProduct } from "@/lib/catalog";
+import {
+  pickProductImages,
+  pickProductVideo,
+  savedMediaNote,
+} from "@/components/panel/use-product-editor-media-handlers";
 
-export function savedMediaNote(kind: "fotos" | "video", reduced: boolean) {
-  if (kind === "fotos" && reduced) return "Fotos listas (alguna se redujo). Guarda para aplicar.";
-  return kind === "fotos" ? "Fotos listas. Guarda para aplicar." : "Video listo. Guarda para aplicar.";
-}
+export { savedMediaNote } from "@/components/panel/use-product-editor-media-handlers";
 
 export function useProductEditorMedia(product: CatalogProduct | null) {
   const imagesRef = useRef<HTMLInputElement>(null);
@@ -35,64 +36,30 @@ export function useProductEditorMedia(product: CatalogProduct | null) {
 
   const savedImages = product?.assets.filter((asset) => asset.kind === "image") ?? [];
   const savedVideo = product?.assets.some((asset) => asset.kind === "video") ?? false;
+  const keptSavedCount = savedImages.filter((asset) => !removed.includes(asset.id)).length;
 
   async function onPickImages(event: ChangeEvent<HTMLInputElement>) {
-    const picked = [...(event.target.files ?? [])];
-    event.target.value = "";
-    if (picked.length === 0) return;
-    const kept = savedImages.filter((asset) => !removed.includes(asset.id)).length;
-    const queued = imagesRef.current?.files?.length ?? 0;
-    if (kept + queued + picked.length > MAX_PRODUCT_IMAGES) {
-      setImageError(`Puedes guardar hasta ${MAX_PRODUCT_IMAGES} fotos.`);
-      return;
-    }
-    const prepared: File[] = [];
-    let reduced = false;
-    for (const file of picked) {
-      const result = await prepareProductImage(file);
-      if ("error" in result) {
-        setImageError(result.error);
-        return;
-      }
-      prepared.push(result.file);
-      reduced = reduced || result.reduced;
-    }
-    const transfer = new DataTransfer();
-    if (imagesRef.current?.files) {
-      for (const file of imagesRef.current.files) transfer.items.add(file);
-    }
-    for (const file of prepared) transfer.items.add(file);
-    if (imagesRef.current) imagesRef.current.files = transfer.files;
-    const urls = prepared.map((file) => URL.createObjectURL(file));
-    previewsRef.current.push(...urls);
-    setPhotoIndex(savedImages.length + pendingPreviews.length);
-    setPendingPreviews((current) => [...current, ...urls]);
-    setImageError(null);
-    setImageNote(savedMediaNote("fotos", reduced));
+    await pickProductImages(event, {
+      imagesRef,
+      previewsRef,
+      savedImageCount: keptSavedCount,
+      pendingCount: pendingPreviews.length,
+      setPhotoIndex,
+      setPendingPreviews,
+      setImageError,
+      setImageNote,
+    });
   }
 
   function onPickVideo(event: ChangeEvent<HTMLInputElement>) {
-    const picked = event.target.files?.[0];
-    event.target.value = "";
-    if (!picked) return;
-    if (picked.size > 8_000_000) {
-      setImageError("El video puede pesar hasta 8 MB.");
-      return;
-    }
-    if (picked.type && picked.type !== "video/mp4") {
-      setImageError("El video tiene que ser MP4.");
-      return;
-    }
-    const transfer = new DataTransfer();
-    transfer.items.add(picked);
-    if (videoRef.current) videoRef.current.files = transfer.files;
-    if (videoUrlRef.current) URL.revokeObjectURL(videoUrlRef.current);
-    const url = URL.createObjectURL(picked);
-    videoUrlRef.current = url;
-    setVideoPreview(url);
-    setClearVideo(false);
-    setImageError(null);
-    setImageNote(savedMediaNote("video", false));
+    pickProductVideo(event, {
+      videoRef,
+      videoUrlRef,
+      setVideoPreview,
+      setClearVideo,
+      setImageError,
+      setImageNote,
+    });
   }
 
   const photoCount = savedImages.length + pendingPreviews.length;

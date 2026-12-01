@@ -1,41 +1,23 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { inboxDeliveryMark } from "@/components/panel/inbox-delivery-mark";
-import { inboxFeedback } from "@/components/panel/inbox-feedback";
 import type { InboxScreenLayoutProps } from "@/components/panel/inbox-screen-layout";
-import { useInboxActions } from "@/components/panel/use-inbox-actions";
-import { useInboxArrival } from "@/components/panel/use-inbox-arrival";
-import { useInboxAssigneeName } from "@/components/panel/use-inbox-assignee-name";
-import { useInboxBundleSync } from "@/components/panel/use-inbox-bundle-sync";
-import { useInboxCrm } from "@/components/panel/use-inbox-crm";
-import { useInboxCrmFocus } from "@/components/panel/use-inbox-crm-focus";
-import { useInboxHotkeys } from "@/components/panel/use-inbox-hotkeys";
-import { useInboxOpen } from "@/components/panel/use-inbox-open";
-import { useInboxQueues } from "@/components/panel/use-inbox-queues";
-import { useInboxNowTick, useInboxPollRefresh } from "@/components/panel/use-inbox-refresh";
-import { useInboxTemplateState } from "@/components/panel/use-inbox-template-state";
-import { useInboxThreadState } from "@/components/panel/use-inbox-thread-state";
-import { useInboxUrlSync } from "@/components/panel/use-inbox-url-sync";
-import { usePanelQuery } from "@/components/panel/panel-shell";
-import {
-  normalizeCrmPhone,
-  type PhoneFollowupChip,
-  type PhoneOrderChip,
-} from "@/lib/crm-contacts";
+import { buildInboxScreenLayoutProps } from "@/components/panel/use-inbox-screen-layout-props";
+import { useInboxScreenActiveThread } from "@/components/panel/use-inbox-screen-active-thread";
+import { useInboxScreenNavigation } from "@/components/panel/use-inbox-screen-navigation";
+import { useInboxScreenSession } from "@/components/panel/use-inbox-screen-session";
 import { type InboxQuickReply } from "@/lib/inbox-quick-replies";
 import {
   type InboxFilterBadgeCounts,
-  type InboxActionState,
   type InboxAssignee,
   type InboxTemplateOption,
 } from "@/server/whatsapp-inbox-actions";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import {
-  type InboxBundle,
+  type PhoneFollowupChip,
+  type PhoneOrderChip,
+} from "@/lib/crm-contacts";
+import {
   type InboxFilterId as FilterId,
-  type InboxStageFilter as StageFilter,
 } from "@/lib/inbox-shared";
 
 export type UseInboxScreenControllerInput = {
@@ -77,479 +59,104 @@ export function useInboxScreenController({
   filterBadges = null,
   quickReplies = [],
 }: UseInboxScreenControllerInput): InboxScreenLayoutProps {
-  const {
-    selectState,
-    selectAction,
-    sendState,
-    sendAction,
-    sending,
-    stageState,
-    stageAction,
-    staging,
-    assignState,
-    assignAction,
-    assigning,
-    takeOverState,
-    takeOverAction,
-    takingOver,
-    followState,
-    followAction,
-    following,
-    openState,
-    openAction,
-    opening,
-    readState,
-    readAction,
-    markingRead,
-    renameState,
-    renameAction,
-    renaming,
-    typingAction,
-    draftState,
-    draftAction,
-    drafting,
-    resolveFollowState,
-    resolveFollowAction,
-    resolvingFollow,
-    crmStageState,
-    crmStageAction,
-    movingCrmStage,
-    crmMetaState,
-    crmMetaAction,
-    savingCrmMeta,
-    crmNoteState,
-    crmNoteAction,
-    savingCrmNote,
-  } = useInboxActions();
-  const [filter, setFilter] = useState<FilterId>(initialFilter);
-  const [stageFilter, setStageFilter] = useState<StageFilter>("all");
-  const panelQuery = usePanelQuery();
-  const [query, setQuery] = useState("");
-  useEffect(() => {
-    setQuery(panelQuery);
-  }, [panelQuery]);
-  useEffect(() => {
-    setFilter(initialFilter);
-  }, [initialFilter]);
-  const [phoneCopied, setPhoneCopied] = useState(false);
-  const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
-  /** En móvil: lista o hilo a pantalla completa (en lg se ven ambos). */
-  const [mobilePane, setMobilePane] = useState<"list" | "thread">(
-    initialActiveId ? "thread" : "list",
-  );
-  const [queueNotice, setQueueNotice] = useState<string | null>(null);
-  const [brokenMediaIds, setBrokenMediaIds] = useState<Record<string, true>>({});
-  const activeStampRef = useRef("");
-  const prevActiveForStampRef = useRef<string | null>(null);
-  const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
-  const router = useRouter();
-
-  // Última acción gana: antes sendState “pegaba” el hilo y no dejaba cambiar de chat.
-  const [bundle, setBundle] = useState<InboxBundle>({
-    conversations: initialConversations,
-    activeId: initialActiveId,
-    messages: initialMessages,
-    activeOrders: initialActiveOrders,
-    activeOrderExtra: initialActiveOrderExtra,
-    activeFollowup: initialActiveFollowup,
-    activeFollowups:
-      initialActiveFollowups.length > 0
-        ? initialActiveFollowups
-        : initialActiveFollowup
-          ? [initialActiveFollowup]
-          : [],
-    crmById: initialCrmById,
-    ordersForId: initialActiveId,
-  });
-  const [crmFocusId, setCrmFocusId] = useState<string | null>(
-    initialActiveFollowup?.id ?? initialActiveFollowups[0]?.id ?? null,
-  );
-  const crmQueueAdvanceRef = useRef<(state: InboxActionState, mode: "resolve" | "triage") => void>(
-    () => {},
-  );
-  const crmTriageAdvanceIntentRef = useRef(false);
-
-  useInboxBundleSync({
-    setBundle,
-    setMobilePane,
-    crmQueueAdvanceRef,
-    crmTriageAdvanceIntentRef,
-    selectState,
-    sendState,
-    stageState,
-    assignState,
-    takeOverState,
-    followState,
-    resolveFollowState,
-    crmStageState,
-    crmMetaState,
-    crmNoteState,
-    renameState,
-    openState,
-    readState,
+  const session = useInboxScreenSession({
     initialConversations,
-    initialMessages,
     initialActiveId,
+    initialMessages,
     initialActiveOrders,
     initialActiveOrderExtra,
     initialActiveFollowup,
     initialActiveFollowups,
     initialCrmById,
-    activeId: bundle.activeId,
-    selectAction,
-    activeStampRef,
-    prevActiveForStampRef,
+    initialFilter,
   });
 
-  const conversations = bundle.conversations;
-  const activeId = bundle.activeId;
-  const messages = bundle.messages;
+  const { actions } = session;
 
-  const crmById = bundle.crmById;
-  const nowTick = useInboxNowTick();
-
-  const {
-    unreadTotal,
-    filterCounts,
-    busyQueue,
-    crmQueue,
-    navIsCrm,
-    replyFilter,
-    navQueue,
-    nextReply,
-    prevReply,
-    replyQueueForUi,
-    visible,
-  } = useInboxQueues({
-    conversations,
+  const navigation = useInboxScreenNavigation({
+    conversations: session.conversations,
+    activeId: session.activeId,
     actorUserId,
-    crmById,
+    crmById: session.crmById,
     filterBadges,
-    filter,
-    stageFilter,
-    query,
-    panelQuery,
-    nowTick,
-    activeId,
+    filter: session.filter,
+    setFilter: session.setFilter,
+    stageFilter: session.stageFilter,
+    setStageFilter: session.setStageFilter,
+    query: session.query,
+    panelQuery: session.panelQuery,
+    assignees,
+    setBundle: session.setBundle,
+    setMobilePane: session.setMobilePane,
+    setQueueNotice: session.setQueueNotice,
+    selectAction: actions.selectAction,
+    assignAction: actions.assignAction,
+    sendState: actions.sendState,
+    openFromNoticeRef: session.openFromNoticeRef,
   });
 
-  useInboxPollRefresh({ router, sendState, busyQueue });
-  useInboxUrlSync(activeId, filter);
-  const assigneeName = useInboxAssigneeName(assignees);
-
-  const {
-    arrivalNotice,
-    setArrivalNotice,
-    notifyOffer,
-    setNotifyOffer,
-    chimeMuted,
-    setChimeMuted,
-  } = useInboxArrival({
-    unreadTotal,
-    conversations,
-    openFromNoticeRef,
-  });
-
-  const {
-    navigateInboxFilter,
-    openConversation,
-    openCrmQueue,
-    openNextReply,
-    openPrevReply,
-    openNextCrm,
-  } = useInboxOpen({
-    conversations,
-    actorUserId,
-    filter,
-    setFilter,
-    navIsCrm,
-    replyFilter,
-    navQueue,
-    crmQueue,
-    nextReply,
-    prevReply,
-    activeId,
-    setBundle,
-    setMobilePane,
-    setQueueNotice,
-    setArrivalNotice,
-    selectAction,
-    assignAction,
-    openFromNoticeRef,
-    router,
-  });
-
-  const active = useMemo(
-    () => conversations.find((item) => item.id === activeId) ?? null,
-    [conversations, activeId],
-  );
-  const phoneKey = active ? normalizeCrmPhone(active.phone) || active.phone : "";
-  const contextReady = Boolean(active && bundle.ordersForId === active.id);
-  const shownOrders = contextReady ? bundle.activeOrders : [];
-  const extraOrders = contextReady ? bundle.activeOrderExtra : 0;
-  const openFollowups = contextReady ? bundle.activeFollowups : [];
-  const activeFollowup = useMemo(() => {
-    if (!contextReady || openFollowups.length === 0) return null;
-    return openFollowups.find((item) => item.id === crmFocusId) ?? openFollowups[0] ?? null;
-  }, [contextReady, openFollowups, crmFocusId]);
-
-  const {
-    templateKey,
-    setTemplateKey,
-    templateVarValues,
-    setTemplateVarValues,
-    selectedTemplate,
-    templatePositions,
-    templateValuesJoined,
-  } = useInboxTemplateState({
-    templates,
-    activeContactName: active?.contactName,
-  });
-
-  const cycleCrmFollowup = useInboxCrmFocus({
-    contextReady,
-    openFollowups,
-    activeFollowupId: activeFollowup?.id,
-    crmFocusId,
-    setCrmFocusId,
-  });
-
-  const {
-    createCrmHoy,
-    createCrmTomorrow,
-    snoozeActiveCrm,
-    advanceActiveCrmStage,
-    markActiveCrmHigh,
-  } = useInboxCrm({
-    activeId,
-    active,
-    activeFollowup,
-    messages,
-    filter,
-    actorUserId,
-    following,
-    savingCrmMeta,
-    movingCrmStage,
-    followAction,
-    crmMetaAction,
-    crmStageAction,
-    crmTriageAdvanceIntentRef,
-    crmQueueAdvanceRef,
-    setCrmFocusId,
-    setQueueNotice,
-    openCrmQueue,
-  });
-
-  const {
-    threadRef,
-    composerRef,
-    composerKey,
-    draft,
-    setDraft,
-    quickCategory,
-    setQuickCategory,
-    quickReplyId,
-    setQuickReplyId,
-    showFailed,
-    setShowFailed,
-    threadQuery,
-    setThreadQuery,
-    failedCount,
-    threadMessages,
-    customerWindow,
-    withinCustomerWindow,
-    maybeSignalTyping,
-    copyActivePhone,
-    copyMessageBody,
-  } = useInboxThreadState({
-    activeId,
-    active,
-    messages,
-    nowTick,
-    sendState,
-    draftState,
-    typingAction,
-    setPhoneCopied,
-    setCopiedMsgId,
-    setBrokenMediaIds,
-  });
-
-  const { feedbackError, feedbackOk, feedbackOkIsWarn } = inboxFeedback({
+  const activeThread = useInboxScreenActiveThread({
     bootError,
-    sendState,
-    draftState,
-    resolveFollowState,
-    crmStageState,
-    crmMetaState,
-    crmNoteState,
-    openState,
-    stageState,
-    assignState,
-    takeOverState,
-    renameState,
-    followState,
-    readState,
-    selectState,
+    templates,
+    actorUserId,
+    filter: session.filter,
+    conversations: session.conversations,
+    activeId: session.activeId,
+    messages: session.messages,
+    bundle: session.bundle,
+    crmFocusId: session.crmFocusId,
+    setCrmFocusId: session.setCrmFocusId,
+    crmQueueAdvanceRef: session.crmQueueAdvanceRef,
+    crmTriageAdvanceIntentRef: session.crmTriageAdvanceIntentRef,
+    setQueueNotice: session.setQueueNotice,
+    openCrmQueue: navigation.openCrmQueue,
+    nowTick: navigation.nowTick,
+    phoneCopied: session.phoneCopied,
+    setPhoneCopied: session.setPhoneCopied,
+    copiedMsgId: session.copiedMsgId,
+    setCopiedMsgId: session.setCopiedMsgId,
+    brokenMediaIds: session.brokenMediaIds,
+    setBrokenMediaIds: session.setBrokenMediaIds,
+    arrivalNotice: navigation.arrivalNotice,
+    setArrivalNotice: navigation.setArrivalNotice,
+    nextReply: navigation.nextReply,
+    prevReply: navigation.prevReply,
+    openNextReply: navigation.openNextReply,
+    openPrevReply: navigation.openPrevReply,
+    selectState: actions.selectState,
+    sendState: actions.sendState,
+    draftState: actions.draftState,
+    resolveFollowState: actions.resolveFollowState,
+    crmStageState: actions.crmStageState,
+    crmMetaState: actions.crmMetaState,
+    crmNoteState: actions.crmNoteState,
+    openState: actions.openState,
+    stageState: actions.stageState,
+    assignState: actions.assignState,
+    takeOverState: actions.takeOverState,
+    renameState: actions.renameState,
+    followState: actions.followState,
+    readState: actions.readState,
+    typingAction: actions.typingAction,
+    followAction: actions.followAction,
+    crmMetaAction: actions.crmMetaAction,
+    crmStageAction: actions.crmStageAction,
+    resolveFollowAction: actions.resolveFollowAction,
+    following: actions.following,
+    savingCrmMeta: actions.savingCrmMeta,
+    movingCrmStage: actions.movingCrmStage,
+    resolvingFollow: actions.resolvingFollow,
   });
 
-  useInboxHotkeys({
-    threadQuery,
-    setThreadQuery,
-    arrivalNotice,
-    setArrivalNotice,
-    active,
-    activeFollowup,
-    resolvingFollow,
-    resolveFollowAction,
-    createCrmHoy,
-    createCrmTomorrow,
-    advanceActiveCrmStage,
-    markActiveCrmHigh,
-    snoozeActiveCrm,
-    nextReply,
-    prevReply,
-    openNextReply,
-    openPrevReply,
+  return buildInboxScreenLayoutProps({
+    roleLabel,
+    actorUserId,
+    assignees,
+    businessPhoneLabel,
+    templates,
+    quickReplies,
+    session,
+    navigation,
+    activeThread,
   });
-
-  return {
-    toolbar: {
-      roleLabel,
-      navIsCrm,
-      crmQueue,
-      replyQueueForUi,
-      filter,
-      replyFilter,
-      prevReply,
-      openPrevReply,
-      openNextReply,
-      openNextCrm,
-      chimeMuted,
-      setChimeMuted,
-      notifyOffer,
-      setNotifyOffer,
-    },
-    notices: {
-      feedbackError,
-      feedbackOk,
-      feedbackOkIsWarn,
-      sendHasError: Boolean(sendState.error),
-      sendHasOk: Boolean(sendState.ok),
-      queueNotice,
-      setQueueNotice,
-      arrivalNotice,
-      setArrivalNotice,
-      setFilter,
-      openConversation,
-    },
-    aside: {
-      activeId,
-      mobilePane,
-      openAction,
-      opening,
-      query,
-      setQuery,
-      panelQuery,
-      filter,
-      navigateInboxFilter,
-      filterCounts,
-      stageFilter,
-      setStageFilter,
-      unreadTotal,
-      readAction,
-      markingRead,
-      visible,
-      conversations,
-      crmById,
-      nowTick,
-      openConversation,
-      assigneeName,
-    },
-    thread: {
-      activeId,
-      mobilePane,
-      setMobilePane,
-      active,
-      renameAction,
-      renaming,
-      copyActivePhone,
-      phoneCopied,
-      assignAction,
-      assigning,
-      assigneeName,
-      activeFollowup,
-      assignees,
-      actorUserId,
-      takeOverAction,
-      takingOver,
-      filter,
-      stageAction,
-      staging,
-      followAction,
-      following,
-      createCrmHoy,
-      createCrmTomorrow,
-      contextReady,
-      shownOrders,
-      extraOrders,
-      phoneKey,
-      openFollowups,
-      cycleCrmFollowup,
-      crmById,
-      crmStageAction,
-      movingCrmStage,
-      crmTriageAdvanceIntentRef,
-      crmNoteAction,
-      savingCrmNote,
-      resolveFollowAction,
-      resolvingFollow,
-      crmMetaAction,
-      savingCrmMeta,
-      advanceActiveCrmStage,
-      snoozeActiveCrm,
-      markActiveCrmHigh,
-      threadQuery,
-      setThreadQuery,
-      messages,
-      failedCount,
-      showFailed,
-      setShowFailed,
-      threadRef,
-      threadMessages,
-      brokenMediaIds,
-      setBrokenMediaIds,
-      copyMessageBody,
-      copiedMsgId,
-      deliveryMark: inboxDeliveryMark,
-      withinCustomerWindow,
-      customerWindow,
-      sendAction,
-      sending,
-      sendState,
-      draft,
-      setDraft,
-      composerKey,
-      composerRef,
-      maybeSignalTyping,
-      quickCategory,
-      setQuickCategory,
-      quickReplyId,
-      setQuickReplyId,
-      quickReplies,
-      templates,
-      templateKey,
-      setTemplateKey,
-      selectedTemplate,
-      templatePositions,
-      templateVarValues,
-      setTemplateVarValues,
-      templateValuesJoined,
-      businessPhoneLabel,
-      draftAction,
-      drafting,
-      navIsCrm,
-      nextReply,
-      openNextReply,
-    },
-  };
 }

@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { type Period } from "@/lib/demo-data";
-import { cx } from "@/lib/cx";
+import type { SizeKind } from "@/lib/catalog";
 import {
-  closePhrase,
   type CloseBasis,
   type CostGuide,
   type PriceGuide,
@@ -12,10 +11,7 @@ import {
   type SizeGuide,
   type StoreOrder,
 } from "@/lib/store-order";
-import type { SizeKind } from "@/lib/catalog";
-import { CloseSheet } from "@/components/panel/close-sheet";
-import { profitabilityResultGrid } from "@/components/panel/profitability-results-copy";
-import { ProfitabilityResultRow } from "@/components/panel/profitability-results-row";
+import { ProfitabilityResultsPanelTable } from "@/components/panel/profitability-results-panel-table";
 
 export function ProfitabilityResultsPanel({
   results,
@@ -61,56 +57,18 @@ export function ProfitabilityResultsPanel({
         </Link>
       </nav>
       {periodShift ? <p className="mt-3 text-sm leading-5">{periodShift}</p> : null}
-      {results.length === 0 ? (
-        <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">
-            En este período no hay pedidos confirmados ni devueltos.
-            {wider ? ` En ${closePhrase(wider, basis)} sí hay.` : ""}
-          </p>
-        </div>
-      ) : visible.length === 0 ? (
-        <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">Ningún producto coincide con la búsqueda.</p>
-        </div>
-      ) : (
-        <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
-          <div
-            className={cx(
-              "hidden items-end gap-4 border-b border-line bg-canvas px-3 py-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase md:grid",
-              profitabilityResultGrid,
-            )}
-          >
-            <span>Producto</span>
-            <span className="text-right">Estimado</span>
-            <span className="text-right">Utilidad</span>
-            <span className="text-right">Devuelto</span>
-          </div>
-          <ul className="divide-y divide-line">
-            {visible.map((row) => (
-              <ProfitabilityResultRow
-                key={row.sku}
-                row={row}
-                spanOrders={spanOrders}
-                orders={orders}
-                priceGuides={priceGuides}
-                costGuides={costGuides}
-                holds={holds}
-              />
-            ))}
-          </ul>
-        </div>
-      )}
-      <CloseSheet
-        orders={spanOrders}
-        rest={orders.filter((order) => !spanOrders.some((shown) => shown.number === order.number))}
-        period={storePeriod}
+      <ProfitabilityResultsPanelTable
+        results={results}
+        visible={visible}
+        wider={wider}
+        storePeriod={storePeriod}
         basis={basis}
+        spanOrders={spanOrders}
+        orders={orders}
         guides={guides}
         priceGuides={priceGuides}
         costGuides={costGuides}
-        fieldId="cierre-resultados"
+        holds={holds}
       />
     </>
   );
