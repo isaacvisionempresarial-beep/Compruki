@@ -5,19 +5,11 @@ import { type PhoneFollowupChip, type PhoneOrderChip } from "@/lib/crm-contacts"
 import { type InboxFilterId as FilterId } from "@/lib/inbox-shared";
 
 export type UseInboxScreenControllerSlicesInput = {
-  initialConversations: InboxConversation[];
-  initialActiveId: string | null;
-  initialMessages: InboxMessage[];
-  initialActiveOrders?: PhoneOrderChip[];
-  initialActiveOrderExtra?: number;
-  initialActiveFollowup?: PhoneFollowupChip | null;
-  initialActiveFollowups?: PhoneFollowupChip[];
+  initialConversations: InboxConversation[]; initialActiveId: string | null; initialMessages: InboxMessage[];
+  initialActiveOrders?: PhoneOrderChip[]; initialActiveOrderExtra?: number;
+  initialActiveFollowup?: PhoneFollowupChip | null; initialActiveFollowups?: PhoneFollowupChip[];
   initialCrmById?: Record<string, PhoneFollowupChip>;
-  assignees: InboxAssignee[];
-  templates?: InboxTemplateOption[];
-  actorUserId: string;
-  bootError: string | null;
-  initialFilter?: FilterId;
-  filterBadges?: InboxFilterBadgeCounts | null;
-  quickReplies?: InboxQuickReply[];
+  assignees: InboxAssignee[]; templates?: InboxTemplateOption[];
+  actorUserId: string; bootError: string | null;
+  initialFilter?: FilterId; filterBadges?: InboxFilterBadgeCounts | null; quickReplies?: InboxQuickReply[];
 };

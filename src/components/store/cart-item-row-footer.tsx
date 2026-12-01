@@ -3,8 +3,8 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import type { CartLine } from "@/components/store/cart-state";
 import { CartQuantityControl } from "@/components/store/cart-quantity-control";
+import { CartItemRowFooterTotal } from "@/components/store/cart-item-row-footer-total";
 import { sizeChoiceLabel } from "@/lib/catalog";
-import { formatCop } from "@/lib/format";
 
 export function CartItemRowFooter({ line, product, payableLine, unit, lineTotal, onSetQuantity }: {
   line: CartLine; product: PublicProduct | null; payableLine: boolean; unit: number | null; lineTotal: number | null; onSetQuantity: (sku: string, variant: string, amount: number) => void;
@@ -15,11 +15,7 @@ export function CartItemRowFooter({ line, product, payableLine, unit, lineTotal,
         <CartQuantityControl title={product.title} quantity={line.quantity} onQuantity={(amount) => onSetQuantity(line.sku, line.variant, amount)}
           variantLabel={line.variant ? sizeChoiceLabel(line.sizeKind ?? product.sizeKind ?? undefined, line.variant) : ""} />
       ) : <p className="text-sm text-muted">Cantidad —</p>}
-      <p className="text-right">
-        <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">A pagar por este</span>
-        <span className="store-display text-lg font-extrabold tabular-nums">{lineTotal === null ? "—" : formatCop(lineTotal)}</span>
-        {unit !== null && line.quantity > 1 ? <span className="mt-0.5 block text-[11px] text-muted">{line.quantity} × {formatCop(unit)}</span> : null}
-      </p>
+      <CartItemRowFooterTotal quantity={line.quantity} unit={unit} lineTotal={lineTotal} />
     </div>
   );
 }

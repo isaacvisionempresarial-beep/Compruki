@@ -9,11 +9,7 @@ export const SETTINGS_CHECK_LABELS_OPS: SettingsCheckLabel[] = [
   { key: "whatsappMetaEnv", label: "META_WA_* (Railway)", hint: "Token, Phone Number ID, verify token y app secret. Panel: /panel/whatsapp." },
   { key: "cronSecret", label: "CRON_SECRET (retoma bot)", hint: "En producción solo CRON_SECRET + Bearer. Guía: docs/OPS_PILOTO.md. Cron cada 10–15 min → /api/cron/whatsapp-bot." },
   { key: "pushVapid", label: "VAPID (Web Push)", hint: "NEXT_PUBLIC_VAPID_PUBLIC_KEY + VAPID_PRIVATE_KEY. Generar: npx web-push generate-vapid-keys." },
-  {
-    key: "pushSubscriptions",
-    label: "panel_push_subscriptions (027)",
-    hint: "Migración supabase/migrations/027_panel_push_subscriptions.sql. Sin ella no se guardan dispositivos.",
-  },
+  { key: "pushSubscriptions", label: "panel_push_subscriptions (027)", hint: "Migración supabase/migrations/027_panel_push_subscriptions.sql. Sin ella no se guardan dispositivos." },
   {
     key: "ordersIndexed",
     label: "orders status/total (028)",

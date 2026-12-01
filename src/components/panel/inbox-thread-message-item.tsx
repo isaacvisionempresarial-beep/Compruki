@@ -12,12 +12,7 @@ export function InboxThreadMessageItem(props: InboxThreadMessageItemProps) {
   );
   if (!failed) {
     return (
-      <div
-        className={cx(
-          "max-w-[min(88%,26rem)]",
-          props.msg.direction === "outbound" ? "ml-auto" : "mr-auto",
-        )}
-      >
+      <div className={cx( "max-w-[min(88%,26rem)]", props.msg.direction === "outbound" ? "ml-auto" : "mr-auto" )} >
         {bubble}
       </div>
     );

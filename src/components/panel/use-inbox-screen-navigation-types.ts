@@ -5,15 +5,10 @@ import { type InboxFilterBadgeCounts, type InboxAssignee, type InboxActionState,
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
 export type UseInboxScreenNavigationInput = {
-  conversations: InboxConversation[];
-  activeId: string | null;
-  actorUserId: string;
-  crmById: Record<string, PhoneFollowupChip>;
-  filterBadges?: InboxFilterBadgeCounts | null;
-  filter: FilterId;
-  setFilter: Dispatch<SetStateAction<FilterId>>;
-  stageFilter: StageFilter;
-  setStageFilter: Dispatch<SetStateAction<StageFilter>>;
+  conversations: InboxConversation[]; activeId: string | null; actorUserId: string;
+  crmById: Record<string, PhoneFollowupChip>; filterBadges?: InboxFilterBadgeCounts | null;
+  filter: FilterId; setFilter: Dispatch<SetStateAction<FilterId>>;
+  stageFilter: StageFilter; setStageFilter: Dispatch<SetStateAction<StageFilter>>;
   query: string; panelQuery: string;
   assignees: InboxAssignee[];
   setBundle: Dispatch<SetStateAction<InboxBundle>>;

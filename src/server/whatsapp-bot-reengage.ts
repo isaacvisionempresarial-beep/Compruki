@@ -8,18 +8,12 @@ export async function reengageWhatsAppBotWindows(tenantId: string, limit = 12) {
   if (!settings.enabled || !settings.reengageEnabled || !settings.tableReady) {
     return { scanned: 0, sent: 0 };
   }
-  const supabase = createAdminSupabase();
-  const now = Date.now();
-  const windowMs = 24 * 60 * 60 * 1000;
+  const supabase = createAdminSupabase(), now = Date.now(), windowMs = 24 * 60 * 60 * 1000;
   const urgentMs = settings.reengageHoursBeforeClose * 60 * 60 * 1000;
   const { data, error } = await supabase
-    .from("whatsapp_conversations")
-    .select("id, phone, contact_name, last_message_at, last_direction, bot_mode, human_took_over_at")
-    .eq("tenant_id", tenantId)
-    .eq("last_direction", "inbound")
-    .neq("status", "closed")
-    .order("last_message_at", { ascending: true })
-    .limit(80);
+    .from("whatsapp_conversations").select("id, phone, contact_name, last_message_at, last_direction, bot_mode, human_took_over_at")
+    .eq("tenant_id", tenantId).eq("last_direction", "inbound").neq("status", "closed")
+    .order("last_message_at", { ascending: true }).limit(80);
   if (error || !data) return { scanned: 0, sent: 0 };
 
   return runReengageScan(tenantId, data, limit, urgentMs, windowMs, now);

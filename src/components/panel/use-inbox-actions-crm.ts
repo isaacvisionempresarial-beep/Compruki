@@ -11,17 +11,7 @@ export function useInboxActionsCrm() {
   const [crmNoteState, crmNoteAction, savingCrmNote] = useActionState(updateInboxFollowupNoteAction, empty);
 
   return {
-    resolveFollowState,
-    resolveFollowAction,
-    resolvingFollow,
-    crmStageState,
-    crmStageAction,
-    movingCrmStage,
-    crmMetaState,
-    crmMetaAction,
-    savingCrmMeta,
-    crmNoteState,
-    crmNoteAction,
-    savingCrmNote,
+    resolveFollowState, resolveFollowAction, resolvingFollow, crmStageState, crmStageAction, movingCrmStage,
+    crmMetaState, crmMetaAction, savingCrmMeta, crmNoteState, crmNoteAction, savingCrmNote,
   };
 }

@@ -11,15 +11,8 @@ export function useWhatsAppScreenActions( initialConnection: WhatsAppConnectionS
 
   return {
     ...derived,
-    verifyAction: states.verifyAction,
-    verifying: states.verifying,
-    sendAction: states.sendAction,
-    sending: states.sending,
-    tplAction: states.tplAction,
-    tplBusy: states.tplBusy,
-    tplState: states.tplState,
-    listAction: states.listAction,
-    listing: states.listing,
-    listState: states.listState,
+    verifyAction: states.verifyAction, verifying: states.verifying, sendAction: states.sendAction, sending: states.sending,
+    tplAction: states.tplAction, tplBusy: states.tplBusy, tplState: states.tplState,
+    listAction: states.listAction, listing: states.listing, listState: states.listState,
   };
 }

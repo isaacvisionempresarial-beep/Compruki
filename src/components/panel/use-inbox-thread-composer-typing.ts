@@ -2,11 +2,7 @@
 
 import { startTransition, useRef } from "react";
 
-export function useInboxThreadComposerTyping(
-  activeId: string | null,
-  withinCustomerWindow: boolean,
-  typingAction: (payload: FormData) => void,
-) {
+export function useInboxThreadComposerTyping(activeId: string | null, withinCustomerWindow: boolean, typingAction: (payload: FormData) => void) {
   const typingSentAtRef = useRef<{ id: string; at: number } | null>(null);
 
   function maybeSignalTyping() {

@@ -1,13 +1,6 @@
 import type { OrderStatus } from "@/lib/demo-data";
 
-export type CopyLine = {
-  sku: string;
-  title: string;
-  unitPrice: number;
-  quantity: number;
-  variant?: string;
-  sizeKind?: import("@/lib/catalog").SizeKind;
-};
+export type CopyLine = { sku: string; title: string; unitPrice: number; quantity: number; variant?: string; sizeKind?: import("@/lib/catalog").SizeKind; };
 
 export type CopyOrder = {
   number: string;

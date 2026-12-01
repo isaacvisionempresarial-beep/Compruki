@@ -16,12 +16,8 @@ describe("whatsAppHref", () => {
 
 describe("orderWhatsAppText", () => {
   it("incluye número de pedido y nombre de tienda", () => {
-    expect(orderWhatsAppText("P-1042", "Tienda Piloto")).toBe(
-      "Hola. Escribo por mi pedido P-1042 en Tienda Piloto.",
-    );
+    expect(orderWhatsAppText("P-1042", "Tienda Piloto")).toBe("Hola. Escribo por mi pedido P-1042 en Tienda Piloto.");
   });
 
-  it("usa respaldo si el nombre viene vacío", () => {
-    expect(orderWhatsAppText("P-9", "   ")).toBe("Hola. Escribo por mi pedido P-9 en la tienda.");
-  });
+  it("usa respaldo si el nombre viene vacío", () => { expect(orderWhatsAppText("P-9", "   ")).toBe("Hola. Escribo por mi pedido P-9 en la tienda."); });
 });

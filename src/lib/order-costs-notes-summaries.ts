@@ -19,9 +19,4 @@ export function catalogCostQueueNote(order: { lines: Array<Pick<CostLine, "unitC
   return `Falta el costo de ${titles.slice(0, -1).join(", ")} y ${titles[titles.length - 1]}.`;
 }
 
-export function costQueueWarning(order: { status: OrderStatus; collected: boolean; lines: CostLine[] }) {
-  const base = catalogCostQueueNote(order);
-  if (!base) return base;
-  const kept = " El total guardado no cambia.";
-  return `${base}${collectedWithoutCost(order) ? " Ya está cobrado y no entra en la utilidad realizada." : ""}${kept}`;
-}
+export function costQueueWarning(order: { status: OrderStatus; collected: boolean; lines: CostLine[] }) { const base = catalogCostQueueNote(order); if (!base) return base; const kept = " El total guardado no cambia."; return `${base}${collectedWithoutCost(order) ? " Ya está cobrado y no entra en la utilidad realizada." : ""}${kept}`; }

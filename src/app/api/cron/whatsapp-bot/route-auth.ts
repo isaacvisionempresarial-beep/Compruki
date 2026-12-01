@@ -1,10 +1,4 @@
-function isProductionSite() {
-  const site = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "";
-  try {
-    const host = new URL(site.includes("://") ? site : `https://${site}`).hostname.toLowerCase();
-    return Boolean(host) && host !== "localhost" && host !== "127.0.0.1";
-  } catch { return false; }
-}
+import { isProductionSite } from "@/app/api/cron/whatsapp-bot/route-auth-site";
 
 /** Prod: solo CRON_SECRET por Authorization Bearer. Local/dev: fallback a META_WA_VERIFY_TOKEN y ?secret= para pruebas. */
 export function cronAuthorized(request: Request) {

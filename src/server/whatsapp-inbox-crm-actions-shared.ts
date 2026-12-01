@@ -1,8 +1,7 @@
 import type { FollowupPriority } from "@/server/followups";
 
 export function readInboxFollowupPriority(raw: string): FollowupPriority {
-  if (raw === "low" || raw === "high") return raw;
-  return "normal";
+  return raw === "low" || raw === "high" ? raw : "normal";
 }
 
 export function localDayIso(offsetDays = 0) {
@@ -12,16 +11,10 @@ export function localDayIso(offsetDays = 0) {
   return date.toISOString().slice(0, 10);
 }
 
+const DUE_PRESET_DAYS = new Map([["today", 0], ["tomorrow", 1], ["plus2", 2], ["plus7", 7]]);
+
 export function dueAtFromInboxPreset(duePreset: string, dueAtRaw: string): string | null {
-  return duePreset === "today"
-    ? localDayIso(0)
-    : duePreset === "tomorrow"
-      ? localDayIso(1)
-      : duePreset === "plus2"
-        ? localDayIso(2)
-        : duePreset === "plus7"
-          ? localDayIso(7)
-          : duePreset === "clear"
-            ? null
-            : dueAtRaw || null;
+  const days = DUE_PRESET_DAYS.get(duePreset);
+  if (days !== undefined) return localDayIso(days);
+  return duePreset === "clear" ? null : dueAtRaw || null;
 }

@@ -14,9 +14,7 @@ export function ProductEditorMediaUploadButtons({ imagePickerRef, videoPickerRef
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Fotos · hasta {MAX_PRODUCT_IMAGES} · video MP4</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className={pickBtn} onClick={() => imagePickerRef.current?.click()}>Agregar fotos</button>
-        <button type="button" className={pickBtn} onClick={() => videoPickerRef.current?.click()}>
-          {savedVideo || videoPreview ? "Cambiar video" : "Agregar video"}
-        </button>
+        <button type="button" className={pickBtn} onClick={() => videoPickerRef.current?.click()}>{savedVideo || videoPreview ? "Cambiar video" : "Agregar video"}</button>
       </div>
     </div>
   );

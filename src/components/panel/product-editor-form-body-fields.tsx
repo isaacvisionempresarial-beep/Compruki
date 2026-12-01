@@ -13,12 +13,7 @@ export function ProductEditorFormBodyFields({ product, form, canManageCommerce, 
         sizeKind={form.sizeKind} setSizeKind={form.setSizeKind} canManageCommerce={canManageCommerce}
       />
 
-      <ProductEditorPricingFields
-        amounts={form.amounts} setAmounts={form.setAmounts} margin={form.margin}
-        published={form.published} setPublished={form.setPublished}
-        unavailable={form.unavailable} setUnavailable={form.setUnavailable}
-        canManageCommerce={canManageCommerce} storedLines={storedLines ?? []} product={product} costPreview={costPreview}
-      />
+      <ProductEditorPricingFields amounts={form.amounts} setAmounts={form.setAmounts} margin={form.margin} published={form.published} setPublished={form.setPublished} unavailable={form.unavailable} setUnavailable={form.setUnavailable} canManageCommerce={canManageCommerce} storedLines={storedLines ?? []} product={product} costPreview={costPreview} />
     </>
   );
 }

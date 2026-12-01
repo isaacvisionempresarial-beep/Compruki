@@ -1,4 +1,5 @@
 import { SETTINGS_CHECK_LABELS, settingsCheckStatusClass } from "@/components/panel/settings-check-labels";
+import { SettingsHealthSectionChecksIntegrations } from "@/components/panel/settings-health-section-checks-integrations";
 import type { HealthSnapshot } from "@/server/health";
 
 export function SettingsHealthSectionChecks({ health }: { health: HealthSnapshot }) {
@@ -11,15 +12,7 @@ export function SettingsHealthSectionChecks({ health }: { health: HealthSnapshot
           {item.hint && !health.checks[item.key] ? <p className="mt-0.5 text-xs leading-5 text-muted">{item.hint}</p> : null}
         </div>
       ))}
-      <div>
-        <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">OpenAI</dt>
-        <dd className={`mt-0.5 text-sm font-semibold ${health.openaiConnected ? "text-ink" : "text-coral"}`}>{health.openaiConnected ? "OK" : health.checks.openaiKey ? "Falla" : "No"}</dd>
-        {!health.openaiConnected ? <p className="mt-0.5 text-xs leading-5 text-muted">{health.checks.openaiKey ? "Hay clave, pero la prueba no respondió. El checkout no depende de OpenAI." : "Falta OPENAI_API_KEY en el servidor. El checkout no depende de OpenAI."}</p> : null}
-      </div>
-      <div>
-        <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Dropi</dt>
-        <dd className="mt-0.5 text-sm font-semibold text-muted">En pausa</dd>
-      </div>
+      <SettingsHealthSectionChecksIntegrations health={health} />
     </dl>
   );
 }

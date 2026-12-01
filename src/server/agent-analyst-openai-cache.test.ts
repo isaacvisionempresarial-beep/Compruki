@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  clearAnalystReadingCache,
-  getAnalystReadingPreview,
-  rememberAnalystReading,
-} from "@/server/agent-tools";
+import { clearAnalystReadingCache, getAnalystReadingPreview, rememberAnalystReading } from "@/server/agent-tools";
 
 describe("cache de lectura Analista", () => {
   it("recuerda la lectura openai sin regenerar", () => {

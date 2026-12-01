@@ -8,17 +8,14 @@ export type StoreOrder = {
   status: OrderStatus; collected: boolean; createdAt: string;
   customerName: string; phone: string; document?: string;
   city: string; department?: string; address: string; reference: string;
-  lines: OrderLine[];
-  total: number;
-  payment: "contra_entrega";
+  lines: OrderLine[]; total: number; payment: "contra_entrega";
   campaignEntry?: boolean;
   providerRef?: string; internalNote?: string; customerReason?: string; buyerNote?: string;
   /** Cuándo el panel marcó que leyó el aviso del comprador. Se limpia si el cliente actualiza el aviso. */
   buyerNoteSeenAt?: string;
   customerNotifiedAt?: string;
   /** Cuenta de comprador (Supabase Auth) que creó el pedido. */
-  customerUserId?: string;
-  customerEmail?: string;
+  customerUserId?: string; customerEmail?: string;
   actualShipping?: number; returnFreight?: number; collectionCost?: number;
   history: OrderEvent[];
 };

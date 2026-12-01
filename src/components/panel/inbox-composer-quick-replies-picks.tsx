@@ -8,15 +8,7 @@ export function InboxComposerQuickRepliesPicks({ active, maybeSignalTyping, setD
   return (
     <>
       <InboxComposerQuickRepliesPicksCategory quickCategory={quickCategory} setQuickCategory={setQuickCategory} setQuickReplyId={setQuickReplyId} quickReplies={quickReplies} />
-      <InboxComposerQuickRepliesPicksReply
-        active={active}
-        maybeSignalTyping={maybeSignalTyping}
-        setDraft={setDraft}
-        quickCategory={quickCategory}
-        quickReplyId={quickReplyId}
-        setQuickReplyId={setQuickReplyId}
-        quickReplies={quickReplies}
-      />
+      <InboxComposerQuickRepliesPicksReply active={active} maybeSignalTyping={maybeSignalTyping} setDraft={setDraft} quickCategory={quickCategory} quickReplyId={quickReplyId} setQuickReplyId={setQuickReplyId} quickReplies={quickReplies} />
     </>
   );
 }

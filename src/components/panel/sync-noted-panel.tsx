@@ -12,10 +12,7 @@ export function SyncNotedPanel({ orders, query }: { orders: StoreOrder[]; query:
       <h2 id="sync-anotados" className="mt-0.5 scroll-mt-24 text-base font-bold">Número ya anotado ({noted.length})</h2>
       <p className="mt-0.5 text-xs leading-5 text-muted">Ábrelos para copiar datos o corregirlo. El total guardado no cambia.</p>
       {visible.length === 0 ? (
-        <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">{query && noted.length > 0 ? "Ningún pedido de esta lista coincide con la búsqueda." : "Todavía no hay un número anotado."}</p>
-        </div>
+        <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2"><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p><p className="mt-0.5 text-sm text-muted">{query && noted.length > 0 ? "Ningún pedido de esta lista coincide con la búsqueda." : "Todavía no hay un número anotado."}</p></div>
       ) : <SyncNotedPanelList orders={visible} />}
     </section>
   );

@@ -11,12 +11,9 @@ export type UseInboxCrmProps = {
   activeFollowup: PhoneFollowupChip | null; messages: InboxMessage[];
   filter: FilterId; actorUserId: string; following: boolean;
   savingCrmMeta: boolean; movingCrmStage: boolean;
-  followAction: FormAction;
-  crmMetaAction: FormAction;
-  crmStageAction: FormAction;
+  followAction: FormAction; crmMetaAction: FormAction; crmStageAction: FormAction;
   crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
   crmQueueAdvanceRef: MutableRefObject<(state: InboxActionState, mode: "resolve" | "triage") => void>;
-  setCrmFocusId: Dispatch<SetStateAction<string | null>>;
-  setQueueNotice: Dispatch<SetStateAction<string | null>>;
+  setCrmFocusId: Dispatch<SetStateAction<string | null>>; setQueueNotice: Dispatch<SetStateAction<string | null>>;
   openCrmQueue: (conversationId: string, preferFilter?: FilterId) => void;
 };

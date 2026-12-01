@@ -6,9 +6,7 @@ import type { QuickReplyRow } from "@/components/panel/quick-replies-panel-share
 type ActionFn = (payload: FormData) => void;
 
 export function QuickRepliesPanelList({ replies, editingId, setEditingId, saveAction, deleteAction, saving, deleting, ready }: {
-  replies: QuickReplyRow[]; editingId: string | null; setEditingId: (id: string | null) => void;
-  saveAction: ActionFn; deleteAction: ActionFn; saving: boolean; deleting: boolean; ready: boolean;
-}) {
+  replies: QuickReplyRow[]; editingId: string | null; setEditingId: (id: string | null) => void; saveAction: ActionFn; deleteAction: ActionFn; saving: boolean; deleting: boolean; ready: boolean; }) {
   if (replies.length === 0) return <p className="mt-2 text-[11px] text-muted">Aún no hay respuestas rápidas.</p>;
 
   return (

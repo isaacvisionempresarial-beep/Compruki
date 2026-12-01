@@ -8,9 +8,7 @@ import type { AgentsAnalystPanelProps } from "@/components/panel/agents-analyst-
 
 export function AgentsAnalystPanel({ analyst, analystReading, marginSku, explorerQuery, explorerCategory, creatorSku, enabled, canApproveCatalog }: AgentsAnalystPanelProps) {
   return (
-    <section className="mt-6" aria-labelledby="analista">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Margen</p>
-      <h2 id="analista" className="mt-0.5 text-base font-bold">Analista de rentabilidad</h2>
+    <section className="mt-6" aria-labelledby="analista"><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Margen</p><h2 id="analista" className="mt-0.5 text-base font-bold">Analista de rentabilidad</h2>
       <AgentsAnalystPanelIntro canApproveCatalog={canApproveCatalog} />
       {!enabled ? <AgentsAnalystPanelDisabledNotice canApproveCatalog={canApproveCatalog} /> : null}
       <AgentsAnalystPanelForm marginSku={marginSku} explorerQuery={explorerQuery} explorerCategory={explorerCategory} creatorSku={creatorSku} enabled={enabled} />

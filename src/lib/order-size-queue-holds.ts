@@ -12,15 +12,7 @@ export function pendingSizeHolds(orders: Array<{ status: OrderStatus; lines: Siz
   for (const order of orders) {
     if (!canEditLines(order)) continue;
     const seen = new Set<string>();
-    for (const line of order.lines) {
-      const guide = guides.find((item) => item.sku === line.sku);
-      if (!guide?.sizeKind || guide.variants.length === 0 || seen.has(line.sku)) continue;
-      if (variantFits(guide.variants, line.variant ?? "")) continue;
-      seen.add(line.sku);
-      const current = counts.get(line.sku) ?? { orders: 0, kind: guide.sizeKind };
-      current.orders += 1;
-      counts.set(line.sku, current);
-    }
+    for (const line of order.lines) { const guide = guides.find((item) => item.sku === line.sku); if (!guide?.sizeKind || guide.variants.length === 0 || seen.has(line.sku)) continue; if (variantFits(guide.variants, line.variant ?? "")) continue; seen.add(line.sku); const current = counts.get(line.sku) ?? { orders: 0, kind: guide.sizeKind }; current.orders += 1; counts.set(line.sku, current); }
   }
   return counts;
 }

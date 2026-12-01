@@ -1,19 +1,14 @@
 "use client";
 
-import { useMemo } from "react";
 import { UsersInvitePanel } from "@/components/panel/users-invite-panel";
 import { UsersMembersPanel } from "@/components/panel/users-members-panel";
 import { UsersRolesPanel } from "@/components/panel/users-roles-panel";
 import { UsersScreenHeader } from "@/components/panel/users-screen-header";
 import type { UsersScreenProps } from "@/components/panel/users-screen-props";
-import { mergeTeamFromActions, teamFeedback } from "@/components/panel/users-screen-shared";
-import { useUsersScreenActions } from "@/components/panel/use-users-screen-actions";
+import { useUsersScreenDerived } from "@/components/panel/use-users-screen-derived";
 
 export function UsersScreen({ initialMembers, initialRoles, actorUserId }: UsersScreenProps) {
-  const actions = useUsersScreenActions();
-  const { members, roles } = mergeTeamFromActions(actions.actionStates, initialMembers, initialRoles);
-  const { error: feedbackError, ok: feedbackOk } = teamFeedback(actions.actionStates);
-  const activeRoles = useMemo(() => roles.filter((role) => role.active), [roles]); const initialSelectedRoleId = activeRoles[0]?.id ?? roles[0]?.id ?? "";
+  const { actions, members, roles, feedbackError, feedbackOk, activeRoles, initialSelectedRoleId } = useUsersScreenDerived({ initialMembers, initialRoles });
 
   return (
     <div className="mx-auto max-w-[1100px] pb-8">

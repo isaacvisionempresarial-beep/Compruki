@@ -18,10 +18,5 @@ export function InternalNoteForm({ order }: { order: StoreOrder }) {
   const currentNote = (order.internalNote ?? "").trim();
   const canSave = nextNote.length <= 280 && nextNote !== currentNote;
 
-  return (
-    <form action={noteAction} className="grid gap-3 rounded-[10px] border border-line bg-canvas px-3 py-2">
-      <input type="hidden" name="orderId" value={order.id} />
-      <InternalNoteFormBody orderId={order.id} value={value} setValue={setValue} canSave={canSave} nextNote={nextNote} error={noteState.orderId === order.id ? noteState.error : null} notePending={notePending} />
-    </form>
-  );
+  return <form action={noteAction} className="grid gap-3 rounded-[10px] border border-line bg-canvas px-3 py-2"><input type="hidden" name="orderId" value={order.id} /><InternalNoteFormBody orderId={order.id} value={value} setValue={setValue} canSave={canSave} nextNote={nextNote} error={noteState.orderId === order.id ? noteState.error : null} notePending={notePending} /></form>;
 }

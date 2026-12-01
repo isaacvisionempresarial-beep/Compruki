@@ -12,12 +12,7 @@ export function InboxScreenNoticesFeedback({ feedbackError, feedbackOk, feedback
       {feedbackError && !sendHasError ? <p className="text-xs text-danger">{feedbackError}</p> : null}
       {feedbackOk && !sendHasOk ? <p className={cx("text-xs", feedbackOkIsWarn ? "text-warning" : "text-success")}>{feedbackOk}</p> : null}
       {queueNotice ? (
-        <p role="status" className="text-xs font-medium text-muted">
-          {queueNotice}
-          <button type="button" className="ml-2 font-semibold text-ink underline-offset-2 hover:underline" onClick={() => setQueueNotice(null)}>
-            Cerrar
-          </button>
-        </p>
+        <p role="status" className="text-xs font-medium text-muted">{queueNotice}<button type="button" className="ml-2 font-semibold text-ink underline-offset-2 hover:underline" onClick={() => setQueueNotice(null)}>Cerrar</button></p>
       ) : null}
     </>
   );

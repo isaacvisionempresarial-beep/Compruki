@@ -2,11 +2,8 @@ import { orderDetailSectionHref, type StoreOrder } from "@/lib/store-order";
 import type { PendingApproval } from "@/server/agent-central-types";
 
 export function mapPendingOrderApprovals(
-  orders: StoreOrder[],
-  filter: (order: StoreOrder) => boolean,
-  idPrefix: string,
-  detail: (order: StoreOrder) => string,
-  section: Parameters<typeof orderDetailSectionHref>[1],
+  orders: StoreOrder[], filter: (order: StoreOrder) => boolean, idPrefix: string,
+  detail: (order: StoreOrder) => string, section: Parameters<typeof orderDetailSectionHref>[1],
 ): PendingApproval[] {
   return orders
     .filter(filter)

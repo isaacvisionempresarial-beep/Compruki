@@ -5,6 +5,8 @@ import { listOrders } from "@/server/order-store";
 import { openAIKeyConfigured } from "@/server/openai-client";
 import type { OnboardingProgress } from "@/server/agent-saas-guide-types";
 
+export { scoreLabel } from "@/server/agent-saas-guide-score";
+
 /** AG-10 · get_onboarding_progress + get_plan_limits (piloto). */
 export async function getOnboardingProgress(tenantLabel = "Tienda piloto"): Promise<OnboardingProgress> {
   const [products, orders, status, pending] = await Promise.all([listProducts(), listOrders(), getAgentGatewayStatus(), listPendingApprovals()]);
@@ -17,10 +19,4 @@ export async function getOnboardingProgress(tenantLabel = "Tienda piloto"): Prom
     planLimits: ["Una tienda activa por sesión.", "Checkout y pedidos no dependen de agentes ni de sincronización externa.",
       "Los agentes proponen borradores; un humano aprueba o envía.", "No hay compra automática de anuncios ni tickets reales todavía."],
   };
-}
-
-export function scoreLabel(progress: OnboardingProgress) {
-  // openOrders >= 0 siempre cuenta: flujo de pedidos listo
-  const signals = [progress.publishedProducts > 0, progress.availableProducts > 0, progress.openOrders >= 0, progress.pendingApprovals === 0, progress.openaiKeyPresent];
-  return `${signals.filter(Boolean).length} de 5 señales listas`;
 }

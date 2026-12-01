@@ -5,18 +5,12 @@ import { InboxScreenToolbarTitle } from "@/components/panel/inbox-screen-toolbar
 import { InboxScreenToolbarUtilities } from "@/components/panel/inbox-screen-toolbar-utilities";
 import type { InboxScreenToolbarProps } from "@/components/panel/inbox-screen-toolbar-props";
 
-export function InboxScreenToolbar({
-  roleLabel, navIsCrm, crmQueue, replyQueueForUi, filter, replyFilter, prevReply,
-  openPrevReply, openNextReply, openNextCrm, chimeMuted, setChimeMuted, notifyOffer, setNotifyOffer,
-}: InboxScreenToolbarProps) {
+export function InboxScreenToolbar({ roleLabel, navIsCrm, crmQueue, replyQueueForUi, filter, replyFilter, prevReply, openPrevReply, openNextReply, openNextCrm, chimeMuted, setChimeMuted, notifyOffer, setNotifyOffer }: InboxScreenToolbarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <InboxScreenToolbarTitle roleLabel={roleLabel} />
       <div className="flex flex-wrap items-center justify-end gap-1.5">
-        <InboxScreenToolbarQueue
-          navIsCrm={navIsCrm} crmQueue={crmQueue} replyQueueForUi={replyQueueForUi} filter={filter} replyFilter={replyFilter}
-          prevReply={prevReply} openPrevReply={openPrevReply} openNextReply={openNextReply} openNextCrm={openNextCrm}
-        />
+        <InboxScreenToolbarQueue navIsCrm={navIsCrm} crmQueue={crmQueue} replyQueueForUi={replyQueueForUi} filter={filter} replyFilter={replyFilter} prevReply={prevReply} openPrevReply={openPrevReply} openNextReply={openNextReply} openNextCrm={openNextCrm} />
         <InboxScreenToolbarUtilities chimeMuted={chimeMuted} setChimeMuted={setChimeMuted} notifyOffer={notifyOffer} setNotifyOffer={setNotifyOffer} />
       </div>
     </div>

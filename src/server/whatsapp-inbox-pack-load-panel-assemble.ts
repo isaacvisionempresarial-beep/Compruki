@@ -7,16 +7,11 @@ export async function assembleInboxPanelData(input: {
   tenantId: string; actorUserId: string; roleLabel: string; preferredId: string | null;
   pressureFilter: InboxPressureFilter | null; bootError: string | null;
 }) {
-  const [data, members, templates, businessPhoneLabel, waPressure, unreadChats, crmOps, quickReplies] =
-    await fetchInboxPanelBundle(input);
+  const [data, members, templates, businessPhoneLabel, waPressure, unreadChats, crmOps, quickReplies] = await fetchInboxPanelBundle(input);
   const assignees: InboxAssignee[] = members.map(({ userId, name, email }) => ({ userId, name, email }));
   const filterBadges = inboxPanelFilterBadges({ waPressure, unreadChats, crmOps });
   return {
-    canManage: true, tableReady: true,
-    roleLabel: input.roleLabel, actorUserId: input.actorUserId,
-    assignees, templates, businessPhoneLabel,
-    bootError: input.bootError,
-    filterBadges, quickReplies,
-    ...data,
+    canManage: true, tableReady: true, roleLabel: input.roleLabel, actorUserId: input.actorUserId, assignees, templates, businessPhoneLabel,
+    bootError: input.bootError, filterBadges, quickReplies, ...data,
   };
 }

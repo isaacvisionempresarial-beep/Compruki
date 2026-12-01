@@ -1,17 +1,11 @@
 import { useMemo } from "react";
-import {
-  closeSheetText, costDrift, periodCostShiftNote, priceDrift, resultsByProduct, summarizeStoreOrders,
-  type CloseBasis, type CostGuide, type OrderSpan, type PriceGuide, type SizeGuide, type StoreOrder,
-} from "@/lib/store-order";
+import { closeSheetText, costDrift, periodCostShiftNote, priceDrift, resultsByProduct, summarizeStoreOrders, type CloseBasis, type CostGuide, type OrderSpan, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export function useCloseSheetDerived({ orders, rest, period, basis, guides, priceGuides, costGuides }: {
   orders: StoreOrder[]; rest: StoreOrder[]; period: OrderSpan; basis: CloseBasis;
   guides: SizeGuide[]; priceGuides: PriceGuide[]; costGuides: CostGuide[];
 }) {
-  const text = useMemo(
-    () => closeSheetText(orders, period, basis, guides, priceGuides, costGuides, rest),
-    [orders, period, basis, guides, priceGuides, costGuides, rest],
-  );
+  const text = useMemo(() => closeSheetText(orders, period, basis, guides, priceGuides, costGuides, rest), [orders, period, basis, guides, priceGuides, costGuides, rest]);
   const summary = useMemo(() => summarizeStoreOrders(orders), [orders]);
   const products = useMemo(() => resultsByProduct(orders, guides), [orders, guides]);
   const periodShift = useMemo(

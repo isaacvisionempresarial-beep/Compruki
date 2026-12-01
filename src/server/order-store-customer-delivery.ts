@@ -4,8 +4,7 @@ import { keptTotalNote, newHistoryEventId, readOrders, writeOrders } from "@/ser
 import { sameDelivery } from "@/server/order-store-customer-delivery-same";
 
 export async function correctDeliveryByCustomer(id: string, token: string, input: DeliveryDraft) {
-  const orders = await readOrders();
-  const current = orders.find((order) => order.id === id);
+  const orders = await readOrders(), current = orders.find((order) => order.id === id);
   if (!current || !token || current.viewToken !== token) return { error: "No encontré ese pedido.", order: null };
   if (current.status !== "pendiente_confirmacion") return { error: "La tienda ya está atendiendo este pedido. Para cambiar la entrega, escríbele.", order: null };
   const checked = validateDelivery(input);
@@ -13,9 +12,7 @@ export async function correctDeliveryByCustomer(id: string, token: string, input
   const next = checked.value;
   if (sameDelivery(current, next)) return { error: null, order: current };
   const order: StoreOrder = {
-    ...current,
-    ...next,
-    department: next.department || undefined, document: next.document || undefined,
+    ...current, ...next, department: next.department || undefined, document: next.document || undefined,
     history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName, summary: keptTotalNote("Corrigió sus datos de entrega.") }, ...current.history],
   };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));

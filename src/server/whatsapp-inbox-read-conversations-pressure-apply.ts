@@ -1,12 +1,8 @@
 import type { InboxPressureFilter } from "@/server/whatsapp-inbox-read-counts";
 import type { PressureQuery } from "@/server/whatsapp-inbox-read-conversations-pressure-apply-types";
-
 /** Aplica predicados de presión. Devuelve `null` si el filtro no aplica (p. ej. mine sin actor). */
 export function applyPressurePredicates<T extends PressureQuery<T>>(
-  query: T,
-  filter: InboxPressureFilter,
-  actorUserId: string, windowClosedAt: string, urgentBefore: string,
-  opts?: { includeBotCols?: boolean },
+  query: T, filter: InboxPressureFilter, actorUserId: string, windowClosedAt: string, urgentBefore: string, opts?: { includeBotCols?: boolean },
 ): T | null {
   const includeBotCols = opts?.includeBotCols !== false;
   if (filter === "mine") return actorUserId ? query.eq("assigned_to", actorUserId).neq("status", "closed") : null;

@@ -7,20 +7,16 @@ export type { CatalogSizeHolds, CatalogProductMatchesQueryArgs } from "@/compone
 export function catalogProductMatchesQuery({ product, query, holds, rowDrift, openQuestionCounts }: CatalogProductMatchesQueryArgs) {
   if (!query) return true;
   const has = (value: string) => value.toLocaleLowerCase("es").includes(query);
-  const hold = holds.get(product.sku);
-  const drift = rowDrift.get(product.sku);
+  const hold = holds.get(product.sku); const drift = rowDrift.get(product.sku);
   const openPhrase = catalogOpenQuestionSearchPhrase(openQuestionCounts[product.sku] ?? 0);
   return (
     has(product.title) || has(product.sku) || has(product.category) || has(product.highlights) || has(product.answers) ||
-    product.variants.some((name) => has(name)) ||
-    has(hold ? pendingSizeHoldPhrase(hold.orders, hold.kind, "ficha") : "") || has(openPhrase) ||
+    product.variants.some((name) => has(name)) || has(hold ? pendingSizeHoldPhrase(hold.orders, hold.kind, "ficha") : "") || has(openPhrase) ||
     has(drift?.note ?? "") || has(drift?.plan ?? "") || has(drift?.preview ?? "") || has(drift?.outside ?? "") ||
     (drift?.numbers ?? []).some((number) => has(number))
   );
 }
 
 export function skusFromOrders(orders: StoreOrder[]) {
-  const skus = new Set<string>();
-  for (const order of orders) for (const line of order.lines) skus.add(line.sku);
-  return skus;
+  return new Set(orders.flatMap((order) => order.lines.map((line) => line.sku)));
 }

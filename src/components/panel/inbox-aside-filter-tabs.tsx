@@ -4,14 +4,8 @@ import { InboxAsideFilterTabsGroup } from "@/components/panel/inbox-aside-filter
 import { INBOX_ASIDE_FILTER_GROUPS } from "@/components/panel/inbox-aside-filter-tabs-groups";
 import type { InboxFilterId } from "@/lib/inbox-shared";
 
-export function InboxAsideFilterTabs({
-  filter,
-  navigateInboxFilter,
-  filterCounts,
-}: {
-  filter: InboxFilterId;
-  navigateInboxFilter: (next: InboxFilterId) => void;
-  filterCounts: Record<InboxFilterId, number>;
+export function InboxAsideFilterTabs({ filter, navigateInboxFilter, filterCounts }: {
+  filter: InboxFilterId; navigateInboxFilter: (next: InboxFilterId) => void; filterCounts: Record<InboxFilterId, number>;
 }) {
   return (
     <>

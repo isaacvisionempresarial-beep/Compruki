@@ -8,13 +8,7 @@ export const AGENT_ROLES_P2: AgentRoleDefinition[] = [
     tools: ["get_product_facts", "draft_campaign", "estimate_budget_note"],
     priority: "P2",
   },
-  {
-    id: "AG-09",
-    name: "Agente de Posventa",
-    job: "Borradores de resolución y aviso al cliente en incidencias; un humano decide y envía.",
-    tools: ["get_order_history", "draft_resolution", "draft_customer_note"],
-    priority: "P2",
-  },
+  { id: "AG-09", name: "Agente de Posventa", job: "Borradores de resolución y aviso al cliente en incidencias; un humano decide y envía.", tools: ["get_order_history", "draft_resolution", "draft_customer_note"], priority: "P2" },
   {
     id: "AG-10",
     name: "Asistente SaaS",

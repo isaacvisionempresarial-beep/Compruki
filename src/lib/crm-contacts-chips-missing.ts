@@ -8,10 +8,7 @@ import { compareMissingChips } from "@/lib/crm-contacts-chips-missing-sort";
  */
 export function missingCrmPhonesNotInList(chipsByPhone: Record<string, PhoneFollowupChip>, presentPhones: Iterable<string>, limit = 40): string[] {
   const present = new Set<string>();
-  for (const raw of presentPhones) {
-    const key = normalizeCrmPhone(raw);
-    if (key.length === 10) present.add(key);
-  }
+  for (const raw of presentPhones) { const key = normalizeCrmPhone(raw); if (key.length === 10) present.add(key); }
   const max = Math.max(0, limit);
   return Object.entries(chipsByPhone)
     .filter(([phone]) => phone.length === 10 && !present.has(phone))

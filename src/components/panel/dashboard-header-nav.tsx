@@ -5,14 +5,7 @@ import { DashboardHeaderNavLinks } from "@/components/panel/dashboard-header-nav
 import type { AgentPendingSummary } from "@/components/panel/dashboard-shared";
 import type { OpsSnapshot } from "@/server/ops-snapshot";
 
-export function DashboardHeaderNav({ orderWorkYours, canOpenInbox, ops, agentPendingSummary, agentPendingCount, syncWorkCount }: {
-  orderWorkYours: number;
-  canOpenInbox: boolean;
-  ops: OpsSnapshot | null;
-  agentPendingSummary: AgentPendingSummary | null;
-  agentPendingCount: number;
-  syncWorkCount: number;
-}) {
+export function DashboardHeaderNav({ orderWorkYours, canOpenInbox, ops, agentPendingSummary, agentPendingCount, syncWorkCount }: { orderWorkYours: number; canOpenInbox: boolean; ops: OpsSnapshot | null; agentPendingSummary: AgentPendingSummary | null; agentPendingCount: number; syncWorkCount: number }) {
   return (
     <nav aria-label="Accesos" className="flex shrink-0 items-center gap-2">
       <Link href="/panel/pedidos#por-atender" className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3.5 text-sm font-semibold whitespace-nowrap text-on-dark hover:bg-primary-soft">

@@ -13,10 +13,7 @@ export function CampaignDraftPanel({
   return (
     <section className="mt-6" aria-labelledby="publicidad">
       <CampaignDraftPanelIntro enabled={enabled} canTurnOn={canTurnOn} />
-      <CampaignDraftPanelForm
-        products={products} selectedSku={selectedSku} preserveQuery={preserveQuery}
-        preserveCategory={preserveCategory} preserveContentSku={preserveContentSku} enabled={enabled}
-      />
+      <CampaignDraftPanelForm products={products} selectedSku={selectedSku} preserveQuery={preserveQuery} preserveCategory={preserveCategory} preserveContentSku={preserveContentSku} enabled={enabled} />
       {draft ? <CampaignDraftPanelResult draft={draft} /> : <CampaignDraftPanelEmpty selectedSku={selectedSku} />}
     </section>
   );

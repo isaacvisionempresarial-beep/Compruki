@@ -1,11 +1,6 @@
 import { formatCop } from "@/lib/format";
 import { fichaDriftHoldParts } from "@/lib/order-drift-ficha-note-holds";
-
-type FichaDrift = {
-  priceNumbers: string[]; storedPrices: number[]; costNumbers: string[]; pendingNumbers: string[];
-  cancelNumbers: string[]; incidenceNumbers: string[]; returnedNumbers: string[];
-  costFields: Array<{ label: string; current: number; stored: number[] }>;
-};
+import type { FichaDrift } from "@/lib/order-drift-ficha-note-types";
 
 export function fichaDriftNote(drift: FichaDrift, price: number | null) {
   const parts: string[] = [];

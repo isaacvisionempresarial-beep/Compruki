@@ -5,14 +5,8 @@ import { cx } from "@/lib/cx";
 export function CustomersScreenHeaderStatus({ tableReady, pipelineReady, crmProReady, flash, error, policyError }: { tableReady: boolean; pipelineReady: boolean; crmProReady: boolean; flash: string | null; error: string | null; policyError: string | null; }) {
   return (
     <>
-      {!tableReady ? (
-        <p role="status" className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] text-warning">Falta followup_tasks (013).</p>
-      ) : null}
-      {tableReady && !pipelineReady ? (
-        <p role="status" className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] text-warning">
-          Falta stage (014 / 021).
-        </p>
-      ) : null}
+      {!tableReady ? <p role="status" className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] text-warning">Falta followup_tasks (013).</p> : null}
+      {tableReady && !pipelineReady ? <p role="status" className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] text-warning">Falta stage (014 / 021).</p> : null}
       {tableReady && pipelineReady && !crmProReady ? (
         <p role="status" className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] text-warning">
           Para responsable/vencimiento: <code className="text-ink">022_crm_pipeline_pro.sql</code>.

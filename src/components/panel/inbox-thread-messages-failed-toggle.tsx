@@ -2,15 +2,8 @@
 
 import type { Dispatch, SetStateAction } from "react";
 
-export function InboxThreadMessagesFailedToggle({
-  failedCount,
-  showFailed,
-  setShowFailed,
-}: {
-  failedCount: number;
-  showFailed: boolean;
-  setShowFailed: Dispatch<SetStateAction<boolean>>;
-}) {
+export function InboxThreadMessagesFailedToggle({ failedCount, showFailed, setShowFailed }: {
+  failedCount: number; showFailed: boolean; setShowFailed: Dispatch<SetStateAction<boolean>>; }) {
   if (failedCount <= 0) return null;
   return (
     <button

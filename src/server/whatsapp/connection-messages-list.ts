@@ -15,7 +15,5 @@ export async function listRecentWhatsAppMessages(tenantId: string, limit = 20): 
       body: String(row.body ?? ""), messageType: String(row.message_type ?? "text"),
       deliveryStatus: String(row.delivery_status ?? ""), createdBy: String(row.created_by ?? ""), createdAt: String(row.created_at),
     }));
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }

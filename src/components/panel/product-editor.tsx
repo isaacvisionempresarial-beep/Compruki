@@ -9,16 +9,11 @@ import { useProductEditorMedia } from "@/components/panel/use-product-editor-med
 
 export { ProductDangerZone } from "@/components/panel/product-danger-zone";
 
-export function ProductEditor({
-  product, formAction, pending, error, storedLines = [], costPreview = "", canManageCommerce = false,
-}: ProductEditorProps) {
+export function ProductEditor({ product, formAction, pending, error, storedLines = [], costPreview = "", canManageCommerce = false }: ProductEditorProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    panelRef.current?.scrollIntoView({ block: "start" });
-  }, []);
+  useEffect(() => { panelRef.current?.scrollIntoView({ block: "start" }) }, []);
 
-  const media = useProductEditorMedia(product);
-  const form = useProductEditorForm(product, media);
+  const media = useProductEditorMedia(product); const form = useProductEditorForm(product, media);
 
   return (
     <div ref={panelRef} className="scroll-mt-16">

@@ -4,12 +4,7 @@ import { WhatsAppBotPanelChromeHeader } from "@/components/panel/whatsapp-bot-pa
 import type { WhatsAppBotPanelChromeProps } from "@/components/panel/whatsapp-bot-panel-chrome-props";
 import { botPanelCard } from "@/components/panel/whatsapp-bot-panel-styles";
 
-export function WhatsAppBotPanelChrome({
-  settings,
-  faqReady,
-  error,
-  flash,
-}: WhatsAppBotPanelChromeProps) {
+export function WhatsAppBotPanelChrome({ settings, faqReady, error, flash }: WhatsAppBotPanelChromeProps) {
   return (
     <>
       <WhatsAppBotPanelChromeHeader settings={settings} faqReady={faqReady} />

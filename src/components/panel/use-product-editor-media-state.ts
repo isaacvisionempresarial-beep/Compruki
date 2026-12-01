@@ -8,8 +8,7 @@ import { productEditorMediaStateReturn } from "@/components/panel/use-product-ed
 import { useProductEditorMediaStateRefs } from "@/components/panel/use-product-editor-media-state-refs";
 
 export function useProductEditorMediaState(product: CatalogProduct | null) {
-  const refs = useProductEditorMediaStateRefs();
-  const derived = productEditorMediaDerived(product, refs.removed, refs.pendingPreviews, refs.photoIndex);
+  const refs = useProductEditorMediaStateRefs(); const derived = productEditorMediaDerived(product, refs.removed, refs.pendingPreviews, refs.photoIndex);
 
   async function onPickImages(event: ChangeEvent<HTMLInputElement>) {
     await pickProductImages(event, { imagesRef: refs.imagesRef, previewsRef: refs.previewsRef, savedImageCount: derived.keptSavedCount, pendingCount: refs.pendingPreviews.length,

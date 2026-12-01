@@ -6,9 +6,7 @@ import { ContentCreatorPanelHeader } from "@/components/panel/content-creator-pa
 import { ContentCreatorSavedList } from "@/components/panel/content-creator-saved-list";
 import type { ContentCreatorPanelProps } from "@/components/panel/content-creator-panel-props";
 
-export function ContentCreatorPanel({
-  products, selectedSku, facts, drafts, saved, preserveQuery = "", preserveCategory = "", enabled = true, canTurnOn = false,
-}: ContentCreatorPanelProps) {
+export function ContentCreatorPanel({ products, selectedSku, facts, drafts, saved, preserveQuery = "", preserveCategory = "", enabled = true, canTurnOn = false }: ContentCreatorPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="creador">
       <ContentCreatorPanelHeader canTurnOn={canTurnOn} enabled={enabled} />

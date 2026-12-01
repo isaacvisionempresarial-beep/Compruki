@@ -1,8 +1,7 @@
-import { bogotaNow } from "@/lib/catalog";
-import { adoptSkuCosts, skuCostScope, type StoreOrder } from "@/lib/store-order";
+import { adoptSkuCosts } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
-import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
-import { skuCostReplaceNote } from "@/server/order-store-panel-costs-catalog-sku-note";
+import { readOrders, writeOrders } from "@/server/order-store-io";
+import { replaceSkuCostLines } from "@/server/order-store-panel-costs-catalog-sku-replace";
 
 export async function applySkuCatalogCosts(sku: string, actorName: string, scope: "cuentan" | "fuera") {
   const needle = sku.trim().toUpperCase();
@@ -14,13 +13,7 @@ export async function applySkuCatalogCosts(sku: string, actorName: string, scope
   const guide = { sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions };
   const plans = (await readOrders()).map((current) => ({ current, adopted: adoptSkuCosts(current, needle, guide) }));
   const blocked = plans.find((plan) => plan.adopted.error)?.adopted.error; if (blocked) return { error: blocked, saved: 0 };
-  let saved = 0;
-  const next = plans.map(({ current, adopted }) => {
-    if (adopted.mode !== "reemplazar" || skuCostScope(current.status) !== scope) return current;
-    saved += 1;
-    const entry = { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: skuCostReplaceNote(scope) };
-    return { ...current, lines: adopted.lines, total: current.total, history: [entry, ...current.history] } satisfies StoreOrder;
-  });
+  const { next, saved } = replaceSkuCostLines(plans, actorName, scope);
   if (saved > 0) await writeOrders(next);
   return { error: null, saved };
 }

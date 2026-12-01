@@ -8,19 +8,12 @@ export async function resolveDraftCore(id: string, decision: "approve" | "reject
   const tenantId = await getPilotTenantId();
   const loaded = await loadPendingContentDraft(tenantId, id);
   if (loaded.error || !loaded.draft) return { error: loaded.error ?? "Ese borrador ya no está pendiente.", message: null };
-  const current = loaded.draft;
-  const { title, body, cta, edited } = readResolvedDraftFields(formData, current);
-
+  const { title, body, cta, edited } = readResolvedDraftFields(formData, loaded.draft);
   if (decision === "approve" && !title.trim() && !body.trim()) return { error: "El borrador necesita título o cuerpo para escribirse en el catálogo.", message: null };
-
-
   const finalized = await finalizeContentDraftReview({
     tenantId, id, reviewStatus: decision === "approve" ? "approved" : "rejected", title, body, cta,
     reviewedBy: actorName.slice(0, 120), reviewedAt: new Date().toISOString(),
   });
   if (finalized.error || !finalized.draft) return { error: finalized.error ?? "Ese borrador ya no está pendiente.", message: null };
-
-  return finishResolvedDraft({
-    decision, userId, actorName, data: finalized.draft, title, body, cta, edited, tenantId, id,
-  });
+  return finishResolvedDraft({ decision, userId, actorName, data: finalized.draft, title, body, cta, edited, tenantId, id });
 }

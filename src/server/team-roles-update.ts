@@ -3,11 +3,7 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { mapRole, type RoleRow } from "@/server/team-types";
 import { buildTeamRolePatch } from "@/server/team-roles-update-patch";
 
-export async function updateTeamRole(
-  tenantId: string,
-  roleId: string,
-  input: { label?: string; description?: string; permissions?: Partial<PanelPermissions>; active?: boolean },
-) {
+export async function updateTeamRole(tenantId: string, roleId: string, input: { label?: string; description?: string; permissions?: Partial<PanelPermissions>; active?: boolean }) {
   const admin = createAdminSupabase();
   const { data: current, error: readError } = await admin
     .from("panel_roles").select("id, key, label, description, permissions, is_system, active")

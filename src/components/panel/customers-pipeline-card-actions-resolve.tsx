@@ -6,15 +6,11 @@ export function PipelineCardResolveForms({ id, boardFilterField }: { id: string;
   return (
     <>
       <form action={resolveFollowupAction}>
-        {boardFilterField}
-        <input type="hidden" name="id" value={id} />
-        <input type="hidden" name="status" value="done" />
+        {boardFilterField}<input type="hidden" name="id" value={id} /><input type="hidden" name="status" value="done" />
         <button type="submit" className={btnPrimary}>Hecho</button>
       </form>
       <form action={resolveFollowupAction}>
-        {boardFilterField}
-        <input type="hidden" name="id" value={id} />
-        <input type="hidden" name="status" value="dismissed" />
+        {boardFilterField}<input type="hidden" name="id" value={id} /><input type="hidden" name="status" value="dismissed" />
         <button type="submit" className={btn} aria-label="Descartar">×</button>
       </form>
     </>

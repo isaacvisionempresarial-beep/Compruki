@@ -1,11 +1,6 @@
 import type { FollowupTask } from "@/server/followups";
 
-export function computeCrmBoardCounts(
-  openTasks: FollowupTask[],
-  actorUserId: string,
-  today: string,
-  boardBadges: { all: number; mine: number; overdue: number; today: number; high: number; } | null,
-) {
+export function computeCrmBoardCounts( openTasks: FollowupTask[], actorUserId: string, today: string, boardBadges: { all: number; mine: number; overdue: number; today: number; high: number } | null ) {
   const local = {
     all: openTasks.length,
     mine: openTasks.filter((task) => task.assignedTo && task.assignedTo === actorUserId).length,

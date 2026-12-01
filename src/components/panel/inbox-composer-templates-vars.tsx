@@ -12,13 +12,8 @@ export function InboxComposerTemplatesVars({ templatePositions, templateVarValue
       {templatePositions.map((position) => (
         <label key={position} className="grid gap-0.5">
           <span className="text-[10px] font-bold tracking-wide text-muted uppercase">{`{{${position}}}`}</span>
-          <input
-            value={templateVarValues[String(position)] || ""}
-            onChange={(event) => setTemplateVarValues((prev) => ({ ...prev, [String(position)]: event.target.value }))}
-            placeholder={position === 1 ? "Nombre" : `Valor ${position}`}
-            className={cx(ctrl, "w-[8.5rem]")}
-            required
-          />
+          <input value={templateVarValues[String(position)] || ""} onChange={(event) => setTemplateVarValues((prev) => ({ ...prev, [String(position)]: event.target.value }))}
+            placeholder={position === 1 ? "Nombre" : `Valor ${position}`} className={cx(ctrl, "w-[8.5rem]")} required />
         </label>
       ))}
     </div>

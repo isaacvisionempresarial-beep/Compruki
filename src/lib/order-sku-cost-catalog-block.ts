@@ -15,11 +15,8 @@ export function catalogDriftBlock(product: Product, orders: Order[]) {
   const outsideCopy = outsideCostCopyNote(storedSkuLines(orders, product.sku), figures);
 
   return [
-    product.title + " (" + product.sku + ")",
-    note,
-    ...(plan ? [plan] : []),
-    ...(preview ? [preview] : []),
-    ...(outsideCopy ? [outsideCopy] : []),
+    product.title + " (" + product.sku + ")", note,
+    ...(plan ? [plan] : []), ...(preview ? [preview] : []), ...(outsideCopy ? [outsideCopy] : []),
     numbers.length > 0 ? "Pedidos: " + numbers.join(", ") + "." : "",
   ];
 }

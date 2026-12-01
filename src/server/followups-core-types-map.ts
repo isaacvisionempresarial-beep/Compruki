@@ -3,15 +3,13 @@ import type { FollowupPriority, FollowupStatus, FollowupTask } from "@/server/fo
 
 export function normalizePriority(value: string | null | undefined): FollowupPriority {
   const raw = (value ?? "").trim().toLowerCase();
-  if (raw === "low" || raw === "high") return raw;
-  return "normal";
+  return raw === "low" || raw === "high" ? raw : "normal";
 }
 
 const text = (value: unknown) => (typeof value === "string" ? value : "");
 
 export function mapRow(row: Record<string, unknown>): FollowupTask {
-  const statusRaw = String(row.status ?? "open");
-  const status: FollowupStatus = statusRaw === "done" || statusRaw === "dismissed" ? statusRaw : "open";
+  const statusRaw = String(row.status ?? ""), status: FollowupStatus = statusRaw === "done" || statusRaw === "dismissed" ? statusRaw : "open";
   return {
     id: String(row.id), phone: String(row.phone ?? ""),
     customerName: text(row.customer_name), orderNumber: text(row.order_number), note: text(row.note),

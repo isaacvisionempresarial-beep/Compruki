@@ -13,10 +13,7 @@ export function CustomersScreenBoard({ openTasks, filteredTasks, byStage, pipeli
       ) : filteredTasks.length === 0 ? (
         <div className="elevate-1 rounded-[10px] border border-line bg-card px-3 py-2"><p className="text-[11px] text-muted">Nada en este filtro.</p></div>
       ) : (
-        <CustomersScreenBoardColumns
-          byStage={byStage} pipelineReady={pipelineReady} crmProReady={crmProReady} assignees={assignees}
-          assigneeLabel={assigneeLabel} canOpenInbox={canOpenInbox} boardFilter={boardFilter}
-        />
+        <CustomersScreenBoardColumns byStage={byStage} pipelineReady={pipelineReady} crmProReady={crmProReady} assignees={assignees} assigneeLabel={assigneeLabel} canOpenInbox={canOpenInbox} boardFilter={boardFilter} />
       )}
     </section>
   );

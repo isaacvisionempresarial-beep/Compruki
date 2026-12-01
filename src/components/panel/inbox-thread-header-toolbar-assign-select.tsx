@@ -9,14 +9,8 @@ export function InboxThreadHeaderToolbarAssignSelect({
 }: InboxThreadHeaderToolbarAssignSelectProps) {
   return (
     <>
-      <InboxThreadHeaderToolbarAssignSelectForm
-        active={active} assignAction={assignAction} assigning={assigning} assigneeName={assigneeName}
-        activeFollowup={activeFollowup} assignees={assignees} actorUserId={actorUserId}
-      />
-      <InboxThreadHeaderToolbarAssignTake
-        active={active} assignAction={assignAction} assigning={assigning}
-        assigneeName={assigneeName} activeFollowup={activeFollowup} actorUserId={actorUserId}
-      />
+      <InboxThreadHeaderToolbarAssignSelectForm active={active} assignAction={assignAction} assigning={assigning} assigneeName={assigneeName} activeFollowup={activeFollowup} assignees={assignees} actorUserId={actorUserId} />
+      <InboxThreadHeaderToolbarAssignTake active={active} assignAction={assignAction} assigning={assigning} assigneeName={assigneeName} activeFollowup={activeFollowup} actorUserId={actorUserId} />
     </>
   );
 }

@@ -10,15 +10,5 @@ export function closeProductRowBlock<T extends CloseOrder>(row: ProductResult, o
   const drift = resultDriftNote(orders, row.sku, priceGuides, costGuides);
   const guide = costGuides.find((item) => item.sku === row.sku);
   const preview = guide ? skuCostPreviewNote(orders, row.sku, guide, span === "todo" ? "" : "este período", span === "todo" ? [] : rest) : "";
-  return [
-    `${row.title} (${row.sku})`,
-    summary.sources,
-    summary.estimated,
-    summary.realized,
-    summary.returned,
-    ...(drift ? [drift] : []),
-    ...(preview ? [preview] : []),
-    ...(guide ? [outsideCostCopyNote(storedSkuLines([...orders, ...rest], row.sku), guide)].filter(Boolean) : []),
-    "",
-  ];
+  return [`${row.title} (${row.sku})`, summary.sources, summary.estimated, summary.realized, summary.returned, ...(drift ? [drift] : []), ...(preview ? [preview] : []), ...(guide ? [outsideCostCopyNote(storedSkuLines([...orders, ...rest], row.sku), guide)].filter(Boolean) : []), ""];
 }

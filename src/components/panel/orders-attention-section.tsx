@@ -12,15 +12,10 @@ export function OrdersAttentionSection({
   return (
     <section className="mt-5" aria-labelledby="por-atender">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cola</p>
-      <h2 id="por-atender" className="mt-0.5 scroll-mt-24 text-base font-bold">
-        Por atender
-      </h2>
+      <h2 id="por-atender" className="mt-0.5 scroll-mt-24 text-base font-bold">Por atender</h2>
       <OrdersAttentionSectionIntro canManageOrderMoney={canManageOrderMoney} />
       <OrdersAttentionSectionQueues work={work} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
-      <AttentionSheet
-        orders={orders} guides={sizeGuides} priceGuides={priceGuides}
-        costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
-      />
+      <AttentionSheet orders={orders} guides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
     </section>
   );
 }

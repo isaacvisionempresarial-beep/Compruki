@@ -7,20 +7,7 @@ import { probeOpenAIAction } from "@/server/openai-actions";
 
 export function useConnectionsScreenActions() {
   const [probe, action, pending] = useActionState(probeOfficialDropi, probeInitial);
-  const [advertisement, inspect, inspecting] = useActionState(
-    inspectDropiAuthorization,
-    advertisementInitial,
-  );
+  const [advertisement, inspect, inspecting] = useActionState(inspectDropiAuthorization, advertisementInitial);
   const [openaiProbe, openaiAction, openaiPending] = useActionState(probeOpenAIAction, openaiInitial);
-  return {
-    probe,
-    action,
-    pending,
-    advertisement,
-    inspect,
-    inspecting,
-    openaiProbe,
-    openaiAction,
-    openaiPending,
-  };
+  return { probe, action, pending, advertisement, inspect, inspecting, openaiProbe, openaiAction, openaiPending };
 }

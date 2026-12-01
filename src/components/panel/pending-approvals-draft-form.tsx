@@ -1,19 +1,13 @@
 "use client";
 
-import { useActionState, useState } from "react";
 import type { PendingApproval } from "@/server/agent-central";
-import { resolvePendingApprovalAction, type ResolveApprovalState } from "@/server/approval-actions";
 import { PendingApprovalsDraftFormActions } from "@/components/panel/pending-approvals-draft-form-actions";
 import { PendingApprovalsDraftComparison } from "@/components/panel/pending-approvals-draft-form-comparison";
 import { PendingApprovalsDraftFormFields } from "@/components/panel/pending-approvals-draft-form-fields";
-import { liveDiffs } from "@/components/panel/pending-approvals-draft-form-helpers";
-
-const initial: ResolveApprovalState = { error: null, message: null };
+import { usePendingApprovalsDraftFormState } from "@/components/panel/use-pending-approvals-draft-form-state";
 
 export function PendingApprovalsDraftForm({ id, preview, approveDisabled, canApproveCatalog }: { id: string; preview: NonNullable<PendingApproval["preview"]>; approveDisabled: boolean; canApproveCatalog: boolean; }) {
-  const [state, action, pending] = useActionState(resolvePendingApprovalAction, initial);
-  const [title, setTitle] = useState(preview.title === "(sin título)" ? "" : preview.title); const [body, setBody] = useState(preview.body === "(sin cuerpo)" ? "" : preview.body);
-  const [cta, setCta] = useState(preview.cta); const diffs = liveDiffs(preview, title, body, cta);
+  const { state, action, pending, title, setTitle, body, setBody, cta, setCta, diffs } = usePendingApprovalsDraftFormState(preview);
 
   return (
     <form action={action} className="mt-2 grid gap-2">

@@ -10,10 +10,7 @@ export { pendingSizeHoldPhrase, pendingSizeHolds } from "@/lib/order-size-queue-
 type SizeLine = { sku: string; title: string; variant?: string; sizeKind?: SizeKind; unitCost?: number; unitShipping?: number; unitCommissions?: number };
 type SizeOrder = { status: OrderStatus; lines: SizeLine[]; department?: string };
 
-export function lineName(line: { title: string; variant?: string; sizeKind?: SizeKind }) {
-  const choice = sizeChoiceLabel(line.sizeKind, line.variant ?? "");
-  return choice ? `${line.title} · ${choice}` : line.title;
-}
+export function lineName(line: { title: string; variant?: string; sizeKind?: SizeKind }) { const choice = sizeChoiceLabel(line.sizeKind, line.variant ?? ""); return choice ? `${line.title} · ${choice}` : line.title; }
 
 export function confirmQueueNote(order: SizeOrder, guides: SizeGuide[]) {
   if (!readyToConfirm(order, guides)) return "";

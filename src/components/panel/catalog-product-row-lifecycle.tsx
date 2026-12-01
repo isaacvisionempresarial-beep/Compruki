@@ -14,16 +14,12 @@ export function CatalogRowLifecycle({ product, hasOrders, canManageCommerce }: C
 
   if (!canManageCommerce) {
     if (!product.available) return <CatalogRowLifecycleInactive message={deactivateState.message} />;
-    return (
-      <CatalogRowLifecycleDeactivate product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction} deactivatePending={deactivatePending} />
-    );
+    return (<CatalogRowLifecycleDeactivate product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction} deactivatePending={deactivatePending} />);
   }
 
   if (!hasOrders) { return <CatalogRowLifecycleDelete product={product} />; }
 
   if (!product.available) { return <CatalogRowLifecycleInactive message={deactivateState.message} />; }
 
-  return (
-    <CatalogRowLifecycleDeactivate product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction} deactivatePending={deactivatePending} />
-  );
+  return (<CatalogRowLifecycleDeactivate product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction} deactivatePending={deactivatePending} />);
 }

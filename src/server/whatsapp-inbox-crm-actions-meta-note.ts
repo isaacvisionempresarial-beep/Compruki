@@ -13,10 +13,8 @@ export async function updateInboxFollowupNoteAction(_state: InboxActionState, fo
     const result = await updateFollowupMeta({ id: followupId, note });
     if (result.error) return { ...(await pack(access.tenantId, conversationId || null)), error: result.error, ok: null, draft: null };
     revalidateInboxCrm();
-    const data = await pack(access.tenantId, conversationId || null);
-    return { ...data, error: null, ok: "Nota CRM actualizada.", draft: null };
+    return { ...(await pack(access.tenantId, conversationId || null)), error: null, ok: "Nota CRM actualizada.", draft: null };
   } catch (error) {
-    const data = await pack(access.tenantId, conversationId || null);
-    return { ...data, error: error instanceof Error ? error.message : "No se pudo actualizar la nota.", ok: null, draft: null };
+    return { ...(await pack(access.tenantId, conversationId || null)), error: error instanceof Error ? error.message : "No se pudo actualizar la nota.", ok: null, draft: null };
   }
 }

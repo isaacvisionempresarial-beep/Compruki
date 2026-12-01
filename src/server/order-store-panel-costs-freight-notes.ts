@@ -2,8 +2,7 @@ import { formatCop } from "@/lib/format";
 import { collectionAmountSummary, shippingClearedSummary, type StoreOrder } from "@/lib/store-order";
 
 export function applyFreightNotes(current: StoreOrder, input: { actualShipping: number | null; returnFreight: number | null; collectionCost: number | null }) {
-  const next: StoreOrder = { ...current };
-  const notes: string[] = [];
+  const next: StoreOrder = { ...current }, notes: string[] = [];
 
   if (current.status === "entregado" && input.actualShipping !== (current.actualShipping ?? null)) {
     if (input.actualShipping === null) { delete next.actualShipping; notes.push(shippingClearedSummary(next)); }
@@ -11,8 +10,7 @@ export function applyFreightNotes(current: StoreOrder, input: { actualShipping: 
   }
 
   if (current.status === "entregado" && current.collected && input.collectionCost !== (current.collectionCost ?? null)) {
-    if (input.collectionCost === null) delete next.collectionCost;
-    else next.collectionCost = input.collectionCost;
+    if (input.collectionCost === null) delete next.collectionCost; else next.collectionCost = input.collectionCost;
     notes.push(collectionAmountSummary(next, input.collectionCost));
   }
 

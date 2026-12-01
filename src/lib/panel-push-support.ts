@@ -15,12 +15,8 @@ export async function fetchVapidPublicKey(): Promise<string | null> {
 
 export async function panelPushIsSubscribed(): Promise<boolean> {
   if (!panelPushSupported()) return false;
-  try {
-    const res = await fetch("/api/push/subscribe", { credentials: "same-origin" });
-    if (!res.ok) return false;
-    const data = (await res.json()) as { subscribed?: boolean };
-    return Boolean(data.subscribed);
-  } catch {
-    return false;
-  }
+  const res = await fetch("/api/push/subscribe", { credentials: "same-origin" }).catch(() => null);
+  if (!res?.ok) return false;
+  const data = (await res.json().catch(() => null)) as { subscribed?: boolean } | null;
+  return Boolean(data?.subscribed);
 }

@@ -7,11 +7,7 @@ import { FAJA_LINE, FAJA_SIZED_LINE } from "@/lib/commerce-rules-precios-fixture
 describe("precios y utilidad", () => {
   it("el total es precio por cantidad y la talla no entra en la cuenta", () => {
     expect(orderTotal([{ unitPrice: 80_000, quantity: 2 }])).toBe(160_000);
-    const edited = validateLineEdits(
-      order({ status: "pendiente_confirmacion", lines: [FAJA_SIZED_LINE] }),
-      [{ sku: "SKU-1", variant: "Negro L", nextVariant: "Beige Xl", quantity: 2 }],
-      () => ({ variants: ["Negro L", "Beige Xl"], sizeKind: "talla" }),
-    );
+    const edited = validateLineEdits(order({ status: "pendiente_confirmacion", lines: [FAJA_SIZED_LINE] }), [{ sku: "SKU-1", variant: "Negro L", nextVariant: "Beige Xl", quantity: 2 }], () => ({ variants: ["Negro L", "Beige Xl"], sizeKind: "talla" }));
     expect([edited.error, edited.lines?.[0]?.unitPrice, orderTotal(edited.lines ?? [])]).toEqual([null, 80_000, 160_000]);
   });
 

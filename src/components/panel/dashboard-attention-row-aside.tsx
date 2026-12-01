@@ -2,13 +2,7 @@ import { CollectedPill, StatusPill } from "@/components/panel/status-pill";
 import { formatCop } from "@/lib/format";
 import type { StoreOrder } from "@/lib/store-order";
 
-export function DashboardAttentionRowAside({
-  order,
-  cta,
-}: {
-  order: StoreOrder;
-  cta: string;
-}) {
+export function DashboardAttentionRowAside({ order, cta }: { order: StoreOrder; cta: string }) {
   return (
     <span className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
       <span className="text-right">

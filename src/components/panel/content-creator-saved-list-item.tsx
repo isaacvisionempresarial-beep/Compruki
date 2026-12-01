@@ -11,15 +11,10 @@ export function ContentCreatorSavedListItem({ item }: { item: SavedContentDraft 
         <span className="ml-2 text-xs font-medium text-muted">· {item.reviewStatus === "approved" ? "aprobado" : item.reviewStatus === "rejected" ? "rechazado" : "pendiente"}</span>
       </p>
       <p className="mt-0.5 text-muted">{item.title}</p>
-      {item.reviewStatus === "approved" ? (
-        <p className="mt-0.5 text-xs text-muted">Escribió el texto en el catálogo. El precio y la publicación no cambiaron.</p>
-      ) : item.reviewStatus === "rejected" ? null : (
-        <p className="mt-0.5 text-xs text-muted">Guardado para revisión. No se publicó. El precio no cambia.</p>
-      )}
+      {item.reviewStatus === "approved" ? <p className="mt-0.5 text-xs text-muted">Escribió el texto en el catálogo. El precio y la publicación no cambiaron.</p>
+        : item.reviewStatus === "rejected" ? null : <p className="mt-0.5 text-xs text-muted">Guardado para revisión. No se publicó. El precio no cambia.</p>}
       <p className="mt-0.5 text-xs text-muted">Guardó {item.authorName || "el panel"} · <time dateTime={item.createdAt}>{fmt(item.createdAt)}</time></p>
-      {item.reviewedAt ? (
-        <p className="mt-0.5 text-xs text-muted">{item.reviewStatus === "rejected" ? "Rechazó" : "Aprobó"} {item.reviewedBy || "el panel"} · <time dateTime={item.reviewedAt}>{fmt(item.reviewedAt)}</time></p>
-      ) : null}
+      {item.reviewedAt ? <p className="mt-0.5 text-xs text-muted">{item.reviewStatus === "rejected" ? "Rechazó" : "Aprobó"} {item.reviewedBy || "el panel"} · <time dateTime={item.reviewedAt}>{fmt(item.reviewedAt)}</time></p> : null}
     </li>
   );
 }

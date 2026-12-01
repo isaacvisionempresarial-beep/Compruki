@@ -7,8 +7,7 @@ import { OrderSupportDraftBodyActions } from "@/components/panel/order-support-d
 import { OrderSupportDraftBodySections } from "@/components/panel/order-support-draft-body-sections";
 
 export function OrderSupportDraftBody({ draft, phone }: { draft: SupportResolutionDraft; phone: string }) {
-  const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
-  const waHref = draft.customerNote ? whatsAppHref(phone, draft.customerNote) : null;
+  const [copied, setCopied] = useState<"ok" | "fail" | null>(null); const waHref = draft.customerNote ? whatsAppHref(phone, draft.customerNote) : null;
 
   async function copyNote() {
     if (!draft.customerNote) return;

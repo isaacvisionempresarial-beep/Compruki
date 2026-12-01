@@ -6,18 +6,9 @@ import type { StoreOrder } from "@/lib/store-order";
 
 export type OrderEditorAgentPanelsProps = {
   order: StoreOrder;
-  orderReading?: OrderReading | null;
-  orderReadingEnabled?: boolean;
-  orderReadingError?: string | null;
-  orderPrepare?: OrderPreparePack | null;
-  orderPrepareEnabled?: boolean;
-  orderPrepareError?: string | null;
-  customerDraft?: CustomerMessageDraft | null;
-  customerDraftEnabled?: boolean;
-  customerDraftError?: string | null;
-  supportDraft?: SupportResolutionDraft | null;
-  supportDraftEnabled?: boolean;
-  supportDraftError?: string | null;
-  followupFlash?: boolean;
-  followupError?: string | null;
+  orderReading?: OrderReading | null; orderReadingEnabled?: boolean; orderReadingError?: string | null;
+  orderPrepare?: OrderPreparePack | null; orderPrepareEnabled?: boolean; orderPrepareError?: string | null;
+  customerDraft?: CustomerMessageDraft | null; customerDraftEnabled?: boolean; customerDraftError?: string | null;
+  supportDraft?: SupportResolutionDraft | null; supportDraftEnabled?: boolean; supportDraftError?: string | null;
+  followupFlash?: boolean; followupError?: string | null;
 };

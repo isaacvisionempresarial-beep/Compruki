@@ -1,11 +1,8 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import type { SavedContentDraft } from "@/server/agent-content-types";
+import { DRAFT_COLUMN_SETS } from "@/server/agent-content-store-columns";
 import { type DraftListRow, isOptionalDraftColumn, mapSavedDraft } from "@/server/agent-content-store-map";
-
-const DRAFT_BASE_COLUMNS = "id, product_sku, channel, title, body, cta, source, review_status";
-const DRAFT_LIST_COLUMNS = `${DRAFT_BASE_COLUMNS}, reviewed_by, reviewed_at, author_name, created_at`;
-const DRAFT_COLUMN_SETS = [DRAFT_LIST_COLUMNS, `${DRAFT_BASE_COLUMNS}, reviewed_by, reviewed_at, created_at`, `${DRAFT_BASE_COLUMNS}, created_at`];
 
 async function loadDraftRows(options: { sku?: string; pendingOnly?: boolean; limit: number }) {
   const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
@@ -14,15 +11,12 @@ async function loadDraftRows(options: { sku?: string; pendingOnly?: boolean; lim
     if (options.pendingOnly) query = query.eq("review_status", "pending");
     if (options.sku?.trim()) query = query.eq("product_sku", options.sku.trim().toUpperCase());
     const { data, error } = await query;
-    if (!error) return (data ?? []) as unknown as DraftListRow[];
-    if (!isOptionalDraftColumn(error.message)) return [];
+    if (!error) return (data ?? []) as unknown as DraftListRow[]; if (!isOptionalDraftColumn(error.message)) break;
   }
   return [];
 }
 
-async function listDrafts(options: Parameters<typeof loadDraftRows>[0]): Promise<SavedContentDraft[]> {
-  try { return (await loadDraftRows(options)).map((row) => mapSavedDraft(row)); } catch { return []; }
-}
+const listDrafts = (options: Parameters<typeof loadDraftRows>[0]): Promise<SavedContentDraft[]> => loadDraftRows(options).then((rows) => rows.map((row) => mapSavedDraft(row))).catch(() => []);
 
 export const listContentDrafts = (sku?: string, limit = 12) => listDrafts({ sku, limit });
 export const listPendingContentDrafts = (limit = 8) => listDrafts({ pendingOnly: true, limit });

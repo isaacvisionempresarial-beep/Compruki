@@ -1,11 +1,6 @@
 import { contextAfterSwitch, type InboxBundle } from "@/lib/inbox-shared";
 
-export function switchConversationBundle(
-  prev: InboxBundle,
-  conversationId: string,
-  claim: boolean,
-  actorUserId: string,
-): InboxBundle {
+export function switchConversationBundle( prev: InboxBundle, conversationId: string, claim: boolean, actorUserId: string ): InboxBundle {
   return {
     ...prev,
     ...contextAfterSwitch(prev, conversationId),

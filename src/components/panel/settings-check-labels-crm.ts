@@ -7,15 +7,7 @@ export const SETTINGS_CHECK_LABELS_CRM: SettingsCheckLabel[] = [
   { key: "customerProfiles", label: "customer_profiles (tienda)", hint: "Migración supabase/migrations/017_customer_accounts.sql. Sin ella no hay cuentas de comprador." },
   { key: "whatsappTables", label: "whatsapp_* (Meta)", hint: "Migración supabase/migrations/018_whatsapp_meta.sql. Sin ella no se guarda estado ni mensajes." },
   { key: "whatsappInbox", label: "whatsapp_conversations (Inbox)", hint: "Migración supabase/migrations/021_whatsapp_inbox_crm.sql. Sin ella /panel/inbox y reenviar invitación quedan limitados." },
-  {
-    key: "whatsappBotFaq",
-    label: "tenant_faq_entries (Bot 024)",
-    hint: "Migración supabase/migrations/024_whatsapp_bot_faq.sql (+025 seeds). Sin ella el bot no arranca.",
-  },
-  {
-    key: "quickReplies",
-    label: "tenant_quick_replies (026)",
-    hint: "Migración supabase/migrations/026_tenant_quick_replies.sql. Sin ella el Inbox usa respuestas fijas.",
-  },
+  { key: "whatsappBotFaq", label: "tenant_faq_entries (Bot 024)", hint: "Migración supabase/migrations/024_whatsapp_bot_faq.sql (+025 seeds). Sin ella el bot no arranca." },
+  { key: "quickReplies", label: "tenant_quick_replies (026)", hint: "Migración supabase/migrations/026_tenant_quick_replies.sql. Sin ella el Inbox usa respuestas fijas." },
   ...SETTINGS_CHECK_LABELS_CRM_ENV,
 ];

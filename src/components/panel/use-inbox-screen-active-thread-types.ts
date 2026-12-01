@@ -10,10 +10,8 @@ import type { UseInboxScreenActiveThreadStateFields } from "@/components/panel/u
 export type UseInboxScreenActiveThreadInput = UseInboxScreenActiveThreadCrmInput &
   UseInboxScreenActiveThreadStateFields & {
     bootError: string | null; templates?: InboxTemplateOption[]; quickReplies?: InboxQuickReply[]; businessPhoneLabel?: string;
-    actorUserId: string; filter: FilterId; conversations: InboxConversation[]; activeId: string | null;
-    messages: InboxMessage[]; bundle: InboxBundle; nowTick: number;
-    phoneCopied: boolean; setPhoneCopied: Dispatch<SetStateAction<boolean>>;
-    copiedMsgId: string | null; setCopiedMsgId: Dispatch<SetStateAction<string | null>>;
+    actorUserId: string; filter: FilterId; conversations: InboxConversation[]; activeId: string | null; messages: InboxMessage[]; bundle: InboxBundle; nowTick: number;
+    phoneCopied: boolean; setPhoneCopied: Dispatch<SetStateAction<boolean>>; copiedMsgId: string | null; setCopiedMsgId: Dispatch<SetStateAction<string | null>>;
     brokenMediaIds: Record<string, true>; setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
     arrivalNotice: InboxArrivalNotice | null; setArrivalNotice: Dispatch<SetStateAction<InboxArrivalNotice | null>>;
     nextReply: InboxConversation | null | undefined; prevReply: InboxConversation | null | undefined;

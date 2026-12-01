@@ -12,12 +12,7 @@ export function DashboardMainSections(props: DashboardMainSectionsProps) {
     <>
       <DashboardOpsPanel cards={opsCards} />
       {agentHome ? <DashboardAgentHomePanel agentHome={agentHome} /> : null}
-      {agentPendingSummary ? (
-        <DashboardMainSectionsAgentPending
-          agentPendingSummary={agentPendingSummary}
-          canApproveCatalog={canApproveCatalog}
-        />
-      ) : null}
+      {agentPendingSummary ? <DashboardMainSectionsAgentPending agentPendingSummary={agentPendingSummary} canApproveCatalog={canApproveCatalog} /> : null}
       <DashboardMainSectionsLower {...props} />
     </>
   );

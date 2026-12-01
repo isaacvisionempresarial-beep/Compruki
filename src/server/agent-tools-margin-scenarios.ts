@@ -4,8 +4,7 @@ import { breakdown, rate } from "@/server/agent-tools-margin-helpers";
 
 /** AG-04 · calculate_margin — solo cifras del catálogo. */
 export async function calculateMargin(sku?: string) {
-  const products = await listProducts();
-  const rows = products.map(breakdown);
+  const rows = (await listProducts()).map(breakdown);
   return sku ? rows.filter((row) => row.sku === sku.trim().toUpperCase()) : rows;
 }
 
@@ -13,14 +12,10 @@ export async function calculateMargin(sku?: string) {
 export async function comparePriceScenarios(sku?: string): Promise<ProductScenarios[]> {
   const products = await listProducts();
   const selected = sku ? products.filter((product) => product.sku === sku.trim().toUpperCase()) : products;
-
   return selected.map((product) => {
-    const base = breakdown(product);
-    const down = Math.max(0, Math.round(product.price * 0.9)), up = Math.round(product.price * 1.1);
-    const at = (price: number, label: string): PriceScenario => {
-      const margin = price - product.cost - product.shipping - product.commissions;
-      return { label, price, margin, marginRate: rate(margin, price) };
-    };
+    const base = breakdown(product), down = Math.max(0, Math.round(product.price * 0.9)), up = Math.round(product.price * 1.1);
+    const margin = (price: number) => price - product.cost - product.shipping - product.commissions;
+    const at = (price: number, label: string): PriceScenario => ({ label, price, margin: margin(price), marginRate: rate(margin(price), price) });
     return { sku: product.sku, title: product.title, base, scenarios: [at(down, "Precio −10 %"), at(product.price, "Precio actual"), at(up, "Precio +10 %")] };
   });
 }

@@ -15,13 +15,8 @@ export function WhatsAppScreenPanels({ wa, webhookUrl }: { wa: Wa; webhookUrl: s
     <>
       <WhatsAppConnectionPanel connection={wa.connection} verifyAction={wa.verifyAction} verifying={wa.verifying} />
       <WhatsAppTemplatesPanel connection={wa.connection} templates={wa.templates} tplAction={wa.tplAction} tplBusy={wa.tplBusy} tplState={wa.tplState} listAction={wa.listAction} listing={wa.listing} listState={wa.listState} />
-      <WhatsAppWebhookPanel webhookUrl={webhookUrl} />
-      <WhatsAppSendTestPanel
-        connection={wa.connection} templates={wa.templates} sendAction={wa.sendAction}
-        sending={wa.sending} feedbackError={wa.feedbackError} feedbackOk={wa.feedbackOk}
-      />
-      <WhatsAppRecentMessagesPanel recent={wa.recent} />
-      <WhatsAppSetupPanel />
+      <WhatsAppWebhookPanel webhookUrl={webhookUrl} /><WhatsAppSendTestPanel connection={wa.connection} templates={wa.templates} sendAction={wa.sendAction} sending={wa.sending} feedbackError={wa.feedbackError} feedbackOk={wa.feedbackOk} />
+      <WhatsAppRecentMessagesPanel recent={wa.recent} /><WhatsAppSetupPanel />
     </>
   );
 }

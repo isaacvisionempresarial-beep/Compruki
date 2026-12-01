@@ -12,13 +12,8 @@ export function playInboxArrivalChime() {
     if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
     const osc = ctx.createOscillator(); const gain = ctx.createGain();
     osc.type = "sine"; osc.frequency.value = 880; gain.gain.value = 0.07;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    const now = ctx.currentTime;
-    osc.start(now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-    osc.stop(now + 0.2);
-  } catch {
-    // Autoplay / AudioContext bloqueado: el toast sigue bastando.
-  }
+    osc.connect(gain); gain.connect(ctx.destination);
+    const now = ctx.currentTime; osc.start(now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18); osc.stop(now + 0.2);
+  } catch { /* Autoplay / AudioContext bloqueado: el toast sigue bastando. */ }
 }

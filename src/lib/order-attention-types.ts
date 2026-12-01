@@ -17,6 +17,4 @@ export type AttentionOrder = {
   internalNote?: string;
 };
 
-export type AttentionRow<T extends AttentionOrder = AttentionOrder> = {
-  order: T; note: string; also: string[]; cta: string;
-};
+export type AttentionRow<T extends AttentionOrder = AttentionOrder> = { order: T; note: string; also: string[]; cta: string; };

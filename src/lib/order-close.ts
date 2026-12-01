@@ -1,13 +1,6 @@
 /** Períodos, resumen de cierre y resultados por producto. */
 
-export type {
-  CloseBasis,
-  CloseOrder,
-  OrderSpan,
-  ProductResult,
-  ProductSource,
-  SizeCount,
-} from "@/lib/order-close-types";
+export type { CloseBasis, CloseOrder, OrderSpan, ProductResult, ProductSource, SizeCount } from "@/lib/order-close-types";
 
 export {
   closePhrase,

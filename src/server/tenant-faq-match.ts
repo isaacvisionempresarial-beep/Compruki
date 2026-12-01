@@ -9,13 +9,8 @@ export function matchTenantFaq(entries: TenantFaqEntry[], raw: string): TenantFa
     if (!entry.enabled || !entry.answer.trim()) continue;
     let score = 0;
     const keys = foldFaqText(entry.keywords).split(/[,;|/]+/).map((part) => part.trim()).filter(Boolean);
-    for (const key of keys) {
-      if (key.length >= 3 && q.includes(key)) score += key.length >= 6 ? 3 : 2;
-    }
-    const questionFold = foldFaqText(entry.question);
-    for (const token of questionFold.split(/\s+/).filter((t) => t.length >= 4)) {
-      if (q.includes(token)) score += 1;
-    }
+    for (const key of keys) if (key.length >= 3 && q.includes(key)) score += key.length >= 6 ? 3 : 2;
+    for (const token of foldFaqText(entry.question).split(/\s+/).filter((t) => t.length >= 4)) if (q.includes(token)) score += 1;
     if (score <= 0) continue;
     if (!best || score > best.score) best = { entry, score };
   }

@@ -2,12 +2,7 @@ import type { InboxComposerFormProps } from "@/components/panel/inbox-composer-f
 
 export type InboxComposerFormComposeProps = Pick<
   InboxComposerFormProps,
-  | "active"
-  | "withinCustomerWindow"
-  | "draft"
-  | "setDraft"
-  | "composerKey"
-  | "composerRef"
+  | "active" | "withinCustomerWindow" | "draft" | "setDraft" | "composerKey" | "composerRef"
   | "maybeSignalTyping"
   | "drafting"
   | "draftAction"

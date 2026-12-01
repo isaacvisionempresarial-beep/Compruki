@@ -3,9 +3,7 @@ import { lineName } from "@/lib/order-size";
 import type { CopyOrder } from "@/lib/order-copy-types";
 
 export function handoffProductLines(order: CopyOrder) {
-  return order.lines.map(
-    (line) => `${line.quantity} x ${lineName(line)} (${line.sku}) ${formatCop(line.unitPrice * line.quantity)}`,
-  );
+  return order.lines.map((line) => `${line.quantity} x ${lineName(line)} (${line.sku}) ${formatCop(line.unitPrice * line.quantity)}`);
 }
 
 export function handoffAddressLines(order: CopyOrder) {

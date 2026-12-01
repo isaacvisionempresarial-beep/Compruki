@@ -14,16 +14,10 @@ export function CampaignLink({ product, compact = false }: {
 
   if (!product.published) {
     if (compact) return null;
-    return (
-      <p className="mt-1 text-xs leading-5 text-muted">
-        Sin publicar: no tiene enlace para una campaña. No cobra.
-      </p>
-    );
+    return <p className="mt-1 text-xs leading-5 text-muted">Sin publicar: no tiene enlace para una campaña. No cobra.</p>;
   }
 
-  if (compact) {
-    return <CampaignLinkCompactLayout product={product} path={path} copied={copied} onCopy={copy} />;
-  }
+  if (compact) return <CampaignLinkCompactLayout product={product} path={path} copied={copied} onCopy={copy} />;
 
   return <CampaignLinkFullLayout product={product} path={path} copied={copied} onCopy={copy} />;
 }

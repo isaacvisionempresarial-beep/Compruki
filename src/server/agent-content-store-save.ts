@@ -10,9 +10,7 @@ export async function saveContentDraft(input: {
   const facts = await getProductFacts(input.sku);
   if (!facts) return { error: "No encontré ese producto en el catálogo local.", draft: null };
   const channel = input.channel;
-  if (channel !== "ficha" && channel !== "anuncio" && channel !== "whatsapp") {
-    return { error: "Canal no válido.", draft: null };
-  }
+  if (channel !== "ficha" && channel !== "anuncio" && channel !== "whatsapp") return { error: "Canal no válido.", draft: null };
   const source: ContentDraftSource = input.source === "openai" ? "openai" : "plantilla";
   return persistContentDraft({
     facts, channel, title: input.title, body: input.body, cta: input.cta,

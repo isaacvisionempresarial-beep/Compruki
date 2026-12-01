@@ -9,9 +9,7 @@ export async function finishResolvedDraft(input: {
 }): Promise<ResolveApprovalState> {
   let applyNote = "";
   if (input.decision === "approve") {
-    const applied = await applyResolvedDraftToCatalog(
-      input.data, input.title, input.body, input.cta, input.actorName, input.tenantId, input.id,
-    );
+    const applied = await applyResolvedDraftToCatalog(input.data, input.title, input.body, input.cta, input.actorName, input.tenantId, input.id);
     if (applied.error) return { error: applied.error, message: null };
     applyNote = applied.applyNote;
   }

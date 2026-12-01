@@ -13,9 +13,5 @@ export function buildCostoHalfCase() {
   const halfQueues = attentionQueues([half], [], true, halfGuide);
   const halfSheet = attentionSheetText([half], [], true, [], halfGuide);
   const halfOutside = order({ status: "pendiente_confirmacion", number: "P-2109", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, unitShipping: 8_000, unitCommissions: 2_000 }] });
-  return {
-    half, halfGuide, halfAdopted, halfNote, halfQueues, halfSheet,
-    outsideMix: orderCostCopyNote(halfOutside, halfGuide),
-    mix: catalogCostMix(half.lines, halfAdopted.lines),
-  };
+  return { half, halfGuide, halfAdopted, halfNote, halfQueues, halfSheet, outsideMix: orderCostCopyNote(halfOutside, halfGuide), mix: catalogCostMix(half.lines, halfAdopted.lines) };
 }

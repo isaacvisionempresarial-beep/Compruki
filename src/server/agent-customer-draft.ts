@@ -1,20 +1,11 @@
 import { listOrders } from "@/server/order-store";
 import type { CustomerMessageDraft } from "@/server/agent-customer-draft-types";
+import { rememberCustomerDraft } from "@/server/agent-customer-draft-cache";
 import { buildCustomerMessageTemplate, generateCustomerMessageDraftWithOpenAI } from "@/server/agent-customer-draft-openai";
 
 export type { CustomerDraftSource, CustomerMessageDraft } from "@/server/agent-customer-draft-types";
 export { buildCustomerMessageTemplate, parseOpenAICustomerDraft } from "@/server/agent-customer-draft-openai";
-
-const draftCache = new Map<string, CustomerMessageDraft>();
-
-export function rememberCustomerDraft(draft: CustomerMessageDraft) { draftCache.set(draft.orderNumber.toUpperCase(), draft); }
-
-export function getCustomerDraftPreview(orderNumber: string): CustomerMessageDraft | null {
-  return draftCache.get(orderNumber.trim().toUpperCase()) ?? null;
-}
-
-/** Solo tests. */
-export function clearCustomerDraftCache() { draftCache.clear(); }
+export { clearCustomerDraftCache, getCustomerDraftPreview, rememberCustomerDraft } from "@/server/agent-customer-draft-cache";
 
 /** AG-07 lite · borrador de mensaje al cliente. No envía WhatsApp ni cambia el pedido. */
 export async function generateCustomerMessageDraft(orderNumber: string): Promise<CustomerMessageDraft | null> {

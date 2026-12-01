@@ -1,22 +1,14 @@
 import type { ContentChannel, SavedContentDraft } from "@/server/agent-content-types";
+import type { DraftListRow } from "@/server/agent-content-store-map-types";
 import { mapReviewStatus } from "@/server/agent-content-store-map-status";
 
+export type { DraftListRow } from "@/server/agent-content-store-map-types";
 export { isOptionalDraftColumn, mapReviewStatus } from "@/server/agent-content-store-map-status";
-
-export type DraftListRow = {
-  id: unknown; product_sku: unknown; channel: unknown; title: unknown; body: unknown; cta: unknown;
-  source?: unknown; created_at: unknown; review_status?: unknown;
-  reviewed_by?: unknown; reviewed_at?: unknown; author_name?: unknown;
-};
 
 export function mapSavedDraft(row: DraftListRow): SavedContentDraft {
   return {
-    id: String(row.id),
-    productSku: String(row.product_sku),
-    channel: row.channel as ContentChannel,
-    title: String(row.title ?? ""),
-    body: String(row.body ?? ""),
-    cta: String(row.cta ?? ""),
+    id: String(row.id), productSku: String(row.product_sku), channel: row.channel as ContentChannel,
+    title: String(row.title ?? ""), body: String(row.body ?? ""), cta: String(row.cta ?? ""),
     source: row.source === "openai" ? "openai" : "plantilla",
     createdAt: String(row.created_at),
     reviewStatus: mapReviewStatus(row.review_status),

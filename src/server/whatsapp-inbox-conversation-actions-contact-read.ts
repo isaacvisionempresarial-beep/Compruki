@@ -16,11 +16,6 @@ export async function renameInboxContactAction(_state: InboxActionState, formDat
     const data = await pack(access.tenantId, conversationId);
     return { error: null, ok: "Nombre del contacto guardado.", ...data };
   } catch (error) {
-    const data = await pack(access.tenantId, conversationId || null);
-    return {
-      error: error instanceof Error ? error.message : "No se pudo guardar el nombre.",
-      ok: null,
-      ...data,
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo guardar el nombre.", ok: null, ...(await pack(access.tenantId, conversationId || null)) };
   }
 }

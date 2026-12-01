@@ -11,18 +11,12 @@ export async function probePushSubscriptionsTable(): Promise<boolean> {
 }
 
 export async function listTenantPushSubscriptions(tenantId: string): Promise<PushSubscriptionRecord[]> {
-  const supabase = createAdminSupabase();
-  const { data, error } = await supabase.from("panel_push_subscriptions").select("id, tenant_id, user_id, endpoint, p256dh, auth").eq("tenant_id", tenantId);
-
+  const { data, error } = await createAdminSupabase().from("panel_push_subscriptions").select("id, tenant_id, user_id, endpoint, p256dh, auth").eq("tenant_id", tenantId);
   if (error || !data) return [];
-  return data.map((row) => ({
-    id: String(row.id), tenantId: String(row.tenant_id), userId: String(row.user_id),
-    endpoint: String(row.endpoint), p256dh: String(row.p256dh), auth: String(row.auth),
-  }));
+  return data.map((row) => ({ id: String(row.id), tenantId: String(row.tenant_id), userId: String(row.user_id), endpoint: String(row.endpoint), p256dh: String(row.p256dh), auth: String(row.auth) }));
 }
 
 export async function userHasPushSubscription(tenantId: string, userId: string): Promise<boolean> {
-  const supabase = createAdminSupabase();
-  const { data, error } = await supabase.from("panel_push_subscriptions").select("id").eq("tenant_id", tenantId).eq("user_id", userId).limit(1).maybeSingle();
+  const { data, error } = await createAdminSupabase().from("panel_push_subscriptions").select("id").eq("tenant_id", tenantId).eq("user_id", userId).limit(1).maybeSingle();
   return !error && Boolean(data?.id);
 }

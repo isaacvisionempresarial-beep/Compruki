@@ -18,8 +18,6 @@ export type BuildInboxScreenLayoutThreadComposerInput = {
   activeThread: ActiveThread;
 };
 
-export function buildInboxScreenLayoutThreadComposer(
-  input: BuildInboxScreenLayoutThreadComposerInput,
-): InboxThreadComposerProps {
+export function buildInboxScreenLayoutThreadComposer( input: BuildInboxScreenLayoutThreadComposerInput ): InboxThreadComposerProps {
   return buildInboxScreenLayoutThreadComposerFields(input);
 }

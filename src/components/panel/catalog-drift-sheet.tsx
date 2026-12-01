@@ -7,9 +7,7 @@ export function CatalogDriftSheet({ text }: { text: string }) {
 
   return (
     <details className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
-      <summary id="catalogo-fichas-distintas-titulo" className="cursor-pointer text-[11px] font-semibold text-ink">
-        Copiar fichas con otra cifra
-      </summary>
+      <summary id="catalogo-fichas-distintas-titulo" className="cursor-pointer text-[11px] font-semibold text-ink">Copiar fichas con otra cifra</summary>
       <label className="mt-2 block text-[11px] font-semibold" htmlFor="catalogo-fichas-distintas">
         Texto
         <textarea

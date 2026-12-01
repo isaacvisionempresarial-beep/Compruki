@@ -12,9 +12,7 @@ export function CheckoutPaymentMethod({ accepted, setAccepted }: { accepted: boo
             <span className="text-muted">Pagas el precio publicado cuando los recibes. Marcarlo no cobra.</span>
           </span>
         </label>
-        <p className="rounded-[10px] border border-line bg-subtle px-3 py-2 text-sm text-muted">
-          Transferencia y tarjeta todavía no están conectadas. No es un pago.
-        </p>
+        <p className="rounded-[10px] border border-line bg-subtle px-3 py-2 text-sm text-muted">Transferencia y tarjeta todavía no están conectadas. No es un pago.</p>
       </fieldset>
       <CheckoutPaymentMethodAccept accepted={accepted} setAccepted={setAccepted} />
     </>

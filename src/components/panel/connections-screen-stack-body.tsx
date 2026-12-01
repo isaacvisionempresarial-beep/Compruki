@@ -4,10 +4,7 @@ import { ConnectionsPlatformPanel } from "@/components/panel/connections-platfor
 import { ConnectionsRequirementsPanel } from "@/components/panel/connections-requirements-panel";
 import type { ConnectionsScreenStackBodyProps } from "@/components/panel/connections-screen-stack-body-props";
 
-export function ConnectionsScreenStackBody({
-  plannedDomain, siteUrl, oauthCallback, storeHome, connection, jobs, healthOk, tenantPilotOk,
-  openaiConnected, openaiKeyConfigured, canProbeOpenAI, openaiProbe, openaiAction, openaiPending,
-}: ConnectionsScreenStackBodyProps) {
+export function ConnectionsScreenStackBody({ plannedDomain, siteUrl, oauthCallback, storeHome, connection, jobs, healthOk, tenantPilotOk, openaiConnected, openaiKeyConfigured, canProbeOpenAI, openaiProbe, openaiAction, openaiPending }: ConnectionsScreenStackBodyProps) {
   return (
     <div className="mt-3 space-y-3">
       <ConnectionsDomainPanel plannedDomain={plannedDomain} siteUrl={siteUrl} oauthCallback={oauthCallback} storeHome={storeHome} />

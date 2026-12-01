@@ -10,16 +10,10 @@ export async function insertFollowupWithFallback(input: {
   createdBy: string; assignedTo: string; dueAt: string | null; priority: FollowupPriority;
 }): Promise<{ error: string | null; id: string | null; syncWarning?: string | null }> {
   const base = buildFollowupInsertBase(input);
-
   const pro = await insertFollowupWithProColumns({
-    tenantId: input.tenantId, phone: input.phone, stage: input.stage, base,
-    assignedTo: input.assignedTo, dueAt: input.dueAt, priority: input.priority,
+    tenantId: input.tenantId, phone: input.phone, stage: input.stage, base, assignedTo: input.assignedTo, dueAt: input.dueAt, priority: input.priority,
   });
   if (!pro.error) return { error: null, id: pro.id, syncWarning: pro.syncWarning };
-
-  if (missingCrmProColumn(pro.error.message)) {
-    return insertFollowupWithoutProColumns({ tenantId: input.tenantId, phone: input.phone, base });
-  }
-
+  if (missingCrmProColumn(pro.error.message)) return insertFollowupWithoutProColumns({ tenantId: input.tenantId, phone: input.phone, base });
   return { error: followupInsertErrorMessage(pro.error.message), id: null };
 }

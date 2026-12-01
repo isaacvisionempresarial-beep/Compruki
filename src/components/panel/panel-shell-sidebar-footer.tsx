@@ -2,13 +2,7 @@
 
 import { PanelMenuLink } from "@/components/panel/panel-shell-menu-link";
 
-export function PanelShellSidebarFooter({
-  storeName,
-  onCloseMenu,
-}: {
-  storeName: string;
-  onCloseMenu?: () => void;
-}) {
+export function PanelShellSidebarFooter({ storeName, onCloseMenu }: { storeName: string; onCloseMenu?: () => void }) {
   return (
     <div className="shrink-0 border-t border-white/10 px-3 py-2">
       <p className="inline-flex max-w-full items-center gap-1.5 text-[10px] font-bold tracking-[0.06em] text-muted uppercase">

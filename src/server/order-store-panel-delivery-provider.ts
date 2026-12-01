@@ -4,8 +4,7 @@ import { keptTotalNote, newHistoryEventId, readOrders, writeOrders } from "@/ser
 import { clearProviderRefOrder } from "@/server/order-store-panel-delivery-provider-clear";
 
 export async function saveProviderRef(id: string, raw: string | null, actorName: string) {
-  const orders = await readOrders();
-  const current = orders.find((order) => order.id === id);
+  const orders = await readOrders(), current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
   if (!canNoteDropiNumber(current)) return { error: "Confirma el pedido antes de anotar un número de Dropi.", order: null };
   if (raw === null) return clearProviderRefOrder(orders, current, id, actorName);
@@ -13,10 +12,7 @@ export async function saveProviderRef(id: string, raw: string | null, actorName:
   if (checked.error || !checked.value) return { error: checked.error ?? "Escribe el número que te dio Dropi.", order: null };
   if (normalizeProviderRef(current.providerRef ?? "") === checked.value) return { error: null, order: current };
   const summary = keptTotalNote(`Anotó el número de Dropi cargado a mano: ${checked.value}. Desde aquí no se envió el pedido y la cola no lo reintentará.`);
-  const order: StoreOrder = {
-    ...current, providerRef: checked.value,
-    history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary }, ...current.history],
-  };
+  const order: StoreOrder = { ...current, providerRef: checked.value, history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary }, ...current.history] };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };
 }

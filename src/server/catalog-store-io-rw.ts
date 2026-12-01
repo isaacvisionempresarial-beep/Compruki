@@ -13,11 +13,8 @@ export async function readProducts() {
     variants: Array.isArray(product.variants)
       ? product.variants.filter((name): name is string => typeof name === "string" && name.trim().length > 0).map((name) => name.trim())
       : [],
-    sizeKind:
-      Array.isArray(product.variants) && product.variants.length > 0 && isSizeKind(product.sizeKind) ? product.sizeKind : undefined,
+    sizeKind: Array.isArray(product.variants) && product.variants.length > 0 && isSizeKind(product.sizeKind) ? product.sizeKind : undefined,
   }));
 }
 
-export async function writeProducts(products: CatalogProduct[]) {
-  await saveProducts(products);
-}
+export async function writeProducts(products: CatalogProduct[]) { await saveProducts(products); }

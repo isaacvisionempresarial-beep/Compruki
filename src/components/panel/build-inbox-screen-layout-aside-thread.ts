@@ -11,15 +11,12 @@ import type { InboxAssignee, InboxTemplateOption } from "@/server/whatsapp-inbox
 
 export type BuildInboxScreenAsideThreadInput = {
   actorUserId: string; assignees: InboxAssignee[]; businessPhoneLabel?: string; templates?: InboxTemplateOption[]; quickReplies?: InboxQuickReply[];
-  session: ReturnType<typeof useInboxScreenSession>;
-  navigation: ReturnType<typeof useInboxScreenNavigation>;
-  activeThread: ReturnType<typeof useInboxScreenActiveThread>;
+  session: ReturnType<typeof useInboxScreenSession>; navigation: ReturnType<typeof useInboxScreenNavigation>; activeThread: ReturnType<typeof useInboxScreenActiveThread>;
 };
 
-export function buildInboxScreenAsideThread(input: BuildInboxScreenAsideThreadInput): Pick<InboxScreenLayoutProps, "aside" | "thread"> {
-  const { session, navigation, activeThread } = input;
+export function buildInboxScreenAsideThread({ session, navigation, activeThread, ...rest }: BuildInboxScreenAsideThreadInput): Pick<InboxScreenLayoutProps, "aside" | "thread"> {
   return {
     ...buildInboxScreenLayoutAside({ session, navigation }),
-    ...buildInboxScreenLayoutThread({ actorUserId: input.actorUserId, assignees: input.assignees, businessPhoneLabel: input.businessPhoneLabel, templates: input.templates, quickReplies: input.quickReplies, session, navigation, activeThread }),
+    ...buildInboxScreenLayoutThread({ ...rest, session, navigation, activeThread }),
   };
 }

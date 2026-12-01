@@ -5,13 +5,7 @@ import type { SkuCostState } from "@/server/store-actions";
 export function CatalogSkuCostApplyActionsStatus({ savedCostNumbers, state }: { savedCostNumbers: string[]; state: SkuCostState }) {
   return (
     <>
-      {savedCostNumbers.length > 0 ? (
-        <p className="mt-1 text-sm leading-5">
-          {savedCostNumbers.map((number) => (
-            <Link key={number} href={orderFocusHref(number)} className="mr-2 font-semibold text-accent-strong">{number}</Link>
-          ))}
-        </p>
-      ) : null}
+      {savedCostNumbers.length > 0 ? <p className="mt-1 text-sm leading-5">{savedCostNumbers.map((number) => <Link key={number} href={orderFocusHref(number)} className="mr-2 font-semibold text-accent-strong">{number}</Link>)}</p> : null}
       {state.error ? <p role="alert" className="mt-1 text-sm font-semibold text-danger">{state.error}</p> : null}
       {state.saved > 0 ? (
         <p role="status" className="mt-1 text-sm text-accent-strong">

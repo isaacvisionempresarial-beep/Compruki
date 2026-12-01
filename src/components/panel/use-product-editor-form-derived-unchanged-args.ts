@@ -4,19 +4,8 @@ import type { ProductEditorMediaBindings } from "@/components/panel/use-product-
 export type ProductEditorFormUnchangedArgs = {
   product: CatalogProduct | null;
   media: ProductEditorMediaBindings;
-  title: string;
-  description: string;
-  highlights: string;
-  answers: string;
-  sku: string;
-  externalRef: string;
-  category: string;
-  draftVariants: string[];
-  draftSizeKind: string;
-  published: boolean;
-  unavailable: boolean;
-  price: number | null;
-  cost: number | null;
-  shipping: number | null;
-  commissions: number | null;
+  title: string; description: string; highlights: string; answers: string;
+  sku: string; externalRef: string; category: string; draftVariants: string[]; draftSizeKind: string;
+  published: boolean; unavailable: boolean;
+  price: number | null; cost: number | null; shipping: number | null; commissions: number | null;
 };

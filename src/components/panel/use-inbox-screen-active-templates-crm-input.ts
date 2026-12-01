@@ -6,14 +6,10 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { type PhoneFollowupChip } from "@/lib/crm-contacts";
 
 export type BuildInboxScreenActiveTemplatesCrmInputArgs = {
-  input: UseInboxScreenActiveThreadInput;
-  active: InboxConversation | null;
-  activeFollowup: PhoneFollowupChip | null;
-};
+  input: UseInboxScreenActiveThreadInput; active: InboxConversation | null;
+  activeFollowup: PhoneFollowupChip | null; };
 
-export function buildInboxScreenActiveTemplatesCrmInput({
-  input, active, activeFollowup,
-}: BuildInboxScreenActiveTemplatesCrmInputArgs): UseInboxScreenActiveTemplatesCrmInput {
+export function buildInboxScreenActiveTemplatesCrmInput({ input, active, activeFollowup }: BuildInboxScreenActiveTemplatesCrmInputArgs): UseInboxScreenActiveTemplatesCrmInput {
   return {
     templates: input.templates, active, activeId: input.activeId, activeFollowup, messages: input.messages,
     filter: input.filter, actorUserId: input.actorUserId, following: input.following,

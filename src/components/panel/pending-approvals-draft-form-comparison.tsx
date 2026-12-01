@@ -8,12 +8,7 @@ export function PendingApprovalsDraftComparison({ preview, canApproveCatalog, di
   const [open, setOpen] = useState(true);
 
   return (
-    <div className="rounded-[10px] border border-line bg-canvas px-3 py-2">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Comparación</p>
-          <p className="mt-0.5 text-sm font-semibold">Antes / después → {preview.applyTarget || "catálogo"}</p>
-        </div>
+    <div className="rounded-[10px] border border-line bg-canvas px-3 py-2"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Comparación</p><p className="mt-0.5 text-sm font-semibold">Antes / después → {preview.applyTarget || "catálogo"}</p></div>
         <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
           <button type="button" onClick={() => setOpen((value) => !value)} className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">

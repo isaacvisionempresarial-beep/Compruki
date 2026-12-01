@@ -3,10 +3,7 @@ import { ORDER_BACKUP_HEADERS } from "@/lib/commerce-backup-orders-headers";
 
 export { ORDER_BACKUP_HEADERS };
 
-function lineLabel(line: OrderLine) {
-  const size = line.variant?.trim() ? `, ${line.variant.trim()}` : "";
-  return `${line.quantity} x ${line.title} (${line.sku}${size})`;
-}
+function lineLabel(line: OrderLine) { const size = line.variant?.trim() ? `, ${line.variant.trim()}` : ""; return `${line.quantity} x ${line.title} (${line.sku}${size})`; }
 
 export function orderBackupRow(order: StoreOrder) {
   const realized = orderRealizedMargin(order);

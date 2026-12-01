@@ -10,12 +10,7 @@ export function ConnectionsProbePanel({ probe, action, pending }: { probe: Dropi
       <form action={action} className="contents">
         <nav aria-label="Consulta" className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
-          <button
-            type="submit" disabled={pending}
-            className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-canvas ${pending ? "cursor-wait opacity-70" : ""}`}
-          >
-            {pending ? "Consultando…" : "Probar saludo"}
-          </button>
+          <button type="submit" disabled={pending} className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-canvas ${pending ? "cursor-wait opacity-70" : ""}`}>{pending ? "Consultando…" : "Probar saludo"}</button>
         </nav>
       </form>
       <ConnectionsProbePanelResult probe={probe} />

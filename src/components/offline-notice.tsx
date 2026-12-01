@@ -3,12 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 function subscribe(onStoreChange: () => void) {
-  window.addEventListener("offline", onStoreChange);
-  window.addEventListener("online", onStoreChange);
-  return () => {
-    window.removeEventListener("offline", onStoreChange);
-    window.removeEventListener("online", onStoreChange);
-  };
+  const events = ["offline", "online"] as const;
+  events.forEach((name) => window.addEventListener(name, onStoreChange));
+  return () => events.forEach((name) => window.removeEventListener(name, onStoreChange));
 }
 
 function getSnapshot() { return !navigator.onLine; }

@@ -9,20 +9,11 @@ export type { UseInboxScreenNavigationInput } from "@/components/panel/use-inbox
 
 export function useInboxScreenNavigation(input: UseInboxScreenNavigationInput) {
   const queues = useInboxScreenNavigationQueues({
-    conversations: input.conversations, activeId: input.activeId, actorUserId: input.actorUserId,
-    crmById: input.crmById, filterBadges: input.filterBadges, filter: input.filter,
-    stageFilter: input.stageFilter, query: input.query, panelQuery: input.panelQuery,
-    assignees: input.assignees, sendState: input.sendState,
+    conversations: input.conversations, activeId: input.activeId, actorUserId: input.actorUserId, crmById: input.crmById, filterBadges: input.filterBadges, filter: input.filter, stageFilter: input.stageFilter, query: input.query, panelQuery: input.panelQuery, assignees: input.assignees, sendState: input.sendState,
   });
 
   const openArrival = useInboxScreenNavigationOpenArrival({
-    router: queues.router, conversations: input.conversations, actorUserId: input.actorUserId,
-    filter: input.filter, setFilter: input.setFilter, navIsCrm: queues.navIsCrm,
-    replyFilter: queues.replyFilter, navQueue: queues.navQueue, crmQueue: queues.crmQueue,
-    nextReply: queues.nextReply, prevReply: queues.prevReply, activeId: input.activeId,
-    setBundle: input.setBundle, setMobilePane: input.setMobilePane, setQueueNotice: input.setQueueNotice,
-    selectAction: input.selectAction, assignAction: input.assignAction,
-    openFromNoticeRef: input.openFromNoticeRef, unreadTotal: queues.unreadTotal,
+    router: queues.router, conversations: input.conversations, actorUserId: input.actorUserId, filter: input.filter, setFilter: input.setFilter, navIsCrm: queues.navIsCrm, replyFilter: queues.replyFilter, navQueue: queues.navQueue, crmQueue: queues.crmQueue, nextReply: queues.nextReply, prevReply: queues.prevReply, activeId: input.activeId, setBundle: input.setBundle, setMobilePane: input.setMobilePane, setQueueNotice: input.setQueueNotice, selectAction: input.selectAction, assignAction: input.assignAction, openFromNoticeRef: input.openFromNoticeRef, unreadTotal: queues.unreadTotal,
   });
 
   return mergeInboxScreenNavigation(queues, openArrival);

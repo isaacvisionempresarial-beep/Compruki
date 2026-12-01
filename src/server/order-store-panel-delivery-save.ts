@@ -13,10 +13,7 @@ export async function saveDelivery(id: string, input: DeliveryDraft, actorName: 
   const next = checked.value;
   if (sameDelivery(current, next)) return { error: null, order: current };
   const event = { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote("Actualizó los datos de entrega. Dropi no está conectado: no se entera desde aquí.") };
-  const order: StoreOrder = {
-    ...current, ...next, department: next.department || undefined, document: next.document || undefined,
-    history: [event, ...current.history],
-  };
+  const order: StoreOrder = { ...current, ...next, department: next.department || undefined, document: next.document || undefined, history: [event, ...current.history] };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
   return { error: null, order };
 }

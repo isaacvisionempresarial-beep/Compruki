@@ -4,8 +4,7 @@ import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 import { loadPanelPageData } from "@/app/panel/page-load";
 
 export const metadata: Metadata = {
-  title: "Panel",
-  description: "Resumen de la tienda piloto: pedidos, colas de trabajo y muestra. Dropi no está conectado.",
+  title: "Panel", description: "Resumen de la tienda piloto: pedidos, colas de trabajo y muestra. Dropi no está conectado.",
 };
 
 export const dynamic = "force-dynamic";
@@ -17,8 +16,7 @@ export default async function PanelPage() {
   return (
     <Dashboard
       {...data}
-      canManageOrderMoney={hasPermission(access, "orders_money")}
-      canApproveCatalog={hasPermission(access, "catalog_manage")}
+      canManageOrderMoney={hasPermission(access, "orders_money")} canApproveCatalog={hasPermission(access, "catalog_manage")}
       canOpenInbox={hasPermission(access, "whatsapp_manage")}
     />
   );

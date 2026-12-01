@@ -5,12 +5,8 @@ import type { RegisteredStoreAccount } from "@/server/customer-auth";
 import type { FollowupTask } from "@/server/followups";
 
 export type CustomersScreenProps = {
-  accounts?: RegisteredStoreAccount[];
-  contacts: CrmContact[];
-  openTasks: FollowupTask[];
-  assignees?: CrmAssignee[];
-  actorUserId?: string;
-  initialBoardFilter?: BoardFilter;
+  accounts?: RegisteredStoreAccount[]; contacts: CrmContact[]; openTasks: FollowupTask[];
+  assignees?: CrmAssignee[]; actorUserId?: string; initialBoardFilter?: BoardFilter;
   tableReady: boolean; pipelineReady?: boolean; crmProReady?: boolean;
   priority?: AgentPriority | null;
   ag07Enabled?: boolean;

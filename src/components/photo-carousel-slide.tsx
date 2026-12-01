@@ -9,14 +9,7 @@ export function PhotoCarouselImage({ slide, multiple, singleClassName, priority,
   return (
     // Ruta local dinámica + Sin foto en onError; next/image no aporta aquí.
     // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={slide.src}
-      alt={slide.alt}
-      className={multiple ? "h-full w-full object-contain" : singleClassName}
-      fetchPriority={priority && current === 0 ? "high" : "auto"}
-      draggable={false}
-      title={onOpen ? undefined : photoTitle}
-      onError={onError}
-    />
+    <img src={slide.src} alt={slide.alt} className={multiple ? "h-full w-full object-contain" : singleClassName}
+      fetchPriority={priority && current === 0 ? "high" : "auto"} draggable={false} title={onOpen ? undefined : photoTitle} onError={onError} />
   );
 }

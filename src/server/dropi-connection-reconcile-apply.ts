@@ -14,12 +14,9 @@ export async function applyNotedDropiNumber(supabase: Supabase, tenantId: string
   }
   if (!link) {
     const inserted = await supabase.from("provider_order_links").insert({
-      tenant_id: tenantId, order_id: order.id, order_number: order.number, provider: "dropi",
-      external_order_id: noted, idempotency_key: idempotencyKey, sync_status: "bloqueado",
+      tenant_id: tenantId, order_id: order.id, order_number: order.number, provider: "dropi", external_order_id: noted, idempotency_key: idempotencyKey, sync_status: "bloqueado",
     });
     if (inserted.error && inserted.error.code !== "23505") return;
-  } else {
-    await supabase.from("provider_order_links").update({ external_order_id: noted, sync_status: "bloqueado", order_number: order.number }).eq("id", link.id);
-  }
+  } else await supabase.from("provider_order_links").update({ external_order_id: noted, sync_status: "bloqueado", order_number: order.number }).eq("id", link.id);
   await writeBlockedJob(supabase, tenantId, order.id, order.number, idempotencyKey, RECONCILED_DETAIL);
 }

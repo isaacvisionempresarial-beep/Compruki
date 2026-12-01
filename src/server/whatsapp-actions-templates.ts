@@ -14,10 +14,6 @@ export async function refreshWhatsAppTemplatesAction(_state: WhatsAppActionState
   try {
     return await whatsAppTemplatesPanelState(access.tenantId, requireMetaWaEnv());
   } catch (error) {
-    return {
-      ...emptyWhatsAppActionState(),
-      error: error instanceof Error ? error.message : "No se pudieron listar plantillas.",
-      connection: await readWhatsAppConnection(access.tenantId),
-    };
+    return { ...emptyWhatsAppActionState(), error: error instanceof Error ? error.message : "No se pudieron listar plantillas.", connection: await readWhatsAppConnection(access.tenantId) };
   }
 }

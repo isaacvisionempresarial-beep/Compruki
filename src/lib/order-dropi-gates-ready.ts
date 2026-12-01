@@ -1,13 +1,9 @@
 /** Listo / errores de preparación y despacho (Dropi en pausa). */
 import type { OrderStatus } from "@/lib/demo-data";
-import { awaitsDropiNumber, needsClosedDropiNumber, needsIncidenceDropiNumber, normalizeProviderRef } from "@/lib/order-dropi-gates-status";
+import { normalizeProviderRef } from "@/lib/order-dropi-gates-status";
 
 export { resolveIncidenceError, readyToResolve } from "@/lib/order-dropi-gates-resolve";
-
-export function prepareDropiError(order: { status: OrderStatus; providerRef?: string }) {
-  if (order.status !== "confirmado" || normalizeProviderRef(order.providerRef ?? "")) return null;
-  return "Anota el número de Dropi antes de pasarlo a preparación. Dropi está en pausa: anotarlo no lo envía.";
-}
+export { needsLateDropiNumber, prepareDropiError } from "@/lib/order-dropi-gates-prepare-late";
 
 export function readyToPrepare(order: { status: OrderStatus; providerRef?: string }) {
   return order.status === "confirmado" && Boolean(normalizeProviderRef(order.providerRef ?? ""));
@@ -25,8 +21,4 @@ export function prepareQueueNote(order: { status: OrderStatus; providerRef?: str
 
 export function dispatchQueueNote(order: { status: OrderStatus }) {
   return readyToDispatch(order) ? "Está en preparación. Anota el despacho a mano. Dropi está en pausa: sin guía automática. El total guardado no cambia." : "";
-}
-
-export function needsLateDropiNumber(order: { status: OrderStatus; providerRef?: string }) {
-  return !awaitsDropiNumber(order) && (needsIncidenceDropiNumber(order) || needsClosedDropiNumber(order));
 }

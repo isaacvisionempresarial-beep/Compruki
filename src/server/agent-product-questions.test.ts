@@ -7,22 +7,17 @@ const product = { description: "Faja moldeadora de tela firme.", highlights: "Ci
 describe("buildOwnerAnswerTemplate", () => {
   it("arma un borrador plantilla sin Dropi", () => {
     const draft = buildOwnerAnswerTemplate(product, "¿Sirve para uso diario?");
-    expect(draft.via).toBe("plantilla");
-    expect(draft.costEstimateCop).toBe(0);
+    expect(draft).toMatchObject({ via: "plantilla", costEstimateCop: 0 });
     expect(draft.text.toLowerCase()).toContain("ficha");
     expect(draft.text).not.toMatch(/Dropi|OpenAI/i);
   });
 });
 
 describe("parseOpenAIOwnerAnswerDraft", () => {
-  it("lee draft limpio", () => {
-    const draft = parseOpenAIOwnerAnswerDraft(JSON.stringify({ draft: "Según la ficha: cierre frontal. Sin Dropi ni OpenAI.", handoff: false }));
-    expect(draft).toBe("Según la ficha: cierre frontal. Sin ni .");
-  });
+  it("lee draft limpio", () => expect(parseOpenAIOwnerAnswerDraft(JSON.stringify({ draft: "Según la ficha: cierre frontal. Sin Dropi ni OpenAI.", handoff: false }))).toBe("Según la ficha: cierre frontal. Sin ni ."));
 
   it("rechaza handoff o vacío", () => {
-    expect(parseOpenAIOwnerAnswerDraft(JSON.stringify({ draft: "", handoff: true }))).toBeNull();
-    expect(parseOpenAIOwnerAnswerDraft(JSON.stringify({ draft: PRODUCT_QUESTION_HANDOFF_REPLY }))).toBeNull();
-    expect(parseOpenAIOwnerAnswerDraft("no-json")).toBeNull();
+    const parse = (value: unknown) => parseOpenAIOwnerAnswerDraft(typeof value === "string" ? value : JSON.stringify(value));
+    expect([parse({ draft: "", handoff: true }), parse({ draft: PRODUCT_QUESTION_HANDOFF_REPLY }), parse("no-json")]).toEqual([null, null, null]);
   });
 });

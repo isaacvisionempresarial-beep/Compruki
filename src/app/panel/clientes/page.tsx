@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { clientesBoardBadges, clientesBoardFilter, clientesFlash, type ClientesSearchParams } from "@/components/panel/clientes-page-params";
-
+import type { ClientesSearchParams } from "@/components/panel/clientes-page-params";
 import { CustomersScreen } from "@/components/panel/customers-screen";
-import { getFollowupPriorityPreview } from "@/server/agent-followup-priority";
-import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
+import { requirePanelAccess } from "@/server/panel-auth";
 import { loadClientesPageData } from "@/app/panel/clientes/clientes-page-load";
+import { buildClientesScreenProps } from "@/app/panel/clientes/page-screen-props";
 
 export const metadata: Metadata = { title: "Clientes", description: "CRM con pipeline Lead → Postventa, cuentas de tienda e Inbox WhatsApp." };
 
@@ -14,14 +13,5 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const access = await requirePanelAccess();
   const data = await loadClientesPageData(access);
-  return (
-    <CustomersScreen
-      accounts={data.accounts} contacts={data.contacts} openTasks={data.openTasks} assignees={data.assignees}
-      actorUserId={access.user.id} initialBoardFilter={clientesBoardFilter(params.f)} ag07Enabled={data.policy.ok}
-      tableReady={data.tableReady} pipelineReady={data.pipelineReady} crmProReady={data.crmProReady}
-      priority={params.prioridad === "1" ? getFollowupPriorityPreview() : null} flash={clientesFlash(params)}
-      error={params.error?.trim() || null} policyError={params.agente === "AG-07" ? params.agenteError?.trim() || null : null}
-      canOpenInbox={hasPermission(access, "whatsapp_manage")} boardBadges={clientesBoardBadges(data.boardBadges)}
-    />
-  );
+  return <CustomersScreen {...buildClientesScreenProps(params, access, data)} />;
 }

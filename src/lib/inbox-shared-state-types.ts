@@ -9,15 +9,10 @@ export const inboxEmptyState: InboxActionState = {
 };
 
 export type InboxBundle = {
-  conversations: InboxConversation[];
-  activeId: string | null;
-  messages: InboxMessage[];
-  activeOrders: import("@/lib/crm-contacts").PhoneOrderChip[];
-  activeOrderExtra: number;
-  activeFollowup: PhoneFollowupChip | null;
-  activeFollowups: PhoneFollowupChip[];
-  crmById: Record<string, PhoneFollowupChip>;
-  ordersForId: string | null;
+  conversations: InboxConversation[]; activeId: string | null; messages: InboxMessage[];
+  activeOrders: import("@/lib/crm-contacts").PhoneOrderChip[]; activeOrderExtra: number;
+  activeFollowup: PhoneFollowupChip | null; activeFollowups: PhoneFollowupChip[];
+  crmById: Record<string, PhoneFollowupChip>; ordersForId: string | null;
 };
 
 export type InboxFilterId =

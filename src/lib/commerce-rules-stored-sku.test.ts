@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  fichaDrift,
-  fichaDriftNote,
-  storedSkuLines
-} from "@/lib/store-order";
+import { fichaDrift, fichaDriftNote, storedSkuLines } from "@/lib/store-order";
 import { order } from "@/lib/commerce-rules-fixtures";
 
 describe("precio de la ficha", () => {

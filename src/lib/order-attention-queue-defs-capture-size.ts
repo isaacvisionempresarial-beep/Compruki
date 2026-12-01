@@ -11,11 +11,6 @@ export function attentionQueueDefsCaptureSize<T extends AttentionOrder>(guides: 
       match: (order) => readyToConfirm(order, guides),
       note: (order) => confirmQueueNote(order, guides) || "Listo para confirmar.",
     },
-    {
-      id: "cola-talla", title: "Falta la talla o el tamaño",
-      hint: "Pendientes que no se confirman hasta anotar la talla o el tamaño. El total guardado no cambia.",
-      short: "talla", cta: "Anotar talla",
-      match: (order) => needsSize(order, guides), note: (order) => missingSizeQueueNote(order, guides),
-    },
+    { id: "cola-talla", title: "Falta la talla o el tamaño", hint: "Pendientes que no se confirman hasta anotar la talla o el tamaño. El total guardado no cambia.", short: "talla", cta: "Anotar talla", match: (order) => needsSize(order, guides), note: (order) => missingSizeQueueNote(order, guides) },
   ];
 }

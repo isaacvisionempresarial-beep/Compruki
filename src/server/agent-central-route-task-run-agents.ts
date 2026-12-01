@@ -1,9 +1,4 @@
-import {
-  rememberCentralRoute,
-  type CentralRouteResult,
-  type RoutePlan,
-  type RoutedAgent,
-} from "@/server/agent-central-types";
+import { rememberCentralRoute, type CentralRouteResult, type RoutePlan, type RoutedAgent } from "@/server/agent-central-types";
 import { assembleCentralRouteResult } from "@/server/agent-central-route-task-run-agents-build";
 
 export async function buildCentralRouteResult(

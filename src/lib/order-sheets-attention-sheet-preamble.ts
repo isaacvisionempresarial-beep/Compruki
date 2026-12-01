@@ -1,7 +1,4 @@
-import {
-  attentionQueues,
-  type AttentionOrder,
-} from "@/lib/order-attention";
+import { attentionQueues, type AttentionOrder } from "@/lib/order-attention";
 import type { CostGuide } from "@/lib/order-costs";
 import type { PriceGuide } from "@/lib/order-drift";
 import { attentionSheetHintLines } from "@/lib/order-sheets-attention-sheet-preamble-hints";
@@ -9,10 +6,7 @@ import { attentionSheetHintLines } from "@/lib/order-sheets-attention-sheet-prea
 type AttentionQueueRow = ReturnType<typeof attentionQueues>[number]["rows"][number];
 
 export function attentionSheetPreambleLines<T extends AttentionOrder>(
-  queues: ReturnType<typeof attentionQueues<T>>,
-  canManageOrderMoney: boolean,
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
+  queues: ReturnType<typeof attentionQueues<T>>, canManageOrderMoney: boolean, priceGuides: PriceGuide[], costGuides: CostGuide[],
 ) {
   const rows = (predicate: (row: AttentionQueueRow) => boolean) =>
     queues.some((queue) => queue.rows.some(predicate));

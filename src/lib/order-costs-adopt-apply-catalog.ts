@@ -1,4 +1,5 @@
 import { lineNeedsCatalogCost, type CostGuide, type CostLine } from "@/lib/order-costs-types";
+import { catalogCostDiffers } from "@/lib/order-costs-adopt-apply-differs";
 import { readyCostGuide } from "@/lib/order-costs-adopt-apply-guide";
 
 export function adoptCatalogCosts(order: { lines: CostLine[] }, guides: CostGuide[]) {
@@ -6,16 +7,10 @@ export function adoptCatalogCosts(order: { lines: CostLine[] }, guides: CostGuid
   const lines: CostLine[] = [];
   for (const line of order.lines) {
     const guide = guides.find((item) => item.sku === line.sku);
-    const ready = readyCostGuide(guide);
-    const costDiffers = ready && typeof line.unitCost === "number" && line.unitCost !== guide.cost;
-    const shippingDiffers = ready && typeof line.unitShipping === "number" && line.unitShipping !== guide.shipping;
-    const commissionsDiffer = ready && typeof line.unitCommissions === "number" && line.unitCommissions !== guide.commissions;
     const missing = lineNeedsCatalogCost(line);
-    const differs = Boolean(costDiffers || shippingDiffers || commissionsDiffer);
+    const differs = catalogCostDiffers(line, guide);
     if (!missing && !differs) { lines.push(line); continue; }
-    if (!readyCostGuide(guide)) {
-      return { lines: order.lines, mode: "igual" as const, error: `La ficha de ${line.title} ya no tiene el costo, el envío y las comisiones.` };
-    }
+    if (!readyCostGuide(guide)) return { lines: order.lines, mode: "igual" as const, error: `La ficha de ${line.title} ya no tiene el costo, el envío y las comisiones.` };
     if (missing) filled = true; if (differs) replaced = true;
     lines.push({ ...line, unitCost: guide.cost, unitShipping: guide.shipping, unitCommissions: guide.commissions });
   }

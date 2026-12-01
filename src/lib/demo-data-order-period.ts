@@ -1,7 +1,4 @@
-import {
-  REFERENCE_DATE,
-  type Period,
-} from "@/lib/demo-data-constants";
+import { REFERENCE_DATE, type Period } from "@/lib/demo-data-constants";
 import { ORDERS, type DemoOrder } from "@/lib/demo-data-order-model";
 
 export function daysBeforeReference(iso: string) {
@@ -12,9 +9,7 @@ export function daysBeforeReference(iso: string) {
 
 export function relativeDay(iso: string) {
   const days = daysBeforeReference(iso);
-  if (days === 0) return "Hoy";
-  if (days === 1) return "Ayer";
-  return `Hace ${days} días`;
+  return days === 0 ? "Hoy" : days === 1 ? "Ayer" : `Hace ${days} días`;
 }
 
 export function ordersInPeriod(period: Period) {

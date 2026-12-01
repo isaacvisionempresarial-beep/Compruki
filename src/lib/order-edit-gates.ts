@@ -5,21 +5,13 @@ const EDITABLE_DELIVERY: OrderStatus[] = ["pendiente_confirmacion", "confirmado"
 
 const CLOSED_DEPARTMENT: OrderStatus[] = ["en_transporte", "entregado", "devuelto"];
 
-export function canEditDelivery(order: { status: OrderStatus }) {
-  return EDITABLE_DELIVERY.includes(order.status);
-}
+export function canEditDelivery(order: { status: OrderStatus }) { return EDITABLE_DELIVERY.includes(order.status); }
 
-export function canEditLines(order: { status: OrderStatus }) {
-  return order.status === "pendiente_confirmacion";
-}
+export function canEditLines(order: { status: OrderStatus }) { return order.status === "pendiente_confirmacion"; }
 
-export function needsDepartment(order: { department?: string; status: OrderStatus }) {
-  return !order.department?.trim() && canEditDelivery(order);
-}
+export function needsDepartment(order: { department?: string; status: OrderStatus }) { return !order.department?.trim() && canEditDelivery(order); }
 
-export function needsClosedDepartment(order: { status: OrderStatus; department?: string }) {
-  return CLOSED_DEPARTMENT.includes(order.status) && !order.department?.trim();
-}
+export function needsClosedDepartment(order: { status: OrderStatus; department?: string }) { return CLOSED_DEPARTMENT.includes(order.status) && !order.department?.trim(); }
 
 export function missingDepartmentNote(order: { department?: string; status: OrderStatus }) {
   if (order.department?.trim()) return "";

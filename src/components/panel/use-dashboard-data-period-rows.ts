@@ -9,14 +9,8 @@ export function dashboardProductRows(storeInPeriod: StoreOrder[], sizeGuides: Si
   return { productRows, widerStorePeriod };
 }
 
-export function filterDashboardProductResults(
-  productRows: ReturnType<typeof resultsByProduct>,
-  query: string,
-  storeInPeriod: StoreOrder[],
-  storeOrders: StoreOrder[],
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
-) {
+export function filterDashboardProductResults(productRows: ReturnType<typeof resultsByProduct>, query: string,
+  storeInPeriod: StoreOrder[], storeOrders: StoreOrder[], priceGuides: PriceGuide[], costGuides: CostGuide[]) {
   if (!query) return productRows;
   return productRows.filter((row) =>
     productSearchHaystack(row, storeInPeriod, storeOrders, priceGuides, costGuides).some((value) =>

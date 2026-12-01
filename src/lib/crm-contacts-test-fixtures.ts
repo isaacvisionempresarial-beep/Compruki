@@ -4,19 +4,14 @@ export function order(partial: Partial<StoreOrder> & Pick<StoreOrder, "number" |
   return {
     id: partial.id ?? partial.number,
     number: partial.number,
-    idempotencyKey: "k",
-    viewToken: "t",
+    idempotencyKey: "k", viewToken: "t",
     status: partial.status ?? "confirmado",
-    collected: false,
-    createdAt: partial.createdAt,
+    collected: false, createdAt: partial.createdAt,
     customerName: partial.customerName ?? "Ana",
     phone: partial.phone,
     city: partial.city ?? "Bogotá",
-    address: "Calle 1",
-    reference: "",
-    lines: [],
+    address: "Calle 1", reference: "", lines: [],
     total: partial.total ?? 50_000,
-    payment: "contra_entrega",
-    history: [],
+    payment: "contra_entrega", history: [],
   } as StoreOrder;
 }

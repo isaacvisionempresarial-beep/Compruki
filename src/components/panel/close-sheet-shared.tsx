@@ -1,12 +1,6 @@
 export { closeSheetCopyText } from "@/components/panel/close-sheet-copy";
 
-export function CloseSheetMetric({ label, amount, count, numbers, hint }: {
-  label: string;
-  amount: string;
-  count?: string;
-  numbers?: string[];
-  hint: string;
-}) {
+export function CloseSheetMetric({ label, amount, count, numbers, hint }: { label: string; amount: string; count?: string; numbers?: string[]; hint: string }) {
   return (
     <li className="rounded-[12px] border border-line bg-canvas px-3 py-2.5">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{label}</p>

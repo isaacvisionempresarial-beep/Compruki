@@ -13,11 +13,8 @@ export function moneyNoteStatusLead(order: StoreOrder, margin: number | null): s
     return `${lead} El total guardado sigue en ${formatCop(order.total)}.`;
   }
   if (order.status === "devuelto") {
-    const base = margin === null
-      ? "Devuelto. No suma como venta. Este pedido no tenía el costo guardado."
-      : `Devuelto. El margen estimado ${formatCop(margin)} deja de contar como utilidad realizada.`;
-    const freight = recordedReturnFreight(order);
-    const kept = ` El total guardado sigue en ${formatCop(order.total)}.`;
+    const base = margin === null ? "Devuelto. No suma como venta. Este pedido no tenía el costo guardado." : `Devuelto. El margen estimado ${formatCop(margin)} deja de contar como utilidad realizada.`;
+    const freight = recordedReturnFreight(order), kept = ` El total guardado sigue en ${formatCop(order.total)}.`;
     return freight > 0 ? `${base} El flete de la devolución, ${formatCop(freight)}, sí resta.${kept}` : `${base}${kept}`;
   }
   return null;

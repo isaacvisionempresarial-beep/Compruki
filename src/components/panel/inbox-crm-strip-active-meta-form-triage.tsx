@@ -13,9 +13,7 @@ export function InboxCrmStripActiveMetaFormTriage({ activeFollowupId, assignedTo
         name="priority" defaultValue={priority} key={`${activeFollowupId}-pri-${priority}`} aria-label="Prioridad CRM" title="Prioridad (P = alta)"
         disabled={savingCrmMeta} className={cx(ctrl, "w-[4.8rem]")} onChange={(event) => event.currentTarget.form?.requestSubmit()}
       >
-        <option value="low">Baja</option>
-        <option value="normal">Normal</option>
-        <option value="high">Alta</option>
+        <option value="low">Baja</option><option value="normal">Normal</option><option value="high">Alta</option>
       </select>
     </>
   );

@@ -3,8 +3,7 @@ import type { CustomerSession } from "@/server/customer-auth-types";
 import { ensureCustomerProfile } from "@/server/customer-auth-session-ensure";
 import { getAuthUser, userHasPanelMembership } from "@/server/customer-auth-session-membership";
 
-export { ensureCustomerProfile } from "@/server/customer-auth-session-ensure";
-export { getAuthUser, userHasPanelMembership } from "@/server/customer-auth-session-membership";
+export { ensureCustomerProfile, getAuthUser, userHasPanelMembership };
 
 export async function getCustomerSession(): Promise<CustomerSession | null> {
   const user = await getAuthUser();
@@ -17,11 +16,8 @@ export async function assertCustomerSession(): Promise<CustomerSession | null> {
 
 export async function requireCustomerSession(nextPath = "/tienda/pagar"): Promise<CustomerSession> {
   const session = await getCustomerSession();
-  if (!session) {
-    const user = await getAuthUser();
-    if (user && (await userHasPanelMembership(user.id))) redirect("/panel");
-    const next = encodeURIComponent(nextPath.startsWith("/") ? nextPath : `/${nextPath}`);
-    redirect(`/tienda/cuenta?next=${next}`);
-  }
-  return session;
+  if (session) return session;
+  const user = await getAuthUser();
+  if (user && (await userHasPanelMembership(user.id))) redirect("/panel");
+  redirect(`/tienda/cuenta?next=${encodeURIComponent(nextPath.startsWith("/") ? nextPath : `/${nextPath}`)}`);
 }

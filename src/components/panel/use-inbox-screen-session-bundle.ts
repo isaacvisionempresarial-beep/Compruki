@@ -8,13 +8,7 @@ import type { InboxScreenSessionActions } from "@/components/panel/use-inbox-scr
 import { inboxScreenSessionBundleSyncArgs } from "@/components/panel/use-inbox-screen-session-bundle-sync-args";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
-export type UseInboxScreenSessionBundleInput = {
-  actions: InboxScreenSessionActions; initialConversations: InboxConversation[]; initialActiveId: string | null;
-  initialMessages: InboxMessage[]; initialActiveOrders?: PhoneOrderChip[]; initialActiveOrderExtra?: number;
-  initialActiveFollowup?: PhoneFollowupChip | null; initialActiveFollowups?: PhoneFollowupChip[];
-  initialCrmById?: Record<string, PhoneFollowupChip>; activeStampRef: MutableRefObject<string>;
-  prevActiveForStampRef: MutableRefObject<string | null>; setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;
-};
+export type UseInboxScreenSessionBundleInput = { actions: InboxScreenSessionActions; initialConversations: InboxConversation[]; initialActiveId: string | null; initialMessages: InboxMessage[]; initialActiveOrders?: PhoneOrderChip[]; initialActiveOrderExtra?: number; initialActiveFollowup?: PhoneFollowupChip | null; initialActiveFollowups?: PhoneFollowupChip[]; initialCrmById?: Record<string, PhoneFollowupChip>; activeStampRef: MutableRefObject<string>; prevActiveForStampRef: MutableRefObject<string | null>; setMobilePane: Dispatch<SetStateAction<"list" | "thread">>; };
 
 export function useInboxScreenSessionBundle(input: UseInboxScreenSessionBundleInput) {
   const state = useInboxScreenSessionBundleState({

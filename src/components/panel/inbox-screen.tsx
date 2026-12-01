@@ -13,11 +13,8 @@ export function InboxScreen({
 
   if (!tableReady) {
     return (
-      <div className="mx-auto max-w-[900px] pb-6">
-        <h1 className="text-xl font-extrabold tracking-tight">Inbox WhatsApp</h1>
-        <p role="status" className="mt-3 rounded-[10px] bg-warning-tint px-3 py-2 text-sm text-warning">
-          Falta <code className="text-ink">021_whatsapp_inbox_crm.sql</code> en Supabase.
-        </p>
+      <div className="mx-auto max-w-[900px] pb-6"><h1 className="text-xl font-extrabold tracking-tight">Inbox WhatsApp</h1>
+        <p role="status" className="mt-3 rounded-[10px] bg-warning-tint px-3 py-2 text-sm text-warning">Falta <code className="text-ink">021_whatsapp_inbox_crm.sql</code> en Supabase.</p>
       </div>
     );
   }

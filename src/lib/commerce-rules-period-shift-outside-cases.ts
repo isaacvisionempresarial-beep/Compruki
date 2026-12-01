@@ -19,6 +19,4 @@ export function outsideRestOrders() {
   ];
 }
 
-export function onlyAwayOrder() {
-  return order({ number: "P-2096", status: "confirmado", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, unitCost: 50_000, ...FREIGHT }] });
-}
+export function onlyAwayOrder() { return order({ number: "P-2096", status: "confirmado", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, unitCost: 50_000, ...FREIGHT }] }); }

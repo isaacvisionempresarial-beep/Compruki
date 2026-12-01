@@ -12,14 +12,7 @@ export function whatsappScreenDerived(
 ) {
   const connection = tplState.connection ?? listState.connection ?? sendState.connection ?? verifyState.connection ?? initialConnection;
   const recent = sendState.recent.length ? sendState.recent : verifyState.recent.length ? verifyState.recent : initialRecent;
-  const templates =
-    tplState.templates.length || listState.templates.length || verifyState.templates.length
-      ? tplState.templates.length
-        ? tplState.templates
-        : listState.templates.length
-          ? listState.templates
-          : verifyState.templates
-      : initialTemplates;
+  const templates = [tplState, listState, verifyState].find((state) => state.templates.length)?.templates ?? initialTemplates;
   const feedbackError = tplState.error || listState.error || sendState.error || verifyState.error;
   const feedbackOk = tplState.ok || listState.ok || sendState.ok || verifyState.ok;
   return { connection, recent, templates, feedbackError, feedbackOk };

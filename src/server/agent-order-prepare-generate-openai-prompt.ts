@@ -9,8 +9,7 @@ export const ORDER_PREPARE_SYSTEM = [
   "checklist: 2 a 5 pasos internos para preparar el envío/sync a mano.",
   "blockers: 0 a 4 bloqueos reales según los datos; vacío si no hay.",
   "No inventes números de guía ni digas que enviaste al proveedor.",
-  "Español colombiano. No menciones Dropi ni OpenAI por nombre.",
-  "Generar el paquete no cambia el estado ni crea el pedido afuera.",
+  "Español colombiano. No menciones Dropi ni OpenAI por nombre.", "Generar el paquete no cambia el estado ni crea el pedido afuera.",
 ].join(" ");
 
 export function orderPrepareUserPayload(order: StoreOrder, template: OrderPreparePack) {

@@ -14,9 +14,7 @@ describe("precio de la ficha", () => {
     expect(resultDriftNote([pending], "SKU-1", [{ sku: "SKU-1", price: 90_000 }])).toBe("");
     expect(resultDriftNote([confirmed], "SKU-1", [])).toBe("");
     const costNote = resultDriftNote([confirmed], "SKU-1", [], [{ sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 }]);
-    expect(costNote).toContain("hoy tiene el costo en $50.000");
-    expect(costNote).toContain("P-2034 guardó el costo en $40.000");
-    expect(costNote).toContain("El total guardado no cambia.");
+    for (const text of ["hoy tiene el costo en $50.000", "P-2034 guardó el costo en $40.000", "El total guardado no cambia."]) expect(costNote).toContain(text);
     expect(resultDriftNote([bare], "SKU-1", [], [{ sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 }])).toBe("");
   });
 });

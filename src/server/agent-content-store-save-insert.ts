@@ -6,10 +6,7 @@ export { contentDraftSaveError } from "@/server/agent-content-store-save-insert-
 
 const DRAFT_COLUMNS = "id, product_sku, channel, title, body, cta, source, review_status, created_at";
 
-export async function insertContentDraftRow(
-  supabase: ReturnType<typeof createAdminSupabase>,
-  row: ContentDraftInsertRow,
-): Promise<ContentDraftInsertResult> {
+export async function insertContentDraftRow(supabase: ReturnType<typeof createAdminSupabase>, row: ContentDraftInsertRow): Promise<ContentDraftInsertResult> {
   const authorName = row.author_name?.trim().slice(0, 120) || null;
   const baseRow = { ...row, ...(authorName ? { author_name: authorName } : {}) };
   let storedAuthor = authorName;

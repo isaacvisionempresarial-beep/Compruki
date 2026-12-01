@@ -1,10 +1,7 @@
 import type { ContentChannel, SavedContentDraft } from "@/server/agent-content-types";
 import { mapReviewStatus } from "@/server/agent-content-store-map";
 
-export function mapInsertedContentDraft(
-  data: Record<string, unknown>,
-  storedAuthor: string | null | undefined,
-): SavedContentDraft {
+export function mapInsertedContentDraft(data: Record<string, unknown>, storedAuthor: string | null | undefined): SavedContentDraft {
   return {
     id: String(data.id),
     productSku: String(data.product_sku),

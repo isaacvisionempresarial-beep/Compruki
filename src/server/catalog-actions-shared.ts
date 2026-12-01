@@ -13,12 +13,10 @@ export function savedProductMessage(before: CatalogProduct | null, saved: Catalo
 }
 
 export function commercialChanges(current: CatalogProduct, draft: ProductDraft) {
-  const blocked: string[] = [];
-  if (draft.price !== current.price) blocked.push("el precio");
-  if (draft.cost !== current.cost) blocked.push("el costo");
-  if (draft.shipping !== current.shipping) blocked.push("el envío");
-  if (draft.commissions !== current.commissions) blocked.push("las comisiones");
-  if (draft.published !== current.published) blocked.push("la publicación");
-  if (draft.sku.trim().toUpperCase() !== current.sku) blocked.push("el SKU");
-  return blocked;
+  const checks: [boolean, string][] = [
+    [draft.price !== current.price, "el precio"], [draft.cost !== current.cost, "el costo"], [draft.shipping !== current.shipping, "el envío"],
+    [draft.commissions !== current.commissions, "las comisiones"], [draft.published !== current.published, "la publicación"],
+    [draft.sku.trim().toUpperCase() !== current.sku, "el SKU"],
+  ];
+  return checks.filter(([changed]) => changed).map(([, label]) => label);
 }

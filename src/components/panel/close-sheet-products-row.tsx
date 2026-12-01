@@ -4,12 +4,7 @@ import { CloseSheetProductsRowMetrics } from "@/components/panel/close-sheet-pro
 
 type ProductResultRow = ReturnType<typeof resultsByProduct>[number];
 
-export function CloseSheetProductsRow({ row, orders, priceGuides, costGuides }: {
-  row: ProductResultRow;
-  orders: StoreOrder[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-}) {
+export function CloseSheetProductsRow({ row, orders, priceGuides, costGuides }: { row: ProductResultRow; orders: StoreOrder[]; priceGuides: PriceGuide[]; costGuides: CostGuide[]; }) {
   const sources = row.sources
     .map((source) => `${source.number} ${STATUS_LABEL[source.status]}`)
     .join(" · ");

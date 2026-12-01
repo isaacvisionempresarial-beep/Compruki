@@ -9,10 +9,7 @@ export function PipelineCardMetaPriority({ task }: Pick<PipelineCardMetaFormProp
         <option value="normal">Normal</option>
         <option value="high">Alta</option>
       </select>
-      <input
-        type="date"
-        name="dueAt"
-        defaultValue={task.dueAt ? task.dueAt.slice(0, 10) : ""}
+      <input type="date" name="dueAt" defaultValue={task.dueAt ? task.dueAt.slice(0, 10) : ""}
         className={ctrl}
         onChange={(event) => event.currentTarget.form?.requestSubmit()}
       />

@@ -15,9 +15,6 @@ describe("precio de la ficha", () => {
     expect(c.emptyNote).toBe("");
     expect(c.planned).toContain("P-2060 ya cuenta");
     expect(c.planned).toContain("un botón para los que ya cuentan y otro para los que siguen fuera");
-    expect(c.scopes).toMatchObject({
-      confirmado: "cuentan", en_transporte: "cuentan", entregado: "cuentan",
-      pendiente: "fuera", cancelado: "fuera", incidencia: "fuera", devuelto: "fuera", empty: null,
-    });
+    expect(c.scopes).toMatchObject({ confirmado: "cuentan", en_transporte: "cuentan", entregado: "cuentan", pendiente: "fuera", cancelado: "fuera", incidencia: "fuera", devuelto: "fuera", empty: null });
   });
 });

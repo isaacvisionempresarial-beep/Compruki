@@ -1,12 +1,6 @@
 import { inboxBtn as btn } from "@/lib/inbox-shared";
 
-export function InboxComposerSendSuccessCrmSnoozeClear({
-  snoozeActiveCrm,
-  savingCrmMeta,
-}: {
-  snoozeActiveCrm: (due: "clear") => void;
-  savingCrmMeta: boolean;
-}) {
+export function InboxComposerSendSuccessCrmSnoozeClear({ snoozeActiveCrm, savingCrmMeta }: { snoozeActiveCrm: (due: "clear") => void; savingCrmMeta: boolean }) {
   return (
     <button
       type="button"

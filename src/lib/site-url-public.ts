@@ -2,26 +2,19 @@ import { isPrivateHost } from "@/lib/site-url-private";
 import { siteOrigin } from "@/lib/site-url-origin";
 import { configuredPublicOrigin } from "@/lib/site-url-configured";
 
-/**
- * Origen público para redirects (OAuth, mails).
- * Prefiere env; si falta o es localhost, usa x-forwarded-*; nunca redirige a host interno.
- */
+/** Origen público para redirects (OAuth, mails). Prefiere env; si falta o es localhost, usa x-forwarded-*; nunca host interno. */
 export function publicSiteOrigin(request: { headers: Headers; url: string }) {
   const configured = configuredPublicOrigin();
   if (configured) return configured;
 
-  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
-    .split(",")[0]
-    ?.trim();
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0]?.trim();
   const proto = (request.headers.get("x-forwarded-proto") ?? "https").split(",")[0]?.trim() || "https";
   if (host && !isPrivateHost(host)) return `${proto}://${host}`;
 
   try {
     const url = new URL(request.url);
     if (!isPrivateHost(url.hostname)) return url.origin;
-  } catch {
-    /* ignore */
-  }
+  } catch { /* ignore */ }
 
   return siteOrigin();
 }

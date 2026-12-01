@@ -12,10 +12,8 @@ export function SettingsPageSections({ access, health, identity }: SettingsSecti
     <>
       <SettingsAccountSection access={access} />
       <StoreIdentityForm identity={identity} canEdit={hasPermission(access, "store_settings")} />
-      <SettingsPermissionsSection access={access} />
-      <SettingsBackupSection access={access} />
-      <SettingsOpsPendingSection checks={health.checks} />
-      <SettingsHealthSection health={health} />
+      <SettingsPermissionsSection access={access} /><SettingsBackupSection access={access} />
+      <SettingsOpsPendingSection checks={health.checks} /><SettingsHealthSection health={health} />
     </>
   );
 }

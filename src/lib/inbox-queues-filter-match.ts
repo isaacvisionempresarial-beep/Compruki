@@ -3,10 +3,7 @@ import { conversationPassesWindowFilters } from "@/lib/inbox-queues-filter-match
 import { conversationPassesQuery } from "@/lib/inbox-queues-filter-match-query";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function conversationPassesFilters(
-  item: InboxConversation,
-  { filter, stageFilter, actorUserId, q, qRaw, qDigits, now, crmById }: InboxFilterMatchArgs,
-) {
+export function conversationPassesFilters(item: InboxConversation, { filter, stageFilter, actorUserId, q, qRaw, qDigits, now, crmById }: InboxFilterMatchArgs) {
   if (filter === "mine" && item.assignedTo !== actorUserId) return false;
   if (filter === "unassigned" && item.assignedTo) return false;
   if (filter === "unread" && item.unreadCount <= 0) return false;
@@ -16,9 +13,6 @@ export function conversationPassesFilters(
   if (filter === "crmmine" && crmById[item.id]?.assignedTo !== actorUserId) return false;
   if (filter === "crmtoday" && !crmById[item.id]?.dueToday) return false;
   if (!conversationPassesWindowFilters(item, filter, now)) return false;
-  if (stageFilter !== "all") {
-    const stage = crmById[item.id]?.stage ?? item.pipelineStage;
-    if (stage !== stageFilter) return false;
-  }
+  if (stageFilter !== "all") { const stage = crmById[item.id]?.stage ?? item.pipelineStage; if (stage !== stageFilter) return false; }
   return conversationPassesQuery(item, q, qRaw, qDigits, crmById[item.id]?.note || "");
 }

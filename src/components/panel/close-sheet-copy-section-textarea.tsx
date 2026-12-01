@@ -1,12 +1,5 @@
-export function CloseSheetCopySectionTextarea({
-  fieldId,
-  text,
-  showAll,
-}: {
-  fieldId: string;
-  text: string;
-  showAll: boolean;
-}) {
+export function CloseSheetCopySectionTextarea({ fieldId, text, showAll }: {
+  fieldId: string; text: string; showAll: boolean; }) {
   if (showAll) {
     return (
       <textarea

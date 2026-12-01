@@ -2,14 +2,10 @@ import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 import type { InboxFilterId } from "@/lib/inbox-shared-state";
 
-export function isCrmNavFilter(filter: InboxFilterId) {
-  return filter === "crm" || filter === "overdue" || filter === "crmhigh" || filter === "crmmine" || filter === "crmtoday";
-}
+export function isCrmNavFilter(filter: InboxFilterId) { return filter === "crm" || filter === "overdue" || filter === "crmhigh" || filter === "crmmine" || filter === "crmtoday"; }
 
 /** Filtros que pack() hidrata desde DB; al cambiarlos hay que remount con ?f=. */
-export function isPressureFilter(filter: InboxFilterId) {
-  return filter === "mine" || filter === "unassigned" || filter === "unread" || filter === "awaiting" || filter === "urgent" || filter === "template" || filter === "bot";
-}
+export function isPressureFilter(filter: InboxFilterId) { return filter === "mine" || filter === "unassigned" || filter === "unread" || filter === "awaiting" || filter === "urgent" || filter === "template" || filter === "bot"; }
 
 export function sortConversationsByCrm(rows: InboxConversation[], crmById: Record<string, PhoneFollowupChip>) {
   return [...rows]

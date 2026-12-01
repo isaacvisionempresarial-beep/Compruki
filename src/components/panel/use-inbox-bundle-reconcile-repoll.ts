@@ -5,10 +5,7 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 type SelectAction = (payload: FormData) => void;
 
-export function useInboxBundleReconcileRepoll({ initialConversations, activeId, selectAction, activeStampRef, prevActiveForStampRef }: {
-  initialConversations: InboxConversation[]; activeId: string | null; selectAction: SelectAction;
-  activeStampRef: MutableRefObject<string>; prevActiveForStampRef: MutableRefObject<string | null>;
-}) {
+export function useInboxBundleReconcileRepoll({ initialConversations, activeId, selectAction, activeStampRef, prevActiveForStampRef }: { initialConversations: InboxConversation[]; activeId: string | null; selectAction: SelectAction; activeStampRef: MutableRefObject<string>; prevActiveForStampRef: MutableRefObject<string | null> }) {
   useEffect(() => {
     const currentId = activeId;
     if (!currentId) return;
@@ -19,8 +16,7 @@ export function useInboxBundleReconcileRepoll({ initialConversations, activeId, 
     if (!activeStampRef.current) { activeStampRef.current = stamp; return; }
     if (stamp === activeStampRef.current) return;
     activeStampRef.current = stamp;
-    const fd = new FormData();
-    fd.set("conversationId", currentId);
+    const fd = new FormData(); fd.set("conversationId", currentId);
     startTransition(() => selectAction(fd));
   }, [initialConversations, activeId, selectAction, activeStampRef, prevActiveForStampRef]);
 }

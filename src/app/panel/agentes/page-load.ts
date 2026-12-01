@@ -1,27 +1,14 @@
 import { getCampaignDraftPreview } from "@/server/agent-campaign-draft";
-import { routeTask } from "@/server/agent-central";
-import { getContentDraftPreview, listContentDrafts, listDraftableProducts } from "@/server/agent-content";
-import { getExplorerShortlistPreview, searchLocalCatalog } from "@/server/agent-explorer";
-import { getAgentCenterView } from "@/server/agent-gateway";
 import { getSaasGuidePreview } from "@/server/agent-saas-guide";
-import { getAnalystReadingPreview, getAnalystToolkit } from "@/server/agent-tools";
-import { requirePanelAccess } from "@/server/panel-auth";
+import { getAnalystReadingPreview } from "@/server/agent-tools";
+import { loadAgentsPageParts } from "@/app/panel/agentes/page-load-parts";
 import type { parseAgentsPageParams } from "@/app/panel/agentes/page-params";
 
 export async function loadAgentsPageData(parsed: ReturnType<typeof parseAgentsPageParams>) {
-  const cachedExplorer = parsed.explorado ? getExplorerShortlistPreview(parsed.q, parsed.categoria) : null;
-
-  const [access, view, analyst, explorerFallback, products, packed, saved, central] = await Promise.all([
-    requirePanelAccess(), getAgentCenterView(), getAnalystToolkit(),
-    cachedExplorer ? Promise.resolve(cachedExplorer) : searchLocalCatalog(parsed.q, parsed.categoria),
-    listDraftableProducts(), parsed.selectedSku ? getContentDraftPreview(parsed.selectedSku) : Promise.resolve(null),
-    listContentDrafts(parsed.selectedSku || undefined), parsed.intent ? routeTask(parsed.intent) : Promise.resolve(null),
-  ]);
-
+  const parts = await loadAgentsPageParts(parsed);
   return {
-    access, view, analyst, products, packed, saved, central,
+    ...parts,
     reading: parsed.showReading ? getAnalystReadingPreview(parsed.marginSku || undefined) : null,
-    explorer: cachedExplorer ?? explorerFallback,
     campaignDraft: parsed.campaignSku ? getCampaignDraftPreview(parsed.campaignSku) : null, saasGuide: parsed.guia ? getSaasGuidePreview() : null,
   };
 }

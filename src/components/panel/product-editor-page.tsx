@@ -11,16 +11,12 @@ import type { ProductEditorPageProps } from "@/components/panel/product-editor-p
 const initialState: SaveProductState = { error: null, productId: null, message: null };
 
 export function ProductEditorPage({ product, relatedOrderCount = 0, storedLines = [], costPreview = "", canManageCommerce = false, openQuestions = [] }: ProductEditorPageProps) {
-  const [state, formAction, pending] = useActionState(saveProductAction, initialState);
-  if (!product && !canManageCommerce) return <ProductEditorPageBlocked />;
+  const [state, formAction, pending] = useActionState(saveProductAction, initialState); if (!product && !canManageCommerce) return <ProductEditorPageBlocked />;
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
-      <ProductEditorPageAlerts canManageCommerce={canManageCommerce} message={state.message} />
-      {product ? <OpenProductQuestions items={openQuestions} canApproveCatalog={canManageCommerce} /> : null}
-      <ProductEditor
-        key={`${product?.id ?? "new"}-${product?.updatedAt ?? ""}`} product={product} formAction={formAction} pending={pending} error={state.error}
-        storedLines={storedLines} costPreview={costPreview} canManageCommerce={canManageCommerce} />
+      <ProductEditorPageAlerts canManageCommerce={canManageCommerce} message={state.message} />{product ? <OpenProductQuestions items={openQuestions} canApproveCatalog={canManageCommerce} /> : null}
+      <ProductEditor key={`${product?.id ?? "new"}-${product?.updatedAt ?? ""}`} product={product} formAction={formAction} pending={pending} error={state.error} storedLines={storedLines} costPreview={costPreview} canManageCommerce={canManageCommerce} />
       {product ? <ProductDangerZone product={product} relatedOrderCount={relatedOrderCount} canManageCommerce={canManageCommerce} /> : null}
     </div>
   );

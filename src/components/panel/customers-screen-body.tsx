@@ -7,17 +7,7 @@ import type { CustomersScreenBodyProps } from "@/components/panel/customers-scre
 export function CustomersScreenBody(props: CustomersScreenBodyProps) {
   return (
     <>
-      <CustomersScreenBoard
-        openTasks={props.openTasks}
-        filteredTasks={props.filteredTasks}
-        byStage={props.byStage}
-        pipelineReady={props.pipelineReady}
-        crmProReady={props.crmProReady}
-        assignees={props.assignees}
-        assigneeLabel={props.assigneeLabel}
-        canOpenInbox={props.canOpenInbox}
-        boardFilter={props.boardFilter}
-      />
+      <CustomersScreenBoard openTasks={props.openTasks} filteredTasks={props.filteredTasks} byStage={props.byStage} pipelineReady={props.pipelineReady} crmProReady={props.crmProReady} assignees={props.assignees} assigneeLabel={props.assigneeLabel} canOpenInbox={props.canOpenInbox} boardFilter={props.boardFilter} />
       <CustomersScreenBodyTail {...props} />
     </>
   );

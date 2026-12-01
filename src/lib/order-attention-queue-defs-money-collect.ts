@@ -6,13 +6,10 @@ import { attentionQueueDefsMoneyFreight } from "@/lib/order-attention-queue-defs
 export function attentionQueueDefsMoneyCollect<T extends AttentionOrder>(canManageOrderMoney: boolean): AttentionQueueDef<T>[] {
   return [
     {
-      id: "cola-cobro",
-      title: "Falta anotar el recaudo",
+      id: "cola-cobro", title: "Falta anotar el recaudo", short: "recaudo", cta: canManageOrderMoney ? "Marcar cobrado" : "Ver pedido", match: readyToCollect,
       hint: canManageOrderMoney
         ? "Entregados sin la marca de cobro. Marcarla no es un cobro de este sitio. El total guardado no cambia."
         : "Entregados sin la marca de cobro. La marca la guarda el propietario. El total guardado no cambia.",
-      short: "recaudo", cta: canManageOrderMoney ? "Marcar cobrado" : "Ver pedido",
-      match: readyToCollect,
       note: () =>
         canManageOrderMoney
           ? "Está entregado y el recaudo no está anotado. Marcarlo no es un cobro de este sitio. El total guardado no cambia."

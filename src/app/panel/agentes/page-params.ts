@@ -11,14 +11,10 @@ export function parseAgentsPageParams(params: AgentsPageSearchParams) {
   const q = params.q ?? "";
   const categoria = params.categoria ?? "";
   const showReading = params.lectura === "1" || Boolean(marginSku);
-  const policyError =
-    params.agenteError?.trim()
-      ? { agentId: (params.agente ?? "").trim() || null, message: params.agenteError.trim() }
-      : null;
+  const policyError = params.agenteError?.trim() ? { agentId: (params.agente ?? "").trim() || null, message: params.agenteError.trim() } : null;
 
   return {
     selectedSku, campaignSku, marginSku, intent, q, categoria, showReading, policyError,
-    explorado: params.explorado === "1",
-    guia: params.guia === "1",
+    explorado: params.explorado === "1", guia: params.guia === "1",
   };
 }

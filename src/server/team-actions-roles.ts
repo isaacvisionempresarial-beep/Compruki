@@ -11,16 +11,11 @@ export { updateRoleAction } from "@/server/team-actions-roles-update";
 export async function createRoleAction(_state: TeamActionState, formData: FormData): Promise<TeamActionState> {
   const access = await assertPermission("users_manage");
   if (!access) return { error: "No tienes permiso para crear roles.", ok: null, members: [], roles: [] };
-
   try {
-    await createTeamRole(access.tenantId, {
-      label: String(formData.get("label") || ""), description: String(formData.get("description") || ""), permissions: parsePermissionsForm(formData),
-    });
+    await createTeamRole(access.tenantId, { label: String(formData.get("label") || ""), description: String(formData.get("description") || ""), permissions: parsePermissionsForm(formData) });
     revalidatePath("/panel/usuarios");
-    const data = await teamActionsSnapshot(access.tenantId);
-    return { error: null, ok: "Rol creado.", ...data };
+    return { error: null, ok: "Rol creado.", ...(await teamActionsSnapshot(access.tenantId)) };
   } catch (error) {
-    const data = await teamActionsSnapshot(access.tenantId);
-    return { error: error instanceof Error ? error.message : "No se pudo crear el rol.", ok: null, ...data };
+    return { error: error instanceof Error ? error.message : "No se pudo crear el rol.", ok: null, ...(await teamActionsSnapshot(access.tenantId)) };
   }
 }

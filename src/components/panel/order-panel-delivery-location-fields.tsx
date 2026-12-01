@@ -10,10 +10,7 @@ export function DeliveryLocationFields({
 }: DeliveryLocationFieldsProps) {
   return (
     <>
-      <DeliveryLocationRegionFields
-        orderId={orderId} department={department} city={city} departments={departments}
-        cities={cities} setDepartment={setDepartment} setCity={setCity}
-      />
+      <DeliveryLocationRegionFields orderId={orderId} department={department} city={city} departments={departments} cities={cities} setDepartment={setDepartment} setCity={setCity} />
       <DeliveryLocationAddressFields
         orderId={orderId} address={address} reference={reference} setAddress={setAddress} setReference={setReference}
         providerRef={providerRef}

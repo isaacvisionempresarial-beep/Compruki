@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import { CatalogScreen } from "@/components/panel/catalog-screen";
-import { listProducts } from "@/server/catalog-store";
-import { listOrders } from "@/server/order-store";
-import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
-import { listOpenProductQuestionCountBySku } from "@/server/product-questions";
-import { parseCatalogFilter } from "@/app/panel/catalogo/page-filter";
+import { renderCatalogPage } from "@/app/panel/catalogo/page-body";
 
 export const metadata: Metadata = {
   title: "Catálogo",
@@ -14,14 +9,5 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ filtro?: string }> }) {
-  const initialFilter = parseCatalogFilter((await searchParams).filtro);
-  const [products, orders, access, openQuestionCounts] = await Promise.all([
-    listProducts(), listOrders(), requirePanelAccess(), listOpenProductQuestionCountBySku(),
-  ]);
-  return (
-    <CatalogScreen
-      products={products} orders={orders} canManageCommerce={hasPermission(access, "catalog_manage")}
-      openQuestionCounts={openQuestionCounts} initialFilter={initialFilter}
-    />
-  );
+  return renderCatalogPage((await searchParams).filtro);
 }

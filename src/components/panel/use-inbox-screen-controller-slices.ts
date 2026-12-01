@@ -10,18 +10,12 @@ export type { UseInboxScreenControllerSlicesInput } from "@/components/panel/use
 
 export function useInboxScreenControllerSlices(input: UseInboxScreenControllerSlicesInput) {
   const session = useInboxScreenSession(input);
-
   const navigation = useInboxScreenNavigation({
-    conversations: session.conversations, activeId: session.activeId, actorUserId: input.actorUserId,
-    crmById: session.crmById, filterBadges: input.filterBadges, filter: session.filter, setFilter: session.setFilter,
-    stageFilter: session.stageFilter, setStageFilter: session.setStageFilter, query: session.query,
-    panelQuery: session.panelQuery, assignees: input.assignees, setBundle: session.setBundle,
-    setMobilePane: session.setMobilePane, setQueueNotice: session.setQueueNotice,
-    selectAction: session.actions.selectAction, assignAction: session.actions.assignAction,
-    sendState: session.actions.sendState, openFromNoticeRef: session.openFromNoticeRef,
+    conversations: session.conversations, activeId: session.activeId, actorUserId: input.actorUserId, crmById: session.crmById, filterBadges: input.filterBadges,
+    filter: session.filter, setFilter: session.setFilter, stageFilter: session.stageFilter, setStageFilter: session.setStageFilter, query: session.query, panelQuery: session.panelQuery,
+    assignees: input.assignees, setBundle: session.setBundle, setMobilePane: session.setMobilePane, setQueueNotice: session.setQueueNotice,
+    selectAction: session.actions.selectAction, assignAction: session.actions.assignAction, sendState: session.actions.sendState, openFromNoticeRef: session.openFromNoticeRef,
   });
-
   const activeThread = useInboxScreenActiveThread(buildInboxScreenControllerSlicesThreadInput(input, session, navigation));
-
   return { session, navigation, activeThread };
 }

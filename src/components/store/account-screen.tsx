@@ -13,15 +13,7 @@ export function AccountScreen({ nextPath, signedIn, displayName, email, phone, e
   const [mode, setMode] = useState<AccountMode>(initialMode);
 
   if (signedIn) {
-    return (
-      <AccountScreenSignedIn
-        displayName={displayName ?? ""}
-        email={email ?? ""}
-        phone={phone ?? ""}
-        emailOrderUpdates={emailOrderUpdates !== false}
-        orders={orders ?? []}
-      />
-    );
+    return <AccountScreenSignedIn displayName={displayName ?? ""} email={email ?? ""} phone={phone ?? ""} emailOrderUpdates={emailOrderUpdates !== false} orders={orders ?? []} />;
   }
 
   return <AccountScreenAuth nextPath={nextPath} mode={mode} setMode={setMode} bootError={bootError} />;

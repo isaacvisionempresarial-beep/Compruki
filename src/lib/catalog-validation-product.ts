@@ -3,9 +3,7 @@ import { validateVariants } from "@/lib/catalog-validation-variants";
 import { validateProductMoney } from "@/lib/catalog-validation-product-money";
 
 export function validateProduct(draft: ProductDraft, products: CatalogProduct[]) {
-  const title = draft.title.trim();
-  const sku = draft.sku.trim().toUpperCase();
-  const externalRef = draft.externalRef.trim();
+  const title = draft.title.trim(), sku = draft.sku.trim().toUpperCase(), externalRef = draft.externalRef.trim();
 
   if (!title) return "Escribe el nombre del producto.";
   if (title.length > 120) return "El nombre no puede pasar de 120 caracteres.";
@@ -21,7 +19,5 @@ export function validateProduct(draft: ProductDraft, products: CatalogProduct[])
   if (category.length > 40) return "La categoría no puede pasar de 40 caracteres.";
   if (category && !/^[\p{L}\p{N}]+(?: [\p{L}\p{N}]+)*$/u.test(category)) return "La categoría usa letras y números. Puedes separar palabras con un espacio.";
 
-  const variantError = validateVariants(draft);
-  if (variantError) return variantError;
-  return validateProductMoney(draft);
+  return validateVariants(draft) || validateProductMoney(draft);
 }

@@ -16,9 +16,7 @@ export function useInboxScreenSession({
   const bundleSlice = useInboxScreenSessionBundle({
     actions, initialConversations, initialActiveId, initialMessages, initialActiveOrders, initialActiveOrderExtra,
     initialActiveFollowup, initialActiveFollowups, initialCrmById,
-    activeStampRef: ui.activeStampRef,
-    prevActiveForStampRef: ui.prevActiveForStampRef,
-    setMobilePane: ui.setMobilePane,
+    activeStampRef: ui.activeStampRef, prevActiveForStampRef: ui.prevActiveForStampRef, setMobilePane: ui.setMobilePane,
   });
 
   return { actions, ...ui, ...bundleSlice };

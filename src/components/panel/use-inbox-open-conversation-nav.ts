@@ -18,14 +18,7 @@ export function createInboxOpenConversationNav(input: UseInboxOpenConversationIn
     openConversation(conversationId, { claimIfFree: true });
   };
 
-  const openNextCrm = createOpenNextCrm({
-    navIsCrm,
-    navQueue,
-    crmQueue,
-    activeId,
-    filter,
-    openCrmQueue,
-  });
+  const openNextCrm = createOpenNextCrm({ navIsCrm, navQueue, crmQueue, activeId, filter, openCrmQueue });
 
   return { openReply, openCrmQueue, openNextReply, openPrevReply, openNextCrm };
 }

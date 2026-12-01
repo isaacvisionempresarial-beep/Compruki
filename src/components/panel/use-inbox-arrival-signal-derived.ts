@@ -9,19 +9,13 @@ export function pickInboxArrivalNotice(conversations: InboxConversation[]): Inbo
     .filter((item) => item.unreadCount > 0)
     .sort((a, b) => (b.lastMessageAt || "").localeCompare(a.lastMessageAt || ""))[0];
   if (!candidate) return null;
-  return {
-    id: candidate.id,
-    name: candidate.contactName || candidate.phone,
-    preview: candidate.lastMessagePreview || "Nuevo mensaje",
-  };
+  return { id: candidate.id, name: candidate.contactName || candidate.phone, preview: candidate.lastMessagePreview || "Nuevo mensaje" };
 }
 
 export function claimInboxArrivalNotice( conversations: InboxConversation[], unreadTotal: number ): InboxArrivalNotice | null {
   const notice = pickInboxArrivalNotice(conversations);
-  if (!notice) return null;
-  const candidate = conversations.find((item) => item.id === notice.id);
-  if (!candidate) return null;
+  const candidate = notice ? conversations.find((item) => item.id === notice.id) : undefined;
+  if (!notice || !candidate) return null;
   const key = `inbox:${candidate.id}:${candidate.lastMessageAt}:${unreadTotal}`;
-  if (!claimInboxArrivalSignal(key)) return null;
-  return notice;
+  return claimInboxArrivalSignal(key) ? notice : null;
 }

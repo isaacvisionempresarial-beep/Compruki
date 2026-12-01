@@ -8,20 +8,10 @@ export async function createCustomerProfile(user: User, displayName: string): Pr
   const supabase = createAdminSupabase();
   const name = displayName.replace(/\s+/g, " ").slice(0, 80);
   const { error } = await supabase.from("customer_profiles").upsert(
-    {
-      user_id: user.id,
-      tenant_id: tenantId,
-      display_name: name, phone: "", email_order_updates: true, updated_at: new Date().toISOString(),
-    },
+    { user_id: user.id, tenant_id: tenantId, display_name: name, phone: "", email_order_updates: true, updated_at: new Date().toISOString() },
     { onConflict: "user_id" },
   );
-
-  if (error) {
-    if (error.message.includes("schema cache") || error.message.includes("does not exist")) {
-      return { userId: user.id, tenantId, displayName: name, phone: "", emailOrderUpdates: true, email: user.email ?? "" };
-    }
-    throw new Error(`No se pudo crear el perfil de comprador: ${error.message}`);
-  }
-
+  const schemaMissing = !!error && (error.message.includes("schema cache") || error.message.includes("does not exist"));
+  if (error && !schemaMissing) throw new Error(`No se pudo crear el perfil de comprador: ${error.message}`);
   return { userId: user.id, tenantId, displayName: name, phone: "", emailOrderUpdates: true, email: user.email ?? "" };
 }

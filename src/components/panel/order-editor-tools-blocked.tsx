@@ -13,11 +13,7 @@ export function OrderEditorToolsBlocked({ order, confirmBlocked, resolveBlocked 
         <span className="mt-0.5 block text-sm font-semibold text-muted">Herramientas bloqueadas y mensaje al cliente</span>
       </summary>
       <OrderEditorToolsBlockedTools order={order} confirmBlocked={confirmBlocked} resolveBlocked={resolveBlocked} />
-      <OrderEditorToolsBlockedNotices
-        order={order}
-        confirmBlocked={confirmBlocked}
-        resolveBlocked={resolveBlocked}
-      />
+      <OrderEditorToolsBlockedNotices order={order} confirmBlocked={confirmBlocked} resolveBlocked={resolveBlocked} />
     </details>
   );
 }

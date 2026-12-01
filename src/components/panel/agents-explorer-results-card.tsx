@@ -9,18 +9,12 @@ export function AgentsExplorerResultsCard({ product }: { product: ExplorerShortl
   return (
     <li className="elevate-1 rounded-[14px] border border-line bg-card px-4 py-3">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Ficha</p>
-          <h3 className="mt-0.5 text-sm font-semibold">{product.title}</h3>
-          <p className="mt-0.5 text-xs text-muted">{product.sku}{product.externalRef ? ` · ref ${product.externalRef}` : ""}</p>
-        </div>
+        <div><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Ficha</p><h3 className="mt-0.5 text-sm font-semibold">{product.title}</h3><p className="mt-0.5 text-xs text-muted">{product.sku}{product.externalRef ? ` · ref ${product.externalRef}` : ""}</p></div>
         <span className="shrink-0 rounded-[10px] border border-line px-2 py-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Local</span>
       </div>
       <p className="mt-2 text-sm text-muted">{product.category} · {publicationLabel(product)} · Precio de la ficha {formatCop(product.price)}</p>
       <p className="mt-1 text-sm">Margen estimado {formatCop(product.margin)}. No es dinero cobrado.{product.variants.length > 0 ? ` · ${product.variants.length} variantes` : ""}</p>
-      <nav aria-label="Línea" className="mt-2 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Línea</span><Link href={`/panel/catalogo/${encodeURIComponent(product.sku)}`} className={linkCls}>Abrir en catálogo</Link>
-      </nav>
+      <nav aria-label="Línea" className="mt-2 flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Línea</span><Link href={`/panel/catalogo/${encodeURIComponent(product.sku)}`} className={linkCls}>Abrir en catálogo</Link></nav>
     </li>
   );
 }

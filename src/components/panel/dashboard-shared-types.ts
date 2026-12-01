@@ -13,11 +13,6 @@ export type AgentPendingSummary = {
   }>;
 };
 
-export type AgentHomeBriefView = {
-  openaiConnected: boolean;
-  periodLabel: string;
-  monthRuns: number;
-  monthCostEstimateCop: number;
-};
+export type AgentHomeBriefView = { openaiConnected: boolean; periodLabel: string; monthRuns: number; monthCostEstimateCop: number; };
 
 export type DashboardOpsCard = { label: string; value: number; href: string; tone: "ok" | "warn" | "danger"; };

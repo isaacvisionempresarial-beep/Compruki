@@ -2,9 +2,7 @@ import type { CrmContact } from "@/lib/crm-contacts";
 import { crmCtrl as ctrl, type CrmAssignee } from "@/components/panel/customers-screen-shared";
 import { CustomersContactsPanelCardFormSelects } from "@/components/panel/customers-contacts-panel-card-form-selects";
 
-export function CustomersContactsPanelCardFormFields({ contact, assignees, tableReady, crmProReady }: {
-  contact: CrmContact; assignees: CrmAssignee[]; tableReady: boolean; crmProReady: boolean;
-}) {
+export function CustomersContactsPanelCardFormFields({ contact, assignees, tableReady, crmProReady }: { contact: CrmContact; assignees: CrmAssignee[]; tableReady: boolean; crmProReady: boolean }) {
   return (
     <>
       <input type="hidden" name="phone" value={contact.phone} />

@@ -2,11 +2,7 @@ import { formatWindowLeft } from "@/lib/format";
 import type { InboxFilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function conversationPassesWindowFilters(
-  item: InboxConversation,
-  filter: InboxFilterId,
-  now: number,
-) {
+export function conversationPassesWindowFilters(item: InboxConversation, filter: InboxFilterId, now: number) {
   if (filter === "awaiting" && item.lastDirection !== "inbound") return false;
   if (filter === "urgent") {
     if (item.lastDirection !== "inbound" || item.status === "closed") return false;

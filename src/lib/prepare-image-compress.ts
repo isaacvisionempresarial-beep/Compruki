@@ -2,12 +2,7 @@ export const MAX_BYTES = 1_200_000;
 
 export async function compress(bitmap: ImageBitmap, name: string) {
   for (const edge of [1600, 1280, 1024, 800]) {
-    for (const quality of [0.85, 0.7, 0.55, 0.4]) {
-      const blob = await draw(bitmap, edge, quality);
-      if (blob && blob.size > 0 && blob.size <= MAX_BYTES) {
-        return new File([blob], name, { type: "image/jpeg" });
-      }
-    }
+    for (const quality of [0.85, 0.7, 0.55, 0.4]) { const blob = await draw(bitmap, edge, quality); if (blob && blob.size > 0 && blob.size <= MAX_BYTES) { return new File([blob], name, { type: "image/jpeg" }); } }
   }
   return null;
 }

@@ -7,15 +7,11 @@ import { mergePinnedAndActiveConversations } from "@/server/whatsapp-inbox-pack-
 
 export async function loadPackConversations(
   tenantId: string, activeId: string | null, opts?: { pressureFilter?: InboxPressureFilter | null; actorUserId?: string },
-): Promise<{
-  conversations: InboxConversation[]; crmById: Record<string, PhoneFollowupChip>; followups: Awaited<ReturnType<typeof listOpenFollowups>>;
-}> {
+): Promise<{ conversations: InboxConversation[]; crmById: Record<string, PhoneFollowupChip>; followups: Awaited<ReturnType<typeof listOpenFollowups>> }> {
   const pressureFilter = opts?.pressureFilter ?? null, actorUserId = opts?.actorUserId ?? "";
   const [recentConversations, followups, pressureRows] = await Promise.all([
     listInboxConversations(tenantId), listOpenFollowups(400).catch(() => []),
-    pressureFilter
-      ? listInboxConversationsForPressure(tenantId, pressureFilter, actorUserId, 80).catch(() => [])
-      : Promise.resolve([] as InboxConversation[]),
+    pressureFilter ? listInboxConversationsForPressure(tenantId, pressureFilter, actorUserId, 80).catch(() => []) : Promise.resolve([] as InboxConversation[]),
   ]);
   const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
   const conversations = await mergePinnedAndActiveConversations({ tenantId, activeId, recent: recentConversations, pressureRows, chipsByPhone });

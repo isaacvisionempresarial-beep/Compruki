@@ -1,18 +1,14 @@
 import { normalizeCrmPhone, recentOrdersForPhone } from "@/lib/crm-contacts";
 import { createFollowup } from "@/server/followups";
 import { listOrders } from "@/server/order-store";
-import { dueAtFromInboxPreset, readInboxFollowupPriority } from "@/server/whatsapp-inbox-crm-actions-shared";
+import { readInboxFollowupForm } from "@/server/whatsapp-inbox-crm-actions-create-form";
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
 
 export async function createFollowupFromConversation(input: {
   conversation: InboxConversation; formData: FormData; actorName: string; actorUserId: string;
 }) {
   const { phone, contactName, pipelineStage } = input.conversation;
-  const note = String(input.formData.get("note") || "").trim() || "Seguimiento desde Inbox WhatsApp";
-  const duePreset = String(input.formData.get("duePreset") || "").trim();
-  const dueAt = dueAtFromInboxPreset(duePreset, String(input.formData.get("dueAt") || "").trim());
-  const priority = readInboxFollowupPriority(String(input.formData.get("priority") || "normal"));
-  const assignSelf = String(input.formData.get("assignSelf") || "") === "1";
+  const { note, duePreset, dueAt, priority, assignSelf } = readInboxFollowupForm(input.formData);
   const localPhone = phone.startsWith("57") && phone.length === 12 ? phone.slice(2) : phone;
   const phoneKey = normalizeCrmPhone(localPhone) || localPhone;
   const latestOrder = recentOrdersForPhone(await listOrders().catch(() => []), phone).shown[0];

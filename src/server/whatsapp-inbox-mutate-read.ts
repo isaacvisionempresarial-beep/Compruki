@@ -1,23 +1,12 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import { requireMetaWaEnv, metaWaConfigured } from "@/server/whatsapp/env";
-import { markWhatsAppInboundRead } from "@/server/whatsapp/meta-client";
-import { listInboxMessages } from "@/server/whatsapp-inbox-read";
+import { signalWhatsAppReadReceipt } from "@/server/whatsapp-inbox-mutate-read-receipt";
 
 export { assertCustomerServiceWindow } from "@/server/whatsapp-inbox-mutate-window";
+export { signalWhatsAppReadReceipt };
 
 export async function markConversationRead(tenantId: string, conversationId: string) {
   await createAdminSupabase().from("whatsapp_conversations").update({ unread_count: 0, updated_at: new Date().toISOString() }).eq("tenant_id", tenantId).eq("id", conversationId);
   await signalWhatsAppReadReceipt(tenantId, conversationId, { typing: false });
-}
-
-/** Leído (+ opcional «escribiendo…») hacia Meta con el último wamid entrante. */
-export async function signalWhatsAppReadReceipt(tenantId: string, conversationId: string, opts?: { typing?: boolean }) {
-  if (!metaWaConfigured()) return;
-  try {
-    const waId = [...(await listInboxMessages(tenantId, conversationId, 40))].reverse().find((msg) => msg.direction === "inbound")?.waMessageId?.trim() || "";
-    if (!waId || waId.startsWith("local:") || !waId.startsWith("wamid")) return;
-    await markWhatsAppInboundRead(requireMetaWaEnv(), waId, { typing: Boolean(opts?.typing) });
-  } catch { /* No bloquea el Inbox si Meta falla. */ }
 }
 
 export async function markAllInboxRead(tenantId: string): Promise<number> {

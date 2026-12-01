@@ -13,15 +13,10 @@ export function WhatsAppScreen({ connection: initialConnection, recent: initialR
   const wa = useWhatsAppScreenActions(initialConnection, initialRecent, initialTemplates);
 
   return (
-    <div className="mx-auto max-w-[1100px] pb-8">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Operación</p>
-      <h1 className="mt-0.5 text-[24px] leading-7 font-extrabold tracking-tight">WhatsApp</h1>
-      <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
+    <div className="mx-auto max-w-[1100px] pb-8"><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Operación</p><h1 className="mt-0.5 text-[24px] leading-7 font-extrabold tracking-tight">WhatsApp</h1><p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
         Meta Cloud API · conexión del número, webhook y prueba de envío. Conversaciones en{" "}
         <Link href="/panel/inbox" className="font-semibold text-ink underline-offset-2 hover:underline">Inbox</Link>
         . Acceso: {roleLabel}.
-      </p>
-      <WhatsAppScreenPanels wa={wa} webhookUrl={webhookUrl} />
-    </div>
+      </p><WhatsAppScreenPanels wa={wa} webhookUrl={webhookUrl} /></div>
   );
 }

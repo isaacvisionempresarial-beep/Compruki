@@ -6,17 +6,14 @@ import type { CampaignLinkFullLayoutProps } from "@/components/panel/catalog-cam
 export function CampaignLinkFullLayout({ product, path, copied, onCopy }: CampaignLinkFullLayoutProps) {
   return (
     <div className="mt-1">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Campaña</p>
-      <p className="mt-0.5 text-sm font-semibold">Enlace de campaña</p>
+      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Campaña</p><p className="mt-0.5 text-sm font-semibold">Enlace de campaña</p>
       <p className="mt-1 text-xs leading-5 break-all text-muted" title={path}>{path}</p>
       {product.available ? null : <p className="text-xs leading-5 text-warning">La página se abre, pero ahora no se puede pedir.</p>}
       <nav aria-label="Vista" className="mt-2 flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
         <a href={path} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">Abrir página</a>
         <button type="button" aria-label={`Copiar enlace de ${product.title}`} onClick={onCopy}
-          className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">
-          {copied === "ok" ? "Enlace copiado" : "Copiar enlace"}
-        </button>
+          className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">{copied === "ok" ? "Enlace copiado" : "Copiar enlace"}</button>
       </nav>
       <CampaignLinkFullCopyStatus copied={copied} />
     </div>

@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  clearCustomerDraftCache,
-  getCustomerDraftPreview,
-  rememberCustomerDraft,
-  type CustomerMessageDraft,
-} from "@/server/agent-customer-draft";
+import { clearCustomerDraftCache, getCustomerDraftPreview, rememberCustomerDraft, type CustomerMessageDraft } from "@/server/agent-customer-draft";
 
 describe("cache borrador cliente", () => {
   it("recuerda el borrador tras Generar", () => {

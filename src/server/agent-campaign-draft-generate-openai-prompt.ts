@@ -12,14 +12,8 @@ export const CAMPAIGN_DRAFT_SYSTEM = [
 
 export function campaignDraftUserPayload(facts: ProductFacts) {
   return {
-    sku: facts.sku,
-    title: facts.title,
-    category: facts.category,
-    priceLabel: facts.priceLabel,
-    published: facts.published,
-    available: facts.available,
-    variants: facts.variants.slice(0, 8),
-    description: facts.description.slice(0, 500),
-    highlights: facts.highlights.slice(0, 300),
+    sku: facts.sku, title: facts.title, category: facts.category, priceLabel: facts.priceLabel,
+    published: facts.published, available: facts.available, variants: facts.variants.slice(0, 8),
+    description: facts.description.slice(0, 500), highlights: facts.highlights.slice(0, 300),
   };
 }

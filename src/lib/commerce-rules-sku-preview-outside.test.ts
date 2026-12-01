@@ -9,15 +9,12 @@ describe("precio de la ficha", () => {
     const confirmed = (number: string) => order({ number, status: "confirmado" });
     expect(skuCostPreviewNote([confirmed("P-2070")], "SKU-1", previewGuide, "este período")).not.toContain("Fuera de este período");
     const outsidePreview = skuCostPreviewNote([confirmed("P-2070")], "SKU-1", previewGuide, "este período", [confirmed("P-2080"), order({ number: "P-2081", status: "cancelado" })]);
-    expect(outsidePreview).toContain("Fuera de este período");
-    expect(outsidePreview).toContain("el margen estimado de P-2080 pasa de $30.000 a $20.000");
-    expect(outsidePreview).toContain("La ficha también copia esos pedidos");
+    for (const text of ["Fuera de este período", "el margen estimado de P-2080 pasa de $30.000 a $20.000", "La ficha también copia esos pedidos"]) expect(outsidePreview).toContain(text);
     for (const text of ["P-2081", "3001234567", "Calle 10"]) expect(outsidePreview).not.toContain(text);
     const inside = [order({ number: "P-2074", status: "confirmado", lines })];
     const onlyOutside = skuCostPreviewNote(inside, "SKU-1", previewGuide, "este período", [confirmed("P-2080")]);
     expect(onlyOutside).toContain("P-2080");
-    expect(onlyOutside).not.toContain("P-2074");
-    expect(onlyOutside).not.toContain("3001234567");
+    for (const text of ["P-2074", "3001234567"]) expect(onlyOutside).not.toContain(text);
     expect(skuCostPreviewNote(inside, "SKU-1", previewGuide)).toBe("");
   });
 });

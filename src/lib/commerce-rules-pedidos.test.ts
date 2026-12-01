@@ -13,12 +13,7 @@ describe("pedidos y antiabuso", () => {
   });
 
   it("deja reabrir el mismo pendiente y frena el cuarto distinto", () => {
-    const pending = [
-      order({ status: "pendiente_confirmacion", phone: "3001234567" }),
-      order({ status: "pendiente_confirmacion", phone: "3001234567", id: "b" }),
-      order({ status: "pendiente_confirmacion", phone: "3001234567", id: "c" }),
-      order({ status: "confirmado", phone: "3001234567", id: "d" }),
-    ];
+    const pending = [order({ status: "pendiente_confirmacion", phone: "3001234567" }), order({ status: "pendiente_confirmacion", phone: "3001234567", id: "b" }), order({ status: "pendiente_confirmacion", phone: "3001234567", id: "c" }), order({ status: "confirmado", phone: "3001234567", id: "d" })];
     expect(pendingPhoneIsFull(pending, "3001234567")).toBe(true);
     expect(pendingPhoneIsFull(pending, "3010000000")).toBe(false);
   });

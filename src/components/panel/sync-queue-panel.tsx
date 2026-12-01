@@ -1,19 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
-import type { DropiEnqueueState } from "@/lib/dropi-provider";
-import { enqueueDropiSend, recordOperationalNotice } from "@/server/dropi-connection";
 import { SyncQueueJobsList, SyncQueueWaitingList } from "@/components/panel/sync-queue-jobs";
 import { SyncQueuePanelHead } from "@/components/panel/sync-queue-panel-head";
 import { SyncQueuePanelStatus } from "@/components/panel/sync-queue-panel-status";
 import { partitionSyncQueuePanel } from "@/components/panel/sync-queue-panel-derived";
+import { useSyncQueuePanelActions } from "@/components/panel/use-sync-queue-panel-actions";
 import type { SyncQueuePanelProps } from "@/components/panel/sync-queue-panel-props";
 
-const queueInitial: DropiEnqueueState = { error: null, message: null };
-
 export function SyncQueuePanel({ orders, jobs, tableReady, tableDetail, canEnqueue }: SyncQueuePanelProps) {
-  const [queueState, queueAction, queuePending] = useActionState(enqueueDropiSend, queueInitial);
-  const [noticeState, noticeAction, noticePending] = useActionState(recordOperationalNotice, queueInitial);
+  const { queueState, queueAction, queuePending, noticeState, noticeAction, noticePending } = useSyncQueuePanelActions();
   const { waiting, blockedJobs, noticeJobs, reconciledJobs } = partitionSyncQueuePanel(orders, jobs);
 
   return (

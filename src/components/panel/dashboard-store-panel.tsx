@@ -7,14 +7,9 @@ import type { DashboardStoreStatCard, DashboardStoreSummary } from "@/components
 import { type Period } from "@/lib/demo-data";
 import { type CloseBasis } from "@/lib/store-order";
 
-export function DashboardStorePanel({
-  storePeriod, basis, onPeriodChange, onBasisChange, storeCards, storeSummary, periodShift, canManageOrderMoney,
-}: {
-  storePeriod: Period; basis: CloseBasis;
-  onPeriodChange: (period: Period) => void; onBasisChange: (basis: CloseBasis) => void;
-  storeCards: DashboardStoreStatCard[]; storeSummary: DashboardStoreSummary;
-  periodShift: string | null; canManageOrderMoney: boolean;
-}) {
+export function DashboardStorePanel({ storePeriod, basis, onPeriodChange, onBasisChange, storeCards, storeSummary, periodShift, canManageOrderMoney }: {
+  storePeriod: Period; basis: CloseBasis; onPeriodChange: (period: Period) => void; onBasisChange: (basis: CloseBasis) => void;
+  storeCards: DashboardStoreStatCard[]; storeSummary: DashboardStoreSummary; periodShift: string | null; canManageOrderMoney: boolean; }) {
   return (
     <section className="mt-4" aria-labelledby="tienda-titulo">
       <DashboardStorePanelControls storePeriod={storePeriod} basis={basis} onPeriodChange={onPeriodChange} onBasisChange={onBasisChange} />

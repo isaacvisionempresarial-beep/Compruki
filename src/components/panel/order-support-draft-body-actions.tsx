@@ -10,13 +10,9 @@ export function OrderSupportDraftBodyActions({ copied, waHref, onCopyNote }: Ord
     <>
       <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        <button type="button" title="Copiarlo no envía el mensaje." onClick={onCopyNote} className={btnCls}>
-          {copied === "ok" ? "Aviso copiado" : "Copiar aviso"}
-        </button>
+        <button type="button" title="Copiarlo no envía el mensaje." onClick={onCopyNote} className={btnCls}>{copied === "ok" ? "Aviso copiado" : "Copiar aviso"}</button>
         {waHref ? (
-          <a href={waHref} target="_blank" rel="noopener noreferrer" title="Abre WhatsApp con el aviso. Compruki no envía ni resuelve." className={btnCls}>
-            Abrir WhatsApp
-          </a>
+          <a href={waHref} target="_blank" rel="noopener noreferrer" title="Abre WhatsApp con el aviso. Compruki no envía ni resuelve." className={btnCls}>Abrir WhatsApp</a>
         ) : null}
       </nav>
       <OrderSupportDraftBodyActionsFeedback copied={copied} waHref={waHref} />

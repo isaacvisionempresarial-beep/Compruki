@@ -2,18 +2,9 @@ import type { ProductEditorProductFieldsProps } from "@/components/panel/product
 
 export function productEditorProductFieldsIdentity(props: ProductEditorProductFieldsProps) {
   return {
-    title: props.title,
-    setTitle: props.setTitle,
-    sku: props.sku,
-    setSku: props.setSku,
-    externalRef: props.externalRef,
-    setExternalRef: props.setExternalRef,
-    category: props.category,
-    setCategory: props.setCategory,
-    variantsText: props.variantsText,
-    setVariantsText: props.setVariantsText,
-    sizeKind: props.sizeKind,
-    setSizeKind: props.setSizeKind,
+    title: props.title, setTitle: props.setTitle, sku: props.sku, setSku: props.setSku,
+    externalRef: props.externalRef, setExternalRef: props.setExternalRef, category: props.category, setCategory: props.setCategory,
+    variantsText: props.variantsText, setVariantsText: props.setVariantsText, sizeKind: props.sizeKind, setSizeKind: props.setSizeKind,
     canManageCommerce: props.canManageCommerce,
   };
 }

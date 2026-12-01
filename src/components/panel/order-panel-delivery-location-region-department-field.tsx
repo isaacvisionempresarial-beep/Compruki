@@ -8,11 +8,8 @@ export function DeliveryLocationRegionDepartmentField({ orderId, department, dep
   return (
     <label className="text-sm font-semibold" htmlFor={`entrega-departamento-${orderId}`}>
       Departamento
-      <select
-        id={`entrega-departamento-${orderId}`} name="department" autoComplete="address-level1" value={department}
-        onChange={(event) => { setDepartment(event.target.value); setCity(""); }}
-        className={freightInput}
-      >
+      <select id={`entrega-departamento-${orderId}`} name="department" autoComplete="address-level1" value={department}
+        onChange={(event) => { setDepartment(event.target.value); setCity(""); }} className={freightInput}>
         <option value="">Sin departamento</option>
         {departments.map((item) => <option key={item} value={item}>{item}</option>)}
       </select>

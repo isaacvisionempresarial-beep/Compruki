@@ -11,13 +11,9 @@ export function extensionFor(contentType: MediaContentType) {
   return contentType === "image/png" ? ".png" : contentType === "image/webp" ? ".webp" : contentType === "video/mp4" ? ".mp4" : ".jpg";
 }
 
-export function mediaObjectKey(tenantId: string, productId: string, assetId: string, contentType: MediaContentType) {
-  return `${tenantId}/${productId}/${assetId}${extensionFor(contentType)}`;
-}
+export const mediaObjectKey = (tenantId: string, productId: string, assetId: string, contentType: MediaContentType) => `${tenantId}/${productId}/${assetId}${extensionFor(contentType)}`;
 
-export function mediaObjectPrefix(tenantId: string, productId: string) {
-  return `${tenantId}/${productId}`;
-}
+export const mediaObjectPrefix = (tenantId: string, productId: string) => `${tenantId}/${productId}`;
 
 /** Ruta local histórica: data/images/{productId} o {productId}--{assetId} */
 export function localAssetPath(productId: string, assetId: string) {

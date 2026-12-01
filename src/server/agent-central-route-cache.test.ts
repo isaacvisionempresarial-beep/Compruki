@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  clearCentralRoutePreviewCache, parseOpenAIRoutePlan, planRouteFromRules,
-  rememberCentralRoute, getRememberedCentralRoute, type CentralRouteResult,
-} from "@/server/agent-central";
+import { clearCentralRoutePreviewCache, parseOpenAIRoutePlan, planRouteFromRules, rememberCentralRoute, getRememberedCentralRoute, type CentralRouteResult } from "@/server/agent-central";
 
 describe("cache de ruta Central", () => {
   it("recuerda el resultado para no re-enrutar al recargar", () => {

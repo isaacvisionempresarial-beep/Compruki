@@ -1,26 +1,16 @@
 "use client";
-
-import { useActionState, useState } from "react";
-import { normalizeOrderNumber, normalizePhone } from "@/lib/store-order";
-import { lookupOrderAction, type LookupOrderState } from "@/server/customer-lookup";
 import { LookupScreenHero } from "@/components/store/lookup-screen-hero";
 import { LookupScreenForm } from "@/components/store/lookup-screen-form";
 import { LookupScreenNav } from "@/components/store/lookup-screen-nav";
-
-const initialState: LookupOrderState = { error: null };
-
+import { useLookupScreenState } from "@/components/store/lookup-screen-state";
 export function LookupScreen() {
-  const [state, formAction, pending] = useActionState(lookupOrderAction, initialState);
-  const [number, setNumber] = useState(""), [phone, setPhone] = useState("");
-  const orderNumber = normalizeOrderNumber(number), phoneNumber = normalizePhone(phone);
-  const canSearch = /^P-\d{4,6}$/.test(orderNumber) && /^3\d{9}$/.test(phoneNumber);
-
+  const form = useLookupScreenState();
   return (
     <div className="mx-auto max-w-xl space-y-3">
       <LookupScreenHero />
       <LookupScreenForm
-        formAction={formAction} pending={pending} number={number} setNumber={setNumber} phone={phone} setPhone={setPhone}
-        orderNumber={orderNumber} phoneNumber={phoneNumber} canSearch={canSearch} state={state}
+        formAction={form.formAction} pending={form.pending} number={form.number} setNumber={form.setNumber} phone={form.phone} setPhone={form.setPhone}
+        orderNumber={form.orderNumber} phoneNumber={form.phoneNumber} canSearch={form.canSearch} state={form.state}
       />
       <LookupScreenNav />
     </div>

@@ -10,10 +10,7 @@ export function StatusChip({ label, ok, positive = false }: { label: string; ok:
   const tone = ok || positive ? "border-line text-ink" : "border-line text-muted";
   return (
     <span className={`inline-flex h-9 items-center rounded-[10px] border bg-card px-3 text-xs font-semibold ${tone}`}>
-      <span
-        className={`mr-2 h-2 w-2 rounded-full ${ok ? "bg-accent" : positive ? "bg-accent" : "bg-coral"}`}
-        aria-hidden="true"
-      />
+      <span className={`mr-2 h-2 w-2 rounded-full ${ok ? "bg-accent" : positive ? "bg-accent" : "bg-coral"}`} aria-hidden="true" />
       {label}: {ok ? "sí" : positive ? "sí" : "no"}
     </span>
   );

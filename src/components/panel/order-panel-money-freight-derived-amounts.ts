@@ -9,14 +9,11 @@ export function freightFormAmounts({ order, showShipping, showCollection, showRe
   const returnReady = returnAmount !== null && returnAmount <= 5_000_000;
   const canSaveReturn = showReturn && returnReady && returnAmount !== currentReturn;
 
-  const shipAmount = shipping.trim() ? parsePesos(shipping) : null;
-  const collectionAmount = collection.trim() ? parsePesos(collection) : null;
-  const currentShip = typeof order.actualShipping === "number" ? order.actualShipping : null;
-  const currentCollection = typeof order.collectionCost === "number" ? order.collectionCost : null;
+  const shipAmount = shipping.trim() ? parsePesos(shipping) : null; const collectionAmount = collection.trim() ? parsePesos(collection) : null;
+  const currentShip = typeof order.actualShipping === "number" ? order.actualShipping : null; const currentCollection = typeof order.collectionCost === "number" ? order.collectionCost : null;
   const shipInvalid = Boolean(shipping.trim()) && (shipAmount === null || shipAmount > 5_000_000);
   const collectionInvalid = showCollection && Boolean(collection.trim()) && (collectionAmount === null || collectionAmount > 5_000_000);
-  const shipChanged = shipAmount !== currentShip;
-  const collectionChanged = showCollection && collectionAmount !== currentCollection;
+  const shipChanged = shipAmount !== currentShip; const collectionChanged = showCollection && collectionAmount !== currentCollection;
   const canSaveDelivered = showShipping && !shipInvalid && !collectionInvalid && (shipChanged || collectionChanged);
   const canSave = showReturn ? canSaveReturn : canSaveDelivered;
 

@@ -5,11 +5,7 @@ import type { UsersRolesPanelEditProps } from "@/components/panel/users-roles-pa
 
 export function UsersRolesPanelEdit({ selectedRole, saveRoleAction, savingRole }: UsersRolesPanelEditProps) {
   return (
-    <form key={selectedRole.id} action={saveRoleAction} className="mt-4 space-y-3">
-      <input type="hidden" name="roleId" value={selectedRole.id} />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="grid gap-1 text-sm"><span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Nombre</span><input name="label" defaultValue={selectedRole.label} required className="h-10 rounded-[10px] border border-line bg-canvas px-3" /></label>
-        <label className="grid gap-1 text-sm">
+    <form key={selectedRole.id} action={saveRoleAction} className="mt-4 space-y-3"><input type="hidden" name="roleId" value={selectedRole.id} /><div className="grid gap-3 sm:grid-cols-2"><label className="grid gap-1 text-sm"><span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Nombre</span><input name="label" defaultValue={selectedRole.label} required className="h-10 rounded-[10px] border border-line bg-canvas px-3" /></label><label className="grid gap-1 text-sm">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</span>
           <select name="active" defaultValue={selectedRole.active ? "true" : "false"} disabled={selectedRole.key === "owner"} className="h-10 rounded-[10px] border border-line bg-canvas px-2 disabled:opacity-60">
             <option value="true">Activo</option>

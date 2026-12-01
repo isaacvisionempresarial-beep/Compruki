@@ -1,7 +1,6 @@
 import { recordAttempt, type AttemptRule } from "@/lib/attempt-budget";
 
-const books = new Map<string, number[]>();
-const MAX_KEYS = 400;
+const books = new Map<string, number[]>(), MAX_KEYS = 400;
 
 export function takeMemoryAttempt(bucket: string, key: string, rule: AttemptRule, now: number) {
   const id = `${bucket}\n${key}`;
@@ -18,6 +17,4 @@ export function takeMemoryAttempt(bucket: string, key: string, rule: AttemptRule
 }
 
 /** Solo tests. */
-export function clearPublicAttemptBooks() {
-  books.clear();
-}
+export function clearPublicAttemptBooks() { books.clear(); }

@@ -11,16 +11,10 @@ export function StoreHomeCatalogChips({ products, category, setCategory, categor
     <div className="mt-2.5 flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Filtrar por categoría">
       <StoreHomeCategoryChip label="Todas" count={products.length} selected={category === "todas"} onSelect={() => setCategory("todas")} />
       {categories.map(([key, label]) => (
-        <StoreHomeCategoryChip
-          key={key} label={label}
-          count={products.filter((product) => product.category.trim().toLocaleLowerCase("es") === key).length}
-          selected={category === key} onSelect={() => setCategory(key)}
-        />
+        <StoreHomeCategoryChip key={key} label={label} count={products.filter((product) => product.category.trim().toLocaleLowerCase("es") === key).length}
+          selected={category === key} onSelect={() => setCategory(key)} />
       ))}
-      {hasUncategorized ? (
-        <StoreHomeCategoryChip label="Sin categoría" count={products.filter((product) => !product.category.trim()).length}
-          selected={category === "sin"} onSelect={() => setCategory("sin")} />
-      ) : null}
+      {hasUncategorized ? <StoreHomeCategoryChip label="Sin categoría" count={products.filter((product) => !product.category.trim()).length} selected={category === "sin"} onSelect={() => setCategory("sin")} /> : null}
     </div>
   );
 }

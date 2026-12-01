@@ -1,9 +1,7 @@
 export const CAMPAIGN_ORIGIN = "campana";
 const STORAGE_KEY = "store_campaign";
 
-export function campaignPath(sku: string) {
-  return `/tienda/producto/${sku}?origen=${CAMPAIGN_ORIGIN}`;
-}
+export function campaignPath(sku: string) { return `/tienda/producto/${sku}?origen=${CAMPAIGN_ORIGIN}`; }
 
 export function rememberCampaignSku(sku: string) {
   const current = readCampaignSkus();
@@ -16,9 +14,7 @@ export function readCampaignSkus() {
     const parsed = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "[]") as unknown;
     if (!Array.isArray(parsed)) return [];
     return parsed.filter((item): item is string => typeof item === "string" && /^[A-Z0-9-]{3,32}$/.test(item));
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }
 
 export function campaignSkusInOrder(lines: Array<{ sku: string }>, marked: string[]) {

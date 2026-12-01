@@ -8,9 +8,7 @@ export function ProductEditorMediaUpload({
 }: ProductEditorMediaUploadProps) {
   return (
     <>
-      <ProductEditorMediaUploadButtons
-        imagePickerRef={imagePickerRef} videoPickerRef={videoPickerRef} savedVideo={savedVideo} videoPreview={videoPreview}
-      />
+      <ProductEditorMediaUploadButtons imagePickerRef={imagePickerRef} videoPickerRef={videoPickerRef} savedVideo={savedVideo} videoPreview={videoPreview} />
       <input
         ref={imagePickerRef} type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
         multiple className="sr-only" onChange={onPickImages}

@@ -1,7 +1,4 @@
-import {
-  accountHoldNote, attentionCostAside, costDrift, costDriftNote, lineName, orderCostCopyNote,
-  orderPriceStayNote, samePhoneMatches, type CostGuide, type PriceGuide, type StoreOrder,
-} from "@/lib/store-order";
+import { accountHoldNote, attentionCostAside, costDrift, costDriftNote, lineName, orderCostCopyNote, orderPriceStayNote, samePhoneMatches, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 import type { DashboardAttentionWaitingRow } from "@/components/panel/dashboard-attention-shared";
 
 export function dashboardAttentionRowMeta(

@@ -1,29 +1,19 @@
 "use server";
-
 import { redirect } from "next/navigation";
 import { agentDeniedRedirect, evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { generateSaasGuide } from "@/server/agent-saas-guide";
 import { agentesRedirect, requireAgentsAccess } from "@/server/agent-panel-actions-shared";
-
 export async function generateSaasGuideAction(formData: FormData) {
   const access = await requireAgentsAccess();
   if (!access) redirect("/ingresar?error=sin-acceso");
-
   const [q, categoria, sku, campanaSku] = ["q", "categoria", "sku", "campanaSku"].map((key) => String(formData.get(key) ?? "").trim()) as [string, string, string, string];
-  const who = { createdBy: access.user.id, actorName: access.actorName };
-
-  const policy = await evaluateAgentPolicy("AG-10");
+  const who = { createdBy: access.user.id, actorName: access.actorName }, policy = await evaluateAgentPolicy("AG-10");
   if (!policy.ok) {
     await recordAgentRun({ agentId: "AG-10", status: "cancelled", summary: policy.reason, ...who });
     redirect(agentDeniedRedirect("AG-10", policy.reason, { q, categoria, sku, campanaSku }));
   }
-
   const guide = await generateSaasGuide(access.tenantName);
-  const via = guide.via === "openai" ? "openai" : "plantilla";
-  await recordAgentRun({
-    agentId: "AG-10", status: "succeeded", costEstimateCop: guide.costEstimateCop,
-    summary: [`SaaS ${via}`, guide.scoreLabel, guide.nextFocus.slice(0, 120), "no abrió ticket"].join(" · "), ...who,
-  });
+  await recordAgentRun({ agentId: "AG-10", status: "succeeded", costEstimateCop: guide.costEstimateCop, summary: [`SaaS ${guide.via === "openai" ? "openai" : "plantilla"}`, guide.scoreLabel, guide.nextFocus.slice(0, 120), "no abrió ticket"].join(" · "), ...who });
   redirect(agentesRedirect({ q, categoria, sku, campanaSku, guia: "1" }));
 }

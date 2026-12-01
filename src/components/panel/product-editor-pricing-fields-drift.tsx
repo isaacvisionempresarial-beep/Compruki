@@ -6,11 +6,8 @@ import type { StoredSkuLine } from "@/lib/store-order";
 
 export function ProductEditorPricingFieldsDrift({ amounts, storedLines, product, costPreview, canManageCommerce }: {
   amounts: { price: string; cost: string; shipping: string; commissions: string };
-  storedLines: StoredSkuLine[];
-  product: CatalogProduct | null;
-  costPreview: string;
-  canManageCommerce: boolean;
-}) {
+  storedLines: StoredSkuLine[]; product: CatalogProduct | null; costPreview: string;
+  canManageCommerce: boolean; }) {
   return (
     <>
       <FichaDriftNotice

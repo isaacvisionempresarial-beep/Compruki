@@ -14,11 +14,7 @@ export function InboxCrmStripActiveMetaFormDueDate({ activeFollowup, savingCrmMe
       aria-label="Fecha exacta"
       title="Fecha exacta de vencimiento"
       disabled={savingCrmMeta}
-      className={cx(
-        ctrl,
-        "w-[7.5rem]",
-        activeFollowup.overdue ? "border-danger text-danger" : "",
-      )}
+      className={cx(ctrl, "w-[7.5rem]", activeFollowup.overdue ? "border-danger text-danger" : "")}
       onChange={(event) => event.currentTarget.form?.requestSubmit()}
     />
   );

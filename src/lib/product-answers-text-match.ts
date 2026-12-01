@@ -1,17 +1,8 @@
-import { formatAnswersForDisplay } from "@/lib/product-answers-display";
-import { normalizeProductQuestionKey } from "@/lib/product-question-key";
 import { PRODUCT_ANSWER_STOP, fold, words } from "@/lib/product-answers-text-stop";
 
 export { factLines } from "@/lib/product-answers-text-facts";
 export { isBarePrice, isPrice } from "@/lib/product-answers-text-price";
-
-export function matchStoredQa(answers: string, raw: string) {
-  const key = normalizeProductQuestionKey(raw);
-  if (!key) return null;
-  const pairs = formatAnswersForDisplay(answers).pairs;
-  const hit = pairs.find((pair) => normalizeProductQuestionKey(pair.question) === key);
-  return hit?.answer ?? null;
-}
+export { matchStoredQa } from "@/lib/product-answers-text-qa";
 
 export function matchLines(question: string, lines: string[]) {
   const tokens = words(question).filter((word) => word.length >= 4 && !PRODUCT_ANSWER_STOP.has(word));

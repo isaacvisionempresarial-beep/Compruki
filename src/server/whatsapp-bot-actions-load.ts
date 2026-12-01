@@ -14,10 +14,6 @@ export async function loadWhatsAppBotPanelData() {
   };
   const [faqReady, quickReady] = await Promise.all([probeTenantFaqTable(), probeTenantQuickRepliesTable()]);
   const seedNote = await seedWhatsAppBotPanelTables({ tenantId: access.tenantId, faqReady, quickReady });
-  const [settings, faq, quickReplies] = await Promise.all([
-    readWhatsAppBotSettings(access.tenantId),
-    listTenantFaq(access.tenantId),
-    listTenantQuickRepliesAll(access.tenantId),
-  ]);
+  const [settings, faq, quickReplies] = await Promise.all([readWhatsAppBotSettings(access.tenantId), listTenantFaq(access.tenantId), listTenantQuickRepliesAll(access.tenantId)]);
   return { canManage: true, faqReady, quickReady, settings, faq, quickReplies, seedNote };
 }

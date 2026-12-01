@@ -2,10 +2,7 @@ import { DashboardEntradasPanel } from "@/components/panel/dashboard-entradas-pa
 import { DashboardStorePanel } from "@/components/panel/dashboard-store-panel";
 import type { DashboardMainSectionsProps } from "@/components/panel/dashboard-main-sections-types";
 
-export function DashboardMainSectionsStore({ canManageOrderMoney, storePeriod, basis, onPeriodChange, onBasisChange, data }: Pick<
-  DashboardMainSectionsProps,
-  "canManageOrderMoney" | "storePeriod" | "basis" | "onPeriodChange" | "onBasisChange" | "data"
->) {
+export function DashboardMainSectionsStore({ canManageOrderMoney, storePeriod, basis, onPeriodChange, onBasisChange, data }: Pick<DashboardMainSectionsProps, "canManageOrderMoney" | "storePeriod" | "basis" | "onPeriodChange" | "onBasisChange" | "data">) {
   return (
     <>
       <DashboardStorePanel

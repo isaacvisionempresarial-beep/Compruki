@@ -1,11 +1,7 @@
 import { countOpenFollowupOps } from "@/server/followups";
 import { countInboxOpsPressure, probeInboxTables } from "@/server/whatsapp-inbox";
 import type { OpsSnapshot } from "@/server/ops-snapshot-types";
-import {
-  buildOpsSnapshot,
-  emptyCrmPressure,
-  emptyInboxPressure,
-} from "@/server/ops-snapshot-build";
+import { buildOpsSnapshot, emptyCrmPressure, emptyInboxPressure } from "@/server/ops-snapshot-build";
 
 export type { NavInboxAttention, OpsSnapshot } from "@/server/ops-snapshot-types";
 export { pickNavInboxAttention } from "@/server/ops-snapshot-nav";

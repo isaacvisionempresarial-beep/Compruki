@@ -16,8 +16,5 @@ const CUSTOMER_PATH: Array<{ status: OrderStatus; label: string }> = [
 export function customerSteps(status: OrderStatus): CustomerStep[] | null {
   const index = CUSTOMER_PATH.findIndex((step) => step.status === status);
   if (index < 0) return null;
-  return CUSTOMER_PATH.map((step, position) => ({
-    label: step.label,
-    state: position < index ? "hecho" : position === index ? "ahora" : "despues",
-  }));
+  return CUSTOMER_PATH.map((step, position) => ({ label: step.label, state: position < index ? "hecho" : position === index ? "ahora" : "despues" }));
 }

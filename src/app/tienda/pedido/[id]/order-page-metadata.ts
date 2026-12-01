@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import { getOrder } from "@/server/order-store";
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ t?: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string }> }): Promise<Metadata> {
   const { id } = await params;
   const { t } = await searchParams;
   const generic = {
     title: "Pedido",
-    description:
-      "Consulta el estado con el número del pedido y el celular de la entrega. Sin guía ni fecha exacta.",
+    description: "Consulta el estado con el número del pedido y el celular de la entrega. Sin guía ni fecha exacta.",
     robots: { index: false, follow: false },
   } as const;
   if (!t?.trim()) return generic;

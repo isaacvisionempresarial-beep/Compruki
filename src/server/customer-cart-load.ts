@@ -15,7 +15,5 @@ export async function loadCustomerCart(userId: string): Promise<CustomerCartLine
       variant: typeof row.variant === "string" ? row.variant : "",
       ...(isSizeKind(row.size_kind) ? { sizeKind: row.size_kind as SizeKind } : {}),
     }));
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }

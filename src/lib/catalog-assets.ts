@@ -10,14 +10,9 @@ export function normalizeAssets(raw: unknown, image: ProductImageType | null): C
       if (!item || typeof item !== "object") continue;
       const record = item as { id?: unknown; kind?: unknown; type?: unknown };
       const id = typeof record.id === "string" ? record.id : "";
-      if (record.kind === "video" && record.type === "video/mp4" && id === "video") {
-        video = { id, kind: "video", type: "video/mp4" };
-        continue;
-      }
+      if (record.kind === "video" && record.type === "video/mp4" && id === "video") { video = { id, kind: "video", type: "video/mp4" }; continue; }
       const type = PRODUCT_IMAGE_TYPES.find((entry) => entry === record.type);
-      if (record.kind === "image" && type && (id === "portada" || /^ast_[a-z0-9]+$/i.test(id))) {
-        images.push({ id, kind: "image", type });
-      }
+      if (record.kind === "image" && type && (id === "portada" || /^ast_[a-z0-9]+$/i.test(id))) { images.push({ id, kind: "image", type }); }
     }
   }
   const photos = images.slice(0, MAX_PRODUCT_IMAGES);

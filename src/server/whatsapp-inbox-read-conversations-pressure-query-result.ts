@@ -1,9 +1,6 @@
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
 import type { InboxPressureFilter } from "@/server/whatsapp-inbox-read-counts";
-import {
-  pressureQueryHardError,
-  runPressureQueryWithBotFallback,
-} from "@/server/whatsapp-inbox-read-conversations-pressure-query-run";
+import { pressureQueryHardError, runPressureQueryWithBotFallback } from "@/server/whatsapp-inbox-read-conversations-pressure-query-run";
 
 const BOT_COL_ERROR = /bot_mode|bot_handoff|bot_escalat|human_took_over|schema cache/i;
 

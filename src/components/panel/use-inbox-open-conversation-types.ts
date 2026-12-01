@@ -6,20 +6,13 @@ import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 export type FormAction = (payload: FormData) => void;
 
 export type UseInboxOpenConversationInput = {
-  conversations: InboxConversation[];
-  actorUserId: string;
-  filter: FilterId;
-  setFilter: Dispatch<SetStateAction<FilterId>>;
-  navIsCrm: boolean;
-  replyFilter: FilterId;
-  navQueue: InboxConversation[];
-  crmQueue: InboxConversation[];
-  nextReply: InboxConversation | null | undefined;
-  prevReply: InboxConversation | null | undefined;
-  activeId: string | null;
-  setBundle: Dispatch<SetStateAction<InboxBundle>>;
-  setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;
-  setQueueNotice: Dispatch<SetStateAction<string | null>>;
+  conversations: InboxConversation[]; actorUserId: string;
+  filter: FilterId; setFilter: Dispatch<SetStateAction<FilterId>>;
+  navIsCrm: boolean; replyFilter: FilterId;
+  navQueue: InboxConversation[]; crmQueue: InboxConversation[];
+  nextReply: InboxConversation | null | undefined; prevReply: InboxConversation | null | undefined;
+  activeId: string | null; setBundle: Dispatch<SetStateAction<InboxBundle>>;
+  setMobilePane: Dispatch<SetStateAction<"list" | "thread">>; setQueueNotice: Dispatch<SetStateAction<string | null>>;
   setArrivalNotice: Dispatch<SetStateAction<InboxArrivalNotice | null>>;
   selectAction: FormAction; assignAction: FormAction;
   openFromNoticeRef: MutableRefObject<(conversationId: string) => void>;

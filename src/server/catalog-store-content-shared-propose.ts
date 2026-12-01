@@ -5,13 +5,7 @@ export function proposeDraftFields(product: CatalogProduct, input: ContentDraftA
   const title = input.title.trim().slice(0, 200) || product.title;
   const body = input.body.trim().slice(0, 4000);
   const cta = input.cta.trim().slice(0, 120);
-  const next = {
-    title: product.title,
-    description: product.description,
-    highlights: product.highlights,
-    answers: product.answers,
-  };
-
+  const next = { title: product.title, description: product.description, highlights: product.highlights, answers: product.answers };
   if (input.channel === "ficha") {
     next.title = title;
     next.description = [body, cta ? `CTA: ${cta}` : ""].filter(Boolean).join("\n\n");

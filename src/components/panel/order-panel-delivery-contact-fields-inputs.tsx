@@ -12,10 +12,7 @@ export function DeliveryContactNamePhoneFields({ orderId, name, phone, setName, 
       </label>
       <label className="text-sm font-semibold" htmlFor={`entrega-celular-${orderId}`}>
         Celular
-        <input
-          id={`entrega-celular-${orderId}`} name="phone" inputMode="tel" autoComplete="tel" value={phone}
-          onChange={(event) => setPhone(event.target.value)} className={freightInput}
-        />
+        <input id={`entrega-celular-${orderId}`} name="phone" inputMode="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className={freightInput} />
         <span className="mt-1 block font-normal leading-5 text-muted"></span>
       </label>
     </>

@@ -9,12 +9,9 @@ export function ConnectionsPlatformOpenAI({ openaiConnected, openaiKeyConfigured
         {openaiProbe.result?.ok || openaiConnected ? "Conectado" : openaiKeyConfigured || openaiProbe.result?.keyConfigured ? "Clave presente · prueba falló" : "No conectado"}
       </p>
       <p className="mt-0.5 text-xs leading-5 text-muted">
-        {openaiProbe.result?.detail ??
-          (openaiConnected
-            ? "La última prueba de health respondió OK. Agentes P0 siguen locales hasta AG-1."
-            : openaiKeyConfigured
-              ? "Hay OPENAI_API_KEY. Prueba la conexión; el checkout no depende de OpenAI."
-              : "Falta OPENAI_API_KEY en el servidor. El checkout no depende de OpenAI.")}
+        {openaiProbe.result?.detail ?? (openaiConnected ? "La última prueba de health respondió OK. Agentes P0 siguen locales hasta AG-1."
+          : openaiKeyConfigured ? "Hay OPENAI_API_KEY. Prueba la conexión; el checkout no depende de OpenAI."
+            : "Falta OPENAI_API_KEY en el servidor. El checkout no depende de OpenAI.")}
       </p>
       <ConnectionsPlatformOpenAIProbe canProbeOpenAI={canProbeOpenAI} openaiAction={openaiAction} openaiPending={openaiPending} openaiProbe={openaiProbe} />
     </li>

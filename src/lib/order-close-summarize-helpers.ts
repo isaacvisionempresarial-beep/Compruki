@@ -4,9 +4,7 @@ export function orderNumbers(orders: CloseOrder[]) {
   return orders.map((order) => order.number).sort((left, right) => right.localeCompare(left, "es"));
 }
 
-export function sumTotals(orders: CloseOrder[]) {
-  return orders.reduce((sum, order) => sum + order.total, 0);
-}
+export function sumTotals(orders: CloseOrder[]) { return orders.reduce((sum, order) => sum + order.total, 0); }
 
 export function marginGroups(orders: CloseOrder[], marginFor: (order: CloseOrder) => number | null) {
   const [counted, missing]: CloseOrder[][] = [[], []];
@@ -18,8 +16,7 @@ export function marginOf(orders: CloseOrder[], marginFor: (order: CloseOrder) =>
   let amount = 0, missing = 0;
   for (const order of orders) {
     const margin = marginFor(order);
-    if (margin === null) missing += 1;
-    else amount += margin;
+    if (margin === null) missing += 1; else amount += margin;
   }
   return { amount, missing };
 }

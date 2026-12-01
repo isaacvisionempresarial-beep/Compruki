@@ -6,11 +6,7 @@ export type FollowupStageId =
   | "pedido"
   | "postventa";
 
-export type FollowupStageDef = {
-  id: FollowupStageId;
-  label: string;
-  hint: string;
-};
+export type FollowupStageDef = { id: FollowupStageId; label: string; hint: string; };
 
 /** Etapas abiertas del pipeline CRM (seguimientos + inbox WhatsApp). */
 export const FOLLOWUP_OPEN_STAGES: readonly FollowupStageDef[] = [

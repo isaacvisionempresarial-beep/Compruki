@@ -1,10 +1,4 @@
-export function AgentBudgetConfigFormFieldsInputsNotes({
-  notes,
-  canEdit,
-}: {
-  notes: string;
-  canEdit: boolean;
-}) {
+export function AgentBudgetConfigFormFieldsInputsNotes({ notes, canEdit }: { notes: string; canEdit: boolean }) {
   return (
     <label className="block">
       <span className="mb-1 block text-sm font-semibold">Notas</span>

@@ -10,15 +10,7 @@ export function PendingApprovalsDraftFormFields({ title, setTitle, body, setBody
 
   return (
     <>
-      <PendingApprovalsDraftFormFieldsText
-        title={title}
-        setTitle={setTitle}
-        body={body}
-        setBody={setBody}
-        canApproveCatalog={canApproveCatalog}
-        inputClass={inputClass}
-        areaClass={areaClass}
-      />
+      <PendingApprovalsDraftFormFieldsText title={title} setTitle={setTitle} body={body} setBody={setBody} canApproveCatalog={canApproveCatalog} inputClass={inputClass} areaClass={areaClass} />
       <PendingApprovalsDraftFormFieldsCta cta={cta} setCta={setCta} canApproveCatalog={canApproveCatalog} inputClass={inputClass} />
     </>
   );

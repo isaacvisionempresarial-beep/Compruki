@@ -12,9 +12,7 @@ export function CloseSheetProductsSection({ period, products, orders, priceGuide
         <CloseSheetProductsEmpty period={period} />
       ) : (
         <ul className="mt-2 space-y-2">
-          {products.map((row) => (
-            <CloseSheetProductsRow key={row.sku} row={row} orders={orders} priceGuides={priceGuides} costGuides={costGuides} />
-          ))}
+          {products.map((row) => (<CloseSheetProductsRow key={row.sku} row={row} orders={orders} priceGuides={priceGuides} costGuides={costGuides} />))}
         </ul>
       )}
     </div>

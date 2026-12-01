@@ -18,9 +18,5 @@ export function WhatsAppTemplatesSaludoBanner({ saludoTemplate }: { saludoTempla
     );
   }
 
-  return (
-    <p className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] leading-4 text-warning">
-      Falta <span className="font-semibold">saludo_*</span>. Envía <span className="font-semibold">saludo_compruki</span> en ES abajo.
-    </p>
-  );
+  return <p className="mt-2 rounded-[8px] bg-warning-tint px-2 py-1.5 text-[11px] leading-4 text-warning">Falta <span className="font-semibold">saludo_*</span>. Envía <span className="font-semibold">saludo_compruki</span> en ES abajo.</p>;
 }

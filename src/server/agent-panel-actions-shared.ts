@@ -2,9 +2,7 @@ import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 
 export async function requireAgentsAccess() {
   const access = await assertPanelAccess();
-  if (!access) return null;
-  if (!hasPermission(access, "agents_manage")) return null;
-  return access;
+  return access && hasPermission(access, "agents_manage") ? access : null;
 }
 
 const queryString = (params: Record<string, string | undefined>) =>

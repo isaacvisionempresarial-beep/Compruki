@@ -4,11 +4,7 @@ export function catalogDriftSheetCopy(text: string, setCopied: (value: "ok" | "f
   node.focus();
   node.select();
   let copiedByCommand = false;
-  try {
-    copiedByCommand = document.execCommand("copy");
-  } catch {
-    copiedByCommand = false;
-  }
+  try { copiedByCommand = document.execCommand("copy"); } catch { copiedByCommand = false; }
   if (copiedByCommand) {
     setCopied("ok");
     return;

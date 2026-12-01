@@ -5,16 +5,9 @@ import type { CloseBasis, OrderSpan } from "@/lib/order-close-types";
 export { dateInSpan, orderTouchedInSpan, ordersInSpan, storeOrdersInPeriod } from "@/lib/order-close-period-filters";
 export { widerPeriodWithResults } from "@/lib/order-close-period-wider";
 
-export function periodPhrase(period: Period) {
-  if (period === "hoy") return "hoy";
-  if (period === "7d") return "los últimos 7 días";
-  return "los últimos 30 días";
-}
+export function periodPhrase(period: Period) { if (period === "hoy") return "hoy"; if (period === "7d") return "los últimos 7 días"; return "los últimos 30 días"; }
 
-export function spanPhrase(span: OrderSpan) {
-  if (span === "todo") return "todos los pedidos";
-  return periodPhrase(span);
-}
+export function spanPhrase(span: OrderSpan) { if (span === "todo") return "todos los pedidos"; return periodPhrase(span); }
 
 export function closePhrase(period: Period, basis: CloseBasis = "creados") {
   const when = periodPhrase(period);

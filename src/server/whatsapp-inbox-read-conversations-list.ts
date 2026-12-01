@@ -1,9 +1,5 @@
 import { inboxConversationPhoneVariants } from "@/server/whatsapp-inbox-read-conversations-list-phones";
-import {
-  queryInboxConversationList,
-  queryInboxConversationOne,
-  queryInboxConversationsByPhones,
-} from "@/server/whatsapp-inbox-read-conversations-query";
+import { queryInboxConversationList, queryInboxConversationOne, queryInboxConversationsByPhones } from "@/server/whatsapp-inbox-read-conversations-query";
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
 
 export async function listInboxConversations(tenantId: string, limit = 80): Promise<InboxConversation[]> {

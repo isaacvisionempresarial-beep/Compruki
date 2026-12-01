@@ -7,16 +7,12 @@ import { orderLinesSaveNote } from "@/server/order-store-panel-lines-save-note";
 import { orderLinesUnchanged } from "@/server/order-store-panel-lines-save-same";
 
 export async function saveOrderLines(id: string, drafts: LineEdit[], actorName: string, options?: { restrictMoney?: boolean }) {
-  const orders = await readOrders();
-  const current = orders.find((order) => order.id === id);
+  const orders = await readOrders(), current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
-
   const checked = await checkOrderLineEdits(current, drafts, options?.restrictMoney);
   if (checked.error || !checked.lines) return { error: checked.error ?? "Revisa las cantidades.", order: null };
-  const lines = checked.lines;
+  const lines = checked.lines, [total, lead] = [orderTotal(checked.lines), orderLinesSaveLead(current, checked.lines, drafts)];
   if (orderLinesUnchanged(current.lines, lines)) return { error: null, order: current };
-
-  const [total, lead] = [orderTotal(lines), orderLinesSaveLead(current, lines, drafts)];
   const event = { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: orderLinesSaveNote(lead, total, current.total) };
   const order: StoreOrder = { ...current, lines, total, history: [event, ...current.history] };
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));

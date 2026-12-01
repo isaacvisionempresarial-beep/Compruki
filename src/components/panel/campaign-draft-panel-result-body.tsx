@@ -4,12 +4,7 @@ import type { CampaignDraft } from "@/server/agent-campaign-draft";
 const label = "text-[10px] font-bold tracking-[0.08em] text-muted uppercase";
 
 function Field({ title, cls, children }: { title: string; cls: string; children: ReactNode }) {
-  return (
-    <div>
-      <p className={label}>{title}</p>
-      <p className={`mt-1 ${cls}`}>{children}</p>
-    </div>
-  );
+  return <div><p className={label}>{title}</p><p className={`mt-1 ${cls}`}>{children}</p></div>;
 }
 
 export function CampaignDraftPanelResultBody({ draft }: { draft: CampaignDraft }) {

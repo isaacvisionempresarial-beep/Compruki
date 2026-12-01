@@ -3,13 +3,7 @@ import type { InboxComposerFormProps } from "@/components/panel/inbox-composer-f
 
 export function InboxComposerFormBodyCompose(props: InboxComposerFormProps) {
   return (
-    <InboxComposerFormCompose
-      active={props.active}
-      withinCustomerWindow={props.withinCustomerWindow}
-      draft={props.draft}
-      setDraft={props.setDraft}
-      composerKey={props.composerKey}
-      composerRef={props.composerRef}
+    <InboxComposerFormCompose active={props.active} withinCustomerWindow={props.withinCustomerWindow} draft={props.draft} setDraft={props.setDraft} composerKey={props.composerKey} composerRef={props.composerRef}
       maybeSignalTyping={props.maybeSignalTyping}
       drafting={props.drafting}
       draftAction={props.draftAction}

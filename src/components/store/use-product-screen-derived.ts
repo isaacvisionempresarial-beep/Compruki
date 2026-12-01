@@ -6,10 +6,7 @@ export function productScreenDerived(product: PublicProduct, variant: string, ca
   const slides: PhotoSlide[] = product.images.map((image, index) => ({
     key: image.id, src: `/tienda/imagen/${product.sku}?m=${image.id}`, alt: index === 0 ? product.title : "",
   }));
-  const descriptionParagraphs = product.description
-    .split(/\r?\n\s*\r?\n/)
-    .map((part) => part.trim())
-    .filter(Boolean);
+  const descriptionParagraphs = product.description.split(/\r?\n\s*\r?\n/).map((part) => part.trim()).filter(Boolean);
   const descriptionIsLong = descriptionParagraphs.length > 1 || product.description.trim().length > 220;
   const pieces = highlightPieces(product.highlights);
   const sizeLabelCap = product.sizeKind === "tamano" ? "Tamaño" : "Talla";

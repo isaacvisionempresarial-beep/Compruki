@@ -10,17 +10,11 @@ export async function postPushSubscribe(request: Request) {
   const access = await getPanelAccess();
   if (!access) return NextResponse.json({ error: "No autenticado." }, { status: 401 });
 
-  let body: Body;
-  try {
-    body = (await request.json()) as Body;
-  } catch {
-    return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
-  }
+  const body = (await request.json().catch(() => null)) as Body | null;
+  if (!body) return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
 
   const result = await upsertPushSubscription({
-    tenantId: access.tenantId,
-    userId: access.user.id,
-    subscription: { endpoint: body.endpoint || "", keys: body.keys },
+    tenantId: access.tenantId, userId: access.user.id, subscription: { endpoint: body.endpoint || "", keys: body.keys },
     userAgent: request.headers.get("user-agent") || "",
   });
 

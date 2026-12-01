@@ -11,9 +11,7 @@ export function factsFromProduct(product: CatalogProduct): ProductFacts {
     sku: product.sku, title: product.title, category: product.category.trim(),
     price: product.price, priceLabel: formatCop(product.price), margin: productMargin(product),
     published: product.published, available: product.available, variants: product.variants, sizeKind: product.sizeKind ?? null,
-    description: product.description,
-    highlights: product.highlights,
-    externalRef: product.externalRef.trim(),
+    description: product.description, highlights: product.highlights, externalRef: product.externalRef.trim(),
     brandNotes: getBrandGuidelines(),
   };
 }

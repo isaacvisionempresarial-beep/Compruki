@@ -3,8 +3,7 @@ import { awaitsDropiNumber, catalogCostQueueNote, collectedWithoutCost, missingS
 export function orderMatchHaystackFlags(order: StoreOrder, guides: SizeGuide[]) {
   return [
     awaitsDropiNumber(order) || needsClosedDropiNumber(order) || needsIncidenceDropiNumber(order)
-      ? "dropi"
-      : "",
+      ? "dropi" : "",
     needsDepartment(order) || needsClosedDepartment(order) ? "departamento" : "",
     missingSizeNote(order, guides),
     catalogCostQueueNote(order),

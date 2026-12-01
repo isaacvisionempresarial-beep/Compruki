@@ -10,12 +10,7 @@ export function InboxAsideListItemBadges({ item, activeId, crmChip, nowTick, awa
       <InboxAsideListItemBadgesBotQueue item={item} />
       {crmChip ? <InboxAsideListItemCrmBadge crmChip={crmChip} /> : null}
       {awaiting && item.id !== activeId ? (
-        <span
-          className={cx("rounded-[4px] px-1 text-[9px] font-bold", windowLeft?.urgent ? "bg-danger-tint text-danger" : "bg-warning-tint text-warning")}
-          title={windowLeft ? `Ventana 24 h: ${windowLeft.label}` : "Por responder"}
-        >
-          {windowLeft ? windowLeft.label : "Resp."}
-        </span>
+        <span className={cx("rounded-[4px] px-1 text-[9px] font-bold", windowLeft?.urgent ? "bg-danger-tint text-danger" : "bg-warning-tint text-warning")} title={windowLeft ? `Ventana 24 h: ${windowLeft.label}` : "Por responder"}>{windowLeft ? windowLeft.label : "Resp."}</span>
       ) : null}
       {item.unreadCount > 0 ? <span className="rounded-full bg-accent px-1 text-[10px] font-bold text-primary-dark">{item.unreadCount}</span> : null}
       {item.lastMessageAt ? <span className="text-[9px] font-semibold text-muted tabular-nums" title={item.lastMessageAt}>{formatRelativeShort(item.lastMessageAt, nowTick)}</span> : null}

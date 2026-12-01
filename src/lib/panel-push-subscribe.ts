@@ -16,16 +16,8 @@ export async function subscribePanelPush(): Promise<{ ok: true } | { ok: false; 
     ?? (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(publicKey) }));
 
   const json = subscription.toJSON();
-  const res = await fetch("/api/push/subscribe", {
-    method: "POST",
-    credentials: "same-origin",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ endpoint: json.endpoint, keys: json.keys }),
-  });
+  const res = await fetch("/api/push/subscribe", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: json.endpoint, keys: json.keys }) });
 
-  if (!res.ok) {
-    const data = (await res.json().catch(() => null)) as { error?: string } | null;
-    return { ok: false, error: data?.error || "No se pudo guardar la suscripción." };
-  }
+  if (!res.ok) { const data = (await res.json().catch(() => null)) as { error?: string } | null; return { ok: false, error: data?.error || "No se pudo guardar la suscripción." }; }
   return { ok: true };
 }

@@ -9,14 +9,10 @@ export function CloseSheetTotalsSection({ summary }: { summary: StoreOrderSummar
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Totales</p>
       <CloseSheetTotalsMetrics summary={summary} />
       {summary.estimatedMargin.missingNumbers.length > 0 ? (
-        <p className="mt-2 text-xs leading-5 text-warning">
-          Sin costo (no entran al margen): {summary.estimatedMargin.missingNumbers.join(", ")}
-        </p>
+        <p className="mt-2 text-xs leading-5 text-warning">Sin costo (no entran al margen): {summary.estimatedMargin.missingNumbers.join(", ")}</p>
       ) : null}
       {summary.realized.missingNumbers.length > 0 ? (
-        <p className="mt-1 text-xs leading-5 text-warning">
-          Cobrado sin costo (no entran a utilidad): {summary.realized.missingNumbers.join(", ")}
-        </p>
+        <p className="mt-1 text-xs leading-5 text-warning">Cobrado sin costo (no entran a utilidad): {summary.realized.missingNumbers.join(", ")}</p>
       ) : null}
     </div>
   );

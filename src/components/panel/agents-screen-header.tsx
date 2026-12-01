@@ -1,4 +1,5 @@
 import { AgentsScreenHeaderStatus } from "@/components/panel/agents-screen-header-status";
+import { AgentsScreenHeaderPolicyError } from "@/components/panel/agents-screen-header-policy-error";
 import type { AgentsScreenHeaderProps } from "@/components/panel/agents-screen-header-props";
 
 export function AgentsScreenHeader({ status, roleLabel, canApproveCatalog, policyError = null }: AgentsScreenHeaderProps) {
@@ -9,19 +10,10 @@ export function AgentsScreenHeader({ status, roleLabel, canApproveCatalog, polic
       <p className="mt-1 max-w-2xl text-sm text-muted">{status.message}</p>
       <p className="mt-1 text-sm text-muted">
         Sesión: {roleLabel}.{" "}
-        {canApproveCatalog
-          ? "Puedes aprobar borradores y cambiar presupuesto."
-          : "Puedes usar las herramientas y rechazar borradores. Aprobar y el presupuesto los guarda el propietario."}
+        {canApproveCatalog ? "Puedes aprobar borradores y cambiar presupuesto." : "Puedes usar las herramientas y rechazar borradores. Aprobar y el presupuesto los guarda el propietario."}
       </p>
-
       <AgentsScreenHeaderStatus status={status} />
-
-      {policyError ? (
-        <p role="alert" className="mt-3 rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-          {policyError.agentId ? `${policyError.agentId}: ` : null}
-          {policyError.message}
-        </p>
-      ) : null}
+      {policyError ? <AgentsScreenHeaderPolicyError policyError={policyError} /> : null}
     </>
   );
 }

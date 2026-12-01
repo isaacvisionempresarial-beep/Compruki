@@ -4,9 +4,7 @@ import type { ContentDraft, ProductFacts } from "@/server/agent-content";
 export function ContentCreatorPanelBody({ selectedSku, facts, drafts, enabled }: { selectedSku: string; facts: ProductFacts | null; drafts: ContentDraft[]; enabled: boolean }) {
   if (!selectedSku) {
     return (
-      <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-        <p className="mt-0.5 text-sm text-muted">Elige un producto y genera borradores (OpenAI o plantilla).</p>
+      <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3"><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p><p className="mt-0.5 text-sm text-muted">Elige un producto y genera borradores (OpenAI o plantilla).</p>
       </div>
     );
   }

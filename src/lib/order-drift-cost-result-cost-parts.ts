@@ -6,8 +6,7 @@ import { driftingNumbers, orderPhrase, storedAmounts } from "@/lib/order-drift-c
 type Entry = { number: string; line: DriftLine };
 
 export function costDriftParts(entries: Entry[], lines: DriftLine[], sku: string, costGuides: CostGuide[]) {
-  const cost = costGuides.find((guide) => guide.sku === sku);
-  if (!readyCostGuide(cost)) return [];
+  const cost = costGuides.find((guide) => guide.sku === sku); if (!readyCostGuide(cost)) return [];
   const fields = [
     { label: "el costo", current: cost.cost, stored: storedAmounts(lines, (line) => line.unitCost, cost.cost) },
     { label: "el envío estimado", current: cost.shipping, stored: storedAmounts(lines, (line) => line.unitShipping, cost.shipping) },
@@ -18,6 +17,5 @@ export function costDriftParts(entries: Entry[], lines: DriftLine[], sku: string
   const stored = fields.map((field) => `${field.label} en ${field.stored.length === 1 ? formatCop(field.stored[0]) : "cifras distintas"}`).join(", ");
   const moved = (value: unknown, today: number) => typeof value === "number" && value !== today;
   const numbers = driftingNumbers(entries, (line) => moved(line.unitCost, cost.cost) || moved(line.unitShipping, cost.shipping) || moved(line.unitCommissions, cost.commissions));
-  const who = `${orderPhrase(numbers)} ${numbers.length === 1 ? "guardó" : "guardaron"}`;
-  return [`La ficha hoy tiene ${today}. ${who} ${stored}. El margen estimado y la utilidad siguen con lo guardado. Cambiar la ficha no los reescribe. No es dinero cobrado. El total guardado no cambia.`];
+  return [`La ficha hoy tiene ${today}. ${orderPhrase(numbers)} ${numbers.length === 1 ? "guardó" : "guardaron"} ${stored}. El margen estimado y la utilidad siguen con lo guardado. Cambiar la ficha no los reescribe. No es dinero cobrado. El total guardado no cambia.`];
 }

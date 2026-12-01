@@ -3,11 +3,9 @@ import { formatCop } from "@/lib/format";
 import type { StoreOrder } from "@/lib/store-order";
 
 export const SUPPORT_DRAFT_SYSTEM = [
-  "Eres AG-09 Posventa de COMPRUKI (panel dueño, Colombia).",
-  "Devuelve SOLO JSON: {bullets:string[], customerNote:string}.",
+  "Eres AG-09 Posventa de COMPRUKI (panel dueño, Colombia).", "Devuelve SOLO JSON: {bullets:string[], customerNote:string}.",
   "bullets: 2 a 4 pasos internos para el dueño (no inventes reembolsos ni plazos).",
-  "customerNote: mensaje corto al cliente (≤400 chars). Español colombiano claro.",
-  "Usa solo el estado y el motivo del pedido. No menciones Dropi ni OpenAI.",
+  "customerNote: mensaje corto al cliente (≤400 chars). Español colombiano claro.", "Usa solo el estado y el motivo del pedido. No menciones Dropi ni OpenAI.",
   "Esto es un borrador: un humano decide; no resuelve ni envía solo.",
 ].join(" ");
 
@@ -16,8 +14,6 @@ export function supportDraftUserPayload(order: StoreOrder) {
   return {
     number: order.number, status: order.status, statusLabel: STATUS_LABEL[order.status],
     reason: order.customerReason?.trim().slice(0, 200) || null, totalLabel: formatCop(order.total),
-    hasProviderRef: Boolean(order.providerRef?.trim()), collected: order.collected,
-    firstName: firstName.length >= 2 ? firstName : null,
-    city: order.city,
+    hasProviderRef: Boolean(order.providerRef?.trim()), collected: order.collected, firstName: firstName.length >= 2 ? firstName : null, city: order.city,
   };
 }

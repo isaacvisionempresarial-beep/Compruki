@@ -1,12 +1,6 @@
 /** Textos cortos para la ventana de 24 h (no son plantillas Meta). */
 
-export type QuickReplyCategory =
-  | "saludo"
-  | "catalogo"
-  | "pedido"
-  | "espera"
-  | "cierre"
-  | "general";
+export type QuickReplyCategory = "saludo" | "catalogo" | "pedido" | "espera" | "cierre" | "general";
 
 export type InboxQuickReply = {
   id: string;

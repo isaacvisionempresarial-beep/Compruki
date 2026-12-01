@@ -14,9 +14,7 @@ export function InboxAsideToolbarStage({ stageFilter, setStageFilter }: { stageF
     >
       <option value="all">Todas las etapas</option>
       {FOLLOWUP_OPEN_STAGES.map((stage) => (
-        <option key={stage.id} value={stage.id}>
-          {stage.label}
-        </option>
+        <option key={stage.id} value={stage.id}>{stage.label}</option>
       ))}
     </select>
   );

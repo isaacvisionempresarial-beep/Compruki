@@ -10,9 +10,7 @@ export {
   customerDeliveryPreviewText, dispatchSheetOrders, dispatchSheetText, dropiHandoffText, orderTotal,
 } from "@/lib/order-copy";
 
-export {
-  attentionRowCopyText, attentionSheetText, closeSheetText,
-} from "@/lib/order-sheets";
+export { attentionRowCopyText, attentionSheetText, closeSheetText } from "@/lib/order-sheets";
 
 export type { LineEdit, SizeCatalog } from "@/lib/order-line-edits";
 export {

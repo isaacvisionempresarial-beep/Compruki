@@ -15,12 +15,7 @@ export async function fetchOfficialJson(target: string): Promise<unknown | "time
 }
 
 export function authorizationHosts(body: unknown) {
-  const hosts = new Set<string>();
   const record = body && typeof body === "object" ? (body as Record<string, unknown>) : null;
   const values = [record?.authorization_servers, record?.authorization_server, record?.issuer].flat();
-  for (const value of values) {
-    const host = typeof value === "string" ? officialDropiHost(value) : null;
-    if (host) hosts.add(host);
-  }
-  return [...hosts];
+  return [...new Set(values.map((value) => (typeof value === "string" ? officialDropiHost(value) : null)).filter((host): host is string => Boolean(host)))];
 }

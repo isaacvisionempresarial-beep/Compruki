@@ -18,6 +18,4 @@ export function seedHistoryEntry(id: string, changedAt: string, product: SeedHis
   };
 }
 
-export function withSkuFields(def: CatalogSeedDef, available = def.available) {
-  return { ...def, available, description: def.description, sku: def.sku, externalRef: "" };
-}
+export function withSkuFields(def: CatalogSeedDef, available = def.available) { return { ...def, available, description: def.description, sku: def.sku, externalRef: "" }; }

@@ -6,18 +6,7 @@ export { area, btn, btnDark, card, ctrl, labelCap } from "@/components/panel/wha
 /** Avisos técnicos que no deben pintar la conexión como rota. */
 export function isSoftWaWarning(text: string) {
   const t = text.toLowerCase();
-  return (
-    t.includes("suscripción waba") ||
-    t.includes("subscribed_apps") ||
-    t.includes("unsupported post request") ||
-    t.includes("missing permissions")
-  );
+  return t.includes("suscripción waba") || t.includes("subscribed_apps") || t.includes("unsupported post request") || t.includes("missing permissions");
 }
 
-export const verifyInitial: WhatsAppActionState = {
-  error: null,
-  ok: null,
-  connection: null,
-  templates: [],
-  recent: [],
-};
+export const verifyInitial: WhatsAppActionState = { error: null, ok: null, connection: null, templates: [], recent: [] };

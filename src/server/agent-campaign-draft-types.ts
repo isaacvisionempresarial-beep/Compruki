@@ -1,16 +1,8 @@
 export type CampaignDraftSource = "plantilla" | "openai";
 
 export type CampaignDraft = {
-  sku: string;
-  productTitle: string;
-  hypothesis: string;
-  headline: string;
-  primaryText: string;
-  audienceHint: string;
-  budgetNote: string;
-  cta: string;
-  via: CampaignDraftSource;
-  costEstimateCop: number;
+  sku: string; productTitle: string; hypothesis: string; headline: string; primaryText: string;
+  audienceHint: string; budgetNote: string; cta: string; via: CampaignDraftSource; costEstimateCop: number;
 };
 
 const draftCache = new Map<string, CampaignDraft>();

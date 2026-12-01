@@ -2,31 +2,19 @@
 
 import { revalidatePath } from "next/cache";
 import { assertCustomerSession } from "@/server/customer-auth";
-import { loadCustomerCart, mergeCartLines, saveCustomerCart, type CustomerCartLine } from "@/server/customer-cart";
-import { parseCustomerCartLines } from "@/server/customer-cart-actions-parse";
+import { mergeAndSaveCart, persistCart, type CartSyncState } from "@/server/customer-cart-actions-sync";
 
-export type SyncCartState = { error: string | null; lines: CustomerCartLine[] | null };
+export type SyncCartState = CartSyncState;
 
 /** Al entrar: fusiona localStorage con servidor y devuelve el carrito canónico. */
 export async function syncCustomerCartAction(localLinesJson: string): Promise<SyncCartState> {
   const session = await assertCustomerSession(); if (!session) return { error: null, lines: null };
-
-  let local: CustomerCartLine[] = [];
-  try { local = parseCustomerCartLines(JSON.parse(localLinesJson)); } catch { local = []; }
-
-  const merged = mergeCartLines(await loadCustomerCart(session.user.id), local);
-  const saved = await saveCustomerCart(session.user.id, merged);
-  if (saved.error && !saved.skipped) return { error: "No se pudo sincronizar el carrito.", lines: merged };
-  revalidatePath("/tienda/carrito");
-  return { error: null, lines: merged };
+  const state = await mergeAndSaveCart(session.user.id, localLinesJson);
+  if (!state.error) revalidatePath("/tienda/carrito");
+  return state;
 }
 
 export async function persistCustomerCartAction(linesJson: string): Promise<SyncCartState> {
-  const session = await assertCustomerSession(); if (!session) return { error: null, lines: null };
-
-  let lines: CustomerCartLine[];
-  try { lines = parseCustomerCartLines(JSON.parse(linesJson)); } catch { return { error: "Carrito inválido.", lines: null }; }
-
-  const saved = await saveCustomerCart(session.user.id, lines);
-  return saved.error && !saved.skipped ? { error: "No se pudo guardar el carrito.", lines } : { error: null, lines };
+  const session = await assertCustomerSession();
+  return session ? persistCart(session.user.id, linesJson) : { error: null, lines: null };
 }

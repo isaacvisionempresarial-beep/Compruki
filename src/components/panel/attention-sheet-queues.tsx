@@ -3,7 +3,7 @@
 import { AttentionSheetQueueRow } from "@/components/panel/attention-sheet-queue-row";
 import type { AttentionSheetQueuesProps } from "@/components/panel/attention-sheet-queues-props";
 
-export function AttentionSheetQueues({ queues, canManageOrderMoney, priceGuides, costGuides, copiedId, failedId, onCopy }: AttentionSheetQueuesProps) {
+export function AttentionSheetQueues({ queues, ...rest }: AttentionSheetQueuesProps) {
   return (
     <>
       {queues.map((queue) => (
@@ -11,13 +11,7 @@ export function AttentionSheetQueues({ queues, canManageOrderMoney, priceGuides,
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Paso</p>
           <p className="mt-0.5 text-sm font-semibold">{queue.title} ({queue.rows.length})</p>
           <ul className="mt-2 space-y-2">
-            {queue.rows.map((row) => (
-              <AttentionSheetQueueRow
-                key={`${queue.id}:${row.order.id}`} queueId={queue.id} queueTitle={queue.title} row={row}
-                canManageOrderMoney={canManageOrderMoney} priceGuides={priceGuides} costGuides={costGuides}
-                copiedId={copiedId} failedId={failedId} onCopy={onCopy}
-              />
-            ))}
+            {queue.rows.map((row) => <AttentionSheetQueueRow key={`${queue.id}:${row.order.id}`} queueId={queue.id} queueTitle={queue.title} row={row} {...rest} />)}
           </ul>
         </div>
       ))}

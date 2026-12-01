@@ -12,15 +12,8 @@ type Props = {
 export function buildCheckoutHandoff({ canConfirm, customerName, phone, documentId, city, department, address, reference, payable, total }: Props) {
   if (!canConfirm) return null;
   return customerDeliveryPreviewText({
-    number: "sin número",
-    customerName: customerName.trim(),
-    phone: normalizePhone(phone),
-    document: documentId.trim() || undefined,
-    department: department.trim().replace(/\s+/g, " "),
-    city: city.trim(),
-    address: address.trim(),
-    reference: reference.trim(),
-    lines: checkoutHandoffLines(payable),
-    total,
+    number: "sin número", customerName: customerName.trim(), phone: normalizePhone(phone), document: documentId.trim() || undefined,
+    department: department.trim().replace(/\s+/g, " "), city: city.trim(), address: address.trim(), reference: reference.trim(),
+    lines: checkoutHandoffLines(payable), total,
   });
 }

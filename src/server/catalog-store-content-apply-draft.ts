@@ -1,12 +1,7 @@
 import { type CatalogProduct, type ProductDraft } from "@/lib/catalog";
-
-export function productToContentDraft(
-  product: CatalogProduct,
-  overrides: Partial<Pick<ProductDraft, "title" | "description" | "highlights" | "answers">> = {},
-): ProductDraft {
+export function productToContentDraft(product: CatalogProduct, overrides: Partial<Pick<ProductDraft, "title" | "description" | "highlights" | "answers">> = {}): ProductDraft {
   return {
-    id: product.id,
-    title: overrides.title ?? product.title,
+    id: product.id, title: overrides.title ?? product.title,
     description: overrides.description ?? product.description,
     highlights: overrides.highlights ?? product.highlights,
     answers: overrides.answers ?? product.answers,
@@ -16,9 +11,7 @@ export function productToContentDraft(
     sizeKind: product.sizeKind ?? "",
   };
 }
-
 export function contentDraftLead(channel: string) {
   if (channel === "ficha") return "Borrador de ficha aprobado.";
-  if (channel === "anuncio") return "Borrador de anuncio aprobado.";
-  return "Borrador de WhatsApp aprobado.";
+  return channel === "anuncio" ? "Borrador de anuncio aprobado." : "Borrador de WhatsApp aprobado.";
 }

@@ -13,12 +13,7 @@ export async function createProductQuestion(input: { productSku: string; questio
       question: input.question.trim().replace(/\s+/g, " ").slice(0, 200),
       auto_reply: input.autoReply.trim().slice(0, 500), status: "open",
     }).select("id").single();
-    if (error) {
-      const missing = missingProductQuestionsTable(error.message);
-      return { error: missing ? "Falta product_questions. Ejecuta supabase/migrations/012_product_questions.sql." : error.message, id: null, duplicate: false };
-    }
+    if (error) return { error: missingProductQuestionsTable(error.message) ? "Falta product_questions. Ejecuta supabase/migrations/012_product_questions.sql." : error.message, id: null, duplicate: false };
     return { error: null, id: data?.id ? String(data.id) : null, duplicate: false };
-  } catch (error) {
-    return { error: error instanceof Error ? error.message : "No se pudo guardar la pregunta.", id: null, duplicate: false };
-  }
+  } catch (error) { return { error: error instanceof Error ? error.message : "No se pudo guardar la pregunta.", id: null, duplicate: false }; }
 }

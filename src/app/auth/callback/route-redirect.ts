@@ -11,15 +11,8 @@ export async function finishAuthCallback(user: User, origin: string, nextParam: 
     return response;
   }
 
-  try {
-    await ensureCustomerProfile(user);
-  } catch {
-    /* perfil se reintenta al entrar a cuenta */
-  }
+  try { await ensureCustomerProfile(user); } catch { /* perfil se reintenta al entrar a cuenta */ }
 
-  if (nextParam.startsWith("/panel") || nextParam.startsWith("/ingresar")) {
-    return NextResponse.redirect(`${origin}/tienda/cuenta`);
-  }
-
+  if (nextParam.startsWith("/panel") || nextParam.startsWith("/ingresar")) return NextResponse.redirect(`${origin}/tienda/cuenta`);
   return response;
 }

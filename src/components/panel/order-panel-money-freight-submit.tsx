@@ -2,9 +2,7 @@
 
 import { FormTools } from "@/components/panel/order-panel-shared";
 
-export function FreightFormSubmit({ canManageOrderMoney, freightPending, canSave, showCollection }: {
-  canManageOrderMoney: boolean; freightPending: boolean; canSave: boolean; showCollection: boolean;
-}) {
+export function FreightFormSubmit({ canManageOrderMoney, freightPending, canSave, showCollection }: { canManageOrderMoney: boolean; freightPending: boolean; canSave: boolean; showCollection: boolean }) {
   if (!canManageOrderMoney) return <p className="text-sm leading-5 text-muted">Solo el propietario guarda el flete y el recaudo. No cobra.</p>;
   return (
     <FormTools>

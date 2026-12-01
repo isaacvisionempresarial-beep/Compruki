@@ -3,14 +3,9 @@
 import { useState } from "react";
 import { CartQuantityStepper } from "@/components/store/cart-quantity-stepper";
 
-export function CartQuantityControl({ title, variantLabel, quantity, onQuantity }: {
-  title: string; variantLabel: string; quantity: number; onQuantity: (amount: number) => void;
-}) {
+export function CartQuantityControl({ title, variantLabel, quantity, onQuantity }: { title: string; variantLabel: string; quantity: number; onQuantity: (amount: number) => void }) {
   const [draft, setDraft] = useState(String(quantity)), [syncedQuantity, setSyncedQuantity] = useState(quantity);
-  if (quantity !== syncedQuantity) {
-    setSyncedQuantity(quantity);
-    setDraft(String(quantity));
-  }
+  if (quantity !== syncedQuantity) { setSyncedQuantity(quantity); setDraft(String(quantity)); }
   const parsed = Number(draft);
   const valid = draft.trim() !== "" && Number.isInteger(parsed) && parsed >= 1 && parsed <= 5;
 

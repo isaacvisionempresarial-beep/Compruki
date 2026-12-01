@@ -13,10 +13,7 @@ export function OrdersListSectionFilters({ status, setStatus, searched, present 
       <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Filtrar por estado">
         <StatusFilter label="Todos" count={searched.length} selected={status === "todos"} onSelect={() => setStatus("todos")} />
         {present.map((item) => (
-          <StatusFilter
-            key={item} label={STATUS_LABEL[item]} count={searched.filter((order) => order.status === item).length}
-            selected={status === item} onSelect={() => setStatus(item)}
-          />
+          <StatusFilter key={item} label={STATUS_LABEL[item]} count={searched.filter((order) => order.status === item).length} selected={status === item} onSelect={() => setStatus(item)} />
         ))}
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { FOLLOWUP_OPEN_STAGES } from "@/lib/crm-pipeline";
 import { crmCtrl as ctrl, type CrmAssignee } from "@/components/panel/customers-screen-shared";
+import { CustomersContactsPanelCardFormAssign } from "@/components/panel/customers-contacts-panel-card-form-assign";
 
 export function CustomersContactsPanelCardFormSelects({ assignees, tableReady, crmProReady }: { assignees: CrmAssignee[]; tableReady: boolean; crmProReady: boolean }) {
   return (
@@ -10,15 +11,7 @@ export function CustomersContactsPanelCardFormSelects({ assignees, tableReady, c
           <option value="low">Baja</option><option value="normal">Normal</option><option value="high">Alta</option>
         </select>
       </div>
-      {crmProReady ? (
-        <div className="grid grid-cols-2 gap-1.5">
-          <select name="assignedTo" defaultValue="" disabled={!tableReady} className={ctrl}>
-            <option value="">Sin asignar</option>
-            {assignees.map((person) => <option key={person.userId} value={person.userId}>{person.name}</option>)}
-          </select>
-          <input type="date" name="dueAt" disabled={!tableReady} className={ctrl} title="Vence" />
-        </div>
-      ) : null}
+      {crmProReady ? <CustomersContactsPanelCardFormAssign assignees={assignees} tableReady={tableReady} /> : null}
     </>
   );
 }

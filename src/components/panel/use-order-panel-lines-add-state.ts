@@ -13,9 +13,7 @@ export function useOrderPanelLinesAddState(order: StoreOrder, products: Orderabl
   const needsChoice = Boolean(chosen && chosen.variants.length > 0 && !nextVariant);
   const qty = Number(quantity);
   const quantityReady = Number.isInteger(qty) && qty >= 1 && qty <= 5;
-  const alreadyOnOrder = Boolean(
-    chosen && order.lines.some((line) => line.sku === chosen.sku && (line.variant ?? "") === nextVariant),
-  );
+  const alreadyOnOrder = Boolean( chosen && order.lines.some((line) => line.sku === chosen.sku && (line.variant ?? "") === nextVariant) );
   const canAdd = Boolean(sku) && !needsChoice && quantityReady && !alreadyOnOrder;
   const preview = canAdd && chosen ? order.total + chosen.price * qty : null;
 

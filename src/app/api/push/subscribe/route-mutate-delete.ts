@@ -6,19 +6,11 @@ export async function deletePushSubscribe(request: Request) {
   const access = await getPanelAccess();
   if (!access) return NextResponse.json({ error: "No autenticado." }, { status: 401 });
 
-  let endpoint = "";
-  try {
-    const body = (await request.json()) as { endpoint?: string };
-    endpoint = body.endpoint?.trim() || "";
-  } catch {
-    /* allow empty → no-op */
-  }
+  // Cuerpo ausente o inválido → endpoint vacío (no-op).
+  const body = (await request.json().catch(() => null)) as { endpoint?: string } | null;
+  const endpoint = body?.endpoint?.trim() || "";
   if (!endpoint) return NextResponse.json({ error: "Falta endpoint." }, { status: 400 });
 
-  await deletePushSubscription({
-    tenantId: access.tenantId,
-    userId: access.user.id,
-    endpoint,
-  });
+  await deletePushSubscription({ tenantId: access.tenantId, userId: access.user.id, endpoint });
   return NextResponse.json({ ok: true });
 }

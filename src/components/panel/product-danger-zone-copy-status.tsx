@@ -3,9 +3,7 @@ import type { ProductDangerZoneCopyProps } from "@/components/panel/product-dang
 export function ProductDangerZoneCopyStatus({ product, canDelete, canManageCommerce, confirmDelete }: Omit<ProductDangerZoneCopyProps, "relatedOrderCount">) {
   return (
     <>
-      {canDelete && canManageCommerce && confirmDelete ? (
-        <p className="mt-2 text-sm font-semibold text-danger">¿Eliminar {product.title}?</p>
-      ) : null}
+      {canDelete && canManageCommerce && confirmDelete ? <p className="mt-2 text-sm font-semibold text-danger">¿Eliminar {product.title}?</p> : null}
       {!canDelete || !canManageCommerce ? (
         product.available ? (
           <p className="mt-2 max-w-2xl text-xs leading-5 text-muted">
@@ -13,9 +11,7 @@ export function ProductDangerZoneCopyStatus({ product, canDelete, canManageComme
             {product.published ? " Sigue publicado, pero no se puede pedir." : " Sigue sin publicar."}
           </p>
         ) : (
-          <p className="mt-2 text-sm font-semibold text-muted">
-            Ya está marcado como no disponible. No cambia el precio ni la publicación. No cobra.
-          </p>
+          <p className="mt-2 text-sm font-semibold text-muted">Ya está marcado como no disponible. No cambia el precio ni la publicación. No cobra.</p>
         )
       ) : null}
     </>

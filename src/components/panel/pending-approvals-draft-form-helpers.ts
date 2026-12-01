@@ -5,19 +5,12 @@ export function liveDiffs(preview: NonNullable<PendingApproval["preview"]>, titl
   const resolvedBody = body.trim().slice(0, 4000); const resolvedCta = cta.trim().slice(0, 120);
   const ctaLine = resolvedCta ? `Invitación: ${resolvedCta}` : "";
   const before = new Map(preview.diffs.map((diff) => [diff.field, diff.before]));
-
-  const rows: Array<{ field: string; before: string; after: string }> = [];
-  if (before.has("Título")) {
-    rows.push(
-      { field: "Título", before: before.get("Título") ?? "(vacío)", after: show(resolvedTitle) },
-      { field: "Descripción", before: before.get("Descripción") ?? "(vacío)", after: show([resolvedBody, ctaLine].filter(Boolean).join("\n\n")) },
-    );
-  } else if (before.has("Destacados")) {
-    rows.push({ field: "Destacados", before: before.get("Destacados") ?? "(vacío)", after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n")) });
-  } else if (before.has("Respuestas / WhatsApp")) {
-    rows.push({ field: "Respuestas / WhatsApp", before: before.get("Respuestas / WhatsApp") ?? "(vacío)", after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n\n")) });
-  }
-  return rows.map((row) => ({ ...row, changed: row.before !== row.after }));
+  const row = (field: string, after: string) => ({ field, before: before.get(field) ?? "(vacío)", after: show(after) });
+  const join = (parts: string[], separator: string) => parts.filter(Boolean).join(separator);
+  const rows = before.has("Título") ? [row("Título", resolvedTitle), row("Descripción", join([resolvedBody, ctaLine], "\n\n"))]
+    : before.has("Destacados") ? [row("Destacados", join([resolvedTitle, resolvedBody, ctaLine], "\n"))]
+    : before.has("Respuestas / WhatsApp") ? [row("Respuestas / WhatsApp", join([resolvedTitle, resolvedBody, ctaLine], "\n\n"))] : [];
+  return rows.map((entry) => ({ ...entry, changed: entry.before !== entry.after }));
 }
 
 function show(value: string) { return value.trim() || "(vacío)"; }

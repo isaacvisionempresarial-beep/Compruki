@@ -3,8 +3,7 @@
 import { useRef, type PointerEvent } from "react";
 
 export function usePhotoCarouselSwipe(multiple: boolean, go: (delta: number) => void) {
-  const start = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
+  const start = useRef<{ x: number; y: number } | null>(null), swiped = useRef(false);
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!multiple || (event.target as HTMLElement).closest("[data-carousel-control]")) return;
@@ -19,10 +18,7 @@ export function usePhotoCarouselSwipe(multiple: boolean, go: (delta: number) => 
     swiped.current = true; go(dx < 0 ? 1 : -1);
   }
 
-  function consumeSwipeOnOpen(): boolean {
-    const wasSwiped = swiped.current; swiped.current = false;
-    return wasSwiped;
-  }
+  function consumeSwipeOnOpen(): boolean { const wasSwiped = swiped.current; swiped.current = false; return wasSwiped; }
 
   return { onPointerDown, onPointerUp, consumeSwipeOnOpen };
 }

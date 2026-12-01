@@ -1,14 +1,7 @@
 import type { TeamMember } from "@/server/team";
 
-export function UsersMembersPanelRowActionsResend({
-  member,
-  resendAction,
-  resending,
-}: {
-  member: TeamMember;
-  resendAction: (formData: FormData) => void;
-  resending: boolean;
-}) {
+export function UsersMembersPanelRowActionsResend({ member, resendAction, resending }: {
+  member: TeamMember; resendAction: (formData: FormData) => void; resending: boolean; }) {
   if (member.inviteStatus !== "pending" && member.email) return null;
   return (
     <form action={resendAction}>

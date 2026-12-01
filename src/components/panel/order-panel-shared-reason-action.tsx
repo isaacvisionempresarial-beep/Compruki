@@ -7,14 +7,10 @@ import { buttonTone } from "@/components/panel/order-panel-shared-primitives";
 import { ReasonActionFields } from "@/components/panel/order-panel-shared-reason-action-fields";
 import { ReasonActionTools } from "@/components/panel/order-panel-shared-reason-action-tools";
 
-function reasonActionStatus(intent: string): StoreOrder["status"] | null {
-  return intent === "cancelar" ? "cancelado" : intent === "incidencia" ? "incidencia" : intent === "devolver" ? "devuelto" : null;
-}
+function reasonActionStatus(intent: string): StoreOrder["status"] | null { return intent === "cancelar" ? "cancelado" : intent === "incidencia" ? "incidencia" : intent === "devolver" ? "devuelto" : null; }
 
 export function ReasonAction({ order, item, action, pending, error }: { order: StoreOrder; item: { id: string; label: string; tone: keyof typeof buttonTone }; action: (payload: FormData) => void; pending: boolean; error: string | null }) {
-  const [reason, setReason] = useState("");
-  const spoken = reason.trim().replace(/\s+/g, " ");
-  const canApply = Boolean(spoken) && spoken.length <= 160;
+  const [reason, setReason] = useState(""); const spoken = reason.trim().replace(/\s+/g, " "); const canApply = Boolean(spoken) && spoken.length <= 160;
   return (
     <form action={action} className="basis-full grid gap-3 rounded-[10px] border border-line bg-canvas px-3 py-2">
       <ReasonActionFields order={order} itemId={item.id} reason={reason} setReason={setReason} />

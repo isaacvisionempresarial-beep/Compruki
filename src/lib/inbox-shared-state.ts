@@ -11,12 +11,9 @@ export function bundleFromAction(prev: InboxBundle, state: InboxActionState, mod
   return {
     conversations: useList ? state.conversations : prev.conversations,
     activeId: mode === "always" ? state.activeId : state.activeId || prev.activeId,
-    messages: useThread ? state.messages : prev.messages,
-    activeOrders: useThread ? state.activeOrders : prev.activeOrders,
+    messages: useThread ? state.messages : prev.messages, activeOrders: useThread ? state.activeOrders : prev.activeOrders,
     activeOrderExtra: useThread ? state.activeOrderExtra : prev.activeOrderExtra,
-    activeFollowup: useThread ? state.activeFollowup : prev.activeFollowup,
-    activeFollowups: useThread ? state.activeFollowups : prev.activeFollowups,
-    crmById: useList ? state.crmById : prev.crmById,
-    ordersForId: useThread ? state.activeId : prev.ordersForId,
+    activeFollowup: useThread ? state.activeFollowup : prev.activeFollowup, activeFollowups: useThread ? state.activeFollowups : prev.activeFollowups,
+    crmById: useList ? state.crmById : prev.crmById, ordersForId: useThread ? state.activeId : prev.ordersForId,
   };
 }

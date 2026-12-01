@@ -1,16 +1,11 @@
 import { sizeChoiceLabel } from "@/lib/catalog";
 import type { LineEdit, StoreOrder } from "@/lib/store-order";
+import { quantityChanged } from "@/server/order-store-panel-lines-save-quantity";
 
-const quantityChanged = (lines: StoreOrder["lines"], drafts: LineEdit[]) => drafts.some((draft) => {
-  const previous = lines.find((item) => item.sku === draft.sku.trim() && (item.variant ?? "") === draft.variant.trim());
-  return previous !== undefined && previous.quantity !== draft.quantity;
-});
-
-export function lineMoneyTouched(lines: StoreOrder["lines"], drafts: LineEdit[]) { return drafts.length !== lines.length || quantityChanged(lines, drafts); }
+export { lineMoneyTouched } from "@/server/order-store-panel-lines-save-quantity";
 
 export function orderLinesSaveLead(current: StoreOrder, lines: StoreOrder["lines"], drafts: LineEdit[]) {
-  const removed = current.lines.length - lines.length;
-  const changedQuantity = quantityChanged(current.lines, drafts);
+  const removed = current.lines.length - lines.length, changedQuantity = quantityChanged(current.lines, drafts);
   const sizeChanges = drafts.flatMap((draft) => {
     const next = (draft.nextVariant ?? draft.variant).trim();
     if (next === draft.variant.trim()) return [];

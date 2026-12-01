@@ -1,8 +1,5 @@
 export type DeliveryFieldsProps = {
-  orderId: string;
-  name: string;
-  phone: string;
-  documentId: string;
+  orderId: string; name: string; phone: string; documentId: string;
   department: string;
   city: string;
   address: string;

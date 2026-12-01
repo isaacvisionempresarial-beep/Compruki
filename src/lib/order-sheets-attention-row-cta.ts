@@ -2,10 +2,7 @@ import type { AttentionOrder } from "@/lib/order-attention";
 import { dropiHandoffText } from "@/lib/order-copy";
 import { customerMessage } from "@/lib/order-customer";
 
-export function appendAttentionRowCtaLines<T extends AttentionOrder>(
-  lines: string[],
-  row: { order: T; cta: string },
-) {
+export function appendAttentionRowCtaLines<T extends AttentionOrder>(lines: string[], row: { order: T; cta: string }) {
   if (row.cta === "Marqué leído" && row.order.buyerNote?.trim()) {
     lines.push("Aviso del comprador:");
     lines.push(row.order.buyerNote.trim());

@@ -8,15 +8,7 @@ export function InboxScreenToolbarQueue({ navIsCrm, crmQueue, replyQueueForUi, f
   return (
     <div className="flex items-center gap-1">
       {!navIsCrm && crmQueue.length > 0 ? (<InboxScreenToolbarQueueCrmNext crmQueue={crmQueue} openNextCrm={openNextCrm} />) : null}
-      <InboxScreenToolbarQueueReply
-        filter={filter}
-        replyFilter={replyFilter}
-        navIsCrm={navIsCrm}
-        replyQueueForUi={replyQueueForUi}
-        prevReply={prevReply}
-        openPrevReply={openPrevReply}
-        openNextReply={openNextReply}
-      />
+      <InboxScreenToolbarQueueReply filter={filter} replyFilter={replyFilter} navIsCrm={navIsCrm} replyQueueForUi={replyQueueForUi} prevReply={prevReply} openPrevReply={openPrevReply} openNextReply={openNextReply} />
     </div>
   );
 }

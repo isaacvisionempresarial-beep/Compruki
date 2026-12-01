@@ -1,13 +1,10 @@
 import { normalizePermissions, type PanelPermissions } from "@/lib/panel-permissions";
 
 export function buildTeamRolePatch(
-  current: { key: string; permissions: unknown },
-  input: { label?: string; description?: string; permissions?: Partial<PanelPermissions>; active?: boolean },
+  current: { key: string; permissions: unknown }, input: { label?: string; description?: string; permissions?: Partial<PanelPermissions>; active?: boolean },
 ): Record<string, unknown> {
-  const base = normalizePermissions(current.permissions);
-  const nextPermissions = input.permissions ? normalizePermissions({ ...base, ...input.permissions }) : normalizePermissions(current.permissions);
+  const nextPermissions = normalizePermissions(input.permissions ? { ...normalizePermissions(current.permissions), ...input.permissions } : current.permissions);
   if (current.key === "owner") { nextPermissions.users_manage = true; nextPermissions.store_settings = true; }
-
   const patch: Record<string, unknown> = { updated_at: new Date().toISOString(), permissions: nextPermissions };
   if (input.label !== undefined) {
     const label = input.label.trim();

@@ -16,8 +16,5 @@ export const PANEL_FAILURE_COPY: FailureCopy = {
   title: "No se pudo abrir esta pantalla",
   body: "El panel no cargó esta vez. No se leyeron ni se cambiaron los pedidos. Nadie cobra. Dropi no está conectado.",
   retryTitle: "Reintentar no cambia pedidos ni cobra.",
-  links: [
-    { href: "/panel", label: "Volver al panel", title: "Abrirlo no cobra ni cambia pedidos." },
-    { href: "/panel/pedidos", label: "Ver pedidos", title: "" },
-  ],
+  links: [{ href: "/panel", label: "Volver al panel", title: "Abrirlo no cobra ni cambia pedidos." }, { href: "/panel/pedidos", label: "Ver pedidos", title: "" }],
 };

@@ -6,19 +6,10 @@ export function productEditorFormUnchanged(args: ProductEditorFormUnchangedArgs)
   const { pendingPreviews, videoPreview, removed, clearVideo } = media;
   return Boolean(
     product &&
-      pendingPreviews.length === 0 &&
-      !videoPreview &&
-      removed.length === 0 &&
-      !clearVideo &&
+      pendingPreviews.length === 0 && !videoPreview && removed.length === 0 && !clearVideo &&
       productEditorTextFieldsUnchanged(args) &&
-      draftVariants.length === product.variants.length &&
-      draftVariants.every((name, index) => name === product.variants[index]) &&
-      draftSizeKind === (product.sizeKind ?? "") &&
-      published === product.published &&
-      unavailable === !product.available &&
-      price === product.price &&
-      cost === product.cost &&
-      shipping === product.shipping &&
-      commissions === product.commissions,
+      draftVariants.length === product.variants.length && draftVariants.every((name, index) => name === product.variants[index]) &&
+      draftSizeKind === (product.sizeKind ?? "") && published === product.published && unavailable === !product.available &&
+      price === product.price && cost === product.cost && shipping === product.shipping && commissions === product.commissions,
   );
 }

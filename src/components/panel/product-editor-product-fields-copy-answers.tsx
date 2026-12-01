@@ -9,11 +9,8 @@ export function ProductEditorProductFieldsCopyAnswers({ answers, setAnswers }: {
       <summary className="cursor-pointer text-[11px] font-semibold text-ink">Respuestas para comprador / bot</summary>
       <div className="mt-1.5 pb-1">
         <Field label="P: pregunta · R: respuesta" htmlFor="answers">
-          <textarea
-            id="answers" name="answers" rows={3} value={answers} maxLength={2000}
-            className={`${inputClass} h-auto min-h-[4rem] py-1.5`}
-            onChange={(event) => setAnswers(event.target.value)}
-          />
+          <textarea id="answers" name="answers" rows={3} value={answers} maxLength={2000}
+            className={`${inputClass} h-auto min-h-[4rem] py-1.5`} onChange={(event) => setAnswers(event.target.value)} />
         </Field>
         <AnswersBuyerPreview answers={answers} />
       </div>

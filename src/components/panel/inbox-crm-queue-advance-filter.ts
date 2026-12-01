@@ -1,14 +1,7 @@
-import {
-  sortConversationsByCrm,
-  type InboxFilterId as FilterId,
-} from "@/lib/inbox-shared";
+import { sortConversationsByCrm, type InboxFilterId as FilterId } from "@/lib/inbox-shared";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 
-export function filterCrmAdvanceQueue(
-  state: InboxActionState,
-  prefer: FilterId,
-  actorUserId: string,
-) {
+export function filterCrmAdvanceQueue(state: InboxActionState, prefer: FilterId, actorUserId: string) {
   let queue = sortConversationsByCrm(state.conversations, state.crmById);
   if (prefer === "overdue") {
     queue = queue.filter((row) => Boolean(state.crmById[row.id]?.overdue));

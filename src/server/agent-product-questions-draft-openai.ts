@@ -9,14 +9,10 @@ export async function tryOpenAIOwnerAnswer(
 ): Promise<OwnerAnswerDraft> {
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
-    const completion = await chatJsonCompletion({
-      system: OWNER_ANSWER_SYSTEM, user: ownerAnswerUserJson(product, question), maxTokens: 320,
-    });
+    const completion = await chatJsonCompletion({ system: OWNER_ANSWER_SYSTEM, user: ownerAnswerUserJson(product, question), maxTokens: 320 });
     if (!completion.ok) return template;
     const draft = parseOpenAIOwnerAnswerDraft(completion.text);
     if (!draft) return template;
     return { text: draft, via: "openai", costEstimateCop: completion.costEstimateCop };
-  } catch {
-    return template;
-  }
+  } catch { return template; }
 }

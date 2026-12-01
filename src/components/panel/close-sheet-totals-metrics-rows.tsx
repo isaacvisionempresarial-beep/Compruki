@@ -9,13 +9,7 @@ export function CloseSheetTotalsMetricsRows({ summary }: { summary: StoreOrderSu
       <CloseSheetTotalsMetricsRowsPrimary summary={summary} />
       <CloseSheetMetric label="Margen estimado" amount={formatCop(summary.estimatedMargin.amount)} numbers={summary.estimatedMargin.numbers} hint="De confirmados. No es utilidad realizada." />
       <CloseSheetMetric label="Utilidad realizada" amount={formatCop(summary.realized.amount)} numbers={summary.realized.numbers} hint="Entregados y cobrados. No es el total guardado." />
-      <CloseSheetMetric
-        label="Devueltos"
-        amount={formatCop(summary.returned.amount)}
-        count={closeSheetOrderCountLabel(summary.returned.count)}
-        numbers={summary.returned.numbers}
-        hint="No entra a la utilidad."
-      />
+      <CloseSheetMetric label="Devueltos" amount={formatCop(summary.returned.amount)} count={closeSheetOrderCountLabel(summary.returned.count)} numbers={summary.returned.numbers} hint="No entra a la utilidad." />
     </>
   );
 }

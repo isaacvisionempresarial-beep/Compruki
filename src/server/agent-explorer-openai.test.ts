@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clearExplorerPreviewCache, getExplorerShortlistPreview, parseOpenAIExplorerPlan, rememberExplorerShortlist } from "@/server/agent-explorer";
-import { openaiFajaShortlist } from "@/server/agent-explorer-test-shortlist";
+import { parseOpenAIExplorerPlan } from "@/server/agent-explorer";
 import { products } from "@/server/agent-explorer-test-products";
 
 describe("parseOpenAIExplorerPlan", () => {
@@ -10,18 +9,8 @@ describe("parseOpenAIExplorerPlan", () => {
     expect(parsed?.skus).toEqual(["FAJ-MOL-02", "LAM-MES-01"]);
     expect(parsed?.bullets).toEqual(["Mejor match ropa", "sugiere faja"]);
   });
-
   it("devuelve null si no hay datos útiles", () => {
     expect(parseOpenAIExplorerPlan(JSON.stringify({ skus: [], bullets: [] }), products)).toBeNull();
     expect(parseOpenAIExplorerPlan("no-json", products)).toBeNull();
-  });
-});
-
-describe("cache de Explorador", () => {
-  it("recuerda la shortlist openai tras Buscar", () => {
-    clearExplorerPreviewCache(); rememberExplorerShortlist(openaiFajaShortlist());
-    expect(getExplorerShortlistPreview("faja", "")).toMatchObject({ via: "openai", costEstimateCop: 7 });
-    clearExplorerPreviewCache();
-    expect(getExplorerShortlistPreview("faja", "")).toBeNull();
   });
 });

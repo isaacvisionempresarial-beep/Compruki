@@ -1,14 +1,11 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { missingWhatsAppBotSettingsTable, WHATSAPP_BOT_SETTINGS_DEFAULTS } from "@/server/whatsapp-bot-settings-map";
-
 export async function updateWhatsAppBotSettings(input: {
-  enabled?: boolean; handoffRetryMinutes?: number; handoffEscalateMinutes?: number;
-  dailySendCap?: number; reengageEnabled?: boolean; reengageHoursBeforeClose?: number;
+  enabled?: boolean; handoffRetryMinutes?: number; handoffEscalateMinutes?: number; dailySendCap?: number; reengageEnabled?: boolean; reengageHoursBeforeClose?: number;
 }): Promise<{ error: string | null }> {
   const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
-  const defaults = WHATSAPP_BOT_SETTINGS_DEFAULTS;
-  const retry = Math.min(24 * 60, Math.max(1, Number(input.handoffRetryMinutes ?? defaults.handoffRetryMinutes)));
+  const defaults = WHATSAPP_BOT_SETTINGS_DEFAULTS, retry = Math.min(24 * 60, Math.max(1, Number(input.handoffRetryMinutes ?? defaults.handoffRetryMinutes)));
   const escalate = Math.min(24 * 60, Math.max(retry, Number(input.handoffEscalateMinutes ?? defaults.handoffEscalateMinutes)));
   const { error } = await supabase.from("whatsapp_bot_settings").upsert({
     tenant_id: tenantId, enabled: input.enabled !== false, handoff_retry_minutes: retry, handoff_escalate_minutes: escalate,

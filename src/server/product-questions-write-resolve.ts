@@ -7,14 +7,9 @@ export async function resolveProductQuestion(input: {
 }): Promise<{ error: string | null; row: ProductQuestionRow | null }> {
   try {
     const tenantId = await getPilotTenantId();
-    const { data, error } = await createAdminSupabase().from("product_questions")
-      .update({
-        status: input.status, answered_line: (input.answeredLine ?? "").trim().slice(0, 400),
-        resolved_by: input.resolvedBy.trim().slice(0, 120), resolved_at: new Date().toISOString(),
-      })
-      .eq("tenant_id", tenantId).eq("id", input.id).eq("status", "open")
-      .select(PRODUCT_QUESTION_SELECT).maybeSingle();
-
+    const patch = { status: input.status, answered_line: (input.answeredLine ?? "").trim().slice(0, 400), resolved_by: input.resolvedBy.trim().slice(0, 120), resolved_at: new Date().toISOString() };
+    const { data, error } = await createAdminSupabase().from("product_questions").update(patch)
+      .eq("tenant_id", tenantId).eq("id", input.id).eq("status", "open").select(PRODUCT_QUESTION_SELECT).maybeSingle();
     if (error) {
       const hint = "Falta product_questions. Ejecuta supabase/migrations/012_product_questions.sql.";
       return { error: missingProductQuestionsTable(error.message) ? hint : error.message, row: null };

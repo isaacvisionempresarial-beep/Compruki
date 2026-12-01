@@ -14,12 +14,8 @@ export function localChecklist(order: StoreOrder, blockers: string[]): string[] 
     `Entrega: ${order.customerName} · ${order.city}${order.department ? ` · ${order.department}` : ""}.`,
     `${order.lines.length} línea${order.lines.length === 1 ? "" : "s"} · pago contra entrega.`,
   ];
-  if (readyToPrepare(order) && blockers.length === 0) {
-    items.push("Listo para pasar a preparación a mano. Generar este paquete no cambia el estado ni crea el pedido en el proveedor.");
-  } else if (blockers.length > 0) {
-    items.push("Hay bloqueos: resuélvelos antes de marcar preparación.");
-  } else {
-    items.push("Revisa el estado y la entrega; este paquete es solo borrador interno.");
-  }
+  items.push(readyToPrepare(order) && blockers.length === 0
+    ? "Listo para pasar a preparación a mano. Generar este paquete no cambia el estado ni crea el pedido en el proveedor."
+    : blockers.length > 0 ? "Hay bloqueos: resuélvelos antes de marcar preparación." : "Revisa el estado y la entrega; este paquete es solo borrador interno.");
   return items;
 }

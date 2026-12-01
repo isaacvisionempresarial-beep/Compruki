@@ -3,12 +3,7 @@ export function catalogCostFormHelp({
   canSave,
   mixed,
   replacing,
-}: {
-  canManageOrderMoney: boolean;
-  canSave: boolean;
-  mixed: boolean;
-  replacing: boolean;
-}) {
+}: { canManageOrderMoney: boolean; canSave: boolean; mixed: boolean; replacing: boolean; }) {
   if (!canManageOrderMoney) {
     return "Solo el propietario copia estas cifras. El total guardado no cambia.";
   }

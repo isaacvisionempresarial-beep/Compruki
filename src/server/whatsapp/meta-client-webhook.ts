@@ -1,18 +1,13 @@
 import type { MetaWaEnv } from "@/server/whatsapp/env";
 import { metaRequest } from "@/server/whatsapp/meta-client-request";
-import { resolveWhatsAppBusinessAccountId } from "@/server/whatsapp/meta-client-messaging";
+import { subscribeWabaApps } from "@/server/whatsapp/meta-client-webhook-waba";
 import { ensureWhatsAppAppSubscription } from "@/server/whatsapp/meta-client-webhook-subscribe";
 import { whatsAppInboundSummary } from "@/server/whatsapp/meta-client-webhook-summary";
 
 /** Hace que Meta entregue eventos de este número a Compruki (subscribed_apps + callback; sin eso Actividad no recibe webhooks).
  * No pisa un callback de app de otro host (p. ej. ConexionIA): solo el override del número. */
 export async function ensureWhatsAppInbound(env: MetaWaEnv, callbackUrl: string): Promise<string> {
-  const notes: string[] = []; let wabaSubscribed = false;
-  const wabaId = (await resolveWhatsAppBusinessAccountId(env)) || env.businessAccountId;
-  if (wabaId) {
-    try { await metaRequest(env, `${wabaId}/subscribed_apps`, "POST"); wabaSubscribed = true; } catch { /* Meta UI «Suscribir webhooks» + override del número suelen bastar. */ }
-  }
-
+  const notes: string[] = [], wabaSubscribed = await subscribeWabaApps(env);
   let callbackReady = await ensureWhatsAppAppSubscription(env, callbackUrl, notes);
   try {
     await metaRequest(env, env.phoneNumberId, "POST", { webhook_configuration: { override_callback_uri: callbackUrl, verify_token: env.verifyToken } });

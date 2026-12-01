@@ -15,10 +15,7 @@ export default async function CheckoutPage() {
   return (
     <CheckoutScreen
       products={await listPublicProducts()}
-      defaults={{
-        customerName: session.profile.displayName,
-        phone: session.profile.phone,
-      }}
+      defaults={{ customerName: session.profile.displayName, phone: session.profile.phone }}
     />
   );
 }

@@ -11,14 +11,7 @@ export function useInboxScreenController({ roleLabel, businessPhoneLabel = "", q
   const { session, navigation, activeThread } = useInboxScreenControllerSlices(sliceInput);
 
   return buildInboxScreenLayoutProps({
-    roleLabel,
-    actorUserId: sliceInput.actorUserId,
-    assignees: sliceInput.assignees,
-    businessPhoneLabel,
-    templates: sliceInput.templates,
-    quickReplies,
-    session,
-    navigation,
-    activeThread,
+    roleLabel, actorUserId: sliceInput.actorUserId, assignees: sliceInput.assignees, businessPhoneLabel,
+    templates: sliceInput.templates, quickReplies, session, navigation, activeThread,
   });
 }

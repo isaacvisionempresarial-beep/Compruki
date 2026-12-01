@@ -2,13 +2,7 @@
 
 import { area, labelCap } from "@/components/panel/whatsapp-screen-shared";
 
-export function WhatsAppTemplatesCreateText({
-  draftBody,
-  setDraftBody,
-}: {
-  draftBody: string;
-  setDraftBody: (value: string) => void;
-}) {
+export function WhatsAppTemplatesCreateText({ draftBody, setDraftBody }: { draftBody: string; setDraftBody: (value: string) => void }) {
   return (
     <label className="grid gap-0.5">
       <span className={labelCap}>Texto</span>

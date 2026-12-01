@@ -15,8 +15,7 @@ export function extractAnswerPairs(lines: string[]) {
     const answer = next[1].trim();
     if (!question || !answer) continue;
     pairs.push({ question, answer });
-    consumed.add(index);
-    consumed.add(index + 1);
+    consumed.add(index); consumed.add(index + 1);
   }
   return { pairs, consumed };
 }

@@ -4,22 +4,16 @@
   scrollbar-color: rgb(255 255 255 / 0.22) transparent;
 }
 
-.panel-sidebar-scroll::-webkit-scrollbar {
-  width: 5px;
-}
+.panel-sidebar-scroll::-webkit-scrollbar { width: 5px; }
 
-.panel-sidebar-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
+.panel-sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
 
 .panel-sidebar-scroll::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: rgb(255 255 255 / 0.22);
 }
 
-.panel-sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgb(255 255 255 / 0.38);
-}
+.panel-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / 0.38); }
 
 .panel-sidebar-scroll::-webkit-scrollbar-button {
   display: none;

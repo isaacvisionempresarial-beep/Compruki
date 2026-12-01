@@ -4,9 +4,8 @@ import { InboxAsideFilterTabs } from "@/components/panel/inbox-aside-filter-tabs
 import { InboxAsideToolbarOpen } from "@/components/panel/inbox-aside-toolbar-open";
 import { InboxAsideToolbarQuery } from "@/components/panel/inbox-aside-toolbar-query";
 import { InboxAsideToolbarStage } from "@/components/panel/inbox-aside-toolbar-stage";
+import { InboxAsideToolbarUnread } from "@/components/panel/inbox-aside-toolbar-unread";
 import type { InboxAsideToolbarProps } from "@/components/panel/inbox-aside-toolbar-types";
-import { cx } from "@/lib/cx";
-import { inboxBtn as btn } from "@/lib/inbox-shared";
 
 export type { InboxAsideToolbarProps } from "@/components/panel/inbox-aside-toolbar-types";
 
@@ -17,9 +16,7 @@ export function InboxAsideToolbar({ openAction, opening, query, setQuery, panelQ
       <InboxAsideToolbarQuery query={query} setQuery={setQuery} panelQuery={panelQuery} />
       <InboxAsideFilterTabs filter={filter} navigateInboxFilter={navigateInboxFilter} filterCounts={filterCounts} />
       <InboxAsideToolbarStage stageFilter={stageFilter} setStageFilter={setStageFilter} />
-      {unreadTotal > 0 ? (
-        <form action={readAction}><button type="submit" disabled={markingRead} className={cx(btn, "w-full")}>{markingRead ? "…" : `Leídos (${unreadTotal})`}</button></form>
-      ) : null}
+      <InboxAsideToolbarUnread unreadTotal={unreadTotal} readAction={readAction} markingRead={markingRead} />
     </div>
   );
 }

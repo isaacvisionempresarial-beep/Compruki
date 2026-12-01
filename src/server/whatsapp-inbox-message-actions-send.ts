@@ -16,11 +16,6 @@ export async function sendInboxMessageAction(_state: InboxActionState, formData:
     const data = await pack(access.tenantId, conversationId);
     return { error: null, ok: "Mensaje enviado.", ...data };
   } catch (error) {
-    const data = await pack(access.tenantId, conversationId || null);
-    return {
-      error: error instanceof Error ? error.message : "No se pudo enviar.",
-      ok: null,
-      ...data,
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo enviar.", ok: null, ...(await pack(access.tenantId, conversationId || null)) };
   }
 }

@@ -3,6 +3,7 @@ import type { StoreOrder } from "@/lib/store-order";
 import { getPilotTenantId } from "@/server/tenant";
 import { refuseForeignIds } from "@/server/pg-persistence-guard";
 import { legacyOrderRows, orderRowsForUpsert } from "@/server/pg-persistence-orders-write-rows";
+import { pruneRemovedOrders } from "@/server/pg-persistence-orders-write-prune";
 
 export async function saveOrders(orders: StoreOrder[]): Promise<void> {
   const [tenantId, supabase, now] = [await getPilotTenantId(), createAdminSupabase(), new Date().toISOString()];
@@ -13,12 +14,5 @@ export async function saveOrders(orders: StoreOrder[]): Promise<void> {
     if (upsertError && /customer_user_id|status|customer_name|collected|updated_at/i.test(upsertError.message)) ({ error: upsertError } = await supabase.from("orders").upsert(legacyOrderRows(rows), { onConflict: "id" }));
     if (upsertError) throw new Error(`No se pudieron guardar los pedidos: ${upsertError.message}`);
   }
-  const keepIds = new Set(orders.map((order) => order.id));
-  const { data: existing, error: listError } = await supabase.from("orders").select("id").eq("tenant_id", tenantId);
-  if (listError) throw new Error(`No se pudo sincronizar pedidos: ${listError.message}`);
-  const removeIds = (existing ?? []).map((row) => row.id as string).filter((id) => !keepIds.has(id));
-  if (removeIds.length > 0) {
-    const { error: deleteError } = await supabase.from("orders").delete().in("id", removeIds).eq("tenant_id", tenantId);
-    if (deleteError) throw new Error(`No se pudieron quitar pedidos: ${deleteError.message}`);
-  }
+  await pruneRemovedOrders(supabase, tenantId, orders);
 }

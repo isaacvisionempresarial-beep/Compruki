@@ -16,11 +16,8 @@ export function dispatchInboxHotkey(event: KeyboardEvent, ctx: InboxHotkeyContex
   const key = event.key.toLowerCase();
   if (dispatchInboxCrmHotkey(event, ctx, key)) return;
 
-  const goNext = event.key === "]" || event.code === "BracketRight";
-  const goPrev = event.key === "[" || event.code === "BracketLeft";
-  if (!goNext && !goPrev) return;
-  if (!(goNext ? ctx.nextReply : ctx.prevReply)) return;
+  const goNext = event.key === "]" || event.code === "BracketRight"; const goPrev = event.key === "[" || event.code === "BracketLeft";
+  if (!goNext && !goPrev) return; if (!(goNext ? ctx.nextReply : ctx.prevReply)) return;
   event.preventDefault();
-  if (goNext) ctx.openNextReply();
-  else ctx.openPrevReply();
+  if (goNext) ctx.openNextReply(); else ctx.openPrevReply();
 }

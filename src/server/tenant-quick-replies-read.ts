@@ -1,16 +1,10 @@
 import { INBOX_QUICK_REPLIES, type InboxQuickReply } from "@/lib/inbox-quick-replies";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import { mapRow, missingTable } from "@/server/tenant-quick-replies-shared";
+import { mapRow } from "@/server/tenant-quick-replies-shared";
 
 export { listTenantQuickRepliesAll } from "@/server/tenant-quick-replies-read-all";
-
-export async function probeTenantQuickRepliesTable(): Promise<boolean> {
-  try {
-    const { error } = await createAdminSupabase().from("tenant_quick_replies").select("id").limit(1);
-    return !error || !missingTable(error.message);
-  } catch { return false; }
-}
+export { probeTenantQuickRepliesTable } from "@/server/tenant-quick-replies-read-probe";
 
 export async function listTenantQuickReplies(tenantId?: string): Promise<InboxQuickReply[]> {
   try {
@@ -21,7 +15,5 @@ export async function listTenantQuickReplies(tenantId?: string): Promise<InboxQu
     if (error) throw new Error(error.message);
     const rows = (data ?? []).map((row) => mapRow(row as Record<string, unknown>));
     return rows.length > 0 ? rows : INBOX_QUICK_REPLIES;
-  } catch {
-    return INBOX_QUICK_REPLIES;
-  }
+  } catch { return INBOX_QUICK_REPLIES; }
 }

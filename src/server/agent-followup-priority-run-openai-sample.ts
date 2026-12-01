@@ -11,16 +11,8 @@ export const FOLLOWUP_PRIORITY_SYSTEM = [
 ].join(" ");
 
 export function followupPrioritySample(orders: StoreOrder[]) {
-  return orders
-    .filter((order) => !["cancelado"].includes(order.status))
-    .slice(0, 24)
-    .map((order) => ({
-      number: order.number,
-      status: order.status,
-      statusLabel: STATUS_LABEL[order.status],
-      name: order.customerName.trim().slice(0, 40),
-      needsNotice: needsCustomerNotice(order),
-      buyerNotePending: needsBuyerNoteReview(order),
-      incidence: order.status === "incidencia",
-    }));
+  return orders.filter((order) => !["cancelado"].includes(order.status)).slice(0, 24).map((order) => ({
+    number: order.number, status: order.status, statusLabel: STATUS_LABEL[order.status], name: order.customerName.trim().slice(0, 40),
+    needsNotice: needsCustomerNotice(order), buyerNotePending: needsBuyerNoteReview(order), incidence: order.status === "incidencia",
+  }));
 }

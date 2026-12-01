@@ -7,13 +7,7 @@ import type { DeliveryLocationRegionFieldsProps } from "@/components/panel/order
 export function DeliveryLocationRegionFields({ orderId, department, city, departments, cities, setDepartment, setCity }: DeliveryLocationRegionFieldsProps) {
   return (
     <>
-      <DeliveryLocationRegionDepartmentField
-        orderId={orderId}
-        department={department}
-        departments={departments}
-        setDepartment={setDepartment}
-        setCity={setCity}
-      />
+      <DeliveryLocationRegionDepartmentField orderId={orderId} department={department} departments={departments} setDepartment={setDepartment} setCity={setCity} />
       <DeliveryLocationCityField
         orderId={orderId}
         department={department}

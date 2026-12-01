@@ -17,10 +17,8 @@ export function Field({ label, htmlFor, hint, children }: { label: string; htmlF
   );
 }
 
-export const inputClass =
-  "h-9 w-full rounded-[10px] border border-line bg-canvas px-2.5 text-sm focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none";
+export const inputClass = "h-9 w-full rounded-[10px] border border-line bg-canvas px-2.5 text-sm focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none";
 
-export const inputCompactClass =
-  "h-8 w-full rounded-[8px] border border-line bg-canvas px-2 text-sm tabular-nums focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none";
+export const inputCompactClass = "h-8 w-full rounded-[8px] border border-line bg-canvas px-2 text-sm tabular-nums focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none";
 
 export const selectCompactClass = `${inputCompactClass} disabled:cursor-not-allowed disabled:opacity-55`;

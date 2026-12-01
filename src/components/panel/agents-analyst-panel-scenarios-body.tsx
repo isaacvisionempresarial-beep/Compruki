@@ -7,13 +7,7 @@ export function AgentsAnalystPanelScenariosBody({ scenarios }: AgentsAnalystPane
       <table className="min-w-full text-left text-sm">
         <caption className="sr-only">Margen estimado por producto</caption>
         <thead className="border-b border-line text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-          <tr>
-            <th className="px-3 py-2">Producto</th>
-            <th className="px-3 py-2">Precio ficha</th>
-            <th className="px-3 py-2">Margen est.</th>
-            <th className="px-3 py-2">−10 %</th>
-            <th className="px-3 py-2">+10 %</th>
-          </tr>
+          <tr>{["Producto", "Precio ficha", "Margen est.", "−10 %", "+10 %"].map((label) => <th key={label} className="px-3 py-2">{label}</th>)}</tr>
         </thead>
         <tbody>
           {scenarios.map((row) => <AgentsAnalystPanelScenariosRow key={row.sku} row={row} />)}

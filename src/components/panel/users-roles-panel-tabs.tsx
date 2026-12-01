@@ -10,11 +10,7 @@ export function UsersRolesPanelTabs({ roles, selectedRole, onSelect }: { roles: 
           key={role.id}
           type="button"
           onClick={() => onSelect(role.id)}
-          className={`rounded-[10px] border px-3 py-1.5 text-sm font-semibold ${
-            selectedRole?.id === role.id
-              ? "border-accent bg-accent-tint text-ink"
-              : "border-line bg-canvas text-muted hover:text-ink"
-          }`}
+          className={`rounded-[10px] border px-3 py-1.5 text-sm font-semibold ${ selectedRole?.id === role.id ? "border-accent bg-accent-tint text-ink" : "border-line bg-canvas text-muted hover:text-ink" }`}
         >
           {role.label}
           {!role.active ? " (off)" : ""}

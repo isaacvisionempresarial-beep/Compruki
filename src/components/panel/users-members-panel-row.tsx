@@ -11,15 +11,10 @@ export function UsersMembersPanelRow({ member, activeRoles, actorUserId, roleUpd
           <p className="font-semibold text-ink">{member.name}</p>
           <p className="text-sm text-muted break-all">{member.email || member.userId}</p>
           <p className="mt-1 text-[11px] text-muted">
-            {member.roleLabel} ·{" "}
-            <span className={member.inviteStatus === "pending" ? "text-warning font-semibold" : "text-success"}>{member.inviteStatus === "pending" ? "Pendiente" : "Activo"}</span>
-            {" · "}desde {new Date(member.createdAt).toLocaleDateString("es-CO")}{member.userId === actorUserId ? " · tú" : ""}
+            {member.roleLabel} ·{" "}<span className={member.inviteStatus === "pending" ? "text-warning font-semibold" : "text-success"}>{member.inviteStatus === "pending" ? "Pendiente" : "Activo"}</span>{" · "}desde {new Date(member.createdAt).toLocaleDateString("es-CO")}{member.userId === actorUserId ? " · tú" : ""}
           </p>
         </div>
-        <UsersMembersPanelRowActions
-          member={member} activeRoles={activeRoles} actorUserId={actorUserId} roleUpdateAction={roleUpdateAction} updatingRole={updatingRole}
-          resendAction={resendAction} resending={resending} removeAction={removeAction} removing={removing}
-        />
+        <UsersMembersPanelRowActions member={member} activeRoles={activeRoles} actorUserId={actorUserId} roleUpdateAction={roleUpdateAction} updatingRole={updatingRole} resendAction={resendAction} resending={resending} removeAction={removeAction} removing={removing} />
       </div>
     </li>
   );

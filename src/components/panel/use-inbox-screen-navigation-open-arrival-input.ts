@@ -5,12 +5,9 @@ import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
 export type UseInboxScreenNavigationOpenArrivalInput = {
   router: AppRouterInstance;
-  conversations: InboxConversation[];
-  actorUserId: string;
-  filter: FilterId;
-  setFilter: Dispatch<SetStateAction<FilterId>>;
-  navIsCrm: boolean;
-  replyFilter: FilterId;
+  conversations: InboxConversation[]; actorUserId: string;
+  filter: FilterId; setFilter: Dispatch<SetStateAction<FilterId>>;
+  navIsCrm: boolean; replyFilter: FilterId;
   navQueue: InboxConversation[]; crmQueue: InboxConversation[];
   nextReply: InboxConversation | null | undefined; prevReply: InboxConversation | null | undefined;
   activeId: string | null;

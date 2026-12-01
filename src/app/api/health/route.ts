@@ -10,17 +10,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET() {
   const snapshot = await getHealthSnapshot();
+  const init = { status: snapshot.ok ? 200 : 503, headers: { "Cache-Control": "no-store" } };
 
-  return NextResponse.json(
-    {
-      ok: snapshot.ok,
-      service: "compruki",
-    },
-    {
-      status: snapshot.ok ? 200 : 503,
-      headers: {
-        "Cache-Control": "no-store",
-      },
-    },
-  );
+  return NextResponse.json({ ok: snapshot.ok, service: "compruki" }, init);
 }

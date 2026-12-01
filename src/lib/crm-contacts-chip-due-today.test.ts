@@ -14,12 +14,6 @@ describe("openFollowupChipForPhone", () => {
       "3001234567",
       "2026-11-28",
     );
-    expect(chip).toMatchObject({
-      id: "f-hoy",
-      dueToday: true,
-      dueLabel: "hoy",
-      orderNumber: "P-9001",
-      overdue: false,
-    });
+    expect(chip).toMatchObject({ id: "f-hoy", dueToday: true, dueLabel: "hoy", orderNumber: "P-9001", overdue: false });
   });
 });

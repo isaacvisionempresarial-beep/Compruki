@@ -1,7 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import { siteUrl } from "@/lib/site-url";
-import { findAuthUserIdByEmail, insertTeamMembership } from "@/server/team-members-invite-send-auth";
+import { insertTeamMembership } from "@/server/team-members-invite-send-auth";
 import { loadInviteRole } from "@/server/team-members-invite-send-role";
+import { resolveInviteUser } from "@/server/team-members-invite-send-user";
 
 export async function inviteTeamMember(tenantId: string, input: { email: string; roleId: string }): Promise<{ invited: boolean; membershipId: string; userId: string }> {
   const email = input.email.trim().toLowerCase();
@@ -9,22 +9,9 @@ export async function inviteTeamMember(tenantId: string, input: { email: string;
 
   const admin = createAdminSupabase();
   const role = await loadInviteRole(admin, tenantId, input.roleId);
+  const { userId, invited } = await resolveInviteUser(admin, tenantId, email);
 
-  let userId = await findAuthUserIdByEmail(email), invited = false;
-
-  if (userId) {
-    const { data: existing } = await admin.from("memberships").select("id").eq("tenant_id", tenantId).eq("user_id", userId).maybeSingle();
-    if (existing?.id) throw new Error("Ese correo ya tiene acceso al panel.");
-  } else {
-    const { data, error } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: siteUrl("/auth/callback?next=/panel") });
-    if (error || !data.user) throw new Error(error?.message || "No se pudo enviar la invitación.");
-    userId = data.user.id; invited = true;
-  }
-
-  const membership = await insertTeamMembership({
-    tenantId, userId, roleId: role.id, email,
-    mirrorRole: role.key === "owner" ? "owner" : "operator", inviteStatus: invited ? "pending" : "active",
-  });
-
+  const mirrorRole = role.key === "owner" ? "owner" : "operator";
+  const membership = await insertTeamMembership({ tenantId, userId, roleId: role.id, email, mirrorRole, inviteStatus: invited ? "pending" : "active" });
   return { invited, membershipId: membership.id, userId };
 }

@@ -13,10 +13,7 @@ export function OrdersScreenBodyList({ screen, guides }: {
 }) {
   return (
     <>
-      <DispatchSheet
-        orders={screen.spanOrders}
-        moved={screen.span !== "todo" && screen.basis === "movidos"}
-      />
+      <DispatchSheet orders={screen.spanOrders} moved={screen.span !== "todo" && screen.basis === "movidos"} />
       <OrdersListSection span={screen.span} basis={screen.basis} status={screen.status} setStatus={screen.setStatus} query={screen.query} searched={screen.searched} present={screen.present} visible={screen.visible} {...guides} />
     </>
   );

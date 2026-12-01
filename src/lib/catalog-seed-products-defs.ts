@@ -14,14 +14,4 @@ export const organizador: CatalogSeedDef = {
   available: true,
 };
 
-export const audifonos: CatalogSeedDef = {
-  title: "Audífonos inalámbricos",
-  description: "Audífonos con estuche. La ficha pública solo usa datos revisados.",
-  sku: "AUD-INAL-01",
-  price: 129000,
-  cost: 68000,
-  shipping: 9000,
-  commissions: 6400,
-  published: true,
-  available: true,
-};
+export const audifonos: CatalogSeedDef = { title: "Audífonos inalámbricos", description: "Audífonos con estuche. La ficha pública solo usa datos revisados.", sku: "AUD-INAL-01", price: 129000, cost: 68000, shipping: 9000, commissions: 6400, published: true, available: true };

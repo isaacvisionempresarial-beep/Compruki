@@ -18,9 +18,5 @@ export function applyOrderAction<T extends ActionOrder>(order: T, action: OrderA
   | { error: null; order: T; summary: string } {
   const spec = ORDER_ACTION_SPECS.find((item) => item.id === action);
   if (!spec || !actionAllowed(order, action)) return { error: "Esa acción no corresponde al estado del pedido.", order: null };
-  return {
-    error: null,
-    order: { ...order, status: spec.status ?? order.status, collected: spec.collected ?? order.collected },
-    summary: spec.summary,
-  };
+  return { error: null, order: { ...order, status: spec.status ?? order.status, collected: spec.collected ?? order.collected }, summary: spec.summary };
 }

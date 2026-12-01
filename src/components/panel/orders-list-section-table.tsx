@@ -1,20 +1,12 @@
 "use client";
 
 import { OrdersListRow } from "@/components/panel/orders-list-row";
-import { emptyListMessage } from "@/components/panel/orders-screen-shared";
+import { OrdersListSectionTableEmpty } from "@/components/panel/orders-list-section-table-empty";
 import { OrdersListSectionTableHeader } from "@/components/panel/orders-list-section-table-header";
 import type { OrdersListSectionTableProps } from "@/components/panel/orders-list-section-table-props";
 
 export function OrdersListSectionTable({ query, status, span, visible, sizeGuides, priceGuides, costGuides, canManageOrderMoney }: OrdersListSectionTableProps) {
-  if (visible.length === 0) {
-    return (
-      <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2">
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-        <p className="mt-0.5 text-sm text-muted">{emptyListMessage(query, status, span)}</p>
-      </div>
-    );
-  }
-
+  if (visible.length === 0) return <OrdersListSectionTableEmpty query={query} status={status} span={span} />;
   return (
     <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
       <OrdersListSectionTableHeader />

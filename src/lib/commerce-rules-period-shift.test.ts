@@ -6,11 +6,7 @@ import { plannedOrders, plannedProducts, previewGuide } from "@/lib/commerce-rul
 describe("precio de la ficha", () => {
   it("periodCostShiftNote y catalogDriftText", () => {
     const planned = catalogDriftText(plannedProducts, plannedOrders);
-    const periodShift = periodCostShiftNote([
-      order({ number: "P-2090", status: "confirmado" }),
-      order({ number: "P-2091", status: "entregado", collected: true, actualShipping: 10_000, collectionCost: 3_000 }),
-      order({ number: "P-2092", status: "pendiente_confirmacion" }),
-    ], [previewGuide], "este período");
+    const periodShift = periodCostShiftNote([order({ number: "P-2090", status: "confirmado" }), order({ number: "P-2091", status: "entregado", collected: true, actualShipping: 10_000, collectionCost: 3_000 }), order({ number: "P-2092", status: "pendiente_confirmacion" })], [previewGuide], "este período");
     expect(periodShift).toContain("el margen estimado pasa de $60.000 a $40.000");
     expect(periodShift).toContain("La utilidad realizada pasa de $27.000 a $17.000");
     expect(periodShift).toContain("No suma pendientes, cancelados, en incidencia ni devueltos.");

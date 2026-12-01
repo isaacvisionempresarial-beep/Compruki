@@ -8,13 +8,9 @@ export function CustomersContactsPanelCardFormActions({ contact, tableReady, can
 }) {
   return (
     <div className="flex flex-wrap gap-1.5">
-      <button type="submit" disabled={!tableReady} className={btnPrimary}>
-        Crear
-      </button>
+      <button type="submit" disabled={!tableReady} className={btnPrimary}>Crear</button>
       {canOpenInbox ? (
-        <Link href={`/panel/inbox?phone=${encodeURIComponent(contact.phone)}&name=${encodeURIComponent(contact.customerName)}`} className={btn}>
-          Inbox
-        </Link>
+        <Link href={`/panel/inbox?phone=${encodeURIComponent(contact.phone)}&name=${encodeURIComponent(contact.customerName)}`} className={btn}>Inbox</Link>
       ) : null}
       <Link href={orderFocusHref(contact.latestOrderNumber)} className={btn}>
         Pedido

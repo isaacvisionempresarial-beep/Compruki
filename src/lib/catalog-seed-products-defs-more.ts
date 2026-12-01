@@ -1,16 +1,6 @@
 import type { CatalogSeedDef } from "@/lib/catalog-seed-products-type";
 
-export const taza: CatalogSeedDef = {
-  title: "Taza térmica",
-  description: "Borrador. Falta revisar la descripción antes de mostrarla en la tienda.",
-  sku: "TAZ-TER-01",
-  price: 45900,
-  cost: 18000,
-  shipping: 8000,
-  commissions: 2300,
-  published: false,
-  available: true,
-};
+export const taza: CatalogSeedDef = { title: "Taza térmica", description: "Borrador. Falta revisar la descripción antes de mostrarla en la tienda.", sku: "TAZ-TER-01", price: 45900, cost: 18000, shipping: 8000, commissions: 2300, published: false, available: true };
 
 export const vasos: CatalogSeedDef = {
   title: "Set de vasos",

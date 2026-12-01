@@ -15,8 +15,6 @@ export function mapBasicStoreIdentity(data: { name?: unknown; slug?: unknown } |
   return {
     name: String(data?.name ?? "").trim() || "Tienda piloto",
     slug: String(data?.slug ?? "tienda-piloto"),
-    tagline: "",
-    whatsapp: "",
-    tableReady: false,
+    tagline: "", whatsapp: "", tableReady: false,
   };
 }

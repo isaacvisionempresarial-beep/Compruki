@@ -13,12 +13,7 @@ export function AgentsLiteRoleAg06({ role }: { role: Role }) {
 }
 
 export function AgentsLiteRoleAg07({ role }: { role: Role }) {
-  return (
-    <AgentsLiteRoleBlock role={role}>
-      Lite: «Borrador IA» en <Link href="/panel/inbox" className="font-semibold text-accent-strong">Inbox</Link>{" "}
-      (política + corrida), borrador en el pedido y CRM en Clientes. No envía WhatsApp solo.
-    </AgentsLiteRoleBlock>
-  );
+  return (<AgentsLiteRoleBlock role={role}>Lite: «Borrador IA» en <Link href="/panel/inbox" className="font-semibold text-accent-strong">Inbox</Link>{" "}(política + corrida), borrador en el pedido y CRM en Clientes. No envía WhatsApp solo.</AgentsLiteRoleBlock>);
 }
 
 export function AgentsLiteRoleAg08({ role }: { role: Role }) {

@@ -12,13 +12,9 @@ export async function loadMonthSpend(): Promise<AgentCenterView["monthSpend"]> {
   const periodLabel = new Date().toLocaleDateString("es-CO", { month: "long", year: "numeric" });
   const empty = { periodLabel, totalCostEstimateCop: 0, totalRuns: 0, byAgent: [] as AgentMonthSpend[] };
   try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const { data, error } = await supabase.from("agent_runs").select("agent_id, cost_estimate_cop")
-      .eq("tenant_id", tenantId).gte("created_at", monthStartIso());
+    const { data, error } = await createAdminSupabase().from("agent_runs").select("agent_id, cost_estimate_cop")
+      .eq("tenant_id", await getPilotTenantId()).gte("created_at", monthStartIso());
     if (error || !data) return empty;
     return foldMonthSpend(periodLabel, data);
-  } catch {
-    return empty;
-  }
+  } catch { return empty; }
 }

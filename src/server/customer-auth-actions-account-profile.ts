@@ -4,14 +4,9 @@ import { revalidatePath } from "next/cache";
 import { ensureCustomerProfile, getAuthUser, updateCustomerProfile, userHasPanelMembership } from "@/server/customer-auth";
 import type { CustomerAuthState } from "@/server/customer-auth-actions-types";
 
-export async function customerSaveProfileAction(
-  _state: CustomerAuthState,
-  formData: FormData,
-): Promise<CustomerAuthState> {
+export async function customerSaveProfileAction(_state: CustomerAuthState, formData: FormData): Promise<CustomerAuthState> {
   const user = await getAuthUser();
-  if (!user || (await userHasPanelMembership(user.id))) {
-    return { error: "Entra con tu cuenta de comprador.", message: null };
-  }
+  if (!user || (await userHasPanelMembership(user.id))) return { error: "Entra con tu cuenta de comprador.", message: null };
   await ensureCustomerProfile(user);
   const displayName = String(formData.get("name") ?? "");
   const phone = String(formData.get("phone") ?? "");

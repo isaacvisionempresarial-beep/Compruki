@@ -1,8 +1,9 @@
 /** Texto de un solo pedido de la cola Por atender, para copiar a mano. */
 import { attentionCostAside, type AttentionOrder } from "@/lib/order-attention";
-import { accountHoldNote, type CostGuide } from "@/lib/order-costs";
-import { costDrift, costDriftNote, orderPriceStayNote, type PriceGuide } from "@/lib/order-drift";
+import type { CostGuide } from "@/lib/order-costs";
+import type { PriceGuide } from "@/lib/order-drift";
 import { appendAttentionRowCtaLines } from "@/lib/order-sheets-attention-row-cta";
+import { appendAttentionRowDriftLines } from "@/lib/order-sheets-attention-row-drift";
 
 export function attentionRowCopyText<T extends AttentionOrder>(queueTitle: string, row: { order: T; note: string; also: string[]; cta: string }, canManageOrderMoney = true, priceGuides: PriceGuide[] = [], costGuides: CostGuide[] = []): string {
   const place = [row.order.city, row.order.department].filter(Boolean).join(" · ");
@@ -12,10 +13,6 @@ export function attentionRowCopyText<T extends AttentionOrder>(queueTitle: strin
   if (costAside) lines.push(costAside);
   lines.push(`Siguiente paso: ${row.cta}.`);
   appendAttentionRowCtaLines(lines, row);
-  const drift = orderPriceStayNote(row.order, priceGuides);
-  if (drift) lines.push(drift);
-  const costNote = costDriftNote(costDrift(row.order, costGuides));
-  if (costNote) lines.push(costNote);
-  if ((drift || costNote) && accountHoldNote(row.order.status)) lines.push(accountHoldNote(row.order.status));
+  appendAttentionRowDriftLines(lines, row.order, priceGuides, costGuides);
   return lines.join("\n").trim();
 }

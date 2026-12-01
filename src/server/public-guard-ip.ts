@@ -4,16 +4,13 @@ import { headers } from "next/headers";
 export function isPlausibleIp(value: string) {
   const text = value.trim();
   if (!text || text.length > 45 || text.includes(" ")) return false;
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(text)) {
-    return text.split(".").every((part) => Number.isInteger(Number(part)) && Number(part) >= 0 && Number(part) <= 255);
-  }
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(text)) return text.split(".").every((part) => Number.isInteger(Number(part)) && Number(part) >= 0 && Number(part) <= 255);
   return text.includes(":") && /^[0-9a-fA-F:]+$/.test(text);
 }
 
 /** IP del cliente para rate limit: prefiere x-real-ip (lo fija el edge) y, si no, el último hop de x-forwarded-for; el primer valor es spoofable. */
 export function resolveClientAddress(forwardedFor: string | null, realIp: string | null) {
-  const real = realIp?.trim() ?? "";
-  if (real && isPlausibleIp(real)) return real;
+  const real = realIp?.trim() ?? ""; if (real && isPlausibleIp(real)) return real;
   const parts = (forwardedFor ?? "").split(",").map((part) => part.trim()).filter(Boolean);
   for (let i = parts.length - 1; i >= 0; i -= 1) if (isPlausibleIp(parts[i]!)) return parts[i]!;
   return "sin-ip";

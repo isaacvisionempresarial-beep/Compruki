@@ -13,10 +13,8 @@ export function CustomerSizeFormLines({ order, images, choices, picked, onPick }
   return (
     <ul className="mt-2 space-y-2">
       {order.lines.map((line, index) => (
-        <CustomerSizeFormLine
-          key={`${line.sku}:${line.variant ?? ""}:${index}`} line={line} index={index} choice={choices[index] ?? null}
-          images={images} picked={picked[index] ?? ""} onPick={(value) => onPick(index, value)}
-        />
+        <CustomerSizeFormLine key={`${line.sku}:${line.variant ?? ""}:${index}`} line={line} index={index} choice={choices[index] ?? null}
+          images={images} picked={picked[index] ?? ""} onPick={(value) => onPick(index, value)} />
       ))}
     </ul>
   );

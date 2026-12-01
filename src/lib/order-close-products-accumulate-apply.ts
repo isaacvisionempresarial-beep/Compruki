@@ -13,10 +13,7 @@ export function applyProductLineTotals(current: ProductResult, order: CloseOrder
   const margin = lineMargin(line);
 
   if (margin === null) source.missingCost = true;
-  if (confirmed) {
-    current.confirmedUnits += line.quantity; current.confirmedAmount += amount;
-    if (margin === null) current.estimatedMissingUnits += line.quantity; else current.estimatedMargin += margin;
-  }
+  if (confirmed) { current.confirmedUnits += line.quantity; current.confirmedAmount += amount; if (margin === null) current.estimatedMissingUnits += line.quantity; else current.estimatedMargin += margin; }
   if (realized) applyRealizedTotals(current, order, line, margin);
   if (returned) applyReturnedTotals(current, order, line, amount);
   addSizeBucket(current, line, guides, confirmed, returned);

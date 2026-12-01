@@ -2,13 +2,7 @@ import type { AgentBudgetRoleCard } from "@/components/panel/agent-budget-config
 import { AgentBudgetConfigFormFieldsInputsBudget } from "@/components/panel/agent-budget-config-form-fields-inputs-budget";
 import { AgentBudgetConfigFormFieldsInputsNotes } from "@/components/panel/agent-budget-config-form-fields-inputs-notes";
 
-export function AgentBudgetConfigFormFieldsInputs({ role, enabled, budget, notes, canEdit }: {
-  role: AgentBudgetRoleCard;
-  enabled: boolean;
-  budget: number;
-  notes: string;
-  canEdit: boolean;
-}) {
+export function AgentBudgetConfigFormFieldsInputs({ role, enabled, budget, notes, canEdit }: { role: AgentBudgetRoleCard; enabled: boolean; budget: number; notes: string; canEdit: boolean }) {
   return (
     <>
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Ajuste</p>

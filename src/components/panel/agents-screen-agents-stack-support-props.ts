@@ -14,12 +14,6 @@ export type AgentsScreenAgentsStackSupportProps = {
   budgetRoles: Role[];
   later: Role[];
   ag04: boolean;
-  ag05?: Role;
-  ag06?: Role;
-  ag07?: Role;
-  ag08?: Role;
-  ag09?: Role;
-  ag10?: Role;
-  ag11?: Role;
+  ag05?: Role; ag06?: Role; ag07?: Role; ag08?: Role; ag09?: Role; ag10?: Role; ag11?: Role;
   canApproveCatalog: boolean;
 };

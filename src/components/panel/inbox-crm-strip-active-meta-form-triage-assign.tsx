@@ -8,12 +8,7 @@ export function InboxCrmStripActiveMetaFormTriageAssign({ activeFollowupId, assi
   activeFollowupId: string; assignedTo: string; assignees: InboxAssignee[]; savingCrmMeta: boolean;
 }) {
   return (
-    <select
-      name="assignedTo" defaultValue={assignedTo} key={`${activeFollowupId}-asg-${assignedTo || "none"}`}
-      aria-label="Responsable CRM" title="Responsable del seguimiento" disabled={savingCrmMeta}
-      className={cx(ctrl, "max-w-[7.5rem]")}
-      onChange={(event) => event.currentTarget.form?.requestSubmit()}
-    >
+    <select name="assignedTo" defaultValue={assignedTo} key={`${activeFollowupId}-asg-${assignedTo || "none"}`} aria-label="Responsable CRM" title="Responsable del seguimiento" disabled={savingCrmMeta} className={cx(ctrl, "max-w-[7.5rem]")} onChange={(event) => event.currentTarget.form?.requestSubmit()}>
       <option value="">Libre</option>
       {assignees.map((person) => (
         <option key={person.userId} value={person.userId}>

@@ -1,8 +1,8 @@
 import { chipMatchesCrmFilter } from "@/lib/inbox-queues";
-import { isCrmNavFilter, sortConversationsByCrm } from "@/lib/inbox-shared";
+import { isCrmNavFilter } from "@/lib/inbox-shared";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 import { filterCrmAdvanceQueue } from "@/components/panel/inbox-crm-queue-advance-filter";
-import { crmQueueExhaustedNotice, crmQueueFallbackNotice } from "@/components/panel/inbox-crm-queue-advance-notices";
+import { advanceCrmQueueEmpty } from "@/components/panel/inbox-crm-queue-advance-empty";
 import type { InboxCrmQueueAdvanceDeps } from "@/components/panel/inbox-crm-queue-advance-props";
 
 /** Avance automático de cola CRM tras resolver o posponer seguimiento. */
@@ -13,12 +13,7 @@ export function createInboxCrmQueueAdvance({ filter, actorUserId, setCrmFocusId,
     if (mode === "triage" && (!isCrmNavFilter(filter) || chipMatchesCrmFilter(state.activeId ? state.crmById[state.activeId] : undefined, filter, actorUserId))) return;
     const prefer = isCrmNavFilter(filter) ? filter : "crm";
     const next = filterCrmAdvanceQueue(state, prefer, actorUserId).find((row) => row.id !== state.activeId) ?? null;
-    if (!next) {
-      const fallback = prefer !== "crm" ? sortConversationsByCrm(state.conversations, state.crmById).find((row) => row.id !== state.activeId) : undefined;
-      if (fallback) { setQueueNotice(crmQueueFallbackNotice(prefer)); openCrmQueue(fallback.id, "crm"); return; }
-      setQueueNotice(crmQueueExhaustedNotice(prefer));
-      return;
-    }
+    if (!next) return advanceCrmQueueEmpty(state, prefer, { setQueueNotice, openCrmQueue });
     setQueueNotice(null); openCrmQueue(next.id, prefer);
   };
 }

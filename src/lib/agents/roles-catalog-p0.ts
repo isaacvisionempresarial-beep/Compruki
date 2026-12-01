@@ -11,11 +11,7 @@ export const AGENT_ROLES_P0: AgentRoleDefinition[] = [
     job: "Buscar categorías y productos autorizados, revisar fichas y costos; shortlist trazable.",
     tools: ["search_provider_products", "get_product_details", "get_catalog_categories"], priority: "P0-IA",
   },
-  {
-    id: "AG-03", name: "Creador de Contenido",
-    job: "Borradores de títulos, descripciones, anuncios y variantes por canal para revisión humana.",
-    tools: ["get_product_facts", "get_brand_guidelines", "save_content_draft"], priority: "P0-IA",
-  },
+  { id: "AG-03", name: "Creador de Contenido", job: "Borradores de títulos, descripciones, anuncios y variantes por canal para revisión humana.", tools: ["get_product_facts", "get_brand_guidelines", "save_content_draft"], priority: "P0-IA" },
   {
     id: "AG-04", name: "Analista de Rentabilidad",
     job: "Explicar margen y escenarios con cifras del catálogo y pedidos; sin inventar datos.",

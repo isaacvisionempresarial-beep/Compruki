@@ -9,9 +9,7 @@ export function emptyListMessage(query: string, status: OrderStatus | "todos", s
   return "No hay pedidos en este estado.";
 }
 
-export function workQueues(orders: StoreOrder[], guides: SizeGuide[], canManageOrderMoney: boolean, costGuides: CostGuide[] = []) {
-  return attentionQueues(orders, guides, canManageOrderMoney, costGuides);
-}
+export function workQueues(orders: StoreOrder[], guides: SizeGuide[], canManageOrderMoney: boolean, costGuides: CostGuide[] = []) { return attentionQueues(orders, guides, canManageOrderMoney, costGuides); }
 
 export function realizedDetail(summary: { returnFreight: number; collectionCost: number }) {
   const notes: string[] = [];
@@ -21,6 +19,4 @@ export function realizedDetail(summary: { returnFreight: number; collectionCost:
   return `Ya ${notes.join(" y ")}. No es el total guardado.`;
 }
 
-export function countLabel(count: number) {
-  return count === 1 ? "1 pedido" : `${count} pedidos`;
-}
+export const countLabel = (count: number) => (count === 1 ? "1 pedido" : `${count} pedidos`);

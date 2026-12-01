@@ -17,9 +17,6 @@ export function SyncQueueJobsList({ jobs, blockedJobs, noticeJobs, reconciledJob
   }
 
   return (
-    <SyncQueueJobsListItems
-      blockedJobs={blockedJobs} noticeJobs={noticeJobs} reconciledJobs={reconciledJobs}
-      tableReady={tableReady} noticeAction={noticeAction} noticePending={noticePending}
-    />
+    <SyncQueueJobsListItems blockedJobs={blockedJobs} noticeJobs={noticeJobs} reconciledJobs={reconciledJobs} tableReady={tableReady} noticeAction={noticeAction} noticePending={noticePending} />
   );
 }

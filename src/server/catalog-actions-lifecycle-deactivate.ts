@@ -18,10 +18,5 @@ export async function deactivateProductAction(_state: ProductLifecycleState, for
 
   const { sku, published } = result.product;
   for (const path of ["/panel/catalogo", `/panel/catalogo/${sku}`, "/panel/rentabilidad", "/tienda", `/tienda/producto/${sku}`]) revalidatePath(path);
-  return {
-    error: null,
-    message: published
-      ? "Marcado como no disponible. No se puede pedir. Sigue publicado. El precio no cambió."
-      : "Marcado como no disponible. No se puede pedir. Sigue sin publicar. El precio no cambió.",
-  };
+  return { error: null, message: `Marcado como no disponible. No se puede pedir. Sigue ${published ? "publicado" : "sin publicar"}. El precio no cambió.` };
 }

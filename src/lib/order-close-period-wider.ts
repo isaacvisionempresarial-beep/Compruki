@@ -15,8 +15,6 @@ export function widerPeriodWithResults<T extends CloseOrder>(
   basis: CloseBasis = "creados",
 ) {
   const start = RESULT_PERIODS.indexOf(period);
-  for (const candidate of RESULT_PERIODS.slice(start + 1)) {
-    if (resultsByProduct(ordersInSpan(orders, candidate, today, basis), guides).length > 0) return candidate;
-  }
+  for (const candidate of RESULT_PERIODS.slice(start + 1)) { if (resultsByProduct(ordersInSpan(orders, candidate, today, basis), guides).length > 0) return candidate; }
   return null;
 }

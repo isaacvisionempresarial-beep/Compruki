@@ -15,13 +15,8 @@ export function LinesFormItem({ line, index, orderId, products, lines, setLines,
 
   return (
     <li className="grid gap-2">
-      <p className="text-sm">
-        {lineName(line)}
-        <span className="mt-1 block text-muted">Precio guardado {formatCop(line.unitPrice)} cada uno. No es dinero cobrado.</span>
-      </p>
-      {sized && product?.sizeKind ? (
-        <LinesFormItemVariant line={line} index={index} orderId={orderId} product={product} choiceEpoch={choiceEpoch} setLines={setLines} />
-      ) : null}
+      <p className="text-sm">{lineName(line)}<span className="mt-1 block text-muted">Precio guardado {formatCop(line.unitPrice)} cada uno. No es dinero cobrado.</span></p>
+      {sized && product?.sizeKind ? <LinesFormItemVariant line={line} index={index} orderId={orderId} product={product} choiceEpoch={choiceEpoch} setLines={setLines} /> : null}
       <LinesFormItemQuantity line={line} index={index} orderId={orderId} lines={lines} setLines={setLines} canManageOrderMoney={canManageOrderMoney} />
     </li>
   );

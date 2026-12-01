@@ -14,12 +14,7 @@ export function FreightFormBody(props: FreightFormBodyProps) {
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Dinero</p>
       <FreightFormFields {...freightFormBodyFieldProps(props)} />
       <FreightFormPreview returnPreview={returnPreview} realizedPreview={realizedPreview} error={freightError} />
-      <FreightFormSubmit
-        canManageOrderMoney={canManageOrderMoney}
-        freightPending={freightPending}
-        canSave={canSave}
-        showCollection={showCollection}
-      />
+      <FreightFormSubmit canManageOrderMoney={canManageOrderMoney} freightPending={freightPending} canSave={canSave} showCollection={showCollection} />
     </form>
   );
 }

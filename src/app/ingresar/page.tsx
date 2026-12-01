@@ -5,11 +5,7 @@ import { loginMetadata } from "@/app/ingresar/page-metadata";
 
 export const metadata = loginMetadata;
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ modo?: string; error?: string }>;
-}) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ modo?: string; error?: string }> }) {
   const params = await searchParams;
   const initialMode = params.modo === "nueva-clave" ? "nueva-clave" : params.error === "enlace" ? "recovery" : "login";
   const linkError = params.error === "enlace";

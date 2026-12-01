@@ -1,11 +1,5 @@
-export {
-  isInboxArrivalChimeMuted,
-  setInboxArrivalChimeMuted,
-} from "@/lib/inbox-arrival-chime-mute";
-export {
-  unlockInboxArrivalChime,
-  playInboxArrivalChime,
-} from "@/lib/inbox-arrival-chime-play";
+export { isInboxArrivalChimeMuted, setInboxArrivalChimeMuted } from "@/lib/inbox-arrival-chime-mute";
+export { unlockInboxArrivalChime, playInboxArrivalChime } from "@/lib/inbox-arrival-chime-play";
 
 import { playInboxArrivalChime } from "@/lib/inbox-arrival-chime-play";
 

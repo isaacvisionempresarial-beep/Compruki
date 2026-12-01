@@ -12,14 +12,11 @@ export function missingProductQuestionsTable(message: string) {
 }
 
 export function mapProductQuestionRow(row: Record<string, unknown>): ProductQuestionRow {
-  const statusRaw = String(row.status ?? "open");
+  const statusRaw = String(row.status ?? "open"), text = (value: unknown) => (typeof value === "string" ? value : "");
   const status: ProductQuestionStatus = statusRaw === "answered" || statusRaw === "dismissed" ? statusRaw : "open";
   return {
-    id: String(row.id), productSku: String(row.product_sku ?? ""), question: String(row.question ?? ""),
-    autoReply: typeof row.auto_reply === "string" ? row.auto_reply : "",
-    status,
-    answeredLine: typeof row.answered_line === "string" ? row.answered_line : "", resolvedBy: typeof row.resolved_by === "string" ? row.resolved_by : "",
-    resolvedAt: row.resolved_at ? String(row.resolved_at) : null, createdAt: String(row.created_at ?? ""),
+    id: String(row.id), productSku: String(row.product_sku ?? ""), question: String(row.question ?? ""), autoReply: text(row.auto_reply), status,
+    answeredLine: text(row.answered_line), resolvedBy: text(row.resolved_by), resolvedAt: row.resolved_at ? String(row.resolved_at) : null, createdAt: String(row.created_at ?? ""),
   };
 }
 

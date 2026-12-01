@@ -1,5 +1,4 @@
 "use client";
-
 import { useActionState, useState } from "react";
 import { type CustomerOrder } from "@/lib/store-order";
 import { chooseCustomerSizeAction } from "@/server/customer-lookup";
@@ -7,20 +6,13 @@ import { sizeInitial, type CustomerImages, type CustomerSizeChoice } from "@/com
 import { CustomerSizeFormFooter } from "@/components/store/confirmation-customer-size-form-footer";
 import { CustomerSizeFormLines } from "@/components/store/confirmation-customer-size-form-lines";
 import { customerSizeFormDerived } from "@/components/store/confirmation-customer-size-form-derived";
-
-export function CustomerSizeForm({ order, token, images, choices }: {
-  order: CustomerOrder; token: string; images: CustomerImages[]; choices: Array<CustomerSizeChoice | null>;
-}) {
+export function CustomerSizeForm({ order, token, images, choices }: { order: CustomerOrder; token: string; images: CustomerImages[]; choices: Array<CustomerSizeChoice | null> }) {
   const [state, action, pending] = useActionState(chooseCustomerSizeAction, sizeInitial), [picked, setPicked] = useState(order.lines.map((line) => line.variant ?? ""));
   const { saveLabel, hint, canSave, preview } = customerSizeFormDerived(order, choices, picked);
-
   return (
     <form action={action} className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2">
-      <input type="hidden" name="orderId" value={order.id} /><input type="hidden" name="token" value={token} />
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Líneas</p><h2 className="mt-0.5 text-sm font-semibold">Productos</h2>
-      <CustomerSizeFormLines order={order} images={images} choices={choices} picked={picked}
-        onPick={(index, value) => setPicked((current) => current.map((item, position) => (position === index ? value : item)))}
-      />
+      <input type="hidden" name="orderId" value={order.id} /><input type="hidden" name="token" value={token} /><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Líneas</p><h2 className="mt-0.5 text-sm font-semibold">Productos</h2>
+      <CustomerSizeFormLines order={order} images={images} choices={choices} picked={picked} onPick={(index, value) => setPicked((current) => current.map((item, position) => (position === index ? value : item)))} />
       <CustomerSizeFormFooter order={order} hint={hint} preview={preview} error={state.error} pending={pending} canSave={canSave} saveLabel={saveLabel} />
     </form>
   );

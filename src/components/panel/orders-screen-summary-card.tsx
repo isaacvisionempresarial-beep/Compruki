@@ -9,13 +9,9 @@ export function SummaryCard({ label, value, detail, numbers = [], extra }: { lab
       <dd className="mt-1 text-lg font-extrabold tabular-nums">{value}</dd>
       <dd className="mt-0.5 text-xs leading-5 text-muted">{detail}</dd>
       {numbers.length > 0 ? (
-        <dd>
-          <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-            {numbers.map((number) => (
-              <li key={number}><Link href={orderFocusHref(number)} className="text-sm font-semibold text-accent-strong">{number}</Link></li>
-            ))}
-          </ul>
-        </dd>
+        <dd><ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+          {numbers.map((number) => <li key={number}><Link href={orderFocusHref(number)} className="text-sm font-semibold text-accent-strong">{number}</Link></li>)}
+        </ul></dd>
       ) : null}
       {extra ? <dd className="mt-2">{extra}</dd> : null}
     </div>

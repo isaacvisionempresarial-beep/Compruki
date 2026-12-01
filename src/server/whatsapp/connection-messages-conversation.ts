@@ -1,18 +1,10 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { insertWhatsAppConversation } from "@/server/whatsapp/connection-messages-conversation-insert";
-
-export async function upsertWhatsAppConversation(
-  tenantId: string,
-  input: { phone: string; contactName?: string; preview: string; direction: "inbound" | "outbound"; bumpUnread?: boolean },
-): Promise<string | null> {
-  const phone = input.phone.trim();
+export async function upsertWhatsAppConversation(tenantId: string, input: { phone: string; contactName?: string; preview: string; direction: "inbound" | "outbound"; bumpUnread?: boolean }): Promise<string | null> {
+  const phone = input.phone.trim(), supabase = createAdminSupabase(), now = new Date().toISOString();
   if (!phone) return null;
-  const supabase = createAdminSupabase();
-  const now = new Date().toISOString();
-  const { data: existing } = await supabase
-    .from("whatsapp_conversations").select("id, unread_count, contact_name")
+  const { data: existing } = await supabase.from("whatsapp_conversations").select("id, unread_count, contact_name")
     .eq("tenant_id", tenantId).eq("phone", phone).maybeSingle();
-
   if (existing?.id) {
     const unread = input.bumpUnread ? Number(existing.unread_count || 0) + 1 : Number(existing.unread_count || 0);
     await supabase.from("whatsapp_conversations").update({
@@ -22,6 +14,5 @@ export async function upsertWhatsAppConversation(
     }).eq("id", existing.id);
     return String(existing.id);
   }
-
   return insertWhatsAppConversation(tenantId, { ...input, phone });
 }

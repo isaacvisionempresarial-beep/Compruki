@@ -9,14 +9,7 @@ export async function probeProductQuestionsTable(): Promise<boolean> {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { error } = await supabase
-      .from("product_questions")
-      .select("id")
-      .eq("tenant_id", tenantId)
-      .limit(1);
-    if (!error) return true;
-    return !missingProductQuestionsTable(error.message);
-  } catch {
-    return false;
-  }
+    const { error } = await supabase.from("product_questions").select("id").eq("tenant_id", tenantId).limit(1);
+    return !error || !missingProductQuestionsTable(error.message);
+  } catch { return false; }
 }

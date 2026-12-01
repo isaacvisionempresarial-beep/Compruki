@@ -12,14 +12,10 @@ export function usePanelShellState({ canManageUsers = false, canOpenInbox = true
   const { resolvedBadge, resolvedHref } = resolvePanelInboxLink({ canOpenInbox, inboxBadge, inboxHref, inboxUnread, crmOverdue });
   const groups = buildNavGroups(canManageUsers, resolvedBadge, resolvedHref, crmOverdue);
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const menuRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  useRouteFocus();
-  const [menuPath, setMenuPath] = useState(pathname);
+  const [open, setOpen] = useState(false); const [query, setQuery] = useState("");
+  const menuRef = useRef<HTMLDivElement>(null); const menuButtonRef = useRef<HTMLButtonElement>(null);
+  useRouteFocus(); const [menuPath, setMenuPath] = useState(pathname);
   if (pathname !== menuPath) { setMenuPath(pathname); setOpen(false); }
-  usePanelShellQuery(pathname, setQuery);
-  usePanelShellMobileMenu(open, menuRef, menuButtonRef, setOpen);
+  usePanelShellQuery(pathname, setQuery); usePanelShellMobileMenu(open, menuRef, menuButtonRef, setOpen);
   return { groups, open, setOpen, query, setQuery, menuRef, menuButtonRef };
 }

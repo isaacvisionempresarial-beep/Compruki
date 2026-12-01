@@ -13,12 +13,8 @@ export function sourceNote(source: ProductSource) {
 }
 
 export function sizeCountPhrase(size: SizeCount) {
-  const parts: string[] = [];
-  if (size.confirmedUnits === 1) parts.push("1 confirmada");
-  else if (size.confirmedUnits > 1) parts.push(`${size.confirmedUnits} confirmadas`);
-  if (size.returnedUnits === 1) parts.push("1 devuelta");
-  else if (size.returnedUnits > 1) parts.push(`${size.returnedUnits} devueltas`);
-  return parts.join(" · ");
+  const phrase = (units: number, word: string) => (units === 1 ? `1 ${word}` : units > 1 ? `${units} ${word}s` : "");
+  return [phrase(size.confirmedUnits, "confirmada"), phrase(size.returnedUnits, "devuelta")].filter(Boolean).join(" · ");
 }
 
 export function unitLabel(count: number) { return count === 1 ? "1 unidad" : `${count} unidades`; }

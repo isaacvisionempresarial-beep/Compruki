@@ -1,10 +1,4 @@
-export function AgentBudgetConfigFormFieldsInputsBudget({
-  budget,
-  canEdit,
-}: {
-  budget: number;
-  canEdit: boolean;
-}) {
+export function AgentBudgetConfigFormFieldsInputsBudget({ budget, canEdit }: { budget: number; canEdit: boolean }) {
   return (
     <label className="block">
       <span className="mb-1 block text-sm font-semibold">Tope mensual (COP)</span>

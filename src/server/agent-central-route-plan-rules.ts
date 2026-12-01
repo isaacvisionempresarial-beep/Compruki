@@ -3,10 +3,8 @@ import { extractOrderNumber, extractSku } from "@/server/agent-central-route-pla
 
 /** Plan por palabras clave. Sin OpenAI. */
 export function planRouteFromRules(rawIntent: string): RoutePlan {
-  const intent = rawIntent.trim();
-  const lower = intent.toLocaleLowerCase("es");
-  const sku = extractSku(intent);
-  const orderNumber = extractOrderNumber(intent);
+  const intent = rawIntent.trim(), lower = intent.toLocaleLowerCase("es");
+  const sku = extractSku(intent), orderNumber = extractOrderNumber(intent);
   const wantsInbox = /\b(inbox|chat|conversa|whatsapp|mensaje|bot\b|ag-?11|retoma|handoff)\b/i.test(lower);
   const wantsCrm = /\b(cliente|crm|seguimiento|pipeline|ag-?07|follow.?up)\b/i.test(lower);
   const wantsOrders = /\b(pedido|preparar|paquete|despacho|entrega|ag-?06)\b/i.test(lower) || Boolean(orderNumber);

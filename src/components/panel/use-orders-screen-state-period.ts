@@ -1,12 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  periodCostShiftNote,
-  type CostGuide,
-  type OrderSpan,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { periodCostShiftNote, type CostGuide, type OrderSpan, type StoreOrder } from "@/lib/store-order";
 
 export function useOrdersScreenPeriodShift(
   orders: StoreOrder[],

@@ -5,8 +5,7 @@ import type { PhoneFollowupChip, PhoneOrderChip } from "@/lib/crm-contacts";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 import type { InboxActionState, InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 
-export type InboxComposerPropsDraft = {
-  active: InboxConversation; withinCustomerWindow: boolean;
+export type InboxComposerPropsDraft = { active: InboxConversation; withinCustomerWindow: boolean;
   customerWindow: { open: boolean; leftLabel: string; urgent: boolean }; businessPhoneLabel: string;
   sendAction: InboxComposerActionFn; sending: boolean; sendState: Pick<InboxActionState, "ok" | "error">;
   draft: string; setDraft: Dispatch<SetStateAction<string>>;
@@ -16,9 +15,6 @@ export type InboxComposerPropsDraft = {
   quickReplyId: string; setQuickReplyId: Dispatch<SetStateAction<string>>;
   quickReplies: InboxQuickReply[]; shownOrders: PhoneOrderChip[]; templates: InboxTemplateOption[];
   templateKey: string; setTemplateKey: Dispatch<SetStateAction<string>>;
-  selectedTemplate: InboxTemplateOption | null; templatePositions: number[];
-  templateVarValues: Record<string, string>;
-  setTemplateVarValues: Dispatch<SetStateAction<Record<string, string>>>;
-  templateValuesJoined: string;
-  activeFollowup: PhoneFollowupChip | null; following: boolean;
-};
+  selectedTemplate: InboxTemplateOption | null; templatePositions: number[]; templateVarValues: Record<string, string>;
+  setTemplateVarValues: Dispatch<SetStateAction<Record<string, string>>>; templateValuesJoined: string;
+  activeFollowup: PhoneFollowupChip | null; following: boolean; };

@@ -13,13 +13,7 @@ export function InboxComposerSendSuccessCrmActiveNext({
   advanceActiveCrmStage: (stage: Parameters<typeof followupStageLabel>[0]) => void;
 }) {
   return (
-    <button
-      type="button"
-      className={btn}
-      title={`Avanzar a ${followupStageLabel(nextStage)} (tecla S)`}
-      disabled={movingCrmStage}
-      onClick={() => advanceActiveCrmStage(nextStage)}
-    >
+    <button type="button" className={btn} title={`Avanzar a ${followupStageLabel(nextStage)} (tecla S)`} disabled={movingCrmStage} onClick={() => advanceActiveCrmStage(nextStage)}>
       {movingCrmStage ? "…" : `→ ${followupStageLabel(nextStage)}`}
     </button>
   );

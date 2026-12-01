@@ -9,11 +9,7 @@ import type { ProductResult } from "@/lib/store-order";
 export function DashboardProductRowFigures({ row, canManageOrderMoney }: { row: ProductResult; canManageOrderMoney: boolean }) {
   return (
     <>
-      <DashboardProductFigure
-        label="Margen estimado"
-        value={productFigure(row.confirmedUnits, row.estimatedMissingUnits, row.estimatedMargin)}
-        detail={confirmedDetail(row)}
-      />
+      <DashboardProductFigure label="Margen estimado" value={productFigure(row.confirmedUnits, row.estimatedMissingUnits, row.estimatedMargin)} detail={confirmedDetail(row)} />
       <DashboardProductFigure
         label="Utilidad realizada"
         value={productFigure(row.realizedUnits, row.realizedMissingUnits, row.realizedMargin)}

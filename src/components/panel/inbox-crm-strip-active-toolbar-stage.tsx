@@ -6,21 +6,11 @@ import type { InboxCrmStripActiveToolbarStageProps } from "@/components/panel/in
 
 export function InboxCrmStripActiveToolbarStage({ active, activeFollowup, crmStageAction, movingCrmStage, crmTriageAdvanceIntentRef, advanceActiveCrmStage }: InboxCrmStripActiveToolbarStageProps) {
   return (
-    <form
-      action={crmStageAction}
-      className="flex shrink-0 items-center gap-1"
-      onSubmit={() => {
-        crmTriageAdvanceIntentRef.current = false;
-      }}
-    >
+    <form action={crmStageAction} className="flex shrink-0 items-center gap-1" onSubmit={() => { crmTriageAdvanceIntentRef.current = false; }}>
       <input type="hidden" name="conversationId" value={active?.id || ""} />
       <input type="hidden" name="followupId" value={activeFollowup.id} />
       <InboxCrmStripActiveToolbarStageSelect activeFollowup={activeFollowup} movingCrmStage={movingCrmStage} />
-      <InboxCrmStripActiveToolbarStageNext
-        activeFollowup={activeFollowup}
-        movingCrmStage={movingCrmStage}
-        advanceActiveCrmStage={advanceActiveCrmStage}
-      />
+      <InboxCrmStripActiveToolbarStageNext activeFollowup={activeFollowup} movingCrmStage={movingCrmStage} advanceActiveCrmStage={advanceActiveCrmStage} />
     </form>
   );
 }

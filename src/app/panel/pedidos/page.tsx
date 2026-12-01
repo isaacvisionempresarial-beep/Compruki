@@ -13,11 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function OrdersPage() {
   const [orders, sizeGuides, priceGuides, costGuides, access] = await Promise.all([
-    listOrders(),
-    listSizeGuides(),
-    listPriceGuides(),
-    listCostGuides(),
-    requirePanelAccess(),
+    listOrders(), listSizeGuides(), listPriceGuides(), listCostGuides(), requirePanelAccess(),
   ]);
   return (
     <OrdersScreen orders={orders} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={hasPermission(access, "orders_money")} today={bogotaNow().slice(0, 10)} />

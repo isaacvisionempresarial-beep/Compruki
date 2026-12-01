@@ -2,13 +2,9 @@ import type { SizeKind } from "@/lib/catalog-types";
 
 const SIZE_NAME = /^[\p{L}\p{N}]+(?:[ ./-][\p{L}\p{N}]+)*$/u;
 
-export function isSizeKind(value: unknown): value is SizeKind {
-  return value === "talla" || value === "tamano";
-}
+export function isSizeKind(value: unknown): value is SizeKind { return value === "talla" || value === "tamano"; }
 
-export function validSizeName(name: string) {
-  return name.length > 0 && name.length <= 24 && SIZE_NAME.test(name);
-}
+export function validSizeName(name: string) { return name.length > 0 && name.length <= 24 && SIZE_NAME.test(name); }
 
 export function sizeChoiceLabel(kind: SizeKind | undefined, name: string) {
   const value = name.trim();

@@ -6,21 +6,14 @@ export const analystTestOrders: OrderFinancials = {
 };
 
 export const analystTestMargins: MarginBreakdown[] = [
-  {
-    sku: "LAM-MES-01", title: "Lámpara", price: 80_000, cost: 30_000, shipping: 8_000, commissions: 4_000,
-    margin: 38_000, marginRate: 0.475, published: true, available: true,
-  },
+  { sku: "LAM-MES-01", title: "Lámpara", price: 80_000, cost: 30_000, shipping: 8_000, commissions: 4_000, margin: 38_000, marginRate: 0.475, published: true, available: true },
 ];
 
-export const analystTestScenarios: ProductScenarios[] = [
-  {
-    sku: "LAM-MES-01",
-    title: "Lámpara",
-    base: analystTestMargins[0],
-    scenarios: [
-      { label: "Precio −10 %", price: 72_000, margin: 30_000, marginRate: null },
-      { label: "Precio actual", price: 80_000, margin: 38_000, marginRate: null },
-      { label: "Precio +10 %", price: 88_000, margin: 46_000, marginRate: null },
-    ],
-  },
-];
+export const analystTestScenarios: ProductScenarios[] = [{
+  sku: "LAM-MES-01", title: "Lámpara", base: analystTestMargins[0],
+  scenarios: [
+    { label: "Precio −10 %", price: 72_000, margin: 30_000, marginRate: null },
+    { label: "Precio actual", price: 80_000, margin: 38_000, marginRate: null },
+    { label: "Precio +10 %", price: 88_000, margin: 46_000, marginRate: null },
+  ],
+}];

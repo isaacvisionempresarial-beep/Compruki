@@ -10,18 +10,14 @@ import type { CatalogScreenProps } from "@/components/panel/catalog-screen-props
 export { ProductEditor, ProductDangerZone } from "@/components/panel/product-editor";
 
 export function CatalogScreen({ products, orders, canManageCommerce = false, openQuestionCounts = {}, initialFilter = "todos" }: CatalogScreenProps) {
-  const [filter, setFilter] = useCatalogScreenFilter(initialFilter);
-  const query = usePanelQuery().trim().toLocaleLowerCase("es");
+  const [filter, setFilter] = useCatalogScreenFilter(initialFilter); const query = usePanelQuery().trim().toLocaleLowerCase("es");
   const { skusInOrders, holds, rowDrift, driftText, searched, visible } = useCatalogScreenDerived({ products, orders, query, filter, openQuestionCounts });
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
       <CatalogScreenHeader productCount={products.length} canManageCommerce={canManageCommerce} />
-      <CatalogListSection
-        products={products} searched={searched} visible={visible} filter={filter} setFilter={setFilter}
-        rowDrift={rowDrift} openQuestionCounts={openQuestionCounts} query={query}
-        canManageCommerce={canManageCommerce} driftText={driftText} skusInOrders={skusInOrders} holds={holds}
-      />
+      <CatalogListSection products={products} searched={searched} visible={visible} filter={filter} setFilter={setFilter} rowDrift={rowDrift} openQuestionCounts={openQuestionCounts} query={query}
+        canManageCommerce={canManageCommerce} driftText={driftText} skusInOrders={skusInOrders} holds={holds} />
     </div>
   );
 }

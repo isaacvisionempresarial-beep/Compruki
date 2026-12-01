@@ -9,14 +9,10 @@ export async function insertFollowupLegacyWithoutStage(base: {
   const supabase = createAdminSupabase();
   const { stage: _stage, ...legacyPayload } = base;
   const legacy = await supabase.from("followup_tasks").insert(legacyPayload).select("id").single();
-  if (legacy.error) {
-    return { error: followupTableMissingMessage(legacy.error.message), id: null };
-  }
+  if (legacy.error) return { error: followupTableMissingMessage(legacy.error.message), id: null };
   return { error: null, id: legacy.data?.id ? String(legacy.data.id) : null };
 }
 
 export function followupTableMissingMessage(message: string) {
-  return missingTable(message)
-    ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-    : message;
+  return missingTable(message) ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql." : message;
 }

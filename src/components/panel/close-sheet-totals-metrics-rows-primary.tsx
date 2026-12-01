@@ -3,20 +3,13 @@ import { CloseSheetMetric, closeSheetOrderCountLabel } from "@/components/panel/
 import type { StoreOrderSummary } from "@/components/panel/close-sheet-totals-metrics-props";
 
 export function CloseSheetTotalsMetricsRowsPrimary({ summary }: { summary: StoreOrderSummary }) {
+  const rows = [
+    ["Registrados", summary.registered, "Total guardado. Sin cancelados ni devueltos."], ["Confirmados", summary.confirmed, "Ya confirmados. No es dinero cobrado."],
+    ["Entregados", summary.delivered, "Estado entregado. No es dinero cobrado."], ["Cobrados", summary.collected, "Marcados como cobrados. No es un cobro de este sitio."],
+  ] as const;
   return (
     <>
-      <CloseSheetMetric
-        label="Registrados" amount={formatCop(summary.registered.amount)} count={closeSheetOrderCountLabel(summary.registered.count)}
-        numbers={summary.registered.numbers} hint="Total guardado. Sin cancelados ni devueltos." />
-      <CloseSheetMetric
-        label="Confirmados" amount={formatCop(summary.confirmed.amount)} count={closeSheetOrderCountLabel(summary.confirmed.count)}
-        numbers={summary.confirmed.numbers} hint="Ya confirmados. No es dinero cobrado." />
-      <CloseSheetMetric
-        label="Entregados" amount={formatCop(summary.delivered.amount)} count={closeSheetOrderCountLabel(summary.delivered.count)}
-        numbers={summary.delivered.numbers} hint="Estado entregado. No es dinero cobrado." />
-      <CloseSheetMetric
-        label="Cobrados" amount={formatCop(summary.collected.amount)} count={closeSheetOrderCountLabel(summary.collected.count)}
-        numbers={summary.collected.numbers} hint="Marcados como cobrados. No es un cobro de este sitio." />
+      {rows.map(([label, row, hint]) => <CloseSheetMetric key={label} label={label} amount={formatCop(row.amount)} count={closeSheetOrderCountLabel(row.count)} numbers={row.numbers} hint={hint} />)}
     </>
   );
 }

@@ -15,10 +15,7 @@ export function shouldInheritConversationStage(followupStage: string, previousCo
 export function shouldMirrorFollowupAssigneeToConversation(
   conversationAssignee: string,
   previousFollowupAssignee: string,
-) {
-  const chat = conversationAssignee.trim();
-  return !chat || chat === previousFollowupAssignee.trim();
-}
+) { const chat = conversationAssignee.trim(); return !chat || chat === previousFollowupAssignee.trim(); }
 
 /** CRM → Inbox: el chat hereda etapa solo si aún espejaba la etapa previa del seguimiento. */
 export function shouldMirrorFollowupStageToConversation(conversationStage: string, previousFollowupStage: string) {

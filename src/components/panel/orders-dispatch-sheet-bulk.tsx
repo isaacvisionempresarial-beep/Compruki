@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DispatchSheetBulkActions } from "@/components/panel/orders-dispatch-sheet-bulk-actions";
 import type { DispatchSheetBulkProps } from "@/components/panel/orders-dispatch-sheet-bulk-props";
 
 export function DispatchSheetBulk({ text, copiedId, failedId, onCopy }: DispatchSheetBulkProps) {
@@ -10,14 +11,7 @@ export function DispatchSheetBulk({ text, copiedId, failedId, onCopy }: Dispatch
     <div className="elevate-1 rounded-[14px] border border-dashed border-line bg-card px-3 py-2.5">
       <p className="text-sm font-semibold">¿Pegar todos juntos?</p>
       <p className="mt-0.5 text-xs leading-5 text-muted">Opcional. Con muchos pedidos es más claro copiar uno por uno.</p>
-      <nav aria-label="Hoja completa" className="mt-2 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => void onCopy("all", text)} className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold hover:bg-subtle">
-          {copiedId === "all" ? "Hoja completa copiada" : "Copiar todos"}
-        </button>
-        <button type="button" onClick={() => setShowAll((value) => !value)} className="inline-flex h-9 items-center rounded-[10px] px-3 text-sm font-semibold text-muted underline-offset-2 hover:underline">
-          {showAll ? "Ocultar texto" : "Ver texto completo"}
-        </button>
-      </nav>
+      <DispatchSheetBulkActions text={text} copiedId={copiedId} onCopy={onCopy} showAll={showAll} setShowAll={setShowAll} />
       {showAll ? (
         <textarea id="hoja-despacho" readOnly rows={8} value={text} title="Leerlo no envía el pedido ni cobra. El total guardado no cambia." className="mt-2 min-h-32 w-full rounded-[10px] border border-line bg-canvas px-3 py-2 text-sm leading-5 text-ink focus:border-accent focus:outline-none" />
       ) : null}

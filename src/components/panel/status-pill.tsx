@@ -13,15 +13,9 @@ const tone: Record<OrderStatus, string> = {
 };
 
 export function StatusPill({ status }: { status: OrderStatus }) {
-  return (
-    <span className={cx("inline-flex rounded-[8px] px-2 py-0.5 text-[11px] font-bold", tone[status])}>{STATUS_LABEL[status]}</span>
-  );
+  return <span className={cx("inline-flex rounded-[8px] px-2 py-0.5 text-[11px] font-bold", tone[status])}>{STATUS_LABEL[status]}</span>;
 }
 
 export function CollectedPill() {
-  return (
-    <span className="inline-flex rounded-[8px] bg-accent-tint px-2 py-0.5 text-[11px] font-bold text-accent-strong">
-      Cobrado
-    </span>
-  );
+  return <span className="inline-flex rounded-[8px] bg-accent-tint px-2 py-0.5 text-[11px] font-bold text-accent-strong">Cobrado</span>;
 }

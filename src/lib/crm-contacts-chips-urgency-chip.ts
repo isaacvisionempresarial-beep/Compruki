@@ -1,13 +1,7 @@
 import { followupStageLabel, normalizeFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import type { FollowupChipSource, PhoneFollowupChip } from "@/lib/crm-contacts-types";
 
-function followupDueLabel(dueAt: string | null, today: string, overdue: boolean) {
-  if (!dueAt) return "";
-  const day = dueAt.slice(0, 10);
-  if (overdue) return "vencido";
-  if (day === today) return "hoy";
-  return day.slice(5).replace("-", "/");
-}
+function followupDueLabel(dueAt: string | null, today: string, overdue: boolean) { if (!dueAt) return ""; const day = dueAt.slice(0, 10); if (overdue) return "vencido"; if (day === today) return "hoy"; return day.slice(5).replace("-", "/"); }
 
 export function chipFromFollowupTask(task: FollowupChipSource, openCount: number, today: string): PhoneFollowupChip {
   const dueDay = task.dueAt?.slice(0, 10) || "";

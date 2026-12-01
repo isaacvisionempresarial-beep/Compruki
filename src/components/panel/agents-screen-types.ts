@@ -10,10 +10,7 @@ export type AgentsScreenProps = {
   view: AgentCenterView; analyst: AnalystToolkit;
   analystReading?: AnalystReading | null; marginSku?: string;
   explorer: ExplorerShortlist;
-  creator: {
-    products: Array<{ sku: string; title: string }>; selectedSku: string;
-    facts: ProductFacts | null; drafts: ContentDraft[]; saved: SavedContentDraft[];
-  };
+  creator: { products: Array<{ sku: string; title: string }>; selectedSku: string; facts: ProductFacts | null; drafts: ContentDraft[]; saved: SavedContentDraft[] };
   campaign: { products: Array<{ sku: string; title: string }>; selectedSku: string; draft: CampaignDraft | null };
   saasGuide?: SaasGuide | null;
   central: { route: CentralRouteResult | null; defaultIntent: string };

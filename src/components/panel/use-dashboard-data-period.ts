@@ -8,16 +8,8 @@ export function useDashboardDataPeriod({ storeOrders, sizeGuides, priceGuides, c
   const storeInPeriod = useMemo(() => ordersInSpan(storeOrders, storePeriod, today, basis), [storeOrders, storePeriod, today, basis]);
   const storeSummary = useMemo(() => summarizeStoreOrders(storeInPeriod), [storeInPeriod]);
   const periodShift = useDashboardPeriodShift(storeInPeriod, storeOrders, costGuides);
-  const { productRows, productResults } = useDashboardPeriodProductResults({
-    storeInPeriod,
-    storeOrders,
-    sizeGuides,
-    priceGuides,
-    costGuides,
-    query,
-  });
-  const widerStorePeriod =
-    productRows.length === 0 ? widerPeriodWithResults(storeOrders, storePeriod, sizeGuides, today, basis) : null;
+  const { productRows, productResults } = useDashboardPeriodProductResults({ storeInPeriod, storeOrders, sizeGuides, priceGuides, costGuides, query });
+  const widerStorePeriod = productRows.length === 0 ? widerPeriodWithResults(storeOrders, storePeriod, sizeGuides, today, basis) : null;
 
   return { storeInPeriod, storeSummary, periodShift, productRows, widerStorePeriod, productResults };
 }

@@ -11,15 +11,11 @@ export { saveClosedDepartmentAction, saveDeliveryAction } from "@/server/store-a
 export async function saveProviderRefAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
   const orderId = String(formData.get("orderId") ?? "");
   const access = await assertPanelAccess();
-  if (!access) {
-    return { error: "Tu sesión no permite anotar el número de Dropi.", orderId };
-  }
+  if (!access) return { error: "Tu sesión no permite anotar el número de Dropi.", orderId };
 
   const clearing = formData.get("intent") === "quitar";
   const result = await saveProviderRef(orderId, clearing ? null : String(formData.get("providerRef") ?? ""), access.actorName);
-  if (result.error || !result.order) {
-    return { error: result.error ?? "No se pudo anotar el número de Dropi.", orderId };
-  }
+  if (result.error || !result.order) return { error: result.error ?? "No se pudo anotar el número de Dropi.", orderId };
 
   refreshOrderScreens();
   revalidatePath("/panel");

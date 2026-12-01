@@ -6,20 +6,14 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 type ActionFn = (payload: FormData) => void;
 
 export type InboxComposerSendSuccessProps = {
-  okMessage: string;
-  active: InboxConversation;
-  activeFollowup: PhoneFollowupChip | null;
-  following: boolean;
-  createCrmHoy: () => void;
-  createCrmTomorrow: () => void;
+  okMessage: string; active: InboxConversation; activeFollowup: PhoneFollowupChip | null; following: boolean;
+  createCrmHoy: () => void; createCrmTomorrow: () => void;
   resolvingFollow: boolean;
   resolveFollowAction: ActionFn;
   advanceActiveCrmStage: (stage?: FollowupStageId | null) => void;
   snoozeActiveCrm: (due: "today" | "tomorrow" | "plus2" | "plus7" | "clear") => void;
   markActiveCrmHigh: () => void;
-  movingCrmStage: boolean;
-  savingCrmMeta: boolean;
-  navIsCrm: boolean;
+  movingCrmStage: boolean; savingCrmMeta: boolean; navIsCrm: boolean;
   filter: InboxFilterId;
   nextReply: InboxConversation | null;
   openNextReply: () => void;

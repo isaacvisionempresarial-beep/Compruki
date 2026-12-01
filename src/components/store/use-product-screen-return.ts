@@ -6,20 +6,16 @@ type Derived = ReturnType<typeof productScreenDerived>;
 type Actions = ReturnType<typeof useProductScreenActions>;
 
 export function packProductScreenReturn(input: {
-  quantity: number; setQuantity: Dispatch<SetStateAction<number>>;
-  variant: string; variantError: boolean; added: boolean;
-  lightboxOpen: boolean; setLightboxOpen: Dispatch<SetStateAction<boolean>>;
-  photo: number; setPhoto: Dispatch<SetStateAction<number>>;
-  derived: Derived; dialogRef: RefObject<HTMLDialogElement | null>;
-  already: number; actions: Actions; setVariant: Dispatch<SetStateAction<string>>;
+  quantity: number; setQuantity: Dispatch<SetStateAction<number>>; variant: string; variantError: boolean; added: boolean;
+  lightboxOpen: boolean; setLightboxOpen: Dispatch<SetStateAction<boolean>>; photo: number; setPhoto: Dispatch<SetStateAction<number>>;
+  derived: Derived; dialogRef: RefObject<HTMLDialogElement | null>; already: number; actions: Actions; setVariant: Dispatch<SetStateAction<string>>;
 }) {
   const { derived, actions, setVariant, ...rest } = input;
   return {
     ...rest,
     slides: derived.slides, descriptionParagraphs: derived.descriptionParagraphs, descriptionIsLong: derived.descriptionIsLong,
     pieces: derived.pieces, sizeLabelCap: derived.sizeLabelCap, needsSizeChoice: derived.needsSizeChoice,
-    canBuy: derived.canBuy, nextQuantity: derived.nextQuantity, capped: derived.capped,
-    addToCart: actions.addToCart, goCheckout: actions.goCheckout,
+    canBuy: derived.canBuy, nextQuantity: derived.nextQuantity, capped: derived.capped, addToCart: actions.addToCart, goCheckout: actions.goCheckout,
     selectVariant: (name: string) => actions.selectVariant(name, setVariant),
   };
 }

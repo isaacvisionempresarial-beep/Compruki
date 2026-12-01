@@ -3,18 +3,12 @@ import { formatCop } from "@/lib/format";
 import { type CustomerOrder } from "@/lib/store-order";
 import { type CustomerSizeChoice } from "@/components/store/confirmation-shared";
 
-export function customerSizeFormPreview(
-  order: CustomerOrder, choices: Array<CustomerSizeChoice | null>, picked: string[],
-  canSave: boolean, onlySize: boolean, onlyFit: boolean, wasMissing: boolean,
-) {
-  const selectionPreview = canSave
-    ? order.lines
-        .map((line, index) => {
-          const choice = choices[index];
-          return choice ? `${line.title}: ${sizeChoiceLabel(choice.sizeKind, picked[index] ?? "")}` : "";
-        })
-        .filter(Boolean).join(". ")
-    : "";
+export function customerSizeFormPreview(order: CustomerOrder, choices: Array<CustomerSizeChoice | null>, picked: string[],
+  canSave: boolean, onlySize: boolean, onlyFit: boolean, wasMissing: boolean) {
+  const selectionPreview = canSave ? order.lines.map((line, index) => {
+    const choice = choices[index];
+    return choice ? `${line.title}: ${sizeChoiceLabel(choice.sizeKind, picked[index] ?? "")}` : "";
+  }).filter(Boolean).join(". ") : "";
   if (!selectionPreview) return null;
   const missingNote = wasMissing
     ? onlySize ? " Con el tamaño anotado, la tienda puede confirmarlo."

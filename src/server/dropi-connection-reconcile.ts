@@ -10,15 +10,11 @@ import { getPilotTenantId } from "@/server/tenant";
 export { writeBlockedJob } from "@/server/dropi-connection-reconcile-job";
 
 export async function reconcileNotedDropiNumbers() {
-  const access = await assertPanelAccess();
-  if (!access) return;
+  if (!(await assertPanelAccess())) return;
   const tenantId = await getPilotTenantId();
   const supabase = createAdminSupabase();
   const [orders, links] = await Promise.all([
-    listOrders(),
-    supabase.from("provider_order_links")
-      .select("id, order_id, order_number, sync_status, external_order_id, idempotency_key")
-      .eq("tenant_id", tenantId).eq("provider", "dropi").limit(200),
+    listOrders(), supabase.from("provider_order_links").select("id, order_id, order_number, sync_status, external_order_id, idempotency_key").eq("tenant_id", tenantId).eq("provider", "dropi").limit(200),
   ]);
   if (links.error) return;
 

@@ -10,14 +10,10 @@ export function OrderEditorProducts({ order, products, priceGuides, costGuides, 
   const priceStay = orderPriceStayNote(order, priceGuides);
 
   return (
-    <section className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="pedido-productos">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Líneas</p>
-      <h2 id="pedido-productos" className="mt-0.5 scroll-mt-24 text-sm font-semibold">Productos</h2>
+    <section className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="pedido-productos"><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Líneas</p><h2 id="pedido-productos" className="mt-0.5 scroll-mt-24 text-sm font-semibold">Productos</h2>
       <OrderEditorProductsLines order={order} products={products} canManageOrderMoney={canManageOrderMoney} />
       {priceStay ? <p className="mt-2 text-sm leading-5 text-warning">{priceStay}</p> : null}
-      <p className="mt-2 text-sm font-extrabold tabular-nums">
-        {payableTotalLabel(order.status)} {formatCop(order.total)}
-      </p>
+      <p className="mt-2 text-sm font-extrabold tabular-nums">{payableTotalLabel(order.status)} {formatCop(order.total)}</p>
       <CatalogCostForm order={order} guides={costGuides} canManageOrderMoney={canManageOrderMoney} />
       <FreightForm order={order} canManageOrderMoney={canManageOrderMoney} />
     </section>

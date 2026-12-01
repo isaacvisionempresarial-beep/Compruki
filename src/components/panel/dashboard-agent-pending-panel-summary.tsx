@@ -2,14 +2,10 @@
 
 import type { AgentPendingSummary } from "@/components/panel/dashboard-shared";
 
-export function DashboardAgentPendingPanelSummary({ agentPendingSummary, canApproveCatalog }: {
-  agentPendingSummary: AgentPendingSummary; canApproveCatalog: boolean;
-}) {
+export function DashboardAgentPendingPanelSummary({ agentPendingSummary, canApproveCatalog }: { agentPendingSummary: AgentPendingSummary; canApproveCatalog: boolean }) {
   return (
     <div className="min-w-0">
-      <h2 id="pendientes-agentes-home" className="text-sm font-semibold">
-        Bandeja · {agentPendingSummary.total} pendiente{agentPendingSummary.total === 1 ? "" : "s"}
-      </h2>
+      <h2 id="pendientes-agentes-home" className="text-sm font-semibold">Bandeja · {agentPendingSummary.total} pendiente{agentPendingSummary.total === 1 ? "" : "s"}</h2>
       <p className="mt-0.5 text-xs text-muted">
         {agentPendingSummary.pedidos} pedido{agentPendingSummary.pedidos === 1 ? "" : "s"}
         {" · "}

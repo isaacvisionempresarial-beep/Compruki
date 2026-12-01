@@ -1,12 +1,5 @@
 import { type OrderStatus } from "@/lib/demo-data";
-import {
-  type CloseBasis,
-  type CostGuide,
-  type OrderSpan,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { type CloseBasis, type CostGuide, type OrderSpan, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export type OrdersListSectionProps = {
   span: OrderSpan;

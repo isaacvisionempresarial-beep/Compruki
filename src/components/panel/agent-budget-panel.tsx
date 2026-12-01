@@ -13,14 +13,9 @@ export function AgentBudgetPanel({ roles, monthSpend, canEdit = false }: {
   const spendById = new Map(monthSpend.byAgent.map((row) => [row.agentId, row]));
 
   return (
-    <section className="mt-6" aria-labelledby="presupuesto-ia">
-      <AgentBudgetPanelIntro />
-      <AgentBudgetPanelUsage periodLabel={monthSpend.periodLabel} totalRuns={monthSpend.totalRuns} totalCostEstimateCop={monthSpend.totalCostEstimateCop} />
-      <ul className="mt-3 grid gap-3 md:grid-cols-2">
+    <section className="mt-6" aria-labelledby="presupuesto-ia"><AgentBudgetPanelIntro /><AgentBudgetPanelUsage periodLabel={monthSpend.periodLabel} totalRuns={monthSpend.totalRuns} totalCostEstimateCop={monthSpend.totalCostEstimateCop} /><ul className="mt-3 grid gap-3 md:grid-cols-2">
         {roles.map((role) => (
-          <li key={role.id}>
-            <AgentBudgetConfigForm role={role} spend={spendById.get(role.id) ?? { agentId: role.id, runCount: 0, costEstimateCop: 0 }} canEdit={canEdit} />
-          </li>
+          <li key={role.id}><AgentBudgetConfigForm role={role} spend={spendById.get(role.id) ?? { agentId: role.id, runCount: 0, costEstimateCop: 0 }} canEdit={canEdit} /></li>
         ))}
       </ul>
     </section>

@@ -13,11 +13,6 @@ export function OrderEditor(props: OrderEditorProps) {
   usePanelSectionHash(ORDER_DETAIL_SECTION_IDS);
 
   return (
-    <OrderEditorLayout
-      {...props}
-      action={action}
-      pending={pending}
-      actionError={state.orderId === props.order.id ? state.error : null}
-    />
+    <OrderEditorLayout {...props} action={action} pending={pending} actionError={state.orderId === props.order.id ? state.error : null} />
   );
 }

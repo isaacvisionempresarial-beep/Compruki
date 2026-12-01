@@ -5,15 +5,8 @@ export function rejectDuplicateLineVariants(lines: EditableLine[]) {
   for (const line of lines) {
     const key = `${line.sku}\n${line.variant ?? ""}`;
     if (seen.has(key)) {
-      return {
-        lines: null,
-        error:
-          line.sizeKind === "tamano"
-            ? "Ese tamaño ya está en el pedido. Cambia la cantidad."
-            : line.sizeKind === "talla"
-              ? "Esa talla ya está en el pedido. Cambia la cantidad."
-              : "Ese producto ya está en el pedido. Cambia la cantidad.",
-      };
+      const what = line.sizeKind === "tamano" ? "Ese tamaño" : line.sizeKind === "talla" ? "Esa talla" : "Ese producto";
+      return { lines: null, error: `${what} ya está en el pedido. Cambia la cantidad.` };
     }
     seen.add(key);
   }

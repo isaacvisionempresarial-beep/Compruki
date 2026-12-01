@@ -5,10 +5,7 @@ import { catalogScreenDerivedRowDriftProductNumbers } from "@/components/panel/c
 
 type CatalogRowDriftEntry = NonNullable<CatalogRowDrift extends Map<string, infer V> ? V : never>;
 
-export function catalogScreenDerivedRowDriftProduct(
-  orders: StoreOrder[],
-  product: CatalogProduct,
-): CatalogRowDriftEntry | undefined {
+export function catalogScreenDerivedRowDriftProduct(orders: StoreOrder[], product: CatalogProduct): CatalogRowDriftEntry | undefined {
   const { drift, numbers, pending, cancel, incidence, returned } = catalogScreenDerivedRowDriftProductNumbers(orders, product);
   const note = fichaDriftNote(drift, product.price);
   if (!note) return undefined;

@@ -5,10 +5,7 @@ import { cifrasFocusBullets } from "@/server/agent-tools-reading-cifras-focus";
 
 /** Lectura determinista a partir de cifras locales. Sin OpenAI. */
 export function buildCifrasReading(
-  margins: MarginBreakdown[],
-  scenarios: ProductScenarios[],
-  orders: OrderFinancials,
-  focusSku = "",
+  margins: MarginBreakdown[], scenarios: ProductScenarios[], orders: OrderFinancials, focusSku = "",
 ): AnalystReading {
   const focus = focusSku.trim().toUpperCase();
   const bullets = cifrasFocusBullets(margins, scenarios, focus);

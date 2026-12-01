@@ -5,10 +5,7 @@ import type { PanelAccess } from "@/server/panel-auth-types";
 
 export { assertPanelSignedIn, assertPanelAccess, hasPermission, assertPermission } from "@/server/panel-auth-assert";
 
-export async function requirePanelUser(): Promise<User> {
-  const access = await requirePanelAccess();
-  return access.user;
-}
+export async function requirePanelUser(): Promise<User> { return (await requirePanelAccess()).user; }
 
 export async function requirePanelAccess(): Promise<PanelAccess> {
   const access = await getPanelAccess();
@@ -20,7 +17,4 @@ export async function requirePanelAccess(): Promise<PanelAccess> {
   return access;
 }
 
-export async function requirePanelUserOrNull(): Promise<User | null> {
-  const access = await getPanelAccess();
-  return access?.user ?? null;
-}
+export async function requirePanelUserOrNull(): Promise<User | null> { return (await getPanelAccess())?.user ?? null; }

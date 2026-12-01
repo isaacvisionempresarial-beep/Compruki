@@ -11,8 +11,7 @@ type Props = { line: CartLine; product: PublicProduct | null; onRemove: (sku: st
   onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void; onSetQuantity: (sku: string, variant: string, amount: number) => void };
 
 export function CartItemRowBody({ line, product, onRemove, onSetVariant, onSetQuantity }: Props) {
-  const { payableLine, unit, lineTotal } = cartItemPayable(product, line);
-  const primaryImage = product?.images[0];
+  const { payableLine, unit, lineTotal } = cartItemPayable(product, line), primaryImage = product?.images[0];
 
   return (
     <div className="flex flex-col sm:flex-row">

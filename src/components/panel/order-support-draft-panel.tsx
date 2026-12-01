@@ -10,11 +10,7 @@ export function OrderSupportDraftPanel({ orderNumber, phone = "", draft = null, 
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Posventa</p>
       <h2 id="pedido-posventa" className="mt-0.5 scroll-mt-24 text-sm font-semibold">AG-09 · borrador de resolución</h2>
       <p className="mt-1 text-xs leading-5 text-muted">Pasos internos y aviso al cliente (copiar o Abrir WhatsApp a mano). No resuelve la incidencia ni envía solo.</p>
-      {!enabled ? (
-        <p role="status" className="mt-2 text-sm font-medium text-coral">
-          AG-09 está apagado. Actívalo en Presupuesto y activación (Centro de agentes).
-        </p>
-      ) : null}
+      {!enabled ? <p role="status" className="mt-2 text-sm font-medium text-coral">AG-09 está apagado. Actívalo en Presupuesto y activación (Centro de agentes).</p> : null}
       {policyError ? <p role="alert" className="mt-2 text-sm font-medium text-danger">{policyError}</p> : null}
       <OrderSupportDraftPanelForm orderNumber={orderNumber} enabled={enabled} />
       {draft ? <OrderSupportDraftBody draft={draft} phone={phone} /> : null}

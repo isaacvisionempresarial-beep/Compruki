@@ -12,9 +12,7 @@ export function DashboardOpsPanel({ cards }: { cards: DashboardOpsCard[] }) {
         {cards.map((card) => (
           <Link key={card.label} href={card.href} className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5 hover:bg-subtle">
             <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{card.label}</p>
-            <p className={cx("mt-1 text-xl font-extrabold tabular-nums", card.tone === "danger" ? "text-danger" : card.tone === "warn" ? "text-warning" : "text-ink")}>
-              {card.value}
-            </p>
+            <p className={cx("mt-1 text-xl font-extrabold tabular-nums", card.tone === "danger" ? "text-danger" : card.tone === "warn" ? "text-warning" : "text-ink")}>{card.value}</p>
           </Link>
         ))}
       </div>

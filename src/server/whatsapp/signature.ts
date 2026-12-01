@@ -13,8 +13,7 @@ export function verifyMetaSignature(appSecret: string, signatureHeader: string |
 
 /** Respuesta al GET de verificación. No toca base de datos. */
 export function verifyWebhookChallenge(query: URLSearchParams): string | null {
-  const mode = (query.get("hub.mode") || "").trim();
-  const token = (query.get("hub.verify_token") || "").trim();
+  const mode = (query.get("hub.mode") || "").trim(), token = (query.get("hub.verify_token") || "").trim();
   const challenge = query.get("hub.challenge") || "";
   if (mode !== "subscribe" || !challenge || token.length < 8) return null;
   if (token !== requireMetaWaEnv().verifyToken) return null;

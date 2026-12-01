@@ -2,9 +2,7 @@
 
 import { useActionState } from "react";
 import { USERS_EMPTY_STATE } from "@/components/panel/users-screen-shared";
-import {
-  createRoleAction, inviteTeamMemberAction, removeMemberAction, resendInviteAction, updateMemberRoleAction, updateRoleAction,
-} from "@/server/team-actions";
+import { createRoleAction, inviteTeamMemberAction, removeMemberAction, resendInviteAction, updateMemberRoleAction, updateRoleAction } from "@/server/team-actions";
 
 export function useUsersScreenActions() {
   const [inviteState, inviteAction, inviting] = useActionState(inviteTeamMemberAction, USERS_EMPTY_STATE);

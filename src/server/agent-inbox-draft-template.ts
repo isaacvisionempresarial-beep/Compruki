@@ -13,13 +13,9 @@ export function buildInboxReplyTemplate(input: {
   const hello = firstNameFrom(input.contactName);
   const greet = hello ? `Hola ${hello}.` : "Hola.";
   const [lastInbound, order] = [[...input.messages].reverse().find((msg) => msg.direction === "inbound"), input.orders[0]];
-  let text: string;
-  if (input.botQueue === "handoff" || input.botQueue === "escalated") {
-    text = handoffReplyText(greet, lastInbound?.body?.trim().slice(0, 80));
-  } else if (order) {
-    text = `${greet} Sobre tu pedido ${order.number} (${order.statusLabel}, ${order.totalLabel}): ¿en qué te ayudo?`;
-  } else if (lastInbound?.body?.trim()) {
-    text = `${greet} Gracias por escribirnos. Recibí tu mensaje («${lastInbound.body.trim().slice(0, 80)}»). ¿Me confirmas ciudad y qué necesitas?`;
-  } else text = `${greet} Gracias por escribirnos a Compruki. ¿En qué te ayudamos?`;
+  const text = input.botQueue === "handoff" || input.botQueue === "escalated" ? handoffReplyText(greet, lastInbound?.body?.trim().slice(0, 80))
+    : order ? `${greet} Sobre tu pedido ${order.number} (${order.statusLabel}, ${order.totalLabel}): ¿en qué te ayudo?`
+    : lastInbound?.body?.trim() ? `${greet} Gracias por escribirnos. Recibí tu mensaje («${lastInbound.body.trim().slice(0, 80)}»). ¿Me confirmas ciudad y qué necesitas?`
+    : `${greet} Gracias por escribirnos a Compruki. ¿En qué te ayudamos?`;
   return { text: scrub(text).slice(0, 500), via: "plantilla", costEstimateCop: 0 };
 }

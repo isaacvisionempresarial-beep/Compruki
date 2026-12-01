@@ -17,10 +17,7 @@ export function ensureSharedAudioContext() {
 /** Desbloquea audio tras un gesto del usuario (requerido por el navegador). */
 export function unlockInboxArrivalChime() {
   if (typeof window === "undefined") return;
-  try {
-    const ctx = ensureSharedAudioContext();
-    if (ctx?.state === "suspended") void ctx.resume().catch(() => undefined);
-  } catch {
+  try { const ctx = ensureSharedAudioContext(); if (ctx?.state === "suspended") void ctx.resume().catch(() => undefined); } catch {
     // ignore
   }
 }

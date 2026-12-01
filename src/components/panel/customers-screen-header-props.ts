@@ -1,12 +1,6 @@
 import type { BoardFilter } from "@/components/panel/customers-screen-shared";
 
-export type CustomersBoardFilterCounts = {
-  all: number;
-  mine: number;
-  overdue: number;
-  today: number;
-  high: number;
-};
+export type CustomersBoardFilterCounts = { all: number; mine: number; overdue: number; today: number; high: number };
 
 export type CustomersScreenHeaderProps = {
   filterCounts: CustomersBoardFilterCounts;

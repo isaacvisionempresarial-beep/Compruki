@@ -1,11 +1,7 @@
 import { listProducts } from "@/server/catalog-store";
 import { factsFromProduct } from "@/server/agent-content-facts-map";
 
-export {
-  factsFromProduct,
-  firstNonEmptyLine,
-  getBrandGuidelines,
-} from "@/server/agent-content-facts-map";
+export { factsFromProduct, firstNonEmptyLine, getBrandGuidelines } from "@/server/agent-content-facts-map";
 
 /** AG-03 · get_product_facts */
 export async function getProductFacts(sku: string) {

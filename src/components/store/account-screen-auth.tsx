@@ -4,11 +4,8 @@ import { AccountAuthLogin, AccountAuthNewPassword, AccountAuthRecover, AccountAu
 import { AccountHeroSection } from "@/components/store/account-hero-section";
 import type { AccountMode } from "@/components/store/account-screen-shared";
 
-export function AccountScreenAuth({ nextPath, mode, setMode, bootError }: {
-  nextPath: string; mode: AccountMode; setMode: (mode: AccountMode) => void; bootError?: string | null;
-}) {
-  const authTitle =
-    mode === "register" ? "Crear cuenta" : mode === "recovery" ? "Recuperar clave" : mode === "nueva-clave" ? "Nueva clave" : "Entrar";
+export function AccountScreenAuth({ nextPath, mode, setMode, bootError }: { nextPath: string; mode: AccountMode; setMode: (mode: AccountMode) => void; bootError?: string | null }) {
+  const authTitle = mode === "register" ? "Crear cuenta" : mode === "recovery" ? "Recuperar clave" : mode === "nueva-clave" ? "Nueva clave" : "Entrar";
 
   return (
     <div className="mx-auto max-w-lg space-y-3">

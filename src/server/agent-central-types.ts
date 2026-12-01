@@ -6,16 +6,8 @@ import type { PendingApproval } from "@/server/agent-central-pending-types";
 export type CentralRouteVia = "openai" | "reglas";
 
 export type CentralRouteResult = {
-  intent: string;
-  openaiUsed: boolean;
-  via: CentralRouteVia;
-  costEstimateCop: number;
-  agents: RoutedAgent[];
-  summary: string[];
-  pending: PendingApproval[];
-  explorerCount: number;
-  marginNote: string | null;
-  draftChannels: string[];
+  intent: string; openaiUsed: boolean; via: CentralRouteVia; costEstimateCop: number; agents: RoutedAgent[]; summary: string[];
+  pending: PendingApproval[]; explorerCount: number; marginNote: string | null; draftChannels: string[];
   suggestedLinks: Array<{ label: string; href: string }>;
 };
 

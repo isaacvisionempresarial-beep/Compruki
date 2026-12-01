@@ -10,16 +10,6 @@ export function catalogToBackupCsv(products: BackupProduct[]) {
   const rows = [...products].sort((left, right) => left.sku.localeCompare(right.sku, "es"));
   return csv(
     ["sku", "titulo", "precio_publicado", "costo", "envio_estimado", "comisiones", "margen_estimado", "publicacion", "referencia_externa"],
-    rows.map((product) => [
-      product.sku,
-      product.title,
-      product.price,
-      product.cost,
-      product.shipping,
-      product.commissions,
-      productMargin(product),
-      publicationLabel(product),
-      product.externalRef,
-    ]),
+    rows.map((product) => [product.sku, product.title, product.price, product.cost, product.shipping, product.commissions, productMargin(product), publicationLabel(product), product.externalRef]),
   );
 }

@@ -12,13 +12,8 @@ export function DashboardProductSection({ productResults, productRows, widerStor
   return (
     <section className="mt-4" aria-labelledby="por-producto">
       <DashboardProductsHeader productCount={productResults.length} />
-      {productResults.length === 0 ? (
-        <DashboardProductsEmpty productRows={productRows} widerStorePeriod={widerStorePeriod} basis={basis} />
-      ) : (
-        <DashboardProductsTable
-          productResults={productResults} storeInPeriod={storeInPeriod} storeOrders={storeOrders}
-          priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
-        />
+      {productResults.length === 0 ? <DashboardProductsEmpty productRows={productRows} widerStorePeriod={widerStorePeriod} basis={basis} /> : (
+        <DashboardProductsTable productResults={productResults} storeInPeriod={storeInPeriod} storeOrders={storeOrders} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
       )}
       <CloseSheet orders={storeInPeriod} rest={rest} period={storePeriod} basis={basis} guides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} fieldId="cierre-tienda" />
     </section>

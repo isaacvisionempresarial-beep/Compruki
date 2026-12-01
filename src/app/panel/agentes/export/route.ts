@@ -5,9 +5,7 @@ export const dynamic = "force-dynamic";
 
 /** Auditoría CSV de corridas del tenant. Requiere sesión de panel. */
 export async function GET() {
-  if (!(await assertPanelAccess())) {
-    return new Response("No autorizado", { status: 401 });
-  }
+  if (!(await assertPanelAccess())) return new Response("No autorizado", { status: 401 });
 
   const rows = await listAgentRunsForExport(500);
   const csv = agentRunsToCsv(rows);

@@ -9,14 +9,12 @@ export async function verifyWhatsAppConnectionAction(_state: WhatsAppActionState
   if (!access) return { ...emptyWhatsAppActionState(), error: "Tu sesión no permite verificar WhatsApp." };
   if (!hasPermission(access, "whatsapp_manage")) return { ...emptyWhatsAppActionState(), error: "Tu rol no permite verificar WhatsApp." };
   if (!metaWaConfigured()) {
-    const connection = await readWhatsAppConnection(access.tenantId);
-    return { ...emptyWhatsAppActionState(), error: "Faltan META_WA_* en Railway (token, phone number id, verify token, app secret).", connection };
+    return { ...emptyWhatsAppActionState(), error: "Faltan META_WA_* en Railway (token, phone number id, verify token, app secret).", connection: await readWhatsAppConnection(access.tenantId) };
   }
   try {
     return await runWhatsAppVerifyGraph(access.tenantId, requireMetaWaEnv());
   } catch (error) {
-    // MetaApiError extiende Error, así que ambos casos usan error.message.
-    const message = error instanceof Error ? error.message : "No se pudo verificar con Meta.";
+    const message = error instanceof Error ? error.message : "No se pudo verificar con Meta."; // MetaApiError extiende Error
     return { ...emptyWhatsAppActionState(), ...(await failWhatsAppVerifyGraph(access.tenantId, message)) };
   }
 }

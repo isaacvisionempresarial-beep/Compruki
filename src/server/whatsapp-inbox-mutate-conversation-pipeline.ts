@@ -2,14 +2,9 @@ import { type FollowupStageId } from "@/lib/crm-pipeline";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { syncOpenFollowupsFromConversation } from "@/server/followups";
 import { getInboxConversation } from "@/server/whatsapp-inbox-read";
-
 export { assignConversation } from "@/server/whatsapp-inbox-mutate-conversation-assign";
-
-export async function updateConversationPipeline(
-  tenantId: string, conversationId: string, stage: FollowupStageId, status?: "open" | "pending" | "closed",
-): Promise<{ syncWarning: string | null }> {
-  const existing = await getInboxConversation(tenantId, conversationId);
-  if (!existing) throw new Error("Conversación no encontrada.");
+export async function updateConversationPipeline(tenantId: string, conversationId: string, stage: FollowupStageId, status?: "open" | "pending" | "closed"): Promise<{ syncWarning: string | null }> {
+  const existing = await getInboxConversation(tenantId, conversationId); if (!existing) throw new Error("Conversación no encontrada.");
   const previousStage = existing.pipelineStage;
   const { data, error } = await createAdminSupabase().from("whatsapp_conversations")
     .update({ pipeline_stage: stage, ...(status ? { status } : {}), updated_at: new Date().toISOString() })

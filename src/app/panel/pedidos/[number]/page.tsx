@@ -1,19 +1,13 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { OrderEditor } from "@/components/panel/orders-screen";
 import { resolveOrderPageAgentPreviews } from "@/app/panel/pedidos/[number]/order-page-agent-previews";
 import { buildOrderPageEditorProps } from "@/app/panel/pedidos/[number]/order-page-editor-props";
 import { loadOrderPageData } from "@/app/panel/pedidos/[number]/order-page-load";
 import type { OrderPageQuery } from "@/app/panel/pedidos/[number]/order-page-query";
-import { listOrders } from "@/server/order-store";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ number: string }> }): Promise<Metadata> {
-  const { number } = await params;
-  const order = (await listOrders()).find((item) => item.number === decodeURIComponent(number));
-  return { title: order ? `Pedido ${order.number}` : "No encontrado" };
-}
+export { generateMetadata } from "@/app/panel/pedidos/[number]/order-page-metadata";
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Promise<OrderPageQuery> }) {
   const decoded = decodeURIComponent((await params).number);

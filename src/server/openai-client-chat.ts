@@ -1,21 +1,14 @@
-import { copPerThousandTokens, createClient, openAIModel, readApiKey } from "@/server/openai-client-config";
+import { copPerThousandTokens, openAIModel, readApiKey } from "@/server/openai-client-config";
 import { safeOpenAIError } from "@/server/openai-client-errors";
+import { requestJsonChat } from "@/server/openai-client-chat-request";
 import type { OpenAIChatResult } from "@/server/openai-client-types";
 
 /** Chat corto con JSON. Solo hechos que el caller ya filtró; sin PII de clientes. */
 export async function chatJsonCompletion(input: { system: string; user: string; maxTokens?: number }): Promise<OpenAIChatResult> {
-  const apiKey = readApiKey();
+  const apiKey = readApiKey(), model = openAIModel();
   if (!apiKey) return { ok: false, detail: "Falta OPENAI_API_KEY en el servidor." };
-
-  const model = openAIModel();
   try {
-    const client = createClient(apiKey, 20_000);
-    const completion = await client.chat.completions.create({
-      model, temperature: 0.4,
-      max_tokens: Math.min(1200, Math.max(200, input.maxTokens ?? 900)),
-      response_format: { type: "json_object" },
-      messages: [{ role: "system", content: input.system }, { role: "user", content: input.user }],
-    });
+    const completion = await requestJsonChat(apiKey, model, input);
     const text = completion.choices[0]?.message?.content?.trim() ?? "";
     if (!text) return { ok: false, detail: "OpenAI devolvió una respuesta vacía." };
     const [promptTokens, completionTokens] = [completion.usage?.prompt_tokens ?? 0, completion.usage?.completion_tokens ?? 0];

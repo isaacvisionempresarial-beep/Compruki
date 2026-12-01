@@ -1,20 +1,8 @@
 import { ConfirmationDeliveryAddressContactName } from "@/components/store/confirmation-delivery-address-contact-name";
 import { ConfirmationDeliveryAddressContactIds } from "@/components/store/confirmation-delivery-address-contact-ids";
-
-export function ConfirmationDeliveryAddressContact({
-  customerName,
-  setCustomerName,
-  phone,
-  setPhone,
-  documentId,
-  setDocumentId,
-}: {
-  customerName: string;
-  setCustomerName: (value: string) => void;
-  phone: string;
-  setPhone: (value: string) => void;
-  documentId: string;
-  setDocumentId: (value: string) => void;
+type Setter = (value: string) => void;
+export function ConfirmationDeliveryAddressContact({ customerName, setCustomerName, phone, setPhone, documentId, setDocumentId }: {
+  customerName: string; setCustomerName: Setter; phone: string; setPhone: Setter; documentId: string; setDocumentId: Setter;
 }) {
   return (
     <>

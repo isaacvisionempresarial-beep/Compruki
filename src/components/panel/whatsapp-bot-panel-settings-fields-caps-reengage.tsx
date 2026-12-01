@@ -8,12 +8,7 @@ export function WhatsAppBotPanelSettingsFieldsCapsReengage({ settings }: { setti
   return (
     <label className="block">
       <span className={botPanelLabelCap}>Retoma 24 h (horas antes)</span>
-      <input
-        name="reengageHoursBeforeClose"
-        type="number"
-        min={0.5}
-        max={12}
-        step={0.5}
+      <input name="reengageHoursBeforeClose" type="number" min={0.5} max={12} step={0.5}
         defaultValue={settings.reengageHoursBeforeClose}
         className={cx(botPanelCtrl, "mt-0.5")}
       />

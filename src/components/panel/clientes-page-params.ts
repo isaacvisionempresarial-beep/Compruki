@@ -1,14 +1,12 @@
 import type { BoardFilter } from "@/components/panel/customers-screen-shared";
 
 export type ClientesSearchParams = {
-  creado?: string; cerrado?: string; movido?: string; prioridad?: string; error?: string;
-  agente?: string; agenteError?: string; f?: string; aviso?: string;
+  creado?: string; cerrado?: string; movido?: string; prioridad?: string; error?: string; agente?: string; agenteError?: string; f?: string; aviso?: string;
 };
 
 export function clientesBoardFilter(raw: string | undefined): BoardFilter {
   const filterRaw = (raw ?? "").trim().toLowerCase();
-  const valid = ["mine", "overdue", "today", "high", "all"];
-  return valid.includes(filterRaw) ? (filterRaw as BoardFilter) : "all";
+  return ["mine", "overdue", "today", "high", "all"].includes(filterRaw) ? (filterRaw as BoardFilter) : "all";
 }
 
 export function clientesFlash(params: ClientesSearchParams): string | null {

@@ -16,7 +16,4 @@ export function inboxCountRow(partial: Partial<InboxConversation> & Pick<InboxCo
   } as InboxConversation;
 }
 
-export const SERVER_BADGES = {
-  mine: 0, unassigned: 0, unread: 9, awaiting: 5, urgent: 0, template: 0,
-  bot: 0, crm: 0, overdue: 0, crmhigh: 0, crmmine: 0, crmtoday: 0,
-};
+export const SERVER_BADGES = { mine: 0, unassigned: 0, unread: 9, awaiting: 5, urgent: 0, template: 0, bot: 0, crm: 0, overdue: 0, crmhigh: 0, crmmine: 0, crmtoday: 0 };

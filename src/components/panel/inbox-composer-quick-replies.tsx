@@ -11,16 +11,7 @@ export function InboxComposerQuickReplies({
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1">
       <InboxComposerQuickRepliesActions active={active} drafting={drafting} draftAction={draftAction} maybeSignalTyping={maybeSignalTyping} shownOrders={shownOrders} setDraft={setDraft} />
-      <InboxComposerQuickRepliesPicks
-        active={active}
-        maybeSignalTyping={maybeSignalTyping}
-        setDraft={setDraft}
-        quickCategory={quickCategory}
-        setQuickCategory={setQuickCategory}
-        quickReplyId={quickReplyId}
-        setQuickReplyId={setQuickReplyId}
-        quickReplies={quickReplies}
-      />
+      <InboxComposerQuickRepliesPicks active={active} maybeSignalTyping={maybeSignalTyping} setDraft={setDraft} quickCategory={quickCategory} setQuickCategory={setQuickCategory} quickReplyId={quickReplyId} setQuickReplyId={setQuickReplyId} quickReplies={quickReplies} />
     </div>
   );
 }

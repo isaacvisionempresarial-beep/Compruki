@@ -1,3 +1,4 @@
+import { LookupScreenHeroImage } from "@/components/store/lookup-screen-hero-image";
 export function LookupScreenHero() {
   return (
     <section className="store-hero store-rise relative overflow-hidden rounded-[18px] border border-line bg-card" style={{ animationDelay: "40ms" }}>
@@ -9,13 +10,7 @@ export function LookupScreenHero() {
           <h1 className="store-display mt-1 text-[1.7rem] leading-tight font-extrabold tracking-[-0.03em]">Consultar pedido</h1>
           <p className="mt-1.5 text-sm leading-5 text-muted">Con el número (P-…) y el celular de la entrega. Consultar no cobra ni cambia el total.</p>
         </div>
-        <div className="relative isolate mx-auto w-full max-w-[12.5rem] sm:mx-0 sm:justify-self-end" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/store/lookup-hero.jpg?v=1" alt="" width={640} height={360} decoding="async"
-            className="h-24 w-full rounded-[14px] object-cover object-center ring-1 ring-line/80 sm:h-28"
-          />
-        </div>
+        <LookupScreenHeroImage />
       </div>
     </section>
   );

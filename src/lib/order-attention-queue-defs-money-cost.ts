@@ -13,11 +13,7 @@ export function attentionQueueDefsMoneyCost<T extends AttentionOrder>(canManageO
       hint: copy.costHint,
       short: "costo", cta: copy.costCta,
       match: needsCatalogCost,
-      note: (order) => {
-        const warning = canManageOrderMoney ? costQueueWarning(order) : copy.ownerWarning;
-        const fill = orderCostCopyNote(order, costGuides);
-        return fill ? `${warning} ${fill}` : warning;
-      },
+      note: (order) => { const warning = canManageOrderMoney ? costQueueWarning(order) : copy.ownerWarning; const fill = orderCostCopyNote(order, costGuides); return fill ? `${warning} ${fill}` : warning; },
     },
     moneyCostTodayDef<T>(costGuides, copy),
   ];

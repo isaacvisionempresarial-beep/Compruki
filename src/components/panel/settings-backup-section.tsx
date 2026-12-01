@@ -9,16 +9,10 @@ export function SettingsBackupSection({ access }: { access: PanelAccess }) {
       {hasPermission(access, "backups") ? (
         <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-          <a href="/panel/respaldo/pedidos" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">
-            Pedidos
-          </a>
-          <a href="/panel/respaldo/catalogo" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle" >
-            Fichas
-          </a>
+          <a href="/panel/respaldo/pedidos" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Pedidos</a>
+          <a href="/panel/respaldo/catalogo" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle" >Fichas</a>
         </nav>
-      ) : (
-        <p className="mt-3 text-sm text-muted">Tu rol no incluye descargas de respaldo.</p>
-      )}
+      ) : <p className="mt-3 text-sm text-muted">Tu rol no incluye descargas de respaldo.</p>}
     </section>
   );
 }

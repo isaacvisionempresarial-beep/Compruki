@@ -21,6 +21,4 @@ export function permissionsForRoleKey(key: string): PanelPermissions {
   return emptyPermissions(false);
 }
 
-export function roleKeyFromLegacy(role: string): "owner" | "operator" {
-  return role === "owner" ? "owner" : "operator";
-}
+export function roleKeyFromLegacy(role: string): "owner" | "operator" { return role === "owner" ? "owner" : "operator"; }

@@ -6,14 +6,8 @@ import { attentionSheetCopyText } from "@/components/panel/attention-sheet-share
 import { attentionQueues, attentionSheetText } from "@/lib/store-order";
 
 export function useAttentionSheetDerived({ orders, guides, priceGuides, costGuides, canManageOrderMoney }: AttentionSheetProps) {
-  const queues = useMemo(
-    () => attentionQueues(orders, guides, canManageOrderMoney, costGuides),
-    [orders, guides, canManageOrderMoney, costGuides],
-  );
-  const fullText = useMemo(
-    () => attentionSheetText(orders, guides, canManageOrderMoney, priceGuides, costGuides),
-    [orders, guides, canManageOrderMoney, priceGuides, costGuides],
-  );
+  const queues = useMemo(() => attentionQueues(orders, guides, canManageOrderMoney, costGuides), [orders, guides, canManageOrderMoney, costGuides]);
+  const fullText = useMemo(() => attentionSheetText(orders, guides, canManageOrderMoney, priceGuides, costGuides), [orders, guides, canManageOrderMoney, priceGuides, costGuides]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [failedId, setFailedId] = useState<string | null>(null);
 

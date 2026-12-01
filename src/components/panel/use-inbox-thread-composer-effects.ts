@@ -19,10 +19,5 @@ export function useInboxThreadComposerEffects({ sendState, draftState, activeId,
 
   useEffect(() => { setDraft(""); }, [activeId, composerKey, setDraft]);
 
-  useEffect(() => {
-    if (!withinCustomerWindow) return;
-    const el = composerRef.current;
-    if (!el || el.disabled) return;
-    el.focus({ preventScroll: true });
-  }, [activeId, composerKey, withinCustomerWindow, composerRef]);
+  useEffect(() => { if (!withinCustomerWindow) return; const el = composerRef.current; if (!el || el.disabled) return; el.focus({ preventScroll: true }) }, [activeId, composerKey, withinCustomerWindow, composerRef]);
 }

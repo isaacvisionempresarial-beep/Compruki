@@ -1,8 +1,7 @@
 "use client";
 
 import { LoginDesktopHeroPanel, LoginMobileHeroPanel } from "@/components/auth/login-hero-panel";
-import { LoginStoreCtaPanel } from "@/components/auth/login-form-panel";
-import { LoginScreenCard } from "@/components/auth/login-screen-card";
+import { LoginScreenFormPanel } from "@/components/auth/login-screen-form-panel";
 import type { LoginMode } from "@/components/auth/login-screen-shared";
 
 type Props = { initialMode?: LoginMode; linkError?: boolean; accessDenied?: boolean; otherStore?: boolean };
@@ -15,13 +14,7 @@ export function LoginScreen({ initialMode = "login", linkError = false, accessDe
       <main id="contenido" tabIndex={-1} className="relative flex min-h-dvh flex-col outline-none">
         <LoginMobileHeroPanel />
 
-        <div className="login-form-panel relative flex flex-1 items-start px-5 py-7 sm:px-8 sm:py-10 lg:items-center lg:px-12">
-          <div className="login-form-rise mx-auto w-full max-w-[400px]">
-            <LoginScreenCard initialMode={initialMode} linkError={linkError} accessDenied={accessDenied} otherStore={otherStore} />
-
-            <LoginStoreCtaPanel />
-          </div>
-        </div>
+        <LoginScreenFormPanel initialMode={initialMode} linkError={linkError} accessDenied={accessDenied} otherStore={otherStore} />
       </main>
     </div>
   );

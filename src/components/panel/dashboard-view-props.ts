@@ -1,8 +1,4 @@
-import type {
-  AgentHomeBriefView,
-  AgentPendingSummary,
-  DashboardOpsCard,
-} from "@/components/panel/dashboard-shared";
+import type { AgentHomeBriefView, AgentPendingSummary, DashboardOpsCard } from "@/components/panel/dashboard-shared";
 import type { DashboardProps } from "@/components/panel/dashboard-screen-props";
 import type { useDashboardData } from "@/components/panel/use-dashboard-data";
 import type { Period } from "@/lib/demo-data";

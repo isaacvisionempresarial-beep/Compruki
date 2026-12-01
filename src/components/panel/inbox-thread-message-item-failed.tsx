@@ -10,10 +10,7 @@ type FailedProps = Pick<InboxThreadMessageItemProps,
 
 export function InboxThreadMessageItemFailed(props: FailedProps) {
   const bubble = (
-    <InboxThreadMessageBubble
-      msg={props.msg} brokenMediaIds={props.brokenMediaIds} setBrokenMediaIds={props.setBrokenMediaIds}
-      copyMessageBody={props.copyMessageBody} copiedMsgId={props.copiedMsgId} deliveryMark={props.deliveryMark}
-    />
+    <InboxThreadMessageBubble msg={props.msg} brokenMediaIds={props.brokenMediaIds} setBrokenMediaIds={props.setBrokenMediaIds} copyMessageBody={props.copyMessageBody} copiedMsgId={props.copiedMsgId} deliveryMark={props.deliveryMark} />
   );
   return (
     <div className={cx("ml-auto flex max-w-[min(88%,26rem)] flex-col items-end gap-1")}>

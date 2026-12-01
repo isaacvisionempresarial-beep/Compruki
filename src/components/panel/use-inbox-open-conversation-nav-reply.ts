@@ -14,13 +14,11 @@ export function createInboxOpenReplyHelpers(
   }
 
   function openNextReply() {
-    if (!nextReply) return;
-    openReply(nextReply.id);
+    if (nextReply) openReply(nextReply.id);
   }
 
   function openPrevReply() {
-    if (!prevReply) return;
-    openReply(prevReply.id);
+    if (prevReply) openReply(prevReply.id);
   }
 
   return { openReply, openNextReply, openPrevReply };

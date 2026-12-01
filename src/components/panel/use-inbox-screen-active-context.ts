@@ -11,17 +11,11 @@ export function useInboxScreenActiveContext({ conversations, activeId, bundle, c
   const active = useMemo(() => conversations.find((item) => item.id === activeId) ?? null, [conversations, activeId]);
   const phoneKey = active ? normalizeCrmPhone(active.phone) || active.phone : "";
   const contextReady = Boolean(active && bundle.ordersForId === active.id);
-  const shownOrders = contextReady ? bundle.activeOrders : [];
-  const extraOrders = contextReady ? bundle.activeOrderExtra : 0;
+  const shownOrders = contextReady ? bundle.activeOrders : []; const extraOrders = contextReady ? bundle.activeOrderExtra : 0;
   const openFollowups = contextReady ? bundle.activeFollowups : [];
-  const activeFollowup = useMemo(() => {
-    if (!contextReady || openFollowups.length === 0) return null;
-    return openFollowups.find((item) => item.id === crmFocusId) ?? openFollowups[0] ?? null;
-  }, [contextReady, openFollowups, crmFocusId]);
+  const activeFollowup = useMemo(() => (contextReady && openFollowups.length > 0 ? openFollowups.find((item) => item.id === crmFocusId) ?? openFollowups[0] ?? null : null), [contextReady, openFollowups, crmFocusId]);
 
-  const cycleCrmFollowup = useInboxCrmFocus({
-    contextReady, openFollowups, activeFollowupId: activeFollowup?.id, crmFocusId, setCrmFocusId,
-  });
+  const cycleCrmFollowup = useInboxCrmFocus({ contextReady, openFollowups, activeFollowupId: activeFollowup?.id, crmFocusId, setCrmFocusId });
 
   return { active, phoneKey, contextReady, shownOrders, extraOrders, openFollowups, activeFollowup, cycleCrmFollowup };
 }

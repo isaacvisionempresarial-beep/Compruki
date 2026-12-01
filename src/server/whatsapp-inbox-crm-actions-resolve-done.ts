@@ -7,10 +7,8 @@ import { packResolveFollowupError, packResolveFollowupResult, revalidateInboxCrm
 export async function resolveInboxFollowupAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
-  const conversationId = String(formData.get("conversationId") || "");
-  const followupId = String(formData.get("followupId") || "");
-  const statusRaw = String(formData.get("status") || "done").trim();
-  const status = statusRaw === "dismissed" ? "dismissed" : "done";
+  const conversationId = String(formData.get("conversationId") || ""), followupId = String(formData.get("followupId") || "");
+  const status = String(formData.get("status") || "done").trim() === "dismissed" ? "dismissed" : "done";
   if (!followupId) return emptyInboxAction("Falta el seguimiento.");
   try {
     const result = await resolveFollowup({ id: followupId, status, resolvedBy: access.actorName });

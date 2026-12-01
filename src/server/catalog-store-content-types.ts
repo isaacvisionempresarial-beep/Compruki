@@ -1,16 +1,9 @@
 export type ContentDraftApplyInput = {
-  sku: string;
-  channel: "ficha" | "anuncio" | "whatsapp";
-  title: string;
-  body: string;
-  cta: string;
+  sku: string; channel: "ficha" | "anuncio" | "whatsapp"; title: string; body: string; cta: string;
 };
 
 export type CatalogFieldDiff = {
-  field: string;
-  before: string;
-  after: string;
-  changed: boolean;
+  field: string; before: string; after: string; changed: boolean;
 };
 
 export type ContentDraftComparison = {

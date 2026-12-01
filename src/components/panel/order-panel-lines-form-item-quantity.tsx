@@ -13,9 +13,7 @@ export function LinesFormItemQuantity({ line, index, orderId, lines, setLines, c
       {canManageOrderMoney && lines.length > 1 ? (
         <nav aria-label="Línea" className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Línea</span>
-          <button type="button" title="Quitarla de esta lista no guarda sola. No es dinero cobrado." className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold" onClick={() => setLines((current) => current.filter((_, position) => position !== index))}>
-            Quitar
-          </button>
+          <button type="button" title="Quitarla de esta lista no guarda sola. No es dinero cobrado." className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold" onClick={() => setLines((current) => current.filter((_, position) => position !== index))}>Quitar</button>
         </nav>
       ) : null}
     </div>

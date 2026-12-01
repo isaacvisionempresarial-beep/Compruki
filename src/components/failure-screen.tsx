@@ -14,14 +14,7 @@ const aside = [
 export function FailureScreen({ scope, digest, onRetry, showBrand = false }: Props) {
   const copy = failureCopy(scope);
   return (
-    <StatusPage
-      showBrand={showBrand}
-      wide={scope === "panel"}
-      eyebrow={copy.eyebrow}
-      title={copy.title}
-      body={failureBody(scope, digest)}
-      actions={[{ label: "Reintentar", title: copy.retryTitle, onClick: onRetry, primary: true }, ...copy.links]}
-      asideItems={aside}
-    />
+    <StatusPage showBrand={showBrand} wide={scope === "panel"} eyebrow={copy.eyebrow} title={copy.title} body={failureBody(scope, digest)}
+      actions={[{ label: "Reintentar", title: copy.retryTitle, onClick: onRetry, primary: true }, ...copy.links]} asideItems={aside} />
   );
 }

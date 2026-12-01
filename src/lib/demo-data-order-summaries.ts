@@ -6,9 +6,7 @@ export { countByStatus, orderWhen } from "@/lib/demo-data-order-summaries-status
 
 const CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
 
-function sumSales(orders: DemoOrder[]) {
-  return orders.reduce((sum, order) => sum + saleTotal(order), 0);
-}
+const tally = (orders: DemoOrder[]) => ({ count: orders.length, amount: orders.reduce((sum, order) => sum + saleTotal(order), 0) });
 
 export function summarize(orders: DemoOrder[]) {
   const active = orders.filter((order) => order.status !== "cancelado");
@@ -17,12 +15,8 @@ export function summarize(orders: DemoOrder[]) {
   const collected = delivered.filter((order) => order.collected);
 
   return {
-    registered: { count: active.length, amount: sumSales(active) },
-    confirmed: { count: confirmed.length, amount: sumSales(confirmed) },
-    delivered: { count: delivered.length, amount: sumSales(delivered) },
-    collected: { count: collected.length, amount: sumSales(collected) },
-    estimatedMargin: confirmed.reduce((sum, order) => sum + estimatedMargin(order), 0),
-    realized: collected.reduce((sum, order) => sum + estimatedMargin(order), 0),
+    registered: tally(active), confirmed: tally(confirmed), delivered: tally(delivered), collected: tally(collected),
+    estimatedMargin: confirmed.reduce((sum, order) => sum + estimatedMargin(order), 0), realized: collected.reduce((sum, order) => sum + estimatedMargin(order), 0),
     attention: active.filter((order) => order.attention),
   };
 }

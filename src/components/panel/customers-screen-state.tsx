@@ -17,9 +17,7 @@ export function useCustomersScreenState({
 
   useCustomersBoardFilterUrl(boardFilter);
 
-  const { filteredTasks, visibleContacts, byStage, filterCounts } = useCustomersScreenStateMemos({
-    openTasks, contacts, actorUserId, boardFilter, today, panelQuery, panelDigits, boardBadges,
-  });
+  const { filteredTasks, visibleContacts, byStage, filterCounts } = useCustomersScreenStateMemos({ openTasks, contacts, actorUserId, boardFilter, today, panelQuery, panelDigits, boardBadges });
 
   return { boardFilter, setBoardFilter, filteredTasks, visibleContacts, byStage, filterCounts };
 }

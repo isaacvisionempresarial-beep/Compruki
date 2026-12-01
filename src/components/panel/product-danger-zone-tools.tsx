@@ -14,12 +14,8 @@ export function ProductDangerZoneTools({
   return (
     <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
       <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-      <ProductDangerZoneToolsActions
-        product={product} canDelete={canDelete} canManageCommerce={canManageCommerce}
-        confirmDelete={confirmDelete} setConfirmDelete={setConfirmDelete}
-        deleteAction={deleteAction} deletePending={deletePending}
-        deactivateAction={deactivateAction} deactivatePending={deactivatePending} available={available}
-      />
+      <ProductDangerZoneToolsActions product={product} canDelete={canDelete} canManageCommerce={canManageCommerce} confirmDelete={confirmDelete} setConfirmDelete={setConfirmDelete}
+        deleteAction={deleteAction} deletePending={deletePending} deactivateAction={deactivateAction} deactivatePending={deactivatePending} available={available} />
     </nav>
   );
 }

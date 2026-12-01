@@ -2,11 +2,7 @@ import type { DropiQueueSnapshot } from "@/lib/dropi-provider-types";
 
 export function emptyDropiQueue(detail: string): DropiQueueSnapshot {
   return {
-    connection: {
-      tableReady: false, status: "sin_autorizacion",
-      passwordStored: false, tokenStored: false, appRegistered: false,
-      detail,
-    },
+    connection: { tableReady: false, status: "sin_autorizacion", passwordStored: false, tokenStored: false, appRegistered: false, detail },
     jobs: [],
   };
 }

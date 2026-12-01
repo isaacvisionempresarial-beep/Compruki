@@ -7,10 +7,7 @@ type CacheEntry = { at: number; result: OpenAIProbeResult };
 
 let probeCache: CacheEntry | null = null;
 
-/**
- * Prueba mínima de API (lista de modelos). Sin prompts ni datos de tienda/clientes.
- * Cache ~60s para no golpear la API en cada refresh del panel.
- */
+/** Prueba mínima de API (lista de modelos). Sin prompts ni datos de tienda/clientes. Cache ~60s para no golpear la API en cada refresh del panel. */
 export async function probeOpenAI(options?: { force?: boolean }): Promise<OpenAIProbeResult> {
   const now = Date.now();
 

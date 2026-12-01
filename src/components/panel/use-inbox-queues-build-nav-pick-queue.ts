@@ -10,16 +10,7 @@ export function useInboxQueuesNavQueue({
 }: UseInboxQueuesBuildNavPickProps) {
   return useMemo(
     () =>
-      pickNavQueue(filter, {
-        awaitingQueue,
-        urgentQueue,
-        templateQueue,
-        crmQueue,
-        overdueQueue,
-        crmHighQueue,
-        crmMineQueue,
-        crmTodayQueue,
-      }),
+      pickNavQueue(filter, { awaitingQueue, urgentQueue, templateQueue, crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue }),
     [filter, awaitingQueue, urgentQueue, templateQueue, crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue],
   );
 }

@@ -15,12 +15,8 @@ export function PanelPushEnable({ compact = false }: PanelPushEnableProps) {
 
   return (
     <div className={compact ? "contents" : "space-y-2"}>
-      <button
-        type="button" disabled={status === "loading" || status === "busy"} onClick={() => void toggle()}
-        aria-pressed={status === "on"} title={panelPushEnableButtonTitle(status)} className={panelPushEnableButtonClassName(compact, status)}
-      >
-        {label}
-      </button>
+      <button type="button" disabled={status === "loading" || status === "busy"} onClick={() => void toggle()}
+        aria-pressed={status === "on"} title={panelPushEnableButtonTitle(status)} className={panelPushEnableButtonClassName(compact, status)}>{label}</button>
       {!compact && hint ? <p className="text-sm text-muted">{hint}</p> : null}
       {!compact && status === "on" ? <p className="text-sm text-muted">Este dispositivo recibirá WhatsApp entrante, pedidos nuevos e incidencias.</p> : null}
     </div>

@@ -11,12 +11,7 @@ export function SettingsOpsPendingSection({ checks }: { checks: HealthChecks }) 
       <h2 id="ops-pendiente" className="mt-0.5 text-sm font-semibold">Cerrar bot, Inbox y push</h2>
       <SettingsOpsPendingItems checks={checks} />
       <nav aria-label="Atajos" className="mt-3 flex flex-wrap gap-2">
-        <Link
-          href="/panel/whatsapp"
-          className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-        >
-          WhatsApp / bot
-        </Link>
+        <Link href="/panel/whatsapp" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">WhatsApp / bot</Link>
       </nav>
     </section>
   );

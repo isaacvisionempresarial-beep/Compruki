@@ -13,12 +13,7 @@ export function DashboardEntradasPanel({ orderWorkYours, orderWorkOwnerMoney, sy
         </div>
         <p className="text-xs text-muted">No cambian con el período.</p>
       </div>
-      <DashboardEntradasPanelList
-        orderWorkYours={orderWorkYours}
-        orderWorkOwnerMoney={orderWorkOwnerMoney}
-        syncWorkCount={syncWorkCount}
-        canManageOrderMoney={canManageOrderMoney}
-      />
+      <DashboardEntradasPanelList orderWorkYours={orderWorkYours} orderWorkOwnerMoney={orderWorkOwnerMoney} syncWorkCount={syncWorkCount} canManageOrderMoney={canManageOrderMoney} />
     </section>
   );
 }

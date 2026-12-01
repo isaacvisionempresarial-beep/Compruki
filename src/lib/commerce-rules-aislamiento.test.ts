@@ -5,10 +5,7 @@ import { order } from "@/lib/commerce-rules-fixtures";
 import { CATALOG_BACKUP_ROW } from "@/lib/commerce-rules-aislamiento-fixtures";
 
 describe("aislamiento y respaldo", () => {
-  it("rechaza un id de otra tienda y acepta los de la misma", () => {
-    expect(foreignIds([{ id: "a", tenant_id: "piloto" }, { id: "b", tenant_id: "otra" }, { id: "c", tenant_id: null }], "piloto")).toEqual(["b", "c"]);
-    expect(foreignIds([{ id: "a", tenant_id: "piloto" }], "piloto")).toEqual([]);
-  });
+  it("rechaza un id de otra tienda y acepta los de la misma", () => { expect(foreignIds([{ id: "a", tenant_id: "piloto" }, { id: "b", tenant_id: "otra" }, { id: "c", tenant_id: null }], "piloto")).toEqual(["b", "c"]); expect(foreignIds([{ id: "a", tenant_id: "piloto" }], "piloto")).toEqual([]); });
 
   it("la copia de pedidos omite el enlace secreto y no trata el total como utilidad", () => {
     const csv = ordersToBackupCsv([order({ status: "entregado", collected: true, customerName: "=Ana", internalNote: "nota interna" })]);

@@ -8,10 +8,7 @@ export function SyncQueueJobsListItems({ blockedJobs, noticeJobs, reconciledJobs
     <ul className="mt-2 divide-y divide-line text-sm">
       {blockedJobs.map((job) => (<SyncQueueJobsListItemBlocked key={job.orderId} job={job} tableReady={tableReady} noticeAction={noticeAction} noticePending={noticePending} />))}
       {noticeJobs.map((job) => (
-        <li key={job.orderId} className="py-2">
-          <span className="font-semibold">{job.orderNumber}</span>
-          <span className="mt-0.5 block text-xs leading-5 text-muted">{job.detail}</span>
-        </li>
+        <li key={job.orderId} className="py-2"><span className="font-semibold">{job.orderNumber}</span><span className="mt-0.5 block text-xs leading-5 text-muted">{job.detail}</span></li>
       ))}
       {reconciledJobs.map((job) => (
         <li key={job.orderId} className="py-2">

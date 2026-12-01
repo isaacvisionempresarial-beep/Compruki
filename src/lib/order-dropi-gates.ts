@@ -1,11 +1,5 @@
 /** Reglas de número Dropi / preparación (Dropi en pausa: anotación manual). */
-export {
-  awaitsDropiNumber,
-  canNoteDropiNumber,
-  needsClosedDropiNumber,
-  needsIncidenceDropiNumber,
-  normalizeProviderRef,
-} from "@/lib/order-dropi-gates-status";
+export { awaitsDropiNumber, canNoteDropiNumber, needsClosedDropiNumber, needsIncidenceDropiNumber, normalizeProviderRef } from "@/lib/order-dropi-gates-status";
 
 export {
   dispatchQueueNote,

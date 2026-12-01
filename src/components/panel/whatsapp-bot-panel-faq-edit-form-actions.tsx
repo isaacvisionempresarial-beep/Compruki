@@ -10,8 +10,7 @@ export function WhatsAppBotPanelFaqEditFormActions({
   onDone: () => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-1">
-      <button type="submit" disabled={savingFaq} className={botPanelBtnDark}>
+    <div className="flex flex-wrap gap-1"><button type="submit" disabled={savingFaq} className={botPanelBtnDark}>
         Guardar
       </button>
       <button type="button" className={botPanelBtn} onClick={onDone}>

@@ -1,15 +1,7 @@
 import type { OrderStatus } from "@/lib/demo-data";
 import type { StoreOrder } from "@/lib/store-order";
-import { createAdminSupabase } from "@/lib/supabase/admin";
 import { sendCustomerOrderStatusEmail } from "@/server/customer-mail-send";
-
-async function wantsEmailUpdates(userId: string | undefined) {
-  if (!userId) return false;
-  try {
-    const { data, error } = await createAdminSupabase().from("customer_profiles").select("email_order_updates").eq("user_id", userId).maybeSingle();
-    return error || !data ? true : data.email_order_updates !== false;
-  } catch { return true; }
-}
+import { wantsEmailUpdates } from "@/server/customer-mail-opt-in";
 
 /** Aviso de cambio de estado. Best-effort: sin RESEND_API_KEY no falla el pedido. */
 export async function notifyCustomerOrderStatus(order: StoreOrder, previousStatus: OrderStatus) {

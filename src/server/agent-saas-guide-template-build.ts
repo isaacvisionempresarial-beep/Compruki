@@ -1,9 +1,6 @@
 import type { OnboardingProgress, SaasGuide } from "@/server/agent-saas-guide-types";
 import { scoreLabel } from "@/server/agent-saas-guide-progress";
-import {
-  buildSaasGuideSteps,
-  saasGuideNextFocus,
-} from "@/server/agent-saas-guide-template-build-steps";
+import { buildSaasGuideSteps, saasGuideNextFocus } from "@/server/agent-saas-guide-template-build-steps";
 
 /** Plantilla local sin modelo. */
 export function buildSaasGuideTemplate(progress: OnboardingProgress): SaasGuide {

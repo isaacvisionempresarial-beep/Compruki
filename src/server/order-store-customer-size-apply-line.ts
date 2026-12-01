@@ -2,11 +2,8 @@ import { variantFits } from "@/lib/catalog";
 import type { OrderLine, StoreOrder } from "@/lib/store-order";
 import type { SizeDraft, SizeProduct } from "@/server/order-store-customer-size-apply-types";
 
-export function applyOneCustomerSizeDraft(
-  current: StoreOrder, draft: SizeDraft, products: SizeProduct[], used: Set<number>,
-):
-  | { error: string; order: StoreOrder }
-  | { line: OrderLine; change?: { line: OrderLine; hadChoice: boolean } } {
+export function applyOneCustomerSizeDraft(current: StoreOrder, draft: SizeDraft, products: SizeProduct[], used: Set<number>):
+  { error: string; order: StoreOrder } | { line: OrderLine; change?: { line: OrderLine; hadChoice: boolean } } {
   const variant = draft.variant.trim();
   const index = current.lines.findIndex((line, pos) => !used.has(pos) && line.sku === draft.sku.trim() && (line.variant ?? "") === variant);
   if (index < 0) return { error: "Un producto del pedido ya no coincide.", order: current };

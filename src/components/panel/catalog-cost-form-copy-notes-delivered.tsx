@@ -1,15 +1,7 @@
 import type { CatalogCostPreview } from "@/components/panel/catalog-cost-form-copy-preview";
 import { costShiftPhrase, type StoreOrder } from "@/lib/store-order";
 
-export function CatalogCostFormCopyNotesDelivered({
-  order,
-  ready,
-  preview,
-}: {
-  order: StoreOrder;
-  ready: boolean;
-  preview: CatalogCostPreview | null;
-}) {
+export function CatalogCostFormCopyNotesDelivered({ order, ready, preview }: { order: StoreOrder; ready: boolean; preview: CatalogCostPreview | null }) {
   if (order.status !== "entregado" || !order.collected || !ready) return null;
   return (
     <p className="text-sm leading-5 text-muted">

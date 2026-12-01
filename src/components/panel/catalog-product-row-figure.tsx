@@ -10,11 +10,7 @@ export function CatalogProductRowFigure({ product }: { product: CatalogProduct }
       {cover || product.image ? (
         // Miniatura local del panel; next/image no aporta en esta fila densa.
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={cover ? `/panel/imagen/${product.sku}?m=${cover.id}` : `/panel/imagen/${product.sku}`}
-          alt=""
-          className="h-full w-full object-contain"
-        />
+        <img src={cover ? `/panel/imagen/${product.sku}?m=${cover.id}` : `/panel/imagen/${product.sku}`} alt="" className="h-full w-full object-contain" />
       ) : (
         <span className="px-1 text-center" title="El precio de la ficha no cambia.">
           <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</span>

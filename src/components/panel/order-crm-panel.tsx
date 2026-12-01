@@ -4,13 +4,10 @@ import { OrderCrmPanelForm } from "@/components/panel/order-crm-panel-form";
 import { OrderCrmPanelNotices } from "@/components/panel/order-crm-panel-notices";
 import { whatsAppHref } from "@/lib/store-order";
 
-export function OrderCrmPanel({ orderNumber, customerName, phone, flash = false, error = null }: {
-  orderNumber: string; customerName: string; phone: string; flash?: boolean; error?: string | null;
-}) {
+export function OrderCrmPanel({ orderNumber, customerName, phone, flash = false, error = null }: { orderNumber: string; customerName: string; phone: string; flash?: boolean; error?: string | null }) {
   const first = customerName.trim().split(/\s+/)[0] ?? "";
   const hello = first.length >= 2 ? `Hola ${first}.` : "Hola.";
   const waHref = whatsAppHref(phone, `${hello} Te escribo por tu pedido ${orderNumber}.`.slice(0, 500));
-
   return (
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="pedido-crm">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">CRM</p>

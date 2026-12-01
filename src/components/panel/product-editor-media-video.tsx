@@ -1,11 +1,7 @@
 "use client";
 
 export function ProductEditorMediaVideo({ productSku, videoPreview, savedVideo, clearVideo, setClearVideo }: {
-  productSku: string | undefined;
-  videoPreview: string | null;
-  savedVideo: boolean;
-  clearVideo: boolean;
-  setClearVideo: (checked: boolean) => void;
+  productSku: string | undefined; videoPreview: string | null; savedVideo: boolean; clearVideo: boolean; setClearVideo: (checked: boolean) => void;
 }) {
   return (
     <>

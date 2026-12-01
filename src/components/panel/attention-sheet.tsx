@@ -12,14 +12,9 @@ export function AttentionSheet(props: AttentionSheetProps) {
     <section className="mt-3" aria-labelledby="hoja-atender-titulo">
       <AttentionSheetHeader />
       {totalRows === 0 ? (
-        <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">No hay pedidos esperando un dato o una herramienta.</p>
-        </div>
+        <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2"><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p><p className="mt-0.5 text-sm text-muted">No hay pedidos esperando un dato o una herramienta.</p></div>
       ) : (
-        <div className="mt-2 space-y-3">
-          <AttentionSheetQueues queues={queues} canManageOrderMoney={props.canManageOrderMoney} priceGuides={props.priceGuides ?? []} costGuides={props.costGuides ?? []} copiedId={copiedId} failedId={failedId} onCopy={copy} /><AttentionSheetFullCopy fullText={fullText} />
-        </div>
+        <div className="mt-2 space-y-3"><AttentionSheetQueues queues={queues} canManageOrderMoney={props.canManageOrderMoney} priceGuides={props.priceGuides ?? []} costGuides={props.costGuides ?? []} copiedId={copiedId} failedId={failedId} onCopy={copy} /><AttentionSheetFullCopy fullText={fullText} /></div>
       )}
     </section>
   );

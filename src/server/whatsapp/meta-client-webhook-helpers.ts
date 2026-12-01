@@ -11,17 +11,13 @@ export async function resolveMetaAppId(env: MetaWaEnv): Promise<string | null> {
 }
 
 export function sameCallback(left: string, right: string) {
-  try {
-    const [a, b] = [new URL(left), new URL(right)];
-    const path = (url: URL) => url.pathname.replace(/\/$/, "") || "/";
-    return a.origin === b.origin && path(a) === path(b);
-  } catch { return left === right; }
+  const path = (url: URL) => url.pathname.replace(/\/$/, "") || "/";
+  try { const [a, b] = [new URL(left), new URL(right)]; return a.origin === b.origin && path(a) === path(b); } catch { return left === right; }
 }
 
 export async function readAppCallbackUrl(env: MetaWaEnv, appId: string, token: string) {
   try {
     const listed = await metaRequest(env, `${appId}/subscriptions`, "GET", undefined, token);
-    const rows = Array.isArray(listed.data) ? listed.data : [];
-    return rows.find((row) => row.object === "whatsapp_business_account")?.callback_url?.trim() || "";
+    return (Array.isArray(listed.data) ? listed.data : []).find((row) => row.object === "whatsapp_business_account")?.callback_url?.trim() || "";
   } catch { return null; }
 }

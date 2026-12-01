@@ -10,13 +10,7 @@ export function OrderEditorToolsActions({ order, sizeGuides, canManageOrderMoney
   return (
     <>
       <OrderEditorToolsActionsReason order={order} actions={actions} action={action} pending={pending} error={error} />
-      <OrderEditorToolsActionsSimple
-        order={order}
-        actions={actions}
-        canManageOrderMoney={canManageOrderMoney}
-        action={action}
-        pending={pending}
-      />
+      <OrderEditorToolsActionsSimple order={order} actions={actions} canManageOrderMoney={canManageOrderMoney} action={action} pending={pending} />
       <OrderEditorToolsActionsFootnotes actions={actions} canManageOrderMoney={canManageOrderMoney} />
     </>
   );

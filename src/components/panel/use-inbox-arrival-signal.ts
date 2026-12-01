@@ -5,12 +5,7 @@ import { claimInboxArrivalNotice, tryInboxDesktopArrivalNotification } from "@/c
 import type { UseInboxArrivalSignalProps } from "@/components/panel/use-inbox-arrival-signal-props";
 
 /** Detecta subida de no leídos, toca aviso in-app y Notification API. */
-export function useInboxArrivalSignal({
-  unreadTotal,
-  conversations,
-  openFromNoticeRef,
-  setArrivalNotice,
-}: UseInboxArrivalSignalProps) {
+export function useInboxArrivalSignal({ unreadTotal, conversations, openFromNoticeRef, setArrivalNotice }: UseInboxArrivalSignalProps) {
   const prevUnreadRef = useRef<number | null>(null);
 
   useEffect(() => {

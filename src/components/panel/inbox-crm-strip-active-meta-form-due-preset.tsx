@@ -8,18 +8,13 @@ import { inboxCrmStripActiveMetaFormDuePresetTitle } from "@/components/panel/in
 export function InboxCrmStripActiveMetaFormDuePreset({ activeFollowup, savingCrmMeta }: { activeFollowup: PhoneFollowupChip; savingCrmMeta: boolean }) {
   return (
     <select
-      name="duePreset" defaultValue="" aria-label="Vencimiento" disabled={savingCrmMeta}
-      key={`${activeFollowup.id}-preset-${activeFollowup.dueAt || "none"}`}
-      title={inboxCrmStripActiveMetaFormDuePresetTitle(activeFollowup)}
-      className={cx(ctrl, "w-[6.5rem]", activeFollowup.overdue ? "border-danger text-danger" : "")}
+      name="duePreset" defaultValue="" aria-label="Vencimiento" disabled={savingCrmMeta} key={`${activeFollowup.id}-preset-${activeFollowup.dueAt || "none"}`}
+      title={inboxCrmStripActiveMetaFormDuePresetTitle(activeFollowup)} className={cx(ctrl, "w-[6.5rem]", activeFollowup.overdue ? "border-danger text-danger" : "")}
       onChange={(event) => { if (event.currentTarget.value) event.currentTarget.form?.requestSubmit(); }}
     >
       <option value="">{activeFollowup.dueLabel ? (activeFollowup.overdue ? `Venc. ${activeFollowup.dueLabel}` : activeFollowup.dueLabel) : "Vence…"}</option>
-      <option value="today">Hoy</option>
-      <option value="tomorrow">Mañana</option>
-      <option value="plus2">+2 días</option>
-      <option value="plus7">+7 días</option>
-      <option value="clear">Sin fecha</option>
+      <option value="today">Hoy</option><option value="tomorrow">Mañana</option><option value="plus2">+2 días</option>
+      <option value="plus7">+7 días</option><option value="clear">Sin fecha</option>
     </select>
   );
 }

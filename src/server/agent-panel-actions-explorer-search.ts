@@ -1,29 +1,19 @@
 "use server";
-
 import { redirect } from "next/navigation";
 import { exploreCatalog } from "@/server/agent-explorer";
 import { agentDeniedRedirect, evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { agentesRedirect, requireAgentsAccess } from "@/server/agent-panel-actions-shared";
 import { explorerRunSummary } from "@/server/agent-panel-actions-explorer-summary";
-
 export async function searchExplorerAction(formData: FormData) {
-  const access = await requireAgentsAccess();
-  if (!access) redirect("/ingresar?error=sin-acceso");
-
+  const access = await requireAgentsAccess(); if (!access) redirect("/ingresar?error=sin-acceso");
   const [q, categoria, sku] = ["q", "categoria", "sku"].map((key) => String(formData.get(key) ?? "").trim()) as [string, string, string];
-
-  const policy = await evaluateAgentPolicy("AG-02");
+  const who = { createdBy: access.user.id, actorName: access.actorName }, policy = await evaluateAgentPolicy("AG-02");
   if (!policy.ok) {
-    await recordAgentRun({ agentId: "AG-02", status: "cancelled", summary: policy.reason, createdBy: access.user.id, actorName: access.actorName });
+    await recordAgentRun({ agentId: "AG-02", status: "cancelled", summary: policy.reason, ...who });
     redirect(agentDeniedRedirect("AG-02", policy.reason, { q, categoria, sku }));
   }
-
   const shortlist = await exploreCatalog(q, categoria);
-  await recordAgentRun({
-    agentId: "AG-02", status: "succeeded", costEstimateCop: shortlist.costEstimateCop,
-    summary: explorerRunSummary(shortlist, q, categoria), createdBy: access.user.id, actorName: access.actorName,
-  });
-
+  await recordAgentRun({ agentId: "AG-02", status: "succeeded", costEstimateCop: shortlist.costEstimateCop, summary: explorerRunSummary(shortlist, q, categoria), ...who });
   redirect(agentesRedirect({ q, categoria, sku, explorado: "1" }));
 }

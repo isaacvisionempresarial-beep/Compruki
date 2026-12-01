@@ -17,11 +17,5 @@ export function periodCostPreview(shown: StoreOrder[], all: StoreOrder[], sku: s
 }
 
 export function productSearchHaystack(row: ProductResult, storeInPeriod: StoreOrder[], storeOrders: StoreOrder[], priceGuides: PriceGuide[], costGuides: CostGuide[]) {
-  return [
-    row.title, row.sku,
-    resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides),
-    periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides),
-    outsideCopyNote(storeOrders, row.sku, costGuides),
-    ...row.sizes.map((size) => size.label), ...row.sources.map((source) => source.number),
-  ];
+  return [ row.title, row.sku, resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides), periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides), outsideCopyNote(storeOrders, row.sku, costGuides), ...row.sizes.map((size) => size.label), ...row.sources.map((source) => source.number) ];
 }

@@ -9,10 +9,7 @@ export function storedSkuLines(orders: StoredOrderInput[], sku: string): StoredS
     for (const line of order.lines) {
       if (line.sku !== needle) continue;
       lines.push({
-        number: order.number,
-        ...(order.status ? { status: order.status } : {}),
-        ...(order.collected ? { collected: true } : {}),
-        unitPrice: line.unitPrice,
+        number: order.number, ...(order.status ? { status: order.status } : {}), ...(order.collected ? { collected: true } : {}), unitPrice: line.unitPrice,
         ...(typeof line.unitCost === "number" ? { unitCost: line.unitCost } : {}),
         ...(typeof line.unitShipping === "number" ? { unitShipping: line.unitShipping } : {}),
         ...(typeof line.unitCommissions === "number" ? { unitCommissions: line.unitCommissions } : {}),

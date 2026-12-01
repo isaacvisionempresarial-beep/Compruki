@@ -3,15 +3,12 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 export function createOpenCrmQueue(setFilter: (filter: FilterId) => void, openConversation: (conversationId: string, opts?: { claimIfFree?: boolean }) => void) {
   return function openCrmQueue(conversationId: string, preferFilter: FilterId = "crm") {
-    setFilter(isCrmNavFilter(preferFilter) ? preferFilter : "crm");
-    openConversation(conversationId, { claimIfFree: true });
+    setFilter(isCrmNavFilter(preferFilter) ? preferFilter : "crm"); openConversation(conversationId, { claimIfFree: true });
   };
 }
 
 export function createOpenNextCrm({ navIsCrm, navQueue, crmQueue, activeId, filter, openCrmQueue }: {
-  navIsCrm: boolean; navQueue: InboxConversation[]; crmQueue: InboxConversation[];
-  activeId: string | null; filter: FilterId;
-  openCrmQueue: (conversationId: string, preferFilter?: FilterId) => void;
+  navIsCrm: boolean; navQueue: InboxConversation[]; crmQueue: InboxConversation[]; activeId: string | null; filter: FilterId; openCrmQueue: (conversationId: string, preferFilter?: FilterId) => void;
 }) {
   return function openNextCrm() {
     const queue = navIsCrm ? navQueue : crmQueue;

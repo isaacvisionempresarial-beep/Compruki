@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseOpenAIRoutePlan } from "@/server/agent-central";
-import {
-  ROUTE_PLAN_CONTENT,
-  ROUTE_PLAN_CONTENT_EXPECTED,
-  ROUTE_PLAN_SKU_FALLBACK,
-} from "@/server/agent-central-parse-route-fixtures";
+import { ROUTE_PLAN_CONTENT, ROUTE_PLAN_CONTENT_EXPECTED, ROUTE_PLAN_SKU_FALLBACK } from "@/server/agent-central-parse-route-fixtures";
 
 describe("parseOpenAIRoutePlan", () => {
   it("lee banderas y focus sin Dropi/OpenAI", () => {

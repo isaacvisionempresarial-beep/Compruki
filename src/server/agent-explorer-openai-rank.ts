@@ -11,14 +11,10 @@ export async function rankExplorerWithOpenAI(local: ExplorerShortlist): Promise<
       sku: row.sku, title: row.title, category: row.category, price: row.price, margin: row.margin,
       published: row.published, available: row.available, variants: row.variants.slice(0, 6),
     }));
-    const completion = await chatJsonCompletion({
-      system: EXPLORER_RANK_SYSTEM,
-      user: JSON.stringify({ query: local.query || null, category: local.category || null, products: payload }),
-      maxTokens: 450,
-    });
+    const user = JSON.stringify({ query: local.query || null, category: local.category || null, products: payload });
+    const completion = await chatJsonCompletion({ system: EXPLORER_RANK_SYSTEM, user, maxTokens: 450 });
     if (!completion.ok) return keepLocal();
     const parsed = parseOpenAIExplorerPlan(completion.text, local.results);
-    if (!parsed) return keepLocal();
-    return buildRankedExplorerShortlist(local, parsed, completion.costEstimateCop);
+    return parsed ? buildRankedExplorerShortlist(local, parsed, completion.costEstimateCop) : keepLocal();
   } catch { return keepLocal(); }
 }

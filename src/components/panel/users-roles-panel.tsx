@@ -6,10 +6,7 @@ import { UsersRolesPanelEdit } from "@/components/panel/users-roles-panel-edit";
 import { UsersRolesPanelTabs } from "@/components/panel/users-roles-panel-tabs";
 import type { TeamRole } from "@/server/team";
 
-export function UsersRolesPanel({ roles, activeRoles, saveRoleAction, savingRole, createAction, creating, initialSelectedRoleId }: {
-  roles: TeamRole[]; activeRoles: TeamRole[]; saveRoleAction: (formData: FormData) => void; savingRole: boolean;
-  createAction: (formData: FormData) => void; creating: boolean; initialSelectedRoleId: string;
-}) {
+export function UsersRolesPanel({ roles, activeRoles, saveRoleAction, savingRole, createAction, creating, initialSelectedRoleId }: { roles: TeamRole[]; activeRoles: TeamRole[]; saveRoleAction: (formData: FormData) => void; savingRole: boolean; createAction: (formData: FormData) => void; creating: boolean; initialSelectedRoleId: string }) {
   const [selectedRoleId, setSelectedRoleId] = useState(initialSelectedRoleId);
   const selectedRole = roles.find((role) => role.id === selectedRoleId) ?? roles[0] ?? null;
   return (

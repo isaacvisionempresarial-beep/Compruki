@@ -15,10 +15,8 @@ export async function loadApprovedTemplates(): Promise<InboxTemplateOption[]> {
   try {
     const env = requireMetaWaEnv();
     if (!env.businessAccountId) return [];
-    const rows = await listWhatsAppTemplates(env);
-    return approvedTemplateOptions(rows)
-      .sort((a, b) => templateLanguageRank(a.language) - templateLanguageRank(b.language)
-        || Number(a.name === "hello_world") - Number(b.name === "hello_world") || a.name.localeCompare(b.name))
+    return approvedTemplateOptions(await listWhatsAppTemplates(env))
+      .sort((a, b) => templateLanguageRank(a.language) - templateLanguageRank(b.language) || Number(a.name === "hello_world") - Number(b.name === "hello_world") || a.name.localeCompare(b.name))
       .slice(0, 40);
   } catch { return []; }
 }

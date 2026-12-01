@@ -6,10 +6,7 @@ import { InboxComposerTemplatesVars } from "@/components/panel/inbox-composer-te
 
 export type { InboxComposerTemplatesProps } from "@/components/panel/inbox-composer-templates-types";
 
-export function InboxComposerTemplates({
-  withinCustomerWindow, templates, templateKey, setTemplateKey, selectedTemplate,
-  templatePositions, templateVarValues, setTemplateVarValues, templateValuesJoined, sending,
-}: InboxComposerTemplatesProps) {
+export function InboxComposerTemplates({ withinCustomerWindow, templates, templateKey, setTemplateKey, selectedTemplate, templatePositions, templateVarValues, setTemplateVarValues, templateValuesJoined, sending }: InboxComposerTemplatesProps) {
   return (
     <details className="text-xs text-muted" open={!withinCustomerWindow}>
       <summary className="cursor-pointer font-semibold hover:text-ink">Plantilla Meta{templates.length ? ` (${templates.length})` : ""}{!withinCustomerWindow ? " · requerida" : ""}</summary>

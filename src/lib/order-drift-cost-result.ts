@@ -1,13 +1,7 @@
 import type { CostGuide } from "@/lib/order-costs";
 import type { PriceGuide } from "@/lib/order-drift-types";
-import {
-  resultEntries,
-  type ResultOrder,
-} from "@/lib/order-drift-cost-result-helpers";
-import {
-  costDriftParts,
-  priceDriftParts,
-} from "@/lib/order-drift-cost-result-parts";
+import { resultEntries, type ResultOrder } from "@/lib/order-drift-cost-result-helpers";
+import { costDriftParts, priceDriftParts } from "@/lib/order-drift-cost-result-parts";
 
 export function resultDriftNote(
   orders: ResultOrder[],

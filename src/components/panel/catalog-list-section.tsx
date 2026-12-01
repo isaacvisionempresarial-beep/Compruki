@@ -10,13 +10,10 @@ export function CatalogListSection({
   openQuestionCounts, query, canManageCommerce, driftText, skusInOrders, holds,
 }: CatalogListSectionProps) {
   return (
-    <>
-      <CatalogListFilterBar searched={searched} filter={filter} setFilter={setFilter} rowDrift={rowDrift} openQuestionCounts={openQuestionCounts} />
+    <><CatalogListFilterBar searched={searched} filter={filter} setFilter={setFilter} rowDrift={rowDrift} openQuestionCounts={openQuestionCounts} />
 
       {rowDrift.size > 0 ? (
-        <p className="mt-2 text-[11px] leading-4 text-warning">
-          Hay fichas con precio o costo distinto al de algunos pedidos.
-        </p>
+        <p className="mt-2 text-[11px] leading-4 text-warning">Hay fichas con precio o costo distinto al de algunos pedidos.</p>
       ) : null}
       <CatalogDriftSheet text={driftText} />
 

@@ -15,13 +15,7 @@ export function useInboxThreadMessages({ activeId, messages, setPhoneCopied, set
 
   const threadMessages = useMemo(() => filterInboxThreadMessages(messages, showFailed, failedCount, threadQuery), [messages, showFailed, failedCount, threadQuery]);
 
-  useEffect(() => {
-    setShowFailed(false);
-    setPhoneCopied(false);
-    setCopiedMsgId(null);
-    setBrokenMediaIds({});
-    setThreadQuery("");
-  }, [activeId, setPhoneCopied, setCopiedMsgId, setBrokenMediaIds]);
+  useEffect(() => { setShowFailed(false); setPhoneCopied(false); setCopiedMsgId(null); setBrokenMediaIds({}); setThreadQuery("") }, [activeId, setPhoneCopied, setCopiedMsgId, setBrokenMediaIds]);
 
   useEffect(() => { syncInboxThreadScroll(threadRef.current, threadQuery); }, [activeId, threadMessages, threadQuery]);
 

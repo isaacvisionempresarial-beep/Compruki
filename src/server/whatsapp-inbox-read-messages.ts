@@ -4,22 +4,18 @@ import { getInboxConversation } from "@/server/whatsapp-inbox-read-conversations
 
 export { getInboxMessageById } from "@/server/whatsapp-inbox-read-message-by-id";
 
+const FIELDS = "id, wa_message_id, direction, body, message_type, delivery_status, delivery_detail, created_by, created_at";
+const mapRows = (rows: unknown[]) => rows.map((row) => mapInboxMessage(row as Record<string, unknown>));
+
 export async function listInboxMessages(tenantId: string, conversationId: string, limit = 120): Promise<InboxMessage[]> {
   const supabase = createAdminSupabase();
-  const fields =
-    "id, wa_message_id, direction, body, message_type, delivery_status, delivery_detail, created_by, created_at";
-  const { data, error } = await supabase
-    .from("whatsapp_messages").select(fields).eq("tenant_id", tenantId).eq("conversation_id", conversationId)
+  const query = (column: "conversation_id" | "phone", value: string) => supabase
+    .from("whatsapp_messages").select(FIELDS).eq("tenant_id", tenantId).eq(column, value)
     .neq("message_type", "status").order("created_at", { ascending: true }).limit(limit);
-  if (error) {
-    // Fallback por teléfono si aún no hay conversation_id poblado
-    const conversation = await getInboxConversation(tenantId, conversationId);
-    if (!conversation) return [];
-    const byPhone = await supabase
-      .from("whatsapp_messages").select(fields).eq("tenant_id", tenantId).eq("phone", conversation.phone)
-      .neq("message_type", "status").order("created_at", { ascending: true }).limit(limit);
-    if (byPhone.error || !byPhone.data) return [];
-    return byPhone.data.map((row) => mapInboxMessage(row as Record<string, unknown>));
-  }
-  return (data ?? []).map((row) => mapInboxMessage(row as Record<string, unknown>));
+  const { data, error } = await query("conversation_id", conversationId);
+  if (!error) return mapRows(data ?? []);
+  // Fallback por teléfono si aún no hay conversation_id poblado
+  const conversation = await getInboxConversation(tenantId, conversationId);
+  const byPhone = conversation ? await query("phone", conversation.phone) : null;
+  return byPhone && !byPhone.error && byPhone.data ? mapRows(byPhone.data) : [];
 }

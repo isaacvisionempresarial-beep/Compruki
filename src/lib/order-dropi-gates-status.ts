@@ -1,9 +1,7 @@
 /** Estados que exigen / permiten número Dropi. */
 import type { OrderStatus } from "@/lib/demo-data";
 
-export function normalizeProviderRef(raw: string) {
-  return raw.trim().replace(/\s+/g, "");
-}
+export function normalizeProviderRef(raw: string) { return raw.trim().replace(/\s+/g, ""); }
 
 const DROPI_QUEUE: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte"];
 const DROPI_NOTE: OrderStatus[] = [...DROPI_QUEUE, "entregado", "incidencia", "devuelto"];

@@ -14,13 +14,7 @@ export function CartSummarySectionBody({ rowCount, canContinue, blockedHint, buy
             ? `Entraste como ${buyerName}. Continuar no confirma ni cobra.`
             : "Para pagar necesitas entrar con tu cuenta. Continuar no confirma ni cobra."}
       </p>
-      <Link
-        href="/tienda"
-        title="Seguir viendo no cambia precios ni crea pedido."
-        className="inline-flex text-xs font-semibold text-accent-strong hover:underline"
-      >
-        Seguir mirando la tienda
-      </Link>
+      <Link href="/tienda" title="Seguir viendo no cambia precios ni crea pedido." className="inline-flex text-xs font-semibold text-accent-strong hover:underline">Seguir mirando la tienda</Link>
     </div>
   );
 }

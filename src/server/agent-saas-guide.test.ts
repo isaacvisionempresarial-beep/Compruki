@@ -10,14 +10,8 @@ describe("buildSaasGuideTemplate", () => {
     expect(guide.nextFocus.toLowerCase()).toContain("pendiente");
     expect(guide.supportNote).toContain("Tienda piloto");
   });
-
   it("prioriza publicar si no hay fichas", () => {
-    const guide = buildSaasGuideTemplate({
-      ...progress,
-      publishedProducts: 0,
-      availableProducts: 0,
-      pendingApprovals: 0,
-    });
+    const guide = buildSaasGuideTemplate({ ...progress, publishedProducts: 0, availableProducts: 0, pendingApprovals: 0 });
     expect(guide.nextFocus.toLowerCase()).toContain("publicar");
   });
 });

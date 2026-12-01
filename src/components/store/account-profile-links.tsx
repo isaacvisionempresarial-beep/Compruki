@@ -11,15 +11,9 @@ export function AccountProfileLinks() {
           Cerrar sesión
         </button>
       </form>
-      <Link href="/tienda/carrito" className="font-semibold text-accent-strong underline-offset-2 hover:underline">
-        Carrito
-      </Link>
-      <Link href="/tienda/pagar" className="font-semibold underline-offset-2 hover:underline">
-        Ir a pagar
-      </Link>
-      <Link href="/tienda/privacidad" className="font-semibold underline-offset-2 hover:underline">
-        Privacidad
-      </Link>
+      <Link href="/tienda/carrito" className="font-semibold text-accent-strong underline-offset-2 hover:underline">Carrito</Link>
+      <Link href="/tienda/pagar" className="font-semibold underline-offset-2 hover:underline">Ir a pagar</Link>
+      <Link href="/tienda/privacidad" className="font-semibold underline-offset-2 hover:underline">Privacidad</Link>
     </div>
   );
 }

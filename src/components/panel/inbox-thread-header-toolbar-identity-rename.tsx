@@ -11,12 +11,8 @@ export function InboxThreadHeaderToolbarIdentityRename({ active, renameAction, r
     <form action={renameAction} className="flex shrink-0 items-center" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.requestSubmit(); }}>
       <input type="hidden" name="conversationId" value={active.id} />
       <input
-        name="contactName"
-        defaultValue={active.contactName}
-        key={`${active.id}-name-${active.contactName}`}
-        placeholder="Nombre" aria-label="Nombre del contacto" maxLength={80}
-        disabled={renaming}
-        className={cx(ctrl, "w-[9rem] font-semibold")}
+        name="contactName" defaultValue={active.contactName} key={`${active.id}-name-${active.contactName}`}
+        placeholder="Nombre" aria-label="Nombre del contacto" maxLength={80} disabled={renaming} className={cx(ctrl, "w-[9rem] font-semibold")}
       />
     </form>
   );

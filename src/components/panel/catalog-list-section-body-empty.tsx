@@ -7,9 +7,7 @@ import { catalogEmptyMessage, type CatalogFilterId } from "@/components/panel/ca
 export function CatalogListSectionBodyEmpty({ products, searched, filter, query, canManageCommerce }: { products: CatalogProduct[]; searched: CatalogProduct[]; filter: CatalogFilterId; query: string; canManageCommerce: boolean; }) {
   return (
     <div className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
-      <p className="text-sm text-muted">
-        {catalogEmptyMessage(products.length, searched.length, filter, query, canManageCommerce)}
-      </p>
+      <p className="text-sm text-muted">{catalogEmptyMessage(products.length, searched.length, filter, query, canManageCommerce)}</p>
       {products.length === 0 && canManageCommerce ? (
         <Link
           href="/panel/catalogo/nuevo"

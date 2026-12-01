@@ -3,9 +3,7 @@ import { CONVERSATION_SELECT, CONVERSATION_SELECT_BASIC, mapConversation, type I
 const BOT_COL_ERROR = /bot_mode|bot_handoff|bot_escalat|human_took_over|schema cache/i;
 const MISSING_TABLE = /whatsapp_conversations|schema cache|does not exist/i;
 
-type ConversationRow = Record<string, unknown>;
-
-type RunSelect = (select: string) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
+type ConversationRow = Record<string, unknown>; type RunSelect = (select: string) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
 
 const failedSelect = (message: string): ConversationRow[] => { if (MISSING_TABLE.test(message)) return []; throw new Error(message); };
 

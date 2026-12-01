@@ -15,9 +15,6 @@ describe("inbox-queues", () => {
     const awaiting = [inboxCountRow({ id: "1" }), inboxCountRow({ id: "2" }), inboxCountRow({ id: "3" })];
     const { navQueue, replyFilter } = pickNavQueue("awaiting", navQueuesFixture(awaiting));
     expect(replyFilter).toBe("awaiting");
-    expect(pickAdjacentInQueue(navQueue, "2")).toEqual({
-      next: awaiting[2],
-      prev: awaiting[0],
-    });
+    expect(pickAdjacentInQueue(navQueue, "2")).toEqual({ next: awaiting[2], prev: awaiting[0] });
   });
 });

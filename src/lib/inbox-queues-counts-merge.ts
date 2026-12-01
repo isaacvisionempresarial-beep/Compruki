@@ -1,10 +1,7 @@
 import type { InboxFilterId } from "@/lib/inbox-shared";
 import type { InboxFilterBadgeCountsLike } from "@/lib/inbox-queues-types";
 
-export function mergeInboxFilterCounts(
-  local: Record<InboxFilterId, number>,
-  filterBadges: InboxFilterBadgeCountsLike,
-): Record<InboxFilterId, number> {
+export function mergeInboxFilterCounts(local: Record<InboxFilterId, number>, filterBadges: InboxFilterBadgeCountsLike): Record<InboxFilterId, number> {
   return {
     all: local.all,
     mine: Math.max(local.mine, filterBadges.mine),

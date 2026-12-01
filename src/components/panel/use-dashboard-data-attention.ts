@@ -7,18 +7,12 @@ import type { UseDashboardDataAttentionProps } from "@/components/panel/use-dash
 export { buildDashboardStoreCards } from "@/components/panel/use-dashboard-data-attention-cards";
 
 export function useDashboardDataAttention({ storeOrders, sizeGuides, priceGuides, costGuides, query, canManageOrderMoney }: UseDashboardDataAttentionProps) {
-  const attention = useMemo(
-    () => attentionQueues(storeOrders, sizeGuides, canManageOrderMoney, costGuides),
-    [storeOrders, sizeGuides, canManageOrderMoney, costGuides],
-  );
+  const attention = useMemo(() => attentionQueues(storeOrders, sizeGuides, canManageOrderMoney, costGuides), [storeOrders, sizeGuides, canManageOrderMoney, costGuides]);
   const waiting = useMemo(
     () => filterDashboardAttentionWaiting(attention, query, priceGuides, costGuides, canManageOrderMoney),
     [attention, canManageOrderMoney, costGuides, priceGuides, query],
   );
-  const orderWork = useMemo(
-    () => dashboardAttentionOrderWork(attention, canManageOrderMoney),
-    [attention, canManageOrderMoney],
-  );
+  const orderWork = useMemo(() => dashboardAttentionOrderWork(attention, canManageOrderMoney), [attention, canManageOrderMoney]);
   const syncWorkCount = useMemo(() => dashboardAttentionSyncWorkCount(storeOrders), [storeOrders]);
   return { attention, waiting, orderWork, syncWorkCount };
 }

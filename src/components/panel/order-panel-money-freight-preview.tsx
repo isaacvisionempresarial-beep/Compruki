@@ -1,12 +1,4 @@
-export function FreightFormPreview({
-  returnPreview,
-  realizedPreview,
-  error,
-}: {
-  returnPreview: string | null;
-  realizedPreview: string | null;
-  error: string | null | undefined;
-}) {
+export function FreightFormPreview({ returnPreview, realizedPreview, error }: { returnPreview: string | null; realizedPreview: string | null; error: string | null | undefined }) {
   return (
     <>
       {returnPreview || realizedPreview ? (

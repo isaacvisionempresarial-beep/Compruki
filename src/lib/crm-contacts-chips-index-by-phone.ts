@@ -14,9 +14,6 @@ export function indexOpenFollowupChipsByPhone(
     if (key.length === 10) phones.add(key);
   }
   const out: Record<string, PhoneFollowupChip> = {};
-  for (const phone of phones) {
-    const chip = openFollowupChipForPhone(tasks, phone, today);
-    if (chip) out[phone] = chip;
-  }
+  for (const phone of phones) { const chip = openFollowupChipForPhone(tasks, phone, today); if (chip) out[phone] = chip; }
   return out;
 }

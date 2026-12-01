@@ -18,14 +18,8 @@ function sizeGaps(order: Pick<SizeOrder, "lines">, guides: SizeGuide[]) {
   });
 }
 
-export function needsSize(order: Pick<SizeOrder, "status" | "lines">, guides: SizeGuide[]) {
-  return canEditLines(order) && sizeGaps(order, guides).length > 0;
-}
+export function needsSize(order: Pick<SizeOrder, "status" | "lines">, guides: SizeGuide[]) { return canEditLines(order) && sizeGaps(order, guides).length > 0; }
 
-export function readyToConfirm(order: Pick<SizeOrder, "status" | "lines">, guides: SizeGuide[]) {
-  return order.status === "pendiente_confirmacion" && !needsSize(order, guides);
-}
+export function readyToConfirm(order: Pick<SizeOrder, "status" | "lines">, guides: SizeGuide[]) { return order.status === "pendiente_confirmacion" && !needsSize(order, guides); }
 
-export function sizeGapsForOrder(order: Pick<SizeOrder, "lines">, guides: SizeGuide[]) {
-  return sizeGaps(order, guides);
-}
+export function sizeGapsForOrder(order: Pick<SizeOrder, "lines">, guides: SizeGuide[]) { return sizeGaps(order, guides); }

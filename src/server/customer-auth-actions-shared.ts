@@ -8,8 +8,7 @@ import { clientAddress, takePublicAttempt } from "@/server/public-guard";
 export async function authAllowed(email: string) {
   const address = await clientAddress();
   if (!(await takePublicAttempt("cust-auth-ip", address, AUTH_IP_RULE))) return false;
-  if (email && !(await takePublicAttempt("cust-auth-email", email, AUTH_EMAIL_RULE))) return false;
-  return true;
+  return !email || (await takePublicAttempt("cust-auth-email", email, AUTH_EMAIL_RULE));
 }
 
 export function safeNext(raw: string | null | undefined) {
@@ -19,8 +18,7 @@ export function safeNext(raw: string | null | undefined) {
 }
 
 export async function siteOrigin() {
-  const headerList = await headers();
-  return publicSiteOrigin({ headers: headerList, url: `${configuredSiteOrigin()}/` });
+  return publicSiteOrigin({ headers: await headers(), url: `${configuredSiteOrigin()}/` });
 }
 
 export { AUTH_BURST_ERROR };

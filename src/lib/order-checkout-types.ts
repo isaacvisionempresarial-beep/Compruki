@@ -14,12 +14,4 @@ export type CheckoutInput = {
   campaignSkus?: string[];
 };
 
-export type DeliveryDraft = {
-  customerName: string;
-  phone: string;
-  city: string;
-  department: string;
-  address: string;
-  reference: string;
-  document: string;
-};
+export type DeliveryDraft = { customerName: string; phone: string; city: string; department: string; address: string; reference: string; document: string; };

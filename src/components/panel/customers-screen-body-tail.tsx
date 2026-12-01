@@ -9,10 +9,7 @@ export function CustomersScreenBodyTail({
 }: CustomersScreenBodyProps) {
   return (
     <>
-      <CustomersPriorityPanel
-        priority={priority} ag07Enabled={ag07Enabled} tableReady={tableReady}
-        boardFilter={boardFilter} canOpenInbox={canOpenInbox}
-      />
+      <CustomersPriorityPanel priority={priority} ag07Enabled={ag07Enabled} tableReady={tableReady} boardFilter={boardFilter} canOpenInbox={canOpenInbox} />
 
       <CustomersContactsPanel
         contacts={visibleContacts} allContactsEmpty={contacts.length === 0} assignees={assignees}

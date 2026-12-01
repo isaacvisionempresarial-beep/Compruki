@@ -17,10 +17,7 @@ export async function deliverToTenant(tenantId: string, payload: PanelPushPayloa
   const targets = opts?.excludeUserId ? rows.filter((row) => row.userId !== opts.excludeUserId) : rows;
   if (targets.length === 0) return { sent: 0, skipped: false as const };
 
-  const body = JSON.stringify({
-    title: payload.title, body: payload.body, url: payload.url, tag: payload.tag || payload.kind, kind: payload.kind,
-  });
-
+  const body = JSON.stringify({ title: payload.title, body: payload.body, url: payload.url, tag: payload.tag || payload.kind, kind: payload.kind });
   const results = await Promise.all(targets.map((row) => deliverPushToSubscription(row, body, payload)));
   return { sent: results.filter(Boolean).length, skipped: false as const };
 }

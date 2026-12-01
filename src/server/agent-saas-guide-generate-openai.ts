@@ -3,7 +3,6 @@ import { scoreLabel } from "@/server/agent-saas-guide-progress";
 import { parseOpenAISaasGuide } from "@/server/agent-saas-guide-template";
 import type { OnboardingProgress } from "@/server/agent-saas-guide-types";
 import { SAAS_GUIDE_SYSTEM } from "@/server/agent-saas-guide-generate-openai-system";
-
 export async function tryOpenAISaasGuide(progress: OnboardingProgress, template: SaasGuide): Promise<SaasGuide> {
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
@@ -14,10 +13,6 @@ export async function tryOpenAISaasGuide(progress: OnboardingProgress, template:
       progress, scoreLabel: scoreLabel(progress), steps: parsed.steps, nextFocus: parsed.nextFocus, supportNote: parsed.supportNote,
       via: "openai", costEstimateCop: completion.costEstimateCop,
     };
-    rememberSaasGuide(guide);
-    return guide;
-  } catch {
-    rememberSaasGuide(template);
-    return template;
-  }
+    rememberSaasGuide(guide); return guide;
+  } catch { rememberSaasGuide(template); return template; }
 }

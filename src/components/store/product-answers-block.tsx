@@ -11,12 +11,7 @@ export function ProductAnswersBlock({ answers }: { answers: string }) {
       {display.prose ? <p className="mt-0.5 text-xs leading-5 whitespace-pre-line text-muted">{display.prose}</p> : null}
       {display.pairs.length > 0 ? (
         <ul className="mt-2 divide-y divide-line overflow-hidden rounded-[14px] border border-line bg-canvas">
-          {display.pairs.map((pair) => (
-            <li key={`${pair.question}-${pair.answer}`} className="px-3 py-2">
-              <p className="text-sm font-bold text-ink">{pair.question}</p>
-              <p className="mt-0.5 text-sm leading-5 text-muted">{pair.answer}</p>
-            </li>
-          ))}
+          {display.pairs.map((pair) => <li key={`${pair.question}-${pair.answer}`} className="px-3 py-2"><p className="text-sm font-bold text-ink">{pair.question}</p><p className="mt-0.5 text-sm leading-5 text-muted">{pair.answer}</p></li>)}
         </ul>
       ) : null}
       <p className="mt-1 text-xs leading-5 text-muted">Leerlas no cambia el precio publicado ni crea un pedido.</p>

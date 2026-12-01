@@ -9,14 +9,8 @@ export function useInboxBundleReconcileSync({
   initialActiveFollowup, initialActiveFollowups, initialCrmById,
 }: UseInboxBundleReconcileSyncProps) {
   useEffect(() => {
-    setBundle((prev) =>
-      mergeInboxBundleReconcile(prev, {
-        initialConversations, initialMessages, initialActiveId, initialActiveOrders,
-        initialActiveOrderExtra, initialActiveFollowup, initialActiveFollowups, initialCrmById,
-      }),
-    );
-  }, [
-    initialConversations, initialMessages, initialActiveId, initialActiveOrders,
-    initialActiveOrderExtra, initialActiveFollowup, initialActiveFollowups, initialCrmById, setBundle,
-  ]);
+    setBundle((prev) => mergeInboxBundleReconcile(prev, {
+      initialConversations, initialMessages, initialActiveId, initialActiveOrders, initialActiveOrderExtra, initialActiveFollowup, initialActiveFollowups, initialCrmById,
+    }));
+  }, [initialConversations, initialMessages, initialActiveId, initialActiveOrders, initialActiveOrderExtra, initialActiveFollowup, initialActiveFollowups, initialCrmById, setBundle]);
 }

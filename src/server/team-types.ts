@@ -6,8 +6,7 @@ export type TeamMember = {
 };
 
 export type TeamRole = {
-  id: string; key: string; label: string; description: string;
-  permissions: PanelPermissions; isSystem: boolean; active: boolean;
+  id: string; key: string; label: string; description: string; permissions: PanelPermissions; isSystem: boolean; active: boolean;
 };
 
 export type RoleRow = {
@@ -17,8 +16,6 @@ export type RoleRow = {
 export function mapRole(row: RoleRow): TeamRole {
   return {
     id: row.id, key: row.key, label: row.label, description: row.description || "",
-    permissions: normalizePermissions(row.permissions),
-    isSystem: Boolean(row.is_system),
-    active: row.active !== false,
+    permissions: normalizePermissions(row.permissions), isSystem: Boolean(row.is_system), active: row.active !== false,
   };
 }

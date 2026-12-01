@@ -17,9 +17,6 @@ export function allocateOrderId(existingIds: Iterable<string>) {
 
 export function keptTotalNote(summary: string) { return `${summary} El total guardado no cambió. Nadie cobra en el sitio.`; }
 
-export async function readOrders() {
-  const parsed = await loadOrders();
-  return parsed.map(normalizeLoadedOrder);
-}
+export async function readOrders() { return (await loadOrders()).map(normalizeLoadedOrder); }
 
 export async function writeOrders(orders: StoreOrder[]) { await saveOrders(orders); }

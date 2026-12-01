@@ -10,11 +10,7 @@ export function OrderEditorStatusQueues({ order, sizeGuides, canManageOrderMoney
 
   return (
     <>
-      {readyToConfirm(order, sizeGuides) ? (
-        <p className="mt-2 text-xs leading-5 text-warning">{confirmQueueNote(order, sizeGuides)}</p>
-      ) : departmentNote ? (
-        <p className="mt-2 text-xs leading-5 text-warning">{departmentNote}</p>
-      ) : null}
+      {readyToConfirm(order, sizeGuides) ? (<p className="mt-2 text-xs leading-5 text-warning">{confirmQueueNote(order, sizeGuides)}</p>) : departmentNote ? (<p className="mt-2 text-xs leading-5 text-warning">{departmentNote}</p>) : null}
       {sizeNote ? <p className="mt-1 text-xs leading-5 text-warning">{sizeNote}</p> : null}
       <OrderEditorStatusQueuesFlags order={order} canManageOrderMoney={canManageOrderMoney} />
       <OrderEditorStatusQueuesDropi order={order} />

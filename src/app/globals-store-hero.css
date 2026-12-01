@@ -1,8 +1,6 @@
 .store-hero-glow {
-  pointer-events: none;
-  position: absolute;
-  inset: -20% -10% auto;
-  height: 70%;
+  pointer-events: none; position: absolute;
+  inset: -20% -10% auto; height: 70%;
   background:
     radial-gradient(circle at 30% 40%, rgb(37 199 165 / 0.18), transparent 42%),
     radial-gradient(circle at 78% 30%, rgb(255 138 101 / 0.12), transparent 38%);
@@ -15,10 +13,7 @@
   box-shadow: 0 24px 48px -28px rgb(23 26 40 / 0.45), 0 0 0 1px rgb(34 38 56 / 0.04);
 }
 
-.store-hero-photo-live {
-  will-change: transform;
-  animation: store-hero-drift 22s ease-in-out infinite alternate;
-}
+.store-hero-photo-live { will-change: transform; animation: store-hero-drift 22s ease-in-out infinite alternate; }
 
 .store-page-enter { animation: store-page-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both; }
 

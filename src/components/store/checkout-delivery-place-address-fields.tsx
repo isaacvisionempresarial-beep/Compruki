@@ -1,9 +1,6 @@
 import { Field, inputClass } from "@/components/store/checkout-screen-shared";
 
-export function CheckoutDeliveryPlaceAddressFields({ address, setAddress, reference, setReference }: {
-  address: string; setAddress: (value: string) => void;
-  reference: string; setReference: (value: string) => void;
-}) {
+export function CheckoutDeliveryPlaceAddressFields({ address, setAddress, reference, setReference }: { address: string; setAddress: (value: string) => void; reference: string; setReference: (value: string) => void }) {
   return (
     <>
       <div className="col-span-12 sm:col-span-8 lg:col-span-7">

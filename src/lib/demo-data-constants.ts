@@ -19,8 +19,4 @@ export const STATUS_SEQUENCE: OrderStatus[] = [
 
 export type Period = "hoy" | "7d" | "30d";
 
-export const PERIODS: { id: Period; label: string }[] = [
-  { id: "hoy", label: "Hoy" },
-  { id: "7d", label: "7 días" },
-  { id: "30d", label: "30 días" },
-];
+export const PERIODS: { id: Period; label: string }[] = [{ id: "hoy", label: "Hoy" }, { id: "7d", label: "7 días" }, { id: "30d", label: "30 días" }];
