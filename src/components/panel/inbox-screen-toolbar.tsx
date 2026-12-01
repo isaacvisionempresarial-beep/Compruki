@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import { InboxScreenToolbarQueue } from "@/components/panel/inbox-screen-toolbar-queue";
+import { InboxScreenToolbarTitle } from "@/components/panel/inbox-screen-toolbar-title";
+import { InboxScreenToolbarUtilities } from "@/components/panel/inbox-screen-toolbar-utilities";
 import type { Dispatch, SetStateAction } from "react";
-import { setInboxArrivalChimeMuted } from "@/lib/inbox-arrival-chime";
-import { inboxBtn as btn, inboxBtnDark as btnDark, type InboxFilterId } from "@/lib/inbox-shared";
-import { subscribePanelPush } from "@/lib/panel-push";
+import { type InboxFilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 export function InboxScreenToolbar({
@@ -40,133 +40,25 @@ export function InboxScreenToolbar({
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="min-w-0">
-        <h1 className="text-xl leading-6 font-extrabold tracking-tight">Inbox WhatsApp</h1>
-        <p className="text-xs text-muted">Meta · CRM · {roleLabel}</p>
-      </div>
+      <InboxScreenToolbarTitle roleLabel={roleLabel} />
       <div className="flex flex-wrap items-center justify-end gap-1.5">
-        <div className="flex items-center gap-1">
-          {!navIsCrm && crmQueue.length > 0 ? (
-            <button
-              type="button"
-              className={btn}
-              title="Cola de seguimientos CRM abiertos (vence → alta); te asigna si está libre"
-              onClick={openNextCrm}
-            >
-              Sig. CRM
-              {crmQueue.length > 1 ? ` (${crmQueue.length})` : ""}
-            </button>
-          ) : null}
-          {replyQueueForUi.length > 0 ? (
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                className={btn}
-                title={
-                  filter === "overdue"
-                    ? "Anterior CRM vencido (tecla [); te asigna si está libre"
-                    : filter === "crmtoday"
-                      ? "Anterior CRM de hoy (tecla [); te asigna si está libre"
-                      : filter === "crmhigh"
-                        ? "Anterior CRM alta (tecla [); te asigna si está libre"
-                        : filter === "crmmine"
-                          ? "Anterior CRM mío (tecla [); te asigna si está libre"
-                          : navIsCrm
-                            ? "Anterior seguimiento CRM (tecla [); te asigna si está libre"
-                            : replyFilter === "urgent"
-                              ? "Anterior ventana <2 h (tecla [); te asigna si está libre"
-                              : replyFilter === "template"
-                                ? "Anterior que necesita plantilla (tecla [); te asigna si está libre"
-                                : "Anterior por responder (tecla [); te asigna si está libre"
-                }
-                disabled={!prevReply || replyQueueForUi.length < 2}
-                onClick={openPrevReply}
-              >
-                Ant.
-              </button>
-              <button
-                type="button"
-                className={btnDark}
-                title={
-                  filter === "overdue"
-                    ? "Siguiente CRM vencido (tecla ]); te asigna si está libre"
-                    : filter === "crmtoday"
-                      ? "Siguiente CRM de hoy (tecla ]); te asigna si está libre"
-                      : filter === "crmhigh"
-                        ? "Siguiente CRM alta (tecla ]); te asigna si está libre"
-                        : filter === "crmmine"
-                          ? "Siguiente CRM mío (tecla ]); te asigna si está libre"
-                          : navIsCrm
-                            ? "Siguiente seguimiento CRM (tecla ]); te asigna si está libre"
-                            : replyFilter === "urgent"
-                              ? "Siguiente ventana <2 h (tecla ]); te asigna si está libre"
-                              : replyFilter === "template"
-                                ? "Siguiente que necesita plantilla (tecla ]); te asigna si está libre"
-                                : "Siguiente por responder (tecla ]); te asigna si está libre"
-                }
-                onClick={openNextReply}
-              >
-                {filter === "overdue"
-                  ? "Sig. Venc."
-                  : filter === "crmtoday"
-                    ? "Sig. Hoy"
-                    : filter === "crmhigh"
-                      ? "Sig. Alta"
-                      : filter === "crmmine"
-                        ? "Sig. Míos"
-                        : navIsCrm
-                          ? "Sig. CRM"
-                          : replyFilter === "urgent"
-                            ? "Sig. <2h"
-                            : replyFilter === "template"
-                              ? "Sig. Plant."
-                              : "Sig. Resp."}
-                {replyQueueForUi.length > 1 ? ` (${replyQueueForUi.length})` : ""}
-              </button>
-            </div>
-          ) : null}
-        </div>
-        <div className="flex items-center gap-1 border-l border-line pl-1.5">
-          <button
-            type="button"
-            className={btn}
-            title={
-              chimeMuted
-                ? "Activar pitido al llegar un mensaje"
-                : "Silenciar pitido al llegar un mensaje"
-            }
-            aria-pressed={chimeMuted}
-            onClick={() => {
-              const next = !chimeMuted;
-              setChimeMuted(next);
-              setInboxArrivalChimeMuted(next);
-            }}
-          >
-            {chimeMuted ? "Mute" : "Sonido"}
-          </button>
-          {notifyOffer ? (
-            <button
-              type="button"
-              className={btn}
-              title="Activar avisos push (WhatsApp, pedidos, incidencias) aunque el panel esté cerrado"
-              onClick={() => {
-                void subscribePanelPush().then((result) => {
-                  setNotifyOffer(
-                    typeof Notification !== "undefined" && Notification.permission === "default",
-                  );
-                  if (!result.ok && typeof Notification !== "undefined") {
-                    setNotifyOffer(Notification.permission === "default");
-                  }
-                });
-              }}
-            >
-              Avisos
-            </button>
-          ) : null}
-          <Link href="/panel/whatsapp" className={btn} title="Conexión Meta WhatsApp">
-            Meta
-          </Link>
-        </div>
+        <InboxScreenToolbarQueue
+          navIsCrm={navIsCrm}
+          crmQueue={crmQueue}
+          replyQueueForUi={replyQueueForUi}
+          filter={filter}
+          replyFilter={replyFilter}
+          prevReply={prevReply}
+          openPrevReply={openPrevReply}
+          openNextReply={openNextReply}
+          openNextCrm={openNextCrm}
+        />
+        <InboxScreenToolbarUtilities
+          chimeMuted={chimeMuted}
+          setChimeMuted={setChimeMuted}
+          notifyOffer={notifyOffer}
+          setNotifyOffer={setNotifyOffer}
+        />
       </div>
     </div>
   );

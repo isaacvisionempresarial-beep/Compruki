@@ -1,21 +1,17 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { parsePesos } from "@/lib/catalog";
-import { formatCop } from "@/lib/format";
+import { FreightFormFields } from "@/components/panel/order-panel-money-freight-fields";
 import {
-  collectedWithoutCost,
-  orderRealizedMargin,
-  previewMarginsWithFreight,
-  type StoreOrder,
-} from "@/lib/store-order";
+  freightFormDerived,
+  freightFormFlags,
+} from "@/components/panel/order-panel-money-freight-derived";
+import { type StoreOrder } from "@/lib/store-order";
 import { saveFreightAction } from "@/server/store-actions";
-import { FormTools, initialState, moneyInput } from "@/components/panel/order-panel-shared";
+import { FormTools, initialState } from "@/components/panel/order-panel-shared";
 
 export function FreightForm({ order, canManageOrderMoney }: { order: StoreOrder; canManageOrderMoney: boolean }) {
-  const showShipping = order.status === "entregado";
-  const showCollection = order.status === "entregado" && order.collected;
-  const showReturn = order.status === "devuelto";
+  const { showShipping, showCollection, showReturn } = freightFormFlags(order);
   const [shipping, setShipping] = useState(typeof order.actualShipping === "number" ? String(order.actualShipping) : "");
   const [returning, setReturning] = useState(typeof order.returnFreight === "number" ? String(order.returnFreight) : "");
   const [collection, setCollection] = useState(typeof order.collectionCost === "number" ? String(order.collectionCost) : "");
@@ -31,46 +27,15 @@ export function FreightForm({ order, canManageOrderMoney }: { order: StoreOrder;
 
   if (!showShipping && !showReturn) return null;
 
-  const withoutCost = collectedWithoutCost(order);
-  const returnAmount = parsePesos(returning);
-  const currentReturn = typeof order.returnFreight === "number" ? order.returnFreight : null;
-  const returnReady = returnAmount !== null && returnAmount <= 5_000_000;
-  const canSaveReturn = showReturn && returnReady && returnAmount !== currentReturn;
-
-  const shipAmount = shipping.trim() ? parsePesos(shipping) : null;
-  const collectionAmount = collection.trim() ? parsePesos(collection) : null;
-  const currentShip = typeof order.actualShipping === "number" ? order.actualShipping : null;
-  const currentCollection = typeof order.collectionCost === "number" ? order.collectionCost : null;
-  const shipInvalid = Boolean(shipping.trim()) && (shipAmount === null || shipAmount > 5_000_000);
-  const collectionInvalid = showCollection && Boolean(collection.trim()) && (collectionAmount === null || collectionAmount > 5_000_000);
-  const shipChanged = shipAmount !== currentShip;
-  const collectionChanged = showCollection && collectionAmount !== currentCollection;
-  const canSaveDelivered = showShipping && !shipInvalid && !collectionInvalid && (shipChanged || collectionChanged);
-  const canSave = showReturn ? canSaveReturn : canSaveDelivered;
-
-  const currentRealized = orderRealizedMargin(order);
-  const draftFreight =
-    showReturn && canSaveReturn
-      ? previewMarginsWithFreight(order, { returnFreight: returnAmount })
-      : showShipping && canSaveDelivered
-        ? previewMarginsWithFreight(order, {
-            actualShipping: shipAmount,
-            ...(showCollection ? { collectionCost: collectionAmount } : {}),
-          })
-        : null;
-  const returnPreview =
-    showReturn && canSaveReturn && returnAmount !== null
-      ? `Si anotas, el flete de la devolución resta ${formatCop(returnAmount)} de la utilidad realizada. El total guardado no cambia.`
-      : null;
-  const realizedPreview =
-    showShipping &&
-    canSaveDelivered &&
-    !withoutCost &&
-    draftFreight &&
-    draftFreight.realized !== null &&
-    draftFreight.realized !== currentRealized
-      ? `Si anotas, la utilidad realizada de este pedido queda en ${formatCop(draftFreight.realized)}. El margen estimado no cambia. El total guardado no cambia.`
-      : null;
+  const { withoutCost, canSaveReturn, returnReady, canSave, returnPreview, realizedPreview } = freightFormDerived({
+    order,
+    showShipping,
+    showCollection,
+    showReturn,
+    shipping,
+    returning,
+    collection,
+  });
 
   return (
     <form
@@ -80,75 +45,22 @@ export function FreightForm({ order, canManageOrderMoney }: { order: StoreOrder;
     >
       <input type="hidden" name="orderId" value={order.id} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Dinero</p>
-      {showShipping ? (
-        <label className="text-sm font-semibold" htmlFor={`flete-${order.id}`}>
-          Flete real del envío
-          <input
-            id={`flete-${order.id}`}
-            name="actualShipping"
-            inputMode="numeric"
-            value={shipping}
-            readOnly={!canManageOrderMoney}
-            onChange={(event) => setShipping(event.target.value)}
-            className={moneyInput(canManageOrderMoney)}
-          />
-          <span className="mt-1 block font-normal leading-5 text-muted">
-            {canManageOrderMoney
-              ? withoutCost
-                ? "Ya está cobrado. Sin el costo del producto, este flete no entra en la utilidad realizada. El margen estimado no cambia. Sin un cambio válido el botón queda bloqueado. El total guardado no cambia."
-                : "Vacío: la utilidad usa el flete estimado. El margen estimado no cambia. Sin un cambio válido el botón queda bloqueado. El total guardado no cambia."
-              : "Lo anota el propietario. El margen estimado no cambia. El total guardado no cambia."}
-          </span>
-        </label>
-      ) : (
-        <input type="hidden" name="actualShipping" value="" />
-      )}
-      {showCollection ? (
-        <label className="text-sm font-semibold" htmlFor={`recaudo-${order.id}`}>
-          Recaudo real
-          <input
-            id={`recaudo-${order.id}`}
-            name="collectionCost"
-            inputMode="numeric"
-            value={collection}
-            readOnly={!canManageOrderMoney}
-            onChange={(event) => setCollection(event.target.value)}
-            className={moneyInput(canManageOrderMoney)}
-          />
-          <span className="mt-1 block font-normal leading-5 text-muted">
-            {canManageOrderMoney
-              ? withoutCost
-                ? "Ya está cobrado. Sin el costo del producto, este recaudo no entra en la utilidad realizada. El margen estimado no cambia. El total guardado no cambia."
-                : "Lo cobrado por recaudar el contraentrega. Reemplaza las comisiones estimadas en la utilidad. Vacío: siguen las estimadas. El margen estimado no cambia. El total guardado no cambia."
-              : "Lo anota el propietario. El margen estimado no cambia. El total guardado no cambia."}
-          </span>
-        </label>
-      ) : null}
-      {showReturn ? (
-        <label className="text-sm font-semibold" htmlFor={`devolucion-${order.id}`}>
-          Flete de la devolución
-          <input
-            id={`devolucion-${order.id}`}
-            name="returnFreight"
-            inputMode="numeric"
-            value={returning}
-            readOnly={!canManageOrderMoney}
-            onChange={(event) => setReturning(event.target.value)}
-            className={moneyInput(canManageOrderMoney)}
-          />
-          <span className="mt-1 block font-normal leading-5 text-muted">
-            {canManageOrderMoney
-              ? canSaveReturn
-                ? "Es un gasto. Resta de la utilidad realizada. El total guardado no cambia."
-                : returnReady
-                  ? "Es el mismo valor ya anotado: el botón queda bloqueado hasta que lo cambies. El total guardado no cambia."
-                  : "Vacío no resta nada y no queda decidido: el botón queda bloqueado. Si no hubo flete, anota 0. El total guardado no cambia."
-              : "Lo anota el propietario. Vacío no resta. El total guardado no cambia."}
-          </span>
-        </label>
-      ) : (
-        <input type="hidden" name="returnFreight" value="" />
-      )}
+      <FreightFormFields
+        order={order}
+        showShipping={showShipping}
+        showCollection={showCollection}
+        showReturn={showReturn}
+        canManageOrderMoney={canManageOrderMoney}
+        withoutCost={withoutCost}
+        canSaveReturn={canSaveReturn}
+        returnReady={returnReady}
+        shipping={shipping}
+        setShipping={setShipping}
+        collection={collection}
+        setCollection={setCollection}
+        returning={returning}
+        setReturning={setReturning}
+      />
       {returnPreview || realizedPreview ? (
         <p className="text-sm leading-5 text-ink">{returnPreview ?? realizedPreview}</p>
       ) : null}

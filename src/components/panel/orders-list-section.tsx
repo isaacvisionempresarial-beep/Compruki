@@ -1,22 +1,14 @@
 "use client";
 
-import { CollectedPill, StatusPill } from "@/components/panel/status-pill";
+import { OrdersListRow } from "@/components/panel/orders-list-row";
 import {
   emptyListMessage,
   orderGrid,
-  rowWarnings,
   StatusFilter,
 } from "@/components/panel/orders-screen-shared";
 import { cx } from "@/lib/cx";
 import { STATUS_LABEL, type OrderStatus } from "@/lib/demo-data";
-import { formatCop, formatDay } from "@/lib/format";
 import {
-  accountHoldNote,
-  costDrift,
-  costDriftNote,
-  orderCostCopyNote,
-  orderFocusHref,
-  orderPriceStayNote,
   spanPhrase,
   type CloseBasis,
   type CostGuide,
@@ -106,62 +98,16 @@ export function OrdersListSection({
             <span>Abrir</span>
           </div>
           <ul className="divide-y divide-line">
-            {visible.map((order) => {
-              const notes = rowWarnings(order, sizeGuides, canManageOrderMoney);
-              const drift = orderPriceStayNote(order, priceGuides);
-              const costNote = costDriftNote(costDrift(order, costGuides));
-              const copyNote = orderCostCopyNote(order, costGuides);
-              const hold = drift || costNote ? accountHoldNote(order.status) : "";
-              return (
-                <li key={order.id}>
-                  <a
-                    href={orderFocusHref(order.number)}
-                    className={cx("grid items-start gap-3 px-3 py-2 hover:bg-canvas md:gap-4", orderGrid)}
-                  >
-                    <span>
-                      <span className="text-sm font-bold">{order.number}</span>
-                      <span className="mt-1 block text-xs text-muted">
-                        {formatDay(order.createdAt.slice(0, 10))}
-                      </span>
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-semibold">{order.customerName}</span>
-                      <span className="mt-1 block text-xs text-muted">
-                        {order.city}
-                        {order.department ? ` · ${order.department}` : ""}
-                      </span>
-                      {notes.map((note) => (
-                        <span key={note} className="mt-2 block text-sm leading-5 text-warning">
-                          {note}
-                        </span>
-                      ))}
-                      {drift ? <span className="mt-2 block text-sm leading-5 text-warning">{drift}</span> : null}
-                      {costNote ? (
-                        <span className="mt-2 block text-sm leading-5 text-warning">{costNote}</span>
-                      ) : null}
-                      {copyNote ? <span className="mt-1 block text-sm leading-5">{copyNote}</span> : null}
-                      {hold ? <span className="mt-2 block text-sm leading-5 text-warning">{hold}</span> : null}
-                    </span>
-                    <span className="text-sm font-semibold tabular-nums md:pt-0.5 md:text-right">
-                      <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-                        Total guardado
-                      </span>
-                      {formatCop(order.total)}
-                    </span>
-                    <span className="md:pt-0.5">
-                      <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-                        Estado
-                      </span>
-                      <span className="inline-flex flex-wrap items-center gap-1.5">
-                        <StatusPill status={order.status} />
-                        {order.collected ? <CollectedPill /> : null}
-                      </span>
-                    </span>
-                    <span className="text-sm font-semibold text-primary md:pt-0.5">Abrir</span>
-                  </a>
-                </li>
-              );
-            })}
+            {visible.map((order) => (
+              <OrdersListRow
+                key={order.id}
+                order={order}
+                sizeGuides={sizeGuides}
+                priceGuides={priceGuides}
+                costGuides={costGuides}
+                canManageOrderMoney={canManageOrderMoney}
+              />
+            ))}
           </ul>
         </div>
       )}

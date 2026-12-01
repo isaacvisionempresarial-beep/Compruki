@@ -1,0 +1,1 @@
+export type CustomerAuthState = { error: string | null; message: string | null };
