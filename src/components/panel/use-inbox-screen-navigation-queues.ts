@@ -5,9 +5,8 @@ import { useInboxAssigneeName } from "@/components/panel/use-inbox-assignee-name
 import { useInboxQueues } from "@/components/panel/use-inbox-queues";
 import { useInboxNowTick, useInboxPollRefresh } from "@/components/panel/use-inbox-refresh";
 import { useInboxUrlSync } from "@/components/panel/use-inbox-url-sync";
-import {
-  type UseInboxScreenNavigationQueuesInput,
-} from "@/components/panel/use-inbox-screen-navigation-queues-types";
+import { inboxScreenNavigationQueuesResult } from "@/components/panel/use-inbox-screen-navigation-queues-result";
+import { type UseInboxScreenNavigationQueuesInput } from "@/components/panel/use-inbox-screen-navigation-queues-types";
 
 export type { UseInboxScreenNavigationQueuesInput } from "@/components/panel/use-inbox-screen-navigation-queues-types";
 
@@ -26,20 +25,7 @@ export function useInboxScreenNavigationQueues({
 }: UseInboxScreenNavigationQueuesInput) {
   const router = useRouter();
   const nowTick = useInboxNowTick();
-
-  const {
-    unreadTotal,
-    filterCounts,
-    busyQueue,
-    crmQueue,
-    navIsCrm,
-    replyFilter,
-    navQueue,
-    nextReply,
-    prevReply,
-    replyQueueForUi,
-    visible,
-  } = useInboxQueues({
+  const queues = useInboxQueues({
     conversations,
     actorUserId,
     crmById,
@@ -51,24 +37,8 @@ export function useInboxScreenNavigationQueues({
     nowTick,
     activeId,
   });
-
-  useInboxPollRefresh({ router, sendState, busyQueue });
+  useInboxPollRefresh({ router, sendState, busyQueue: queues.busyQueue });
   useInboxUrlSync(activeId, filter);
   const assigneeName = useInboxAssigneeName(assignees);
-
-  return {
-    router,
-    nowTick,
-    unreadTotal,
-    filterCounts,
-    crmQueue,
-    navIsCrm,
-    replyFilter,
-    navQueue,
-    nextReply,
-    prevReply,
-    replyQueueForUi,
-    visible,
-    assigneeName,
-  };
+  return inboxScreenNavigationQueuesResult(router, nowTick, queues, assigneeName);
 }

@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import { matchesOrder } from "@/components/panel/orders-screen-shared";
 import { usePanelQuery } from "@/components/panel/panel-shell";
+import { useOrdersScreenPeriodShift } from "@/components/panel/use-orders-screen-state-period";
 import { STATUS_SEQUENCE, type OrderStatus } from "@/lib/demo-data";
 import {
-  periodCostShiftNote,
   ordersInSpan,
   type CloseBasis,
   type CostGuide,
@@ -36,15 +36,7 @@ export function useOrdersScreenState({
     () => ordersInSpan(orders, span, today, basis),
     [orders, span, today, basis],
   );
-  const periodShift = useMemo(() => {
-    const seen = new Set(spanOrders.map((order) => order.number));
-    return periodCostShiftNote(
-      spanOrders,
-      costGuides,
-      span === "todo" ? "" : "este período",
-      span === "todo" ? [] : orders.filter((order) => !seen.has(order.number)),
-    );
-  }, [costGuides, orders, span, spanOrders]);
+  const periodShift = useOrdersScreenPeriodShift(orders, spanOrders, costGuides, span);
   const searched = useMemo(
     () =>
       spanOrders.filter((order) => matchesOrder(order, query, sizeGuides, priceGuides, costGuides)),

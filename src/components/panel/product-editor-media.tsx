@@ -14,56 +14,35 @@ export function ProductEditorMediaSection({
   product: CatalogProduct | null;
   media: ProductEditorMediaBindings;
 }) {
-  const {
-    imagesRef,
-    imagePickerRef,
-    videoRef,
-    videoPickerRef,
-    pendingPreviews,
-    videoPreview,
-    imageNote,
-    imageError,
-    removed,
-    clearVideo,
-    setPhotoIndex,
-    setRemoved,
-    setClearVideo,
-    onPickImages,
-    onPickVideo,
-    savedImages,
-    savedVideo,
-    shownPhoto,
-  } = media;
-
   return (
     <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
       <ProductEditorMediaUpload
-        imagePickerRef={imagePickerRef}
-        imagesRef={imagesRef}
-        videoPickerRef={videoPickerRef}
-        videoRef={videoRef}
-        savedVideo={Boolean(savedVideo)}
-        videoPreview={videoPreview}
-        onPickImages={onPickImages}
-        onPickVideo={onPickVideo}
+        imagePickerRef={media.imagePickerRef}
+        imagesRef={media.imagesRef}
+        videoPickerRef={media.videoPickerRef}
+        videoRef={media.videoRef}
+        savedVideo={Boolean(media.savedVideo)}
+        videoPreview={media.videoPreview}
+        onPickImages={media.onPickImages}
+        onPickVideo={media.onPickVideo}
       />
       <ProductEditorMediaGallery
         product={product}
-        savedImages={savedImages}
-        pendingPreviews={pendingPreviews}
-        shownPhoto={shownPhoto}
-        setPhotoIndex={setPhotoIndex}
-        removed={removed}
-        setRemoved={setRemoved}
+        savedImages={media.savedImages}
+        pendingPreviews={media.pendingPreviews}
+        shownPhoto={media.shownPhoto}
+        setPhotoIndex={media.setPhotoIndex}
+        removed={media.removed}
+        setRemoved={media.setRemoved}
       />
       <ProductEditorMediaVideo
         productSku={product?.sku}
-        videoPreview={videoPreview}
-        savedVideo={Boolean(savedVideo)}
-        clearVideo={clearVideo}
-        setClearVideo={setClearVideo}
+        videoPreview={media.videoPreview}
+        savedVideo={Boolean(media.savedVideo)}
+        clearVideo={media.clearVideo}
+        setClearVideo={media.setClearVideo}
       />
-      <ProductEditorMediaNotes imageNote={imageNote} imageError={imageError} />
+      <ProductEditorMediaNotes imageNote={media.imageNote} imageError={media.imageError} />
     </div>
   );
 }

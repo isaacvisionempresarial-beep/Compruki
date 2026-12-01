@@ -1,6 +1,7 @@
 "use client";
 
 import type { SaasGuide } from "@/server/agent-saas-guide";
+import { SaasGuidePanelResultSections } from "@/components/panel/saas-guide-panel-result-sections";
 
 export function SaasGuidePanelResultBody({
   guide,
@@ -22,30 +23,7 @@ export function SaasGuidePanelResultBody({
       <p className="text-sm text-muted">
         {guide.progress.tenantLabel} · {guide.progress.planLabel}
       </p>
-      <div>
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Límites del plan</p>
-        <ul className="mt-1 space-y-1 text-sm text-muted">
-          {guide.progress.planLimits.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pasos</p>
-        <ul className="mt-1 space-y-1.5 text-sm text-muted">
-          {guide.steps.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Siguiente foco</p>
-        <p className="mt-1 text-sm font-semibold text-ink">{guide.nextFocus}</p>
-      </div>
-      <div>
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Nota de soporte (borrador)</p>
-        <p className="mt-1 text-sm leading-5 text-ink whitespace-pre-wrap">{guide.supportNote}</p>
-      </div>
+      <SaasGuidePanelResultSections guide={guide} />
       <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
         <button

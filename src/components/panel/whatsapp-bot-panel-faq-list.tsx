@@ -1,9 +1,9 @@
 "use client";
 
 import { cx } from "@/lib/cx";
-import type { TenantFaqEntry } from "@/server/tenant-faq";
 import { WhatsAppBotPanelFaqEditForm } from "@/components/panel/whatsapp-bot-panel-faq-edit-form";
 import { WhatsAppBotPanelFaqRow } from "@/components/panel/whatsapp-bot-panel-faq-row";
+import type { WhatsAppBotPanelFaqListProps } from "@/components/panel/whatsapp-bot-panel-faq-list-props";
 
 export function WhatsAppBotPanelFaqList({
   faq,
@@ -16,18 +16,7 @@ export function WhatsAppBotPanelFaqList({
   toggling,
   editingId,
   setEditingId,
-}: {
-  faq: TenantFaqEntry[];
-  faqReady: boolean;
-  faqAction: (payload: FormData) => void;
-  savingFaq: boolean;
-  deleteAction: (payload: FormData) => void;
-  deleting: boolean;
-  toggleAction: (payload: FormData) => void;
-  toggling: boolean;
-  editingId: string | null;
-  setEditingId: (id: string | null) => void;
-}) {
+}: WhatsAppBotPanelFaqListProps) {
   if (faq.length === 0) {
     return <p className="mt-2 text-[11px] text-muted">Aún no hay entradas FAQ.</p>;
   }

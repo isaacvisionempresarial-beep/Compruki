@@ -5,50 +5,34 @@ import type { AgentsScreenAgentsStackProps } from "@/components/panel/agents-scr
 
 export type { AgentsScreenAgentsStackProps } from "@/components/panel/agents-screen-agents-stack-types";
 
-export function AgentsScreenAgentsStack({
-  view,
-  analyst,
-  analystReading = null,
-  marginSku = "",
-  explorer,
-  creator,
-  campaign,
-  saasGuide = null,
-  canApproveCatalog = false,
-}: AgentsScreenAgentsStackProps) {
+export function AgentsScreenAgentsStack(props: AgentsScreenAgentsStackProps) {
   const {
-    budgetRoles,
-    later,
-    ag05,
-    ag06,
-    ag07,
-    ag08,
-    ag09,
-    ag10,
-    ag11,
-    ag02,
-    ag03,
-    ag04,
-    ag08On,
-    ag10On,
-  } = resolveAgentsStackRoles(view);
+    view,
+    analyst,
+    analystReading = null,
+    marginSku = "",
+    explorer,
+    creator,
+    campaign,
+    saasGuide = null,
+    canApproveCatalog = false,
+  } = props;
+  const roles = resolveAgentsStackRoles(view);
 
   return (
     <>
       <p className="mt-6 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Agentes</p>
-
       <AgentsScreenAgentsStackDiscovery
         explorer={explorer}
         creator={creator}
         campaign={campaign}
         saasGuide={saasGuide}
-        ag02={ag02}
-        ag03={ag03}
-        ag08On={ag08On}
-        ag10On={ag10On}
+        ag02={roles.ag02}
+        ag03={roles.ag03}
+        ag08On={roles.ag08On}
+        ag10On={roles.ag10On}
         canApproveCatalog={canApproveCatalog}
       />
-
       <AgentsScreenAgentsStackSupport
         view={view}
         analyst={analyst}
@@ -56,16 +40,16 @@ export function AgentsScreenAgentsStack({
         marginSku={marginSku}
         explorer={explorer}
         creatorSku={creator.selectedSku}
-        budgetRoles={budgetRoles}
-        later={later}
-        ag04={ag04}
-        ag05={ag05}
-        ag06={ag06}
-        ag07={ag07}
-        ag08={ag08}
-        ag09={ag09}
-        ag10={ag10}
-        ag11={ag11}
+        budgetRoles={roles.budgetRoles}
+        later={roles.later}
+        ag04={roles.ag04}
+        ag05={roles.ag05}
+        ag06={roles.ag06}
+        ag07={roles.ag07}
+        ag08={roles.ag08}
+        ag09={roles.ag09}
+        ag10={roles.ag10}
+        ag11={roles.ag11}
         canApproveCatalog={canApproveCatalog}
       />
     </>

@@ -30,6 +30,7 @@ export function OrderEditorTools({
   const actions = actionsFor(order, sizeGuides);
   const confirmBlocked = order.status === "pendiente_confirmacion" ? confirmSizeError(order, sizeGuides) : null;
   const resolveBlocked = resolveIncidenceError(order);
+  const hasTools = actions.length > 0 || prepareDropiError(order) || resolveBlocked || confirmBlocked;
 
   return (
     <section
@@ -40,7 +41,7 @@ export function OrderEditorTools({
       <h2 id="pedido-herramientas" className="mt-0.5 scroll-mt-24 text-sm font-semibold">
         Herramientas del pedido
       </h2>
-      {actions.length > 0 || prepareDropiError(order) || resolveBlocked || confirmBlocked ? (
+      {hasTools ? (
         <>
           <OrderEditorToolsActions
             order={order}
@@ -50,11 +51,7 @@ export function OrderEditorTools({
             pending={pending}
             error={error}
           />
-          <OrderEditorToolsBlocked
-            order={order}
-            confirmBlocked={confirmBlocked}
-            resolveBlocked={resolveBlocked}
-          />
+          <OrderEditorToolsBlocked order={order} confirmBlocked={confirmBlocked} resolveBlocked={resolveBlocked} />
           <OrderEditorToolsPreviews order={order} actions={actions} />
         </>
       ) : (

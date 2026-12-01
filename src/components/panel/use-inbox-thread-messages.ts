@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
-import { inboxMediaLabel } from "@/lib/inbox-quick-replies";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
+import { filterInboxThreadMessages } from "@/components/panel/use-inbox-thread-messages-filter";
 
 /** Filtrado del hilo, búsqueda local y scroll automático. */
 export function useInboxThreadMessages({
@@ -29,20 +29,10 @@ export function useInboxThreadMessages({
     [messages],
   );
 
-  const threadMessages = useMemo(() => {
-    const base =
-      showFailed || failedCount === 0
-        ? messages
-        : messages.filter(
-            (msg) => !(msg.direction === "outbound" && msg.deliveryStatus === "failed"),
-          );
-    const q = threadQuery.trim().toLowerCase();
-    if (!q) return base;
-    return base.filter((msg) => {
-      const media = inboxMediaLabel(msg.messageType)?.toLowerCase() || "";
-      return msg.body.toLowerCase().includes(q) || media.includes(q);
-    });
-  }, [messages, showFailed, failedCount, threadQuery]);
+  const threadMessages = useMemo(
+    () => filterInboxThreadMessages(messages, showFailed, failedCount, threadQuery),
+    [messages, showFailed, failedCount, threadQuery],
+  );
 
   useEffect(() => {
     setShowFailed(false);

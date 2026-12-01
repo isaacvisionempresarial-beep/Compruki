@@ -1,5 +1,7 @@
-import { parsePesos, parseVariants, productMargin, type CatalogProduct } from "@/lib/catalog";
+import type { CatalogProduct } from "@/lib/catalog";
 import type { ProductEditorMediaBindings } from "@/components/panel/use-product-editor-media";
+import { deriveProductEditorAmounts } from "@/components/panel/use-product-editor-form-derived-amounts";
+import { productEditorFormUnchanged } from "@/components/panel/use-product-editor-form-derived-unchanged";
 
 export function deriveProductEditorForm({
   product,
@@ -32,42 +34,25 @@ export function deriveProductEditorForm({
   unavailable: boolean;
   amounts: { price: string; cost: string; shipping: string; commissions: string };
 }) {
-  const { pendingPreviews, videoPreview, removed, clearVideo } = media;
-
-  const price = parsePesos(amounts.price);
-  const cost = parsePesos(amounts.cost);
-  const shipping = parsePesos(amounts.shipping);
-  const commissions = parsePesos(amounts.commissions);
-  const amountsReady = price !== null && cost !== null && shipping !== null && commissions !== null;
-  const margin = amountsReady
-    ? productMargin({ price: price!, cost: cost!, shipping: shipping!, commissions: commissions! })
-    : null;
-  const draftVariants = parseVariants(variantsText);
-  const draftSizeKind = draftVariants.length > 0 ? sizeKind : "";
-  const fieldsReady = Boolean(title.trim() && sku.trim() && amountsReady && (draftVariants.length === 0 || draftSizeKind));
-  const unchanged = Boolean(
-    product &&
-      pendingPreviews.length === 0 &&
-      !videoPreview &&
-      removed.length === 0 &&
-      !clearVideo &&
-      title === product.title &&
-      description === product.description &&
-      highlights === product.highlights &&
-      answers === product.answers &&
-      sku === product.sku &&
-      externalRef === product.externalRef &&
-      category === product.category &&
-      draftVariants.length === product.variants.length &&
-      draftVariants.every((name, index) => name === product.variants[index]) &&
-      draftSizeKind === (product.sizeKind ?? "") &&
-      published === product.published &&
-      unavailable === !product.available &&
-      price === product.price &&
-      cost === product.cost &&
-      shipping === product.shipping &&
-      commissions === product.commissions,
-  );
-
-  return { margin, canSave: fieldsReady && !unchanged, fieldsReady };
+  const derived = deriveProductEditorAmounts(variantsText, sizeKind, amounts, title, sku);
+  const unchanged = productEditorFormUnchanged({
+    product,
+    media,
+    title,
+    description,
+    highlights,
+    answers,
+    sku,
+    externalRef,
+    category,
+    draftVariants: derived.draftVariants,
+    draftSizeKind: derived.draftSizeKind,
+    published,
+    unavailable,
+    price: derived.price,
+    cost: derived.cost,
+    shipping: derived.shipping,
+    commissions: derived.commissions,
+  });
+  return { margin: derived.margin, canSave: derived.fieldsReady && !unchanged, fieldsReady: derived.fieldsReady };
 }

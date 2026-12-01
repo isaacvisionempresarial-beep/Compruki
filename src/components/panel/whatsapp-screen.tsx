@@ -1,13 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { WhatsAppConnectionPanel } from "@/components/panel/whatsapp-connection-panel";
-import { WhatsAppRecentMessagesPanel } from "@/components/panel/whatsapp-recent-messages-panel";
-import { WhatsAppSendTestPanel } from "@/components/panel/whatsapp-send-test-panel";
-import { WhatsAppSetupPanel } from "@/components/panel/whatsapp-setup-panel";
-import { WhatsAppTemplatesPanel } from "@/components/panel/whatsapp-templates-panel";
-import { WhatsAppWebhookPanel } from "@/components/panel/whatsapp-webhook-panel";
 import { useWhatsAppScreenActions } from "@/components/panel/use-whatsapp-screen-actions";
+import { WhatsAppScreenPanels } from "@/components/panel/whatsapp-screen-panels";
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 import type { RecentWaMessage, WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
@@ -37,38 +32,7 @@ export function WhatsAppScreen({
         </Link>
         . Acceso: {roleLabel}.
       </p>
-
-      <WhatsAppConnectionPanel
-        connection={wa.connection}
-        verifyAction={wa.verifyAction}
-        verifying={wa.verifying}
-      />
-
-      <WhatsAppTemplatesPanel
-        connection={wa.connection}
-        templates={wa.templates}
-        tplAction={wa.tplAction}
-        tplBusy={wa.tplBusy}
-        tplState={wa.tplState}
-        listAction={wa.listAction}
-        listing={wa.listing}
-        listState={wa.listState}
-      />
-
-      <WhatsAppWebhookPanel webhookUrl={webhookUrl} />
-
-      <WhatsAppSendTestPanel
-        connection={wa.connection}
-        templates={wa.templates}
-        sendAction={wa.sendAction}
-        sending={wa.sending}
-        feedbackError={wa.feedbackError}
-        feedbackOk={wa.feedbackOk}
-      />
-
-      <WhatsAppRecentMessagesPanel recent={wa.recent} />
-
-      <WhatsAppSetupPanel />
+      <WhatsAppScreenPanels wa={wa} webhookUrl={webhookUrl} />
     </div>
   );
 }

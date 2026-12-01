@@ -9,9 +9,10 @@ import {
   type InboxBundle,
   type InboxFilterId as FilterId,
 } from "@/lib/inbox-shared";
-import type { Dispatch, MutableRefObject, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
+import type { UseInboxScreenActiveThreadCrmInput } from "@/components/panel/use-inbox-screen-active-thread-types-crm";
 
-export type UseInboxScreenActiveThreadInput = {
+export type UseInboxScreenActiveThreadInput = UseInboxScreenActiveThreadCrmInput & {
   bootError: string | null;
   templates?: InboxTemplateOption[];
   quickReplies?: InboxQuickReply[];
@@ -22,14 +23,6 @@ export type UseInboxScreenActiveThreadInput = {
   activeId: string | null;
   messages: InboxMessage[];
   bundle: InboxBundle;
-  crmFocusId: string | null;
-  setCrmFocusId: Dispatch<SetStateAction<string | null>>;
-  crmQueueAdvanceRef: MutableRefObject<
-    (state: InboxActionState, mode: "resolve" | "triage") => void
-  >;
-  crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
-  setQueueNotice: Dispatch<SetStateAction<string | null>>;
-  openCrmQueue: (conversationId: string, preferFilter?: FilterId) => void;
   nowTick: number;
   phoneCopied: boolean;
   setPhoneCopied: Dispatch<SetStateAction<boolean>>;
@@ -46,10 +39,6 @@ export type UseInboxScreenActiveThreadInput = {
   selectState: InboxActionState;
   sendState: InboxActionState;
   draftState: InboxActionState;
-  resolveFollowState: InboxActionState;
-  crmStageState: InboxActionState;
-  crmMetaState: InboxActionState;
-  crmNoteState: InboxActionState;
   openState: InboxActionState;
   stageState: InboxActionState;
   assignState: InboxActionState;
@@ -59,11 +48,4 @@ export type UseInboxScreenActiveThreadInput = {
   readState: InboxActionState;
   typingAction: (formData: FormData) => void;
   followAction: (formData: FormData) => void;
-  crmMetaAction: (formData: FormData) => void;
-  crmStageAction: (formData: FormData) => void;
-  resolveFollowAction: (formData: FormData) => void;
-  following: boolean;
-  savingCrmMeta: boolean;
-  movingCrmStage: boolean;
-  resolvingFollow: boolean;
 };

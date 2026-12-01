@@ -35,8 +35,7 @@ export function OrderPreparePanel({
         AG-06 · preparar envío
       </h2>
       <p className="mt-1 text-xs leading-5 text-muted">
-        Checklist y texto para sync a mano (OpenAI o plantilla). No cambia el estado ni crea el pedido en el
-        proveedor.
+        Checklist y texto para sync a mano (OpenAI o plantilla). No cambia el estado ni crea el pedido en el proveedor.
       </p>
       {!enabled ? (
         <p role="status" className="mt-2 text-sm font-medium text-coral">
@@ -48,7 +47,6 @@ export function OrderPreparePanel({
           {policyError}
         </p>
       ) : null}
-
       <form action={runOrderPrepareAction} className="mt-2">
         <input type="hidden" name="orderNumber" value={orderNumber} />
         <nav aria-label="Consulta" className="flex flex-wrap items-center gap-2">
@@ -63,7 +61,6 @@ export function OrderPreparePanel({
           </button>
         </nav>
       </form>
-
       {pack ? <OrderPreparePanelPack pack={pack} copied={copied} onCopyHandoff={copyHandoff} /> : null}
     </section>
   );

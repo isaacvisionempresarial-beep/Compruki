@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 
-export function ProfitabilityResultsPanelIntro({ canManageOrderMoney }: { canManageOrderMoney: boolean }) {
+export function ProfitabilityResultsPanelIntro({
+  canManageOrderMoney,
+  periodShift,
+}: {
+  canManageOrderMoney: boolean;
+  periodShift?: string;
+}) {
   return (
     <>
       <p className="mt-4 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Productos</p>
@@ -22,6 +28,7 @@ export function ProfitabilityResultsPanelIntro({ canManageOrderMoney }: { canMan
           Abrir catálogo
         </Link>
       </nav>
+      {periodShift ? <p className="mt-3 text-sm leading-5">{periodShift}</p> : null}
     </>
   );
 }

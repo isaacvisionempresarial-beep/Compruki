@@ -1,11 +1,10 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
-import { parsePesos, type CatalogProduct } from "@/lib/catalog";
-import { type StoredSkuLine } from "@/lib/store-order";
+import { parsePesos } from "@/lib/catalog";
 import { FichaDriftNotice, SkuCostApply } from "@/components/panel/catalog-shared";
 import { ProductEditorPricingAmounts } from "@/components/panel/product-editor-pricing-amounts";
 import { ProductEditorPricingPublish } from "@/components/panel/product-editor-pricing-publish";
+import type { ProductEditorPricingFieldsProps } from "@/components/panel/product-editor-pricing-fields-props";
 
 export function ProductEditorPricingFields({
   amounts,
@@ -19,19 +18,7 @@ export function ProductEditorPricingFields({
   storedLines,
   product,
   costPreview,
-}: {
-  amounts: { price: string; cost: string; shipping: string; commissions: string };
-  setAmounts: Dispatch<SetStateAction<{ price: string; cost: string; shipping: string; commissions: string }>>;
-  margin: number | null;
-  published: boolean;
-  setPublished: Dispatch<SetStateAction<boolean>>;
-  unavailable: boolean;
-  setUnavailable: Dispatch<SetStateAction<boolean>>;
-  canManageCommerce: boolean;
-  storedLines: StoredSkuLine[];
-  product: CatalogProduct | null;
-  costPreview: string;
-}) {
+}: ProductEditorPricingFieldsProps) {
   return (
     <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
       <ProductEditorPricingAmounts

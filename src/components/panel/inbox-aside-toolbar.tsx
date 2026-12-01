@@ -2,14 +2,10 @@
 
 import { InboxAsideFilterTabs } from "@/components/panel/inbox-aside-filter-tabs";
 import { InboxAsideToolbarOpen } from "@/components/panel/inbox-aside-toolbar-open";
+import { InboxAsideToolbarStage } from "@/components/panel/inbox-aside-toolbar-stage";
 import type { InboxAsideToolbarProps } from "@/components/panel/inbox-aside-toolbar-types";
-import { FOLLOWUP_OPEN_STAGES } from "@/lib/crm-pipeline";
 import { cx } from "@/lib/cx";
-import {
-  inboxBtn as btn,
-  inboxCtrl as ctrl,
-  type InboxStageFilter,
-} from "@/lib/inbox-shared";
+import { inboxBtn as btn, inboxCtrl as ctrl } from "@/lib/inbox-shared";
 
 export type { InboxAsideToolbarProps } from "@/components/panel/inbox-aside-toolbar-types";
 
@@ -48,19 +44,7 @@ export function InboxAsideToolbar({
         navigateInboxFilter={navigateInboxFilter}
         filterCounts={filterCounts}
       />
-      <select
-        aria-label="Filtrar por etapa"
-        value={stageFilter}
-        onChange={(event) => setStageFilter(event.target.value as InboxStageFilter)}
-        className={cx(ctrl, "w-full")}
-      >
-        <option value="all">Todas las etapas</option>
-        {FOLLOWUP_OPEN_STAGES.map((stage) => (
-          <option key={stage.id} value={stage.id}>
-            {stage.label}
-          </option>
-        ))}
-      </select>
+      <InboxAsideToolbarStage stageFilter={stageFilter} setStageFilter={setStageFilter} />
       {unreadTotal > 0 ? (
         <form action={readAction}>
           <button type="submit" disabled={markingRead} className={cx(btn, "w-full")}>

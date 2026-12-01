@@ -2,7 +2,10 @@
 
 import { useState, useActionState } from "react";
 import { LoginNewPasswordPanelFields } from "@/components/auth/login-new-password-panel-fields";
-import { LoginNewPasswordPanelFooter } from "@/components/auth/login-new-password-panel-footer";
+import {
+  LoginNewPasswordBack,
+  LoginNewPasswordSubmit,
+} from "@/components/auth/login-new-password-panel-footer";
 import { updatePassword, type UpdatePasswordState } from "@/server/auth";
 
 export function LoginNewPasswordPanel({ onBack }: { onBack: () => void }) {
@@ -45,8 +48,9 @@ export function LoginNewPasswordPanel({ onBack }: { onBack: () => void }) {
             {state.error}
           </p>
         ) : null}
-        <LoginNewPasswordPanelFooter canSave={canSave} pending={pending} onBack={onBack} />
+        <LoginNewPasswordSubmit canSave={canSave} pending={pending} />
       </form>
+      <LoginNewPasswordBack onBack={onBack} />
     </>
   );
 }

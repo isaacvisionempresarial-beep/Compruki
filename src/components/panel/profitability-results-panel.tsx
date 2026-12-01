@@ -44,10 +44,8 @@ export function ProfitabilityResultsPanel({
 }) {
   return (
     <>
-      <ProfitabilityResultsPanelIntro
-        canManageOrderMoney={canManageOrderMoney}
-        periodShift={periodShift}
-      />
+      <ProfitabilityResultsPanelIntro canManageOrderMoney={canManageOrderMoney} />
+      {periodShift ? <p className="mt-3 text-sm leading-5">{periodShift}</p> : null}
       <ProfitabilityResultsPanelTable
         results={results}
         visible={visible}

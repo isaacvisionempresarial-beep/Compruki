@@ -6,12 +6,7 @@ import { inboxBtn as btn, inboxCtrl as ctrl } from "@/lib/inbox-shared";
 
 type Props = Pick<
   InboxThreadHeaderToolbarProps,
-  | "active"
-  | "setMobilePane"
-  | "renameAction"
-  | "renaming"
-  | "copyActivePhone"
-  | "phoneCopied"
+  "active" | "setMobilePane" | "renameAction" | "renaming" | "copyActivePhone" | "phoneCopied"
 >;
 
 export function InboxThreadHeaderToolbarIdentity({
@@ -62,9 +57,7 @@ export function InboxThreadHeaderToolbarIdentity({
       >
         {active.phone}
       </button>
-      {phoneCopied ? (
-        <span className="shrink-0 text-[10px] font-semibold text-success">Copiado</span>
-      ) : null}
+      {phoneCopied ? <span className="shrink-0 text-[10px] font-semibold text-success">Copiado</span> : null}
     </>
   );
 }

@@ -5,7 +5,6 @@ import {
   awaitsDropiNumber,
   needsClosedDropiNumber,
   needsIncidenceDropiNumber,
-  summarizeStoreOrders,
   type CostGuide,
   type PriceGuide,
   type SizeGuide,
@@ -13,7 +12,7 @@ import {
 } from "@/lib/store-order";
 import { filterDashboardAttentionWaiting } from "@/components/panel/use-dashboard-data-attention-waiting";
 
-type StoreSummary = ReturnType<typeof summarizeStoreOrders>;
+export { buildDashboardStoreCards } from "@/components/panel/use-dashboard-data-attention-cards";
 
 export function useDashboardDataAttention({
   storeOrders,
@@ -38,7 +37,6 @@ export function useDashboardDataAttention({
     () => filterDashboardAttentionWaiting(attention, query, priceGuides, costGuides, canManageOrderMoney),
     [attention, canManageOrderMoney, costGuides, priceGuides, query],
   );
-
   const orderWork = useMemo(() => {
     let yours = 0;
     let ownerMoney = 0;
@@ -49,7 +47,6 @@ export function useDashboardDataAttention({
     }
     return { yours, ownerMoney };
   }, [attention, canManageOrderMoney]);
-
   const syncWorkCount = useMemo(
     () =>
       storeOrders.filter(
@@ -57,15 +54,5 @@ export function useDashboardDataAttention({
       ).length,
     [storeOrders],
   );
-
   return { attention, waiting, orderWork, syncWorkCount };
-}
-
-export function buildDashboardStoreCards(storeSummary: StoreSummary) {
-  return [
-    { label: "Registrados", ...storeSummary.registered, hint: "Sin cancelados ni devueltos. No es cobro." },
-    { label: "Confirmados", ...storeSummary.confirmed, hint: "Ya confirmados. No es cobro." },
-    { label: "Entregados", ...storeSummary.delivered, hint: "Estado entregado. No es cobro." },
-    { label: "Cobrados", ...storeSummary.collected, hint: "Marcados cobrados. No es utilidad." },
-  ];
 }

@@ -1,11 +1,10 @@
 import { queueGrid, workQueues } from "@/components/panel/orders-screen-shared";
+import { OrdersAttentionQueueRowNote } from "@/components/panel/orders-attention-queue-row-note";
 import { cx } from "@/lib/cx";
 import { formatDay } from "@/lib/format";
 import {
-  attentionCostAside,
   attentionQueueOpensSync,
   attentionQueueOrderHref,
-  orderPriceStayNote,
   type CostGuide,
   type PriceGuide,
   type StoreOrder,
@@ -46,23 +45,14 @@ export function OrdersAttentionQueueRow({
             {order.department ? ` · ${order.department}` : ""}
           </span>
         </span>
-        <span className="min-w-0 leading-5">
-          <span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">
-            Siguiente paso
-          </span>
-          <span className="font-semibold text-warning">{row.note}</span>
-          {row.also.length > 0 ? (
-            <span className="mt-1 block text-xs text-muted">También: {row.also.join(", ")}</span>
-          ) : null}
-          {attentionCostAside(row.note, order, costGuides, canManageOrderMoney) ? (
-            <span className="mt-1 block text-xs leading-5 text-muted">
-              {attentionCostAside(row.note, order, costGuides, canManageOrderMoney)}
-            </span>
-          ) : null}
-          {orderPriceStayNote(order, priceGuides) ? (
-            <span className="mt-1 block text-xs leading-5 text-warning">{orderPriceStayNote(order, priceGuides)}</span>
-          ) : null}
-        </span>
+        <OrdersAttentionQueueRowNote
+          rowNote={row.note}
+          also={row.also}
+          order={order}
+          costGuides={costGuides}
+          canManageOrderMoney={canManageOrderMoney}
+          priceGuides={priceGuides}
+        />
         <span className="whitespace-nowrap font-semibold text-primary md:pt-0.5">{row.cta}</span>
       </a>
     </li>

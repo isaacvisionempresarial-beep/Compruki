@@ -1,8 +1,8 @@
 "use client";
 
 import { ProfitabilityResultRowMeta } from "@/components/panel/profitability-results-row-meta";
+import { ProfitabilityResultRowFigures } from "@/components/panel/profitability-results-row-figures";
 import { cx } from "@/lib/cx";
-import { formatCop } from "@/lib/format";
 import {
   type CostGuide,
   type PriceGuide,
@@ -10,14 +10,7 @@ import {
   type StoreOrder,
 } from "@/lib/store-order";
 import type { SizeKind } from "@/lib/catalog";
-import {
-  confirmedLabel,
-  figureValue,
-  profitabilityResultGrid,
-  realizedLabel,
-  unitLabel,
-} from "@/components/panel/profitability-results-copy";
-import { ResultFigure } from "@/components/panel/profitability-results-figure";
+import { profitabilityResultGrid } from "@/components/panel/profitability-results-copy";
 
 export function ProfitabilityResultRow({
   row,
@@ -44,29 +37,7 @@ export function ProfitabilityResultRow({
         costGuides={costGuides}
         holds={holds}
       />
-      <ResultFigure
-        label="Estimado"
-        value={figureValue(row.confirmedUnits, row.estimatedMissingUnits, row.estimatedMargin)}
-        detail={`${confirmedLabel(row.confirmedUnits)}. Total guardado ${formatCop(row.confirmedAmount)}.`}
-      />
-      <ResultFigure
-        label="Utilidad"
-        value={figureValue(row.realizedUnits, row.realizedMissingUnits, row.realizedMargin)}
-        detail={
-          row.realizedUnits > 0 && row.realizedMissingUnits === row.realizedUnits
-            ? `Utilidad realizada · ${realizedLabel(row.realizedUnits)}. Sin costo, no entra. No es el total guardado.`
-            : `Utilidad realizada · ${realizedLabel(row.realizedUnits)}. No es el total guardado.`
-        }
-      />
-      <ResultFigure
-        label="Devuelto"
-        value={formatCop(row.returnedAmount)}
-        detail={
-          row.returnFreight > 0
-            ? `${unitLabel(row.returnedUnits)}. Total guardado. Flete ${formatCop(row.returnFreight)} resta de la utilidad.`
-            : `${unitLabel(row.returnedUnits)}. Total guardado. No entra a la utilidad.`
-        }
-      />
+      <ProfitabilityResultRowFigures row={row} />
     </li>
   );
 }

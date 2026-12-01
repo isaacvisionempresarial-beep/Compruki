@@ -1,13 +1,11 @@
 "use client";
 
-export function LoginNewPasswordPanelFooter({
+export function LoginNewPasswordSubmit({
   canSave,
   pending,
-  onBack,
 }: {
   canSave: boolean;
   pending: boolean;
-  onBack: () => void;
 }) {
   return (
     <>
@@ -22,16 +20,21 @@ export function LoginNewPasswordPanelFooter({
       >
         {pending ? "Guardando…" : "Guardar y entrar"}
       </button>
-      <div className="mt-4 text-sm">
-        <button
-          type="button"
-          title="Volver no guarda la contraseña ni cobra."
-          className="font-semibold text-muted hover:text-ink"
-          onClick={onBack}
-        >
-          Volver a iniciar sesión
-        </button>
-      </div>
     </>
+  );
+}
+
+export function LoginNewPasswordBack({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="mt-4 text-sm">
+      <button
+        type="button"
+        title="Volver no guarda la contraseña ni cobra."
+        className="font-semibold text-muted hover:text-ink"
+        onClick={onBack}
+      >
+        Volver a iniciar sesión
+      </button>
+    </div>
   );
 }

@@ -6,67 +6,29 @@ import type { UseInboxHotkeysInput } from "@/components/panel/use-inbox-hotkeys-
 
 /** Atajos de teclado del Inbox (CRM + navegación de cola). */
 export function useInboxHotkeys(input: UseInboxHotkeysInput) {
-  const {
-    threadQuery,
-    setThreadQuery,
-    arrivalNotice,
-    setArrivalNotice,
-    active,
-    activeFollowup,
-    resolvingFollow,
-    resolveFollowAction,
-    createCrmHoy,
-    createCrmTomorrow,
-    advanceActiveCrmStage,
-    markActiveCrmHigh,
-    snoozeActiveCrm,
-    nextReply,
-    prevReply,
-    openNextReply,
-    openPrevReply,
-  } = input;
-
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      dispatchInboxHotkey(event, {
-        threadQuery,
-        setThreadQuery,
-        arrivalNotice,
-        setArrivalNotice,
-        active,
-        activeFollowup,
-        resolvingFollow,
-        resolveFollowAction,
-        createCrmHoy,
-        createCrmTomorrow,
-        advanceActiveCrmStage,
-        markActiveCrmHigh,
-        snoozeActiveCrm,
-        nextReply,
-        prevReply,
-        openNextReply,
-        openPrevReply,
-      });
+      dispatchInboxHotkey(event, input);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [
-    arrivalNotice,
-    threadQuery,
-    setThreadQuery,
-    setArrivalNotice,
-    nextReply,
-    prevReply,
-    openNextReply,
-    openPrevReply,
-    active,
-    activeFollowup,
-    resolvingFollow,
-    resolveFollowAction,
-    createCrmHoy,
-    createCrmTomorrow,
-    advanceActiveCrmStage,
-    markActiveCrmHigh,
-    snoozeActiveCrm,
+    input.arrivalNotice,
+    input.threadQuery,
+    input.setThreadQuery,
+    input.setArrivalNotice,
+    input.nextReply,
+    input.prevReply,
+    input.openNextReply,
+    input.openPrevReply,
+    input.active,
+    input.activeFollowup,
+    input.resolvingFollow,
+    input.resolveFollowAction,
+    input.createCrmHoy,
+    input.createCrmTomorrow,
+    input.advanceActiveCrmStage,
+    input.markActiveCrmHigh,
+    input.snoozeActiveCrm,
   ]);
 }

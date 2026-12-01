@@ -23,6 +23,7 @@ export function OrdersScreenBody({
   canManageOrderMoney: boolean;
   screen: OrdersScreenState;
 }) {
+  const guides = { sizeGuides, priceGuides, costGuides, canManageOrderMoney };
   return (
     <>
       <OrdersSummarySection
@@ -35,20 +36,15 @@ export function OrdersScreenBody({
         costGuides={costGuides}
         periodShift={screen.periodShift}
       />
-
-      <OrdersAttentionSection
-        orders={orders}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
-      />
-
+      <OrdersAttentionSection orders={orders} {...guides} />
       {orders.length === 0 ? (
         <OrdersScreenEmpty />
       ) : (
         <>
-          <DispatchSheet orders={screen.spanOrders} moved={screen.span !== "todo" && screen.basis === "movidos"} />
+          <DispatchSheet
+            orders={screen.spanOrders}
+            moved={screen.span !== "todo" && screen.basis === "movidos"}
+          />
           <OrdersListSection
             span={screen.span}
             basis={screen.basis}
@@ -58,10 +54,7 @@ export function OrdersScreenBody({
             searched={screen.searched}
             present={screen.present}
             visible={screen.visible}
-            sizeGuides={sizeGuides}
-            priceGuides={priceGuides}
-            costGuides={costGuides}
-            canManageOrderMoney={canManageOrderMoney}
+            {...guides}
           />
         </>
       )}

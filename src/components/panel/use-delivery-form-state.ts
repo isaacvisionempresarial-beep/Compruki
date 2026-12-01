@@ -1,71 +1,33 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { citiesForDepartment, listColombiaDepartments } from "@/lib/colombia-places";
 import { type StoreOrder } from "@/lib/store-order";
 import { buildDeliveryFormDraft } from "@/components/panel/use-delivery-form-state-draft";
+import { useDeliveryFormSyncedFields } from "@/components/panel/use-delivery-form-state-sync";
 
 const colombiaDepartments = listColombiaDepartments();
 
 export function useDeliveryFormState(order: StoreOrder) {
-  const [name, setName] = useState(order.customerName);
-  const [phone, setPhone] = useState(order.phone);
-  const [documentId, setDocumentId] = useState(order.document ?? "");
-  const [city, setCity] = useState(order.city);
-  const [department, setDepartment] = useState(order.department ?? "");
-  const [address, setAddress] = useState(order.address);
-  const [reference, setReference] = useState(order.reference);
-  const deliveryKey = `${order.customerName}|${order.phone}|${order.document ?? ""}|${order.city}|${order.department ?? ""}|${order.address}|${order.reference}`;
-  const [syncedDelivery, setSyncedDelivery] = useState(deliveryKey);
-  if (deliveryKey !== syncedDelivery) {
-    setSyncedDelivery(deliveryKey);
-    setName(order.customerName);
-    setPhone(order.phone);
-    setDocumentId(order.document ?? "");
-    setCity(order.city);
-    setDepartment(order.department ?? "");
-    setAddress(order.address);
-    setReference(order.reference);
-  }
+  const fields = useDeliveryFormSyncedFields(order);
   const departments = useMemo(() => {
     const listed = [...colombiaDepartments];
-    if (department && !listed.includes(department)) listed.unshift(department);
+    if (fields.department && !listed.includes(fields.department)) listed.unshift(fields.department);
     return listed;
-  }, [department]);
+  }, [fields.department]);
   const cities = useMemo(() => {
-    const listed = [...citiesForDepartment(department)];
-    if (city && !listed.includes(city)) listed.unshift(city);
+    const listed = [...citiesForDepartment(fields.department)];
+    if (fields.city && !listed.includes(fields.city)) listed.unshift(fields.city);
     return listed;
-  }, [department, city]);
-
+  }, [fields.department, fields.city]);
   const { canSave, previewText } = buildDeliveryFormDraft(order, {
-    name,
-    phone,
-    documentId,
-    city,
-    department,
-    address,
-    reference,
+    name: fields.name,
+    phone: fields.phone,
+    documentId: fields.documentId,
+    city: fields.city,
+    department: fields.department,
+    address: fields.address,
+    reference: fields.reference,
   });
-
-  return {
-    name,
-    setName,
-    phone,
-    setPhone,
-    documentId,
-    setDocumentId,
-    city,
-    setCity,
-    department,
-    setDepartment,
-    address,
-    setAddress,
-    reference,
-    setReference,
-    departments,
-    cities,
-    canSave,
-    previewText,
-  };
+  return { ...fields, departments, cities, canSave, previewText };
 }

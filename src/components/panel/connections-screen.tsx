@@ -1,17 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
 import { ConnectionsDropiPausePanel } from "@/components/panel/connections-dropi-pause-panel";
+import { useConnectionsScreenActions } from "@/components/panel/connections-screen-actions";
 import { ConnectionsScreenIntro } from "@/components/panel/connections-screen-intro";
 import { ConnectionsScreenPanels } from "@/components/panel/connections-screen-panels";
-import {
-  advertisementInitial,
-  openaiInitial,
-  probeInitial,
-} from "@/components/panel/connections-screen-shared";
-import { type DropiConnectionState, type DropiQueuedJob } from "@/lib/dropi-provider";
-import { inspectDropiAuthorization, probeOfficialDropi } from "@/server/dropi-read";
-import { probeOpenAIAction } from "@/server/openai-actions";
+import type { ConnectionsScreenProps } from "@/components/panel/connections-screen-props";
 
 export function ConnectionsScreen({
   healthOk,
@@ -23,23 +16,9 @@ export function ConnectionsScreen({
   canProbeOpenAI = false,
   siteUrl = null,
   plannedDomain = "compruki.com",
-}: {
-  healthOk: boolean;
-  tenantPilotOk: boolean;
-  openaiConnected?: boolean;
-  openaiKeyConfigured?: boolean;
-  connection: DropiConnectionState;
-  jobs: DropiQueuedJob[];
-  canProbeOpenAI?: boolean;
-  siteUrl?: string | null;
-  plannedDomain?: string;
-}) {
+}: ConnectionsScreenProps) {
   const publicBase = siteUrl ?? `https://${plannedDomain}`;
-  const oauthCallback = `${publicBase}/auth/dropi/callback`;
-  const storeHome = `${publicBase}/tienda`;
-  const [probe, action, pending] = useActionState(probeOfficialDropi, probeInitial);
-  const [advertisement, inspect, inspecting] = useActionState(inspectDropiAuthorization, advertisementInitial);
-  const [openaiProbe, openaiAction, openaiPending] = useActionState(probeOpenAIAction, openaiInitial);
+  const a = useConnectionsScreenActions();
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
@@ -48,8 +27,8 @@ export function ConnectionsScreen({
       <ConnectionsScreenPanels
         plannedDomain={plannedDomain}
         siteUrl={siteUrl}
-        oauthCallback={oauthCallback}
-        storeHome={storeHome}
+        oauthCallback={`${publicBase}/auth/dropi/callback`}
+        storeHome={`${publicBase}/tienda`}
         connection={connection}
         jobs={jobs}
         healthOk={healthOk}
@@ -57,15 +36,15 @@ export function ConnectionsScreen({
         openaiConnected={openaiConnected}
         openaiKeyConfigured={openaiKeyConfigured}
         canProbeOpenAI={canProbeOpenAI}
-        openaiProbe={openaiProbe}
-        openaiAction={openaiAction}
-        openaiPending={openaiPending}
-        advertisement={advertisement}
-        inspect={inspect}
-        inspecting={inspecting}
-        probe={probe}
-        action={action}
-        pending={pending}
+        openaiProbe={a.openaiProbe}
+        openaiAction={a.openaiAction}
+        openaiPending={a.openaiPending}
+        advertisement={a.advertisement}
+        inspect={a.inspect}
+        inspecting={a.inspecting}
+        probe={a.probe}
+        action={a.action}
+        pending={a.pending}
       />
     </div>
   );
