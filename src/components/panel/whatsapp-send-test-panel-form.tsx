@@ -1,6 +1,7 @@
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
-import { area, btnDark, ctrl, labelCap } from "@/components/panel/whatsapp-screen-shared";
+import { btnDark, ctrl, labelCap } from "@/components/panel/whatsapp-screen-shared";
+import { WhatsAppSendTestFormFields } from "@/components/panel/whatsapp-send-test-panel-form-fields";
 
 export function WhatsAppSendTestForm({
   connection,
@@ -39,46 +40,7 @@ export function WhatsAppSendTestForm({
         </fieldset>
       </div>
 
-      <label className="grid gap-0.5">
-        <span className={labelCap}>Texto</span>
-        <textarea
-          name="body"
-          rows={2}
-          placeholder="Hola, te escribimos desde Compruki…"
-          className={area}
-        />
-      </label>
-
-      <div className="grid gap-1.5 sm:grid-cols-3">
-        <label className="grid gap-0.5 sm:col-span-1">
-          <span className={labelCap}>Plantilla</span>
-          <input
-            name="templateName"
-            placeholder="hello_world"
-            className={ctrl}
-            list="wa-templates"
-          />
-          <datalist id="wa-templates">
-            {templates.map((t) => (
-              <option key={`${t.name}-${t.language}`} value={t.name}>
-                {t.language} · {t.status}
-              </option>
-            ))}
-          </datalist>
-        </label>
-        <label className="grid gap-0.5">
-          <span className={labelCap}>Idioma</span>
-          <input name="language" defaultValue="es" placeholder="es" className={ctrl} />
-        </label>
-        <label className="grid gap-0.5">
-          <span className={labelCap}>Vars |</span>
-          <input
-            name="templateValues"
-            placeholder="Juan|Pedido 1234"
-            className={ctrl}
-          />
-        </label>
-      </div>
+      <WhatsAppSendTestFormFields templates={templates} />
 
       <button type="submit" disabled={sending || !connection.env.ready} className={btnDark}>
         {sending ? "Enviando…" : "Enviar prueba"}

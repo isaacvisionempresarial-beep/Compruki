@@ -6,6 +6,8 @@ import {
   type FaqCategory,
 } from "@/server/tenant-faq-types";
 
+export { deleteTenantFaqEntry } from "@/server/tenant-faq-crud-write-delete";
+
 export async function upsertTenantFaqEntry(input: {
   id?: string;
   tenantId?: string;
@@ -63,24 +65,4 @@ export async function upsertTenantFaqEntry(input: {
     return { error: error.message, id: null };
   }
   return { error: null, id: data?.id ? String(data.id) : null };
-}
-
-export async function deleteTenantFaqEntry(
-  id: string,
-  tenantId?: string,
-): Promise<{ error: string | null }> {
-  const tid = tenantId ?? (await getPilotTenantId());
-  const supabase = createAdminSupabase();
-  const { error } = await supabase
-    .from("tenant_faq_entries")
-    .delete()
-    .eq("tenant_id", tid)
-    .eq("id", id);
-  if (error) {
-    if (missingFaqTable(error.message)) {
-      return { error: "Falta la migración 024_whatsapp_bot_faq.sql." };
-    }
-    return { error: error.message };
-  }
-  return { error: null };
 }

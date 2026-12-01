@@ -1,22 +1,11 @@
 "use client";
 
-import { useActionState, useMemo } from "react";
+import { useMemo } from "react";
 import { UsersInvitePanel } from "@/components/panel/users-invite-panel";
 import { UsersMembersPanel } from "@/components/panel/users-members-panel";
 import { UsersRolesPanel } from "@/components/panel/users-roles-panel";
-import {
-  USERS_EMPTY_STATE,
-  mergeTeamFromActions,
-  teamFeedback,
-} from "@/components/panel/users-screen-shared";
-import {
-  createRoleAction,
-  inviteTeamMemberAction,
-  removeMemberAction,
-  resendInviteAction,
-  updateMemberRoleAction,
-  updateRoleAction,
-} from "@/server/team-actions";
+import { mergeTeamFromActions, teamFeedback } from "@/components/panel/users-screen-shared";
+import { useUsersScreenActions } from "@/components/panel/use-users-screen-actions";
 import type { TeamMember, TeamRole } from "@/server/team";
 
 export function UsersScreen({
@@ -28,24 +17,9 @@ export function UsersScreen({
   initialRoles: TeamRole[];
   actorUserId: string;
 }) {
-  const [inviteState, inviteAction, inviting] = useActionState(inviteTeamMemberAction, USERS_EMPTY_STATE);
-  const [roleUpdateState, roleUpdateAction, updatingRole] = useActionState(updateMemberRoleAction, USERS_EMPTY_STATE);
-  const [removeState, removeAction, removing] = useActionState(removeMemberAction, USERS_EMPTY_STATE);
-  const [resendState, resendAction, resending] = useActionState(resendInviteAction, USERS_EMPTY_STATE);
-  const [createState, createAction, creating] = useActionState(createRoleAction, USERS_EMPTY_STATE);
-  const [saveRoleState, saveRoleAction, savingRole] = useActionState(updateRoleAction, USERS_EMPTY_STATE);
-
-  const actionStates = [
-    inviteState,
-    roleUpdateState,
-    removeState,
-    resendState,
-    createState,
-    saveRoleState,
-  ];
-  const { members, roles } = mergeTeamFromActions(actionStates, initialMembers, initialRoles);
-  const { error: feedbackError, ok: feedbackOk } = teamFeedback(actionStates);
-
+  const actions = useUsersScreenActions();
+  const { members, roles } = mergeTeamFromActions(actions.actionStates, initialMembers, initialRoles);
+  const { error: feedbackError, ok: feedbackOk } = teamFeedback(actions.actionStates);
   const activeRoles = useMemo(() => roles.filter((role) => role.active), [roles]);
   const initialSelectedRoleId = activeRoles[0]?.id ?? roles[0]?.id ?? "";
 
@@ -64,23 +38,27 @@ export function UsersScreen({
         members={members}
         activeRoles={activeRoles}
         actorUserId={actorUserId}
-        roleUpdateAction={roleUpdateAction}
-        updatingRole={updatingRole}
-        resendAction={resendAction}
-        resending={resending}
-        removeAction={removeAction}
-        removing={removing}
+        roleUpdateAction={actions.roleUpdateAction}
+        updatingRole={actions.updatingRole}
+        resendAction={actions.resendAction}
+        resending={actions.resending}
+        removeAction={actions.removeAction}
+        removing={actions.removing}
       />
 
-      <UsersInvitePanel inviteAction={inviteAction} inviting={inviting} activeRoles={activeRoles} />
+      <UsersInvitePanel
+        inviteAction={actions.inviteAction}
+        inviting={actions.inviting}
+        activeRoles={activeRoles}
+      />
 
       <UsersRolesPanel
         roles={roles}
         activeRoles={activeRoles}
-        saveRoleAction={saveRoleAction}
-        savingRole={savingRole}
-        createAction={createAction}
-        creating={creating}
+        saveRoleAction={actions.saveRoleAction}
+        savingRole={actions.savingRole}
+        createAction={actions.createAction}
+        creating={actions.creating}
         initialSelectedRoleId={initialSelectedRoleId}
       />
     </div>

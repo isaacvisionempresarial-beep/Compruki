@@ -1,16 +1,12 @@
-import { bogotaNow, sizeChoiceLabel } from "@/lib/catalog";
+import { bogotaNow } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 import { orderTotal, validateLineEdits, type LineEdit, type StoreOrder } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
-
-function lineMoneyTouched(lines: StoreOrder["lines"], drafts: LineEdit[]) {
-  if (drafts.length !== lines.length) return true;
-  return drafts.some((draft) => {
-    const previous = lines.find((item) => item.sku === draft.sku.trim() && (item.variant ?? "") === draft.variant.trim());
-    return previous !== undefined && previous.quantity !== draft.quantity;
-  });
-}
+import {
+  lineMoneyTouched,
+  orderLinesSaveLead,
+} from "@/server/order-store-panel-lines-save-summary";
 
 export async function saveOrderLines(
   id: string,
@@ -44,31 +40,7 @@ export async function saveOrderLines(
   if (same) return { error: null, order: current };
 
   const total = orderTotal(lines);
-  const removed = current.lines.length - lines.length;
-  const changedQuantity = drafts.some((draft) => {
-    const previous = current.lines.find((item) => item.sku === draft.sku.trim() && (item.variant ?? "") === draft.variant.trim());
-    return previous !== undefined && previous.quantity !== draft.quantity;
-  });
-  const sizeChanges = drafts.flatMap((draft) => {
-    const next = (draft.nextVariant ?? draft.variant).trim();
-    if (next === draft.variant.trim()) return [];
-    const line = lines.find((item) => item.sku === draft.sku.trim() && (item.variant ?? "") === next);
-    return line ? [line] : [];
-  });
-  const lead =
-    removed > 0 && (changedQuantity || sizeChanges.length > 0)
-      ? "Actualizó los productos del pedido."
-      : removed > 0
-        ? removed === 1
-          ? "Quitó un producto del pedido."
-          : "Quitó productos del pedido."
-        : changedQuantity
-          ? sizeChanges.length > 0
-            ? "Actualizó los productos del pedido."
-            : "Actualizó las cantidades del pedido."
-          : sizeChanges.length === 1
-            ? `Cambió ${sizeChanges[0].sizeKind === "tamano" ? "el tamaño" : "la talla"} de ${sizeChanges[0].title}: quedó ${sizeChoiceLabel(sizeChanges[0].sizeKind, sizeChanges[0].variant ?? "")}.`
-            : "Actualizó las tallas o tamaños del pedido.";
+  const lead = orderLinesSaveLead(current, lines, drafts);
   const order: StoreOrder = {
     ...current,
     lines,

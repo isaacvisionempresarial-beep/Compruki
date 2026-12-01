@@ -1,24 +1,19 @@
-import Link from "next/link";
 import {
-  awaitsDropiNumber,
   confirmQueueNote,
   dispatchQueueNote,
   missingDepartmentNote,
   missingSizeNote,
-  needsClosedDropiNumber,
-  needsIncidenceDropiNumber,
   needsIncidenceReason,
   needsReturnFreight,
   needsReturnReason,
-  orderDetailSectionHref,
   prepareQueueNote,
   readyToConfirm,
   readyToDispatch,
   readyToPrepare,
-  syncFocusHref,
   type SizeGuide,
   type StoreOrder,
 } from "@/lib/store-order";
+import { OrderEditorStatusQueuesDropi } from "@/components/panel/order-editor-status-queues-dropi";
 
 export function OrderEditorStatusQueues({
   order,
@@ -54,25 +49,7 @@ export function OrderEditorStatusQueues({
           {canManageOrderMoney ? "" : " Lo anota el propietario."}
         </p>
       ) : null}
-      {awaitsDropiNumber(order) || needsIncidenceDropiNumber(order) || needsClosedDropiNumber(order) ? (
-        <p className="mt-1 text-xs leading-5 text-warning">
-          Falta número Dropi —{" "}
-          <Link
-            href={orderDetailSectionHref(order.number, "pedido-dropi")}
-            className="font-semibold underline decoration-warning/40 underline-offset-2 hover:decoration-warning"
-          >
-            ver en este pedido
-          </Link>
-          {" · "}
-          <Link
-            href={syncFocusHref(order.number)}
-            className="font-semibold underline decoration-warning/40 underline-offset-2 hover:decoration-warning"
-          >
-            abrir Sincronización
-          </Link>
-          .
-        </p>
-      ) : null}
+      <OrderEditorStatusQueuesDropi order={order} />
       {readyToPrepare(order) ? (
         <p className="mt-1 text-xs leading-5 text-warning">{prepareQueueNote(order)}</p>
       ) : null}

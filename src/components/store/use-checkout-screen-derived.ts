@@ -1,12 +1,8 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import { variantFits } from "@/lib/catalog";
-import {
-  customerDeliveryPreviewText,
-  normalizePhone,
-  orderTotal,
-  validateCheckout,
-} from "@/lib/store-order";
+import { orderTotal, validateCheckout } from "@/lib/store-order";
 import type { CartLine } from "@/components/store/cart-state";
+import { buildCheckoutHandoff } from "@/components/store/use-checkout-screen-derived-handoff";
 
 export function buildCheckoutDerived({
   products,
@@ -62,27 +58,18 @@ export function buildCheckoutDerived({
     lines: payload,
   });
   const canConfirm = !checkoutError;
-  const handoff = canConfirm
-    ? customerDeliveryPreviewText({
-        number: "sin número",
-        customerName: customerName.trim(),
-        phone: normalizePhone(phone),
-        document: documentId.trim() || undefined,
-        department: department.trim().replace(/\s+/g, " "),
-        city: city.trim(),
-        address: address.trim(),
-        reference: reference.trim(),
-        lines: payable.map(({ line, product }) => ({
-          sku: line.sku,
-          title: product?.title ?? line.sku,
-          variant: line.variant,
-          sizeKind: line.sizeKind ?? product?.sizeKind ?? undefined,
-          unitPrice: product?.price ?? 0,
-          quantity: line.quantity,
-        })),
-        total,
-      })
-    : null;
+  const handoff = buildCheckoutHandoff({
+    canConfirm,
+    customerName,
+    phone,
+    documentId,
+    city,
+    department,
+    address,
+    reference,
+    payable,
+    total,
+  });
 
   return { payable, total, payload, blocked, canConfirm, handoff };
 }

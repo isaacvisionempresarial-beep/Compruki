@@ -14,6 +14,8 @@ import {
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
 
+export { updateInboxFollowupNoteAction } from "@/server/whatsapp-inbox-crm-actions-meta-note";
+
 export async function updateInboxFollowupMetaAction(
   _state: InboxActionState,
   formData: FormData,
@@ -50,36 +52,6 @@ export async function updateInboxFollowupMetaAction(
     return {
       ...data,
       error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento.",
-      ok: null,
-      draft: null,
-    };
-  }
-}
-
-export async function updateInboxFollowupNoteAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
-  const access = await requireWhatsAppAccess();
-  if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
-  const conversationId = String(formData.get("conversationId") || "");
-  const followupId = String(formData.get("followupId") || "");
-  const note = String(formData.get("note") || "");
-  if (!followupId) return emptyInboxAction("Falta el seguimiento.");
-  try {
-    const result = await updateFollowupMeta({ id: followupId, note });
-    if (result.error) {
-      const data = await pack(access.tenantId, conversationId || null);
-      return { ...data, error: result.error, ok: null, draft: null };
-    }
-    revalidateInboxCrm();
-    const data = await pack(access.tenantId, conversationId || null);
-    return { ...data, error: null, ok: "Nota CRM actualizada.", draft: null };
-  } catch (error) {
-    const data = await pack(access.tenantId, conversationId || null);
-    return {
-      ...data,
-      error: error instanceof Error ? error.message : "No se pudo actualizar la nota.",
       ok: null,
       draft: null,
     };

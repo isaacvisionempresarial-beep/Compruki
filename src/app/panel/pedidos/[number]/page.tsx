@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { OrderEditor } from "@/components/panel/orders-screen";
-import { getCustomerDraftPreview } from "@/server/agent-customer-draft";
-import { getOrderPreparePreview } from "@/server/agent-order-prepare";
-import { getOrderReadingPreview } from "@/server/agent-order-reading";
-import { getSupportDraftPreview } from "@/server/agent-support-draft";
-import { evaluateAgentPolicy } from "@/server/agent-policy";
-import { listCostGuides, listOrderableProducts, listPriceGuides, listSizeGuides } from "@/server/catalog-store";
+import { resolveOrderPageAgentPreviews } from "@/app/panel/pedidos/[number]/order-page-agent-previews";
+import { loadOrderPageData } from "@/app/panel/pedidos/[number]/order-page-load";
 import { listOrders } from "@/server/order-store";
-import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
+import { hasPermission } from "@/server/panel-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -37,51 +33,33 @@ export default async function OrderPage({
   const { number } = await params;
   const query = await searchParams;
   const decoded = decodeURIComponent(number);
-  const [orders, access, products, sizeGuides, costGuides, priceGuides, policy06, policy07, policy09] =
-    await Promise.all([
-      listOrders(),
-      requirePanelAccess(),
-      listOrderableProducts(),
-      listSizeGuides(),
-      listCostGuides(),
-      listPriceGuides(),
-      evaluateAgentPolicy("AG-06"),
-      evaluateAgentPolicy("AG-07"),
-      evaluateAgentPolicy("AG-09"),
-    ]);
-  const order = orders.find((item) => item.number === decoded);
+  const data = await loadOrderPageData();
+  const order = data.orders.find((item) => item.number === decoded);
   if (!order) notFound();
 
-  const reading = query.lecturaPedido === "1" ? getOrderReadingPreview(order.number) : null;
-  const prepare = query.prepararPedido === "1" ? getOrderPreparePreview(order.number) : null;
-  const customerDraft = query.borradorMensaje === "1" ? getCustomerDraftPreview(order.number) : null;
-  const supportDraft = query.borradorPosventa === "1" ? getSupportDraftPreview(order.number) : null;
-  const agent = query.agente?.trim() ?? "";
-  const agentError = query.agenteError?.trim() || null;
-  const ag06Error = agent === "AG-06" ? agentError : null;
-  const prepareFocused = query.prepararPedido === "1" || Boolean(ag06Error && !query.lecturaPedido);
+  const previews = resolveOrderPageAgentPreviews(order.number, query);
 
   return (
     <OrderEditor
       order={order}
-      orders={orders}
-      products={products}
-      sizeGuides={sizeGuides}
-      priceGuides={priceGuides}
-      costGuides={costGuides}
-      canManageOrderMoney={hasPermission(access, "orders_money")}
-      orderReading={reading}
-      orderReadingEnabled={policy06.ok}
-      orderReadingError={!prepareFocused ? ag06Error : null}
-      orderPrepare={prepare}
-      orderPrepareEnabled={policy06.ok}
-      orderPrepareError={prepareFocused ? ag06Error : null}
-      customerDraft={customerDraft}
-      customerDraftEnabled={policy07.ok}
-      customerDraftError={agent === "AG-07" ? agentError : null}
-      supportDraft={supportDraft}
-      supportDraftEnabled={policy09.ok}
-      supportDraftError={agent === "AG-09" ? agentError : null}
+      orders={data.orders}
+      products={data.products}
+      sizeGuides={data.sizeGuides}
+      priceGuides={data.priceGuides}
+      costGuides={data.costGuides}
+      canManageOrderMoney={hasPermission(data.access, "orders_money")}
+      orderReading={previews.reading}
+      orderReadingEnabled={data.policy06.ok}
+      orderReadingError={!previews.prepareFocused ? previews.ag06Error : null}
+      orderPrepare={previews.prepare}
+      orderPrepareEnabled={data.policy06.ok}
+      orderPrepareError={previews.prepareFocused ? previews.ag06Error : null}
+      customerDraft={previews.customerDraft}
+      customerDraftEnabled={data.policy07.ok}
+      customerDraftError={previews.agent === "AG-07" ? previews.agentError : null}
+      supportDraft={previews.supportDraft}
+      supportDraftEnabled={data.policy09.ok}
+      supportDraftError={previews.agent === "AG-09" ? previews.agentError : null}
       followupFlash={query.seguimiento === "1"}
       followupError={query.seguimientoError?.trim() || null}
     />

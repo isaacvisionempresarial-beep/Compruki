@@ -1,18 +1,9 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { siteUrl } from "@/lib/site-url";
-
-async function findAuthUserIdByEmail(email: string): Promise<string | null> {
-  const admin = createAdminSupabase();
-  const normalized = email.trim().toLowerCase();
-  for (let page = 1; page <= 5; page += 1) {
-    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
-    if (error) throw new Error(error.message);
-    const found = data.users.find((user) => user.email?.toLowerCase() === normalized);
-    if (found) return found.id;
-    if (data.users.length < 200) break;
-  }
-  return null;
-}
+import {
+  findAuthUserIdByEmail,
+  insertTeamMembership,
+} from "@/server/team-members-invite-send-auth";
 
 export async function inviteTeamMember(
   tenantId: string,
@@ -50,39 +41,14 @@ export async function inviteTeamMember(
     invited = true;
   }
 
-  const mirrorRole = role.key === "owner" ? "owner" : "operator";
-  const inviteStatus = invited ? "pending" : "active";
-  const basePayload = {
-    tenant_id: tenantId,
-    user_id: userId,
-    role: mirrorRole,
-    role_id: role.id,
-  };
-  let membership: { id: string } | null = null;
-  let membershipError: { message: string } | null = null;
-  {
-    const withInvite = await admin
-      .from("memberships")
-      .insert({
-        ...basePayload,
-        invite_status: inviteStatus,
-        invited_email: email,
-        invited_at: new Date().toISOString(),
-      })
-      .select("id")
-      .maybeSingle();
-    if (withInvite.error && /invite_status|invited_email|schema cache|column/i.test(withInvite.error.message)) {
-      const legacy = await admin.from("memberships").insert(basePayload).select("id").maybeSingle();
-      membership = legacy.data;
-      membershipError = legacy.error;
-    } else {
-      membership = withInvite.data;
-      membershipError = withInvite.error;
-    }
-  }
-  if (membershipError || !membership) {
-    throw new Error(membershipError?.message || "No se pudo crear la membresía.");
-  }
+  const membership = await insertTeamMembership({
+    tenantId,
+    userId,
+    roleId: role.id,
+    mirrorRole: role.key === "owner" ? "owner" : "operator",
+    inviteStatus: invited ? "pending" : "active",
+    email,
+  });
 
-  return { invited, membershipId: String(membership.id), userId };
+  return { invited, membershipId: membership.id, userId };
 }

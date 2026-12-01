@@ -1,4 +1,5 @@
 import type { DashboardOpsCard } from "@/components/panel/dashboard-shared-types";
+import { buildInboxOpsCards } from "@/components/panel/dashboard-ops-cards-inbox";
 import type { OpsSnapshot } from "@/server/ops-snapshot";
 
 export function crmHref(
@@ -15,46 +16,7 @@ export function crmHref(
 
 export function buildOpsCards(ops: OpsSnapshot, canOpenInbox: boolean): DashboardOpsCard[] {
   return [
-    ...(canOpenInbox
-      ? [
-          {
-            label: "WA sin leer",
-            value: ops.unread,
-            href: "/panel/inbox?f=unread",
-            tone: ops.unread > 0 ? ("warn" as const) : ("ok" as const),
-          },
-          {
-            label: "Chats libres",
-            value: ops.freeChats,
-            href: "/panel/inbox?f=unassigned",
-            tone: ops.freeChats > 0 ? ("warn" as const) : ("ok" as const),
-          },
-          {
-            label: "Por responder",
-            value: ops.awaitingReply,
-            href: "/panel/inbox?f=awaiting",
-            tone: ops.awaitingReply > 0 ? ("warn" as const) : ("ok" as const),
-          },
-          {
-            label: "Ventana <2h",
-            value: ops.urgentWindow,
-            href: "/panel/inbox?f=urgent",
-            tone: ops.urgentWindow > 0 ? ("danger" as const) : ("ok" as const),
-          },
-          {
-            label: "Necesita plantilla",
-            value: ops.needsTemplate,
-            href: "/panel/inbox?f=template",
-            tone: ops.needsTemplate > 0 ? ("warn" as const) : ("ok" as const),
-          },
-          {
-            label: "Cola bot",
-            value: ops.botQueue,
-            href: "/panel/inbox?f=bot",
-            tone: ops.botQueue > 0 ? ("warn" as const) : ("ok" as const),
-          },
-        ]
-      : []),
+    ...(canOpenInbox ? buildInboxOpsCards(ops) : []),
     {
       label: "CRM abiertos",
       value: ops.openFollowups,

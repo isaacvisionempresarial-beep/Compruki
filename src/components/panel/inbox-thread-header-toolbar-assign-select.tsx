@@ -1,8 +1,10 @@
 "use client";
 
 import type { InboxThreadHeaderToolbarProps } from "@/components/panel/inbox-thread-header-toolbar-props";
+import { confirmInboxAssignChange } from "@/components/panel/inbox-thread-header-toolbar-assign-confirm";
+import { InboxThreadHeaderToolbarAssignTake } from "@/components/panel/inbox-thread-header-toolbar-assign-take";
 import { cx } from "@/lib/cx";
-import { inboxBtnDark as btnDark, inboxCtrl as ctrl } from "@/lib/inbox-shared";
+import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 
 type Props = Pick<
   InboxThreadHeaderToolbarProps,
@@ -26,14 +28,16 @@ export function InboxThreadHeaderToolbarAssignSelect({
         onSubmit={(event) => {
           const next = String(new FormData(event.currentTarget).get("assignedTo") || "");
           if (!active.assignedTo || active.assignedTo === next) return;
-          const owner = assigneeName(active.assignedTo);
-          const openCount = activeFollowup?.openCount ?? 0;
-          const ok = window.confirm(
-            openCount > 1
-              ? `¿Cambiar responsable de ${owner}? Hay ${openCount} seguimientos abiertos: solo se mueven los libres o de ${owner}.`
-              : `¿Cambiar responsable de ${owner}? En CRM solo se mueven seguimientos libres o de ${owner}.`,
-          );
-          if (!ok) event.preventDefault();
+          if (
+            !confirmInboxAssignChange({
+              mode: "change",
+              previousAssigneeId: active.assignedTo,
+              assigneeName,
+              activeFollowup,
+            })
+          ) {
+            event.preventDefault();
+          }
         }}
       >
         <input type="hidden" name="conversationId" value={active.id} />
@@ -56,34 +60,14 @@ export function InboxThreadHeaderToolbarAssignSelect({
           ))}
         </select>
       </form>
-      {active.assignedTo !== actorUserId ? (
-        <form
-          action={assignAction}
-          className="shrink-0"
-          onSubmit={(event) => {
-            if (!active.assignedTo) return;
-            const owner = assigneeName(active.assignedTo);
-            const openCount = activeFollowup?.openCount ?? 0;
-            const ok = window.confirm(
-              openCount > 1
-                ? `¿Tomar este chat de ${owner}? Hay ${openCount} seguimientos abiertos: solo se mueven los libres o de ${owner}.`
-                : `¿Tomar este chat de ${owner}? En CRM solo se mueven seguimientos libres o de ${owner}.`,
-            );
-            if (!ok) event.preventDefault();
-          }}
-        >
-          <input type="hidden" name="conversationId" value={active.id} />
-          <input type="hidden" name="assignedTo" value={actorUserId} />
-          <button
-            type="submit"
-            disabled={assigning}
-            className={btnDark}
-            title="Asignarme este chat; CRM solo libres o del dueño anterior"
-          >
-            Mío
-          </button>
-        </form>
-      ) : null}
+      <InboxThreadHeaderToolbarAssignTake
+        active={active}
+        assignAction={assignAction}
+        assigning={assigning}
+        assigneeName={assigneeName}
+        activeFollowup={activeFollowup}
+        actorUserId={actorUserId}
+      />
     </>
   );
 }

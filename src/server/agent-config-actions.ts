@@ -2,25 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import { AGENT_ROLES } from "@/lib/agents/roles";
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 import { getPilotTenantId } from "@/server/tenant";
+import {
+  editableAgentConfigIds,
+  type SaveAgentConfigState,
+} from "@/server/agent-config-actions-ids";
 
-const editableIds = new Set(
-  AGENT_ROLES.filter(
-    (role) =>
-      role.priority === "P0-IA" ||
-      role.id === "AG-05" ||
-      role.id === "AG-06" ||
-      role.id === "AG-07" ||
-      role.id === "AG-08" ||
-      role.id === "AG-09" ||
-      role.id === "AG-10" ||
-      role.id === "AG-11",
-  ).map((role) => role.id),
-);
-
-export type SaveAgentConfigState = { error: string | null; message: string | null };
+export type { SaveAgentConfigState } from "@/server/agent-config-actions-ids";
 
 export async function saveAgentConfigAction(
   _state: SaveAgentConfigState,
@@ -33,7 +22,7 @@ export async function saveAgentConfigAction(
   }
 
   const agentId = String(formData.get("agentId") ?? "").trim().toUpperCase();
-  if (!editableIds.has(agentId)) {
+  if (!editableAgentConfigIds.has(agentId)) {
     return { error: "Solo se puede editar presupuesto de P0-IA y AG-05…11 en este piloto.", message: null };
   }
 

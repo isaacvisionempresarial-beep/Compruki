@@ -1,10 +1,14 @@
-import { type CatalogProduct, type ProductDraft } from "@/lib/catalog";
+import { type CatalogProduct } from "@/lib/catalog";
 import { DEMO_USER } from "@/lib/demo-account";
 import { emptyMedia } from "@/server/catalog-store-io";
 import { getProductBySku } from "@/server/catalog-store-read";
 import { saveProduct } from "@/server/catalog-store-mutate";
 import type { ContentDraftApplyInput } from "@/server/catalog-store-content-types";
 import { proposeDraftFields } from "@/server/catalog-store-content-shared";
+import {
+  contentDraftLead,
+  productToContentDraft,
+} from "@/server/catalog-store-content-apply-draft";
 
 export async function appendProductAnswerLine(
   sku: string,
@@ -17,24 +21,7 @@ export async function appendProductAnswerLine(
   if (!trimmed) return { error: "Escribe la respuesta que quieres anotar en la ficha.", product: null };
 
   const nextAnswers = product.answers.trim() ? `${product.answers.trim()}\n${trimmed}` : trimmed;
-  const draft: ProductDraft = {
-    id: product.id,
-    title: product.title,
-    description: product.description,
-    highlights: product.highlights,
-    answers: nextAnswers.slice(0, 4000),
-    sku: product.sku,
-    externalRef: product.externalRef,
-    category: product.category,
-    price: product.price,
-    cost: product.cost,
-    shipping: product.shipping,
-    commissions: product.commissions,
-    published: product.published,
-    available: product.available,
-    variants: product.variants,
-    sizeKind: product.sizeKind ?? "",
-  };
+  const draft = productToContentDraft(product, { answers: nextAnswers.slice(0, 4000) });
   return saveProduct(draft, actorName, emptyMedia(), "Anotó una respuesta para el comprador.");
 }
 
@@ -54,32 +41,8 @@ export async function applyApprovedContentDraft(
     proposed.answers.trim() === product.answers.trim();
   if (sameText) return { error: null, applied: false };
 
-  const draft: ProductDraft = {
-    id: product.id,
-    title: proposed.title,
-    description: proposed.description,
-    highlights: proposed.highlights,
-    answers: proposed.answers,
-    sku: product.sku,
-    externalRef: product.externalRef,
-    category: product.category,
-    price: product.price,
-    cost: product.cost,
-    shipping: product.shipping,
-    commissions: product.commissions,
-    published: product.published,
-    available: product.available,
-    variants: product.variants,
-    sizeKind: product.sizeKind ?? "",
-  };
-
-  const lead =
-    input.channel === "ficha"
-      ? "Borrador de ficha aprobado."
-      : input.channel === "anuncio"
-        ? "Borrador de anuncio aprobado."
-        : "Borrador de WhatsApp aprobado.";
-  const result = await saveProduct(draft, actorName, emptyMedia(), lead);
+  const draft = productToContentDraft(product, proposed);
+  const result = await saveProduct(draft, actorName, emptyMedia(), contentDraftLead(input.channel));
   if (result.error || !result.product) {
     return { error: result.error ?? "No se pudo aplicar el borrador al catálogo.", applied: false };
   }
