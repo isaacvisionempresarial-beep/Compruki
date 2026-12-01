@@ -4,8 +4,7 @@ import { CloseSheet } from "@/components/panel/close-sheet";
 import { DashboardProductsEmpty } from "@/components/panel/dashboard-products-empty";
 import { DashboardProductsHeader } from "@/components/panel/dashboard-products-header";
 import { DashboardProductsTable } from "@/components/panel/dashboard-products-table";
-import { type Period } from "@/lib/demo-data";
-import { type CloseBasis, type CostGuide, type PriceGuide, type ProductResult, type SizeGuide, type StoreOrder } from "@/lib/store-order";
+import type { DashboardProductSectionProps } from "@/components/panel/dashboard-products-props";
 export { productSearchHaystack } from "@/components/panel/dashboard-product-helpers";
 
 export function DashboardProductSection({
@@ -20,19 +19,7 @@ export function DashboardProductSection({
   priceGuides,
   costGuides,
   canManageOrderMoney,
-}: {
-  productResults: ProductResult[];
-  productRows: ProductResult[];
-  widerStorePeriod: Period | null;
-  storePeriod: Period;
-  basis: CloseBasis;
-  storeInPeriod: StoreOrder[];
-  storeOrders: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-}) {
+}: DashboardProductSectionProps) {
   return (
     <section className="mt-4" aria-labelledby="por-producto">
       <DashboardProductsHeader productCount={productResults.length} />

@@ -1,8 +1,8 @@
 "use client";
 
-import type { RefObject } from "react";
 import { Icon } from "@/components/icons";
 import { PanelShellHeaderAccount } from "@/components/panel/panel-shell-header-account";
+import type { PanelShellHeaderProps } from "@/components/panel/panel-shell-header-props";
 
 export function PanelShellHeader({
   menuButtonRef,
@@ -14,17 +14,7 @@ export function PanelShellHeader({
   initials,
   actorName,
   roleLabel,
-}: {
-  menuButtonRef: RefObject<HTMLButtonElement | null>;
-  open: boolean;
-  onOpenMenu: () => void;
-  query: string;
-  onQueryChange: (value: string) => void;
-  storeName: string;
-  initials: string;
-  actorName: string;
-  roleLabel: string;
-}) {
+}: PanelShellHeaderProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-canvas/95 px-4 py-2 backdrop-blur lg:px-8">
       <div className="flex items-center gap-2">

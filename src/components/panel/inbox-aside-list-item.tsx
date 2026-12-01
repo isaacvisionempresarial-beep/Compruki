@@ -2,10 +2,10 @@
 
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
-import { formatWindowLeft } from "@/lib/format";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { InboxAsideListItemBadges } from "@/components/panel/inbox-aside-list-item-badges";
 import { InboxAsideListItemMeta } from "@/components/panel/inbox-aside-list-item-meta";
+import { inboxAsideListItemDerived } from "@/components/panel/inbox-aside-list-item-derived";
 
 export function InboxAsideListItem({
   item,
@@ -22,9 +22,7 @@ export function InboxAsideListItem({
   openConversation: (conversationId: string, opts?: { claimIfFree?: boolean }) => void;
   assigneeName: (userId: string) => string;
 }) {
-  const awaiting = item.lastDirection === "inbound" && item.status !== "closed";
-  const windowLeft =
-    awaiting && item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, nowTick) : null;
+  const { awaiting, windowLeft } = inboxAsideListItemDerived(item, nowTick);
 
   return (
     <li className="border-b border-line/80 last:border-0">

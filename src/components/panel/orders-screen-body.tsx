@@ -3,10 +3,7 @@ import { DispatchSheet } from "@/components/panel/orders-dispatch-sheet";
 import { OrdersListSection } from "@/components/panel/orders-list-section";
 import { OrdersScreenEmpty } from "@/components/panel/orders-screen-empty";
 import { OrdersSummarySection } from "@/components/panel/orders-summary-section";
-import type { useOrdersScreenState } from "@/components/panel/use-orders-screen-state";
-import { type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
-
-type OrdersScreenState = ReturnType<typeof useOrdersScreenState>;
+import type { OrdersScreenBodyProps } from "@/components/panel/orders-screen-body-props";
 
 export function OrdersScreenBody({
   orders,
@@ -15,14 +12,7 @@ export function OrdersScreenBody({
   costGuides,
   canManageOrderMoney,
   screen,
-}: {
-  orders: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-  screen: OrdersScreenState;
-}) {
+}: OrdersScreenBodyProps) {
   const guides = { sizeGuides, priceGuides, costGuides, canManageOrderMoney };
   return (
     <>

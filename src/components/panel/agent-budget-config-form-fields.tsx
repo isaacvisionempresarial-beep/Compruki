@@ -1,8 +1,8 @@
 "use client";
 
-import type { SaveAgentConfigState } from "@/server/agent-config-actions";
-import type { AgentBudgetRoleCard } from "@/components/panel/agent-budget-config-form-types";
+import type { AgentBudgetConfigFormFieldsProps } from "@/components/panel/agent-budget-config-form-fields-props";
 import { AgentBudgetConfigFormFieldsInputs } from "@/components/panel/agent-budget-config-form-fields-inputs";
+import { AgentBudgetConfigFormFieldsStatus } from "@/components/panel/agent-budget-config-form-fields-status";
 
 export function AgentBudgetConfigFormFields({
   role,
@@ -13,16 +13,7 @@ export function AgentBudgetConfigFormFields({
   pending,
   state,
   action,
-}: {
-  role: AgentBudgetRoleCard;
-  enabled: boolean;
-  budget: number;
-  notes: string;
-  canEdit: boolean;
-  pending: boolean;
-  state: SaveAgentConfigState;
-  action: (payload: FormData) => void;
-}) {
+}: AgentBudgetConfigFormFieldsProps) {
   return (
     <>
       <form action={action} className="mt-3 grid gap-2">
@@ -49,16 +40,7 @@ export function AgentBudgetConfigFormFields({
           </button>
         </nav>
       </form>
-      {state.error ? (
-        <p role="alert" className="mt-2 text-sm font-medium text-danger">
-          {state.error}
-        </p>
-      ) : null}
-      {state.message ? (
-        <p role="status" className="mt-2 text-sm font-medium text-accent-strong">
-          {state.message}
-        </p>
-      ) : null}
+      <AgentBudgetConfigFormFieldsStatus state={state} />
     </>
   );
 }

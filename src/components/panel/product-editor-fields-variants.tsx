@@ -2,6 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import { Field, inputClass } from "@/components/panel/product-editor-shared";
+import { ProductEditorFieldsVariantsSizeKind } from "@/components/panel/product-editor-fields-variants-size-kind";
 
 export function ProductEditorFieldsVariants({
   variantsText,
@@ -35,28 +36,7 @@ export function ProductEditorFieldsVariants({
         />
       </Field>
       {variantsText.trim() ? (
-        <div className="mt-1 flex flex-wrap gap-3 text-[11px]">
-          <label className="inline-flex items-center gap-1.5">
-            <input
-              type="radio"
-              name="sizeKind"
-              value="talla"
-              checked={sizeKind === "talla"}
-              onChange={() => setSizeKind("talla")}
-            />
-            Tallas
-          </label>
-          <label className="inline-flex items-center gap-1.5">
-            <input
-              type="radio"
-              name="sizeKind"
-              value="tamano"
-              checked={sizeKind === "tamano"}
-              onChange={() => setSizeKind("tamano")}
-            />
-            Tamaños
-          </label>
-        </div>
+        <ProductEditorFieldsVariantsSizeKind sizeKind={sizeKind} setSizeKind={setSizeKind} />
       ) : null}
     </div>
   );

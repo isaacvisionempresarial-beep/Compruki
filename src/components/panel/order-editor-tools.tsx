@@ -2,14 +2,8 @@ import { OrderEditorToolsActions } from "@/components/panel/order-editor-tools-a
 import { OrderEditorToolsBlocked } from "@/components/panel/order-editor-tools-blocked";
 import { OrderEditorToolsEmpty } from "@/components/panel/order-editor-tools-empty";
 import { OrderEditorToolsPreviews } from "@/components/panel/order-editor-tools-previews";
-import {
-  actionsFor,
-  confirmSizeError,
-  prepareDropiError,
-  resolveIncidenceError,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { orderEditorToolsGate } from "@/components/panel/order-editor-tools-gate";
+import { type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 type ActionFn = (payload: FormData) => void;
 
@@ -28,10 +22,7 @@ export function OrderEditorTools({
   pending: boolean;
   error: string | null;
 }) {
-  const actions = actionsFor(order, sizeGuides);
-  const confirmBlocked = order.status === "pendiente_confirmacion" ? confirmSizeError(order, sizeGuides) : null;
-  const resolveBlocked = resolveIncidenceError(order);
-  const hasTools = actions.length > 0 || prepareDropiError(order) || resolveBlocked || confirmBlocked;
+  const { actions, confirmBlocked, resolveBlocked, hasTools } = orderEditorToolsGate(order, sizeGuides);
 
   return (
     <section

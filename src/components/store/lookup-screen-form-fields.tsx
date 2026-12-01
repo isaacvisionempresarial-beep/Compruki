@@ -1,4 +1,4 @@
-import { lookupInputClass } from "@/components/store/lookup-screen-shared";
+import { LookupScreenFormInputs } from "@/components/store/lookup-screen-form-inputs";
 
 export function LookupScreenFormFields({
   number,
@@ -23,42 +23,7 @@ export function LookupScreenFormFields({
           <span className="mt-0.5 block">10 dígitos, inicia en 3. Debe coincidir.</span>
         </li>
       </ul>
-      <div>
-        <label htmlFor="number" className="mb-1 block text-sm font-semibold">
-          Número del pedido
-        </label>
-        <input
-          id="number"
-          name="number"
-          required
-          autoComplete="off"
-          inputMode="text"
-          placeholder="P-2001"
-          value={number}
-          onChange={(event) => setNumber(event.target.value)}
-          className={lookupInputClass}
-        />
-        <p className="mt-1 text-xs text-muted">Consultar no cobra ni cambia el total guardado.</p>
-      </div>
-      <div>
-        <label htmlFor="phone" className="mb-1 block text-sm font-semibold">
-          Celular
-        </label>
-        <input
-          id="phone"
-          name="phone"
-          required
-          inputMode="tel"
-          autoComplete="tel"
-          value={phone}
-          onChange={(event) => setPhone(event.target.value)}
-          className={lookupInputClass}
-        />
-        <p className="mt-1 text-xs text-muted">
-          El mismo de 10 dígitos que dejaste al pedir. Sin número y celular válidos el botón queda bloqueado. Consultar no
-          cobra ni cambia el total guardado.
-        </p>
-      </div>
+      <LookupScreenFormInputs number={number} setNumber={setNumber} phone={phone} setPhone={setPhone} />
     </>
   );
 }

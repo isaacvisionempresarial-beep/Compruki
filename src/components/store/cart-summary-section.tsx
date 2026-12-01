@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { CartSummarySectionActions } from "@/components/store/cart-summary-section-actions";
 export { CartLayoutHeaders } from "@/components/store/cart-summary-layout-headers";
+import { CartSummarySectionBody } from "@/components/store/cart-summary-section-body";
 import { formatCop } from "@/lib/format";
 
 export function CartSummarySection({
@@ -37,27 +36,12 @@ export function CartSummarySection({
         </p>
         <p className="mt-2 text-[11px] leading-4 text-muted">Envío aparte. Confirmar en el pago no cobra.</p>
       </div>
-      <div className="space-y-2 px-3.5 py-3">
-        <CartSummarySectionActions
-          canContinue={canContinue}
-          rowCount={rowCount}
-          blockedHint={blockedHint}
-        />
-        <p className="text-[11px] leading-4 text-muted">
-          {rowCount === 0
-            ? "Ver productos no registra pedido ni cobra."
-            : buyerName
-              ? `Entraste como ${buyerName}. Continuar no confirma ni cobra.`
-              : "Para pagar necesitas entrar con tu cuenta. Continuar no confirma ni cobra."}
-        </p>
-        <Link
-          href="/tienda"
-          title="Seguir viendo no cambia precios ni crea pedido."
-          className="inline-flex text-xs font-semibold text-accent-strong hover:underline"
-        >
-          Seguir mirando la tienda
-        </Link>
-      </div>
+      <CartSummarySectionBody
+        rowCount={rowCount}
+        canContinue={canContinue}
+        blockedHint={blockedHint}
+        buyerName={buyerName}
+      />
     </aside>
   );
 }

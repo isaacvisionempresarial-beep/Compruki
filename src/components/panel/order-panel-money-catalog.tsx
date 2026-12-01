@@ -1,12 +1,13 @@
 "use client";
 
 import { useActionState } from "react";
-import { adoptCatalogCosts, catalogCostLines, catalogCostMix, type CostGuide, type StoreOrder } from "@/lib/store-order";
+import { type CostGuide, type StoreOrder } from "@/lib/store-order";
 import { applyCatalogCostAction } from "@/server/store-actions";
 import { initialState } from "@/components/panel/order-panel-shared";
-import { CatalogCostFormCopy, catalogCostPreview } from "@/components/panel/catalog-cost-form-copy";
+import { CatalogCostFormCopy } from "@/components/panel/catalog-cost-form-copy";
 import { CatalogCostFormTools } from "@/components/panel/order-panel-money-catalog-tools";
 import { catalogCostFormHelp } from "@/components/panel/order-panel-money-catalog-copy";
+import { catalogCostFormDerived } from "@/components/panel/order-panel-money-catalog-derived";
 
 export function CatalogCostForm({
   order,
@@ -18,14 +19,9 @@ export function CatalogCostForm({
   canManageOrderMoney: boolean;
 }) {
   const [costState, costAction, costPending] = useActionState(applyCatalogCostAction, initialState);
-  const adopted = adoptCatalogCosts(order, guides);
-  const mix = catalogCostMix(order.lines, adopted.lines);
-  const mixed = mix.filled && mix.replaced;
-  const replacing = adopted.mode === "reemplazar";
-  if (adopted.mode === "igual" && !adopted.error && catalogCostLines(order, guides).length === 0) return null;
-  const ready = !adopted.error && adopted.mode !== "igual";
-  const canSave = ready;
-  const preview = ready ? catalogCostPreview(order, adopted.lines) : null;
+  const derived = catalogCostFormDerived(order, guides);
+  if (!derived) return null;
+  const { adopted, mixed, replacing, ready, canSave, preview } = derived;
 
   return (
     <form

@@ -1,9 +1,9 @@
 "use client";
 
+import { InboxComposerFormBodyTemplates } from "@/components/panel/inbox-composer-form-body-templates";
 import { InboxComposerFormCompose } from "@/components/panel/inbox-composer-form-compose";
 import type { InboxComposerFormProps } from "@/components/panel/inbox-composer-form-types";
 import { InboxComposerFormSendFeedback } from "@/components/panel/inbox-composer-form-send-feedback";
-import { InboxComposerTemplates } from "@/components/panel/inbox-composer-templates";
 
 export function InboxComposerFormBody(props: InboxComposerFormProps) {
   return (
@@ -46,18 +46,7 @@ export function InboxComposerFormBody(props: InboxComposerFormProps) {
         nextReply={props.nextReply}
         openNextReply={props.openNextReply}
       />
-      <InboxComposerTemplates
-        withinCustomerWindow={props.withinCustomerWindow}
-        templates={props.templates}
-        templateKey={props.templateKey}
-        setTemplateKey={props.setTemplateKey}
-        selectedTemplate={props.selectedTemplate}
-        templatePositions={props.templatePositions}
-        templateVarValues={props.templateVarValues}
-        setTemplateVarValues={props.setTemplateVarValues}
-        templateValuesJoined={props.templateValuesJoined}
-        sending={props.sending}
-      />
+      <InboxComposerFormBodyTemplates {...props} />
     </>
   );
 }

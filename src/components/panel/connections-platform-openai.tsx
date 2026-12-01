@@ -1,4 +1,5 @@
-import type { ProbeOpenAIState } from "@/server/openai-actions";
+import { ConnectionsPlatformOpenAIProbe } from "@/components/panel/connections-platform-openai-probe";
+import type { ConnectionsPlatformOpenAIProps } from "@/components/panel/connections-platform-openai-props";
 
 export function ConnectionsPlatformOpenAI({
   openaiConnected,
@@ -7,14 +8,7 @@ export function ConnectionsPlatformOpenAI({
   openaiProbe,
   openaiAction,
   openaiPending,
-}: {
-  openaiConnected: boolean;
-  openaiKeyConfigured: boolean;
-  canProbeOpenAI: boolean;
-  openaiProbe: ProbeOpenAIState;
-  openaiAction: (payload: FormData) => void;
-  openaiPending: boolean;
-}) {
+}: ConnectionsPlatformOpenAIProps) {
   return (
     <li className="rounded-[10px] border border-line px-3 py-2 sm:col-span-2">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">OpenAI</p>
@@ -33,31 +27,12 @@ export function ConnectionsPlatformOpenAI({
               ? "Hay OPENAI_API_KEY. Prueba la conexión; el checkout no depende de OpenAI."
               : "Falta OPENAI_API_KEY en el servidor. El checkout no depende de OpenAI.")}
       </p>
-      {canProbeOpenAI ? (
-        <form action={openaiAction} className="mt-2">
-          <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-            <button
-              type="submit"
-              disabled={openaiPending}
-              title="No envía datos de la tienda."
-              className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-60"
-            >
-              {openaiPending ? "Probando…" : "Probar OpenAI"}
-            </button>
-          </nav>
-        </form>
-      ) : null}
-      {openaiProbe.error ? (
-        <p role="alert" className="mt-2 text-sm font-medium text-danger">
-          {openaiProbe.error}
-        </p>
-      ) : null}
-      {openaiProbe.result?.ok ? (
-        <p role="status" className="mt-2 text-sm font-medium text-accent-strong">
-          {openaiProbe.result.detail}
-        </p>
-      ) : null}
+      <ConnectionsPlatformOpenAIProbe
+        canProbeOpenAI={canProbeOpenAI}
+        openaiAction={openaiAction}
+        openaiPending={openaiPending}
+        openaiProbe={openaiProbe}
+      />
     </li>
   );
 }

@@ -1,17 +1,13 @@
 "use client";
 
-import { orderGrid, rowWarnings } from "@/components/panel/orders-screen-shared";
+import { orderGrid } from "@/components/panel/orders-screen-shared";
+import { ordersListRowDerived } from "@/components/panel/orders-list-row-derived";
 import { OrdersListRowMeta } from "@/components/panel/orders-list-row-meta";
 import { OrdersListRowNotes } from "@/components/panel/orders-list-row-notes";
 import { cx } from "@/lib/cx";
 import { formatDay } from "@/lib/format";
 import {
-  accountHoldNote,
-  costDrift,
-  costDriftNote,
-  orderCostCopyNote,
   orderFocusHref,
-  orderPriceStayNote,
   type CostGuide,
   type PriceGuide,
   type SizeGuide,
@@ -31,11 +27,13 @@ export function OrdersListRow({
   costGuides: CostGuide[];
   canManageOrderMoney: boolean;
 }) {
-  const notes = rowWarnings(order, sizeGuides, canManageOrderMoney);
-  const drift = orderPriceStayNote(order, priceGuides);
-  const costNote = costDriftNote(costDrift(order, costGuides));
-  const copyNote = orderCostCopyNote(order, costGuides);
-  const hold = drift || costNote ? accountHoldNote(order.status) : "";
+  const { notes, drift, costNote, copyNote, hold } = ordersListRowDerived(
+    order,
+    sizeGuides,
+    priceGuides,
+    costGuides,
+    canManageOrderMoney,
+  );
 
   return (
     <li>

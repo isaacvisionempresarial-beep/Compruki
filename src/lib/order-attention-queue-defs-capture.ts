@@ -1,4 +1,3 @@
-import { needsClosedDepartment, needsDepartment } from "@/lib/order-edit-gates";
 import { buyerNoteQueueNote, needsBuyerNoteReview } from "@/lib/order-flags";
 import {
   confirmQueueNote,
@@ -9,6 +8,7 @@ import {
 } from "@/lib/order-size";
 import type { AttentionOrder } from "@/lib/order-attention-types";
 import type { AttentionQueueDef } from "@/lib/order-attention-queue-defs-type";
+import { attentionQueueDefsCaptureDept } from "@/lib/order-attention-queue-defs-capture-dept";
 
 export function attentionQueueDefsCapture<T extends AttentionOrder>(
   guides: SizeGuide[] = [],
@@ -41,23 +41,6 @@ export function attentionQueueDefsCapture<T extends AttentionOrder>(
       match: (order) => needsSize(order, guides),
       note: (order) => missingSizeQueueNote(order, guides),
     },
-    {
-      id: "cola-departamento",
-      title: "Falta el departamento",
-      hint: "Pedidos que todavía se pueden corregir y no tienen departamento. El total guardado no cambia.",
-      short: "departamento",
-      cta: "Anotar departamento",
-      match: needsDepartment,
-      note: () => "Falta el departamento. El total guardado no cambia.",
-    },
-    {
-      id: "cola-departamento-cerrado",
-      title: "Falta el departamento y la entrega ya no se corrige",
-      hint: "Están en transporte, entregados o devueltos. Anotar el departamento no cambia el estado ni el cobro. El total guardado no cambia.",
-      short: "departamento cerrado",
-      cta: "Anotar departamento",
-      match: needsClosedDepartment,
-      note: () => "Falta el departamento. La entrega ya no se corrige. El total guardado no cambia.",
-    },
+    ...attentionQueueDefsCaptureDept<T>(),
   ];
 }

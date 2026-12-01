@@ -2,10 +2,11 @@
 
 import { useActionState } from "react";
 import { saveDeliveryAction } from "@/server/store-actions";
-import { FormTools, initialState } from "@/components/panel/order-panel-shared";
+import { initialState } from "@/components/panel/order-panel-shared";
 import { DeliveryFields } from "@/components/panel/order-panel-delivery-fields";
 import { useDeliveryFormState } from "@/components/panel/use-delivery-form-state";
 import type { StoreOrder } from "@/lib/store-order";
+import { DeliveryFormFooter } from "@/components/panel/order-panel-delivery-form-footer";
 
 export function DeliveryForm({ order }: { order: StoreOrder }) {
   const fields = useDeliveryFormState(order);
@@ -36,28 +37,14 @@ export function DeliveryForm({ order }: { order: StoreOrder }) {
         setReference={fields.setReference}
         providerRef={order.providerRef}
       />
-      {fields.previewText ? (
-        <p className="text-sm leading-5 text-ink">
-          Si guardas, el texto para Dropi queda así. Dropi no está conectado: no crea el pedido ahí. El total guardado no cambia.
-          <span className="mt-1 block whitespace-pre-line font-normal text-muted">{fields.previewText}</span>
-        </p>
-      ) : null}
-      {deliveryState.orderId === order.id && deliveryState.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {deliveryState.error}
-        </p>
-      ) : null}
-      <FormTools>
-        <button
-          type="submit"
-          disabled={deliveryPending || !fields.canSave}
-          className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold ${
-            deliveryPending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"
-          }`}
-        >
-          {deliveryPending ? "Guardando…" : "Guardar entrega"}
-        </button>
-      </FormTools>
+      <DeliveryFormFooter
+        orderId={order.id}
+        previewText={fields.previewText}
+        deliveryStateOrderId={deliveryState.orderId}
+        deliveryError={deliveryState.error}
+        deliveryPending={deliveryPending}
+        canSave={fields.canSave}
+      />
     </form>
   );
 }

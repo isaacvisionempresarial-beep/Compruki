@@ -4,6 +4,8 @@ import type { Dispatch, SetStateAction } from "react";
 import type { CatalogProduct } from "@/lib/catalog";
 import { PhotoCarousel } from "@/components/photo-carousel";
 import { ProductEditorMediaGalleryRemove } from "@/components/panel/product-editor-media-gallery-remove";
+import { ProductEditorMediaGalleryEmpty } from "@/components/panel/product-editor-media-gallery-empty";
+import { productEditorMediaGallerySlides } from "@/components/panel/product-editor-media-gallery-slides";
 
 type SavedImage = { id: string };
 
@@ -25,24 +27,13 @@ export function ProductEditorMediaGallery({
   setRemoved: Dispatch<SetStateAction<string[]>>;
 }) {
   if (savedImages.length === 0 && pendingPreviews.length === 0) {
-    return <p className="mt-2 text-[11px] text-muted">Sin fotos todavía.</p>;
+    return <ProductEditorMediaGalleryEmpty />;
   }
 
   return (
     <div className="mt-2">
       <PhotoCarousel
-        slides={[
-          ...savedImages.map((asset) => ({
-            key: asset.id,
-            src: `/panel/imagen/${product?.sku}?m=${asset.id}`,
-            alt: "",
-          })),
-          ...pendingPreviews.map((url) => ({
-            key: url,
-            src: url,
-            alt: "Vista previa de una foto nueva",
-          })),
-        ]}
+        slides={productEditorMediaGallerySlides(product?.sku, savedImages, pendingPreviews)}
         label="Fotos del producto"
         photoTitle="Foto del producto"
         moveTitle="Pasar foto"

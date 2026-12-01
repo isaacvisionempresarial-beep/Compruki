@@ -1,4 +1,5 @@
 import type { OrderPreparePack } from "@/server/agent-order-prepare";
+import { OrderPreparePanelPackBodyCopyStatus } from "@/components/panel/order-prepare-panel-pack-body-copy-status";
 
 export function OrderPreparePanelPackBody({
   pack,
@@ -46,16 +47,7 @@ export function OrderPreparePanelPackBody({
           {copied === "ok" ? "Texto copiado" : "Copiar texto"}
         </button>
       </nav>
-      {copied === "ok" ? (
-        <p role="status" className="text-xs text-accent-strong">
-          Listo para pegarlo a mano. Desde aquí no se crea el pedido afuera.
-        </p>
-      ) : null}
-      {copied === "fail" ? (
-        <p role="alert" className="text-xs text-danger">
-          No se pudo copiar.
-        </p>
-      ) : null}
+      <OrderPreparePanelPackBodyCopyStatus copied={copied} />
     </>
   );
 }

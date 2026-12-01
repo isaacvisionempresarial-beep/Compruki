@@ -4,8 +4,8 @@ import { useActionState, useState } from "react";
 import { type CustomerOrder } from "@/lib/store-order";
 import { chooseCustomerSizeAction } from "@/server/customer-lookup";
 import { sizeInitial, type CustomerImages, type CustomerSizeChoice } from "@/components/store/confirmation-shared";
-import { CustomerSizeFormLine } from "@/components/store/confirmation-customer-size-line";
 import { CustomerSizeFormFooter } from "@/components/store/confirmation-customer-size-form-footer";
+import { CustomerSizeFormLines } from "@/components/store/confirmation-customer-size-form-lines";
 import {
   customerSizeFormLabels,
   customerSizeFormPreview,
@@ -35,21 +35,15 @@ export function CustomerSizeForm({
       <input type="hidden" name="token" value={token} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Líneas</p>
       <h2 className="mt-0.5 text-sm font-semibold">Productos</h2>
-      <ul className="mt-2 space-y-2">
-        {order.lines.map((line, index) => (
-          <CustomerSizeFormLine
-            key={`${line.sku}:${line.variant ?? ""}:${index}`}
-            line={line}
-            index={index}
-            choice={choices[index] ?? null}
-            images={images}
-            picked={picked[index] ?? ""}
-            onPick={(value) =>
-              setPicked((current) => current.map((item, position) => (position === index ? value : item)))
-            }
-          />
-        ))}
-      </ul>
+      <CustomerSizeFormLines
+        order={order}
+        images={images}
+        choices={choices}
+        picked={picked}
+        onPick={(index, value) =>
+          setPicked((current) => current.map((item, position) => (position === index ? value : item)))
+        }
+      />
       <CustomerSizeFormFooter
         order={order}
         hint={hint}

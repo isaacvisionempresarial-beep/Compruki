@@ -1,22 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import type { Dispatch, SetStateAction } from "react";
 import { setInboxArrivalChimeMuted } from "@/lib/inbox-arrival-chime";
 import { inboxBtn as btn } from "@/lib/inbox-shared";
-import { subscribePanelPush } from "@/lib/panel-push";
+import { InboxScreenToolbarUtilitiesNotify } from "@/components/panel/inbox-screen-toolbar-utilities-notify";
+import type { InboxScreenToolbarUtilitiesProps } from "@/components/panel/inbox-screen-toolbar-utilities-props";
 
 export function InboxScreenToolbarUtilities({
   chimeMuted,
   setChimeMuted,
   notifyOffer,
   setNotifyOffer,
-}: {
-  chimeMuted: boolean;
-  setChimeMuted: Dispatch<SetStateAction<boolean>>;
-  notifyOffer: boolean;
-  setNotifyOffer: Dispatch<SetStateAction<boolean>>;
-}) {
+}: InboxScreenToolbarUtilitiesProps) {
   return (
     <div className="flex items-center gap-1 border-l border-line pl-1.5">
       <button
@@ -36,25 +31,7 @@ export function InboxScreenToolbarUtilities({
       >
         {chimeMuted ? "Mute" : "Sonido"}
       </button>
-      {notifyOffer ? (
-        <button
-          type="button"
-          className={btn}
-          title="Activar avisos push (WhatsApp, pedidos, incidencias) aunque el panel esté cerrado"
-          onClick={() => {
-            void subscribePanelPush().then((result) => {
-              setNotifyOffer(
-                typeof Notification !== "undefined" && Notification.permission === "default",
-              );
-              if (!result.ok && typeof Notification !== "undefined") {
-                setNotifyOffer(Notification.permission === "default");
-              }
-            });
-          }}
-        >
-          Avisos
-        </button>
-      ) : null}
+      {notifyOffer ? <InboxScreenToolbarUtilitiesNotify setNotifyOffer={setNotifyOffer} /> : null}
       <Link href="/panel/whatsapp" className={btn} title="Conexión Meta WhatsApp">
         Meta
       </Link>

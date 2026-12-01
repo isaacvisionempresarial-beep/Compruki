@@ -1,17 +1,8 @@
 "use client";
 
-import { type Period } from "@/lib/demo-data";
-import type { SizeKind } from "@/lib/catalog";
-import {
-  type CloseBasis,
-  type CostGuide,
-  type PriceGuide,
-  type ProductResult,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
 import { ProfitabilityResultsPanelTable } from "@/components/panel/profitability-results-panel-table";
 import { ProfitabilityResultsPanelIntro } from "@/components/panel/profitability-results-panel-intro";
+import type { ProfitabilityResultsPanelProps } from "@/components/panel/profitability-results-panel-props";
 
 export function ProfitabilityResultsPanel({
   results,
@@ -27,21 +18,7 @@ export function ProfitabilityResultsPanel({
   holds,
   periodShift,
   canManageOrderMoney,
-}: {
-  results: ProductResult[];
-  visible: ProductResult[];
-  wider: Period | null;
-  storePeriod: Period;
-  basis: CloseBasis;
-  spanOrders: StoreOrder[];
-  orders: StoreOrder[];
-  guides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  holds: Map<string, { orders: number; kind: SizeKind }>;
-  periodShift: string;
-  canManageOrderMoney: boolean;
-}) {
+}: ProfitabilityResultsPanelProps) {
   return (
     <>
       <ProfitabilityResultsPanelIntro canManageOrderMoney={canManageOrderMoney} />

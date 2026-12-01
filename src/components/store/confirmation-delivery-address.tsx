@@ -3,6 +3,7 @@
 import { useConfirmationDeliveryAddressLists } from "@/components/store/confirmation-delivery-address-lists";
 import { ConfirmationDeliveryAddressContact } from "@/components/store/confirmation-delivery-address-contact";
 import { ConfirmationDeliveryAddressPlace } from "@/components/store/confirmation-delivery-address-place";
+import type { ConfirmationDeliveryAddressProps } from "@/components/store/confirmation-delivery-address-props";
 
 export function ConfirmationDeliveryAddress({
   customerName,
@@ -19,22 +20,7 @@ export function ConfirmationDeliveryAddress({
   setAddress,
   reference,
   setReference,
-}: {
-  customerName: string;
-  setCustomerName: (value: string) => void;
-  phone: string;
-  setPhone: (value: string) => void;
-  documentId: string;
-  setDocumentId: (value: string) => void;
-  department: string;
-  setDepartment: (value: string) => void;
-  city: string;
-  setCity: (value: string) => void;
-  address: string;
-  setAddress: (value: string) => void;
-  reference: string;
-  setReference: (value: string) => void;
-}) {
+}: ConfirmationDeliveryAddressProps) {
   const { departments, cities } = useConfirmationDeliveryAddressLists(department, city);
 
   return (

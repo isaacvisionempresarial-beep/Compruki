@@ -1,0 +1,46 @@
+body {
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid #25c7a5;
+  outline-offset: 2px;
+}
+
+.elevate-1 {
+  box-shadow:
+    0 2px 4px -1px rgb(34 38 56 / 0.04),
+    0 4px 8px -2px rgb(34 38 56 / 0.03);
+}
+
+.elevate-3 {
+  box-shadow:
+    0 20px 28px -6px rgb(23 26 40 / 0.12),
+    0 8px 12px -4px rgb(23 26 40 / 0.06);
+}
+
+::selection {
+  background: #222638;
+  color: #ffffff;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 70;
+  transform: translateY(-160%);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #222638;
+  padding: 0.6rem 0.9rem;
+  font-weight: 700;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid #25c7a5;
+  outline-offset: 2px;
+}

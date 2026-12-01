@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { lifecycleInitial } from "@/components/panel/product-editor-shared";
 import { ProductDangerZoneCopy } from "@/components/panel/product-danger-zone-copy";
+import { ProductDangerZoneStatus } from "@/components/panel/product-danger-zone-status";
 import { ProductDangerZoneTools } from "@/components/panel/product-danger-zone-tools";
 import type { CatalogProduct } from "@/lib/catalog";
 import { deactivateProductAction, deleteProductAction } from "@/server/catalog-actions";
@@ -37,16 +38,11 @@ export function ProductDangerZone({
         canManageCommerce={canManageCommerce}
         confirmDelete={confirmDelete}
       />
-      {deleteState.error || deactivateState.error ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          {deleteState.error ?? deactivateState.error}
-        </p>
-      ) : null}
-      {deactivateState.message ? (
-        <p role="status" className="mt-2 text-sm font-semibold text-accent-strong">
-          {deactivateState.message}
-        </p>
-      ) : null}
+      <ProductDangerZoneStatus
+        deleteError={deleteState.error}
+        deactivateError={deactivateState.error}
+        deactivateMessage={deactivateState.message}
+      />
       <ProductDangerZoneTools
         product={product}
         canDelete={canDelete}

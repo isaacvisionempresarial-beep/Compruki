@@ -1,5 +1,6 @@
 import { fieldClass } from "@/components/store/confirmation-shared";
 import { ConfirmationDeliveryField } from "@/components/store/confirmation-delivery-field";
+import { ConfirmationDeliveryAddressContactName } from "@/components/store/confirmation-delivery-address-contact-name";
 
 export function ConfirmationDeliveryAddressContact({
   customerName,
@@ -18,19 +19,7 @@ export function ConfirmationDeliveryAddressContact({
 }) {
   return (
     <>
-      <div className="sm:col-span-2">
-        <ConfirmationDeliveryField label="Nombre de quien recibe" htmlFor="customerName" hint="">
-          <input
-            id="customerName"
-            name="customerName"
-            required
-            autoComplete="name"
-            value={customerName}
-            onChange={(event) => setCustomerName(event.target.value)}
-            className={fieldClass}
-          />
-        </ConfirmationDeliveryField>
-      </div>
+      <ConfirmationDeliveryAddressContactName customerName={customerName} setCustomerName={setCustomerName} />
       <ConfirmationDeliveryField label="Celular" htmlFor="phone" hint="10 dígitos, empieza por 3. El total guardado no cambia.">
         <input
           id="phone"

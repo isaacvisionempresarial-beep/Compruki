@@ -2,16 +2,14 @@
 
 import { useActionState } from "react";
 import { inboxEmptyState as empty } from "@/lib/inbox-shared";
+import { useInboxActionsCoreCompose } from "@/components/panel/use-inbox-actions-core-compose";
 import {
   assignInboxConversationAction,
   createFollowupFromInboxAction,
-  draftInboxReplyAction,
   markAllInboxReadAction,
   openInboxByPhoneAction,
-  renameInboxContactAction,
   selectInboxConversationAction,
   sendInboxMessageAction,
-  signalInboxTypingAction,
   takeOverInboxBotAction,
   updateInboxStageAction,
 } from "@/server/whatsapp-inbox-actions";
@@ -25,9 +23,7 @@ export function useInboxActionsCore() {
   const [followState, followAction, following] = useActionState(createFollowupFromInboxAction, empty);
   const [openState, openAction, opening] = useActionState(openInboxByPhoneAction, empty);
   const [readState, readAction, markingRead] = useActionState(markAllInboxReadAction, empty);
-  const [renameState, renameAction, renaming] = useActionState(renameInboxContactAction, empty);
-  const [, typingAction] = useActionState(signalInboxTypingAction, empty);
-  const [draftState, draftAction, drafting] = useActionState(draftInboxReplyAction, empty);
+  const compose = useInboxActionsCoreCompose();
 
   return {
     selectState,
@@ -53,12 +49,6 @@ export function useInboxActionsCore() {
     readState,
     readAction,
     markingRead,
-    renameState,
-    renameAction,
-    renaming,
-    typingAction,
-    draftState,
-    draftAction,
-    drafting,
+    ...compose,
   };
 }

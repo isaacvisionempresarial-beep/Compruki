@@ -1,16 +1,11 @@
 import { useMemo } from "react";
-import { type Period } from "@/lib/demo-data";
 import { useDashboardPeriodProductResults } from "@/components/panel/use-dashboard-data-period-products";
+import type { UseDashboardDataPeriodArgs } from "@/components/panel/use-dashboard-data-period-args";
 import {
   ordersInSpan,
   periodCostShiftNote,
   summarizeStoreOrders,
   widerPeriodWithResults,
-  type CloseBasis,
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
 } from "@/lib/store-order";
 
 export function useDashboardDataPeriod({
@@ -22,16 +17,7 @@ export function useDashboardDataPeriod({
   storePeriod,
   basis,
   query,
-}: {
-  storeOrders: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  today: string;
-  storePeriod: Period;
-  basis: CloseBasis;
-  query: string;
-}) {
+}: UseDashboardDataPeriodArgs) {
   const storeInPeriod = useMemo(
     () => ordersInSpan(storeOrders, storePeriod, today, basis),
     [storeOrders, storePeriod, today, basis],
