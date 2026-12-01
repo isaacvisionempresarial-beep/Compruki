@@ -2,16 +2,7 @@
 
 import { moneyInput } from "@/components/panel/order-panel-shared";
 
-export function FreightMoneyField({
-  id,
-  name,
-  label,
-  value,
-  onChange,
-  canManageOrderMoney,
-  help,
-  show,
-}: {
+export function FreightMoneyField({ id, name, label, value, onChange, canManageOrderMoney, help, show }: {
   id: string;
   name: string;
   label: string;

@@ -6,8 +6,8 @@ import type { InboxScreenLayoutProps } from "@/components/panel/inbox-screen-lay
 import type { useInboxScreenActiveThread } from "@/components/panel/use-inbox-screen-active-thread";
 import type { useInboxScreenNavigation } from "@/components/panel/use-inbox-screen-navigation";
 import type { useInboxScreenSession } from "@/components/panel/use-inbox-screen-session";
-import { type InboxQuickReply } from "@/lib/inbox-quick-replies";
-import { type InboxAssignee, type InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
+import type { InboxQuickReply } from "@/lib/inbox-quick-replies";
+import type { InboxAssignee, InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 
 type Session = ReturnType<typeof useInboxScreenSession>;
 type Navigation = ReturnType<typeof useInboxScreenNavigation>;
@@ -28,21 +28,15 @@ export type BuildInboxScreenLayoutPropsInput = {
 export function buildInboxScreenLayoutProps(
   input: BuildInboxScreenLayoutPropsInput,
 ): InboxScreenLayoutProps {
-  const chrome = buildInboxScreenToolbarNotices({
-    roleLabel: input.roleLabel,
-    session: input.session,
-    navigation: input.navigation,
-    activeThread: input.activeThread,
-  });
+  const { session, navigation, activeThread } = input;
+  const chrome = buildInboxScreenToolbarNotices({ roleLabel: input.roleLabel, session, navigation, activeThread });
   const panes = buildInboxScreenAsideThread({
     actorUserId: input.actorUserId,
     assignees: input.assignees,
     businessPhoneLabel: input.businessPhoneLabel,
     templates: input.templates,
     quickReplies: input.quickReplies,
-    session: input.session,
-    navigation: input.navigation,
-    activeThread: input.activeThread,
+    session, navigation, activeThread,
   });
 
   return { ...chrome, ...panes };

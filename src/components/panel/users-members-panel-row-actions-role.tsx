@@ -1,12 +1,6 @@
 import type { TeamRole } from "@/server/team";
 
-export function UsersMembersPanelRowActionsRole({
-  membershipId,
-  activeRoles,
-  defaultRoleId,
-  roleUpdateAction,
-  updatingRole,
-}: {
+export function UsersMembersPanelRowActionsRole({ membershipId, activeRoles, defaultRoleId, roleUpdateAction, updatingRole }: {
   membershipId: string;
   activeRoles: TeamRole[];
   defaultRoleId: string;

@@ -5,12 +5,9 @@ import type { AgentRunStatus } from "@/server/agent-runs-types";
 import { agentRunInsertError } from "@/server/agent-runs-record-error";
 
 export async function recordAgentRun(input: {
-  agentId: string;
-  status: AgentRunStatus;
-  summary: string;
-  costEstimateCop?: number;
-  createdBy?: string | null;
-  actorName?: string | null;
+  agentId: string; status: AgentRunStatus;
+  summary: string; costEstimateCop?: number;
+  createdBy?: string | null; actorName?: string | null;
 }): Promise<{ error: string | null; id: string | null }> {
   try {
     const tenantId = await getPilotTenantId();
@@ -38,9 +35,6 @@ export async function recordAgentRun(input: {
 
     return { error: null, id: String(data.id) };
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo registrar la corrida.",
-      id: null,
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo registrar la corrida.", id: null };
   }
 }

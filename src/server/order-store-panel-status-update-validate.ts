@@ -1,11 +1,6 @@
 import {
-  confirmSizeError,
-  needsCustomerReason,
-  prepareDropiError,
-  resolveIncidenceError,
-  validateCustomerReason,
-  type OrderAction,
-  type StoreOrder,
+  confirmSizeError, needsCustomerReason, prepareDropiError, resolveIncidenceError, validateCustomerReason,
+  type OrderAction, type StoreOrder,
 } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
 
@@ -23,11 +18,7 @@ export async function validateOrderUpdate(current: StoreOrder, action: OrderActi
   if (action === "confirmar") {
     const sizeError = confirmSizeError(
       current,
-      (await listProducts()).map((product) => ({
-        sku: product.sku,
-        variants: product.variants,
-        sizeKind: product.sizeKind ?? null,
-      })),
+      (await listProducts()).map((product) => ({ sku: product.sku, variants: product.variants, sizeKind: product.sizeKind ?? null })),
     );
     if (sizeError) return { error: sizeError, customerReason: undefined };
   }
@@ -35,9 +26,7 @@ export async function validateOrderUpdate(current: StoreOrder, action: OrderActi
   let customerReason: string | undefined;
   if (needsCustomerReason(action)) {
     const checked = validateCustomerReason(rawReason);
-    if (checked.error || !checked.value) {
-      return { error: checked.error ?? "Escribe el motivo para el cliente.", customerReason: undefined };
-    }
+    if (checked.error || !checked.value) return { error: checked.error ?? "Escribe el motivo para el cliente.", customerReason: undefined };
     customerReason = checked.value;
   }
 

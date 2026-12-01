@@ -6,18 +6,7 @@ import {
 import type { CartLine } from "@/components/store/cart-state";
 import { checkoutHandoffLines } from "@/components/store/use-checkout-screen-derived-handoff-lines";
 
-export function buildCheckoutHandoff({
-  canConfirm,
-  customerName,
-  phone,
-  documentId,
-  city,
-  department,
-  address,
-  reference,
-  payable,
-  total,
-}: {
+export function buildCheckoutHandoff({ canConfirm, customerName, phone, documentId, city, department, address, reference, payable, total }: {
   canConfirm: boolean;
   customerName: string;
   phone: string;

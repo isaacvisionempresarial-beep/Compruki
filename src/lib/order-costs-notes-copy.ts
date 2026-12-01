@@ -1,5 +1,4 @@
-import type { CostGuide, CostOrder } from "@/lib/order-costs-types";
-import { skuCostScope } from "@/lib/order-costs-types";
+import { skuCostScope, type CostGuide, type CostOrder } from "@/lib/order-costs-types";
 import { adoptCatalogCosts, catalogCostMix } from "@/lib/order-costs-adopt";
 import { costShiftPhrase, orderMargin, orderRealizedMargin } from "@/lib/order-costs-margin";
 import { accountHoldNote } from "@/lib/order-costs-notes-summaries";
@@ -34,9 +33,7 @@ export function orderCostCopyNote(order: CostOrder, guides: CostGuide[]) {
   if (order.status === "entregado" && order.collected) {
     const profit = orderRealizedMargin(next);
     if (profit !== null) {
-      parts.push(
-        `La utilidad realizada ${costShiftPhrase(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo. El total guardado no cambia.`,
-      );
+      parts.push(`La utilidad realizada ${costShiftPhrase(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo. El total guardado no cambia.`);
     }
   }
   return parts.join(" ").replace(/ +/g, " ").trim();

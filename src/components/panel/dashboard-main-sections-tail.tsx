@@ -15,16 +15,9 @@ export function DashboardMainSectionsTail({
   return (
     <>
       <DashboardProductSection
-        productResults={data.productResults}
-        productRows={data.productRows}
-        widerStorePeriod={data.widerStorePeriod}
-        storePeriod={storePeriod}
-        basis={basis}
-        storeInPeriod={data.storeInPeriod}
-        storeOrders={storeOrders}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
+        productResults={data.productResults} productRows={data.productRows} widerStorePeriod={data.widerStorePeriod}
+        storePeriod={storePeriod} basis={basis} storeInPeriod={data.storeInPeriod} storeOrders={storeOrders}
+        sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides}
         canManageOrderMoney={canManageOrderMoney}
       />
 

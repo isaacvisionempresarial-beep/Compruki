@@ -2,12 +2,7 @@
 
 import { CustomerNoteStatus } from "@/components/panel/order-panel-notes-customer-actions-status";
 
-export function CustomerNoteActions({
-  orderNumber,
-  href,
-  copied,
-  onCopy,
-}: {
+export function CustomerNoteActions({ orderNumber, href, copied, onCopy }: {
   orderNumber: string;
   href: string | null;
   copied: "ok" | "fail" | null;

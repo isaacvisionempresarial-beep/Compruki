@@ -4,13 +4,7 @@ import { cx } from "@/lib/cx";
 import type { Dispatch, SetStateAction } from "react";
 
 export function InboxScreenNoticesFeedback({
-  feedbackError,
-  feedbackOk,
-  feedbackOkIsWarn,
-  sendHasError,
-  sendHasOk,
-  queueNotice,
-  setQueueNotice,
+  feedbackError, feedbackOk, feedbackOkIsWarn, sendHasError, sendHasOk, queueNotice, setQueueNotice,
 }: {
   feedbackError: string | null;
   feedbackOk: string | null;

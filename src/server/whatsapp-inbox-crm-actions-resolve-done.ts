@@ -1,12 +1,7 @@
 "use server";
 
 import { resolveFollowup } from "@/server/followups";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import {
   packResolveFollowupError,
   packResolveFollowupResult,

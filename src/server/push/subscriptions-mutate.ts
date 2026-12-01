@@ -1,18 +1,14 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { BrowserPushSubscription } from "@/server/push/subscriptions-types";
 
-export {
-  deletePushSubscription,
-  deletePushSubscriptionByEndpoint,
-} from "@/server/push/subscriptions-mutate-delete";
+export { deletePushSubscription, deletePushSubscriptionByEndpoint } from "@/server/push/subscriptions-mutate-delete";
 
 function missingPushTable(message: string) {
   return /panel_push_subscriptions|schema cache|does not exist/i.test(message);
 }
 
 export async function upsertPushSubscription(input: {
-  tenantId: string;
-  userId: string;
+  tenantId: string; userId: string;
   subscription: BrowserPushSubscription;
   userAgent?: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
@@ -27,11 +23,7 @@ export async function upsertPushSubscription(input: {
   const now = new Date().toISOString();
   const { error } = await supabase.from("panel_push_subscriptions").upsert(
     {
-      tenant_id: input.tenantId,
-      user_id: input.userId,
-      endpoint,
-      p256dh,
-      auth,
+      tenant_id: input.tenantId, user_id: input.userId, endpoint, p256dh, auth,
       user_agent: (input.userAgent || "").slice(0, 280),
       last_seen_at: now,
     },

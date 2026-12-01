@@ -5,11 +5,7 @@ import { PanelMenuLink } from "@/components/panel/panel-shell-menu-link";
 import type { PanelNavGroup } from "@/components/panel/panel-shell-nav-data";
 import { cx } from "@/lib/cx";
 
-export function PanelShellSidebarNavGroupItem({
-  item,
-  pathname,
-  onCloseMenu,
-}: {
+export function PanelShellSidebarNavGroupItem({ item, pathname, onCloseMenu }: {
   item: PanelNavGroup["items"][number];
   pathname: string;
   onCloseMenu?: () => void;
@@ -31,12 +27,7 @@ export function PanelShellSidebarNavGroupItem({
         <Icon name={item.icon} className={cx("h-4 w-4", active ? "text-accent-strong" : undefined)} />
         <span className="min-w-0 flex-1 truncate">{item.label}</span>
         {item.badge ? (
-          <span
-            className={cx(
-              "rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums",
-              active ? "bg-accent text-primary-dark" : "bg-coral text-on-dark",
-            )}
-          >
+          <span className={cx("rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums", active ? "bg-accent text-primary-dark" : "bg-coral text-on-dark")}>
             {item.badge > 99 ? "99+" : item.badge}
           </span>
         ) : null}

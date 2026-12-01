@@ -6,12 +6,7 @@ import { WhatsAppBotPanelSettingsCronHelp } from "@/components/panel/whatsapp-bo
 import { WhatsAppBotPanelSettingsFields } from "@/components/panel/whatsapp-bot-panel-settings-fields";
 
 export function WhatsAppBotPanelSettings({
-  settings,
-  faqReady,
-  settingsAction,
-  savingSettings,
-  maintAction,
-  runningMaint,
+  settings, faqReady, settingsAction, savingSettings, maintAction, runningMaint,
 }: {
   settings: WhatsAppBotSettings;
   faqReady: boolean;

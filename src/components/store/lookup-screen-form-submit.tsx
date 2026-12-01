@@ -1,12 +1,6 @@
 import type { LookupOrderState } from "@/server/customer-lookup";
 
-export function LookupScreenFormSubmit({
-  pending,
-  canSearch,
-  orderNumber,
-  phoneNumber,
-  state,
-}: {
+export function LookupScreenFormSubmit({ pending, canSearch, orderNumber, phoneNumber, state }: {
   pending: boolean;
   canSearch: boolean;
   orderNumber: string;

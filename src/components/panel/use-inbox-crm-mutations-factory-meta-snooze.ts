@@ -5,13 +5,7 @@ import { forwardFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import type { CreateInboxCrmSnoozeAdvanceHelpersInput } from "@/components/panel/use-inbox-crm-mutations-factory-meta-snooze-props";
 
 export function createInboxCrmSnoozeAdvanceHelpers({
-  active,
-  activeFollowup,
-  savingCrmMeta,
-  movingCrmStage,
-  crmMetaAction,
-  crmStageAction,
-  crmTriageAdvanceIntentRef,
+  active, activeFollowup, savingCrmMeta, movingCrmStage, crmMetaAction, crmStageAction, crmTriageAdvanceIntentRef,
 }: CreateInboxCrmSnoozeAdvanceHelpersInput) {
   function snoozeActiveCrm(duePreset: "today" | "tomorrow" | "plus2" | "plus7" | "clear") {
     if (!active?.id || !activeFollowup || savingCrmMeta) return;

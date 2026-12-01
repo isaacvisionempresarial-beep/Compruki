@@ -10,13 +10,7 @@ type Props = Pick<
   "active" | "stageAction" | "staging" | "activeFollowup" | "crmById"
 >;
 
-export function InboxThreadHeaderToolbarPipelineForm({
-  active,
-  stageAction,
-  staging,
-  activeFollowup,
-  crmById,
-}: Props) {
+export function InboxThreadHeaderToolbarPipelineForm({ active, stageAction, staging, activeFollowup, crmById }: Props) {
   return (
     <form
       action={stageAction}

@@ -24,14 +24,8 @@ export function LinesForm({ order, products, canManageOrderMoney }: OrderPanelLi
       <ul className="mt-2 grid gap-3">
         {lines.map((line, index) => (
           <LinesFormItem
-            key={`${line.sku}:${line.sourceVariant}:${index}`}
-            line={line}
-            index={index}
-            orderId={order.id}
-            products={products}
-            lines={lines}
-            setLines={setLines}
-            canManageOrderMoney={canManageOrderMoney}
+            key={`${line.sku}:${line.sourceVariant}:${index}`} line={line} index={index} orderId={order.id}
+            products={products} lines={lines} setLines={setLines} canManageOrderMoney={canManageOrderMoney}
             choiceEpoch={choiceEpoch}
           />
         ))}

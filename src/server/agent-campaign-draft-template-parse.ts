@@ -2,19 +2,11 @@ import type { ProductFacts } from "@/server/agent-content";
 import type { CampaignDraft } from "@/server/agent-campaign-draft-types";
 
 function scrub(text: string) {
-  return text
-    .replace(/\bDropi\b/gi, "")
-    .replace(/\bOpenAI\b/gi, "")
-    .replace(/\bMeta Ads?\b/gi, "anuncios")
-    .replace(/\s+/g, " ")
-    .trim();
+  return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\bMeta Ads?\b/gi, "anuncios").replace(/\s+/g, " ").trim();
 }
 
 /** Interpreta JSON de borrador AG-08. */
-export function parseOpenAICampaignDraft(
-  raw: string,
-  facts: ProductFacts,
-): Omit<CampaignDraft, "sku" | "productTitle" | "via" | "costEstimateCop"> | null {
+export function parseOpenAICampaignDraft(raw: string, facts: ProductFacts): Omit<CampaignDraft, "sku" | "productTitle" | "via" | "costEstimateCop"> | null {
   try {
     const data = JSON.parse(raw) as Record<string, unknown>;
     const hypothesis = scrub(String(data.hypothesis ?? "")).slice(0, 320);
@@ -25,9 +17,7 @@ export function parseOpenAICampaignDraft(
     const cta = scrub(String(data.cta ?? "")).slice(0, 40);
     if (hypothesis.length < 20 || headline.length < 4 || primaryText.length < 20) return null;
     return {
-      hypothesis,
-      headline,
-      primaryText,
+      hypothesis, headline, primaryText,
       audienceHint:
         audienceHint.length >= 12
           ? audienceHint

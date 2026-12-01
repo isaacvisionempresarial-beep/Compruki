@@ -1,11 +1,6 @@
 import type { PendingApproval } from "@/server/agent-central";
 
-export function liveDiffs(
-  preview: NonNullable<PendingApproval["preview"]>,
-  title: string,
-  body: string,
-  cta: string,
-) {
+export function liveDiffs(preview: NonNullable<PendingApproval["preview"]>, title: string, body: string, cta: string) {
   const resolvedTitle = title.trim().slice(0, 200) || preview.fallbackTitle;
   const resolvedBody = body.trim().slice(0, 4000);
   const resolvedCta = cta.trim().slice(0, 120);
@@ -17,21 +12,18 @@ export function liveDiffs(
     rows.push(
       { field: "Título", before: before.get("Título") ?? "(vacío)", after: show(resolvedTitle) },
       {
-        field: "Descripción",
-        before: before.get("Descripción") ?? "(vacío)",
+        field: "Descripción", before: before.get("Descripción") ?? "(vacío)",
         after: show([resolvedBody, ctaLine].filter(Boolean).join("\n\n")),
       },
     );
   } else if (before.has("Destacados")) {
     rows.push({
-      field: "Destacados",
-      before: before.get("Destacados") ?? "(vacío)",
+      field: "Destacados", before: before.get("Destacados") ?? "(vacío)",
       after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n")),
     });
   } else if (before.has("Respuestas / WhatsApp")) {
     rows.push({
-      field: "Respuestas / WhatsApp",
-      before: before.get("Respuestas / WhatsApp") ?? "(vacío)",
+      field: "Respuestas / WhatsApp", before: before.get("Respuestas / WhatsApp") ?? "(vacío)",
       after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n\n")),
     });
   }

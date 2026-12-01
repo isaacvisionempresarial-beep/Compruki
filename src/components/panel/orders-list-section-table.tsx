@@ -6,14 +6,7 @@ import { OrdersListSectionTableHeader } from "@/components/panel/orders-list-sec
 import type { OrdersListSectionTableProps } from "@/components/panel/orders-list-section-table-props";
 
 export function OrdersListSectionTable({
-  query,
-  status,
-  span,
-  visible,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
+  query, status, span, visible, sizeGuides, priceGuides, costGuides, canManageOrderMoney,
 }: OrdersListSectionTableProps) {
   if (visible.length === 0) {
     return (
@@ -30,12 +23,8 @@ export function OrdersListSectionTable({
       <ul className="divide-y divide-line">
         {visible.map((order) => (
           <OrdersListRow
-            key={order.id}
-            order={order}
-            sizeGuides={sizeGuides}
-            priceGuides={priceGuides}
-            costGuides={costGuides}
-            canManageOrderMoney={canManageOrderMoney}
+            key={order.id} order={order} sizeGuides={sizeGuides} priceGuides={priceGuides}
+            costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
           />
         ))}
       </ul>

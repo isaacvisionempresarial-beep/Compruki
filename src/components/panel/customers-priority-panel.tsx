@@ -1,18 +1,9 @@
-import {
-  crmBtnPrimary as btnPrimary,
-  type BoardFilter,
-} from "@/components/panel/customers-screen-shared";
+import { crmBtnPrimary as btnPrimary, type BoardFilter } from "@/components/panel/customers-screen-shared";
 import { CustomersPriorityPanelList } from "@/components/panel/customers-priority-panel-list";
 import type { FollowupPriority as AgentPriority } from "@/server/agent-followup-priority";
 import { prioritizeFollowupsAction } from "@/server/followup-actions";
 
-export function CustomersPriorityPanel({
-  priority,
-  ag07Enabled,
-  tableReady,
-  boardFilter,
-  canOpenInbox,
-}: {
+export function CustomersPriorityPanel({ priority, ag07Enabled, tableReady, boardFilter, canOpenInbox }: {
   priority: AgentPriority | null;
   ag07Enabled: boolean;
   tableReady: boolean;
@@ -31,12 +22,7 @@ export function CustomersPriorityPanel({
         </form>
       </div>
       {priority ? (
-        <CustomersPriorityPanelList
-          priority={priority}
-          tableReady={tableReady}
-          boardFilter={boardFilter}
-          canOpenInbox={canOpenInbox}
-        />
+        <CustomersPriorityPanelList priority={priority} tableReady={tableReady} boardFilter={boardFilter} canOpenInbox={canOpenInbox} />
       ) : null}
     </section>
   );

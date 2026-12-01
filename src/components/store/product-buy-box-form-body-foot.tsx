@@ -1,23 +1,11 @@
 "use client";
 
 import { ProductBuyBoxFormTools } from "@/components/store/product-buy-box-form-tools";
-import {
-  ProductBuyBoxFormFootnotes,
-  ProductBuyBoxFormPreview,
-} from "@/components/store/product-buy-box-form-status";
+import { ProductBuyBoxFormFootnotes, ProductBuyBoxFormPreview } from "@/components/store/product-buy-box-form-status";
 import type { ProductBuyBoxFormBodyFootProps } from "@/components/store/product-buy-box-form-body-foot-props";
 
 export function ProductBuyBoxFormBodyFoot({
-  product,
-  canBuy,
-  cartReady,
-  nextQuantity,
-  already,
-  capped,
-  needsSizeChoice,
-  onGoCheckout,
-  onAddToCart,
-  added,
+  product, canBuy, cartReady, nextQuantity, already, capped, needsSizeChoice, onGoCheckout, onAddToCart, added,
 }: ProductBuyBoxFormBodyFootProps) {
   return (
     <>

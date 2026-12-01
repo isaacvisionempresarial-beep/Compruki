@@ -1,7 +1,4 @@
-import {
-  PRODUCT_QUESTION_HANDOFF_REPLY,
-  type AnswerableProduct,
-} from "@/lib/product-answers";
+import { PRODUCT_QUESTION_HANDOFF_REPLY, type AnswerableProduct } from "@/lib/product-answers";
 import { formatCop } from "@/lib/format";
 import type { OwnerAnswerDraft } from "@/server/agent-product-questions-types";
 

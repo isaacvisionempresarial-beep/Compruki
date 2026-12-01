@@ -4,11 +4,7 @@ import { useState } from "react";
 import type { PendingApproval } from "@/server/agent-central";
 import { PendingApprovalsDraftComparisonBody } from "@/components/panel/pending-approvals-draft-form-comparison-body";
 
-export function PendingApprovalsDraftComparison({
-  preview,
-  canApproveCatalog,
-  diffs,
-}: {
+export function PendingApprovalsDraftComparison({ preview, canApproveCatalog, diffs }: {
   preview: NonNullable<PendingApproval["preview"]>;
   canApproveCatalog: boolean;
   diffs: Array<{ field: string; before: string; after: string; changed: boolean }>;

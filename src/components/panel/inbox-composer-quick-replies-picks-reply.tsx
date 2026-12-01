@@ -1,20 +1,12 @@
 "use client";
 
-import {
-  fillInboxQuickReply,
-} from "@/lib/inbox-quick-replies";
+import { fillInboxQuickReply } from "@/lib/inbox-quick-replies";
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxComposerQuickRepliesPicksReplyProps } from "@/components/panel/inbox-composer-quick-replies-picks-reply-props";
 
 export function InboxComposerQuickRepliesPicksReply({
-  active,
-  maybeSignalTyping,
-  setDraft,
-  quickCategory,
-  quickReplyId,
-  setQuickReplyId,
-  quickReplies,
+  active, maybeSignalTyping, setDraft, quickCategory, quickReplyId, setQuickReplyId, quickReplies,
 }: InboxComposerQuickRepliesPicksReplyProps) {
   return (
     <select
@@ -36,9 +28,7 @@ export function InboxComposerQuickRepliesPicksReply({
       {quickReplies
         .filter((item) => !quickCategory || item.category === quickCategory)
         .map((item) => (
-          <option key={item.id} value={item.id}>
-            {item.label}
-          </option>
+          <option key={item.id} value={item.id}>{item.label}</option>
         ))}
     </select>
   );

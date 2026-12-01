@@ -25,9 +25,7 @@ export function InboxComposerTemplates({
           templateValuesJoined={templateValuesJoined}
           sending={sending}
         />
-        {selectedTemplate?.body ? (
-          <p className="text-[11px] leading-4 text-muted">{selectedTemplate.body}</p>
-        ) : null}
+        {selectedTemplate?.body ? <p className="text-[11px] leading-4 text-muted">{selectedTemplate.body}</p> : null}
         <InboxComposerTemplatesVars
           templatePositions={templatePositions}
           templateVarValues={templateVarValues}

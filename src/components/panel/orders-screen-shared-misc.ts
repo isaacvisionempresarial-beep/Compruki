@@ -26,10 +26,7 @@ export function workQueues(
   return attentionQueues(orders, guides, canManageOrderMoney, costGuides);
 }
 
-export function realizedDetail(summary: {
-  returnFreight: number;
-  collectionCost: number;
-}) {
+export function realizedDetail(summary: { returnFreight: number; collectionCost: number }) {
   const notes: string[] = [];
   if (summary.returnFreight > 0) notes.push(`resta ${formatCop(summary.returnFreight)} de flete de devolución`);
   if (summary.collectionCost > 0) {

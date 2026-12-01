@@ -1,7 +1,4 @@
-import {
-  normalizePermissions,
-  type PanelPermissions,
-} from "@/lib/panel-permissions";
+import { normalizePermissions, type PanelPermissions } from "@/lib/panel-permissions";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 
 export async function loadRoleFromPanelRoles(
@@ -14,8 +11,7 @@ export async function loadRoleFromPanelRoles(
     const { data } = await admin
       .from("panel_roles")
       .select("id, key, label, permissions, active")
-      .eq("id", roleId)
-      .eq("tenant_id", tenantId)
+      .eq("id", roleId).eq("tenant_id", tenantId)
       .maybeSingle();
     if (data?.active !== false && data?.key) {
       return {
@@ -30,8 +26,7 @@ export async function loadRoleFromPanelRoles(
   const { data: byKey } = await admin
     .from("panel_roles")
     .select("id, key, label, permissions, active")
-    .eq("tenant_id", tenantId)
-    .eq("key", legacyKey)
+    .eq("tenant_id", tenantId).eq("key", legacyKey)
     .maybeSingle();
   if (byKey?.id) {
     return {

@@ -1,18 +1,10 @@
-import {
-  insertWhatsAppMessage,
-  normalizeWaPhone,
-} from "@/server/whatsapp/connection";
+import { insertWhatsAppMessage, normalizeWaPhone } from "@/server/whatsapp/connection";
 import { requireMetaWaEnv, metaWaConfigured } from "@/server/whatsapp/env";
 import { sendWhatsAppTemplate } from "@/server/whatsapp/meta-client";
 import { getInboxConversation } from "@/server/whatsapp-inbox-read";
 
 export async function sendInboxTemplate(input: {
-  tenantId: string;
-  conversationId: string;
-  templateName: string;
-  language: string;
-  values: string[];
-  actorName: string;
+  tenantId: string; conversationId: string; templateName: string; language: string; values: string[]; actorName: string;
 }) {
   if (!metaWaConfigured()) throw new Error("Faltan META_WA_* en Railway.");
   const conversation = await getInboxConversation(input.tenantId, input.conversationId);

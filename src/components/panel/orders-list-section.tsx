@@ -22,12 +22,7 @@ export function OrdersListSection({
   return (
     <section className="mt-5" aria-labelledby="lista-pedidos">
       <OrdersListSectionHeading span={span} basis={basis} />
-      <OrdersListSectionFilters
-        status={status}
-        setStatus={setStatus}
-        searched={searched}
-        present={present}
-      />
+      <OrdersListSectionFilters status={status} setStatus={setStatus} searched={searched} present={present} />
       <OrdersListSectionTable
         query={query}
         status={status}

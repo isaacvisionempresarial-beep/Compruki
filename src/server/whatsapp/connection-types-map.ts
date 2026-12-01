@@ -9,12 +9,8 @@ export function mapConnectionRow(row: ConnectionRow | null): WhatsAppConnectionS
       status: env.ready ? "configurada" : "sin_configurar",
       phoneNumberId: readMetaWaEnv().phoneNumberId || "",
       businessAccountId: readMetaWaEnv().businessAccountId || "",
-      displayPhoneNumber: "",
-      verifiedName: "",
-      qualityRating: "",
-      lastCheckedAt: null,
-      lastInboundAt: null,
-      lastError: "",
+      displayPhoneNumber: "", verifiedName: "", qualityRating: "",
+      lastCheckedAt: null, lastInboundAt: null, lastError: "",
       detail: env.ready
         ? "Credenciales en Railway. Aún no se verificó el número con Meta."
         : "Faltan variables META_WA_* en Railway.",

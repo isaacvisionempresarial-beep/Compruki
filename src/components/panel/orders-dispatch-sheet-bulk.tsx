@@ -36,11 +36,7 @@ export function DispatchSheetBulk({ text, copiedId, failedId, onCopy }: Dispatch
           className="mt-2 min-h-32 w-full rounded-[10px] border border-line bg-canvas px-3 py-2 text-sm leading-5 text-ink focus:border-accent focus:outline-none"
         />
       ) : null}
-      {failedId === "all" ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          No se pudo copiar. Intenta de nuevo.
-        </p>
-      ) : null}
+      {failedId === "all" ? <p role="alert" className="mt-2 text-sm font-semibold text-danger">No se pudo copiar. Intenta de nuevo.</p> : null}
     </div>
   );
 }

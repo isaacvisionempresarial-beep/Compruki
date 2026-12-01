@@ -11,13 +11,7 @@ export const emptyInboxPressure = {
   botQueue: 0,
 };
 
-export const emptyCrmPressure = {
-  open: 0,
-  overdue: 0,
-  today: 0,
-  high: 0,
-  mine: 0,
-};
+export const emptyCrmPressure = { open: 0, overdue: 0, today: 0, high: 0, mine: 0 };
 
 export function buildOpsSnapshot(
   inboxReady: boolean,

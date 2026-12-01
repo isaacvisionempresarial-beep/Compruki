@@ -28,10 +28,7 @@ export function InboxThreadMediaPlayers({ msg }: { msg: InboxMessage }) {
           href={`/panel/inbox/media/${msg.id}`}
           target="_blank"
           rel="noreferrer"
-          className={cx(
-            "mb-1 inline-flex text-[11px] font-semibold underline",
-            msg.direction === "outbound" ? "text-on-dark/90" : "text-accent-strong",
-          )}
+          className={cx("mb-1 inline-flex text-[11px] font-semibold underline", msg.direction === "outbound" ? "text-on-dark/90" : "text-accent-strong")}
           onClick={(event) => event.stopPropagation()}
         >
           Abrir archivo

@@ -24,11 +24,8 @@ export function SkuCostApply({ product, lines, amounts, costPreview, canManageCo
   return (
     <div className="mt-2 rounded-[8px] border border-line bg-canvas px-2.5 py-2">
       <SkuCostApplyCopy
-        canManageCommerce={canManageCommerce}
-        plan={view.plan}
-        outsideCopy={view.outsideCopy}
-        costPreview={costPreview}
-        dirty={view.dirty}
+        canManageCommerce={canManageCommerce} plan={view.plan} outsideCopy={view.outsideCopy}
+        costPreview={costPreview} dirty={view.dirty}
       />
       <SkuCostApplyActions
         canManageCommerce={canManageCommerce}

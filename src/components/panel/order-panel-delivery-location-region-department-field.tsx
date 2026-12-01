@@ -2,13 +2,7 @@
 
 import { freightInput } from "@/components/panel/order-panel-shared";
 
-export function DeliveryLocationRegionDepartmentField({
-  orderId,
-  department,
-  departments,
-  setDepartment,
-  setCity,
-}: {
+export function DeliveryLocationRegionDepartmentField({ orderId, department, departments, setDepartment, setCity }: {
   orderId: string;
   department: string;
   departments: string[];

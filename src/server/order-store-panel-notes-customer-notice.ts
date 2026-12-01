@@ -14,12 +14,7 @@ export async function markCustomerNotice(id: string, intent: "avisar" | "quitar"
     const order: StoreOrder = {
       ...cleared,
       history: [
-        {
-          id: newHistoryEventId(),
-          at: bogotaNow(),
-          actorName,
-          summary: keptTotalNote("Quitó la marca de aviso al cliente."),
-        },
+        { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote("Quitó la marca de aviso al cliente.") },
         ...current.history,
       ],
     };
@@ -33,9 +28,7 @@ export async function markCustomerNotice(id: string, intent: "avisar" | "quitar"
     customerNotifiedAt: bogotaNow(),
     history: [
       {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
+        id: newHistoryEventId(), at: bogotaNow(), actorName,
         summary: keptTotalNote("Marcó que avisó al cliente. Desde aquí no se envió el mensaje."),
       },
       ...current.history,

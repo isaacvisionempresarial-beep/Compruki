@@ -35,14 +35,7 @@ export async function searchLocalCatalog(query = "", category = ""): Promise<Exp
   const cat = category.trim();
 
   return {
-    query: q,
-    category: cat,
-    sourceLabel: "Catálogo local de la tienda piloto",
-    dropiLive: false,
-    categories,
-    results,
-    via: "local",
-    costEstimateCop: 0,
-    bullets: buildLocalExplorerBullets(results, q, cat),
+    query: q, category: cat, sourceLabel: "Catálogo local de la tienda piloto", dropiLive: false,
+    categories, results, via: "local", costEstimateCop: 0, bullets: buildLocalExplorerBullets(results, q, cat),
   };
 }

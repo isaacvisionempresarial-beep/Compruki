@@ -10,11 +10,7 @@ export function CheckoutDeliveryPlaceRegionFields({ department, setDepartment, c
 }) {
   return (
     <>
-      <CheckoutDeliveryPlaceDepartment
-        department={department}
-        setDepartment={setDepartment}
-        setCity={setCity}
-      />
+      <CheckoutDeliveryPlaceDepartment department={department} setDepartment={setDepartment} setCity={setCity} />
       <div className="col-span-6 sm:col-span-4 lg:col-span-3">
         <Field label="Ciudad" htmlFor="city">
           <select

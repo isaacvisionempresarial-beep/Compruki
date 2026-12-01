@@ -13,15 +13,9 @@ export async function insertBlockedDropiJob(
   deniedDetail: string,
 ): Promise<DropiEnqueueState | null> {
   const job = await supabase.from("integration_jobs").insert({
-    tenant_id: tenantId,
-    job_type: "enviar_pedido",
-    status: "bloqueado",
-    attempts: 0,
-    next_run_at: null,
-    correlation_id: order.id,
-    order_number: order.number,
-    idempotency_key: idempotencyKey,
-    last_detail: deniedDetail,
+    tenant_id: tenantId, job_type: "enviar_pedido", status: "bloqueado",
+    attempts: 0, next_run_at: null, correlation_id: order.id,
+    order_number: order.number, idempotency_key: idempotencyKey, last_detail: deniedDetail,
   });
   if (job.error && job.error.code !== "23505") {
     return {

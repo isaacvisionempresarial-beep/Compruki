@@ -1,10 +1,6 @@
 import { indexOpenFollowupChipsByPhone, type PhoneFollowupChip } from "@/lib/crm-contacts";
 import { listOpenFollowups } from "@/server/followups";
-import {
-  listInboxConversations,
-  listInboxConversationsForPressure,
-  type InboxPressureFilter,
-} from "@/server/whatsapp-inbox";
+import { listInboxConversations, listInboxConversationsForPressure, type InboxPressureFilter } from "@/server/whatsapp-inbox";
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
 import { crmByIdFromConversations } from "@/server/whatsapp-inbox-pack-core-pack-load-crm";
 import { mergePinnedAndActiveConversations } from "@/server/whatsapp-inbox-pack-core-pack-load-merge";

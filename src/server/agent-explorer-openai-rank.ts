@@ -11,14 +11,8 @@ export async function rankExplorerWithOpenAI(local: ExplorerShortlist): Promise<
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const payload = local.results.slice(0, 24).map((row) => ({
-      sku: row.sku,
-      title: row.title,
-      category: row.category,
-      price: row.price,
-      margin: row.margin,
-      published: row.published,
-      available: row.available,
-      variants: row.variants.slice(0, 6),
+      sku: row.sku, title: row.title, category: row.category, price: row.price, margin: row.margin,
+      published: row.published, available: row.available, variants: row.variants.slice(0, 6),
     }));
     const system = [
       "Eres el Explorador de COMPRUKI (panel dueño, Colombia).",

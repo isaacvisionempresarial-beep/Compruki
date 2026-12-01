@@ -8,8 +8,7 @@ import type { InboxMessage } from "@/server/whatsapp-inbox";
 import { InboxThreadMediaImage, InboxThreadMediaPlayers } from "@/components/panel/inbox-thread-message-media-parts";
 
 export function InboxThreadMessageMedia({ msg, brokenMediaIds, setBrokenMediaIds }: {
-  msg: InboxMessage;
-  brokenMediaIds: Record<string, true>;
+  msg: InboxMessage; brokenMediaIds: Record<string, true>;
   setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
 }) {
   const author = msg.direction === "outbound" ? outboundAuthor(msg.createdBy) : null;

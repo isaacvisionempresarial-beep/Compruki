@@ -2,10 +2,7 @@ import type { StoreOrder } from "@/lib/store-order";
 import type { FollowupPriority } from "@/server/agent-followup-priority-types";
 import { rememberFollowupPriority } from "@/server/agent-followup-priority-cache";
 import { parseOpenAIFollowupPriority } from "@/server/agent-followup-priority-template";
-import {
-  FOLLOWUP_PRIORITY_SYSTEM,
-  followupPrioritySample,
-} from "@/server/agent-followup-priority-run-openai-sample";
+import { FOLLOWUP_PRIORITY_SYSTEM, followupPrioritySample } from "@/server/agent-followup-priority-run-openai-sample";
 
 export async function generateFollowupPriorityOpenAI(
   orders: StoreOrder[],

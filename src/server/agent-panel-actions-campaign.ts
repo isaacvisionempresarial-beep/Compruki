@@ -4,10 +4,7 @@ import { redirect } from "next/navigation";
 import { generateCampaignDraft } from "@/server/agent-campaign-draft";
 import { agentDeniedRedirect, evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
-import {
-  agentesRedirect,
-  requireAgentsAccess,
-} from "@/server/agent-panel-actions-shared";
+import { agentesRedirect, requireAgentsAccess } from "@/server/agent-panel-actions-shared";
 
 export async function generateCampaignDraftAction(formData: FormData) {
   const access = await requireAgentsAccess();

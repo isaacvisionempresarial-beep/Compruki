@@ -1,19 +1,8 @@
-import {
-  normalizePermissions,
-  type PanelPermissions,
-} from "@/lib/panel-permissions";
+import { normalizePermissions, type PanelPermissions } from "@/lib/panel-permissions";
 
 export function buildTeamRolePatch(
-  current: {
-    key: string;
-    permissions: unknown;
-  },
-  input: {
-    label?: string;
-    description?: string;
-    permissions?: Partial<PanelPermissions>;
-    active?: boolean;
-  },
+  current: { key: string; permissions: unknown },
+  input: { label?: string; description?: string; permissions?: Partial<PanelPermissions>; active?: boolean },
 ): Record<string, unknown> {
   const nextPermissions = input.permissions
     ? normalizePermissions({ ...normalizePermissions(current.permissions), ...input.permissions })
@@ -33,9 +22,7 @@ export function buildTeamRolePatch(
     if (label.length < 2) throw new Error("El nombre del rol es muy corto.");
     patch.label = label;
   }
-  if (input.description !== undefined) {
-    patch.description = input.description.trim().slice(0, 240);
-  }
+  if (input.description !== undefined) patch.description = input.description.trim().slice(0, 240);
   if (input.active !== undefined) {
     if (current.key === "owner" && input.active === false) {
       throw new Error("No puedes desactivar el rol Propietario.");

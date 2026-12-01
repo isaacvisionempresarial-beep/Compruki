@@ -3,14 +3,7 @@
 import { OrdersScreenPeriodControls } from "@/components/panel/orders-screen-period-controls";
 import { spanPhrase, type CloseBasis, type OrderSpan, type StoreOrder } from "@/lib/store-order";
 
-export function OrdersScreenPeriod({
-  orders,
-  today,
-  span,
-  setSpan,
-  basis,
-  setBasis,
-}: {
+export function OrdersScreenPeriod({ orders, today, span, setSpan, basis, setBasis }: {
   orders: StoreOrder[];
   today: string;
   span: OrderSpan;

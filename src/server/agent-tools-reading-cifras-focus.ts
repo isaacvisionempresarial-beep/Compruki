@@ -1,8 +1,5 @@
 import { formatCop } from "@/lib/format";
-import type {
-  MarginBreakdown,
-  ProductScenarios,
-} from "@/server/agent-tools-margin";
+import type { MarginBreakdown, ProductScenarios } from "@/server/agent-tools-margin";
 
 export function cifrasFocusBullets(
   margins: MarginBreakdown[],

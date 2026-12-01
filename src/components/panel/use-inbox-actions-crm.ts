@@ -10,10 +10,7 @@ import {
 } from "@/server/whatsapp-inbox-actions";
 
 export function useInboxActionsCrm() {
-  const [resolveFollowState, resolveFollowAction, resolvingFollow] = useActionState(
-    resolveInboxFollowupAction,
-    empty,
-  );
+  const [resolveFollowState, resolveFollowAction, resolvingFollow] = useActionState(resolveInboxFollowupAction, empty);
   const [crmStageState, crmStageAction, movingCrmStage] = useActionState(
     moveInboxFollowupStageAction,
     empty,

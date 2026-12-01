@@ -5,12 +5,7 @@ import { generateCustomerMessageDraft } from "@/server/agent-customer-draft";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { recordAgentPolicyDenied } from "@/server/order-agent-actions-denied";
-import {
-  orderSectionHref,
-  redirectMissingOrder,
-  redirectWithoutAgentsAccess,
-  requireAgentsAccess,
-} from "@/server/order-agent-actions-shared";
+import { orderSectionHref, redirectMissingOrder, redirectWithoutAgentsAccess, requireAgentsAccess } from "@/server/order-agent-actions-shared";
 
 export async function runCustomerDraftAction(formData: FormData) {
   const access = await requireAgentsAccess();
@@ -22,12 +17,7 @@ export async function runCustomerDraftAction(formData: FormData) {
   const policy = await evaluateAgentPolicy("AG-07");
   if (!policy.ok) {
     await recordAgentPolicyDenied("AG-07", access, policy.reason);
-    redirect(
-      orderSectionHref(number, "pedido-mensaje", {
-        agente: "AG-07",
-        agenteError: policy.reason.slice(0, 280),
-      }),
-    );
+    redirect(orderSectionHref(number, "pedido-mensaje", { agente: "AG-07", agenteError: policy.reason.slice(0, 280) }));
   }
 
   const draft = await generateCustomerMessageDraft(number);

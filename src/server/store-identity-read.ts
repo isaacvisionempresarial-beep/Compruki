@@ -2,10 +2,7 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { StoreIdentity } from "@/lib/store-identity";
 import { getPilotTenantId } from "@/server/tenant";
 import { missingIdentityColumns } from "@/server/store-identity-read-missing";
-import {
-  mapBasicStoreIdentity,
-  mapStoreIdentityRow,
-} from "@/server/store-identity-read-map";
+import { mapBasicStoreIdentity, mapStoreIdentityRow } from "@/server/store-identity-read-map";
 
 export { missingIdentityColumns };
 

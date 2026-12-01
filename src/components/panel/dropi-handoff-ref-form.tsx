@@ -29,16 +29,12 @@ export function DropiRefForm({ order }: { order: StoreOrder }) {
         <p className="text-sm leading-5 text-ink">
           Si anotas, el texto para Dropi queda así. Dropi no está conectado: no crea el pedido ahí. El total guardado no
           cambia.
-          {wouldUnlockPrepare
-            ? " Con ese número el pedido queda listo para Pasar a preparación. Anotarlo no lo envía."
-            : ""}
+          {wouldUnlockPrepare ? " Con ese número el pedido queda listo para Pasar a preparación. Anotarlo no lo envía." : ""}
           <span className="mt-1 block whitespace-pre-line font-normal text-muted">{previewText}</span>
         </p>
       ) : null}
       {refState.orderId === order.id && refState.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {refState.error}
-        </p>
+        <p role="alert" className="text-sm font-semibold text-danger">{refState.error}</p>
       ) : null}
       <DropiRefFormTools order={order} refPending={refPending} canSave={canSave} />
     </form>

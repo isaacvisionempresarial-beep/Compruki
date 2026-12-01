@@ -8,12 +8,7 @@ import {
 
 type AttentionQueue = ReturnType<typeof workQueues>[number];
 
-export function OrdersAttentionQueueSection({
-  queue,
-  costGuides,
-  canManageOrderMoney,
-  priceGuides,
-}: {
+export function OrdersAttentionQueueSection({ queue, costGuides, canManageOrderMoney, priceGuides }: {
   queue: AttentionQueue;
   costGuides: CostGuide[];
   canManageOrderMoney: boolean;

@@ -5,15 +5,7 @@ import { CatalogSkuCostApplyActionsStatus } from "@/components/panel/catalog-sku
 import type { SkuCostState } from "@/server/store-actions";
 
 export function SkuCostApplyActions({
-  canManageCommerce,
-  pending,
-  dirty,
-  countedLabel,
-  outsideLabel,
-  countedCount,
-  outsideCount,
-  savedCostNumbers,
-  state,
+  canManageCommerce, pending, dirty, countedLabel, outsideLabel, countedCount, outsideCount, savedCostNumbers, state,
   onApply,
 }: {
   canManageCommerce: boolean;

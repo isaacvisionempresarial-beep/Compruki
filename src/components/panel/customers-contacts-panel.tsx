@@ -3,13 +3,7 @@ import type { CustomersContactsPanelProps } from "@/components/panel/customers-c
 export { CustomersAccountsPanel } from "@/components/panel/customers-accounts-panel";
 
 export function CustomersContactsPanel({
-  contacts,
-  allContactsEmpty,
-  assignees,
-  tableReady,
-  crmProReady,
-  boardFilter,
-  canOpenInbox,
+  contacts, allContactsEmpty, assignees, tableReady, crmProReady, boardFilter, canOpenInbox,
 }: CustomersContactsPanelProps) {
   return (
     <section className="mt-4" aria-labelledby="contactos">
@@ -25,13 +19,8 @@ export function CustomersContactsPanel({
         <ul className="mt-2 grid gap-1.5 md:grid-cols-2 xl:grid-cols-3">
           {contacts.map((contact) => (
             <CustomersContactsPanelCard
-              key={contact.phone}
-              contact={contact}
-              boardFilter={boardFilter}
-              assignees={assignees}
-              tableReady={tableReady}
-              crmProReady={crmProReady}
-              canOpenInbox={canOpenInbox}
+              key={contact.phone} contact={contact} boardFilter={boardFilter} assignees={assignees}
+              tableReady={tableReady} crmProReady={crmProReady} canOpenInbox={canOpenInbox}
             />
           ))}
         </ul>

@@ -11,12 +11,7 @@ import type { ProductEditorPageProps } from "@/components/panel/product-editor-p
 const initialState: SaveProductState = { error: null, productId: null, message: null };
 
 export function ProductEditorPage({
-  product,
-  relatedOrderCount = 0,
-  storedLines = [],
-  costPreview = "",
-  canManageCommerce = false,
-  openQuestions = [],
+  product, relatedOrderCount = 0, storedLines = [], costPreview = "", canManageCommerce = false, openQuestions = [],
 }: ProductEditorPageProps) {
   const [state, formAction, pending] = useActionState(saveProductAction, initialState);
   if (!product && !canManageCommerce) return <ProductEditorPageBlocked />;
@@ -36,11 +31,7 @@ export function ProductEditorPage({
         canManageCommerce={canManageCommerce}
       />
       {product ? (
-        <ProductDangerZone
-          product={product}
-          relatedOrderCount={relatedOrderCount}
-          canManageCommerce={canManageCommerce}
-        />
+        <ProductDangerZone product={product} relatedOrderCount={relatedOrderCount} canManageCommerce={canManageCommerce} />
       ) : null}
     </div>
   );

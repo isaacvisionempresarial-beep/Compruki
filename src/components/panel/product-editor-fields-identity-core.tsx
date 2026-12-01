@@ -5,15 +5,7 @@ import { ProductEditorFieldsIdentityCoreSku } from "@/components/panel/product-e
 import type { ProductEditorFieldsIdentityCoreProps } from "@/components/panel/product-editor-fields-identity-core-props";
 
 export function ProductEditorFieldsIdentityCore({
-  title,
-  setTitle,
-  sku,
-  setSku,
-  externalRef,
-  setExternalRef,
-  category,
-  setCategory,
-  canManageCommerce,
+  title, setTitle, sku, setSku, externalRef, setExternalRef, category, setCategory, canManageCommerce,
 }: ProductEditorFieldsIdentityCoreProps) {
   return (
     <>

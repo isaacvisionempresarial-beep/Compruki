@@ -3,12 +3,7 @@ import { type PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 import { inboxEmptyState, type InboxBundle } from "@/lib/inbox-shared-state-types";
 
-export {
-  inboxEmptyState,
-  type InboxBundle,
-  type InboxFilterId,
-  type InboxStageFilter,
-} from "@/lib/inbox-shared-state-types";
+export { inboxEmptyState, type InboxBundle, type InboxFilterId, type InboxStageFilter } from "@/lib/inbox-shared-state-types";
 
 export function bundleFromAction(prev: InboxBundle, state: InboxActionState, mode: "always" | "keep"): InboxBundle {
   const useThread = mode === "always" || Boolean(state.activeId);

@@ -3,13 +3,7 @@
 import type { CatalogProduct } from "@/lib/catalog";
 import type { ProductLifecycleState } from "@/server/catalog-actions";
 
-export function CatalogRowLifecycleDeleteConfirm({
-  product,
-  deleteState,
-  deleteAction,
-  deletePending,
-  setConfirmDelete,
-}: {
+export function CatalogRowLifecycleDeleteConfirm({ product, deleteState, deleteAction, deletePending, setConfirmDelete }: {
   product: CatalogProduct;
   deleteState: ProductLifecycleState;
   deleteAction: (payload: FormData) => void;

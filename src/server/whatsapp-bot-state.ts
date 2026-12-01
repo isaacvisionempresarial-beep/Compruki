@@ -2,11 +2,7 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getInboxConversation } from "@/server/whatsapp-inbox";
 import { missingBotColumns } from "@/server/whatsapp-bot-core";
 
-export {
-  patchConversationBot,
-  markHumanTookOverWhatsApp,
-  countBotSendsToday,
-} from "@/server/whatsapp-bot-state-patch";
+export { patchConversationBot, markHumanTookOverWhatsApp, countBotSendsToday } from "@/server/whatsapp-bot-state-patch";
 
 export async function readConversationBotState(tenantId: string, conversationId: string) {
   const supabase = createAdminSupabase();
@@ -21,22 +17,15 @@ export async function readConversationBotState(tenantId: string, conversationId:
     const basic = await getInboxConversation(tenantId, conversationId);
     if (!basic) return null;
     return {
-      id: basic.id,
-      phone: basic.phone,
-      contactName: basic.contactName,
-      botMode: "auto" as const,
-      botHandoffStartedAt: null as string | null,
-      botEscalatedAt: null as string | null,
-      humanTookOverAt: null as string | null,
-      assignedTo: basic.assignedTo,
+      id: basic.id, phone: basic.phone, contactName: basic.contactName, botMode: "auto" as const,
+      botHandoffStartedAt: null as string | null, botEscalatedAt: null as string | null,
+      humanTookOverAt: null as string | null, assignedTo: basic.assignedTo,
     };
   }
   if (!data) return null;
   const mode = String(data.bot_mode ?? "auto");
   return {
-    id: String(data.id),
-    phone: String(data.phone ?? ""),
-    contactName: String(data.contact_name ?? ""),
+    id: String(data.id), phone: String(data.phone ?? ""), contactName: String(data.contact_name ?? ""),
     botMode: mode === "paused" || mode === "human" ? mode : ("auto" as const),
     botHandoffStartedAt: data.bot_handoff_started_at ? String(data.bot_handoff_started_at) : null,
     botEscalatedAt: data.bot_escalated_at ? String(data.bot_escalated_at) : null,

@@ -7,18 +7,9 @@ import type { AgentConfigRow, AgentMonthSpend } from "@/server/agent-gateway";
 
 type RoleCard = { id: string; name: string; job: string; config: AgentConfigRow | null };
 
-export function AgentBudgetPanel({
-  roles,
-  monthSpend,
-  canEdit = false,
-}: {
+export function AgentBudgetPanel({ roles, monthSpend, canEdit = false }: {
   roles: RoleCard[];
-  monthSpend: {
-    periodLabel: string;
-    totalCostEstimateCop: number;
-    totalRuns: number;
-    byAgent: AgentMonthSpend[];
-  };
+  monthSpend: { periodLabel: string; totalCostEstimateCop: number; totalRuns: number; byAgent: AgentMonthSpend[] };
   canEdit?: boolean;
 }) {
   const spendById = new Map(monthSpend.byAgent.map((row) => [row.agentId, row]));

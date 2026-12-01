@@ -5,10 +5,7 @@ import { restoreEnv } from "@/server/openai-client-test-env";
 const listMock = vi.fn();
 
 vi.mock("openai", () => ({
-  default: class {
-    models = { list: listMock };
-    constructor(_opts: unknown) {}
-  },
+  default: class { models = { list: listMock }; constructor(_opts: unknown) {} },
 }));
 
 describe("openai-client AG-0", () => {
@@ -21,7 +18,6 @@ describe("openai-client AG-0", () => {
     delete process.env.OPENAI_MODEL;
     vi.resetModules();
   });
-
   afterEach(() => {
     restoreEnv("OPENAI_API_KEY", originalKey);
     restoreEnv("OPENAI_MODEL", originalModel);
@@ -32,9 +28,7 @@ describe("openai-client AG-0", () => {
     expect(openAIKeyConfigured()).toBe(false);
     expect(openAIModel()).toBe("gpt-4.1-mini");
     const result = await probeOpenAI({ force: true });
-    expect(result.ok).toBe(false);
-    expect(result.keyConfigured).toBe(false);
-    expect(result.detail).toContain("OPENAI_API_KEY");
+    expect(result).toMatchObject({ ok: false, keyConfigured: false, detail: expect.stringContaining("OPENAI_API_KEY") });
     expect(listMock).not.toHaveBeenCalled();
   });
 
@@ -44,9 +38,7 @@ describe("openai-client AG-0", () => {
     listMock.mockResolvedValueOnce({ data: [{ id: "gpt-4.1-mini" }] });
     const { probeOpenAI } = await import("@/server/openai-client");
     const result = await probeOpenAI({ force: true });
-    expect(result.ok).toBe(true);
-    expect(result.keyConfigured).toBe(true);
-    expect(result.detail).toContain("gpt-4.1-mini");
+    expect(result).toMatchObject({ ok: true, keyConfigured: true, detail: expect.stringContaining("gpt-4.1-mini") });
     expect(listMock).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,17 +1,7 @@
 import { CheckoutDeliveryPlaceAddressFields } from "@/components/store/checkout-delivery-place-address-fields";
 import { CheckoutDeliveryPlaceRegionFields } from "@/components/store/checkout-delivery-place-region-fields";
 
-export function CheckoutDeliveryPlaceFields({
-  department,
-  setDepartment,
-  city,
-  setCity,
-  address,
-  setAddress,
-  reference,
-  setReference,
-  cities,
-}: {
+export function CheckoutDeliveryPlaceFields({ department, setDepartment, city, setCity, address, setAddress, reference, setReference, cities }: {
   department: string;
   setDepartment: (value: string) => void;
   city: string;

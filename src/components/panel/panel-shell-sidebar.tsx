@@ -7,12 +7,7 @@ import { PanelShellSidebarFooter } from "@/components/panel/panel-shell-sidebar-
 import { PanelShellSidebarNav } from "@/components/panel/panel-shell-sidebar-nav";
 import type { PanelNavGroup } from "@/components/panel/panel-shell-nav-data";
 
-export function PanelShellSidebar({
-  storeName,
-  groups,
-  onCloseMenu,
-  showClose = false,
-}: {
+export function PanelShellSidebar({ storeName, groups, onCloseMenu, showClose = false }: {
   storeName: string;
   groups: PanelNavGroup[];
   onCloseMenu?: () => void;

@@ -1,9 +1,4 @@
-export function ConnectionsDomainPanel({
-  plannedDomain,
-  siteUrl,
-  oauthCallback,
-  storeHome,
-}: {
+export function ConnectionsDomainPanel({ plannedDomain, siteUrl, oauthCallback, storeHome }: {
   plannedDomain: string;
   siteUrl: string | null;
   oauthCallback: string;

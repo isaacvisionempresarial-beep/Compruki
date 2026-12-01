@@ -4,10 +4,7 @@ import { accountHoldNote, readyCostGuide, skuCostScope } from "@/lib/order-costs
 import { type StoredSkuLine } from "@/lib/order-drift";
 import { nameList } from "@/lib/order-sku-cost-groups";
 
-export function outsideCostCopyNote(
-  lines: StoredSkuLine[],
-  current: { cost: number; shipping: number; commissions: number },
-) {
+export function outsideCostCopyNote(lines: StoredSkuLine[], current: { cost: number; shipping: number; commissions: number }) {
   if (!readyCostGuide({ sku: "", cost: current.cost, shipping: current.shipping, commissions: current.commissions })) return "";
   const outside = lines.filter((line) => skuCostScope(line.status) === "fuera");
   const fields: Array<{ key: "unitCost" | "unitShipping" | "unitCommissions"; label: string; today: number }> = [

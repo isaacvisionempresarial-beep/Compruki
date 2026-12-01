@@ -1,14 +1,7 @@
-export {
-  PANEL_PERMISSION_KEYS,
-  type PanelPermission,
-  type PanelPermissions,
-} from "@/lib/panel-permissions-keys";
+export { PANEL_PERMISSION_KEYS, type PanelPermission, type PanelPermissions } from "@/lib/panel-permissions-keys";
 export { PANEL_PERMISSION_META } from "@/lib/panel-permissions-meta";
 
-import {
-  PANEL_PERMISSION_KEYS,
-  type PanelPermissions,
-} from "@/lib/panel-permissions-keys";
+import { PANEL_PERMISSION_KEYS, type PanelPermissions } from "@/lib/panel-permissions-keys";
 
 export function emptyPermissions(value = false): PanelPermissions {
   return {

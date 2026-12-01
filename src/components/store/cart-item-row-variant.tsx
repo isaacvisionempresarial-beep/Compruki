@@ -4,11 +4,7 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { CartLine } from "@/components/store/cart-state";
 import { sizeChoiceLabel, type SizeKind } from "@/lib/catalog";
 
-export function CartItemRowVariant({
-  line,
-  product,
-  onSetVariant,
-}: {
+export function CartItemRowVariant({ line, product, onSetVariant }: {
   line: CartLine;
   product: PublicProduct;
   onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void;

@@ -11,19 +11,8 @@ import { inboxBtn as btn } from "@/lib/inbox-shared";
 export type { InboxAsideToolbarProps } from "@/components/panel/inbox-aside-toolbar-types";
 
 export function InboxAsideToolbar({
-  openAction,
-  opening,
-  query,
-  setQuery,
-  panelQuery,
-  filter,
-  navigateInboxFilter,
-  filterCounts,
-  stageFilter,
-  setStageFilter,
-  unreadTotal,
-  readAction,
-  markingRead,
+  openAction, opening, query, setQuery, panelQuery, filter, navigateInboxFilter,
+  filterCounts, stageFilter, setStageFilter, unreadTotal, readAction, markingRead,
 }: InboxAsideToolbarProps) {
   return (
     <div className="shrink-0 space-y-1 border-b border-line p-1.5">

@@ -1,11 +1,5 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import {
-  dayAfter,
-  mapRow,
-  mergeOpenFollowupBuckets,
-  SELECT_PRO,
-  type FollowupTask,
-} from "@/server/followups-core";
+import { dayAfter, mapRow, mergeOpenFollowupBuckets, SELECT_PRO, type FollowupTask } from "@/server/followups-core";
 
 export async function listOpenFollowupsProBuckets(
   tenantId: string,

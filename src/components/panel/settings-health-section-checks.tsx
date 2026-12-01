@@ -1,7 +1,4 @@
-import {
-  SETTINGS_CHECK_LABELS,
-  settingsCheckStatusClass,
-} from "@/components/panel/settings-check-labels";
+import { SETTINGS_CHECK_LABELS, settingsCheckStatusClass } from "@/components/panel/settings-check-labels";
 import type { HealthSnapshot } from "@/server/health";
 
 export function SettingsHealthSectionChecks({ health }: { health: HealthSnapshot }) {
@@ -11,10 +8,7 @@ export function SettingsHealthSectionChecks({ health }: { health: HealthSnapshot
         <div key={item.key}>
           <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{item.label}</dt>
           <dd
-            className={`mt-0.5 text-sm font-semibold ${settingsCheckStatusClass(
-              item.key,
-              Boolean(health.checks[item.key]),
-            )}`}
+            className={`mt-0.5 text-sm font-semibold ${settingsCheckStatusClass(item.key, Boolean(health.checks[item.key]))}`}
           >
             {health.checks[item.key] ? "OK" : "Falta"}
           </dd>

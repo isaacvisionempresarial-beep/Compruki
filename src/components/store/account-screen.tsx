@@ -6,26 +6,9 @@ import { AccountScreenAuth } from "@/components/store/account-screen-auth";
 import { AccountScreenSignedIn } from "@/components/store/account-screen-signed-in";
 import type { AccountMode } from "@/components/store/account-screen-shared";
 
-export function AccountScreen({
-  nextPath,
-  signedIn,
-  displayName,
-  email,
-  phone,
-  emailOrderUpdates,
-  orders,
-  bootError,
-  initialMode = "login",
-}: {
-  nextPath: string;
-  signedIn: boolean;
-  displayName?: string;
-  email?: string;
-  phone?: string;
-  emailOrderUpdates?: boolean;
-  orders?: CustomerOrderSummary[];
-  bootError?: string | null;
-  initialMode?: AccountMode;
+export function AccountScreen({ nextPath, signedIn, displayName, email, phone, emailOrderUpdates, orders, bootError, initialMode = "login" }: {
+  nextPath: string; signedIn: boolean; displayName?: string; email?: string; phone?: string;
+  emailOrderUpdates?: boolean; orders?: CustomerOrderSummary[]; bootError?: string | null; initialMode?: AccountMode;
 }) {
   const [mode, setMode] = useState<AccountMode>(initialMode);
 

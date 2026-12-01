@@ -22,10 +22,7 @@ export async function syncInboxAssigneeByPhone(
     if (!listed.data?.length) return { error: null };
     const ids = listed.data
       .filter((row) =>
-        shouldMirrorFollowupAssigneeToConversation(
-          String(row.assigned_to ?? ""),
-          previousFollowupAssignee,
-        ),
+        shouldMirrorFollowupAssigneeToConversation(String(row.assigned_to ?? ""), previousFollowupAssignee),
       )
       .map((row) => String(row.id))
       .filter(Boolean);
@@ -37,8 +34,6 @@ export async function syncInboxAssigneeByPhone(
     if (updated.error) return { error: updated.error.message };
     return { error: null };
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo espejar el responsable al Inbox.",
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo espejar el responsable al Inbox." };
   }
 }

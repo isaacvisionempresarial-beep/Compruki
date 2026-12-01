@@ -3,13 +3,7 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import { StoreHomeCategoryChip } from "@/components/store/store-home-shared";
 
-export function StoreHomeCatalogChips({
-  products,
-  category,
-  setCategory,
-  categories,
-  hasUncategorized,
-}: {
+export function StoreHomeCatalogChips({ products, category, setCategory, categories, hasUncategorized }: {
   products: PublicProduct[];
   category: string;
   setCategory: (value: string) => void;

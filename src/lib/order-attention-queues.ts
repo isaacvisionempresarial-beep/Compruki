@@ -7,12 +7,7 @@ import { type SizeGuide } from "@/lib/order-size";
 
 export { attentionQueueIsOwnerMoney };
 
-export function attentionQueues<T extends AttentionOrder>(
-  orders: T[],
-  guides: SizeGuide[] = [],
-  canManageOrderMoney = true,
-  costGuides: CostGuide[] = [],
-) {
+export function attentionQueues<T extends AttentionOrder>(orders: T[], guides: SizeGuide[] = [], canManageOrderMoney = true, costGuides: CostGuide[] = []) {
   const defs = attentionQueueDefs<T>(guides, canManageOrderMoney, costGuides);
 
   const claimed = new Set<string>();

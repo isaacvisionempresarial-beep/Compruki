@@ -30,18 +30,9 @@ export function CatalogScreen({
     <div className="mx-auto max-w-[1600px] pb-8">
       <CatalogScreenHeader productCount={products.length} canManageCommerce={canManageCommerce} />
       <CatalogListSection
-        products={products}
-        searched={searched}
-        visible={visible}
-        filter={filter}
-        setFilter={setFilter}
-        rowDrift={rowDrift}
-        openQuestionCounts={openQuestionCounts}
-        query={query}
-        canManageCommerce={canManageCommerce}
-        driftText={driftText}
-        skusInOrders={skusInOrders}
-        holds={holds}
+        products={products} searched={searched} visible={visible} filter={filter} setFilter={setFilter}
+        rowDrift={rowDrift} openQuestionCounts={openQuestionCounts} query={query}
+        canManageCommerce={canManageCommerce} driftText={driftText} skusInOrders={skusInOrders} holds={holds}
       />
     </div>
   );

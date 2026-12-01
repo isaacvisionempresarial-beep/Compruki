@@ -3,13 +3,7 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 import type { InboxFilterId } from "@/lib/inbox-shared-state";
 
 export function isCrmNavFilter(filter: InboxFilterId) {
-  return (
-    filter === "crm" ||
-    filter === "overdue" ||
-    filter === "crmhigh" ||
-    filter === "crmmine" ||
-    filter === "crmtoday"
-  );
+  return filter === "crm" || filter === "overdue" || filter === "crmhigh" || filter === "crmmine" || filter === "crmtoday";
 }
 
 /** Filtros que pack() hidrata desde DB; al cambiarlos hay que remount con ?f=. */

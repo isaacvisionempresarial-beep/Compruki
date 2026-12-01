@@ -2,12 +2,7 @@
 
 import { isFollowupStageId } from "@/lib/crm-pipeline";
 import { updateInboxPipeline } from "@/server/whatsapp-inbox-conversation-actions-contact-open-stage-apply";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 
 export async function updateInboxStageAction(
   _state: InboxActionState,

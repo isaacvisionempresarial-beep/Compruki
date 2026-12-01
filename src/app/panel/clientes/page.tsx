@@ -13,11 +13,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function ClientesPage({
-  searchParams,
-}: {
-  searchParams: Promise<ClientesSearchParams>;
-}) {
+export default async function ClientesPage({ searchParams }: { searchParams: Promise<ClientesSearchParams> }) {
   const params = await searchParams;
   const access = await requirePanelAccess();
   const data = await loadClientesPageData(access);

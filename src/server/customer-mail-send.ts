@@ -21,16 +21,8 @@ export async function sendCustomerOrderStatusEmail(order: StoreOrder, apiKey: st
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [order.customerEmail],
-        subject,
-        text,
-      }),
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [order.customerEmail], subject, text }),
     });
     if (!response.ok) {
       const body = await response.text().catch(() => "");

@@ -8,13 +8,7 @@ import { cx } from "@/lib/cx";
 import { formatDay } from "@/lib/format";
 import { orderFocusHref, type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
-export function OrdersListRow({
-  order,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
-}: {
+export function OrdersListRow({ order, sizeGuides, priceGuides, costGuides, canManageOrderMoney }: {
   order: StoreOrder;
   sizeGuides: SizeGuide[];
   priceGuides: PriceGuide[];

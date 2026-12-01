@@ -3,13 +3,11 @@ import type { SettingsCheckLabel } from "@/components/panel/settings-check-label
 
 export const SETTINGS_CHECK_LABELS_CRM: SettingsCheckLabel[] = [
   {
-    key: "productQuestions",
-    label: "product_questions (AG-05)",
+    key: "productQuestions", label: "product_questions (AG-05)",
     hint: "Migración supabase/migrations/012_product_questions.sql. Sin ella el handoff falla y la bandeja queda vacía.",
   },
   {
-    key: "followupTasks",
-    label: "followup_tasks (AG-07)",
+    key: "followupTasks", label: "followup_tasks (AG-07)",
     hint: "013 + 014 + 022_crm_pipeline_pro.sql (asignación/vencimiento). Sin 013 no hay CRM.",
   },
   {

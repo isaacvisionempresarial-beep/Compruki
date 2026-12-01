@@ -31,9 +31,7 @@ export function UsersRolesPanelCreateFields() {
               className="mt-1"
             />
             <span>
-              <span className="font-semibold text-ink">{perm.label}</span>
-              <span className="mt-0.5 block text-xs text-muted">{perm.hint}</span>
-            </span>
+              <span className="font-semibold text-ink">{perm.label}</span><span className="mt-0.5 block text-xs text-muted">{perm.hint}</span></span>
           </label>
         ))}
       </fieldset>

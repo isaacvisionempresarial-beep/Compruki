@@ -1,16 +1,10 @@
-import {
-  answerProductQuestion,
-  productQuestionNeedsHandoff,
-} from "@/lib/product-answers";
+import { answerProductQuestion, productQuestionNeedsHandoff } from "@/lib/product-answers";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { loadPublishedProduct } from "@/server/product-question-actions-send-run-load";
 import { createProductQuestionHandoff } from "@/server/product-question-actions-send-handoff";
 import type { SendProductQuestionState } from "@/server/product-question-actions-types";
 
-export async function runSendProductQuestion(
-  sku: string,
-  question: string,
-): Promise<SendProductQuestionState> {
+export async function runSendProductQuestion(sku: string, question: string): Promise<SendProductQuestionState> {
   if (!sku) return { error: "Falta el producto.", message: null };
   if (question.length < 8) {
     return { error: "Escribe una pregunta un poco más clara (mínimo 8 caracteres).", message: null };

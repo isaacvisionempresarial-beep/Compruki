@@ -4,11 +4,7 @@ import { cx } from "@/lib/cx";
 import { outboundAuthor } from "@/lib/inbox-shared";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 
-export function InboxThreadMessageBubbleFooter({
-  msg,
-  copied,
-  mark,
-}: {
+export function InboxThreadMessageBubbleFooter({ msg, copied, mark }: {
   msg: InboxMessage;
   copied: boolean;
   mark: { text: string; title: string; className: string } | null;

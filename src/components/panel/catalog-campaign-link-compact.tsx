@@ -2,12 +2,7 @@
 
 import type { CatalogProduct } from "@/lib/catalog";
 
-export function CampaignLinkCompactLayout({
-  product,
-  path,
-  copied,
-  onCopy,
-}: {
+export function CampaignLinkCompactLayout({ product, path, copied, onCopy }: {
   product: Pick<CatalogProduct, "title" | "available">;
   path: string;
   copied: "ok" | "fail" | null;

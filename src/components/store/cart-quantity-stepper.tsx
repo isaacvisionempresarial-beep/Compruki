@@ -22,13 +22,7 @@ export function CartQuantityStepper({ title, variantLabel, quantity, draft, onDr
       >
         −
       </button>
-      <CartQuantityStepperInput
-        label={label}
-        quantity={quantity}
-        draft={draft}
-        onDraftChange={onDraftChange}
-        onQuantity={onQuantity}
-      />
+      <CartQuantityStepperInput label={label} quantity={quantity} draft={draft} onDraftChange={onDraftChange} onQuantity={onQuantity} />
       <button
         type="button"
         className="inline-flex w-8 items-center justify-center text-sm text-muted hover:bg-accent-tint"

@@ -1,11 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  PRODUCT_MEDIA_BUCKET,
-  mediaObjectKey,
-  mediaObjectPrefix,
-  type MediaContentType,
-} from "@/server/product-media-keys";
+import { PRODUCT_MEDIA_BUCKET, mediaObjectKey, mediaObjectPrefix, type MediaContentType } from "@/server/product-media-keys";
 
 export { downloadProductMedia } from "@/server/product-media-ops-download";
 

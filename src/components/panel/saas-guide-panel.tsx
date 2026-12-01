@@ -32,11 +32,8 @@ export function SaasGuidePanel({
       ) : null}
 
       <SaasGuidePanelForm
-        preserveQuery={preserveQuery}
-        preserveCategory={preserveCategory}
-        preserveContentSku={preserveContentSku}
-        preserveCampaignSku={preserveCampaignSku}
-        enabled={enabled}
+        preserveQuery={preserveQuery} preserveCategory={preserveCategory} preserveContentSku={preserveContentSku}
+        preserveCampaignSku={preserveCampaignSku} enabled={enabled}
       />
 
       <SaasGuidePanelResult guide={guide} />

@@ -6,8 +6,7 @@ import { useInboxTemplateStateDerived } from "@/components/panel/use-inbox-templ
 
 /** Plantilla Meta seleccionada, variables {{n}} y valores del composer. */
 export function useInboxTemplateState({ templates, activeContactName }: {
-  templates: InboxTemplateOption[];
-  activeContactName: string | undefined;
+  templates: InboxTemplateOption[]; activeContactName: string | undefined;
 }) {
   const defaultTemplateKey = templates[0] ? `${templates[0].name}::${templates[0].language}` : "";
   const [templateKey, setTemplateKey] = useState(defaultTemplateKey);

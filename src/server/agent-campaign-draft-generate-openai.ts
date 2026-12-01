@@ -1,13 +1,7 @@
 import type { ProductFacts } from "@/server/agent-content-types";
-import {
-  rememberCampaignDraft,
-  type CampaignDraft,
-} from "@/server/agent-campaign-draft-types";
+import { rememberCampaignDraft, type CampaignDraft } from "@/server/agent-campaign-draft-types";
 import { parseOpenAICampaignDraft } from "@/server/agent-campaign-draft-template";
-import {
-  CAMPAIGN_DRAFT_SYSTEM,
-  campaignDraftUserPayload,
-} from "@/server/agent-campaign-draft-generate-openai-prompt";
+import { CAMPAIGN_DRAFT_SYSTEM, campaignDraftUserPayload } from "@/server/agent-campaign-draft-generate-openai-prompt";
 
 export async function generateCampaignDraftOpenAI(
   facts: ProductFacts,

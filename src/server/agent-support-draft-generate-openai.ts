@@ -1,16 +1,10 @@
 import { rememberSupportDraft } from "@/server/agent-support-draft-cache";
 import { parseOpenAISupportDraft } from "@/server/agent-support-draft-template";
 import type { SupportResolutionDraft } from "@/server/agent-support-draft-types";
-import {
-  SUPPORT_DRAFT_SYSTEM,
-  supportDraftUserPayload,
-} from "@/server/agent-support-draft-generate-openai-prompt";
+import { SUPPORT_DRAFT_SYSTEM, supportDraftUserPayload } from "@/server/agent-support-draft-generate-openai-prompt";
 import type { StoreOrder } from "@/lib/store-order";
 
-export async function tryOpenAISupportDraft(
-  order: StoreOrder,
-  template: SupportResolutionDraft,
-): Promise<SupportResolutionDraft> {
+export async function tryOpenAISupportDraft(order: StoreOrder, template: SupportResolutionDraft): Promise<SupportResolutionDraft> {
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const completion = await chatJsonCompletion({

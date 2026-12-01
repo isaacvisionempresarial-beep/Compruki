@@ -1,12 +1,6 @@
-import {
-  listRecentWhatsAppMessages,
-  readWhatsAppConnection,
-} from "@/server/whatsapp/connection";
+import { listRecentWhatsAppMessages, readWhatsAppConnection } from "@/server/whatsapp/connection";
 import { MetaApiError } from "@/server/whatsapp/meta-client";
-import {
-  emptyWhatsAppActionState,
-  type WhatsAppActionState,
-} from "@/server/whatsapp-actions-types";
+import { emptyWhatsAppActionState, type WhatsAppActionState } from "@/server/whatsapp-actions-types";
 
 export async function whatsAppTestSendSuccess(
   tenantId: string,

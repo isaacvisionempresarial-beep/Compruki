@@ -2,12 +2,7 @@
 
 import type { DraftQuestionAnswerState } from "@/server/approval-actions";
 
-export function QuestionReviewDraftSection({
-  id,
-  draftAction,
-  drafting,
-  draftState,
-}: {
+export function QuestionReviewDraftSection({ id, draftAction, drafting, draftState }: {
   id: string;
   draftAction: (payload: FormData) => void;
   drafting: boolean;

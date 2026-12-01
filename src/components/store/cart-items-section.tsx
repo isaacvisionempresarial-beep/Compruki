@@ -11,12 +11,7 @@ export type CartRow = {
   product: PublicProduct | null;
 };
 
-export function CartItemsSection({
-  rows,
-  onRemove,
-  onSetVariant,
-  onSetQuantity,
-}: {
+export function CartItemsSection({ rows, onRemove, onSetVariant, onSetQuantity }: {
   rows: CartRow[];
   onRemove: (sku: string, variant: string) => void;
   onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void;
@@ -30,13 +25,8 @@ export function CartItemsSection({
     <ul className="space-y-2.5">
       {rows.map(({ line, product }, index) => (
         <CartItemRow
-          key={`${line.sku}:${line.variant}`}
-          line={line}
-          product={product}
-          index={index}
-          onRemove={onRemove}
-          onSetVariant={onSetVariant}
-          onSetQuantity={onSetQuantity}
+          key={`${line.sku}:${line.variant}`} line={line} product={product} index={index}
+          onRemove={onRemove} onSetVariant={onSetVariant} onSetQuantity={onSetQuantity}
         />
       ))}
     </ul>

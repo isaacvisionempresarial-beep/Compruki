@@ -5,17 +5,8 @@ import { InboxComposerQuickRepliesPicks } from "@/components/panel/inbox-compose
 import type { InboxComposerQuickRepliesProps } from "@/components/panel/inbox-composer-quick-replies-props";
 
 export function InboxComposerQuickReplies({
-  active,
-  drafting,
-  draftAction,
-  maybeSignalTyping,
-  shownOrders,
-  setDraft,
-  quickCategory,
-  setQuickCategory,
-  quickReplyId,
-  setQuickReplyId,
-  quickReplies,
+  active, drafting, draftAction, maybeSignalTyping, shownOrders, setDraft, quickCategory, setQuickCategory,
+  quickReplyId, setQuickReplyId, quickReplies,
 }: InboxComposerQuickRepliesProps) {
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1">

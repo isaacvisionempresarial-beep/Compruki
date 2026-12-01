@@ -19,8 +19,7 @@ describe("precio de la ficha", () => {
     expect(c.movedSheet).toContain("No hay botón para reescribir ese precio");
     expect(c.movedSheet).toContain("Este pedido sigue fuera: el margen estimado y la utilidad no lo usan.");
     expect(c.movedSheet).not.toContain("ya cuenta");
-    expect(c.movedSheet).not.toContain("3001234567");
-    expect(c.movedSheet).not.toContain("Calle 10");
+    for (const text of ["3001234567", "Calle 10"]) expect(c.movedSheet).not.toContain(text);
     expect(c.countedSheet).toContain("Siguiente paso: Preparar paquete.");
     expect(c.countedSheet).toContain("No hay botón para reescribir ese precio");
     expect(c.countedSheet).toContain("Este pedido ya cuenta: el margen estimado y la utilidad siguen con el precio guardado.");
@@ -35,9 +34,7 @@ describe("precio de la ficha", () => {
     expect(c.closeMoved).toContain("P-2031. La ficha de Faja hoy está en $90.000");
     expect(c.closeMoved).toContain("guardó $80.000");
     expect(c.closeMoved).toContain("Registrados: $80.000");
-    expect(c.closeMoved).not.toContain("3001234567");
-    expect(c.closeMoved).not.toContain("Calle 10");
-    expect(c.closeSame).not.toContain("hoy está en");
-    expect(c.closeBare).not.toContain("hoy está en");
+    for (const text of ["3001234567", "Calle 10"]) expect(c.closeMoved).not.toContain(text);
+    for (const text of [c.closeSame, c.closeBare]) expect(text).not.toContain("hoy está en");
   });
 });

@@ -1,8 +1,4 @@
-import {
-  inboxToolbarNextLabel,
-  inboxToolbarNextTitle,
-  inboxToolbarPrevTitle,
-} from "@/components/panel/inbox-screen-toolbar-queue-labels";
+import { inboxToolbarNextLabel, inboxToolbarNextTitle, inboxToolbarPrevTitle } from "@/components/panel/inbox-screen-toolbar-queue-labels";
 import { inboxBtn as btn, inboxBtnDark as btnDark, type InboxFilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 

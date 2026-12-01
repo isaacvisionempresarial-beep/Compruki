@@ -5,12 +5,8 @@ import { ProductBuyBoxVariantOptions } from "@/components/store/product-buy-box-
 export function ProductBuyBoxVariantField({
   product, variant, onVariantChange, variantError, needsSizeChoice, sizeLabelCap,
 }: {
-  product: PublicProduct;
-  variant: string;
-  onVariantChange: (value: string) => void;
-  variantError: boolean;
-  needsSizeChoice: boolean;
-  sizeLabelCap: string;
+  product: PublicProduct; variant: string; onVariantChange: (value: string) => void;
+  variantError: boolean; needsSizeChoice: boolean; sizeLabelCap: string;
 }) {
   if (product.variants.length === 0 || !product.sizeKind) return null;
 

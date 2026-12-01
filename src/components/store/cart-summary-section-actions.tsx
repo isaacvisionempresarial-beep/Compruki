@@ -1,15 +1,10 @@
 import Link from "next/link";
 
-export function CartSummarySectionActions({ canContinue, rowCount, blockedHint }: {
-  canContinue: boolean;
-  rowCount: number;
-  blockedHint: string;
-}) {
+export function CartSummarySectionActions({ canContinue, rowCount, blockedHint }: { canContinue: boolean; rowCount: number; blockedHint: string }) {
   if (canContinue) {
     return (
       <Link
-        href="/tienda/pagar"
-        title="Continuar no confirma el pedido ni cobra."
+        href="/tienda/pagar" title="Continuar no confirma el pedido ni cobra."
         className="inline-flex h-10 w-full items-center justify-center rounded-[12px] bg-accent px-3 text-sm font-extrabold text-primary-dark shadow-[0_12px_28px_-16px_rgb(37_199_165/0.95)] transition-transform hover:-translate-y-0.5"
       >
         Continuar · pagas al recibir

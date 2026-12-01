@@ -25,18 +25,7 @@ export function useInboxScreenNavigationQueues({
 }: UseInboxScreenNavigationQueuesInput) {
   const router = useRouter();
   const nowTick = useInboxNowTick();
-  const queues = useInboxQueues({
-    conversations,
-    actorUserId,
-    crmById,
-    filterBadges,
-    filter,
-    stageFilter,
-    query,
-    panelQuery,
-    nowTick,
-    activeId,
-  });
+  const queues = useInboxQueues({ conversations, actorUserId, crmById, filterBadges, filter, stageFilter, query, panelQuery, nowTick, activeId });
   useInboxPollRefresh({ router, sendState, busyQueue: queues.busyQueue });
   useInboxUrlSync(activeId, filter);
   const assigneeName = useInboxAssigneeName(assignees);

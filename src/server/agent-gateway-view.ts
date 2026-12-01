@@ -15,14 +15,8 @@ export async function getAgentCenterView(): Promise<AgentCenterView> {
 
   const [status, products, orders, recentRuns, monthSpend, pendingApprovals, productQuestionsReady, followupsReady] =
     await Promise.all([
-      getAgentGatewayStatus(),
-      listProducts(),
-      listOrders(),
-      loadRecentRuns(),
-      loadMonthSpend(),
-      listPendingApprovals(),
-      probeProductQuestionsTable(),
-      probeFollowupsTable(),
+      getAgentGatewayStatus(), listProducts(), listOrders(), loadRecentRuns(),
+      loadMonthSpend(), listPendingApprovals(), probeProductQuestionsTable(), probeFollowupsTable(),
     ]);
 
   return {

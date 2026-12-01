@@ -1,22 +1,10 @@
 import { CloseSheetProductsEmpty } from "@/components/panel/close-sheet-products-empty";
 import { CloseSheetProductsRow } from "@/components/panel/close-sheet-products-row";
-import {
-  resultsByProduct,
-  type CostGuide,
-  type OrderSpan,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { resultsByProduct, type CostGuide, type OrderSpan, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 
 type ProductResultRow = ReturnType<typeof resultsByProduct>[number];
 
-export function CloseSheetProductsSection({
-  period,
-  products,
-  orders,
-  priceGuides,
-  costGuides,
-}: {
+export function CloseSheetProductsSection({ period, products, orders, priceGuides, costGuides }: {
   period: OrderSpan;
   products: ProductResultRow[];
   orders: StoreOrder[];

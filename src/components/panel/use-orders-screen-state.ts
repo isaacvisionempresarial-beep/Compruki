@@ -8,13 +8,7 @@ import type { UseOrdersScreenStateProps } from "@/components/panel/use-orders-sc
 import { STATUS_SEQUENCE, type OrderStatus } from "@/lib/demo-data";
 import { ordersInSpan, type CloseBasis, type OrderSpan } from "@/lib/store-order";
 
-export function useOrdersScreenState({
-  orders,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  today,
-}: UseOrdersScreenStateProps) {
+export function useOrdersScreenState({ orders, sizeGuides, priceGuides, costGuides, today }: UseOrdersScreenStateProps) {
   const [status, setStatus] = useState<OrderStatus | "todos">("todos");
   const [span, setSpan] = useState<OrderSpan>("todo");
   const [basis, setBasis] = useState<CloseBasis>("creados");

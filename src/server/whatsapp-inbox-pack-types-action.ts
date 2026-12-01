@@ -1,19 +1,9 @@
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox-core";
 import type { PhoneFollowupChip, PhoneOrderChip } from "@/lib/crm-contacts";
 
-export type InboxAssignee = {
-  userId: string;
-  name: string;
-  email: string;
-};
+export type InboxAssignee = { userId: string; name: string; email: string };
 
-export type InboxTemplateOption = {
-  name: string;
-  language: string;
-  status: string;
-  category: string;
-  body: string;
-};
+export type InboxTemplateOption = { name: string; language: string; status: string; category: string; body: string };
 
 export type InboxActionState = {
   error: string | null;
@@ -33,16 +23,7 @@ export type InboxActionState = {
 
 export function emptyInboxAction(error: string): InboxActionState {
   return {
-    error,
-    ok: null,
-    draft: null,
-    conversations: [],
-    activeId: null,
-    messages: [],
-    activeOrders: [],
-    activeOrderExtra: 0,
-    activeFollowup: null,
-    activeFollowups: [],
-    crmById: {},
+    error, ok: null, draft: null, conversations: [], activeId: null, messages: [],
+    activeOrders: [], activeOrderExtra: 0, activeFollowup: null, activeFollowups: [], crmById: {},
   };
 }

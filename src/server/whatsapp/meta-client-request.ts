@@ -1,10 +1,6 @@
 import type { MetaWaEnv } from "@/server/whatsapp/env";
 import { MetaApiError, type MetaJson } from "@/server/whatsapp/meta-client-types";
-import {
-  DEFAULT_TIMEOUT_MS,
-  metaFetchOnce,
-  throwMetaReject,
-} from "@/server/whatsapp/meta-client-request-fetch";
+import { DEFAULT_TIMEOUT_MS, metaFetchOnce, throwMetaReject } from "@/server/whatsapp/meta-client-request-fetch";
 
 export { DEFAULT_TIMEOUT_MS };
 
@@ -40,8 +36,6 @@ export async function metaRequest(
   }
   throw new MetaApiError(
     502,
-    lastNetworkError
-      ? "No fue posible conectar con Meta. Intenta de nuevo."
-      : "Meta rechazó la solicitud. Revisa token e IDs.",
+    lastNetworkError ? "No fue posible conectar con Meta. Intenta de nuevo." : "Meta rechazó la solicitud. Revisa token e IDs.",
   );
 }

@@ -11,17 +11,13 @@ export function InboxComposerQuickRepliesActions({
   return (
     <>
       <button
-        type="button"
-        disabled={drafting}
-        className={btn}
+        type="button" disabled={drafting} className={btn}
         title="AG-07: arma un borrador (IA o plantilla). No envía solo."
         onClick={() => {
           maybeSignalTyping();
           const fd = new FormData();
           fd.set("conversationId", active.id);
-          startTransition(() => {
-            draftAction(fd);
-          });
+          startTransition(() => { draftAction(fd); });
         }}
       >
         {drafting ? "…" : "Borrador AG-07"}

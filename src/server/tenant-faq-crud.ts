@@ -1,10 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  mapFaqRow,
-  missingFaqTable,
-  type TenantFaqEntry,
-} from "@/server/tenant-faq-types";
+import { mapFaqRow, missingFaqTable, type TenantFaqEntry } from "@/server/tenant-faq-types";
 export {
   deleteTenantFaqEntry,
   upsertTenantFaqEntry,

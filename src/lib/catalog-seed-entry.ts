@@ -1,24 +1,9 @@
 import type { CatalogProduct, PriceHistoryEntry } from "@/lib/catalog-types";
 import type { CatalogSeedDef } from "@/lib/catalog-seed-products";
 
-export function seedHistoryEntry(
-  id: string,
-  changedAt: string,
-  product: Omit<
-    CatalogProduct,
-    | "id"
-    | "createdAt"
-    | "updatedAt"
-    | "history"
-    | "category"
-    | "image"
-    | "assets"
-    | "variants"
-    | "highlights"
-    | "answers"
-  >,
-  summary: string,
-): PriceHistoryEntry {
+type SeedHistoryProduct = Omit<CatalogProduct, "id" | "createdAt" | "updatedAt" | "history" | "category" | "image" | "assets" | "variants" | "highlights" | "answers">;
+
+export function seedHistoryEntry(id: string, changedAt: string, product: SeedHistoryProduct, summary: string): PriceHistoryEntry {
   return {
     id,
     changedAt,
@@ -34,11 +19,5 @@ export function seedHistoryEntry(
 }
 
 export function withSkuFields(def: CatalogSeedDef, available = def.available) {
-  return {
-    ...def,
-    available,
-    description: def.description,
-    sku: def.sku,
-    externalRef: "",
-  };
+  return { ...def, available, description: def.description, sku: def.sku, externalRef: "" };
 }

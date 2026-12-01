@@ -1,9 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { mapConversation, type InboxConversation } from "@/server/whatsapp-inbox-core";
-import {
-  selectConversationOne,
-  selectConversationRows,
-} from "@/server/whatsapp-inbox-read-conversations-query-select";
+import { selectConversationOne, selectConversationRows } from "@/server/whatsapp-inbox-read-conversations-query-select";
 
 export async function queryInboxConversationList(tenantId: string, limit: number): Promise<InboxConversation[]> {
   const supabase = createAdminSupabase();
@@ -19,10 +16,7 @@ export async function queryInboxConversationList(tenantId: string, limit: number
   return rows.map(mapConversation);
 }
 
-export async function queryInboxConversationsByPhones(
-  tenantId: string,
-  phones: string[],
-): Promise<InboxConversation[]> {
+export async function queryInboxConversationsByPhones(tenantId: string, phones: string[]): Promise<InboxConversation[]> {
   const supabase = createAdminSupabase();
   const rows = await selectConversationRows((select) =>
     supabase.from("whatsapp_conversations").select(select).eq("tenant_id", tenantId).in("phone", phones),

@@ -42,8 +42,4 @@ export function AgentsLiteRoleAg08({ role }: { role: Role }) {
   );
 }
 
-export {
-  AgentsLiteRoleAg09,
-  AgentsLiteRoleAg10,
-  AgentsLiteRoleAg11,
-} from "@/components/panel/agents-lite-role-ag-blocks-tail";
+export { AgentsLiteRoleAg09, AgentsLiteRoleAg10, AgentsLiteRoleAg11 } from "@/components/panel/agents-lite-role-ag-blocks-tail";

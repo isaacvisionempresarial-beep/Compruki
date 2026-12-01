@@ -19,13 +19,8 @@ export function ProfitabilityResultsPanelTable(props: ProfitabilityResultsPanelT
         <ul className="divide-y divide-line">
           {visible.map((row) => (
             <ProfitabilityResultRow
-              key={row.sku}
-              row={row}
-              spanOrders={spanOrders}
-              orders={orders}
-              priceGuides={priceGuides}
-              costGuides={costGuides}
-              holds={holds}
+              key={row.sku} row={row} spanOrders={spanOrders} orders={orders} priceGuides={priceGuides}
+              costGuides={costGuides} holds={holds}
             />
           ))}
         </ul>

@@ -3,15 +3,7 @@
 import { STATUS_LABEL } from "@/lib/demo-data";
 import type { CustomerOrder } from "@/lib/store-order";
 
-export function ConfirmationHero({
-  order,
-  heroEyebrow,
-  heroNote,
-}: {
-  order: CustomerOrder;
-  heroEyebrow: string;
-  heroNote: string;
-}) {
+export function ConfirmationHero({ order, heroEyebrow, heroNote }: { order: CustomerOrder; heroEyebrow: string; heroNote: string }) {
   return (
     <section
       className="store-hero store-rise relative overflow-hidden rounded-[18px] border border-line bg-card"

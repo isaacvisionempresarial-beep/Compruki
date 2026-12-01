@@ -4,19 +4,10 @@ import Link from "next/link";
 import { driftLinkTitle } from "@/components/panel/catalog-shared";
 import { orderFocusHref } from "@/lib/store-order";
 
-export function CatalogProductRowDrift({
-  drift,
-}: {
+export function CatalogProductRowDrift({ drift }: {
   drift: {
-    note: string;
-    plan: string;
-    preview: string;
-    outside: string;
-    numbers: string[];
-    pending: string[];
-    cancel: string[];
-    incidence: string[];
-    returned: string[];
+    note: string; plan: string; preview: string; outside: string; numbers: string[];
+    pending: string[]; cancel: string[]; incidence: string[]; returned: string[];
   };
 }) {
   return (

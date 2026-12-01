@@ -3,10 +3,8 @@
 import { useEffect, type RefObject } from "react";
 
 export function usePanelShellMobileMenu(
-  open: boolean,
-  menuRef: RefObject<HTMLDivElement | null>,
-  menuButtonRef: RefObject<HTMLButtonElement | null>,
-  setOpen: (value: boolean) => void,
+  open: boolean, menuRef: RefObject<HTMLDivElement | null>,
+  menuButtonRef: RefObject<HTMLButtonElement | null>, setOpen: (value: boolean) => void,
 ) {
   useEffect(() => {
     if (!open) return;
@@ -18,10 +16,7 @@ export function usePanelShellMobileMenu(
     menu?.querySelector<HTMLElement>("[data-close]")?.focus();
 
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-        return;
-      }
+      if (event.key === "Escape") return setOpen(false);
       if (event.key !== "Tab" || !menu) return;
       const items = Array.from(
         menu.querySelectorAll<HTMLElement>("button, a, input, select, textarea, [tabindex]:not([tabindex='-1'])"),

@@ -1,11 +1,8 @@
 /** Credenciales Meta Cloud API (solo servidor / Railway). */
 
 export type MetaWaEnv = {
-  accessToken: string;
-  phoneNumberId: string;
-  businessAccountId: string;
-  verifyToken: string;
-  appSecret: string;
+  accessToken: string; phoneNumberId: string; businessAccountId: string;
+  verifyToken: string; appSecret: string;
   /** Opcional. Si falta, se intenta leer del token con debug_token. */
   appId: string;
   graphVersion: string;
@@ -38,9 +35,7 @@ export function requireMetaWaEnv(): MetaWaEnv {
     accessToken: env.accessToken,
     phoneNumberId: env.phoneNumberId,
     businessAccountId: env.businessAccountId || "",
-    verifyToken: env.verifyToken,
-    appSecret: env.appSecret,
-    appId: env.appId || "",
+    verifyToken: env.verifyToken, appSecret: env.appSecret, appId: env.appId || "",
     graphVersion: env.graphVersion || "v22.0",
   };
 }

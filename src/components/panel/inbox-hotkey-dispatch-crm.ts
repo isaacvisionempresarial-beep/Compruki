@@ -9,21 +9,9 @@ export function dispatchInboxCrmHotkey(event: KeyboardEvent, ctx: InboxHotkeyCon
     else ctx.createCrmTomorrow();
     return true;
   }
-  if (key === "s" && ctx.activeFollowup && ctx.active?.id) {
-    event.preventDefault();
-    ctx.advanceActiveCrmStage();
-    return true;
-  }
-  if (key === "p" && ctx.activeFollowup && ctx.active?.id) {
-    event.preventDefault();
-    ctx.markActiveCrmHigh();
-    return true;
-  }
-  if (key === "c" && ctx.activeFollowup && ctx.active?.id) {
-    event.preventDefault();
-    ctx.snoozeActiveCrm("clear");
-    return true;
-  }
+  if (key === "s" && ctx.activeFollowup && ctx.active?.id) { event.preventDefault(); ctx.advanceActiveCrmStage(); return true; }
+  if (key === "p" && ctx.activeFollowup && ctx.active?.id) { event.preventDefault(); ctx.markActiveCrmHigh(); return true; }
+  if (key === "c" && ctx.activeFollowup && ctx.active?.id) { event.preventDefault(); ctx.snoozeActiveCrm("clear"); return true; }
   if ((key === "h" || key === "d" || key === "m" || key === "t") && ctx.activeFollowup && ctx.active?.id) {
     event.preventDefault();
     if (key === "h" || key === "d") {

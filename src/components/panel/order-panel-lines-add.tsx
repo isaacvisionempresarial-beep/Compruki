@@ -24,18 +24,9 @@ export function AddProductForm({ order, products }: { order: StoreOrder; product
       <input type="hidden" name="variant" value={state.nextVariant} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Alta</p>
       <AddProductFormFields
-        orderId={order.id}
-        products={products}
-        sku={state.sku}
-        setSku={state.setSku}
-        variant={state.variant}
-        setVariant={state.setVariant}
-        quantity={state.quantity}
-        setQuantity={state.setQuantity}
-        chosen={state.chosen}
-        quantityReady={state.quantityReady}
-        alreadyOnOrder={state.alreadyOnOrder}
-        preview={state.preview}
+        orderId={order.id} products={products} sku={state.sku} setSku={state.setSku} variant={state.variant}
+        setVariant={state.setVariant} quantity={state.quantity} setQuantity={state.setQuantity} chosen={state.chosen}
+        quantityReady={state.quantityReady} alreadyOnOrder={state.alreadyOnOrder} preview={state.preview}
       />
       <AddProductFormSubmit
         orderId={order.id}

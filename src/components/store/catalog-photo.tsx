@@ -4,22 +4,8 @@ import { useState } from "react";
 import { cx } from "@/lib/cx";
 
 /** Miniatura o foto de catálogo; si el archivo falta, muestra Sin foto sin inventar imagen. */
-export function CatalogPhoto({
-  sku,
-  alt,
-  imgClassName,
-  frameClassName,
-  query,
-  note,
-  title,
-}: {
-  sku: string;
-  alt: string;
-  imgClassName: string;
-  frameClassName?: string;
-  query?: string;
-  note?: string;
-  title?: string;
+export function CatalogPhoto({ sku, alt, imgClassName, frameClassName, query, note, title }: {
+  sku: string; alt: string; imgClassName: string; frameClassName?: string; query?: string; note?: string; title?: string;
 }) {
   const [failed, setFailed] = useState(false);
   if (failed) {

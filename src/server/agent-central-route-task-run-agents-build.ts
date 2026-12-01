@@ -1,8 +1,4 @@
-import {
-  type CentralRouteResult,
-  type RoutePlan,
-  type RoutedAgent,
-} from "@/server/agent-central-types";
+import { type CentralRouteResult, type RoutePlan, type RoutedAgent } from "@/server/agent-central-types";
 import {
   appendPendingHumansSummary,
   enrichCatalogAgents,

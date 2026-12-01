@@ -26,10 +26,8 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const target =
-    event.notification.data && typeof event.notification.data.url === "string"
-      ? event.notification.data.url
-      : "/panel";
+  const nd = event.notification.data;
+  const target = nd && typeof nd.url === "string" ? nd.url : "/panel";
 
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
@@ -40,8 +38,7 @@ self.addEventListener("notificationclick", (event) => {
           return client.focus();
         }
       }
-      if (self.clients.openWindow) return self.clients.openWindow(target);
-      return undefined;
+      return self.clients.openWindow ? self.clients.openWindow(target) : undefined;
     }),
   );
 });

@@ -22,11 +22,8 @@ export async function runAnalystAction(formData: FormData) {
   const policy = await evaluateAgentPolicy("AG-04");
   if (!policy.ok) {
     await recordAgentRun({
-      agentId: "AG-04",
-      status: "cancelled",
-      summary: policy.reason,
-      createdBy: access.user.id,
-      actorName: access.actorName,
+      agentId: "AG-04", status: "cancelled", summary: policy.reason,
+      createdBy: access.user.id, actorName: access.actorName,
     });
     redirectAnalystDenied(toRentabilidad, focusSku, policy.reason, filters);
   }
@@ -36,13 +33,11 @@ export async function runAnalystAction(formData: FormData) {
   const missingFocus = Boolean(focusSku) && reading.bullets.some((line) => line.includes("no está en el catálogo"));
 
   await recordAgentRun({
-    agentId: "AG-04",
-    status: missingFocus ? "failed" : "succeeded",
+    agentId: "AG-04", status: missingFocus ? "failed" : "succeeded",
     costEstimateCop: reading.costEstimateCop,
     summary: [`Analista ${via}`, focusSku ? `SKU ${focusSku}` : "catálogo completo", ...reading.bullets.slice(0, 3)]
       .join(" · "),
-    createdBy: access.user.id,
-    actorName: access.actorName,
+    createdBy: access.user.id, actorName: access.actorName,
   });
 
   redirectAnalystSuccess(toRentabilidad, focusSku, filters);

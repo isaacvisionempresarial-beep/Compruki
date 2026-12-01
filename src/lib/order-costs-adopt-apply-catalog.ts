@@ -29,12 +29,7 @@ export function adoptCatalogCosts(order: { lines: CostLine[] }, guides: CostGuid
     }
     if (missing) filled = true;
     if (differs) replaced = true;
-    lines.push({
-      ...line,
-      unitCost: guide.cost,
-      unitShipping: guide.shipping,
-      unitCommissions: guide.commissions,
-    });
+    lines.push({ ...line, unitCost: guide.cost, unitShipping: guide.shipping, unitCommissions: guide.commissions });
   }
   const mode: "igual" | "anotar" | "reemplazar" = replaced ? "reemplazar" : filled ? "anotar" : "igual";
   return { lines, mode, error: null as string | null };

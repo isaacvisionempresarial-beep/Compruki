@@ -11,8 +11,7 @@ export function InboxCrmStripOrderLinks({
     <>
       {shownOrders.map((order) => (
         <Link
-          key={order.number}
-          href={orderFocusHref(order.number)}
+          key={order.number} href={orderFocusHref(order.number)}
           className="inline-flex min-w-0 items-baseline gap-1 truncate text-ink hover:underline"
           title={`${order.number} · ${order.statusLabel} · ${order.totalLabel}`}
         >
@@ -26,20 +25,14 @@ export function InboxCrmStripOrderLinks({
           href={`/panel/pedidos?q=${encodeURIComponent(phoneKey)}`}
           className="shrink-0 font-semibold text-muted hover:text-ink hover:underline"
           title={trailing ? "Ver más pedidos" : undefined}
-        >
-          +{extraOrders}
-        </Link>
+        >+{extraOrders}</Link>
       ) : null}
     </>
   );
 
   if (trailing) {
     if (shownOrders.length === 0) return null;
-    return (
-      <span className="ml-auto flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-        {links}
-      </span>
-    );
+    return <span className="ml-auto flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">{links}</span>;
   }
 
   return links;

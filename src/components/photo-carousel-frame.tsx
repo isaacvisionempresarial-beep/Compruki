@@ -10,8 +10,7 @@ export function PhotoCarouselFrame(p: PhotoCarouselFrameProps) {
   return (
     <div
       className={`relative overflow-hidden bg-subtle ${p.roundedClassName} ${multiple ? `${p.frameClassName} touch-pan-y` : ""}`}
-      role="region"
-      aria-roledescription="carrusel"
+      role="region" aria-roledescription="carrusel"
       aria-label={multiple ? `${p.label}. ${p.moveTitle}` : p.label}
       title={multiple ? p.moveTitle : p.onOpen ? p.openTitle : p.photoTitle}
       tabIndex={multiple ? 0 : undefined}
@@ -21,12 +20,8 @@ export function PhotoCarouselFrame(p: PhotoCarouselFrameProps) {
     >
       {p.onOpen ? (
         <PhotoCarouselFrameOpen
-          multiple={multiple}
-          openLabel={p.openLabel}
-          openTitle={p.openTitle}
-          onOpen={p.onOpen}
-          consumeSwipeOnOpen={p.consumeSwipeOnOpen}
-          photo={p.photo}
+          multiple={multiple} openLabel={p.openLabel} openTitle={p.openTitle}
+          onOpen={p.onOpen} consumeSwipeOnOpen={p.consumeSwipeOnOpen} photo={p.photo}
         />
       ) : (
         p.photo

@@ -1,8 +1,8 @@
 /** Validación de líneas y notas al editar pedidos. */
-import { variantFits } from "@/lib/catalog";
 import type { OrderStatus } from "@/lib/demo-data";
 import { canEditLines } from "@/lib/order-edit-gates";
 import type { EditableLine, LineEdit, SizeCatalog } from "@/lib/order-line-edits-types";
+import { findDraftLineIndex, sizeChoiceError } from "@/lib/order-line-edits-validate-match";
 import { rejectDuplicateLineVariants } from "@/lib/order-line-edits-validate-dupes";
 
 export { validateInternalNote, validateProviderRef } from "@/lib/order-line-edits-validate-notes";
@@ -24,19 +24,13 @@ export function validateLineEdits(
 
     const variant = draft.variant.trim();
     const nextVariant = (draft.nextVariant ?? draft.variant).trim();
-    const index = order.lines.findIndex(
-      (line, position) => !used.has(position) && line.sku === draft.sku.trim() && (line.variant ?? "") === variant,
-    );
+    const index = findDraftLineIndex(order.lines, draft, used);
     if (index < 0) return { lines: null, error: "Un producto del pedido ya no coincide." };
     used.add(index);
     const current = order.lines[index];
     const product = findProduct(current.sku);
-    if (product?.sizeKind && product.variants.length > 0 && !variantFits(product.variants, nextVariant)) {
-      return {
-        lines: null,
-        error: product.sizeKind === "tamano" ? "Elige el tamaño antes de guardar." : "Elige la talla antes de guardar.",
-      };
-    }
+    const sizeError = sizeChoiceError(product, nextVariant);
+    if (sizeError) return { lines: null, error: sizeError };
     if (nextVariant === variant) {
       lines.push({ ...current, quantity: draft.quantity });
       continue;

@@ -3,13 +3,7 @@ import type { SizeGuide } from "@/lib/order-size";
 import type { CloseOrder, ProductResult } from "@/lib/order-close-types";
 import { CLOSE_CONFIRMED, sizeBucketLabel } from "@/lib/order-close-products-helpers";
 
-export function applyProductLineTotals(
-  current: ProductResult,
-  order: CloseOrder,
-  line: CloseOrder["lines"][number],
-  source: ProductResult["sources"][number],
-  guides: SizeGuide[],
-) {
+export function applyProductLineTotals(current: ProductResult, order: CloseOrder, line: CloseOrder["lines"][number], source: ProductResult["sources"][number], guides: SizeGuide[]) {
   const returned = order.status === "devuelto";
   const confirmed = CLOSE_CONFIRMED.includes(order.status);
   const realized = order.status === "entregado" && order.collected;

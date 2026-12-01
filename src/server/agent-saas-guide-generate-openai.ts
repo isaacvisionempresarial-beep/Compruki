@@ -4,10 +4,7 @@ import { parseOpenAISaasGuide } from "@/server/agent-saas-guide-template";
 import type { OnboardingProgress } from "@/server/agent-saas-guide-types";
 import { SAAS_GUIDE_SYSTEM } from "@/server/agent-saas-guide-generate-openai-system";
 
-export async function tryOpenAISaasGuide(
-  progress: OnboardingProgress,
-  template: SaasGuide,
-): Promise<SaasGuide> {
+export async function tryOpenAISaasGuide(progress: OnboardingProgress, template: SaasGuide): Promise<SaasGuide> {
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const completion = await chatJsonCompletion({
@@ -30,9 +27,7 @@ export async function tryOpenAISaasGuide(
     const guide: SaasGuide = {
       progress,
       scoreLabel: scoreLabel(progress),
-      steps: parsed.steps,
-      nextFocus: parsed.nextFocus,
-      supportNote: parsed.supportNote,
+      steps: parsed.steps, nextFocus: parsed.nextFocus, supportNote: parsed.supportNote,
       via: "openai",
       costEstimateCop: completion.costEstimateCop,
     };

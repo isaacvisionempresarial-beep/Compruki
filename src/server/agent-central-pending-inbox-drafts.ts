@@ -5,13 +5,7 @@ import { authorLine, type PendingApproval } from "@/server/agent-central-types";
 export async function listPendingDraftApprovals(): Promise<PendingApproval[]> {
   const drafts = await listPendingContentDrafts(8);
   const comparisons = await previewContentDraftsAgainstCatalog(
-    drafts.map((draft) => ({
-      sku: draft.productSku,
-      channel: draft.channel,
-      title: draft.title,
-      body: draft.body,
-      cta: draft.cta,
-    })),
+    drafts.map((d) => ({ sku: d.productSku, channel: d.channel, title: d.title, body: d.body, cta: d.cta })),
   );
 
   return drafts.map((draft, index) => {

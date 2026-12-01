@@ -35,9 +35,7 @@ export function InboxThreadMessageBubble({
       <InboxThreadMessageBubbleAuthor msg={msg} />
       <InboxThreadMessageMedia msg={msg} brokenMediaIds={brokenMediaIds} setBrokenMediaIds={setBrokenMediaIds} />
       <p className="whitespace-pre-wrap">{msg.body}</p>
-      {failed && msg.deliveryDetail ? (
-        <p className="mt-1 text-[11px] leading-4 text-[#fecaca]">{msg.deliveryDetail}</p>
-      ) : null}
+      {failed && msg.deliveryDetail ? <p className="mt-1 text-[11px] leading-4 text-[#fecaca]">{msg.deliveryDetail}</p> : null}
       <InboxThreadMessageBubbleFooter msg={msg} copied={copied} mark={mark} />
     </button>
   );

@@ -8,11 +8,7 @@ export function needsCatalogCost(order: {
   return order.lines.some(lineNeedsCatalogCost);
 }
 
-export function collectedWithoutCost(order: {
-  status: OrderStatus;
-  collected: boolean;
-  lines: CostLine[];
-}) {
+export function collectedWithoutCost(order: { status: OrderStatus; collected: boolean; lines: CostLine[] }) {
   return order.status === "entregado" && order.collected && needsCatalogCost(order);
 }
 

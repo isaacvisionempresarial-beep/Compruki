@@ -1,3 +1,5 @@
+@import "./globals-base-skip.css";
+
 body {
   background: var(--surface-canvas);
   color: var(--text-primary);
@@ -23,24 +25,4 @@ body {
 ::selection {
   background: #222638;
   color: #ffffff;
-}
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: 1rem;
-  z-index: 70;
-  transform: translateY(-160%);
-  border-radius: 0.75rem;
-  background: #ffffff;
-  color: #222638;
-  padding: 0.6rem 0.9rem;
-  font-weight: 700;
-}
-
-.skip-link:focus,
-.skip-link:focus-visible {
-  transform: none;
-  outline: 2px solid #25c7a5;
-  outline-offset: 2px;
 }

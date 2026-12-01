@@ -33,10 +33,7 @@ export function ProductEditorProductFieldsIdentity({
         canManageCommerce={canManageCommerce}
       />
       <ProductEditorFieldsVariants
-        variantsText={variantsText}
-        setVariantsText={setVariantsText}
-        sizeKind={sizeKind}
-        setSizeKind={setSizeKind}
+        variantsText={variantsText} setVariantsText={setVariantsText} sizeKind={sizeKind} setSizeKind={setSizeKind}
       />
     </div>
   );

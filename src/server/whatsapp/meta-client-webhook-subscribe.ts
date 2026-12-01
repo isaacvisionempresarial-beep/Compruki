@@ -1,11 +1,6 @@
 import type { MetaWaEnv } from "@/server/whatsapp/env";
 import { metaRequest } from "@/server/whatsapp/meta-client-request";
-import {
-  appAccessToken,
-  readAppCallbackUrl,
-  resolveMetaAppId,
-  sameCallback,
-} from "@/server/whatsapp/meta-client-webhook-helpers";
+import { appAccessToken, readAppCallbackUrl, resolveMetaAppId, sameCallback } from "@/server/whatsapp/meta-client-webhook-helpers";
 
 export async function ensureWhatsAppAppSubscription(
   env: MetaWaEnv,

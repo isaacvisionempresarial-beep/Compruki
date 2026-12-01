@@ -1,31 +1,9 @@
+@import "./globals-login-motion.css";
+
 .login-hero-veil {
   background:
     radial-gradient(ellipse 70% 55% at 50% 42%, rgb(23 26 40 / 0.18) 0%, rgb(23 26 40 / 0.55) 72%, rgb(23 26 40 / 0.82) 100%),
     linear-gradient(180deg, rgb(23 26 40 / 0.35) 0%, rgb(23 26 40 / 0.22) 40%, rgb(23 26 40 / 0.72) 100%);
-}
-
-.login-hero-logo {
-  animation: login-logo-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes login-logo-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.login-hero-photo {
-  transform: scale(1.03);
-  animation: login-hero-drift 18s ease-in-out infinite alternate;
-}
-
-.login-form-rise {
-  animation: store-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .login-form-panel {
@@ -33,17 +11,4 @@
     radial-gradient(720px 360px at 12% -8%, rgb(37 199 165 / 0.12), transparent 55%),
     radial-gradient(560px 320px at 100% 8%, rgb(255 138 101 / 0.08), transparent 48%),
     linear-gradient(180deg, #f7f9fd 0%, #eef2f8 52%, #f6f8fc 100%);
-}
-
-.login-store-cta {
-  animation: store-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-
-@keyframes login-hero-drift {
-  from {
-    transform: scale(1.03) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.08) translate3d(-1.5%, 1%, 0);
-  }
 }

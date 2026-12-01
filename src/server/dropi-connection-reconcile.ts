@@ -3,10 +3,7 @@
 import { validateProviderRef } from "@/lib/store-order";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { type LinkRow } from "@/server/dropi-connection-core";
-import {
-  applyNotedDropiNumber,
-  clearNotedDropiNumber,
-} from "@/server/dropi-connection-reconcile-apply";
+import { applyNotedDropiNumber, clearNotedDropiNumber } from "@/server/dropi-connection-reconcile-apply";
 import { listOrders } from "@/server/order-store";
 import { assertPanelAccess } from "@/server/panel-auth";
 import { getPilotTenantId } from "@/server/tenant";
@@ -40,8 +37,6 @@ export async function reconcileNotedDropiNumbers() {
       await applyNotedDropiNumber(supabase, tenantId, order, noted, link, idempotencyKey);
       continue;
     }
-    if (link?.external_order_id) {
-      await clearNotedDropiNumber(supabase, tenantId, order, link, idempotencyKey);
-    }
+    if (link?.external_order_id) await clearNotedDropiNumber(supabase, tenantId, order, link, idempotencyKey);
   }
 }

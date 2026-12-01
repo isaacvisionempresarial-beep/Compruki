@@ -4,12 +4,7 @@ import type { SizeGuide } from "@/lib/order-size-gaps";
 import { canEditLines } from "@/lib/order-edit-gates";
 import { variantFits } from "@/lib/catalog";
 
-type SizeLine = {
-  sku: string;
-  title: string;
-  variant?: string;
-  sizeKind?: SizeKind;
-};
+type SizeLine = { sku: string; title: string; variant?: string; sizeKind?: SizeKind };
 
 export function pendingSizeHolds(
   orders: Array<{ status: OrderStatus; lines: SizeLine[] }>,

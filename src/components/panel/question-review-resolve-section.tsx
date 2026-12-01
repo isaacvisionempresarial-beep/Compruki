@@ -4,15 +4,7 @@ import { QuestionReviewResolveTools } from "@/components/panel/question-review-r
 import { QuestionReviewResolveSectionMessages } from "@/components/panel/question-review-resolve-section-messages";
 import type { QuestionReviewResolveSectionProps } from "@/components/panel/question-review-resolve-section-props";
 
-export function QuestionReviewResolveSection({
-  id,
-  action,
-  pending,
-  state,
-  answer,
-  setAnswer,
-  canApproveCatalog,
-}: QuestionReviewResolveSectionProps) {
+export function QuestionReviewResolveSection({ id, action, pending, state, answer, setAnswer, canApproveCatalog }: QuestionReviewResolveSectionProps) {
   return (
     <form action={action} className="space-y-2">
       <input type="hidden" name="kind" value="pregunta" />

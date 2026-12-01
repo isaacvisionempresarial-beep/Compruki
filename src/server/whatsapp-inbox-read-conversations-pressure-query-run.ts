@@ -7,27 +7,15 @@ const MISSING_TABLE = /whatsapp_conversations|schema cache|does not exist/i;
 type BaseQuery = (cols?: string) => any;
 
 export async function runPressureQueryWithBotFallback(input: {
-  base: BaseQuery;
-  filter: InboxPressureFilter;
-  actorUserId: string;
-  windowClosedAt: string;
-  urgentBefore: string;
-  ascending: boolean;
-  capped: number;
+  base: BaseQuery; filter: InboxPressureFilter; actorUserId: string; windowClosedAt: string;
+  urgentBefore: string; ascending: boolean; capped: number;
   first: { data: unknown; error: { message: string } | null };
 }): Promise<InboxConversation[]> {
   const { base, filter, actorUserId, windowClosedAt, urgentBefore, ascending, capped, first } = input;
   if (first.error) {
     if (filter === "bot") return [];
     let fallback = base(CONVERSATION_SELECT_BASIC);
-    const retryFiltered = applyPressurePredicates(
-      fallback,
-      filter,
-      actorUserId,
-      windowClosedAt,
-      urgentBefore,
-      { includeBotCols: false },
-    );
+    const retryFiltered = applyPressurePredicates(fallback, filter, actorUserId, windowClosedAt, urgentBefore, { includeBotCols: false });
     if (!retryFiltered) return [];
     fallback = retryFiltered;
     const retry = await fallback.order("last_message_at", { ascending }).limit(capped);

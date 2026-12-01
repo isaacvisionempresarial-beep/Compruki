@@ -5,17 +5,7 @@ import { WhatsAppBotPanelFaqList } from "@/components/panel/whatsapp-bot-panel-f
 import type { WhatsAppBotPanelFaqProps } from "@/components/panel/whatsapp-bot-panel-faq-props";
 
 export function WhatsAppBotPanelFaq({
-  faq,
-  faqReady,
-  faqAction,
-  savingFaq,
-  deleteAction,
-  deleting,
-  toggleAction,
-  toggling,
-  seedAction,
-  seeding,
-  editingId,
+  faq, faqReady, faqAction, savingFaq, deleteAction, deleting, toggleAction, toggling, seedAction, seeding, editingId,
   setEditingId,
 }: WhatsAppBotPanelFaqProps) {
   return (

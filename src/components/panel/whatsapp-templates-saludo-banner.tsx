@@ -3,11 +3,7 @@
 import { cx } from "@/lib/cx";
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 
-export function WhatsAppTemplatesSaludoBanner({
-  saludoTemplate,
-}: {
-  saludoTemplate: WhatsAppTemplateRow | null;
-}) {
+export function WhatsAppTemplatesSaludoBanner({ saludoTemplate }: { saludoTemplate: WhatsAppTemplateRow | null }) {
   if (saludoTemplate) {
     return (
       <p

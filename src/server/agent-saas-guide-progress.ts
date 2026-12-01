@@ -8,10 +8,7 @@ import type { OnboardingProgress } from "@/server/agent-saas-guide-types";
 /** AG-10 · get_onboarding_progress + get_plan_limits (piloto). */
 export async function getOnboardingProgress(tenantLabel = "Tienda piloto"): Promise<OnboardingProgress> {
   const [products, orders, status, pending] = await Promise.all([
-    listProducts(),
-    listOrders(),
-    getAgentGatewayStatus(),
-    listPendingApprovals(),
+    listProducts(), listOrders(), getAgentGatewayStatus(), listPendingApprovals(),
   ]);
 
   return {

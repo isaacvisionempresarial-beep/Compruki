@@ -6,10 +6,7 @@ import type { AgentHomeBriefView } from "@/components/panel/dashboard-shared";
 
 export function DashboardAgentHomePanel({ agentHome }: { agentHome: AgentHomeBriefView }) {
   return (
-    <section
-      className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2.5 sm:px-4"
-      aria-labelledby="uso-ia-home"
-    >
+    <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2.5 sm:px-4" aria-labelledby="uso-ia-home">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">IA</p>

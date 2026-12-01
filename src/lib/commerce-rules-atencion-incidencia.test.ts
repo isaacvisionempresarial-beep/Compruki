@@ -4,13 +4,7 @@ import { order } from "@/lib/commerce-rules-fixtures";
 
 describe("cierre de pedidos", () => {
   it("deja la incidencia con motivo para resolver y el número tardío fuera del celular", () => {
-    const open = order({
-      status: "incidencia",
-      number: "P-2012",
-      id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
-      customerReason: "No estaba en la dirección",
-      providerRef: "",
-    });
+    const open = order({ status: "incidencia", number: "P-2012", id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", customerReason: "No estaba en la dirección", providerRef: "" });
     const openSheet = attentionSheetText([open], [], true);
     expect(openSheet).toContain("Lista para resolver la incidencia (1)");
     expect(openSheet).toContain("Siguiente paso: Resolver.");

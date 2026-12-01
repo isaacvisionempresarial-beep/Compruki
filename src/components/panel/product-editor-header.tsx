@@ -3,12 +3,7 @@ import type { CatalogProduct } from "@/lib/catalog";
 import { ProductEditorHeaderMargin } from "@/components/panel/product-editor-header-margin";
 import { CampaignLink, ProductMarks } from "@/components/panel/catalog-shared";
 
-export function ProductEditorHeader({
-  product,
-  published,
-  unavailable,
-  margin,
-}: {
+export function ProductEditorHeader({ product, published, unavailable, margin }: {
   product: CatalogProduct | null;
   published: boolean;
   unavailable: boolean;

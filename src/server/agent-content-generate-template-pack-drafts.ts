@@ -11,24 +11,20 @@ export function buildTemplateDrafts(facts: ProductFacts): ContentDraft[] {
       title: facts.title,
       body: [
         facts.description.trim() || `${facts.title} en ${facts.category || "el catálogo"}.`,
-        highlightLine,
-        variantLine,
+        highlightLine, variantLine,
         `Precio: ${facts.priceLabel}. Pagas al recibir. El envío se acuerda aparte.`,
       ].join("\n\n"),
-      cta: "Ver producto",
-      source: "plantilla",
+      cta: "Ver producto", source: "plantilla",
     },
     {
       channel: "anuncio",
       title: `${facts.title} · ${facts.priceLabel}`,
       body: [
-        highlightLine,
-        variantLine,
+        highlightLine, variantLine,
         `Precio ${facts.priceLabel}. Contra entrega. Envío por confirmar.`,
         "Información del catálogo local de COMPRUKI.",
       ].join(" "),
-      cta: "Pedir ahora",
-      source: "plantilla",
+      cta: "Pedir ahora", source: "plantilla",
     },
     {
       channel: "whatsapp",
@@ -36,11 +32,9 @@ export function buildTemplateDrafts(facts: ProductFacts): ContentDraft[] {
       body: [
         `Hola, te escribo por ${facts.title} (${facts.sku}).`,
         `Va en ${facts.priceLabel}, pago contra entrega.`,
-        variantLine,
-        "¿Te confirmo disponibilidad y datos de envío?",
+        variantLine, "¿Te confirmo disponibilidad y datos de envío?",
       ].join(" "),
-      cta: "Quiero pedirlo",
-      source: "plantilla",
+      cta: "Quiero pedirlo", source: "plantilla",
     },
   ];
 }

@@ -5,13 +5,7 @@ import { DashboardAttentionList } from "@/components/panel/dashboard-attention-l
 import type { DashboardAttentionSectionProps } from "@/components/panel/dashboard-attention-props";
 
 export function DashboardAttentionSection({
-  waiting,
-  attentionEmpty,
-  storeOrders,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
+  waiting, attentionEmpty, storeOrders, sizeGuides, priceGuides, costGuides, canManageOrderMoney,
 }: DashboardAttentionSectionProps) {
   return (
     <section className="mt-4" aria-labelledby="por-atender">

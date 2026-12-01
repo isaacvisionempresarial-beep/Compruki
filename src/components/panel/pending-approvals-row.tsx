@@ -9,13 +9,9 @@ export function PendingApprovalRow({ item, canApproveCatalog }: PendingApprovalR
   return (
     <li className="elevate-1 rounded-[14px] border border-line bg-card px-4 py-2.5 text-sm">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className="rounded-[8px] border border-line px-1.5 py-0.5 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-          {item.kind}
-        </span>
+        <span className="rounded-[8px] border border-line px-1.5 py-0.5 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{item.kind}</span>
         {item.href ? (
-          <Link href={item.href} className="font-semibold text-accent-strong">
-            {item.label}
-          </Link>
+          <Link href={item.href} className="font-semibold text-accent-strong">{item.label}</Link>
         ) : (
           <span className="font-semibold">{item.label}</span>
         )}
@@ -23,9 +19,7 @@ export function PendingApprovalRow({ item, canApproveCatalog }: PendingApprovalR
       <p className="mt-0.5 text-muted">{item.detail}</p>
       {item.kind === "borrador" && item.preview ? (
         <PendingApprovalsDraftForm
-          id={item.id}
-          preview={item.preview}
-          approveDisabled={Boolean(item.preview.catalogError)}
+          id={item.id} preview={item.preview} approveDisabled={Boolean(item.preview.catalogError)}
           canApproveCatalog={canApproveCatalog}
         />
       ) : item.kind === "pregunta" && item.questionPreview ? (

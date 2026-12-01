@@ -13,13 +13,7 @@ export function ProductEditorPricingPublish({ published, setPublished, unavailab
     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-2 text-sm">
       {canManageCommerce ? (
         <label className="inline-flex items-center gap-2">
-          <input
-            type="checkbox"
-            name="published"
-            checked={published}
-            className="h-4 w-4"
-            onChange={(event) => setPublished(event.target.checked)}
-          />
+          <input type="checkbox" name="published" checked={published} className="h-4 w-4" onChange={(event) => setPublished(event.target.checked)} />
           Publicado en tienda
         </label>
       ) : (

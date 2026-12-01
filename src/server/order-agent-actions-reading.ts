@@ -6,10 +6,7 @@ import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { recordAgentPolicyDenied } from "@/server/order-agent-actions-denied";
 import {
-  orderReadingHref,
-  redirectMissingOrder,
-  redirectWithoutAgentsAccess,
-  requireAgentsAccess,
+  orderReadingHref, redirectMissingOrder, redirectWithoutAgentsAccess, requireAgentsAccess,
 } from "@/server/order-agent-actions-shared";
 
 export async function runOrderReadingAction(formData: FormData) {
@@ -22,12 +19,7 @@ export async function runOrderReadingAction(formData: FormData) {
   const policy = await evaluateAgentPolicy("AG-06");
   if (!policy.ok) {
     await recordAgentPolicyDenied("AG-06", access, policy.reason);
-    redirect(
-      orderReadingHref(number, {
-        agente: "AG-06",
-        agenteError: policy.reason.slice(0, 280),
-      }),
-    );
+    redirect(orderReadingHref(number, { agente: "AG-06", agenteError: policy.reason.slice(0, 280) }));
   }
 
   const reading = await generateOrderReading(number);

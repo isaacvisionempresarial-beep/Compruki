@@ -2,10 +2,7 @@ import type { ReactNode } from "react";
 import type { IconName } from "@/components/icons-types";
 import { NAV_OPS_PATHS } from "@/components/icons-paths-nav-ops";
 
-export const NAV_PATHS: Pick<
-  Record<IconName, ReactNode>,
-  "panel" | "orders" | "catalog" | "store" | "people" | "chart" | "link" | "settings" | "logout"
-> = {
+export const NAV_PATHS: Pick<Record<IconName, ReactNode>, "panel" | "orders" | "catalog" | "store" | "people" | "chart" | "link" | "settings" | "logout"> = {
   panel: (
     <>
       <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
@@ -21,10 +18,7 @@ export const NAV_PATHS: Pick<
     </>
   ),
   catalog: (
-    <>
-      <path d="M12.2 3.8 20.2 11.8 12.2 19.8 4.2 11.8V5.8a2 2 0 0 1 2-2h6Z" />
-      <path d="M8.4 8.4h.01" />
-    </>
+    <><path d="M12.2 3.8 20.2 11.8 12.2 19.8 4.2 11.8V5.8a2 2 0 0 1 2-2h6Z" /><path d="M8.4 8.4h.01" /></>
   ),
   store: (
     <>

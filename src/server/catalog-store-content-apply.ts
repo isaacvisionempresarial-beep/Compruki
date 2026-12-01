@@ -7,11 +7,7 @@ import type { ContentDraftApplyInput } from "@/server/catalog-store-content-type
 import { proposeDraftFields } from "@/server/catalog-store-content-shared";
 import { contentDraftLead, productToContentDraft } from "@/server/catalog-store-content-apply-draft";
 
-export async function appendProductAnswerLine(
-  sku: string,
-  line: string,
-  actorName = DEMO_USER.name,
-): Promise<{ error: string | null; product: CatalogProduct | null }> {
+export async function appendProductAnswerLine(sku: string, line: string, actorName = DEMO_USER.name): Promise<{ error: string | null; product: CatalogProduct | null }> {
   const product = await getProductBySku(sku);
   if (!product) return { error: `No encontré ${sku.trim().toUpperCase() || "ese SKU"} en el catálogo.`, product: null };
   const trimmed = line.trim().replace(/\s+/g, " ").slice(0, 400);
@@ -40,8 +36,6 @@ export async function applyApprovedContentDraft(
 
   const draft = productToContentDraft(product, proposed);
   const result = await saveProduct(draft, actorName, emptyMedia(), contentDraftLead(input.channel));
-  if (result.error || !result.product) {
-    return { error: result.error ?? "No se pudo aplicar el borrador al catálogo.", applied: false };
-  }
+  if (result.error || !result.product) return { error: result.error ?? "No se pudo aplicar el borrador al catálogo.", applied: false };
   return { error: null, applied: true };
 }

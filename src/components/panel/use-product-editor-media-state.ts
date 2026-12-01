@@ -2,10 +2,7 @@
 
 import type { ChangeEvent } from "react";
 import { type CatalogProduct } from "@/lib/catalog";
-import {
-  pickProductImages,
-  pickProductVideo,
-} from "@/components/panel/use-product-editor-media-handlers";
+import { pickProductImages, pickProductVideo } from "@/components/panel/use-product-editor-media-handlers";
 import { productEditorMediaDerived } from "@/components/panel/use-product-editor-media-state-derived";
 import { productEditorMediaStateReturn } from "@/components/panel/use-product-editor-media-state-return";
 import { useProductEditorMediaStateRefs } from "@/components/panel/use-product-editor-media-state-refs";

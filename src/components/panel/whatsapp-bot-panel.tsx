@@ -11,12 +11,7 @@ export function WhatsAppBotPanel({ settings, faq, faqReady, seedNote = null }: W
 
   return (
     <section className={botPanelCard} aria-labelledby="bot-wa">
-      <WhatsAppBotPanelChrome
-        settings={settings}
-        faqReady={faqReady}
-        error={state.error}
-        flash={state.flash}
-      />
+      <WhatsAppBotPanelChrome settings={settings} faqReady={faqReady} error={state.error} flash={state.flash} />
 
       <WhatsAppBotPanelSettings
         settings={settings}

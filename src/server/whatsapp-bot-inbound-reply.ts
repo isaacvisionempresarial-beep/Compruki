@@ -5,21 +5,14 @@ import { buildReply } from "@/server/whatsapp-bot-replies";
 import { patchConversationBot } from "@/server/whatsapp-bot-state";
 
 export async function replyWhatsAppBotInbound(input: {
-  tenantId: string;
-  conversationId: string;
-  phone: string;
-  contactName: string;
-  body: string;
+  tenantId: string; conversationId: string;
+  phone: string; contactName: string; body: string;
 }): Promise<{ handled: boolean; reason: string }> {
   const built = await buildReply(input);
-  await patchConversationBot(input.tenantId, input.conversationId, {
-    bot_last_intent: built.intent,
-  });
+  await patchConversationBot(input.tenantId, input.conversationId, { bot_last_intent: built.intent });
 
   if (built.handoff) {
-    await patchConversationBot(input.tenantId, input.conversationId, {
-      bot_handoff_started_at: new Date().toISOString(),
-    });
+    await patchConversationBot(input.tenantId, input.conversationId, { bot_handoff_started_at: new Date().toISOString() });
   }
 
   if (!built.reply) return { handled: false, reason: "sin-respuesta" };

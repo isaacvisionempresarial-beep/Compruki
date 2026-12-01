@@ -6,12 +6,7 @@ import { CatalogProductRowIdentityNav } from "@/components/panel/catalog-product
 import type { CatalogProductRowIdentityProps } from "@/components/panel/catalog-product-row-identity-props";
 
 export function CatalogProductRowIdentity({
-  product,
-  meta,
-  hold,
-  openQuestionCount,
-  hasOrders,
-  canManageCommerce,
+  product, meta, hold, openQuestionCount, hasOrders, canManageCommerce,
 }: CatalogProductRowIdentityProps) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">

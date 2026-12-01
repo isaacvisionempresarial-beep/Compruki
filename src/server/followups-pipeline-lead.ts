@@ -7,10 +7,7 @@ import { inboundLeadNote, inboundPhoneCandidates } from "@/server/followups-pipe
 
 /** Crea Lead solo si no hay seguimiento abierto para ese celular (webhook Inbox → CRM). */
 export async function ensureLeadFromInbound(input: {
-  tenantId: string;
-  phone: string;
-  customerName?: string;
-  preview?: string;
+  tenantId: string; phone: string; customerName?: string; preview?: string;
 }): Promise<{ created: boolean }> {
   const phone = normalizeCrmPhone(input.phone);
   const waPhone = normalizeWaPhone(input.phone) || phone;
@@ -28,20 +25,14 @@ export async function ensureLeadFromInbound(input: {
       .in("phone", candidates)
       .limit(1);
 
-    await advancePipelineOnCustomerReply({
-      tenantId: input.tenantId,
-      phone: phone.length >= 7 ? phone : waPhone!,
-    }).catch(() => undefined);
+    const leadPhone = phone.length >= 7 ? phone : waPhone!;
+    await advancePipelineOnCustomerReply({ tenantId: input.tenantId, phone: leadPhone }).catch(() => undefined);
 
     if (existing && existing.length > 0) return { created: false };
 
     const result = await createFollowup({
-      phone: phone.length >= 7 ? phone : waPhone!,
-      customerName: (input.customerName || "").trim().slice(0, 120),
-      note: inboundLeadNote(input.preview),
-      stage: "nuevo",
-      priority: "normal",
-      createdBy: "whatsapp-inbound",
+      phone: leadPhone, customerName: (input.customerName || "").trim().slice(0, 120),
+      note: inboundLeadNote(input.preview), stage: "nuevo", priority: "normal", createdBy: "whatsapp-inbound",
     });
     return { created: !result.error };
   } catch {

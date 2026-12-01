@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { InboxScreen } from "@/components/panel/inbox-screen";
-import { resolveInboxPageFilter } from "@/app/panel/inbox/inbox-page-filter";
+import { loadInboxPageData, type InboxPageSearchParams } from "@/app/panel/inbox/inbox-page-load";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
-import { loadInboxPanelData } from "@/server/whatsapp-inbox-actions";
 
 export const metadata: Metadata = {
   title: "Inbox WhatsApp",
@@ -12,13 +11,11 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function InboxPage({ searchParams }: { searchParams: Promise<{ c?: string; phone?: string; name?: string; f?: string }> }) {
+export default async function InboxPage({ searchParams }: { searchParams: Promise<InboxPageSearchParams> }) {
 
   const access = await requirePanelAccess();
   if (!hasPermission(access, "whatsapp_manage")) redirect("/panel/whatsapp");
-  const params = await searchParams;
-  const initialFilter = resolveInboxPageFilter(params.f);
-  const data = await loadInboxPanelData({ activeId: params.c ?? null, phone: params.phone ?? null, contactName: params.name ?? null, filter: initialFilter });
+  const { initialFilter, data } = await loadInboxPageData(await searchParams);
 
   return (
     <InboxScreen

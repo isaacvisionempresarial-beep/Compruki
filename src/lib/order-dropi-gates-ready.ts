@@ -16,17 +16,11 @@ export function readyToPrepare(order: { status: OrderStatus; providerRef?: strin
   return order.status === "confirmado" && Boolean(normalizeProviderRef(order.providerRef ?? ""));
 }
 
-export function readyToDispatch(order: { status: OrderStatus }) {
-  return order.status === "en_preparacion";
-}
+export function readyToDispatch(order: { status: OrderStatus }) { return order.status === "en_preparacion"; }
 
-export function readyToDeliver(order: { status: OrderStatus }) {
-  return order.status === "en_transporte";
-}
+export function readyToDeliver(order: { status: OrderStatus }) { return order.status === "en_transporte"; }
 
-export function readyToCollect(order: { status: OrderStatus; collected: boolean }) {
-  return order.status === "entregado" && !order.collected;
-}
+export function readyToCollect(order: { status: OrderStatus; collected: boolean }) { return order.status === "entregado" && !order.collected; }
 
 export function prepareQueueNote(order: { status: OrderStatus; providerRef?: string }) {
   if (!readyToPrepare(order)) return "";

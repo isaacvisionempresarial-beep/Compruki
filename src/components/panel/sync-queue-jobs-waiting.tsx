@@ -25,9 +25,7 @@ export function SyncQueueWaitingList({ waiting, tableReady, canEnqueue, queueAct
                   type="submit"
                   title="Dejarlo en cola no lo envía a Dropi ni cobra. El total guardado no cambia."
                   disabled={queuePending}
-                  className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-canvas ${
-                    queuePending ? "cursor-wait opacity-70" : ""
-                  }`}
+                  className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-canvas ${queuePending ? "cursor-wait opacity-70" : ""}`}
                 >
                   {queuePending ? "Dejando…" : "Dejar en cola"}
                 </button>

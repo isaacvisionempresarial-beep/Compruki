@@ -28,19 +28,14 @@ export async function saveDeliveryAction(_state: UpdateOrderState, formData: For
   const result = await saveDelivery(
     orderId,
     {
-      customerName: String(formData.get("customerName") ?? ""),
-      phone: String(formData.get("phone") ?? ""),
-      document: String(formData.get("document") ?? ""),
-      city: String(formData.get("city") ?? ""),
-      department: String(formData.get("department") ?? ""),
-      address: String(formData.get("address") ?? ""),
+      customerName: String(formData.get("customerName") ?? ""), phone: String(formData.get("phone") ?? ""),
+      document: String(formData.get("document") ?? ""), city: String(formData.get("city") ?? ""),
+      department: String(formData.get("department") ?? ""), address: String(formData.get("address") ?? ""),
       reference: String(formData.get("reference") ?? ""),
     },
     access.actorName,
   );
-  if (result.error || !result.order) {
-    return { error: result.error ?? "No se pudieron guardar los datos de entrega.", orderId };
-  }
+  if (result.error || !result.order) return { error: result.error ?? "No se pudieron guardar los datos de entrega.", orderId };
 
   refreshOrderScreens();
   revalidatePath("/panel");

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AccountScreen } from "@/components/store/account-screen";
 import { getCustomerSession } from "@/server/customer-auth";
 import { listOrdersForCustomer } from "@/server/customer-orders";
+import { bootErrorMessage } from "@/app/tienda/cuenta/boot-error";
 
 export const metadata: Metadata = {
   title: "Tu cuenta",
@@ -10,13 +11,6 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-
-function bootErrorMessage(code: string | undefined) {
-  if (code === "google") return "No se pudo abrir Google. Revisa el proveedor en Supabase o intenta con correo.";
-  if (code === "enlace") return "El enlace no es válido o ya venció. Pide otro.";
-  if (code === "limite") return "Demasiados intentos. Espera unos minutos.";
-  return null;
-}
 
 export default async function CustomerAccountPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; modo?: string }> }) {
 

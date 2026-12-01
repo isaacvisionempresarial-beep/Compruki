@@ -8,17 +8,10 @@ export function buildAnalystOpenAIPayload(input: {
 }) {
   const { focus, margins, scenarios, orders } = input;
   const productPayload = (focus ? margins : margins.slice(0, 8)).map((row) => ({
-    sku: row.sku,
-    title: row.title,
-    price: row.price,
-    margin: row.margin,
-    marginRate: row.marginRate,
-    published: row.published,
+    sku: row.sku, title: row.title, price: row.price, margin: row.margin, marginRate: row.marginRate, published: row.published,
   }));
   const scenarioPayload = (focus ? scenarios : scenarios.slice(0, 8)).map((row) => ({
-    sku: row.sku,
-    downMargin: row.scenarios[0]?.margin ?? null,
-    upMargin: row.scenarios[2]?.margin ?? null,
+    sku: row.sku, downMargin: row.scenarios[0]?.margin ?? null, upMargin: row.scenarios[2]?.margin ?? null,
   }));
 
   const system = [
@@ -36,10 +29,8 @@ export function buildAnalystOpenAIPayload(input: {
       products: productPayload,
       scenarios: scenarioPayload,
       orders: {
-        orderCount: orders.orderCount,
-        revenue: orders.revenue,
-        estimatedMargin: orders.estimatedMargin,
-        missingCostLines: orders.missingCostLines,
+        orderCount: orders.orderCount, revenue: orders.revenue,
+        estimatedMargin: orders.estimatedMargin, missingCostLines: orders.missingCostLines,
       },
     }),
   };

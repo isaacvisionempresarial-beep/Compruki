@@ -16,12 +16,8 @@ export function applyMedia(current: CatalogProduct | undefined, productId: strin
   if (removeIds.size > 0) notes.push(removeIds.size === 1 ? "Quitó un archivo del producto." : "Quitó archivos del producto.");
 
   const room = MAX_PRODUCT_IMAGES - assets.filter((asset) => asset.kind === "image").length;
-  if (media.addImages.length > room) {
-    return { error: `Puedes publicar hasta ${MAX_PRODUCT_IMAGES} fotos.`, assets, image: null, notes, writes, removes };
-  }
-  if (!/^prd_[a-z0-9]+$/i.test(productId)) {
-    return { error: "No se pudo guardar la imagen.", assets, image: null, notes, writes, removes };
-  }
+  if (media.addImages.length > room) return { error: `Puedes publicar hasta ${MAX_PRODUCT_IMAGES} fotos.`, assets, image: null, notes, writes, removes };
+  if (!/^prd_[a-z0-9]+$/i.test(productId)) return { error: "No se pudo guardar la imagen.", assets, image: null, notes, writes, removes };
   for (const image of media.addImages) {
     const id = assets.some((asset) => asset.kind === "image") ? `ast_${randomUUID().slice(0, 8)}` : "portada";
     assets.push({ id, kind: "image", type: image.type });
@@ -37,12 +33,5 @@ export function applyMedia(current: CatalogProduct | undefined, productId: strin
   } else if (media.clearVideo && current?.assets.some((asset) => asset.kind === "video")) notes.push("Quitó el video del producto.");
 
   const cover = assets.find((asset) => asset.kind === "image");
-  return {
-    error: null,
-    assets,
-    image: cover && cover.type !== "video/mp4" ? cover.type : null,
-    notes,
-    writes,
-    removes,
-  };
+  return { error: null, assets, image: cover && cover.type !== "video/mp4" ? cover.type : null, notes, writes, removes };
 }

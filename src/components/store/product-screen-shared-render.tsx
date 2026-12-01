@@ -7,20 +7,12 @@ export function renderHighlightPieces(pieces: HighlightPiece[]) {
   while (index < pieces.length) {
     const piece = pieces[index];
     if (piece.kind === "heading") {
-      nodes.push(
-        <h3 key={index} className="pt-1 text-base font-extrabold tracking-tight">
-          {piece.text}
-        </h3>,
-      );
+      nodes.push(<h3 key={index} className="pt-1 text-base font-extrabold tracking-tight">{piece.text}</h3>);
       index += 1;
       continue;
     }
     if (piece.kind === "text") {
-      nodes.push(
-        <p key={index} className="text-sm leading-5 text-muted">
-          {piece.text}
-        </p>,
-      );
+      nodes.push(<p key={index} className="text-sm leading-5 text-muted">{piece.text}</p>);
       index += 1;
       continue;
     }

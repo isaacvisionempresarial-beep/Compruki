@@ -1,9 +1,5 @@
 import { bogotaNow } from "@/lib/catalog";
-import {
-  adoptCatalogCosts,
-  catalogCostSummary,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { adoptCatalogCosts, catalogCostSummary, type StoreOrder } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 
@@ -33,9 +29,7 @@ export async function applyCatalogCosts(id: string, actorName: string) {
     total: current.total,
     history: [
       {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
+        id: newHistoryEventId(), at: bogotaNow(), actorName,
         summary: catalogCostSummary(adopted.mode, current, adopted.lines),
       },
       ...current.history,

@@ -11,20 +11,16 @@ export function CloseSheetCopySection({ fieldId, text }: CloseSheetCopySectionPr
   const [showAll, setShowAll] = useState(false);
 
   async function copy() {
-    const ok = await closeSheetCopyText(text);
-    setCopied(ok ? "ok" : "fail");
+    setCopied((await closeSheetCopyText(text)) ? "ok" : "fail");
   }
 
   return (
     <div className="elevate-1 mt-2 rounded-[14px] border border-dashed border-line bg-card px-3 py-2.5">
       <p className="text-sm font-semibold">¿Pegar el cierre completo?</p>
-      <p className="mt-0.5 text-xs leading-5 text-muted">
-        Opcional. El resumen de arriba ya se puede leer. Usa esto solo si lo vas a pegar en otro lado.
-      </p>
+      <p className="mt-0.5 text-xs leading-5 text-muted">Opcional. El resumen de arriba ya se puede leer. Usa esto solo si lo vas a pegar en otro lado.</p>
       <nav aria-label="Consulta" className="mt-2 flex flex-wrap items-center gap-2">
         <button
-          type="button"
-          title="No crea el pedido en Dropi."
+          type="button" title="No crea el pedido en Dropi."
           className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
           onClick={() => void copy()}
         >

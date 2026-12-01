@@ -2,12 +2,7 @@
 
 import type { DropiQueuedJob } from "@/lib/dropi-provider";
 
-export function SyncQueueJobsListItemBlocked({
-  job,
-  tableReady,
-  noticeAction,
-  noticePending,
-}: {
+export function SyncQueueJobsListItemBlocked({ job, tableReady, noticeAction, noticePending }: {
   job: DropiQueuedJob;
   tableReady: boolean;
   noticeAction: (payload: FormData) => void;

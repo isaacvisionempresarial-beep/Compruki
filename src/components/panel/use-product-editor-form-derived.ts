@@ -3,20 +3,8 @@ import type { DeriveProductEditorFormProps } from "@/components/panel/use-produc
 import { productEditorFormUnchanged } from "@/components/panel/use-product-editor-form-derived-unchanged";
 
 export function deriveProductEditorForm({
-  product,
-  media,
-  title,
-  description,
-  highlights,
-  answers,
-  sku,
-  externalRef,
-  category,
-  variantsText,
-  sizeKind,
-  published,
-  unavailable,
-  amounts,
+  product, media, title, description, highlights, answers, sku, externalRef, category, variantsText, sizeKind,
+  published, unavailable, amounts,
 }: DeriveProductEditorFormProps) {
   const derived = deriveProductEditorAmounts(variantsText, sizeKind, amounts, title, sku);
   const unchanged = productEditorFormUnchanged({

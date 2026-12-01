@@ -25,11 +25,9 @@ export default async function CatalogProductPage({ params }: { params: Promise<{
     listOrders(),
     listOpenProductQuestionsForSku(product.sku),
   ]);
-  const costPreview = skuCostPreviewNote(
-    orders.filter((order) => order.lines.some((line) => line.sku === product.sku)),
-    product.sku,
-    { sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions },
-  );
+  const guide = { sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions };
+  const mine = orders.filter((order) => order.lines.some((line) => line.sku === product.sku));
+  const costPreview = skuCostPreviewNote(mine, product.sku, guide);
   return (
     <ProductEditorPage
       product={product}

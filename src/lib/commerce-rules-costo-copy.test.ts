@@ -7,13 +7,7 @@ describe("precio de la ficha", () => {
   it("cola costo hoy y orderCostCopyNote", () => {
     const bare = order({ status: "confirmado", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }] });
 
-    const quiet = order({
-      status: "entregado",
-      collected: true,
-      number: "P-2035",
-      providerRef: "DP-35",
-      customerNotifiedAt: "2026-11-20T16:00:00.000Z",
-    });
+    const quiet = order({ status: "entregado", collected: true, number: "P-2035", providerRef: "DP-35", customerNotifiedAt: "2026-11-20T16:00:00.000Z" });
     const todayCost = [{ sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 }];
     expect(attentionQueues([quiet], [], true, todayCost).map((queue) => queue.id)).toEqual(["cola-costo-hoy"]);
     const quietSheet = attentionSheetText([quiet], [], true, [], todayCost);

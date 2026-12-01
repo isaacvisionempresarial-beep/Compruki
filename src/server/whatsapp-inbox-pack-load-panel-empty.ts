@@ -28,20 +28,12 @@ function emptyPanelLists() {
 
 export function inboxPanelDataWithoutAccess() {
   return {
-    canManage: false,
-    tableReady: false,
-    actorUserId: "",
-    roleLabel: "",
-    ...emptyPanelLists(),
+    canManage: false, tableReady: false, actorUserId: "", roleLabel: "", ...emptyPanelLists(),
   };
 }
 
 export function inboxPanelDataTableMissing(input: { actorUserId: string; roleLabel: string }) {
   return {
-    canManage: true,
-    tableReady: false,
-    actorUserId: input.actorUserId,
-    roleLabel: input.roleLabel,
-    ...emptyPanelLists(),
+    canManage: true, tableReady: false, actorUserId: input.actorUserId, roleLabel: input.roleLabel, ...emptyPanelLists(),
   };
 }

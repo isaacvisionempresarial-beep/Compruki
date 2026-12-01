@@ -2,12 +2,7 @@
 
 import { inputClass, LoginField } from "@/components/auth/login-screen-shared";
 
-export function LoginNewPasswordPanelNextPassword({
-  password,
-  setPassword,
-  visible,
-  setVisible,
-}: {
+export function LoginNewPasswordPanelNextPassword({ password, setPassword, visible, setVisible }: {
   password: string;
   setPassword: (value: string) => void;
   visible: boolean;

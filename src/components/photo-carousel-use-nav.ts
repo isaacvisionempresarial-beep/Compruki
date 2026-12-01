@@ -2,11 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 
-export function usePhotoCarouselNav({ count, index, onIndexChange }: {
-  count: number;
-  index?: number;
-  onIndexChange?: (index: number) => void;
-}) {
+export function usePhotoCarouselNav({ count, index, onIndexChange }: { count: number; index?: number; onIndexChange?: (index: number) => void }) {
   const [inner, setInner] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);

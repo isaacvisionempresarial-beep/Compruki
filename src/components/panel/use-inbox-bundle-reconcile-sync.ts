@@ -5,15 +5,8 @@ import { mergeInboxBundleReconcile } from "@/components/panel/use-inbox-bundle-r
 import type { UseInboxBundleReconcileSyncProps } from "@/components/panel/use-inbox-bundle-reconcile-sync-props";
 
 export function useInboxBundleReconcileSync({
-  setBundle,
-  initialConversations,
-  initialMessages,
-  initialActiveId,
-  initialActiveOrders,
-  initialActiveOrderExtra,
-  initialActiveFollowup,
-  initialActiveFollowups,
-  initialCrmById,
+  setBundle, initialConversations, initialMessages, initialActiveId, initialActiveOrders, initialActiveOrderExtra,
+  initialActiveFollowup, initialActiveFollowups, initialCrmById,
 }: UseInboxBundleReconcileSyncProps) {
   useEffect(() => {
     setBundle((prev) =>

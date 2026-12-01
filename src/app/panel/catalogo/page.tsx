@@ -12,11 +12,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function CatalogPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ filtro?: string }>;
-}) {
+export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ filtro?: string }> }) {
   const params = await searchParams;
   const filtro = params.filtro?.trim() ?? "todos";
   const initialFilter =

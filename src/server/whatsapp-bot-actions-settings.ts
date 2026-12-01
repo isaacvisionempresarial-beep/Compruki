@@ -5,30 +5,21 @@ import { runWhatsAppBotMaintenance } from "@/server/whatsapp-bot";
 import { updateWhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import { requireWaManage, type BotPanelState } from "@/server/whatsapp-bot-actions-shared";
 
-export async function runBotMaintenanceAction(
-  _prev: BotPanelState,
-  _formData: FormData,
-): Promise<BotPanelState> {
+export async function runBotMaintenanceAction(_prev: BotPanelState, _formData: FormData): Promise<BotPanelState> {
   const access = await requireWaManage();
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   try {
     const result = await runWhatsAppBotMaintenance(access.tenantId, { reengageLimit: 20, handoffLimit: 30 });
     revalidatePath("/panel/whatsapp");
     revalidatePath("/panel/inbox");
-    return {
-      error: null,
-      ok: `Retoma: ${result.reengage.sent} envío(s) · Handoff→CRM: ${result.handoffs.escalated} caso(s).`,
-    };
+    return { error: null, ok: `Retoma: ${result.reengage.sent} envío(s) · Handoff→CRM: ${result.handoffs.escalated} caso(s).` };
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 160) : "No se pudo ejecutar retoma.";
     return { error: message, ok: null };
   }
 }
 
-export async function updateWhatsAppBotSettingsAction(
-  _prev: BotPanelState,
-  formData: FormData,
-): Promise<BotPanelState> {
+export async function updateWhatsAppBotSettingsAction(_prev: BotPanelState, formData: FormData): Promise<BotPanelState> {
   const access = await requireWaManage();
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const result = await updateWhatsAppBotSettings({

@@ -30,11 +30,7 @@ export function DeliveryLocationFields({
         setCity={setCity}
       />
       <DeliveryLocationAddressFields
-        orderId={orderId}
-        address={address}
-        reference={reference}
-        setAddress={setAddress}
-        setReference={setReference}
+        orderId={orderId} address={address} reference={reference} setAddress={setAddress} setReference={setReference}
         providerRef={providerRef}
       />
     </>

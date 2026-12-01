@@ -1,10 +1,4 @@
-import {
-  adoptSkuCosts,
-  orderMargin,
-  orderRealizedMargin,
-  skuCostScope,
-  type CostGuide,
-} from "@/lib/order-costs";
+import { adoptSkuCosts, orderMargin, orderRealizedMargin, skuCostScope, type CostGuide } from "@/lib/order-costs";
 import type { SkuCostLine, SkuCostOrder } from "@/lib/order-sku-cost-types";
 import { buildCostPreviewParts } from "@/lib/order-sku-cost-notes-preview-parts-build";
 import type { CostPreviewOrder } from "@/lib/order-sku-cost-notes-preview-parts-type";

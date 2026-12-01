@@ -1,9 +1,7 @@
 import type { CostLine, CostOrder } from "@/lib/order-costs-types";
 
 export function lineMargin(line: CostLine) {
-  const cost = line.unitCost;
-  const shipping = line.unitShipping;
-  const commissions = line.unitCommissions;
+  const { unitCost: cost, unitShipping: shipping, unitCommissions: commissions } = line;
   if (typeof cost !== "number" || typeof shipping !== "number" || typeof commissions !== "number") return null;
   return (line.unitPrice - cost - shipping - commissions) * line.quantity;
 }

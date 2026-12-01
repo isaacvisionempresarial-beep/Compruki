@@ -9,9 +9,8 @@ function candidates(orders: StoreOrder[]): FollowupSuggestion[] {
   for (const order of orders) {
     if (["cancelado", "devuelto"].includes(order.status)) continue;
     let reason = "";
-    if (needsBuyerNoteReview(order)) {
-      reason = "El comprador dejó un aviso sin leer en el pedido.";
-    } else if (order.status === "incidencia") {
+    if (needsBuyerNoteReview(order)) reason = "El comprador dejó un aviso sin leer en el pedido.";
+    else if (order.status === "incidencia") {
       reason = needsIncidenceReason(order)
         ? "Incidencia sin motivo anotado: conviene contactar."
         : "Incidencia abierta: avisar avance al cliente.";
@@ -23,21 +22,12 @@ function candidates(orders: StoreOrder[]): FollowupSuggestion[] {
       reason = "Entregado: seguimiento breve de satisfacción (opcional).";
     }
     if (!reason) continue;
-    out.push({
-      orderNumber: order.number,
-      customerName: order.customerName.trim() || "Sin nombre",
-      phone: order.phone,
-      reason,
-    });
+    out.push({ orderNumber: order.number, customerName: order.customerName.trim() || "Sin nombre", phone: order.phone, reason });
   }
   return out.slice(0, 8);
 }
 
 /** Plantilla local sin modelo. */
 export function buildFollowupPriorityTemplate(orders: StoreOrder[]): FollowupPriority {
-  return {
-    suggestions: candidates(orders),
-    via: "plantilla",
-    costEstimateCop: 0,
-  };
+  return { suggestions: candidates(orders), via: "plantilla", costEstimateCop: 0 };
 }

@@ -31,12 +31,7 @@ export function PanelShellHeader({
           <span className="sr-only">Abrir menú</span>
         </button>
         <PanelShellHeaderSearch query={query} onQueryChange={onQueryChange} />
-        <PanelShellHeaderAccount
-          storeName={storeName}
-          initials={initials}
-          actorName={actorName}
-          roleLabel={roleLabel}
-        />
+        <PanelShellHeaderAccount storeName={storeName} initials={initials} actorName={actorName} roleLabel={roleLabel} />
       </div>
     </header>
   );

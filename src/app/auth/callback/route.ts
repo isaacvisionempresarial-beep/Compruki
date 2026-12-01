@@ -17,9 +17,7 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const nextParam = safeNext(searchParams.get("next"));
 
-  if (!code) {
-    return NextResponse.redirect(`${origin}/tienda/cuenta?error=enlace`);
-  }
+  if (!code) return NextResponse.redirect(`${origin}/tienda/cuenta?error=enlace`);
 
   let response = NextResponse.redirect(`${origin}${nextParam}`);
 
@@ -38,11 +36,8 @@ export async function GET(request: NextRequest) {
 
   const { data, error } = await supabase.auth.exchangeCodeForSession(code);
   if (error || !data.user) {
-    const fail =
-      nextParam.startsWith("/ingresar") || nextParam.includes("nueva-clave")
-        ? `${origin}/ingresar?error=enlace`
-        : `${origin}/tienda/cuenta?error=enlace`;
-    return NextResponse.redirect(fail);
+    const toLogin = nextParam.startsWith("/ingresar") || nextParam.includes("nueva-clave");
+    return NextResponse.redirect(`${origin}${toLogin ? "/ingresar" : "/tienda/cuenta"}?error=enlace`);
   }
 
   return finishAuthCallback(data.user, origin, nextParam, response);

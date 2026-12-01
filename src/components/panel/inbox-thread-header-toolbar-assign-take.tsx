@@ -22,11 +22,7 @@ export function InboxThreadHeaderToolbarAssignTake({
     <form
       action={assignAction}
       className="shrink-0"
-      onSubmit={takeSubmitHandler({
-        previousAssigneeId: active.assignedTo,
-        assigneeName,
-        activeFollowup,
-      })}
+      onSubmit={takeSubmitHandler({ previousAssigneeId: active.assignedTo, assigneeName, activeFollowup })}
     >
       <input type="hidden" name="conversationId" value={active.id} />
       <input type="hidden" name="assignedTo" value={actorUserId} />

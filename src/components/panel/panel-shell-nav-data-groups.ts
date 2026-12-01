@@ -10,17 +10,9 @@ type PanelNavItem = {
   badge?: number;
 };
 
-type PanelNavGroup = {
-  id: string;
-  label: string;
-  items: PanelNavItem[];
-};
+type PanelNavGroup = { id: string; label: string; items: PanelNavItem[] };
 
-export function panelShellNavGroupDefs(
-  inboxBadge: number,
-  inboxHref: string,
-  crmOverdue: number,
-): PanelNavGroup[] {
+export function panelShellNavGroupDefs(inboxBadge: number, inboxHref: string, crmOverdue: number): PanelNavGroup[] {
   return [
     {
       id: "tienda",

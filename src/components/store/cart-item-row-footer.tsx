@@ -19,9 +19,7 @@ export function CartItemRowFooter({ line, product, payableLine, unit, lineTotal,
       {payableLine && product ? (
         <CartQuantityControl
           title={product.title}
-          variantLabel={
-            line.variant ? sizeChoiceLabel(line.sizeKind ?? product.sizeKind ?? undefined, line.variant) : ""
-          }
+          variantLabel={line.variant ? sizeChoiceLabel(line.sizeKind ?? product.sizeKind ?? undefined, line.variant) : ""}
           quantity={line.quantity}
           onQuantity={(amount) => onSetQuantity(line.sku, line.variant, amount)}
         />
@@ -30,13 +28,9 @@ export function CartItemRowFooter({ line, product, payableLine, unit, lineTotal,
       )}
       <p className="text-right">
         <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">A pagar por este</span>
-        <span className="store-display text-lg font-extrabold tabular-nums">
-          {lineTotal === null ? "—" : formatCop(lineTotal)}
-        </span>
+        <span className="store-display text-lg font-extrabold tabular-nums">{lineTotal === null ? "—" : formatCop(lineTotal)}</span>
         {unit !== null && line.quantity > 1 ? (
-          <span className="mt-0.5 block text-[11px] text-muted">
-            {line.quantity} × {formatCop(unit)}
-          </span>
+          <span className="mt-0.5 block text-[11px] text-muted">{line.quantity} × {formatCop(unit)}</span>
         ) : null}
       </p>
     </div>

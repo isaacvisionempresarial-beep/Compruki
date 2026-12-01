@@ -4,12 +4,7 @@ import { tallyCrmChipCounts } from "@/lib/inbox-queues-counts-local-crm";
 import { tallyWindowFilterCounts } from "@/lib/inbox-queues-counts-local-window";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function computeLocalInboxFilterCounts(
-  conversations: InboxConversation[],
-  actorUserId: string,
-  crmById: Record<string, PhoneFollowupChip>,
-  now = Date.now(),
-): Record<InboxFilterId, number> {
+export function computeLocalInboxFilterCounts(conversations: InboxConversation[], actorUserId: string, crmById: Record<string, PhoneFollowupChip>, now = Date.now()): Record<InboxFilterId, number> {
   let mine = 0, unassigned = 0, unread = 0, bot = 0;
   let crm = 0, overdue = 0, crmhigh = 0, crmmine = 0, crmtoday = 0;
   for (const item of conversations) {

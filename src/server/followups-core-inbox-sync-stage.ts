@@ -1,12 +1,7 @@
-import {
-  shouldMirrorFollowupStageToConversation,
-} from "@/lib/crm-contacts";
+import { shouldMirrorFollowupStageToConversation } from "@/lib/crm-contacts";
 import type { FollowupStageId } from "@/lib/crm-pipeline";
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import {
-  phoneCandidates,
-  type SyncResult,
-} from "@/server/followups-core-inbox-sync-phones";
+import { phoneCandidates, type SyncResult } from "@/server/followups-core-inbox-sync-phones";
 
 export async function syncInboxStageByPhone(
   tenantId: string,

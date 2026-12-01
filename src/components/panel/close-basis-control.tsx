@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  CLOSE_BASIS_OPTIONS,
-  type CloseBasisControlProps,
-} from "@/components/panel/close-basis-control-props";
+import { CLOSE_BASIS_OPTIONS, type CloseBasisControlProps } from "@/components/panel/close-basis-control-props";
 
 export function CloseBasisControl({ basis, onChange, name, wide = false }: CloseBasisControlProps) {
   return (
@@ -13,10 +10,7 @@ export function CloseBasisControl({ basis, onChange, name, wide = false }: Close
         {CLOSE_BASIS_OPTIONS.map((item) => (
           <label key={item.id} className="cursor-pointer">
             <input
-              type="radio"
-              name={name}
-              value={item.id}
-              checked={basis === item.id}
+              type="radio" name={name} value={item.id} checked={basis === item.id}
               title={
                 item.id === "movidos"
                   ? "Movidos incluye un pedido viejo si cambió en el período. El total guardado sigue siendo el del pedido. No cobra."

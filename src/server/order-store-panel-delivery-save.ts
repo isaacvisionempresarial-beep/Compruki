@@ -1,10 +1,5 @@
 import { bogotaNow } from "@/lib/catalog";
-import {
-  canEditDelivery,
-  validateDelivery,
-  type DeliveryDraft,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { canEditDelivery, validateDelivery, type DeliveryDraft, type StoreOrder } from "@/lib/store-order";
 import { sameDelivery } from "@/server/order-store-panel-delivery-save-same";
 import { keptTotalNote, newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 

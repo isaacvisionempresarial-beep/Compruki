@@ -2,15 +2,7 @@
 
 import type { StoreOrder } from "@/lib/store-order";
 
-export function DropiRefFormTools({
-  order,
-  refPending,
-  canSave,
-}: {
-  order: StoreOrder;
-  refPending: boolean;
-  canSave: boolean;
-}) {
+export function DropiRefFormTools({ order, refPending, canSave }: { order: StoreOrder; refPending: boolean; canSave: boolean }) {
   return (
     <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
       <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>

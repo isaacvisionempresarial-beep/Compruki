@@ -32,13 +32,7 @@ export function linesFormDerived(
   const marginDraft = draftLines && !sizeHold ? orderMargin({ lines: draftLines }) : null;
   const currentMargin = orderMargin(order);
   const helpCopy = linesFormHelpCopy({
-    canManageOrderMoney,
-    quantityInvalid,
-    preview,
-    orderTotal: order.total,
-    unchanged,
-    marginDraft,
-    currentMargin,
+    canManageOrderMoney, quantityInvalid, preview, orderTotal: order.total, unchanged, marginDraft, currentMargin,
   });
 
   return { preview, sizeHold, unchanged, canSave, quantityInvalid, helpCopy };

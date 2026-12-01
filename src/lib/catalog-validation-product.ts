@@ -21,9 +21,7 @@ export function validateProduct(draft: ProductDraft, products: CatalogProduct[])
   if (category && !/^[\p{L}\p{N}]+(?: [\p{L}\p{N}]+)*$/u.test(category)) return "La categoría usa letras y números. Puedes separar palabras con un espacio.";
 
   if (draft.variants.length > 12) return "Puedes anotar hasta 12 tallas o tamaños.";
-  if (draft.variants.length > 0 && draft.sizeKind !== "talla" && draft.sizeKind !== "tamano") {
-    return "Elige si el comprador va a escoger una talla o un tamaño.";
-  }
+  if (draft.variants.length > 0 && draft.sizeKind !== "talla" && draft.sizeKind !== "tamano") return "Elige si el comprador va a escoger una talla o un tamaño.";
   const seen = new Set<string>();
   for (const name of draft.variants) {
     if (!validSizeName(name)) {
@@ -33,9 +31,7 @@ export function validateProduct(draft: ProductDraft, products: CatalogProduct[])
     if (seen.has(key)) return "Hay dos tallas o tamaños con el mismo nombre.";
     seen.add(key);
   }
-  if (!Number.isInteger(draft.price) || draft.price <= 0) {
-    return "Escribe un precio de venta mayor que cero, en pesos y sin centavos.";
-  }
+  if (!Number.isInteger(draft.price) || draft.price <= 0) return "Escribe un precio de venta mayor que cero, en pesos y sin centavos.";
   if (!Number.isInteger(draft.cost) || draft.cost < 0) return "Escribe el costo del producto en pesos.";
   if (!Number.isInteger(draft.shipping) || draft.shipping < 0) return "Escribe el envío estimado en pesos.";
   if (!Number.isInteger(draft.commissions) || draft.commissions < 0) {

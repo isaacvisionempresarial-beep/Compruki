@@ -27,17 +27,9 @@ export function LookupScreenForm({
       aria-labelledby="consulta-pedido"
     >
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</p>
-      <h2 id="consulta-pedido" className="mt-0.5 text-sm font-semibold">
-        Número y celular
-      </h2>
+      <h2 id="consulta-pedido" className="mt-0.5 text-sm font-semibold">Número y celular</h2>
       <LookupScreenFormFields number={number} setNumber={setNumber} phone={phone} setPhone={setPhone} />
-      <LookupScreenFormSubmit
-        pending={pending}
-        canSearch={canSearch}
-        orderNumber={orderNumber}
-        phoneNumber={phoneNumber}
-        state={state}
-      />
+      <LookupScreenFormSubmit pending={pending} canSearch={canSearch} orderNumber={orderNumber} phoneNumber={phoneNumber} state={state} />
     </form>
   );
 }

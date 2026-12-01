@@ -8,10 +8,7 @@ import type { useCustomersScreenState } from "@/components/panel/customers-scree
 
 type State = ReturnType<typeof useCustomersScreenState>;
 
-export function CustomersScreenView({
-  props,
-  state,
-}: {
+export function CustomersScreenView({ props, state }: {
   props: CustomersScreenProps;
   state: State;
 }) {

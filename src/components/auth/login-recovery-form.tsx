@@ -5,12 +5,8 @@ import { LoginRecoveryFormStatus } from "@/components/auth/login-recovery-form-s
 import type { RecoverState } from "@/server/auth";
 
 export function LoginRecoveryForm({ formAction, pending, state, email, setEmail, canSend }: {
-  formAction: (payload: FormData) => void;
-  pending: boolean;
-  state: RecoverState;
-  email: string;
-  setEmail: (value: string) => void;
-  canSend: boolean;
+  formAction: (payload: FormData) => void; pending: boolean; state: RecoverState;
+  email: string; setEmail: (value: string) => void; canSend: boolean;
 }) {
   return (
     <form action={formAction} className="mt-5 space-y-3.5">

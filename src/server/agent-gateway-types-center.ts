@@ -1,10 +1,6 @@
 import type { AgentRoleDefinition } from "@/lib/agents/roles";
 import type { PendingApproval } from "@/server/agent-central";
-import type {
-  AgentConfigRow,
-  AgentGatewayStatus,
-  AgentMonthSpend,
-} from "@/server/agent-gateway-types-status";
+import type { AgentConfigRow, AgentGatewayStatus, AgentMonthSpend } from "@/server/agent-gateway-types-status";
 
 export type AgentCenterView = {
   status: AgentGatewayStatus;

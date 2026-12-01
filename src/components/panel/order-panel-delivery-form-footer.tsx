@@ -3,12 +3,7 @@
 import { FormTools } from "@/components/panel/order-panel-shared";
 
 export function DeliveryFormFooter({
-  orderId,
-  previewText,
-  deliveryStateOrderId,
-  deliveryError,
-  deliveryPending,
-  canSave,
+  orderId, previewText, deliveryStateOrderId, deliveryError, deliveryPending, canSave,
 }: {
   orderId: string;
   previewText: string | null;
@@ -26,9 +21,7 @@ export function DeliveryFormFooter({
         </p>
       ) : null}
       {deliveryStateOrderId === orderId && deliveryError ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {deliveryError}
-        </p>
+        <p role="alert" className="text-sm font-semibold text-danger">{deliveryError}</p>
       ) : null}
       <FormTools>
         <button

@@ -2,10 +2,7 @@ import type { StoreOrder } from "@/lib/store-order";
 import { rememberOrderPrepare } from "@/server/agent-order-prepare-cache";
 import { parseOpenAIOrderPrepare } from "@/server/agent-order-prepare-parse";
 import type { OrderPreparePack } from "@/server/agent-order-prepare-types";
-import {
-  ORDER_PREPARE_SYSTEM,
-  orderPrepareUserPayload,
-} from "@/server/agent-order-prepare-generate-openai-prompt";
+import { ORDER_PREPARE_SYSTEM, orderPrepareUserPayload } from "@/server/agent-order-prepare-generate-openai-prompt";
 
 export async function generateOrderPrepareViaOpenAI(
   order: StoreOrder,
@@ -19,13 +16,8 @@ export async function generateOrderPrepareViaOpenAI(
       maxTokens: 550,
     });
 
-    if (!completion.ok) {
-      rememberOrderPrepare(template);
-      return template;
-    }
-
-    const parsed = parseOpenAIOrderPrepare(completion.text);
-    if (!parsed) {
+    const parsed = completion.ok ? parseOpenAIOrderPrepare(completion.text) : null;
+    if (!completion.ok || !parsed) {
       rememberOrderPrepare(template);
       return template;
     }

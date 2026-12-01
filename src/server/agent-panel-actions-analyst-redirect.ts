@@ -15,10 +15,7 @@ export function redirectAnalystDenied(
   }
   redirect(
     agentDeniedRedirect("AG-04", reason, {
-      q: filters.q,
-      categoria: filters.categoria,
-      sku: filters.sku,
-      marginSku: focusSku || undefined,
+      q: filters.q, categoria: filters.categoria, sku: filters.sku, marginSku: focusSku || undefined,
     }),
   );
 }
@@ -33,11 +30,7 @@ export function redirectAnalystSuccess(
   }
   redirect(
     agentesRedirect({
-      q: filters.q,
-      categoria: filters.categoria,
-      sku: filters.sku,
-      marginSku: focusSku || undefined,
-      lectura: "1",
+      q: filters.q, categoria: filters.categoria, sku: filters.sku, marginSku: focusSku || undefined, lectura: "1",
     }),
   );
 }

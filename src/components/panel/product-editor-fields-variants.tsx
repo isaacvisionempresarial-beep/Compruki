@@ -4,12 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { Field, inputClass } from "@/components/panel/product-editor-shared";
 import { ProductEditorFieldsVariantsSizeKind } from "@/components/panel/product-editor-fields-variants-size-kind";
 
-export function ProductEditorFieldsVariants({
-  variantsText,
-  setVariantsText,
-  sizeKind,
-  setSizeKind,
-}: {
+export function ProductEditorFieldsVariants({ variantsText, setVariantsText, sizeKind, setSizeKind }: {
   variantsText: string;
   setVariantsText: Dispatch<SetStateAction<string>>;
   sizeKind: string;

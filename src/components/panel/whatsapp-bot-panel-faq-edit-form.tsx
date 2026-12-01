@@ -8,12 +8,7 @@ import {
 import { WhatsAppBotPanelFaqEditFormActions } from "@/components/panel/whatsapp-bot-panel-faq-edit-form-actions";
 import type { WhatsAppBotPanelFaqEditFormProps } from "@/components/panel/whatsapp-bot-panel-faq-edit-form-props";
 
-export function WhatsAppBotPanelFaqEditForm({
-  entry,
-  faqAction,
-  savingFaq,
-  onDone,
-}: WhatsAppBotPanelFaqEditFormProps) {
+export function WhatsAppBotPanelFaqEditForm({ entry, faqAction, savingFaq, onDone }: WhatsAppBotPanelFaqEditFormProps) {
   return (
     <form action={faqAction} className="space-y-1.5" onSubmit={onDone}>
       <input type="hidden" name="id" value={entry.id} />

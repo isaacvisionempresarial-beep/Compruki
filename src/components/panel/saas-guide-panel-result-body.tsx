@@ -4,9 +4,7 @@ import type { SaasGuide } from "@/server/agent-saas-guide";
 import { SaasGuidePanelResultSections } from "@/components/panel/saas-guide-panel-result-sections";
 
 export function SaasGuidePanelResultBody({ guide, copied, onCopySupport }: {
-  guide: SaasGuide;
-  copied: "ok" | "fail" | null;
-  onCopySupport: () => void;
+  guide: SaasGuide; copied: "ok" | "fail" | null; onCopySupport: () => void;
 }) {
   return (
     <div className="elevate-1 mt-3 space-y-2 rounded-[14px] border border-line bg-card px-4 py-3">

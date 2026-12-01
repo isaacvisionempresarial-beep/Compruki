@@ -1,12 +1,6 @@
 import {
-  outsideCostCopyNote,
-  resultDriftNote,
-  skuCostPreviewNote,
-  storedSkuLines,
-  type CostGuide,
-  type PriceGuide,
-  type ProductResult,
-  type StoreOrder,
+  outsideCostCopyNote, resultDriftNote, skuCostPreviewNote, storedSkuLines,
+  type CostGuide, type PriceGuide, type ProductResult, type StoreOrder,
 } from "@/lib/store-order";
 export { productFigure } from "@/components/panel/dashboard-product-helpers-figure";
 
@@ -26,11 +20,8 @@ export function periodCostPreview(shown: StoreOrder[], all: StoreOrder[], sku: s
 }
 
 export function productSearchHaystack(
-  row: ProductResult,
-  storeInPeriod: StoreOrder[],
-  storeOrders: StoreOrder[],
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
+  row: ProductResult, storeInPeriod: StoreOrder[], storeOrders: StoreOrder[],
+  priceGuides: PriceGuide[], costGuides: CostGuide[],
 ) {
   return [
     row.title,

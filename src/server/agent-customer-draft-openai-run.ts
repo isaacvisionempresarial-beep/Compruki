@@ -40,10 +40,5 @@ export async function runCustomerMessageDraftOpenAI(
   const message = parseOpenAICustomerDraft(completion.text);
   if (!message) return template;
 
-  return {
-    orderNumber: order.number,
-    text: message,
-    via: "openai",
-    costEstimateCop: completion.costEstimateCop,
-  };
+  return { orderNumber: order.number, text: message, via: "openai", costEstimateCop: completion.costEstimateCop };
 }

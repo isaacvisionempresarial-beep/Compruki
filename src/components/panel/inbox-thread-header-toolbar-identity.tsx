@@ -10,14 +10,7 @@ type Props = Pick<
   "active" | "setMobilePane" | "renameAction" | "renaming" | "copyActivePhone" | "phoneCopied"
 >;
 
-export function InboxThreadHeaderToolbarIdentity({
-  active,
-  setMobilePane,
-  renameAction,
-  renaming,
-  copyActivePhone,
-  phoneCopied,
-}: Props) {
+export function InboxThreadHeaderToolbarIdentity({ active, setMobilePane, renameAction, renaming, copyActivePhone, phoneCopied }: Props) {
   return (
     <>
       <button

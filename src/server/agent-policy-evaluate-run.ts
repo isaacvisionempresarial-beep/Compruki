@@ -3,8 +3,7 @@ import { getPilotTenantId } from "@/server/tenant";
 import { monthStartIso, type AgentPolicy } from "@/server/agent-policy-types";
 import { agentPolicyFromConfig, agentPolicyVerifyError } from "@/server/agent-policy-evaluate-checks";
 
-const missingSchema = (message: string) =>
-  message.includes("schema cache") || message.includes("does not exist");
+const missingSchema = (message: string) => message.includes("schema cache") || message.includes("does not exist");
 
 export async function runEvaluateAgentPolicy(agentId: string): Promise<AgentPolicy> {
   const tenantId = await getPilotTenantId();
@@ -30,14 +29,9 @@ export async function runEvaluateAgentPolicy(agentId: string): Promise<AgentPoli
     return agentPolicyVerifyError(agentId, "config");
   }
 
-  if (runsError && !missingSchema(runsError.message)) {
-    return agentPolicyVerifyError(agentId, "spend");
-  }
+  if (runsError && !missingSchema(runsError.message)) return agentPolicyVerifyError(agentId, "spend");
 
-  const monthSpendCop = (runs ?? []).reduce(
-    (sum, row) => sum + Math.max(0, Number(row.cost_estimate_cop) || 0),
-    0,
-  );
+  const monthSpendCop = (runs ?? []).reduce((sum, row) => sum + Math.max(0, Number(row.cost_estimate_cop) || 0), 0);
 
   if (!config) return { ok: true, enabled: true, monthlyBudgetCop: 0, monthSpendCop };
 

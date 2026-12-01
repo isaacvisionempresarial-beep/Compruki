@@ -23,20 +23,5 @@ export function useDeliveryFormSyncedFields(order: StoreOrder) {
     setAddress(order.address);
     setReference(order.reference);
   }
-  return {
-    name,
-    setName,
-    phone,
-    setPhone,
-    documentId,
-    setDocumentId,
-    city,
-    setCity,
-    department,
-    setDepartment,
-    address,
-    setAddress,
-    reference,
-    setReference,
-  };
+  return { name, setName, phone, setPhone, documentId, setDocumentId, city, setCity, department, setDepartment, address, setAddress, reference, setReference };
 }

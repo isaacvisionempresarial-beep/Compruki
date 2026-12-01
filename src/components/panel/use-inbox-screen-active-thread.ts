@@ -20,11 +20,7 @@ export function useInboxScreenActiveThread(input: UseInboxScreenActiveThreadInpu
   });
 
   const templatesCrm = useInboxScreenActiveTemplatesCrm(
-    buildInboxScreenActiveTemplatesCrmInput({
-      input,
-      active: context.active,
-      activeFollowup: context.activeFollowup,
-    }),
+    buildInboxScreenActiveTemplatesCrmInput({ input, active: context.active, activeFollowup: context.activeFollowup }),
   );
 
   const threadUi = useInboxScreenActiveThreadUi(

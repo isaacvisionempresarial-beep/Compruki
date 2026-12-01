@@ -5,12 +5,7 @@ import type { CatalogProduct } from "@/lib/catalog";
 import { campaignPath } from "@/lib/campaign";
 import { CatalogRowLifecycle } from "@/components/panel/catalog-product-row-lifecycle";
 
-export function CatalogProductRowIdentityNav({
-  product,
-  openQuestionCount,
-  hasOrders,
-  canManageCommerce,
-}: {
+export function CatalogProductRowIdentityNav({ product, openQuestionCount, hasOrders, canManageCommerce }: {
   product: CatalogProduct;
   openQuestionCount: number;
   hasOrders: boolean;

@@ -1,9 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { siteUrl } from "@/lib/site-url";
-import {
-  findAuthUserIdByEmail,
-  insertTeamMembership,
-} from "@/server/team-members-invite-send-auth";
+import { findAuthUserIdByEmail, insertTeamMembership } from "@/server/team-members-invite-send-auth";
 import { loadInviteRole } from "@/server/team-members-invite-send-role";
 
 export async function inviteTeamMember(
@@ -23,8 +20,7 @@ export async function inviteTeamMember(
     const { data: existing } = await admin
       .from("memberships")
       .select("id")
-      .eq("tenant_id", tenantId)
-      .eq("user_id", userId)
+      .eq("tenant_id", tenantId).eq("user_id", userId)
       .maybeSingle();
     if (existing?.id) throw new Error("Ese correo ya tiene acceso al panel.");
   } else {
@@ -37,9 +33,7 @@ export async function inviteTeamMember(
   }
 
   const membership = await insertTeamMembership({
-    tenantId,
-    userId,
-    roleId: role.id,
+    tenantId, userId, roleId: role.id,
     mirrorRole: role.key === "owner" ? "owner" : "operator",
     inviteStatus: invited ? "pending" : "active",
     email,

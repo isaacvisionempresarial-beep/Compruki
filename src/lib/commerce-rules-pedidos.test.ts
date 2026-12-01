@@ -26,12 +26,7 @@ describe("pedidos y antiabuso", () => {
   });
 
   it("reconoce el mismo checkout solo dentro de media hora", () => {
-    const pending = order({
-      status: "pendiente_confirmacion",
-      department: "Valle",
-      createdAt: "2026-11-20T15:00:00.000Z",
-      lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, variant: "Negro L" }],
-    });
+    const pending = order({ status: "pendiente_confirmacion", department: "Valle", createdAt: "2026-11-20T15:00:00.000Z", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, variant: "Negro L" }] });
     const input = checkout();
     expect(pendingCheckoutMatch(pending, input, "2026-11-20T15:20:00.000Z")).toBe(true);
     expect(pendingCheckoutMatch(pending, input, "2026-11-20T15:31:00.000Z")).toBe(false);

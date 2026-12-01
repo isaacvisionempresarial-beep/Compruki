@@ -2,15 +2,13 @@ import { describe, expect, it } from "vitest";
 import { orderMargin, orderRealizedMargin, orderTotal, summarizeStoreOrders, validateLineEdits } from "@/lib/store-order";
 
 import { order } from "@/lib/commerce-rules-fixtures";
+import { FAJA_LINE, FAJA_SIZED_LINE } from "@/lib/commerce-rules-precios-fixtures";
 
 describe("precios y utilidad", () => {
   it("el total es precio por cantidad y la talla no entra en la cuenta", () => {
     expect(orderTotal([{ unitPrice: 80_000, quantity: 2 }])).toBe(160_000);
     const edited = validateLineEdits(
-      order({
-        status: "pendiente_confirmacion",
-        lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, variant: "Negro L", sizeKind: "talla" }],
-      }),
+      order({ status: "pendiente_confirmacion", lines: [FAJA_SIZED_LINE] }),
       [{ sku: "SKU-1", variant: "Negro L", nextVariant: "Beige Xl", quantity: 2 }],
       () => ({ variants: ["Negro L", "Beige Xl"], sizeKind: "talla" }),
     );
@@ -21,12 +19,7 @@ describe("precios y utilidad", () => {
 
   it("separa el total cobrado de la utilidad y resta el flete de devolución", () => {
     const collected = order({ status: "entregado", collected: true, number: "P-2002" });
-    const returned = order({
-      status: "devuelto",
-      number: "P-2003",
-      returnFreight: 5_000,
-      lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }],
-    });
+    const returned = order({ status: "devuelto", number: "P-2003", returnFreight: 5_000, lines: [FAJA_LINE] });
     const summary = summarizeStoreOrders([collected, returned]);
 
     expect(orderRealizedMargin(collected)).toBe(30_000);
@@ -36,10 +29,7 @@ describe("precios y utilidad", () => {
   });
 
   it("sin costo no inventa margen", () => {
-    const open = order({
-      status: "confirmado",
-      lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }],
-    });
+    const open = order({ status: "confirmado", lines: [FAJA_LINE] });
     expect(orderMargin(open)).toBeNull();
     expect(summarizeStoreOrders([open]).estimatedMargin.missing).toBe(1);
   });

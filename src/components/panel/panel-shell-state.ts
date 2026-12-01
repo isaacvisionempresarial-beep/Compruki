@@ -9,23 +9,12 @@ import { usePanelShellMobileMenu, usePanelShellQuery } from "@/components/panel/
 import { useRouteFocus } from "@/lib/use-route-focus";
 
 export function usePanelShellState({
-  canManageUsers = false,
-  canOpenInbox = true,
-  inboxBadge,
-  inboxHref,
-  inboxUnread = 0,
-  crmOverdue = 0,
+  canManageUsers = false, canOpenInbox = true, inboxBadge, inboxHref, inboxUnread = 0, crmOverdue = 0,
 }: Pick<
   PanelShellProps,
   "canManageUsers" | "canOpenInbox" | "inboxBadge" | "inboxHref" | "inboxUnread" | "crmOverdue"
 >) {
-  const { resolvedBadge, resolvedHref } = resolvePanelInboxLink({
-    canOpenInbox,
-    inboxBadge,
-    inboxHref,
-    inboxUnread,
-    crmOverdue,
-  });
+  const { resolvedBadge, resolvedHref } = resolvePanelInboxLink({ canOpenInbox, inboxBadge, inboxHref, inboxUnread, crmOverdue });
   const groups = buildNavGroups(canManageUsers, resolvedBadge, resolvedHref, crmOverdue);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);

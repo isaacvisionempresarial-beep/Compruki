@@ -2,12 +2,7 @@
 
 import { isFollowupStageId } from "@/lib/crm-pipeline";
 import { moveFollowupStage } from "@/server/followups";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import { revalidateInboxCrm } from "@/server/whatsapp-inbox-crm-actions-resolve-stage-revalidate";
 
 export async function moveInboxFollowupStageAction(

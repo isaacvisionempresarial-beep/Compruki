@@ -6,11 +6,7 @@ import { ConfirmationScreenDetails } from "@/components/store/confirmation-scree
 import type { CustomerImages, CustomerSizeChoice } from "@/components/store/confirmation-shared";
 import { confirmationHeroCopy } from "@/components/store/confirmation-screen-copy";
 import { useConfirmationScreenClear } from "@/components/store/confirmation-screen-clear";
-import {
-  orderWhatsAppText,
-  whatsAppHref,
-  type CustomerOrder,
-} from "@/lib/store-order";
+import { orderWhatsAppText, whatsAppHref, type CustomerOrder } from "@/lib/store-order";
 
 export type { CustomerImages, CustomerSizeChoice } from "@/components/store/confirmation-shared";
 
@@ -18,14 +14,8 @@ export function ConfirmationScreen({
   order, justPlaced, repeated = false, images = [], sizes = [], token = "", storeName = "",
   storeWhatsapp = "",
 }: {
-  order: CustomerOrder;
-  justPlaced: boolean;
-  repeated?: boolean;
-  images?: CustomerImages[];
-  sizes?: CustomerSizeChoice[];
-  token?: string;
-  storeName?: string;
-  storeWhatsapp?: string;
+  order: CustomerOrder; justPlaced: boolean; repeated?: boolean; images?: CustomerImages[];
+  sizes?: CustomerSizeChoice[]; token?: string; storeName?: string; storeWhatsapp?: string;
 }) {
   useConfirmationScreenClear(justPlaced, repeated);
   const contactHref = storeWhatsapp

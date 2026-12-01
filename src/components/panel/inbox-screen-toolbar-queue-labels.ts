@@ -3,11 +3,7 @@ import { type InboxFilterId } from "@/lib/inbox-shared";
 const crmSuffix = " (tecla [); te asigna si está libre";
 const crmSuffixNext = " (tecla ]); te asigna si está libre";
 
-export function inboxToolbarPrevTitle(
-  filter: InboxFilterId,
-  replyFilter: InboxFilterId,
-  navIsCrm: boolean,
-) {
+export function inboxToolbarPrevTitle(filter: InboxFilterId, replyFilter: InboxFilterId, navIsCrm: boolean) {
   if (filter === "overdue") return `Anterior CRM vencido${crmSuffix}`;
   if (filter === "crmtoday") return `Anterior CRM de hoy${crmSuffix}`;
   if (filter === "crmhigh") return `Anterior CRM alta${crmSuffix}`;

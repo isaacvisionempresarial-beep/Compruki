@@ -1,12 +1,7 @@
 import { existsSync, unlinkSync } from "node:fs";
 import type { CatalogProduct } from "@/lib/catalog";
 import { applyMedia, type MediaUpdate } from "@/server/catalog-store-io";
-import {
-  localAssetPath,
-  mediaObjectKey,
-  removeProductMediaKeys,
-  uploadProductMedia,
-} from "@/server/product-media";
+import { localAssetPath, mediaObjectKey, removeProductMediaKeys, uploadProductMedia } from "@/server/product-media";
 import { getPilotTenantId } from "@/server/tenant";
 
 export async function applyAndUploadProductMedia(
@@ -34,10 +29,7 @@ export async function applyAndUploadProductMedia(
   return { error: null as null, applied };
 }
 
-export function unlinkLocalRemovedAssets(
-  productId: string,
-  removes: Array<{ assetId: string }>,
-) {
+export function unlinkLocalRemovedAssets(productId: string, removes: Array<{ assetId: string }>) {
   for (const item of removes) {
     const local = localAssetPath(productId, item.assetId);
     if (local && existsSync(local)) unlinkSync(local);

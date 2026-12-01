@@ -31,8 +31,7 @@ export async function assertPanelSignedIn(): Promise<boolean> {
 
 export async function assertPanelAccess(): Promise<PanelAccess | null> {
   const access = await getPanelAccess();
-  if (!access) return null;
-  if (!(await isPilotPanelMember(access))) return null;
+  if (!access || !(await isPilotPanelMember(access))) return null;
   return access;
 }
 
@@ -43,7 +42,5 @@ export function hasPermission(access: PanelAccess, permission: PanelPermission):
 
 export async function assertPermission(permission: PanelPermission): Promise<PanelAccess | null> {
   const access = await assertPanelAccess();
-  if (!access) return null;
-  if (!hasPermission(access, permission)) return null;
-  return access;
+  return access && hasPermission(access, permission) ? access : null;
 }

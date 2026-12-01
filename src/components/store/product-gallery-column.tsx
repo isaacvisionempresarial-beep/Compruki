@@ -14,13 +14,7 @@ export function ProductGalleryColumn({ product, slides, photo, onPhotoChange, on
   return (
     <div className="store-rise min-w-0" style={{ animationDelay: "140ms" }}>
       <div className="grid gap-3">
-        <ProductGalleryMedia
-          product={product}
-          slides={slides}
-          photo={photo}
-          onPhotoChange={onPhotoChange}
-          onOpenLightbox={onOpenLightbox}
-        />
+        <ProductGalleryMedia product={product} slides={slides} photo={photo} onPhotoChange={onPhotoChange} onOpenLightbox={onOpenLightbox} />
         {product.hasVideo ? (
           <>
             <video controls preload="metadata" title="Verlo no cambia el precio publicado ni crea un pedido." className="max-h-[70vh] w-full rounded-[14px] bg-subtle" src={`/tienda/video/${product.sku}`}>

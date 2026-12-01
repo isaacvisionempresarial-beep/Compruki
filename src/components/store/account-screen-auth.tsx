@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  AccountAuthLogin,
-  AccountAuthNewPassword,
-  AccountAuthRecover,
-  AccountAuthRegister,
-} from "@/components/store/account-auth-forms-section";
+import { AccountAuthLogin, AccountAuthNewPassword, AccountAuthRecover, AccountAuthRegister } from "@/components/store/account-auth-forms-section";
 import { AccountHeroSection } from "@/components/store/account-hero-section";
 import type { AccountMode } from "@/components/store/account-screen-shared";
 

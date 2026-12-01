@@ -23,12 +23,7 @@ export function QuickRepliesPanelRow({
       )}
     >
       {editing ? (
-        <QuickRepliesPanelRowEdit
-          entry={entry}
-          saveAction={saveAction}
-          saving={saving}
-          setEditingId={setEditingId}
-        />
+        <QuickRepliesPanelRowEdit entry={entry} saveAction={saveAction} saving={saving} setEditingId={setEditingId} />
       ) : (
         <QuickRepliesPanelRowView
           entry={entry}

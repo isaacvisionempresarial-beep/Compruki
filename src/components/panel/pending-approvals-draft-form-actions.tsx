@@ -3,12 +3,7 @@
 import type { ResolveApprovalState } from "@/server/approval-actions";
 import { PendingApprovalsDraftFormActionsTools } from "@/components/panel/pending-approvals-draft-form-actions-tools";
 
-export function PendingApprovalsDraftFormActions({
-  pending,
-  approveDisabled,
-  canApproveCatalog,
-  state,
-}: {
+export function PendingApprovalsDraftFormActions({ pending, approveDisabled, canApproveCatalog, state }: {
   pending: boolean;
   approveDisabled: boolean;
   canApproveCatalog: boolean;
@@ -32,10 +27,7 @@ export function PendingApprovalsDraftFormActions({
           : "Si el propietario lo aprueba, escribe ese texto. El precio y la publicación no cambian."}
       </p>
       <PendingApprovalsDraftFormActionsTools
-        pending={pending}
-        approveDisabled={approveDisabled}
-        canApproveCatalog={canApproveCatalog}
-        state={state}
+        pending={pending} approveDisabled={approveDisabled} canApproveCatalog={canApproveCatalog} state={state}
       />
     </>
   );

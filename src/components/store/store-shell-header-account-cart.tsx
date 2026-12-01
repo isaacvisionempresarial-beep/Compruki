@@ -3,15 +3,7 @@ import { Icon } from "@/components/icons";
 import { cx } from "@/lib/cx";
 import { StoreShellHeaderAccountLink } from "@/components/store/store-shell-header-account-link";
 
-export function StoreShellHeaderAccountCart({
-  accountLabel,
-  ready,
-  count,
-}: {
-  accountLabel?: string | null;
-  ready: boolean;
-  count: number;
-}) {
+export function StoreShellHeaderAccountCart({ accountLabel, ready, count }: { accountLabel?: string | null; ready: boolean; count: number }) {
   return (
     <>
       <StoreShellHeaderAccountLink accountLabel={accountLabel} />

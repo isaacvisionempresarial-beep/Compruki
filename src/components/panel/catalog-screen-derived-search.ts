@@ -4,13 +4,7 @@ import type { CatalogProductMatchesQueryArgs } from "@/components/panel/catalog-
 
 export type { CatalogSizeHolds, CatalogProductMatchesQueryArgs } from "@/components/panel/catalog-screen-derived-search-types";
 
-export function catalogProductMatchesQuery({
-  product,
-  query,
-  holds,
-  rowDrift,
-  openQuestionCounts,
-}: CatalogProductMatchesQueryArgs) {
+export function catalogProductMatchesQuery({ product, query, holds, rowDrift, openQuestionCounts }: CatalogProductMatchesQueryArgs) {
   if (!query) return true;
   const openPhrase = catalogOpenQuestionSearchPhrase(openQuestionCounts[product.sku] ?? 0);
   return (

@@ -27,20 +27,5 @@ export function resolveAgentsStackRoles(view: AgentCenterView) {
   const ag08On = agentIsOn(view, "AG-08");
   const ag10On = agentIsOn(view, "AG-10");
 
-  return {
-    budgetRoles,
-    later,
-    ag05,
-    ag06,
-    ag07,
-    ag08,
-    ag09,
-    ag10,
-    ag11,
-    ag02,
-    ag03,
-    ag04,
-    ag08On,
-    ag10On,
-  };
+  return { budgetRoles, later, ag05, ag06, ag07, ag08, ag09, ag10, ag11, ag02, ag03, ag04, ag08On, ag10On };
 }

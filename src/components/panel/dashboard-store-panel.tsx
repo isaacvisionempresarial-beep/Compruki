@@ -28,12 +28,7 @@ export function DashboardStorePanel({
 }) {
   return (
     <section className="mt-4" aria-labelledby="tienda-titulo">
-      <DashboardStorePanelControls
-        storePeriod={storePeriod}
-        basis={basis}
-        onPeriodChange={onPeriodChange}
-        onBasisChange={onBasisChange}
-      />
+      <DashboardStorePanelControls storePeriod={storePeriod} basis={basis} onPeriodChange={onPeriodChange} onBasisChange={onBasisChange} />
       <DashboardStorePanelCards storeCards={storeCards} />
       <DashboardStorePanelAccount storeSummary={storeSummary} canManageOrderMoney={canManageOrderMoney} />
       {periodShift ? <p className="mt-2 text-sm leading-5">{periodShift}</p> : null}

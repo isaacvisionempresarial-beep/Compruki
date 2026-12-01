@@ -8,14 +8,8 @@ import { useProfitabilityScreenControls } from "@/components/panel/use-profitabi
 import { useProfitabilityScreenData } from "@/components/panel/use-profitability-screen-data";
 
 export function ProfitabilityScreen({
-  products,
-  orders,
-  today,
-  canManageOrderMoney = false,
-  analystReading = null,
-  analystMarginSku = "",
-  analystError = null,
-  analystOrders = null,
+  products, orders, today, canManageOrderMoney = false, analystReading = null, analystMarginSku = "",
+  analystError = null, analystOrders = null,
 }: ProfitabilityScreenProps) {
   const { storePeriod, setStorePeriod, basis, setBasis } = useProfitabilityScreenControls();
   const data = useProfitabilityScreenData({ products, orders, today, storePeriod, basis });

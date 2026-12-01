@@ -1,13 +1,7 @@
 import type { DraftPack, ProductFacts } from "@/server/agent-content-types";
 import { parseOpenAIDrafts } from "@/server/agent-content-generate-parse";
-import {
-  rememberContentPreview,
-  templatePack,
-} from "@/server/agent-content-generate-template";
-import {
-  CONTENT_DRAFT_SYSTEM,
-  contentDraftUserPayload,
-} from "@/server/agent-content-generate-run-openai-prompt";
+import { rememberContentPreview, templatePack } from "@/server/agent-content-generate-template";
+import { CONTENT_DRAFT_SYSTEM, contentDraftUserPayload } from "@/server/agent-content-generate-run-openai-prompt";
 
 export async function generateContentDraftsOpenAI(facts: ProductFacts): Promise<DraftPack> {
   try {

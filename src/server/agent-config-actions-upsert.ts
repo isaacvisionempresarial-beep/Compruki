@@ -28,19 +28,14 @@ export async function upsertAgentConfig(input: {
     );
 
     if (error) {
+      const missing = error.message.includes("schema cache") || error.message.includes("does not exist");
       return {
-        error:
-          error.message.includes("schema cache") || error.message.includes("does not exist")
-            ? "Falta la tabla agent_configs. Ejecuta supabase/migrations/004_agents.sql."
-            : error.message,
+        error: missing ? "Falta la tabla agent_configs. Ejecuta supabase/migrations/004_agents.sql." : error.message,
         message: null,
       };
     }
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo guardar la configuración.",
-      message: null,
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo guardar la configuración.", message: null };
   }
   return null;
 }

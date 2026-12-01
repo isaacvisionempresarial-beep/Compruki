@@ -3,12 +3,7 @@
 import { CampaignLinkFullCopyStatus } from "@/components/panel/catalog-campaign-link-full-copy-status";
 import type { CampaignLinkFullLayoutProps } from "@/components/panel/catalog-campaign-link-full-props";
 
-export function CampaignLinkFullLayout({
-  product,
-  path,
-  copied,
-  onCopy,
-}: CampaignLinkFullLayoutProps) {
+export function CampaignLinkFullLayout({ product, path, copied, onCopy }: CampaignLinkFullLayoutProps) {
   return (
     <div className="mt-1">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Campaña</p>

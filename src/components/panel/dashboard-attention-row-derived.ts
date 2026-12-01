@@ -1,24 +1,12 @@
 import {
-  accountHoldNote,
-  attentionCostAside,
-  costDrift,
-  costDriftNote,
-  lineName,
-  orderCostCopyNote,
-  orderPriceStayNote,
-  samePhoneMatches,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
+  accountHoldNote, attentionCostAside, costDrift, costDriftNote, lineName, orderCostCopyNote,
+  orderPriceStayNote, samePhoneMatches, type CostGuide, type PriceGuide, type StoreOrder,
 } from "@/lib/store-order";
 import type { DashboardAttentionWaitingRow } from "@/components/panel/dashboard-attention-shared";
 
 export function dashboardAttentionRowMeta(
-  row: DashboardAttentionWaitingRow,
-  storeOrders: StoreOrder[],
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
-  canManageOrderMoney: boolean,
+  row: DashboardAttentionWaitingRow, storeOrders: StoreOrder[], priceGuides: PriceGuide[],
+  costGuides: CostGuide[], canManageOrderMoney: boolean,
 ) {
   const order = row.order;
   const phoneCount = samePhoneMatches(order, storeOrders).length;

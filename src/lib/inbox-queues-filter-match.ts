@@ -1,30 +1,11 @@
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
-import type { InboxFilterId, InboxStageFilter } from "@/lib/inbox-shared";
+import type { InboxFilterMatchArgs } from "@/lib/inbox-queues-filter-match-types";
 import { conversationPassesWindowFilters } from "@/lib/inbox-queues-filter-match-window";
 import { conversationPassesQuery } from "@/lib/inbox-queues-filter-match-query";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 export function conversationPassesFilters(
   item: InboxConversation,
-  {
-    filter,
-    stageFilter,
-    actorUserId,
-    q,
-    qRaw,
-    qDigits,
-    now,
-    crmById,
-  }: {
-    filter: InboxFilterId;
-    stageFilter: InboxStageFilter;
-    actorUserId: string;
-    q: string;
-    qRaw: string;
-    qDigits: string;
-    now: number;
-    crmById: Record<string, PhoneFollowupChip>;
-  },
+  { filter, stageFilter, actorUserId, q, qRaw, qDigits, now, crmById }: InboxFilterMatchArgs,
 ) {
   if (filter === "mine" && item.assignedTo !== actorUserId) return false;
   if (filter === "unassigned" && item.assignedTo) return false;

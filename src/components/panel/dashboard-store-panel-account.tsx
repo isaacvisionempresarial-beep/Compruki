@@ -6,10 +6,7 @@ import { DashboardStorePanelAccountRealized } from "@/components/panel/dashboard
 import { formatCop } from "@/lib/format";
 import type { DashboardStorePanelAccountProps } from "@/components/panel/dashboard-store-panel-account-props";
 
-export function DashboardStorePanelAccount({
-  storeSummary,
-  canManageOrderMoney,
-}: DashboardStorePanelAccountProps) {
+export function DashboardStorePanelAccount({ storeSummary, canManageOrderMoney }: DashboardStorePanelAccountProps) {
   return (
     <>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-2">

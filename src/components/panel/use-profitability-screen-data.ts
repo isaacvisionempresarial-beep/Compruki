@@ -18,13 +18,7 @@ import {
   type StoreOrder,
 } from "@/lib/store-order";
 
-export function useProfitabilityScreenData({
-  products,
-  orders,
-  today,
-  storePeriod,
-  basis,
-}: {
+export function useProfitabilityScreenData({ products, orders, today, storePeriod, basis }: {
   products: CatalogProduct[];
   orders: StoreOrder[];
   today: string;

@@ -8,13 +8,7 @@ import { DashboardAttentionRowIdentity } from "@/components/panel/dashboard-atte
 import { DashboardAttentionRowNotes } from "@/components/panel/dashboard-attention-row-notes";
 import type { DashboardAttentionRowProps } from "@/components/panel/dashboard-attention-row-props";
 
-export function DashboardAttentionRow({
-  row,
-  storeOrders,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
-}: DashboardAttentionRowProps) {
+export function DashboardAttentionRow({ row, storeOrders, priceGuides, costGuides, canManageOrderMoney }: DashboardAttentionRowProps) {
   const { order, meta, driftNote, costNote, copyNote, costAside, hold } = dashboardAttentionRowMeta(
     row, storeOrders, priceGuides, costGuides, canManageOrderMoney,
   );

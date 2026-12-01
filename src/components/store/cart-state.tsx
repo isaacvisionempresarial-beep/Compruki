@@ -39,11 +39,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
 
-  return (
-    <CartContext.Provider value={{ lines, ready, count, add, setQuantity, setVariant, remove, clear }}>
-      {children}
-    </CartContext.Provider>
-  );
+  return <CartContext.Provider value={{ lines, ready, count, add, setQuantity, setVariant, remove, clear }}>{children}</CartContext.Provider>;
 }
 
 export function useCart() {

@@ -8,12 +8,7 @@ export { crmHref };
 export function buildOpsCards(ops: OpsSnapshot, canOpenInbox: boolean): DashboardOpsCard[] {
   return [
     ...(canOpenInbox ? buildInboxOpsCards(ops) : []),
-    {
-      label: "CRM abiertos",
-      value: ops.openFollowups,
-      href: crmHref("all", "crm", canOpenInbox),
-      tone: "ok",
-    },
+    { label: "CRM abiertos", value: ops.openFollowups, href: crmHref("all", "crm", canOpenInbox), tone: "ok" },
     {
       label: "CRM vencidos",
       value: ops.overdueFollowups,

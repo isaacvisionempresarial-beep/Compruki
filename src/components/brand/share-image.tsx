@@ -1,15 +1,7 @@
 import { BrandMark } from "@/components/brand/mark";
 
 /** Tarjeta OG/Twitter con estilos en línea (ImageResponse). */
-export function ShareImage({
-  eyebrow,
-  title,
-  subtitle,
-}: {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-}) {
+export function ShareImage({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
   return (
     <div
       style={{

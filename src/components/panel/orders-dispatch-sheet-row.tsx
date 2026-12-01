@@ -3,12 +3,7 @@
 import { dropiHandoffText, type StoreOrder } from "@/lib/store-order";
 import { DispatchSheetRowActions } from "@/components/panel/orders-dispatch-sheet-row-actions";
 
-export function DispatchSheetRow({
-  order,
-  copiedId,
-  failedId,
-  onCopy,
-}: {
+export function DispatchSheetRow({ order, copiedId, failedId, onCopy }: {
   order: StoreOrder;
   copiedId: string | null;
   failedId: string | null;

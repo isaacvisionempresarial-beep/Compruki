@@ -4,17 +4,7 @@ import { buildAdoptCostsCase } from "@/lib/commerce-rules-adopt-costs-case";
 
 describe("precio de la ficha", () => {
   it("adoptCatalogCosts y adoptSkuCosts", () => {
-    const {
-      current,
-      bare,
-      sameCosts,
-      skuGuide,
-      replaced,
-      filled,
-      skuReplaced,
-      onlySku,
-      priceKept,
-    } = buildAdoptCostsCase();
+    const { current, bare, sameCosts, skuGuide, replaced, filled, skuReplaced, onlySku, priceKept } = buildAdoptCostsCase();
     expect(adoptCatalogCosts(current, sameCosts).mode).toBe("igual");
     expect(replaced.mode).toBe("reemplazar");
     expect(replaced.lines[0]?.unitCost).toBe(50_000);

@@ -14,13 +14,8 @@ export type ClientesSearchParams = {
 
 export function clientesBoardFilter(raw: string | undefined): BoardFilter {
   const filterRaw = (raw ?? "").trim().toLowerCase();
-  return filterRaw === "mine" ||
-    filterRaw === "overdue" ||
-    filterRaw === "today" ||
-    filterRaw === "high" ||
-    filterRaw === "all"
-    ? filterRaw
-    : "all";
+  const valid = ["mine", "overdue", "today", "high", "all"];
+  return valid.includes(filterRaw) ? (filterRaw as BoardFilter) : "all";
 }
 
 export function clientesFlash(params: ClientesSearchParams): string | null {
@@ -35,11 +30,5 @@ export function clientesBoardBadges(
   boardBadges: { open: number; mine: number; overdue: number; today: number; high: number } | null,
 ) {
   if (!boardBadges) return null;
-  return {
-    all: boardBadges.open,
-    mine: boardBadges.mine,
-    overdue: boardBadges.overdue,
-    today: boardBadges.today,
-    high: boardBadges.high,
-  };
+  return { all: boardBadges.open, mine: boardBadges.mine, overdue: boardBadges.overdue, today: boardBadges.today, high: boardBadges.high };
 }

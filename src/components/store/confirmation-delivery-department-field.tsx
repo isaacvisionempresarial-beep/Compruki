@@ -1,12 +1,7 @@
 import { selectClass } from "@/components/store/confirmation-shared";
 import { ConfirmationDeliveryField } from "@/components/store/confirmation-delivery-field";
 
-export function ConfirmationDeliveryDepartmentField({
-  department,
-  setDepartment,
-  setCity,
-  departments,
-}: {
+export function ConfirmationDeliveryDepartmentField({ department, setDepartment, setCity, departments }: {
   department: string;
   setDepartment: (value: string) => void;
   setCity: (value: string) => void;
@@ -23,9 +18,7 @@ export function ConfirmationDeliveryDepartmentField({
       }
     >
       <select
-        id="department"
-        name="department"
-        autoComplete="address-level1"
+        id="department" name="department" autoComplete="address-level1"
         value={department}
         onChange={(event) => {
           setDepartment(event.target.value);

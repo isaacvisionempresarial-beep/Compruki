@@ -4,13 +4,7 @@ import { parsePesos, type CatalogProduct } from "@/lib/catalog";
 import { FichaDriftNotice, SkuCostApply } from "@/components/panel/catalog-shared";
 import type { StoredSkuLine } from "@/lib/store-order";
 
-export function ProductEditorPricingFieldsDrift({
-  amounts,
-  storedLines,
-  product,
-  costPreview,
-  canManageCommerce,
-}: {
+export function ProductEditorPricingFieldsDrift({ amounts, storedLines, product, costPreview, canManageCommerce }: {
   amounts: { price: string; cost: string; shipping: string; commissions: string };
   storedLines: StoredSkuLine[];
   product: CatalogProduct | null;

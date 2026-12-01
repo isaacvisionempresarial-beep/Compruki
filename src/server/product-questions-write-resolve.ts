@@ -1,17 +1,12 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import {
-  mapProductQuestionRow,
-  missingProductQuestionsTable,
-  PRODUCT_QUESTION_SELECT,
-  type ProductQuestionRow,
+  mapProductQuestionRow, missingProductQuestionsTable, PRODUCT_QUESTION_SELECT, type ProductQuestionRow,
 } from "@/server/product-questions-types";
 
 export async function resolveProductQuestion(input: {
-  id: string;
-  status: "answered" | "dismissed";
-  answeredLine?: string;
-  resolvedBy: string;
+  id: string; status: "answered" | "dismissed";
+  answeredLine?: string; resolvedBy: string;
 }): Promise<{ error: string | null; row: ProductQuestionRow | null }> {
   try {
     const tenantId = await getPilotTenantId();

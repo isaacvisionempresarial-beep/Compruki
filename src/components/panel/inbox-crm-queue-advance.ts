@@ -6,9 +6,7 @@ import { crmQueueExhaustedNotice, crmQueueFallbackNotice } from "@/components/pa
 import type { InboxCrmQueueAdvanceDeps } from "@/components/panel/inbox-crm-queue-advance-props";
 
 /** Avance automático de cola CRM tras resolver o posponer seguimiento. */
-export function createInboxCrmQueueAdvance({
-  filter, actorUserId, setCrmFocusId, setQueueNotice, openCrmQueue,
-}: InboxCrmQueueAdvanceDeps) {
+export function createInboxCrmQueueAdvance({ filter, actorUserId, setCrmFocusId, setQueueNotice, openCrmQueue }: InboxCrmQueueAdvanceDeps) {
   return (state: InboxActionState, mode: "resolve" | "triage") => {
     if (!state.ok) return;
     if (mode === "resolve") {
@@ -25,9 +23,7 @@ export function createInboxCrmQueueAdvance({
     const next = filterCrmAdvanceQueue(state, prefer, actorUserId).find((row) => row.id !== state.activeId) ?? null;
     if (!next) {
       if (prefer !== "crm") {
-        const fallback = sortConversationsByCrm(state.conversations, state.crmById).find(
-          (row) => row.id !== state.activeId,
-        );
+        const fallback = sortConversationsByCrm(state.conversations, state.crmById).find((row) => row.id !== state.activeId);
         if (fallback) {
           setQueueNotice(crmQueueFallbackNotice(prefer));
           openCrmQueue(fallback.id, "crm");

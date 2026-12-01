@@ -1,8 +1,5 @@
 import type { CrmContact } from "@/lib/crm-contacts";
-import {
-  type BoardFilter,
-  type CrmAssignee,
-} from "@/components/panel/customers-screen-shared";
+import { type BoardFilter, type CrmAssignee } from "@/components/panel/customers-screen-shared";
 import { CustomersContactsPanelCardFormActions } from "@/components/panel/customers-contacts-panel-card-form-actions";
 import { CustomersContactsPanelCardFormFields } from "@/components/panel/customers-contacts-panel-card-form-fields";
 import { createFollowupAction } from "@/server/followup-actions";

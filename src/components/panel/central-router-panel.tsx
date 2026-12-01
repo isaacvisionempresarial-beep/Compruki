@@ -2,12 +2,7 @@ import type { CentralRouteResult } from "@/server/agent-central";
 import { CentralRouterPanelForm } from "@/components/panel/central-router-panel-form";
 import { CentralRouterPanelResult } from "@/components/panel/central-router-panel-result";
 
-export function CentralRouterPanel({
-  route,
-  defaultIntent = "",
-  enabled = true,
-  canTurnOn = false,
-}: {
+export function CentralRouterPanel({ route, defaultIntent = "", enabled = true, canTurnOn = false }: {
   route: CentralRouteResult | null;
   defaultIntent?: string;
   enabled?: boolean;

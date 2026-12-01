@@ -13,29 +13,15 @@ type Wa = ReturnType<typeof useWhatsAppScreenActions>;
 export function WhatsAppScreenPanels({ wa, webhookUrl }: { wa: Wa; webhookUrl: string }) {
   return (
     <>
-      <WhatsAppConnectionPanel
-        connection={wa.connection}
-        verifyAction={wa.verifyAction}
-        verifying={wa.verifying}
-      />
+      <WhatsAppConnectionPanel connection={wa.connection} verifyAction={wa.verifyAction} verifying={wa.verifying} />
       <WhatsAppTemplatesPanel
-        connection={wa.connection}
-        templates={wa.templates}
-        tplAction={wa.tplAction}
-        tplBusy={wa.tplBusy}
-        tplState={wa.tplState}
-        listAction={wa.listAction}
-        listing={wa.listing}
-        listState={wa.listState}
+        connection={wa.connection} templates={wa.templates} tplAction={wa.tplAction} tplBusy={wa.tplBusy}
+        tplState={wa.tplState} listAction={wa.listAction} listing={wa.listing} listState={wa.listState}
       />
       <WhatsAppWebhookPanel webhookUrl={webhookUrl} />
       <WhatsAppSendTestPanel
-        connection={wa.connection}
-        templates={wa.templates}
-        sendAction={wa.sendAction}
-        sending={wa.sending}
-        feedbackError={wa.feedbackError}
-        feedbackOk={wa.feedbackOk}
+        connection={wa.connection} templates={wa.templates} sendAction={wa.sendAction}
+        sending={wa.sending} feedbackError={wa.feedbackError} feedbackOk={wa.feedbackOk}
       />
       <WhatsAppRecentMessagesPanel recent={wa.recent} />
       <WhatsAppSetupPanel />

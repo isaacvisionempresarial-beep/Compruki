@@ -22,12 +22,7 @@ export function ConnectionsScreenStackBody({
 }: ConnectionsScreenStackBodyProps) {
   return (
     <div className="mt-3 space-y-3">
-      <ConnectionsDomainPanel
-        plannedDomain={plannedDomain}
-        siteUrl={siteUrl}
-        oauthCallback={oauthCallback}
-        storeHome={storeHome}
-      />
+      <ConnectionsDomainPanel plannedDomain={plannedDomain} siteUrl={siteUrl} oauthCallback={oauthCallback} storeHome={storeHome} />
       <ConnectionsRequirementsPanel plannedDomain={plannedDomain} connection={connection} jobs={jobs} />
       <ConnectionsPlatformPanel
         healthOk={healthOk}

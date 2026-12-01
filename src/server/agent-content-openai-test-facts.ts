@@ -19,27 +19,9 @@ export function openaiPreviewTestPack(facts: typeof openaiPreviewTestFacts) {
     via: "openai" as const,
     costEstimateCop: 12,
     drafts: [
-      {
-        channel: "ficha" as const,
-        title: facts.title,
-        body: `Precio ${facts.priceLabel}. Pagas al recibir.`,
-        cta: "Ver producto",
-        source: "openai" as const,
-      },
-      {
-        channel: "anuncio" as const,
-        title: `${facts.title} · ${facts.priceLabel}`,
-        body: `Oferta ${facts.priceLabel}`,
-        cta: "Pedir ahora",
-        source: "openai" as const,
-      },
-      {
-        channel: "whatsapp" as const,
-        title: `Consulta ${facts.sku}`,
-        body: `Hola por ${facts.title}`,
-        cta: "Quiero pedirlo",
-        source: "openai" as const,
-      },
+      { channel: "ficha" as const, title: facts.title, body: `Precio ${facts.priceLabel}. Pagas al recibir.`, cta: "Ver producto", source: "openai" as const },
+      { channel: "anuncio" as const, title: `${facts.title} · ${facts.priceLabel}`, body: `Oferta ${facts.priceLabel}`, cta: "Pedir ahora", source: "openai" as const },
+      { channel: "whatsapp" as const, title: `Consulta ${facts.sku}`, body: `Hola por ${facts.title}`, cta: "Quiero pedirlo", source: "openai" as const },
     ],
   };
 }

@@ -14,12 +14,7 @@ describe("cierre de pedidos", () => {
     expect(blockedSheet).toContain("Dirección: Calle 10");
     expect(blockedSheet).not.toContain("secreto-del-cliente");
 
-    const traveling = order({
-      status: "en_transporte",
-      number: "P-2009",
-      id: "88888888-8888-4888-8888-888888888888",
-      providerRef: "DP-9",
-    });
+    const traveling = order({ status: "en_transporte", number: "P-2009", id: "88888888-8888-4888-8888-888888888888", providerRef: "DP-9" });
     const travelingSheet = attentionSheetText([traveling], [], true);
     expect(travelingSheet).toContain("Por marcar entregado (1)");
     expect(travelingSheet).toContain("no cobra");

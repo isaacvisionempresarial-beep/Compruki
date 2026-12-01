@@ -10,11 +10,7 @@ import type { StoreIdentity } from "@/lib/store-identity";
 import { whatsAppHref } from "@/lib/store-order";
 import { useRouteFocus } from "@/lib/use-route-focus";
 
-export function StoreShell({
-  children,
-  identity = null,
-  accountLabel = null,
-}: {
+export function StoreShell({ children, identity = null, accountLabel = null }: {
   children: ReactNode;
   identity?: StoreIdentity | null;
   /** Primer nombre o usuario si hay sesión de comprador. */
@@ -30,12 +26,8 @@ export function StoreShell({
 
   return (
     <StoreShellBody
-      identity={identity}
-      accountLabel={accountLabel}
-      contactHref={contactHref}
-      productPage={productPage}
-      showBenefits={showBenefits}
-      shellWidth={shellWidth}
+      identity={identity} accountLabel={accountLabel} contactHref={contactHref}
+      productPage={productPage} showBenefits={showBenefits} shellWidth={shellWidth}
       ready={ready} count={count}
       pathname={pathname}
       home={home} order={order} cart={cart}

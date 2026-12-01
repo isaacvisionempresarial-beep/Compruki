@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  PendingApprovalRow,
-  PendingApprovalsReadinessBanners,
-} from "@/components/panel/pending-approvals-row";
+import { PendingApprovalRow, PendingApprovalsReadinessBanners } from "@/components/panel/pending-approvals-row";
 import { PendingApprovalsPanelEmpty } from "@/components/panel/pending-approvals-panel-empty";
 import type { PendingApproval } from "@/server/agent-central";
 

@@ -1,13 +1,6 @@
 import {
-  attentionCostAside,
-  costDrift,
-  costDriftNote,
-  orderCostCopyNote,
-  orderPriceStayNote,
-  priceDrift,
-  accountHoldNote,
-  type CostGuide,
-  type PriceGuide,
+  attentionCostAside, costDrift, costDriftNote, orderCostCopyNote, orderPriceStayNote, priceDrift, accountHoldNote,
+  type CostGuide, type PriceGuide,
 } from "@/lib/store-order";
 import type { AttentionWaitingQueue } from "@/components/panel/use-dashboard-data-attention-waiting-types";
 

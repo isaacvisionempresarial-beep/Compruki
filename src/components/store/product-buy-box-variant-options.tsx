@@ -1,10 +1,6 @@
 import type { PublicProduct } from "@/server/catalog-store";
 
-export function ProductBuyBoxVariantOptions({
-  product,
-  variant,
-  onVariantChange,
-}: {
+export function ProductBuyBoxVariantOptions({ product, variant, onVariantChange }: {
   product: PublicProduct;
   variant: string;
   onVariantChange: (value: string) => void;
@@ -23,10 +19,7 @@ export function ProductBuyBoxVariantOptions({
             }`}
           >
             <input
-              type="radio"
-              name="variant"
-              value={name}
-              checked={selected}
+              type="radio" name="variant" value={name} checked={selected}
               title={
                 product.sizeKind === "tamano"
                   ? "Elegirlo no cambia el precio publicado ni crea un pedido."

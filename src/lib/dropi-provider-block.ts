@@ -14,12 +14,7 @@ export const DROPI_CAPABILITIES = [
 
 export type DropiCapabilityId = (typeof DROPI_CAPABILITIES)[number]["id"];
 
-export type DropiBlock = {
-  capability: DropiCapabilityId;
-  ok: false;
-  reason: "sin_autorizacion";
-  detail: string;
-};
+export type DropiBlock = { capability: DropiCapabilityId; ok: false; reason: "sin_autorizacion"; detail: string };
 
 export function blockedDropiAnswer(capability: DropiCapabilityId): DropiBlock {
   return {

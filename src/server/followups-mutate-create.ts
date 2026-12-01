@@ -28,16 +28,10 @@ export async function createFollowup(input: {
   try {
     const tenantId = await getPilotTenantId();
     return insertFollowupWithFallback({
-      tenantId,
-      phone,
+      tenantId, phone, note, stage, assignedTo, dueAt, priority,
       customerName: input.customerName.trim().slice(0, 120),
       orderNumber: (input.orderNumber ?? "").trim().slice(0, 40),
-      note,
-      stage,
       createdBy: input.createdBy.trim().slice(0, 80),
-      assignedTo,
-      dueAt,
-      priority,
     });
   } catch (error) {
     return { error: error instanceof Error ? error.message : "No se pudo guardar el seguimiento.", id: null };

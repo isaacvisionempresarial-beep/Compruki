@@ -1,9 +1,6 @@
 import Link from "next/link";
 
-export function PendingApprovalsReadinessBanners({
-  productQuestionsReady,
-  followupsReady,
-}: {
+export function PendingApprovalsReadinessBanners({ productQuestionsReady, followupsReady }: {
   productQuestionsReady: boolean;
   followupsReady: boolean;
 }) {

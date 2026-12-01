@@ -1,17 +1,13 @@
 import type { RegisteredStoreAccount } from "@/server/customer-auth-types";
 
 type AuthUser = {
-  id: string;
-  email?: string;
-  created_at?: string;
-  identities?: Array<{ provider?: string }>;
-  app_metadata?: { provider?: string; providers?: unknown };
+  id: string; email?: string; created_at?: string;
+  identities?: Array<{ provider?: string }>; app_metadata?: { provider?: string; providers?: unknown };
   user_metadata?: { full_name?: unknown; name?: unknown };
 };
 
 export function mapRegisteredStoreAccounts(input: {
-  users: AuthUser[];
-  memberIds: Set<string>;
+  users: AuthUser[]; memberIds: Set<string>;
   profileByUser: Map<string, { displayName: string; phone: string; emailOrderUpdates: boolean; createdAt: string }>;
   orderCountByUser: Map<string, number>;
 }): RegisteredStoreAccount[] {
@@ -32,11 +28,9 @@ export function mapRegisteredStoreAccounts(input: {
         (typeof user.user_metadata?.name === "string" && user.user_metadata.name.trim()) ||
         "";
       return {
-        userId: user.id,
-        email: user.email ?? "",
+        userId: user.id, email: user.email ?? "",
         displayName: (profile?.displayName || metaName || user.email?.split("@")[0] || "Cliente").trim(),
-        phone: profile?.phone ?? "",
-        provider,
+        phone: profile?.phone ?? "", provider,
         createdAt: profile?.createdAt || user.created_at || "",
         orderCount: input.orderCountByUser.get(user.id) ?? 0,
         emailOrderUpdates: profile?.emailOrderUpdates !== false,

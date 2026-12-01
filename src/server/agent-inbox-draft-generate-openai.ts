@@ -5,16 +5,13 @@ import { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template";
 
 export async function generateInboxReplyWithOpenAI(input: {
   contactName: string;
-  messages: InboxMessage[];
-  orders: PhoneOrderChip[];
+  messages: InboxMessage[]; orders: PhoneOrderChip[];
   botQueue?: null | "handoff" | "escalated";
   template: InboxReplyDraft;
 }): Promise<InboxReplyDraft> {
   const { chatJsonCompletion } = await import("@/server/openai-client");
   const recent = input.messages.slice(-8).map((msg) => ({
-    dir: msg.direction === "inbound" ? "cliente" : "tienda",
-    type: msg.messageType,
-    text: msg.body.slice(0, 180),
+    dir: msg.direction === "inbound" ? "cliente" : "tienda", type: msg.messageType, text: msg.body.slice(0, 180),
   }));
   const completion = await chatJsonCompletion({
     system: [
@@ -22,8 +19,7 @@ export async function generateInboxReplyWithOpenAI(input: {
       "Devuelve SOLO JSON: {message:string}.",
       "message: respuesta corta ≤400 chars, tono claro y respetuoso, español de Colombia.",
       "No inventes guías, fechas de entrega, pagos cobrados ni descuentos.",
-      "Pago contra entrega. Nadie cobra en la tienda web.",
-      "No menciones Dropi, OpenAI ni que eres una IA.",
+      "Pago contra entrega. Nadie cobra en la tienda web. No menciones Dropi, OpenAI ni que eres una IA.",
       "Si botQueue es handoff/escalated, habla como asesor humano que tomó el chat (sin decir «bot»).",
       "Esto es un borrador: un humano lo revisa y envía.",
     ].join(" "),
@@ -38,8 +34,7 @@ export async function generateInboxReplyWithOpenAI(input: {
   });
   if (!completion.ok) return input.template;
   const data = JSON.parse(completion.text) as { message?: unknown };
-  const message =
-    typeof data.message === "string" ? scrub(data.message).slice(0, 500) : "";
+  const message = typeof data.message === "string" ? scrub(data.message).slice(0, 500) : "";
   if (message.length < 12) return input.template;
   return { text: message, via: "openai", costEstimateCop: completion.costEstimateCop };
 }

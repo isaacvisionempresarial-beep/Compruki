@@ -1,10 +1,5 @@
 import { bogotaNow } from "@/lib/catalog";
-import {
-  applyOrderAction,
-  collectionMarkSummary,
-  type OrderAction,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { applyOrderAction, collectionMarkSummary, type OrderAction, type StoreOrder } from "@/lib/store-order";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 import { saleStopSummary } from "@/server/order-store-panel-status-update-helpers";
 import { notifyOrderStatusSideEffects } from "@/server/order-store-panel-status-update-notify";

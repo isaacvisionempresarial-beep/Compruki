@@ -1,8 +1,4 @@
-import {
-  followupStageLabel,
-  normalizeFollowupStage,
-  type FollowupStageId,
-} from "@/lib/crm-pipeline";
+import { followupStageLabel, normalizeFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
 import type { FollowupChipSource, PhoneFollowupChip } from "@/lib/crm-contacts-types";
 
 function followupDueLabel(dueAt: string | null, today: string, overdue: boolean) {

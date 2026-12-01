@@ -2,11 +2,8 @@ import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 import type { RecentWaMessage, WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
 type WaActionSlice = {
-  connection: WhatsAppConnectionState | null;
-  recent: RecentWaMessage[];
-  templates: WhatsAppTemplateRow[];
-  error: string | null;
-  ok: string | null;
+  connection: WhatsAppConnectionState | null; recent: RecentWaMessage[]; templates: WhatsAppTemplateRow[];
+  error: string | null; ok: string | null;
 };
 
 export function whatsappScreenDerived(

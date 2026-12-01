@@ -30,13 +30,8 @@ export function CustomersScreenBoard({
         </div>
       ) : (
         <CustomersScreenBoardColumns
-          byStage={byStage}
-          pipelineReady={pipelineReady}
-          crmProReady={crmProReady}
-          assignees={assignees}
-          assigneeLabel={assigneeLabel}
-          canOpenInbox={canOpenInbox}
-          boardFilter={boardFilter}
+          byStage={byStage} pipelineReady={pipelineReady} crmProReady={crmProReady} assignees={assignees}
+          assigneeLabel={assigneeLabel} canOpenInbox={canOpenInbox} boardFilter={boardFilter}
         />
       )}
     </section>

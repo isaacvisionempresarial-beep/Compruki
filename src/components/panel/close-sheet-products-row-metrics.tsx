@@ -8,13 +8,9 @@ export function CloseSheetProductsRowMetrics({ row }: { row: ProductResultRow })
     <dl className="mt-2 grid gap-1.5 text-xs sm:grid-cols-3">
       <div>
         <dt className="font-bold tracking-[0.06em] text-muted uppercase">Margen est.</dt>
-        <dd className="mt-0.5 font-semibold tabular-nums">
-          {row.confirmedUnits > 0 ? formatCop(row.estimatedMargin) : "—"}
-        </dd>
+        <dd className="mt-0.5 font-semibold tabular-nums">{row.confirmedUnits > 0 ? formatCop(row.estimatedMargin) : "—"}</dd>
         <dd className="text-muted">
-          {row.confirmedUnits > 0
-            ? `${row.confirmedUnits} u. · total ${formatCop(row.confirmedAmount)}`
-            : "Sin confirmadas"}
+          {row.confirmedUnits > 0 ? `${row.confirmedUnits} u. · total ${formatCop(row.confirmedAmount)}` : "Sin confirmadas"}
         </dd>
       </div>
       <div>
@@ -35,9 +31,7 @@ export function CloseSheetProductsRowMetrics({ row }: { row: ProductResultRow })
       <div>
         <dt className="font-bold tracking-[0.06em] text-muted uppercase">Devuelto</dt>
         <dd className="mt-0.5 font-semibold tabular-nums">{formatCop(row.returnedAmount)}</dd>
-        <dd className="text-muted">
-          {row.returnFreight > 0 ? `Flete ${formatCop(row.returnFreight)}` : "No entra a utilidad"}
-        </dd>
+        <dd className="text-muted">{row.returnFreight > 0 ? `Flete ${formatCop(row.returnFreight)}` : "No entra a utilidad"}</dd>
       </div>
     </dl>
   );

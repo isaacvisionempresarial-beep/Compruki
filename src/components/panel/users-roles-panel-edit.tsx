@@ -15,8 +15,7 @@ export function UsersRolesPanelEdit({ selectedRole, saveRoleAction, savingRole }
         <label className="grid gap-1 text-sm">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</span>
           <select
-            name="active"
-            defaultValue={selectedRole.active ? "true" : "false"}
+            name="active" defaultValue={selectedRole.active ? "true" : "false"}
             disabled={selectedRole.key === "owner"}
             className="h-10 rounded-[10px] border border-line bg-canvas px-2 disabled:opacity-60"
           >

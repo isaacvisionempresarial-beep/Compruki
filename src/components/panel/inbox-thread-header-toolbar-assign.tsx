@@ -31,12 +31,7 @@ export function InboxThreadHeaderToolbarAssign({
         <form action={takeOverAction} className="shrink-0">
           <input type="hidden" name="conversationId" value={active.id} />
           <input type="hidden" name="filter" value={filter} />
-          <button
-            type="submit"
-            disabled={takingOver}
-            className={btnDark}
-            title="Pausa el bot sin enviar mensaje y te asigna el chat"
-          >
+          <button type="submit" disabled={takingOver} className={btnDark} title="Pausa el bot sin enviar mensaje y te asigna el chat">
             {takingOver ? "…" : "Tomar bot"}
           </button>
         </form>

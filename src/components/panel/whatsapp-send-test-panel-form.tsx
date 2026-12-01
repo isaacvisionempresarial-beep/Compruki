@@ -3,12 +3,7 @@ import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
 import { btnDark, ctrl, labelCap } from "@/components/panel/whatsapp-screen-shared";
 import { WhatsAppSendTestFormFields } from "@/components/panel/whatsapp-send-test-panel-form-fields";
 
-export function WhatsAppSendTestForm({
-  connection,
-  templates,
-  sendAction,
-  sending,
-}: {
+export function WhatsAppSendTestForm({ connection, templates, sendAction, sending }: {
   connection: WhatsAppConnectionState;
   templates: WhatsAppTemplateRow[];
   sendAction: (payload: FormData) => void;

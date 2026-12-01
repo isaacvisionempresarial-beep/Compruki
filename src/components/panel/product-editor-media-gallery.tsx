@@ -7,13 +7,7 @@ import { productEditorMediaGallerySlides } from "@/components/panel/product-edit
 import type { ProductEditorMediaGalleryProps } from "@/components/panel/product-editor-media-gallery-props";
 
 export function ProductEditorMediaGallery({
-  product,
-  savedImages,
-  pendingPreviews,
-  shownPhoto,
-  setPhotoIndex,
-  removed,
-  setRemoved,
+  product, savedImages, pendingPreviews, shownPhoto, setPhotoIndex, removed, setRemoved,
 }: ProductEditorMediaGalleryProps) {
   if (savedImages.length === 0 && pendingPreviews.length === 0) {
     return <ProductEditorMediaGalleryEmpty />;
@@ -33,12 +27,7 @@ export function ProductEditorMediaGallery({
         index={shownPhoto}
         onIndexChange={setPhotoIndex}
       />
-      <ProductEditorMediaGalleryRemove
-        savedImages={savedImages}
-        shownPhoto={shownPhoto}
-        removed={removed}
-        setRemoved={setRemoved}
-      />
+      <ProductEditorMediaGalleryRemove savedImages={savedImages} shownPhoto={shownPhoto} removed={removed} setRemoved={setRemoved} />
     </div>
   );
 }

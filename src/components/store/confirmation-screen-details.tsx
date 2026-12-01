@@ -8,18 +8,8 @@ import { ConfirmationReadonlyDelivery } from "@/components/store/confirmation-re
 import type { CustomerImages, CustomerSizeChoice } from "@/components/store/confirmation-shared";
 import type { CustomerOrder } from "@/lib/store-order";
 
-export function ConfirmationScreenDetails({
-  order,
-  images,
-  sizes,
-  token,
-  editable,
-}: {
-  order: CustomerOrder;
-  images: CustomerImages[];
-  sizes: CustomerSizeChoice[];
-  token: string;
-  editable: string | false;
+export function ConfirmationScreenDetails({ order, images, sizes, token, editable }: {
+  order: CustomerOrder; images: CustomerImages[]; sizes: CustomerSizeChoice[]; token: string; editable: string | false;
 }) {
   return (
     <div className="store-rise space-y-2.5" style={{ animationDelay: "140ms" }}>

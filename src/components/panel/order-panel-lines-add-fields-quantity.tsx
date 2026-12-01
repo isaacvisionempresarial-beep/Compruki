@@ -3,14 +3,7 @@
 import { formatCop } from "@/lib/format";
 import { freightInput } from "@/components/panel/order-panel-shared";
 
-export function AddProductQuantityField({
-  orderId,
-  quantity,
-  setQuantity,
-  quantityReady,
-  alreadyOnOrder,
-  preview,
-}: {
+export function AddProductQuantityField({ orderId, quantity, setQuantity, quantityReady, alreadyOnOrder, preview }: {
   orderId: string;
   quantity: string;
   setQuantity: (value: string) => void;

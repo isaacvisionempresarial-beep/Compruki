@@ -1,8 +1,6 @@
 import type { BuildInboxScreenActiveThreadUiFromPartsArgs } from "@/components/panel/use-inbox-screen-active-thread-ui-from-parts-args";
 
-export function inboxScreenActiveThreadUiFromInput(
-  input: BuildInboxScreenActiveThreadUiFromPartsArgs["input"],
-) {
+export function inboxScreenActiveThreadUiFromInput(input: BuildInboxScreenActiveThreadUiFromPartsArgs["input"]) {
   return {
     bootError: input.bootError,
     activeId: input.activeId,

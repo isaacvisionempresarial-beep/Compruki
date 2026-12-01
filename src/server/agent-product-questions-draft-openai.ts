@@ -32,11 +32,7 @@ export async function tryOpenAIOwnerAnswer(
     const draft = parseOpenAIOwnerAnswerDraft(completion.text);
     if (!draft) return template;
 
-    return {
-      text: draft,
-      via: "openai",
-      costEstimateCop: completion.costEstimateCop,
-    };
+    return { text: draft, via: "openai", costEstimateCop: completion.costEstimateCop };
   } catch {
     return template;
   }

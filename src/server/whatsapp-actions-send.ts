@@ -5,10 +5,7 @@ import { emptyWhatsAppActionState, type WhatsAppActionState } from "@/server/wha
 import { dispatchWhatsAppTestSend } from "@/server/whatsapp-actions-send-dispatch";
 import { readWhatsAppTestSendForm } from "@/server/whatsapp-actions-send-form";
 
-export async function sendWhatsAppTestAction(
-  _state: WhatsAppActionState,
-  formData: FormData,
-): Promise<WhatsAppActionState> {
+export async function sendWhatsAppTestAction(_state: WhatsAppActionState, formData: FormData): Promise<WhatsAppActionState> {
   const access = await assertPanelAccess();
   if (!access) return { ...emptyWhatsAppActionState(), error: "Tu sesión no permite enviar WhatsApp." };
   if (!hasPermission(access, "whatsapp_manage")) {
@@ -23,8 +20,7 @@ export async function sendWhatsAppTestAction(
     };
   }
 
-  const { phone, mode, body, templateName, language, templateValues } =
-    readWhatsAppTestSendForm(formData);
+  const { phone, mode, body, templateName, language, templateValues } = readWhatsAppTestSendForm(formData);
 
   if (!phone) {
     return {
@@ -35,13 +31,6 @@ export async function sendWhatsAppTestAction(
   }
 
   return dispatchWhatsAppTestSend(
-    access.tenantId,
-    access.actorName,
-    phone,
-    mode,
-    body,
-    templateName,
-    language,
-    templateValues,
+    access.tenantId, access.actorName, phone, mode, body, templateName, language, templateValues,
   );
 }

@@ -1,12 +1,7 @@
 "use server";
 
 import { getInboxConversation, listInboxMessages } from "@/server/whatsapp-inbox";
-import {
-  contextForActivePhone,
-  emptyInboxAction,
-  pack,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { contextForActivePhone, emptyInboxAction, pack, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import { recordInboxDraftRun } from "@/server/whatsapp-inbox-message-actions-draft-run-record-agent";
 
 type Access = {
@@ -15,10 +10,7 @@ type Access = {
   actorName: string;
 };
 
-export async function draftInboxReplyAfterPolicy(
-  access: Access,
-  conversationId: string,
-): Promise<InboxActionState> {
+export async function draftInboxReplyAfterPolicy(access: Access, conversationId: string): Promise<InboxActionState> {
   const conversation = await getInboxConversation(access.tenantId, conversationId);
   if (!conversation) return emptyInboxAction("Conversación no encontrada.");
   const [messages, phoneOrders] = await Promise.all([

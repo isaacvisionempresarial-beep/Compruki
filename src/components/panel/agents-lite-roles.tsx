@@ -1,25 +1,12 @@
 import type { AgentsLiteRolesProps } from "@/components/panel/agents-lite-roles-props";
 import {
-  AgentsLiteRoleAg05,
-  AgentsLiteRoleAg06,
-  AgentsLiteRoleAg07,
-  AgentsLiteRoleAg08,
-  AgentsLiteRoleAg09,
-  AgentsLiteRoleAg10,
-  AgentsLiteRoleAg11,
+  AgentsLiteRoleAg05, AgentsLiteRoleAg06, AgentsLiteRoleAg07, AgentsLiteRoleAg08,
+  AgentsLiteRoleAg09, AgentsLiteRoleAg10, AgentsLiteRoleAg11,
 } from "@/components/panel/agents-lite-role-block";
 
 export { AgentsLaterRoles } from "@/components/panel/agents-later-roles";
 
-export function AgentsLiteRoles({
-  ag05,
-  ag06,
-  ag07,
-  ag08,
-  ag09,
-  ag10,
-  ag11,
-}: AgentsLiteRolesProps) {
+export function AgentsLiteRoles({ ag05, ag06, ag07, ag08, ag09, ag10, ag11 }: AgentsLiteRolesProps) {
   if (!ag05 && !ag06 && !ag07 && !ag08 && !ag09 && !ag10 && !ag11) return null;
 
   return (
@@ -28,9 +15,7 @@ export function AgentsLiteRoles({
       aria-labelledby="en-uso-lite"
     >
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">En uso</p>
-      <h2 id="en-uso-lite" className="sr-only">
-        Roles lite activos
-      </h2>
+      <h2 id="en-uso-lite" className="sr-only">Roles lite activos</h2>
       {ag05 ? <AgentsLiteRoleAg05 role={ag05} /> : null}
       {ag06 ? <AgentsLiteRoleAg06 role={ag06} /> : null}
       {ag07 ? <AgentsLiteRoleAg07 role={ag07} /> : null}

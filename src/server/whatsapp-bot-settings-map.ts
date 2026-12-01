@@ -10,22 +10,15 @@ export type WhatsAppBotSettings = {
 };
 
 export const WHATSAPP_BOT_SETTINGS_DEFAULTS: Omit<WhatsAppBotSettings, "tenantId" | "tableReady"> = {
-  enabled: true,
-  handoffRetryMinutes: 15,
-  handoffEscalateMinutes: 45,
-  dailySendCap: 200,
-  reengageEnabled: true,
-  reengageHoursBeforeClose: 2,
+  enabled: true, handoffRetryMinutes: 15, handoffEscalateMinutes: 45,
+  dailySendCap: 200, reengageEnabled: true, reengageHoursBeforeClose: 2,
 };
 
 export function missingWhatsAppBotSettingsTable(message: string) {
   return /whatsapp_bot_settings|schema cache|does not exist/i.test(message);
 }
 
-export function mapWhatsAppBotSettingsRow(
-  tenantId: string,
-  row: Record<string, unknown> | null,
-): WhatsAppBotSettings {
+export function mapWhatsAppBotSettingsRow(tenantId: string, row: Record<string, unknown> | null): WhatsAppBotSettings {
   if (!row) return { tenantId, tableReady: true, ...WHATSAPP_BOT_SETTINGS_DEFAULTS };
   return {
     tenantId,

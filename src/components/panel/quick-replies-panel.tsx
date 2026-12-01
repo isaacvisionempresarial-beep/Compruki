@@ -1,11 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import {
-  deleteTenantQuickReplyAction,
-  upsertTenantQuickReplyAction,
-  type BotPanelState,
-} from "@/server/whatsapp-bot-actions";
+import { deleteTenantQuickReplyAction, upsertTenantQuickReplyAction, type BotPanelState } from "@/server/whatsapp-bot-actions";
 import { QuickRepliesPanelNewForm } from "@/components/panel/quick-replies-panel-new-form";
 import { QuickRepliesPanelList } from "@/components/panel/quick-replies-panel-list";
 import { QuickRepliesPanelHeader, card } from "@/components/panel/quick-replies-panel-header";

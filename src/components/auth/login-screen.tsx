@@ -7,16 +7,8 @@ import { LoginNewPasswordPanel } from "@/components/auth/login-new-password-pane
 import { LoginRecoveryPanel } from "@/components/auth/login-recovery-panel";
 import type { LoginMode } from "@/components/auth/login-screen-shared";
 
-export function LoginScreen({
-  initialMode = "login",
-  linkError = false,
-  accessDenied = false,
-  otherStore = false,
-}: {
-  initialMode?: LoginMode;
-  linkError?: boolean;
-  accessDenied?: boolean;
-  otherStore?: boolean;
+export function LoginScreen({ initialMode = "login", linkError = false, accessDenied = false, otherStore = false }: {
+  initialMode?: LoginMode; linkError?: boolean; accessDenied?: boolean; otherStore?: boolean;
 }) {
   const [mode, setMode] = useState<LoginMode>(initialMode);
 

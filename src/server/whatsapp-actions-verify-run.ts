@@ -1,8 +1,4 @@
-import {
-  listRecentWhatsAppMessages,
-  readWhatsAppConnection,
-  upsertWhatsAppConnection,
-} from "@/server/whatsapp/connection";
+import { listRecentWhatsAppMessages, readWhatsAppConnection, upsertWhatsAppConnection } from "@/server/whatsapp/connection";
 import type { MetaWaEnv } from "@/server/whatsapp/env";
 import { listWhatsAppTemplates, verifyMetaPhone } from "@/server/whatsapp/meta-client";
 import type { WhatsAppActionState } from "@/server/whatsapp-actions-types";

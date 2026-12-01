@@ -13,10 +13,8 @@ export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollow
     const supabase = createAdminSupabase();
     const openBase = () =>
       supabase
-        .from("followup_tasks")
-        .select("id", { count: "exact", head: true })
-        .eq("tenant_id", tenantId)
-        .eq("status", "open");
+        .from("followup_tasks").select("id", { count: "exact", head: true })
+        .eq("tenant_id", tenantId).eq("status", "open");
 
     const [open, overdue, dueToday, high, mine] = await Promise.all([
       openBase(),
@@ -28,11 +26,8 @@ export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollow
 
     if (!open.error && !overdue.error && !dueToday.error && !high.error && !mine.error) {
       return {
-        open: open.count ?? 0,
-        overdue: overdue.count ?? 0,
-        today: dueToday.count ?? 0,
-        high: high.count ?? 0,
-        mine: mine.count ?? 0,
+        open: open.count ?? 0, overdue: overdue.count ?? 0, today: dueToday.count ?? 0,
+        high: high.count ?? 0, mine: mine.count ?? 0,
       };
     }
 

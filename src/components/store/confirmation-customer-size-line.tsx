@@ -4,14 +4,7 @@ import { type CustomerOrder } from "@/lib/store-order";
 import { photosOf, type CustomerImages, type CustomerSizeChoice } from "@/components/store/confirmation-shared";
 import { CustomerSizeFormLinePick } from "@/components/store/confirmation-customer-size-line-pick";
 
-export function CustomerSizeFormLine({
-  line,
-  index,
-  choice,
-  images,
-  picked,
-  onPick,
-}: {
+export function CustomerSizeFormLine({ line, index, choice, images, picked, onPick }: {
   line: CustomerOrder["lines"][number];
   index: number;
   choice: CustomerSizeChoice | null;

@@ -1,8 +1,5 @@
 import { updateFollowupMeta } from "@/server/followups";
-import {
-  dueAtFromInboxPreset,
-  readInboxFollowupPriority,
-} from "@/server/whatsapp-inbox-crm-actions-shared";
+import { dueAtFromInboxPreset, readInboxFollowupPriority } from "@/server/whatsapp-inbox-crm-actions-shared";
 import { inboxFollowupDueOkMessage } from "@/server/whatsapp-inbox-crm-actions-meta-due";
 import { revalidateInboxCrm } from "@/server/whatsapp-inbox-crm-actions-meta-revalidate";
 import { pack, type InboxActionState } from "@/server/whatsapp-inbox-pack";

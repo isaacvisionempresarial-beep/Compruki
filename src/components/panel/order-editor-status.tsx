@@ -1,20 +1,8 @@
 import { OrderEditorStatusMoney } from "@/components/panel/order-editor-status-money";
 import { OrderEditorStatusQueues } from "@/components/panel/order-editor-status-queues";
-import {
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import type { CostGuide, PriceGuide, SizeGuide, StoreOrder } from "@/lib/store-order";
 
-export function OrderEditorStatus({
-  order,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
-  actionError,
-}: {
+export function OrderEditorStatus({ order, sizeGuides, priceGuides, costGuides, canManageOrderMoney, actionError }: {
   order: StoreOrder;
   sizeGuides: SizeGuide[];
   priceGuides: PriceGuide[];
@@ -28,9 +16,7 @@ export function OrderEditorStatus({
       aria-labelledby="pedido-resumen"
     >
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Situación</p>
-      <h2 id="pedido-resumen" className="mt-0.5 scroll-mt-24 text-sm font-semibold">
-        Estado
-      </h2>
+      <h2 id="pedido-resumen" className="mt-0.5 scroll-mt-24 text-sm font-semibold">Estado</h2>
       <OrderEditorStatusMoney order={order} priceGuides={priceGuides} costGuides={costGuides} />
       <OrderEditorStatusQueues
         order={order}

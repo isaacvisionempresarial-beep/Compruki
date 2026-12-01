@@ -1,8 +1,4 @@
-import {
-  fetchVapidPublicKey,
-  panelPushSupported,
-  urlBase64ToUint8Array,
-} from "@/lib/panel-push-support";
+import { fetchVapidPublicKey, panelPushSupported, urlBase64ToUint8Array } from "@/lib/panel-push-support";
 
 export { unsubscribePanelPush } from "@/lib/panel-push-unsubscribe";
 

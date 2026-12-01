@@ -22,13 +22,7 @@ export function seedHistoryEntry(
 }
 
 export function withSkuFields(def: CatalogSeedDef, available = def.available) {
-  return {
-    ...def,
-    available,
-    description: def.description,
-    sku: def.sku,
-    externalRef: "",
-  };
+  return { ...def, available, description: def.description, sku: def.sku, externalRef: "" };
 }
 
 export const seedCatalogBase = {

@@ -1,18 +1,9 @@
 "use client";
 
-import {
-  deliveryFollowUp,
-  nextStepCopy,
-} from "@/components/store/confirmation-progress";
+import { deliveryFollowUp, nextStepCopy } from "@/components/store/confirmation-progress";
 import type { CustomerOrder } from "@/lib/store-order";
 
-export function ConfirmationNextStep({
-  order,
-  contactHref,
-}: {
-  order: CustomerOrder;
-  contactHref: string | null;
-}) {
+export function ConfirmationNextStep({ order, contactHref }: { order: CustomerOrder; contactHref: string | null }) {
   return (
     <section
       className="store-rise elevate-1 rounded-[14px] border border-line bg-card px-3 py-2.5"

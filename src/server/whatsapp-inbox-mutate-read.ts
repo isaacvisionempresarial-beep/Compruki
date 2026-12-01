@@ -7,21 +7,14 @@ export { assertCustomerServiceWindow } from "@/server/whatsapp-inbox-mutate-wind
 
 export async function markConversationRead(tenantId: string, conversationId: string) {
   const supabase = createAdminSupabase();
-  await supabase
-    .from("whatsapp_conversations")
-    .update({ unread_count: 0, updated_at: new Date().toISOString() })
-    .eq("tenant_id", tenantId)
-    .eq("id", conversationId);
+  await supabase.from("whatsapp_conversations").update({ unread_count: 0, updated_at: new Date().toISOString() })
+    .eq("tenant_id", tenantId).eq("id", conversationId);
 
   await signalWhatsAppReadReceipt(tenantId, conversationId, { typing: false });
 }
 
 /** Leído (+ opcional «escribiendo…») hacia Meta con el último wamid entrante. */
-export async function signalWhatsAppReadReceipt(
-  tenantId: string,
-  conversationId: string,
-  opts?: { typing?: boolean },
-) {
+export async function signalWhatsAppReadReceipt(tenantId: string, conversationId: string, opts?: { typing?: boolean }) {
   if (!metaWaConfigured()) return;
   try {
     const messages = await listInboxMessages(tenantId, conversationId, 40);

@@ -2,16 +2,7 @@
 
 import { CatalogSkuCostApplyButton } from "@/components/panel/catalog-sku-cost-apply-button";
 
-export function CatalogSkuCostApplyButtons({
-  canManageCommerce,
-  pending,
-  dirty,
-  countedLabel,
-  outsideLabel,
-  countedCount,
-  outsideCount,
-  onApply,
-}: {
+export function CatalogSkuCostApplyButtons({ canManageCommerce, pending, dirty, countedLabel, outsideLabel, countedCount, outsideCount, onApply }: {
   canManageCommerce: boolean;
   pending: boolean;
   dirty: boolean;

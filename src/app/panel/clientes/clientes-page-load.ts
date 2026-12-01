@@ -36,9 +36,6 @@ export async function loadClientesPageData(access: { tenantId: string; user: { i
     accounts,
     boardBadges,
     contacts: buildCrmContacts(orders, openByPhone),
-    assignees: members.map((member) => ({
-      userId: member.userId,
-      name: member.name || member.email,
-    })),
+    assignees: members.map((member) => ({ userId: member.userId, name: member.name || member.email })),
   };
 }

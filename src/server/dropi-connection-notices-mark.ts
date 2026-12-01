@@ -9,9 +9,7 @@ async function markQueueNotice(orderId: string, active: boolean) {
   const link = await supabase
     .from("provider_order_links")
     .select("id, order_number, external_order_id, idempotency_key, sync_status")
-    .eq("tenant_id", tenantId)
-    .eq("provider", "dropi")
-    .eq("order_id", orderId)
+    .eq("tenant_id", tenantId).eq("provider", "dropi").eq("order_id", orderId)
     .maybeSingle();
   if (link.error) {
     return {
@@ -28,10 +26,8 @@ async function markQueueNotice(orderId: string, active: boolean) {
   const updated = await supabase.from("provider_order_links").update({ sync_status: nextStatus }).eq("id", link.data.id);
   if (updated.error) return { error: "No se pudo registrar el aviso. No se envió a Dropi." };
   await supabase
-    .from("integration_jobs")
-    .update({ status: nextStatus, next_run_at: null, last_detail: detail })
-    .eq("tenant_id", tenantId)
-    .eq("idempotency_key", link.data.idempotency_key);
+    .from("integration_jobs").update({ status: nextStatus, next_run_at: null, last_detail: detail })
+    .eq("tenant_id", tenantId).eq("idempotency_key", link.data.idempotency_key);
   return { error: null };
 }
 

@@ -5,25 +5,12 @@ import { CatalogListSectionBodyEmpty } from "@/components/panel/catalog-list-sec
 import type { CatalogListSectionBodyProps } from "@/components/panel/catalog-list-section-body-props";
 
 export function CatalogListSectionBody({
-  products,
-  searched,
-  visible,
-  filter,
-  query,
-  canManageCommerce,
-  skusInOrders,
-  holds,
-  rowDrift,
-  openQuestionCounts,
+  products, searched, visible, filter, query, canManageCommerce, skusInOrders, holds, rowDrift, openQuestionCounts,
 }: CatalogListSectionBodyProps) {
   if (visible.length === 0) {
     return (
       <CatalogListSectionBodyEmpty
-        products={products}
-        searched={searched}
-        filter={filter}
-        query={query}
-        canManageCommerce={canManageCommerce}
+        products={products} searched={searched} filter={filter} query={query} canManageCommerce={canManageCommerce}
       />
     );
   }

@@ -1,8 +1,4 @@
-import {
-  emptyPermissions,
-  normalizePermissions,
-  type PanelPermissions,
-} from "@/lib/panel-permissions";
+import { emptyPermissions, normalizePermissions, type PanelPermissions } from "@/lib/panel-permissions";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { mapRole, type RoleRow } from "@/server/team-types";
 import { slugifyRoleKey } from "@/server/team-roles-create-slug";

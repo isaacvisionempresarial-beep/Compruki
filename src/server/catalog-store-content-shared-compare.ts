@@ -1,9 +1,5 @@
 import type { CatalogProduct } from "@/lib/catalog";
-import type {
-  CatalogFieldDiff,
-  ContentDraftApplyInput,
-  ContentDraftComparison,
-} from "@/server/catalog-store-content-types";
+import type { CatalogFieldDiff, ContentDraftApplyInput, ContentDraftComparison } from "@/server/catalog-store-content-types";
 import { proposeDraftFields } from "@/server/catalog-store-content-shared-propose";
 
 function applyTargetLabel(channel: ContentDraftApplyInput["channel"]) {

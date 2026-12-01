@@ -18,15 +18,7 @@ export function ProductThumb({ sku, show }: { sku: string; show: boolean }) {
   );
 }
 
-export function LinePhotos({
-  sku,
-  title,
-  images,
-}: {
-  sku: string;
-  title: string;
-  images: { id: string }[];
-}) {
+export function LinePhotos({ sku, title, images }: { sku: string; title: string; images: { id: string }[] }) {
   if (images.length < 2) return null;
   return (
     <PhotoCarousel

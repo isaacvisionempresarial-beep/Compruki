@@ -32,14 +32,10 @@ export function CampaignDraftPanelResult({ draft }: { draft: CampaignDraft }) {
         </button>
       </nav>
       {copied === "ok" ? (
-        <p role="status" className="text-xs text-accent-strong">
-          Listo para pegarlo. Desde aquí no se publica ni se gasta.
-        </p>
+        <p role="status" className="text-xs text-accent-strong">Listo para pegarlo. Desde aquí no se publica ni se gasta.</p>
       ) : null}
       {copied === "fail" ? (
-        <p role="alert" className="text-xs text-danger">
-          No se pudo copiar.
-        </p>
+        <p role="alert" className="text-xs text-danger">No se pudo copiar.</p>
       ) : null}
     </div>
   );

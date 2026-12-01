@@ -17,13 +17,7 @@ export function AgentBudgetConfigFormFields({
   return (
     <>
       <form action={action} className="mt-3 grid gap-2">
-        <AgentBudgetConfigFormFieldsInputs
-          role={role}
-          enabled={enabled}
-          budget={budget}
-          notes={notes}
-          canEdit={canEdit}
-        />
+        <AgentBudgetConfigFormFieldsInputs role={role} enabled={enabled} budget={budget} notes={notes} canEdit={canEdit} />
         {!canEdit ? (
           <p role="status" className="text-sm font-medium text-coral">
             Solo el propietario puede cambiar esta configuración. No cobra ni cambia pedidos.

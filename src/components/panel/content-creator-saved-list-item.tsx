@@ -17,9 +17,7 @@ export function ContentCreatorSavedListItem({ item }: { item: SavedContentDraft 
       </p>
       <p className="mt-0.5 text-muted">{item.title}</p>
       {item.reviewStatus === "approved" ? (
-        <p className="mt-0.5 text-xs text-muted">
-          Escribió el texto en el catálogo. El precio y la publicación no cambiaron.
-        </p>
+        <p className="mt-0.5 text-xs text-muted">Escribió el texto en el catálogo. El precio y la publicación no cambiaron.</p>
       ) : item.reviewStatus === "rejected" ? null : (
         <p className="mt-0.5 text-xs text-muted">Guardado para revisión. No se publicó. El precio no cambia.</p>
       )}

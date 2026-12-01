@@ -3,15 +3,8 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 export async function upsertWhatsAppMessageRow(
   tenantId: string,
   input: {
-    waMessageId: string;
-    direction: "inbound" | "outbound";
-    phone: string;
-    contactName?: string;
-    body: string;
-    messageType?: string;
-    deliveryStatus?: string;
-    deliveryDetail?: string;
-    createdBy?: string;
+    waMessageId: string; direction: "inbound" | "outbound"; phone: string; contactName?: string; body: string;
+    messageType?: string; deliveryStatus?: string; deliveryDetail?: string; createdBy?: string;
   },
   conversationId: string | null,
 ): Promise<string | null> {
@@ -32,9 +25,7 @@ export async function upsertWhatsAppMessageRow(
     },
     { onConflict: "tenant_id,wa_message_id", ignoreDuplicates: true },
   );
-  if (error && !/duplicate|unique/i.test(error.message)) {
-    throw new Error(error.message);
-  }
+  if (error && !/duplicate|unique/i.test(error.message)) throw new Error(error.message);
   const { data } = await supabase
     .from("whatsapp_messages")
     .select("id")

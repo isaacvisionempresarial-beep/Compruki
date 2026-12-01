@@ -22,20 +22,13 @@ export function ProductEditorFieldsIdentityCoreSku({
       </Field>
       <Field label="Categoría" htmlFor="category">
         <input
-          id="category"
-          name="category"
-          value={category}
-          maxLength={40}
-          className={inputClass}
+          id="category" name="category" value={category} maxLength={40} className={inputClass}
           onChange={(event) => setCategory(event.target.value)}
         />
       </Field>
       <Field label="Ref. proveedor" htmlFor="externalRef">
         <input
-          id="externalRef"
-          name="externalRef"
-          value={externalRef}
-          className={inputClass}
+          id="externalRef" name="externalRef" value={externalRef} className={inputClass}
           onChange={(event) => setExternalRef(event.target.value)}
         />
       </Field>

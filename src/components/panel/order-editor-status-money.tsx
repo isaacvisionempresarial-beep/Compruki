@@ -3,13 +3,7 @@ import { cx } from "@/lib/cx";
 import { formatCop } from "@/lib/format";
 import type { OrderEditorStatusMoneyProps } from "@/components/panel/order-editor-status-money-props";
 import {
-  accountHoldNote,
-  collectedWithoutCost,
-  costDrift,
-  costDriftNote,
-  orderCostCopyNote,
-  orderMargin,
-  orderPriceStayNote,
+  accountHoldNote, collectedWithoutCost, costDrift, costDriftNote, orderCostCopyNote, orderMargin, orderPriceStayNote,
   priceDrift,
 } from "@/lib/store-order";
 

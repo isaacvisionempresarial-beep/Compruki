@@ -3,11 +3,7 @@ import { getPilotTenantId } from "@/server/tenant";
 import { findOpenDuplicateProductQuestion } from "@/server/product-questions-read";
 import { missingProductQuestionsTable } from "@/server/product-questions-types";
 
-export async function createProductQuestion(input: {
-  productSku: string;
-  question: string;
-  autoReply: string;
-}): Promise<{ error: string | null; id: string | null; duplicate: boolean }> {
+export async function createProductQuestion(input: { productSku: string; question: string; autoReply: string }): Promise<{ error: string | null; id: string | null; duplicate: boolean }> {
   const duplicate = await findOpenDuplicateProductQuestion(input.productSku, input.question);
   if (duplicate) return { error: null, id: duplicate.id, duplicate: true };
 
@@ -37,10 +33,6 @@ export async function createProductQuestion(input: {
     }
     return { error: null, id: data?.id ? String(data.id) : null, duplicate: false };
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo guardar la pregunta.",
-      id: null,
-      duplicate: false,
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo guardar la pregunta.", id: null, duplicate: false };
   }
 }

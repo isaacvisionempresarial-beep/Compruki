@@ -2,16 +2,9 @@
 
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
-import {
-  ensureCustomerProfile,
-  userHasPanelMembership,
-} from "@/server/customer-auth";
+import { ensureCustomerProfile, userHasPanelMembership } from "@/server/customer-auth";
 import type { CustomerAuthState } from "@/server/customer-auth-actions-types";
-import {
-  AUTH_BURST_ERROR,
-  authAllowed,
-  safeNext,
-} from "@/server/customer-auth-actions-shared";
+import { AUTH_BURST_ERROR, authAllowed, safeNext } from "@/server/customer-auth-actions-shared";
 
 export async function customerSignInAction(
   _state: CustomerAuthState,

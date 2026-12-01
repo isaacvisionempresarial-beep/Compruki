@@ -18,26 +18,12 @@ export function ConnectionsScreen({
       <ConnectionsScreenIntro />
       <ConnectionsDropiPausePanel />
       <ConnectionsScreenPanels
-        plannedDomain={plannedDomain}
-        siteUrl={siteUrl}
-        oauthCallback={`${publicBase}/auth/dropi/callback`}
-        storeHome={`${publicBase}/tienda`}
-        connection={connection}
-        jobs={jobs}
-        healthOk={healthOk}
-        tenantPilotOk={tenantPilotOk}
-        openaiConnected={openaiConnected}
-        openaiKeyConfigured={openaiKeyConfigured}
-        canProbeOpenAI={canProbeOpenAI}
-        openaiProbe={a.openaiProbe}
-        openaiAction={a.openaiAction}
-        openaiPending={a.openaiPending}
-        advertisement={a.advertisement}
-        inspect={a.inspect}
-        inspecting={a.inspecting}
-        probe={a.probe}
-        action={a.action}
-        pending={a.pending}
+        plannedDomain={plannedDomain} siteUrl={siteUrl} oauthCallback={`${publicBase}/auth/dropi/callback`}
+        storeHome={`${publicBase}/tienda`} connection={connection} jobs={jobs} healthOk={healthOk}
+        tenantPilotOk={tenantPilotOk} openaiConnected={openaiConnected} openaiKeyConfigured={openaiKeyConfigured}
+        canProbeOpenAI={canProbeOpenAI} openaiProbe={a.openaiProbe} openaiAction={a.openaiAction}
+        openaiPending={a.openaiPending} advertisement={a.advertisement} inspect={a.inspect} inspecting={a.inspecting}
+        probe={a.probe} action={a.action} pending={a.pending}
       />
     </div>
   );

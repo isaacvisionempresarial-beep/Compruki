@@ -5,14 +5,7 @@ import { pickNavQueue } from "@/lib/inbox-queues";
 import type { UseInboxQueuesBuildNavPickProps } from "@/components/panel/use-inbox-queues-build-nav-pick-props";
 
 export function useInboxQueuesNavQueue({
-  filter,
-  awaitingQueue,
-  urgentQueue,
-  templateQueue,
-  crmQueue,
-  overdueQueue,
-  crmHighQueue,
-  crmMineQueue,
+  filter, awaitingQueue, urgentQueue, templateQueue, crmQueue, overdueQueue, crmHighQueue, crmMineQueue,
   crmTodayQueue,
 }: UseInboxQueuesBuildNavPickProps) {
   return useMemo(

@@ -23,20 +23,11 @@ export function LinesFormItem({
       </p>
       {sized && product?.sizeKind ? (
         <LinesFormItemVariant
-          line={line}
-          index={index}
-          orderId={orderId}
-          product={product}
-          choiceEpoch={choiceEpoch}
-          setLines={setLines}
+          line={line} index={index} orderId={orderId} product={product} choiceEpoch={choiceEpoch} setLines={setLines}
         />
       ) : null}
       <LinesFormItemQuantity
-        line={line}
-        index={index}
-        orderId={orderId}
-        lines={lines}
-        setLines={setLines}
+        line={line} index={index} orderId={orderId} lines={lines} setLines={setLines}
         canManageOrderMoney={canManageOrderMoney}
       />
     </li>

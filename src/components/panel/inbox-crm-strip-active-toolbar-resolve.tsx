@@ -6,12 +6,7 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 type ActionFn = (payload: FormData) => void;
 
-export function InboxCrmStripActiveToolbarResolve({
-  active,
-  activeFollowup,
-  resolveFollowAction,
-  resolvingFollow,
-}: {
+export function InboxCrmStripActiveToolbarResolve({ active, activeFollowup, resolveFollowAction, resolvingFollow }: {
   active: InboxConversation | null;
   activeFollowup: PhoneFollowupChip;
   resolveFollowAction: ActionFn;

@@ -2,10 +2,7 @@ import { rememberOrderReading } from "@/server/agent-order-reading-cache";
 import { parseOpenAIOrderReading } from "@/server/agent-order-reading-parse";
 import type { OrderReading } from "@/server/agent-order-reading-types";
 import type { StoreOrder } from "@/lib/store-order";
-import {
-  ORDER_READING_SYSTEM,
-  orderReadingUserPayload,
-} from "@/server/agent-order-reading-generate-openai-prompt";
+import { ORDER_READING_SYSTEM, orderReadingUserPayload } from "@/server/agent-order-reading-generate-openai-prompt";
 
 export async function tryOpenAIOrderReading(
   order: StoreOrder,

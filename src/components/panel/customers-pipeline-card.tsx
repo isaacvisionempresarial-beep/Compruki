@@ -5,15 +5,7 @@ import { PipelineCardStageControls } from "@/components/panel/customers-pipeline
 import { PipelineCardMetaForm } from "@/components/panel/customers-pipeline-card-meta";
 import { PipelineCardActions } from "@/components/panel/customers-pipeline-card-actions";
 
-export function PipelineCard({
-  task,
-  pipelineReady,
-  crmProReady,
-  assignees,
-  assigneeLabel,
-  canOpenInbox,
-  boardFilter,
-}: {
+export function PipelineCard({ task, pipelineReady, crmProReady, assignees, assigneeLabel, canOpenInbox, boardFilter }: {
   task: FollowupTask;
   pipelineReady: boolean;
   crmProReady: boolean;

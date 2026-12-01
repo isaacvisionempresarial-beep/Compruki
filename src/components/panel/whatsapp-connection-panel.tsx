@@ -6,10 +6,7 @@ import type { WhatsAppConnectionPanelProps } from "@/components/panel/whatsapp-c
 
 export function WhatsAppConnectionPanel({ connection, verifyAction, verifying }: WhatsAppConnectionPanelProps) {
   return (
-    <section
-      className="elevate-1 mt-4 rounded-[12px] border border-line bg-card px-2.5 py-2"
-      aria-labelledby="wa-estado"
-    >
+    <section className="elevate-1 mt-4 rounded-[12px] border border-line bg-card px-2.5 py-2" aria-labelledby="wa-estado">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</p>

@@ -3,12 +3,7 @@
 import { useActionState } from "react";
 import { USERS_EMPTY_STATE } from "@/components/panel/users-screen-shared";
 import {
-  createRoleAction,
-  inviteTeamMemberAction,
-  removeMemberAction,
-  resendInviteAction,
-  updateMemberRoleAction,
-  updateRoleAction,
+  createRoleAction, inviteTeamMemberAction, removeMemberAction, resendInviteAction, updateMemberRoleAction, updateRoleAction,
 } from "@/server/team-actions";
 
 export function useUsersScreenActions() {
@@ -20,24 +15,9 @@ export function useUsersScreenActions() {
   const [saveRoleState, saveRoleAction, savingRole] = useActionState(updateRoleAction, USERS_EMPTY_STATE);
 
   return {
-    inviteState,
-    inviteAction,
-    inviting,
-    roleUpdateState,
-    roleUpdateAction,
-    updatingRole,
-    removeState,
-    removeAction,
-    removing,
-    resendState,
-    resendAction,
-    resending,
-    createState,
-    createAction,
-    creating,
-    saveRoleState,
-    saveRoleAction,
-    savingRole,
+    inviteState, inviteAction, inviting, roleUpdateState, roleUpdateAction, updatingRole,
+    removeState, removeAction, removing, resendState, resendAction, resending,
+    createState, createAction, creating, saveRoleState, saveRoleAction, savingRole,
     actionStates: [inviteState, roleUpdateState, removeState, resendState, createState, saveRoleState],
   };
 }

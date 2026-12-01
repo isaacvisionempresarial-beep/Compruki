@@ -10,13 +10,7 @@ import { useProductEditorMedia } from "@/components/panel/use-product-editor-med
 export { ProductDangerZone } from "@/components/panel/product-danger-zone";
 
 export function ProductEditor({
-  product,
-  formAction,
-  pending,
-  error,
-  storedLines = [],
-  costPreview = "",
-  canManageCommerce = false,
+  product, formAction, pending, error, storedLines = [], costPreview = "", canManageCommerce = false,
 }: ProductEditorProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -32,14 +26,8 @@ export function ProductEditor({
 
       <form action={formAction} className="mt-3 space-y-2.5">
         <ProductEditorFormBody
-          product={product}
-          form={form}
-          media={media}
-          canManageCommerce={canManageCommerce}
-          storedLines={storedLines}
-          costPreview={costPreview}
-          error={error}
-          pending={pending}
+          product={product} form={form} media={media} canManageCommerce={canManageCommerce}
+          storedLines={storedLines} costPreview={costPreview} error={error} pending={pending}
         />
       </form>
     </div>

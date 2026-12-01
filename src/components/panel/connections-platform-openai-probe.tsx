@@ -1,11 +1,6 @@
 import type { ProbeOpenAIState } from "@/server/openai-actions";
 
-export function ConnectionsPlatformOpenAIProbe({
-  canProbeOpenAI,
-  openaiAction,
-  openaiPending,
-  openaiProbe,
-}: {
+export function ConnectionsPlatformOpenAIProbe({ canProbeOpenAI, openaiAction, openaiPending, openaiProbe }: {
   canProbeOpenAI: boolean;
   openaiAction: (payload: FormData) => void;
   openaiPending: boolean;

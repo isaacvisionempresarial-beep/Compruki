@@ -6,11 +6,7 @@ import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 export { useInboxNowTick } from "@/components/panel/use-inbox-now-tick";
 
 /** Polls de `router.refresh` tras envío y cuando la pestaña vuelve al foco. */
-export function useInboxPollRefresh({
-  router,
-  sendState,
-  busyQueue,
-}: {
+export function useInboxPollRefresh({ router, sendState, busyQueue }: {
   router: { refresh: () => void };
   sendState: InboxActionState;
   busyQueue: boolean;

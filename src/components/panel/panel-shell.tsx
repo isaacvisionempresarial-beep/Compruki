@@ -21,14 +21,7 @@ export function PanelShell({
   inboxUnread = 0,
   crmOverdue = 0,
 }: PanelShellProps) {
-  const shell = usePanelShellState({
-    canManageUsers,
-    canOpenInbox,
-    inboxBadge,
-    inboxHref,
-    inboxUnread,
-    crmOverdue,
-  });
+  const shell = usePanelShellState({ canManageUsers, canOpenInbox, inboxBadge, inboxHref, inboxUnread, crmOverdue });
 
   return (
     <PanelQueryProvider value={shell.query}>

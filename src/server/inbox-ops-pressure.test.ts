@@ -5,10 +5,7 @@ const URGENT_LEFT_MS = 2 * 60 * 60 * 1000;
 
 /** Rangos ISO que usa countInboxOpsPressure para filtros exactos en DB. */
 export function inboxWindowBounds(now: number) {
-  return {
-    windowClosedAt: new Date(now - WINDOW_MS).toISOString(),
-    urgentBefore: new Date(now - (WINDOW_MS - URGENT_LEFT_MS)).toISOString(),
-  };
+  return { windowClosedAt: new Date(now - WINDOW_MS).toISOString(), urgentBefore: new Date(now - (WINDOW_MS - URGENT_LEFT_MS)).toISOString() };
 }
 
 function inUrgentRange(lastMessageAt: string, now: number) {
@@ -26,19 +23,15 @@ describe("inboxWindowBounds", () => {
 
   it("marca urgente cuando quedan menos de 2 h", () => {
     const soon = new Date(now - WINDOW_MS + 90 * 60_000).toISOString();
-    expect(inUrgentRange(soon, now)).toBe(true);
-    expect(needsTemplate(soon, now)).toBe(false);
+    expect([inUrgentRange(soon, now), needsTemplate(soon, now)]).toEqual([true, false]);
   });
 
   it("marca plantilla cuando la ventana ya cerró", () => {
     const closed = new Date(now - WINDOW_MS - 60_000).toISOString();
-    expect(inUrgentRange(closed, now)).toBe(false);
-    expect(needsTemplate(closed, now)).toBe(true);
+    expect([inUrgentRange(closed, now), needsTemplate(closed, now)]).toEqual([false, true]);
   });
 
-  it("marca plantilla si no hay last_message_at", () => {
-    expect(needsTemplate(null, now)).toBe(true);
-  });
+  it("marca plantilla si no hay last_message_at", () => expect(needsTemplate(null, now)).toBe(true));
 
   it("no marca urgente con ventana holgada", () => {
     const fresh = new Date(now - 60 * 60_000).toISOString();

@@ -10,12 +10,7 @@ import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
 type ActionFn = (payload: FormData) => void;
 
 export function InboxCrmStripActiveMetaForm({
-  active,
-  activeFollowup,
-  crmTriageAdvanceIntentRef,
-  crmMetaAction,
-  savingCrmMeta,
-  assignees,
+  active, activeFollowup, crmTriageAdvanceIntentRef, crmMetaAction, savingCrmMeta, assignees,
 }: {
   active: InboxConversation | null;
   activeFollowup: PhoneFollowupChip;

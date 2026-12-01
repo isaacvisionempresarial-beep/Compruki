@@ -1,9 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { FollowupStageId } from "@/lib/crm-pipeline";
-import {
-  missingStageColumn,
-  syncInboxStageByPhone,
-} from "@/server/followups-core";
+import { missingStageColumn, syncInboxStageByPhone } from "@/server/followups-core";
 import {
   followupTableMissingMessage,
   insertFollowupLegacyWithoutStage,
@@ -36,8 +33,5 @@ export async function insertFollowupWithoutProColumns(input: {
   if (missingStageColumn(stageInsert.error.message)) {
     return insertFollowupLegacyWithoutStage(input.base);
   }
-  return {
-    error: followupTableMissingMessage(stageInsert.error.message),
-    id: null,
-  };
+  return { error: followupTableMissingMessage(stageInsert.error.message), id: null };
 }

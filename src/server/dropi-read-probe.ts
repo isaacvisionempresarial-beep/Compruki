@@ -20,19 +20,10 @@ export async function probeOfficialDropi(_previous: DropiProbe | null = null): P
       method: "POST",
       redirect: "manual",
       signal: controller.signal,
-      headers: {
-        accept: "application/json, text/event-stream",
-        "content-type": "application/json",
-      },
+      headers: { accept: "application/json, text/event-stream", "content-type": "application/json" },
       body: JSON.stringify({
-        jsonrpc: "2.0",
-        id: 1,
-        method: "initialize",
-        params: {
-          protocolVersion: "2025-06-18",
-          capabilities: {},
-          clientInfo: { name: "compruki", version: "0.1.0" },
-        },
+        jsonrpc: "2.0", id: 1, method: "initialize",
+        params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "compruki", version: "0.1.0" } },
       }),
     });
     const text = (await response.text()).slice(0, 2000);

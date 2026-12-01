@@ -27,18 +27,11 @@ export function useInboxBundleSync(input: UseInboxBundleSyncInput) {
   });
 
   useInboxBundleReconcile({
-    setBundle: input.setBundle,
-    initialConversations: input.initialConversations,
-    initialMessages: input.initialMessages,
-    initialActiveId: input.initialActiveId,
-    initialActiveOrders: input.initialActiveOrders,
-    initialActiveOrderExtra: input.initialActiveOrderExtra,
-    initialActiveFollowup: input.initialActiveFollowup,
-    initialActiveFollowups: input.initialActiveFollowups,
-    initialCrmById: input.initialCrmById,
-    activeId: input.activeId,
-    selectAction: input.selectAction,
-    activeStampRef: input.activeStampRef,
-    prevActiveForStampRef: input.prevActiveForStampRef,
+    setBundle: input.setBundle, initialConversations: input.initialConversations,
+    initialMessages: input.initialMessages, initialActiveId: input.initialActiveId,
+    initialActiveOrders: input.initialActiveOrders, initialActiveOrderExtra: input.initialActiveOrderExtra,
+    initialActiveFollowup: input.initialActiveFollowup, initialActiveFollowups: input.initialActiveFollowups,
+    initialCrmById: input.initialCrmById, activeId: input.activeId, selectAction: input.selectAction,
+    activeStampRef: input.activeStampRef, prevActiveForStampRef: input.prevActiveForStampRef,
   });
 }

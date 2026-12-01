@@ -39,11 +39,5 @@ export function useInboxBundleActionSyncCrm({
     }
   }, [crmStageState, setBundle, crmQueueAdvanceRef, crmTriageAdvanceIntentRef]);
 
-  useInboxBundleActionSyncCrmMeta({
-    setBundle,
-    crmQueueAdvanceRef,
-    crmTriageAdvanceIntentRef,
-    crmMetaState,
-    crmNoteState,
-  });
+  useInboxBundleActionSyncCrmMeta({ setBundle, crmQueueAdvanceRef, crmTriageAdvanceIntentRef, crmMetaState, crmNoteState });
 }

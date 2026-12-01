@@ -1,5 +1,6 @@
 import type { CostGuide, CostLine } from "@/lib/order-costs-types";
 import { readyCostGuide } from "@/lib/order-costs-adopt-apply-guide";
+import { lineDiffersFromGuide, lineHasStoredCosts } from "@/lib/order-costs-adopt-apply-sku-checks";
 
 export function adoptSkuCosts(order: { lines: CostLine[]; total: number }, sku: string, guide: CostGuide | undefined) {
   const needle = sku.trim().toUpperCase();
@@ -11,9 +12,7 @@ export function adoptSkuCosts(order: { lines: CostLine[]; total: number }, sku: 
       continue;
     }
     if (!readyCostGuide(guide)) {
-      const hasStored =
-        typeof line.unitCost === "number" || typeof line.unitShipping === "number" || typeof line.unitCommissions === "number";
-      if (!hasStored) {
+      if (!lineHasStoredCosts(line)) {
         lines.push(line);
         continue;
       }
@@ -24,11 +23,7 @@ export function adoptSkuCosts(order: { lines: CostLine[]; total: number }, sku: 
         error: `La ficha de ${line.title} ya no tiene el costo, el envío y las comisiones.`,
       };
     }
-    const differs =
-      (typeof line.unitCost === "number" && line.unitCost !== guide.cost) ||
-      (typeof line.unitShipping === "number" && line.unitShipping !== guide.shipping) ||
-      (typeof line.unitCommissions === "number" && line.unitCommissions !== guide.commissions);
-    if (!differs) {
+    if (!lineDiffersFromGuide(line, guide)) {
       lines.push(line);
       continue;
     }

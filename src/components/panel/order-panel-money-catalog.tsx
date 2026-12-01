@@ -26,19 +26,12 @@ export function CatalogCostForm({ order, guides, canManageOrderMoney }: CatalogC
       <p className="mt-0.5 text-sm font-semibold">{replacing ? "Costo de la ficha de hoy" : "Costo de la ficha"}</p>
       <CatalogCostFormCopy order={order} guides={guides} ready={ready} replacing={replacing} mixed={mixed} preview={preview} />
       {costState.orderId === order.id && costState.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {costState.error}
-        </p>
+        <p role="alert" className="text-sm font-semibold text-danger">{costState.error}</p>
       ) : null}
-      <p className="text-sm leading-5 text-muted">
-        {catalogCostFormHelp({ canManageOrderMoney, canSave, mixed, replacing })}
-      </p>
+      <p className="text-sm leading-5 text-muted">{catalogCostFormHelp({ canManageOrderMoney, canSave, mixed, replacing })}</p>
       <CatalogCostFormTools
-        canManageOrderMoney={canManageOrderMoney}
-        canSave={canSave}
-        costPending={costPending}
-        mixed={mixed}
-        replacing={replacing}
+        canManageOrderMoney={canManageOrderMoney} canSave={canSave} costPending={costPending}
+        mixed={mixed} replacing={replacing}
       />
     </form>
   );

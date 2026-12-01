@@ -1,10 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import {
-  mapWhatsAppBotSettingsRow,
-  missingWhatsAppBotSettingsTable,
-  WHATSAPP_BOT_SETTINGS_DEFAULTS,
-  type WhatsAppBotSettings,
+  mapWhatsAppBotSettingsRow, missingWhatsAppBotSettingsTable, WHATSAPP_BOT_SETTINGS_DEFAULTS, type WhatsAppBotSettings,
 } from "@/server/whatsapp-bot-settings-map";
 
 export type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings-map";

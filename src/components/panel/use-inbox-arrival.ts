@@ -3,10 +3,7 @@
 import { useState } from "react";
 import { useInboxArrivalEffects } from "@/components/panel/use-inbox-arrival-effects";
 import { useInboxArrivalSignal } from "@/components/panel/use-inbox-arrival-signal";
-import type {
-  InboxArrivalNotice,
-  UseInboxArrivalInput,
-} from "@/components/panel/use-inbox-arrival-types";
+import type { InboxArrivalNotice, UseInboxArrivalInput } from "@/components/panel/use-inbox-arrival-types";
 
 export type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival-types";
 

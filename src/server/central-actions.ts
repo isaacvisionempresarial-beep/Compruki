@@ -17,11 +17,7 @@ export async function routeCentralAction(formData: FormData) {
   const policy = await evaluateAgentPolicy("AG-01");
   if (!policy.ok) {
     await recordAgentRun({
-      agentId: "AG-01",
-      status: "cancelled",
-      summary: policy.reason,
-      createdBy: access.user.id,
-      actorName: access.actorName,
+      agentId: "AG-01", status: "cancelled", summary: policy.reason, createdBy: access.user.id, actorName: access.actorName,
     });
     redirect(agentDeniedRedirect("AG-01", policy.reason, { intent }));
   }
@@ -36,12 +32,8 @@ export async function routeCentralAction(formData: FormData) {
   ].join(" · ");
 
   await recordAgentRun({
-    agentId: "AG-01",
-    status: "succeeded",
-    summary,
-    costEstimateCop: result.costEstimateCop,
-    createdBy: access.user.id,
-    actorName: access.actorName,
+    agentId: "AG-01", status: "succeeded", summary, costEstimateCop: result.costEstimateCop,
+    createdBy: access.user.id, actorName: access.actorName,
   });
 
   redirect(`/panel/agentes?intent=${encodeURIComponent(intent)}`);

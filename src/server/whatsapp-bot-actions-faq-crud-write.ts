@@ -1,10 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import {
-  deleteTenantFaqEntry,
-  upsertTenantFaqEntry,
-} from "@/server/tenant-faq";
+import { deleteTenantFaqEntry, upsertTenantFaqEntry } from "@/server/tenant-faq";
 import type { BotPanelState } from "@/server/whatsapp-bot-actions-shared";
 import { requireWaManage } from "@/server/whatsapp-bot-actions-shared";
 

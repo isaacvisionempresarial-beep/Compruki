@@ -4,10 +4,7 @@ import { getPilotTenantId } from "@/server/tenant";
 import { syncInboxStageByPhone } from "@/server/followups-core";
 import { followupStageDbError } from "@/server/followups-mutate-stage-run-helpers";
 
-export async function runMoveFollowupStage(input: {
-  id: string;
-  stage: FollowupStageId;
-}): Promise<{ error: string | null; syncWarning?: string | null }> {
+export async function runMoveFollowupStage(input: { id: string; stage: FollowupStageId }): Promise<{ error: string | null; syncWarning?: string | null }> {
   const tenantId = await getPilotTenantId();
   const supabase = createAdminSupabase();
   const existing = await supabase
@@ -30,15 +27,8 @@ export async function runMoveFollowupStage(input: {
   if (error) return { error: followupStageDbError(error.message) };
   let syncWarning: string | null = null;
   if (existing.data.phone) {
-    const sync = await syncInboxStageByPhone(
-      tenantId,
-      String(existing.data.phone),
-      input.stage,
-      previousStage,
-    );
-    if (sync.error) {
-      syncWarning = "Etapa CRM guardada; no se pudo espejar al Inbox.";
-    }
+    const sync = await syncInboxStageByPhone(tenantId, String(existing.data.phone), input.stage, previousStage);
+    if (sync.error) syncWarning = "Etapa CRM guardada; no se pudo espejar al Inbox.";
   }
   return { error: null, syncWarning };
 }

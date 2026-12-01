@@ -11,15 +11,8 @@ import { probeInboxTables } from "@/server/whatsapp-inbox";
 
 export async function assignTableHealthProbes(checks: HealthChecks): Promise<void> {
   const [
-    productQuestions,
-    followupTasks,
-    customerProfiles,
-    whatsappTables,
-    whatsappInbox,
-    whatsappBotFaq,
-    quickReplies,
-    pushSubscriptions,
-    ordersIndexed,
+    productQuestions, followupTasks, customerProfiles, whatsappTables, whatsappInbox,
+    whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed,
   ] = await Promise.all([
     probeProductQuestionsTable(),
     probeFollowupsTable(),

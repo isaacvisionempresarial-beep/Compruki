@@ -11,13 +11,7 @@ export const CATALOG_FILTERS = [
 
 export type CatalogFilterId = (typeof CATALOG_FILTERS)[number]["id"];
 
-export function catalogEmptyMessage(
-  total: number,
-  searched: number,
-  filter: CatalogFilterId,
-  query: string,
-  canManageCommerce: boolean,
-) {
+export function catalogEmptyMessage(total: number, searched: number, filter: CatalogFilterId, query: string, canManageCommerce: boolean) {
   if (total === 0) {
     return canManageCommerce
       ? "Todavía no hay productos en el catálogo. Crea uno a mano. No cobra. Importar desde Dropi sigue pendiente de autorización."
@@ -32,12 +26,7 @@ export function catalogEmptyMessage(
   return "No hay productos en este grupo.";
 }
 
-export function matchesCatalogProduct(
-  product: CatalogProduct,
-  filter: CatalogFilterId,
-  drifted: boolean,
-  openQuestionCount: number,
-) {
+export function matchesCatalogProduct(product: CatalogProduct, filter: CatalogFilterId, drifted: boolean, openQuestionCount: number) {
   if (filter === "diferencia") return drifted;
   if (filter === "preguntas") return openQuestionCount > 0;
   if (filter === "tienda") return product.published && product.available;

@@ -7,13 +7,7 @@ import {
 } from "@/lib/inbox-arrival-chime";
 import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival-types";
 
-export function useInboxArrivalEffects({
-  unreadTotal,
-  arrivalNotice,
-  setArrivalNotice,
-  setNotifyOffer,
-  setChimeMuted,
-}: {
+export function useInboxArrivalEffects({ unreadTotal, arrivalNotice, setArrivalNotice, setNotifyOffer, setChimeMuted }: {
   unreadTotal: number;
   arrivalNotice: InboxArrivalNotice | null;
   setArrivalNotice: (notice: InboxArrivalNotice | null) => void;

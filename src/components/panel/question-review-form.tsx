@@ -1,18 +1,12 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import {
-  draftOwnerQuestionAnswerAction,
-  resolvePendingApprovalAction,
-} from "@/server/approval-actions";
+import { draftOwnerQuestionAnswerAction, resolvePendingApprovalAction } from "@/server/approval-actions";
 import { QuestionReviewPreviewBox } from "@/components/panel/question-review-preview-box";
 import { QuestionReviewDraftSection } from "@/components/panel/question-review-draft-section";
 import { QuestionReviewResolveSection } from "@/components/panel/question-review-resolve-section";
 import { suggestedDraft } from "@/components/panel/question-review-form-shared";
-import {
-  questionReviewDraftInitial,
-  questionReviewResolveInitial,
-} from "@/components/panel/question-review-form-derived";
+import { questionReviewDraftInitial, questionReviewResolveInitial } from "@/components/panel/question-review-form-derived";
 import type { QuestionReviewFormProps } from "@/components/panel/question-review-form-props";
 
 export type { QuestionReviewPreview } from "@/components/panel/question-review-form-shared";

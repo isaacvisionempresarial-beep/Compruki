@@ -1,10 +1,4 @@
-import {
-  bogotaNow,
-  isSizeKind,
-  type CatalogProduct,
-  type ProductDraft,
-  type ProductImageType,
-} from "@/lib/catalog";
+import { bogotaNow, isSizeKind, type CatalogProduct, type ProductDraft, type ProductImageType } from "@/lib/catalog";
 
 export function buildSavedProductFields(
   draft: ProductDraft,

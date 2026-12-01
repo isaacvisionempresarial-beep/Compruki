@@ -6,12 +6,7 @@ import { lineMoneyTouched, orderLinesSaveLead } from "@/server/order-store-panel
 import { orderLinesSaveNote } from "@/server/order-store-panel-lines-save-note";
 import { orderLinesUnchanged } from "@/server/order-store-panel-lines-save-same";
 
-export async function saveOrderLines(
-  id: string,
-  drafts: LineEdit[],
-  actorName: string,
-  options?: { restrictMoney?: boolean },
-) {
+export async function saveOrderLines(id: string, drafts: LineEdit[], actorName: string, options?: { restrictMoney?: boolean }) {
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
@@ -23,9 +18,7 @@ export async function saveOrderLines(
   });
   if (checked.error || !checked.lines) return { error: checked.error ?? "Revisa las cantidades.", order: null };
   const lines = checked.lines;
-  if (options?.restrictMoney && lineMoneyTouched(current.lines, drafts)) {
-    return { error: "Solo el propietario puede cambiar la cantidad o quitar productos.", order: null };
-  }
+  if (options?.restrictMoney && lineMoneyTouched(current.lines, drafts)) return { error: "Solo el propietario puede cambiar la cantidad o quitar productos.", order: null };
   if (orderLinesUnchanged(current.lines, lines)) return { error: null, order: current };
 
   const total = orderTotal(lines);

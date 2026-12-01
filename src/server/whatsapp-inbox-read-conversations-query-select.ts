@@ -1,9 +1,4 @@
-import {
-  CONVERSATION_SELECT,
-  CONVERSATION_SELECT_BASIC,
-  mapConversation,
-  type InboxConversation,
-} from "@/server/whatsapp-inbox-core";
+import { CONVERSATION_SELECT, CONVERSATION_SELECT_BASIC, mapConversation, type InboxConversation } from "@/server/whatsapp-inbox-core";
 
 const BOT_COL_ERROR = /bot_mode|bot_handoff|bot_escalat|human_took_over|schema cache/i;
 const MISSING_TABLE = /whatsapp_conversations|schema cache|does not exist/i;

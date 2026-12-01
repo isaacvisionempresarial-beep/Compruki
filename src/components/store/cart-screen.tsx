@@ -8,10 +8,7 @@ import { CartLayoutHeaders, CartSummarySection } from "@/components/store/cart-s
 import { CartLoadingState } from "@/components/store/cart-screen-states";
 import { cartScreenDerived } from "@/components/store/cart-screen-derived";
 
-export function CartScreen({ products, buyerName = null }: {
-  products: PublicProduct[];
-  buyerName?: string | null;
-}) {
+export function CartScreen({ products, buyerName = null }: { products: PublicProduct[]; buyerName?: string | null }) {
   const cart = useCart();
   const { rows, payable, total, canContinue, blockedHint } = cartScreenDerived(products, cart.lines);
 
@@ -28,9 +25,7 @@ export function CartScreen({ products, buyerName = null }: {
 
         <div className="grid gap-3 lg:grid-cols-[minmax(15rem,17.5rem)_minmax(0,1fr)] lg:items-start">
           <CartSummarySection
-            rowCount={rows.length}
-            payableCount={payable.length}
-            total={total}
+            rowCount={rows.length} payableCount={payable.length} total={total}
             canContinue={canContinue} blockedHint={blockedHint} buyerName={buyerName}
           />
 

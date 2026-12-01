@@ -36,14 +36,5 @@ export function useInboxScreenActiveContext({
     setCrmFocusId,
   });
 
-  return {
-    active,
-    phoneKey,
-    contextReady,
-    shownOrders,
-    extraOrders,
-    openFollowups,
-    activeFollowup,
-    cycleCrmFollowup,
-  };
+  return { active, phoneKey, contextReady, shownOrders, extraOrders, openFollowups, activeFollowup, cycleCrmFollowup };
 }

@@ -1,13 +1,6 @@
 import { STATUS_LABEL } from "@/lib/demo-data";
 import { formatCop } from "@/lib/format";
-import {
-  needsDepartment,
-  needsSize,
-  prepareDropiError,
-  readyToPrepare,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { needsDepartment, needsSize, prepareDropiError, readyToPrepare, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 import { scrubPrepareText } from "@/server/agent-order-prepare-local-scrub";
 
 export function localBlockers(order: StoreOrder, sizeGuides: SizeGuide[] = []): string[] {

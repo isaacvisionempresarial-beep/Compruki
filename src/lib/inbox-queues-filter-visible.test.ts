@@ -1,12 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  buildAwaitingQueue,
-  chipMatchesCrmFilter,
-  computeInboxFilterCounts,
-  filterVisibleConversations,
-  pickAdjacentInQueue,
-  pickNavQueue,
-} from "@/lib/inbox-queues";
+import { filterVisibleConversations } from "@/lib/inbox-queues";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 function row(partial: Partial<InboxConversation> & Pick<InboxConversation, "id">): InboxConversation {

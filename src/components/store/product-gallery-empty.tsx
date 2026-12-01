@@ -3,13 +3,7 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import { PhotoCarousel, type PhotoSlide } from "@/components/photo-carousel";
 
-export function ProductGalleryMedia({
-  product,
-  slides,
-  photo,
-  onPhotoChange,
-  onOpenLightbox,
-}: {
+export function ProductGalleryMedia({ product, slides, photo, onPhotoChange, onOpenLightbox }: {
   product: PublicProduct;
   slides: PhotoSlide[];
   photo: number;

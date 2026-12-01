@@ -3,23 +3,11 @@
 import { ProfitabilityResultRowMeta } from "@/components/panel/profitability-results-row-meta";
 import { ProfitabilityResultRowFigures } from "@/components/panel/profitability-results-row-figures";
 import { cx } from "@/lib/cx";
-import {
-  type CostGuide,
-  type PriceGuide,
-  type ProductResult,
-  type StoreOrder,
-} from "@/lib/store-order";
+import type { CostGuide, PriceGuide, ProductResult, StoreOrder } from "@/lib/store-order";
 import type { SizeKind } from "@/lib/catalog";
 import { profitabilityResultGrid } from "@/components/panel/profitability-results-copy";
 
-export function ProfitabilityResultRow({
-  row,
-  spanOrders,
-  orders,
-  priceGuides,
-  costGuides,
-  holds,
-}: {
+export function ProfitabilityResultRow({ row, spanOrders, orders, priceGuides, costGuides, holds }: {
   row: ProductResult;
   spanOrders: StoreOrder[];
   orders: StoreOrder[];

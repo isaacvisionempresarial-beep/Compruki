@@ -7,14 +7,8 @@ export async function fetchInboxOpsPressureCounts(
   now: number,
 ): Promise<InboxOpsPressure> {
   const empty: InboxOpsPressure = {
-    unread: 0,
-    openChats: 0,
-    freeChats: 0,
-    myChats: 0,
-    awaitingReply: 0,
-    urgentWindow: 0,
-    needsTemplate: 0,
-    botQueue: 0,
+    unread: 0, openChats: 0, freeChats: 0, myChats: 0,
+    awaitingReply: 0, urgentWindow: 0, needsTemplate: 0, botQueue: 0,
   };
   const [unread, openChats, freeChats, myChats, awaitingExact, urgentExact, templateExact, botExact] =
     await queryInboxOpsPressureRows(tenantId, actorUserId, now);

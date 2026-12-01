@@ -5,12 +5,8 @@ import { Field, inputClass } from "@/components/panel/product-editor-shared";
 import { ProductEditorProductFieldsCopyAnswers } from "@/components/panel/product-editor-product-fields-copy-answers";
 
 export function ProductEditorProductFieldsCopy({ description, setDescription, highlights, setHighlights, answers, setAnswers }: {
-  description: string;
-  setDescription: Dispatch<SetStateAction<string>>;
-  highlights: string;
-  setHighlights: Dispatch<SetStateAction<string>>;
-  answers: string;
-  setAnswers: Dispatch<SetStateAction<string>>;
+  description: string; setDescription: Dispatch<SetStateAction<string>>; highlights: string;
+  setHighlights: Dispatch<SetStateAction<string>>; answers: string; setAnswers: Dispatch<SetStateAction<string>>;
 }) {
   return (
     <>

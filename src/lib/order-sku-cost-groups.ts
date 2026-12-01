@@ -7,14 +7,9 @@ export function nameList(numbers: string[]) {
   return `${numbers.slice(0, -1).join(", ")} y ${numbers[numbers.length - 1]}`;
 }
 
-export function skuCostGroups(
-  lines: StoredSkuLine[],
-  current: { cost: number; shipping: number; commissions: number },
-) {
+export function skuCostGroups(lines: StoredSkuLine[], current: { cost: number; shipping: number; commissions: number }) {
   const drift = fichaDrift(lines, { price: null, ...current });
-  const counted: string[] = [];
-  const outside: string[] = [];
-  const collected: string[] = [];
+  const [counted, outside, collected]: string[][] = [[], [], []];
   for (const number of drift.costNumbers) {
     const line = lines.find((item) => item.number === number);
     const scope = skuCostScope(line?.status);

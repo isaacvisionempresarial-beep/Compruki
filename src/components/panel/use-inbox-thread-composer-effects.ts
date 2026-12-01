@@ -3,16 +3,7 @@
 import { useEffect, type Dispatch, type RefObject, type SetStateAction } from "react";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 
-export function useInboxThreadComposerEffects({
-  sendState,
-  draftState,
-  activeId,
-  composerKey,
-  setComposerKey,
-  setDraft,
-  composerRef,
-  withinCustomerWindow,
-}: {
+export function useInboxThreadComposerEffects({ sendState, draftState, activeId, composerKey, setComposerKey, setDraft, composerRef, withinCustomerWindow }: {
   sendState: InboxActionState;
   draftState: InboxActionState;
   activeId: string | null;

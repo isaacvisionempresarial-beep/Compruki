@@ -1,8 +1,5 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import {
-  CONVERSATION_SELECT,
-  type InboxConversation,
-} from "@/server/whatsapp-inbox-core";
+import { CONVERSATION_SELECT, type InboxConversation } from "@/server/whatsapp-inbox-core";
 import type { InboxPressureFilter } from "@/server/whatsapp-inbox-read-counts";
 import {
   applyPressurePredicates,

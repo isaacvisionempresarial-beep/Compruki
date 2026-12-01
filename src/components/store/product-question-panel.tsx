@@ -26,13 +26,7 @@ export function ProductQuestion({ product }: { product: PublicProduct }) {
   return (
     <section aria-labelledby="pregunta-producto">
       <ProductQuestionPanelIntro />
-      <ProductQuestionAskForm
-        question={question}
-        setQuestion={setQuestion}
-        setReply={setReply}
-        canAsk={canAsk}
-        onAsk={ask}
-      />
+      <ProductQuestionAskForm question={question} setQuestion={setQuestion} setReply={setReply} canAsk={canAsk} onAsk={ask} />
       {reply ? <p role="status" className="mt-3 text-xs leading-5 whitespace-pre-line text-ink">{reply}</p> : null}
       <ProductQuestionHandoff
         product={product}

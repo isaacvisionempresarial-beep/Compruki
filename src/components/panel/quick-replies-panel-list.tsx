@@ -6,14 +6,7 @@ import type { QuickReplyRow } from "@/components/panel/quick-replies-panel-share
 type ActionFn = (payload: FormData) => void;
 
 export function QuickRepliesPanelList({
-  replies,
-  editingId,
-  setEditingId,
-  saveAction,
-  deleteAction,
-  saving,
-  deleting,
-  ready,
+  replies, editingId, setEditingId, saveAction, deleteAction, saving, deleting, ready,
 }: {
   replies: QuickReplyRow[];
   editingId: string | null;
@@ -38,9 +31,7 @@ export function QuickRepliesPanelList({
           setEditingId={setEditingId}
           saveAction={saveAction}
           deleteAction={deleteAction}
-          saving={saving}
-          deleting={deleting}
-          ready={ready}
+          saving={saving} deleting={deleting} ready={ready}
         />
       ))}
     </ul>

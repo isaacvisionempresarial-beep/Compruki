@@ -32,16 +32,5 @@ export function useInboxQueuesBuildNav({
     crmTodayQueue,
   });
 
-  return {
-    crmQueue,
-    overdueQueue,
-    crmHighQueue,
-    crmMineQueue,
-    crmTodayQueue,
-    navIsCrm,
-    replyFilter,
-    navQueue,
-    nextReply,
-    prevReply,
-  };
+  return { crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue, navIsCrm, replyFilter, navQueue, nextReply, prevReply };
 }

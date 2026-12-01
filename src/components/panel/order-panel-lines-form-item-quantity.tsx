@@ -3,14 +3,7 @@
 import { moneyInput } from "@/components/panel/order-panel-shared";
 import type { LinesFormItemQuantityProps } from "@/components/panel/order-panel-lines-form-item-quantity-props";
 
-export function LinesFormItemQuantity({
-  line,
-  index,
-  orderId,
-  lines,
-  setLines,
-  canManageOrderMoney,
-}: LinesFormItemQuantityProps) {
+export function LinesFormItemQuantity({ line, index, orderId, lines, setLines, canManageOrderMoney }: LinesFormItemQuantityProps) {
   return (
     <div className="flex items-end gap-2">
       <label className="w-28 shrink-0 text-sm font-semibold" htmlFor={`cantidad-${orderId}-${index}`}>

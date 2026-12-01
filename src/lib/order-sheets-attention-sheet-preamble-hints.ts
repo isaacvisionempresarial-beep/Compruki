@@ -5,12 +5,7 @@ import { costDrift, priceDrift, type PriceGuide } from "@/lib/order-drift";
 
 type AttentionQueueRow = ReturnType<typeof attentionQueues>[number]["rows"][number];
 
-export function attentionSheetHintLines<T extends AttentionOrder>(
-  rows: (predicate: (row: AttentionQueueRow) => boolean) => boolean,
-  canManageOrderMoney: boolean,
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
-) {
+export function attentionSheetHintLines<T extends AttentionOrder>(rows: (predicate: (row: AttentionQueueRow) => boolean) => boolean, canManageOrderMoney: boolean, priceGuides: PriceGuide[], costGuides: CostGuide[]) {
   const lines: string[] = [];
   if (rows((row) => row.cta === "Marqué leído")) {
     lines.push("Si el paso es leer el aviso del comprador, el texto va en ese pedido. Marcarlo no envía mensaje.");

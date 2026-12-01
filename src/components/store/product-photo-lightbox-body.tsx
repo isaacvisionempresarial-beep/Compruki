@@ -5,14 +5,7 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { PhotoSlide } from "@/components/photo-carousel";
 import { ProductPhotoLightboxContent } from "@/components/store/product-photo-lightbox-content";
 
-export function ProductPhotoLightboxBody({
-  product,
-  slides,
-  photo,
-  onPhotoChange,
-  onLightboxOpenChange,
-  dialogRef,
-}: {
+export function ProductPhotoLightboxBody({ product, slides, photo, onPhotoChange, onLightboxOpenChange, dialogRef }: {
   product: PublicProduct;
   slides: PhotoSlide[];
   photo: number;

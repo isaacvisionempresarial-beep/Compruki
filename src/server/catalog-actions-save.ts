@@ -6,10 +6,7 @@ import { assertPanelAccess } from "@/server/panel-auth";
 import { getCatalogProductById, saveProduct } from "@/server/catalog-store";
 import { readCatalogActionMedia, savedProductMessage } from "@/server/catalog-actions-shared";
 import type { SaveProductState } from "@/server/catalog-actions-types";
-import {
-  catalogSavePermissionError,
-  readProductDraftFromForm,
-} from "@/server/catalog-actions-save-draft";
+import { catalogSavePermissionError, readProductDraftFromForm } from "@/server/catalog-actions-save-draft";
 
 export async function saveProductAction(_state: SaveProductState, formData: FormData): Promise<SaveProductState> {
   const access = await assertPanelAccess();
@@ -42,9 +39,5 @@ export async function saveProductAction(_state: SaveProductState, formData: Form
   if (created || previousSku.trim().toUpperCase() !== result.product.sku) {
     redirect(`/panel/catalogo/${result.product.sku}`);
   }
-  return {
-    error: null,
-    productId: result.product.id,
-    message: savedProductMessage(before, result.product),
-  };
+  return { error: null, productId: result.product.id, message: savedProductMessage(before, result.product) };
 }

@@ -5,10 +5,7 @@ import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import { inboxCrmStripActiveMetaFormDuePresetTitle } from "@/components/panel/inbox-crm-strip-active-meta-form-due-preset-title";
 
-export function InboxCrmStripActiveMetaFormDuePreset({
-  activeFollowup,
-  savingCrmMeta,
-}: {
+export function InboxCrmStripActiveMetaFormDuePreset({ activeFollowup, savingCrmMeta }: {
   activeFollowup: PhoneFollowupChip;
   savingCrmMeta: boolean;
 }) {

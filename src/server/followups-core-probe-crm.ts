@@ -1,10 +1,6 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  missingCrmProColumn,
-  missingStageColumn,
-  missingTable,
-} from "@/server/followups-core-types";
+import { missingCrmProColumn, missingStageColumn, missingTable } from "@/server/followups-core-types";
 
 /** True si existe la columna stage (migración 014). */
 export async function probeFollowupPipeline(): Promise<boolean> {

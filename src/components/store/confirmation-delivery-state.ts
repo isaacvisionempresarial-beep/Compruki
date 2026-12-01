@@ -6,13 +6,8 @@ type DeliveryFieldKey = "customerName" | "phone" | "documentId" | "department" |
 
 export function useConfirmationDeliveryDraft(order: CustomerOrder, fields: Record<DeliveryFieldKey, string>) {
   const checked = validateDelivery({
-    customerName: fields.customerName,
-    phone: fields.phone,
-    city: fields.city,
-    department: fields.department,
-    address: fields.address,
-    reference: fields.reference,
-    document: fields.documentId,
+    customerName: fields.customerName, phone: fields.phone, city: fields.city, department: fields.department,
+    address: fields.address, reference: fields.reference, document: fields.documentId,
   });
   const draft = checked.value;
   const unchanged =

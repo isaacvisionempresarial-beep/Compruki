@@ -1,14 +1,8 @@
-export function ProductDescriptionSection({ descriptionIsLong, descriptionParagraphs }: {
-  descriptionIsLong: boolean;
-  descriptionParagraphs: string[];
-}) {
+export function ProductDescriptionSection({ descriptionIsLong, descriptionParagraphs }: { descriptionIsLong: boolean; descriptionParagraphs: string[] }) {
   if (!descriptionIsLong) return null;
   return (
-    <section
-      id="descripcion"
+    <section id="descripcion" style={{ animationDelay: "240ms" }} aria-label="Descripción"
       className="store-rise elevate-1 mt-3 scroll-mt-16 rounded-[14px] border border-line bg-card px-3 py-3"
-      style={{ animationDelay: "240ms" }}
-      aria-label="Descripción"
     >
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Texto</p>
       <h2 className="mt-0.5 text-base font-extrabold tracking-tight">Descripción</h2>

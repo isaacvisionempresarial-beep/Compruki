@@ -1,15 +1,9 @@
 import { describe, expect, it } from "vitest";
-import {
-  buildCustomerMessageTemplate,
-  parseOpenAICustomerDraft,
-} from "@/server/agent-customer-draft";
+import { buildCustomerMessageTemplate, parseOpenAICustomerDraft } from "@/server/agent-customer-draft";
 import type { StoreOrder } from "@/lib/store-order";
 
 const order = {
-  id: "1",
-  number: "PED-1001",
-  idempotencyKey: "k",
-  viewToken: "t",
+  id: "1", number: "PED-1001", idempotencyKey: "k", viewToken: "t",
   status: "confirmado",
   collected: false,
   createdAt: "2026-11-24T12:00:00.000Z",

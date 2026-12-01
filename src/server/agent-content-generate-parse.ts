@@ -1,8 +1,4 @@
-import {
-  type ContentChannel,
-  type ContentDraft,
-  type ProductFacts,
-} from "@/server/agent-content-types";
+import { type ContentChannel, type ContentDraft, type ProductFacts } from "@/server/agent-content-types";
 
 export function scrubPublicDraft(value: string) {
   return value

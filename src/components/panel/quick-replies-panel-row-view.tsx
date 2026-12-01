@@ -32,13 +32,8 @@ export function QuickRepliesPanelRowView({
         <p className="mt-0.5 line-clamp-2 text-muted">{entry.text}</p>
       </div>
       <QuickRepliesPanelRowViewActions
-        entry={entry}
-        setEditingId={setEditingId}
-        saveAction={saveAction}
-        deleteAction={deleteAction}
-        saving={saving}
-        deleting={deleting}
-        ready={ready}
+        entry={entry} setEditingId={setEditingId} saveAction={saveAction} deleteAction={deleteAction} saving={saving}
+        deleting={deleting} ready={ready}
       />
     </div>
   );

@@ -15,14 +15,8 @@ export async function draftOwnerAnswerForOpenQuestion(input: {
 
   const result = await draftOwnerProductAnswer(
     {
-      sku: product.sku,
-      title: product.title,
-      description: product.description,
-      highlights: product.highlights,
-      answers: product.answers,
-      price: product.price,
-      available: product.available,
-      variants: product.variants,
+      sku: product.sku, title: product.title, description: product.description, highlights: product.highlights,
+      answers: product.answers, price: product.price, available: product.available, variants: product.variants,
       sizeKind: product.sizeKind,
     },
     input.question,

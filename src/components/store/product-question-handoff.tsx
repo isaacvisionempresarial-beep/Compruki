@@ -4,14 +4,7 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { SendProductQuestionState } from "@/server/product-question-actions";
 import { ProductQuestionHandoffStatus } from "@/components/store/product-question-handoff-status";
 
-export function ProductQuestionHandoff({
-  product,
-  question,
-  needsHandoff,
-  handoffState,
-  handoffAction,
-  handoffPending,
-}: {
+export function ProductQuestionHandoff({ product, question, needsHandoff, handoffState, handoffAction, handoffPending }: {
   product: PublicProduct;
   question: string;
   needsHandoff: boolean;

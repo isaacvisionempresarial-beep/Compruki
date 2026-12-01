@@ -1,12 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  PRODUCT_MEDIA_BUCKET,
-  localAssetPath,
-  mediaObjectKey,
-  type MediaContentType,
-} from "@/server/product-media-keys";
+import { PRODUCT_MEDIA_BUCKET, localAssetPath, mediaObjectKey, type MediaContentType } from "@/server/product-media-keys";
 
 export async function downloadProductMedia(
   productId: string,

@@ -2,10 +2,7 @@
 
 import { probeInboxTables } from "@/server/whatsapp-inbox";
 import { requireWhatsAppAccess } from "@/server/whatsapp-inbox-pack-core";
-import {
-  inboxPanelDataTableMissing,
-  inboxPanelDataWithoutAccess,
-} from "@/server/whatsapp-inbox-pack-load-panel-empty";
+import { inboxPanelDataTableMissing, inboxPanelDataWithoutAccess } from "@/server/whatsapp-inbox-pack-load-panel-empty";
 import { assembleInboxPanelData } from "@/server/whatsapp-inbox-pack-load-panel-assemble";
 import { resolveInboxPanelBoot } from "@/server/whatsapp-inbox-pack-load-panel-boot";
 

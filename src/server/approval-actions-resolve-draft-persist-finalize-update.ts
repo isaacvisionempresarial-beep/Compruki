@@ -17,12 +17,8 @@ export async function finalizeContentDraftReview(input: {
   let { data, error } = await supabase
     .from("content_drafts")
     .update({
-      review_status: input.reviewStatus,
-      title: input.title,
-      body: input.body,
-      cta: input.cta,
-      reviewed_by: input.reviewedBy,
-      reviewed_at: input.reviewedAt,
+      review_status: input.reviewStatus, title: input.title, body: input.body, cta: input.cta,
+      reviewed_by: input.reviewedBy, reviewed_at: input.reviewedAt,
     })
     .eq("tenant_id", input.tenantId)
     .eq("id", input.id)
@@ -36,12 +32,7 @@ export async function finalizeContentDraftReview(input: {
     error = retry.error;
   }
 
-  if (error) {
-    return {
-      error: draftReviewSchemaHint(error.message) ?? error.message,
-      draft: null,
-    };
-  }
+  if (error) return { error: draftReviewSchemaHint(error.message) ?? error.message, draft: null };
   if (!data) return { error: "Ese borrador ya no está pendiente.", draft: null };
   return { error: null, draft: data as PendingContentDraftRow };
 }

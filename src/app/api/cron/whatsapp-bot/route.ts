@@ -12,10 +12,7 @@ async function run(request: Request) {
   }
   try {
     const tenantId = await getPilotTenantId();
-    const result = await runWhatsAppBotMaintenance(tenantId, {
-      reengageLimit: 20,
-      handoffLimit: 30,
-    });
+    const result = await runWhatsAppBotMaintenance(tenantId, { reengageLimit: 20, handoffLimit: 30 });
     return NextResponse.json({
       ok: true,
       tenantId,
@@ -26,13 +23,8 @@ async function run(request: Request) {
       at: new Date().toISOString(),
     });
   } catch (error) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: error instanceof Error ? error.message.slice(0, 200) : "cron-fail",
-      },
-      { status: 500 },
-    );
+    const message = error instanceof Error ? error.message.slice(0, 200) : "cron-fail";
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }
 

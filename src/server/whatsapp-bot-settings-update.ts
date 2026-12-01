@@ -1,17 +1,10 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import {
-  missingWhatsAppBotSettingsTable,
-  WHATSAPP_BOT_SETTINGS_DEFAULTS,
-} from "@/server/whatsapp-bot-settings-map";
+import { missingWhatsAppBotSettingsTable, WHATSAPP_BOT_SETTINGS_DEFAULTS } from "@/server/whatsapp-bot-settings-map";
 
 export async function updateWhatsAppBotSettings(input: {
-  enabled?: boolean;
-  handoffRetryMinutes?: number;
-  handoffEscalateMinutes?: number;
-  dailySendCap?: number;
-  reengageEnabled?: boolean;
-  reengageHoursBeforeClose?: number;
+  enabled?: boolean; handoffRetryMinutes?: number; handoffEscalateMinutes?: number;
+  dailySendCap?: number; reengageEnabled?: boolean; reengageHoursBeforeClose?: number;
 }): Promise<{ error: string | null }> {
   const tenantId = await getPilotTenantId();
   const supabase = createAdminSupabase();

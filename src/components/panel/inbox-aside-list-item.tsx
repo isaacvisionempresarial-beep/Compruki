@@ -8,14 +8,7 @@ import {
 } from "@/components/panel/inbox-aside-list-item-derived";
 import type { InboxAsideListItemProps } from "@/components/panel/inbox-aside-list-item-props";
 
-export function InboxAsideListItem({
-  item,
-  activeId,
-  crmChip,
-  nowTick,
-  openConversation,
-  assigneeName,
-}: InboxAsideListItemProps) {
+export function InboxAsideListItem({ item, activeId, crmChip, nowTick, openConversation, assigneeName }: InboxAsideListItemProps) {
   const { awaiting, windowLeft } = inboxAsideListItemDerived(item, nowTick);
 
   return (

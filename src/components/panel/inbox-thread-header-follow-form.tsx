@@ -10,10 +10,7 @@ export function InboxThreadHeaderFollowForm({ active, followAction, following }:
       <input type="hidden" name="conversationId" value={active.id} />
       <input type="hidden" name="assignSelf" value="1" />
       <input
-        name="note"
-        placeholder="Nota…"
-        aria-label="Nota para seguimiento"
-        maxLength={400}
+        name="note" placeholder="Nota…" aria-label="Nota para seguimiento" maxLength={400}
         className={cx(ctrl, "min-w-[8rem] flex-1")}
       />
       <select

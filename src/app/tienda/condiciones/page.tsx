@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import {
-  conditionsDescription,
-  conditionsHeroCopy,
-} from "@/app/tienda/condiciones/condiciones-content";
+import { conditionsDescription, conditionsHeroCopy } from "@/app/tienda/condiciones/condiciones-content";
 import { ConditionsDetail } from "@/app/tienda/condiciones/condiciones-detail";
 import { ConditionsSummary } from "@/app/tienda/condiciones/condiciones-summary";
 

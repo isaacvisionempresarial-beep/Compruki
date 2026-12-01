@@ -4,13 +4,7 @@ import { AttentionSheetQueueRow } from "@/components/panel/attention-sheet-queue
 import type { AttentionSheetQueuesProps } from "@/components/panel/attention-sheet-queues-props";
 
 export function AttentionSheetQueues({
-  queues,
-  canManageOrderMoney,
-  priceGuides,
-  costGuides,
-  copiedId,
-  failedId,
-  onCopy,
+  queues, canManageOrderMoney, priceGuides, costGuides, copiedId, failedId, onCopy,
 }: AttentionSheetQueuesProps) {
   return (
     <>

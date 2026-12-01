@@ -6,15 +6,7 @@ import { AccountProfileSectionNotify } from "@/components/store/account-profile-
 import type { AccountProfileSectionFieldsProps } from "@/components/store/account-profile-section-fields-props";
 
 export function AccountProfileSectionFields({
-  nameValue,
-  setNameValue,
-  phoneValue,
-  setPhoneValue,
-  notifyMail,
-  setNotifyMail,
-  pending,
-  error,
-  message,
+  nameValue, setNameValue, phoneValue, setPhoneValue, notifyMail, setNotifyMail, pending, error, message,
 }: AccountProfileSectionFieldsProps) {
   return (
     <>

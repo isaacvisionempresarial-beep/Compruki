@@ -1,9 +1,5 @@
 import { bogotaNow } from "@/lib/catalog";
-import {
-  validateDelivery,
-  type DeliveryDraft,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { validateDelivery, type DeliveryDraft, type StoreOrder } from "@/lib/store-order";
 import { keptTotalNote, newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 
 export async function correctDeliveryByCustomer(id: string, token: string, input: DeliveryDraft) {
@@ -34,9 +30,7 @@ export async function correctDeliveryByCustomer(id: string, token: string, input
     document: next.document || undefined,
     history: [
       {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName: current.customerName,
+        id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName,
         summary: keptTotalNote("Corrigió sus datos de entrega."),
       },
       ...current.history,

@@ -16,30 +16,19 @@ export async function loadCachedInboxMedia(
       .from(WHATSAPP_INBOX_MEDIA_BUCKET)
       .download(inboxMediaKey(tenantId, messageId));
     if (error || !data) return null;
-    return {
-      bytes: await data.arrayBuffer(),
-      mimeType: data.type || "application/octet-stream",
-    };
+    return { bytes: await data.arrayBuffer(), mimeType: data.type || "application/octet-stream" };
   } catch {
     return null;
   }
 }
 
-export async function saveCachedInboxMedia(
-  tenantId: string,
-  messageId: string,
-  bytes: ArrayBuffer,
-  mimeType: string,
-) {
+export async function saveCachedInboxMedia(tenantId: string, messageId: string, bytes: ArrayBuffer, mimeType: string) {
   try {
     const supabase = createAdminSupabase();
     const type = mimeType.trim() || "application/octet-stream";
     const { error } = await supabase.storage
       .from(WHATSAPP_INBOX_MEDIA_BUCKET)
-      .upload(inboxMediaKey(tenantId, messageId), bytes, {
-        contentType: type,
-        upsert: true,
-      });
+      .upload(inboxMediaKey(tenantId, messageId), bytes, { contentType: type, upsert: true });
     if (error) return false;
     return true;
   } catch {

@@ -2,12 +2,7 @@ import { formatCop } from "@/lib/format";
 import type { AgentMonthSpend } from "@/server/agent-gateway";
 import type { AgentBudgetRoleCard } from "@/components/panel/agent-budget-config-form-types";
 
-export function AgentBudgetConfigFormHeader({
-  role,
-  spend,
-  enabled,
-  budget,
-}: {
+export function AgentBudgetConfigFormHeader({ role, spend, enabled, budget }: {
   role: AgentBudgetRoleCard;
   spend: AgentMonthSpend;
   enabled: boolean;

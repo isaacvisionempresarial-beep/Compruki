@@ -15,9 +15,7 @@ export async function probePushSubscriptionsTable(): Promise<boolean> {
   }
 }
 
-export async function listTenantPushSubscriptions(
-  tenantId: string,
-): Promise<PushSubscriptionRecord[]> {
+export async function listTenantPushSubscriptions(tenantId: string): Promise<PushSubscriptionRecord[]> {
   const supabase = createAdminSupabase();
   const { data, error } = await supabase
     .from("panel_push_subscriptions")
@@ -26,12 +24,8 @@ export async function listTenantPushSubscriptions(
 
   if (error || !data) return [];
   return data.map((row) => ({
-    id: String(row.id),
-    tenantId: String(row.tenant_id),
-    userId: String(row.user_id),
-    endpoint: String(row.endpoint),
-    p256dh: String(row.p256dh),
-    auth: String(row.auth),
+    id: String(row.id), tenantId: String(row.tenant_id), userId: String(row.user_id),
+    endpoint: String(row.endpoint), p256dh: String(row.p256dh), auth: String(row.auth),
   }));
 }
 

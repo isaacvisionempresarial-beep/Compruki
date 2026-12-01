@@ -19,11 +19,7 @@ export async function pack(
     selected ? listInboxMessages(tenantId, selected) : Promise.resolve([] as InboxMessage[]),
     activePhone
       ? contextForActivePhone(activePhone, followups)
-      : Promise.resolve({
-          shown: [] as PhoneOrderChip[],
-          extra: 0,
-          followups: [] as PhoneFollowupChip[],
-        }),
+      : Promise.resolve({ shown: [] as PhoneOrderChip[], extra: 0, followups: [] as PhoneFollowupChip[] }),
   ]);
   if (selected) await markConversationRead(tenantId, selected).catch(() => undefined);
   return {

@@ -18,11 +18,7 @@ export function LinesFormItemVariant({ line, index, orderId, product, choiceEpoc
           setLines((current) =>
             current.map((item, position) =>
               position === index
-                ? {
-                    ...item,
-                    variant: event.target.value,
-                    sizeKind: event.target.value ? product.sizeKind ?? undefined : undefined,
-                  }
+                ? { ...item, variant: event.target.value, sizeKind: event.target.value ? product.sizeKind ?? undefined : undefined }
                 : item,
             ),
           )

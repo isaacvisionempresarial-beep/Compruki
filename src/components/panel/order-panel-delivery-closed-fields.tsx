@@ -1,13 +1,7 @@
 import { freightInput } from "@/components/panel/order-panel-shared";
 import { ClosedDepartmentPreview } from "@/components/panel/order-panel-delivery-closed-fields-preview";
 
-export function ClosedDepartmentFormFields({
-  orderId,
-  department,
-  setDepartment,
-  colombiaDepartments,
-  previewText,
-}: {
+export function ClosedDepartmentFormFields({ orderId, department, setDepartment, colombiaDepartments, previewText }: {
   orderId: string;
   department: string;
   setDepartment: (value: string) => void;

@@ -1,18 +1,7 @@
 import { ConfirmationDeliveryAddressRegion } from "@/components/store/confirmation-delivery-address-region";
 import { ConfirmationDeliveryAddressStreet } from "@/components/store/confirmation-delivery-address-street";
 
-export function ConfirmationDeliveryAddressPlace({
-  department,
-  setDepartment,
-  city,
-  setCity,
-  address,
-  setAddress,
-  reference,
-  setReference,
-  departments,
-  cities,
-}: {
+export function ConfirmationDeliveryAddressPlace({ department, setDepartment, city, setCity, address, setAddress, reference, setReference, departments, cities }: {
   department: string;
   setDepartment: (value: string) => void;
   city: string;

@@ -21,16 +21,11 @@ export function ClosedDepartmentForm({ order }: { order: StoreOrder }) {
       <input type="hidden" name="orderId" value={order.id} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cerrado</p>
       <ClosedDepartmentFormFields
-        orderId={order.id}
-        department={department}
-        setDepartment={setDepartment}
-        colombiaDepartments={colombiaDepartments}
-        previewText={previewText}
+        orderId={order.id} department={department} setDepartment={setDepartment}
+        colombiaDepartments={colombiaDepartments} previewText={previewText}
       />
       {departmentState.orderId === order.id && departmentState.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {departmentState.error}
-        </p>
+        <p role="alert" className="text-sm font-semibold text-danger">{departmentState.error}</p>
       ) : null}
       <FormTools>
         <button

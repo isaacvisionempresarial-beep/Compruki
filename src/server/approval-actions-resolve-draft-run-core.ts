@@ -35,15 +35,6 @@ export async function resolveDraftCore(
   if (finalized.error || !finalized.draft) return { error: finalized.error ?? "Ese borrador ya no está pendiente.", message: null };
 
   return finishResolvedDraft({
-    decision,
-    userId,
-    actorName,
-    data: finalized.draft,
-    title,
-    body,
-    cta,
-    edited,
-    tenantId,
-    id,
+    decision, userId, actorName, data: finalized.draft, title, body, cta, edited, tenantId, id,
   });
 }

@@ -2,18 +2,8 @@
 export * from "@/lib/store-order-exports-customer";
 
 export type { OrderAction } from "@/lib/order-actions";
-export {
-  applyOrderAction,
-  needsCustomerReason,
-  ownerOnlyOrderIntent,
-} from "@/lib/order-actions";
-export {
-  canEditDelivery,
-  canEditLines,
-  missingDepartmentNote,
-  needsClosedDepartment,
-  needsDepartment,
-} from "@/lib/order-edit-gates";
+export { applyOrderAction, needsCustomerReason, ownerOnlyOrderIntent } from "@/lib/order-actions";
+export { canEditDelivery, canEditLines, missingDepartmentNote, needsClosedDepartment, needsDepartment } from "@/lib/order-edit-gates";
 export type { SizeGuide } from "@/lib/order-size";
 export {
   confirmQueueNote,

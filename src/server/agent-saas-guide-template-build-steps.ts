@@ -18,9 +18,7 @@ export function buildSaasGuideSteps(progress: OnboardingProgress): string[] {
       : "El flujo de pedidos está listo. Un pedido de prueba confirma captura y seguimiento.",
   );
   if (progress.pendingApprovals > 0) {
-    steps.push(
-      `Hay ${progress.pendingApprovals} pendiente(s) humano(s) en Centro de agentes. Aprobar o rechazar no cobra en la tienda.`,
-    );
+    steps.push(`Hay ${progress.pendingApprovals} pendiente(s) humano(s) en Centro de agentes. Aprobar o rechazar no cobra en la tienda.`);
   } else {
     steps.push("No hay pendientes humanos abiertos. Los borradores de agentes siguen esperando tu revisión cuando salgan.");
   }
@@ -31,9 +29,7 @@ export function buildSaasGuideSteps(progress: OnboardingProgress): string[] {
   } else {
     steps.push("La prueba de modelo respondió. Los borradores pueden usar OpenAI con costo estimado en corridas.");
   }
-  steps.push(
-    "Sincronización externa sigue desconectada a propósito. Pedidos y checkout no dependen de ella.",
-  );
+  steps.push("Sincronización externa sigue desconectada a propósito. Pedidos y checkout no dependen de ella.");
   return steps;
 }
 

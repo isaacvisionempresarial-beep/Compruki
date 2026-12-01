@@ -1,11 +1,6 @@
 import type { OrderStatus } from "@/lib/demo-data";
 
-export type CostGuide = {
-  sku: string;
-  cost: number;
-  shipping: number;
-  commissions: number;
-};
+export type CostGuide = { sku: string; cost: number; shipping: number; commissions: number };
 
 export type CostLine = {
   sku: string;

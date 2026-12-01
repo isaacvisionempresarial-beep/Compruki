@@ -5,12 +5,7 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { CartLine } from "@/components/store/cart-state";
 import { CartItemRowInfoTitleMeta } from "@/components/store/cart-item-row-info-title-meta";
 
-export function CartItemRowInfoTitle({
-  line,
-  product,
-  unit,
-  onRemove,
-}: {
+export function CartItemRowInfoTitle({ line, product, unit, onRemove }: {
   line: CartLine;
   product: PublicProduct | null;
   unit: number | null;

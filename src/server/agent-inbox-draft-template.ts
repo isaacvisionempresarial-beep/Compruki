@@ -4,10 +4,8 @@ import type { InboxReplyDraft } from "@/server/agent-inbox-draft-types";
 
 export function scrub(text: string) {
   return text
-    .replace(/\bDropi\b/gi, "")
-    .replace(/\bOpenAI\b/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "")
+    .replace(/\s+/g, " ").trim();
 }
 
 export function firstNameFrom(contactName: string) {
@@ -19,8 +17,7 @@ export function firstNameFrom(contactName: string) {
 /** Borrador local sin OpenAI (siempre disponible). */
 export function buildInboxReplyTemplate(input: {
   contactName: string;
-  messages: InboxMessage[];
-  orders: PhoneOrderChip[];
+  messages: InboxMessage[]; orders: PhoneOrderChip[];
   botQueue?: null | "handoff" | "escalated";
 }): InboxReplyDraft {
   const hello = firstNameFrom(input.contactName);

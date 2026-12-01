@@ -1,12 +1,6 @@
 import type { WhatsAppActionState } from "@/server/whatsapp-actions-types";
-import {
-  persistTestOutbound,
-  sendTestOutbound,
-} from "@/server/whatsapp-actions-send-dispatch-outbound";
-import {
-  whatsAppTestSendFailure,
-  whatsAppTestSendSuccess,
-} from "@/server/whatsapp-actions-send-dispatch-result";
+import { persistTestOutbound, sendTestOutbound } from "@/server/whatsapp-actions-send-dispatch-outbound";
+import { whatsAppTestSendFailure, whatsAppTestSendSuccess } from "@/server/whatsapp-actions-send-dispatch-result";
 
 export async function dispatchWhatsAppTestSend(
   tenantId: string,

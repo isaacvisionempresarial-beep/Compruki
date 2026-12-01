@@ -23,17 +23,12 @@ export async function pickProductImages(event: ChangeEvent<HTMLInputElement>, ct
   let reduced = false;
   for (const file of picked) {
     const result = await prepareProductImage(file);
-    if ("error" in result) {
-      ctx.setImageError(result.error);
-      return;
-    }
+    if ("error" in result) return ctx.setImageError(result.error);
     prepared.push(result.file);
     reduced = reduced || result.reduced;
   }
   const transfer = new DataTransfer();
-  if (ctx.imagesRef.current?.files) {
-    for (const file of ctx.imagesRef.current.files) transfer.items.add(file);
-  }
+  if (ctx.imagesRef.current?.files) for (const file of ctx.imagesRef.current.files) transfer.items.add(file);
   for (const file of prepared) transfer.items.add(file);
   if (ctx.imagesRef.current) ctx.imagesRef.current.files = transfer.files;
   const urls = prepared.map((file) => URL.createObjectURL(file));

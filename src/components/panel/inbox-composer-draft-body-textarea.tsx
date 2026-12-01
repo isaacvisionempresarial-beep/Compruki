@@ -2,15 +2,7 @@
 
 import type { InboxComposerDraftProps } from "@/components/panel/inbox-composer-draft-props";
 
-export function InboxComposerDraftBodyTextarea({
-  activeId,
-  composerKey,
-  composerRef,
-  draft,
-  setDraft,
-  withinCustomerWindow,
-  maybeSignalTyping,
-}: Pick<
+export function InboxComposerDraftBodyTextarea({ activeId, composerKey, composerRef, draft, setDraft, withinCustomerWindow, maybeSignalTyping }: Pick<
   InboxComposerDraftProps,
   "activeId" | "composerKey" | "composerRef" | "draft" | "setDraft" | "withinCustomerWindow" | "maybeSignalTyping"
 >) {

@@ -12,9 +12,7 @@ import { parsePlaceOrderLines } from "@/server/store-actions-place-order-parse";
 
 export async function placeOrderAction(_state: PlaceOrderState, formData: FormData): Promise<PlaceOrderState> {
   const session = await assertCustomerSession();
-  if (!session) {
-    return { error: "Entra con tu cuenta para dejar el pedido. No se creó. Nadie cobra en la tienda." };
-  }
+  if (!session) return { error: "Entra con tu cuenta para dejar el pedido. No se creó. Nadie cobra en la tienda." };
 
   const parsed = parsePlaceOrderLines(formData);
   if ("error" in parsed) return { error: parsed.error };
@@ -36,9 +34,7 @@ export async function placeOrderAction(_state: PlaceOrderState, formData: FormDa
     { userId: session.user.id, email: session.profile.email || session.user.email || "" },
   );
 
-  if (result.error || !result.order) {
-    return { error: result.error ?? "No se pudo registrar el pedido." };
-  }
+  if (result.error || !result.order) return { error: result.error ?? "No se pudo registrar el pedido." };
 
   await saveCustomerCart(session.user.id, []);
   refreshOrderScreens();

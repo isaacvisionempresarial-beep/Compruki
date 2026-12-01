@@ -19,24 +19,18 @@ export function ConnectionsAdvertisementPanel({ advertisement, inspect, inspecti
             type="submit"
             title="No autoriza la cuenta ni pide la contraseña."
             disabled={inspecting}
-            className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-canvas ${
-              inspecting ? "cursor-wait opacity-70" : ""
-            }`}
+            className={`inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-canvas ${inspecting ? "cursor-wait opacity-70" : ""}`}
           >
             {inspecting ? "Consultando…" : "Ver anuncio oficial"}
           </button>
         </nav>
       </form>
       {advertisement?.detail ? (
-        <p className="mt-3 text-sm leading-5 text-ink" role="status">
-          {advertisement.detail}
-        </p>
+        <p className="mt-3 text-sm leading-5 text-ink" role="status">{advertisement.detail}</p>
       ) : (
         <div className="mt-3">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm leading-5 text-muted" role="status">
-            Todavía no hay un anuncio en esta visita.
-          </p>
+          <p className="mt-0.5 text-sm leading-5 text-muted" role="status">Todavía no hay un anuncio en esta visita.</p>
         </div>
       )}
     </section>

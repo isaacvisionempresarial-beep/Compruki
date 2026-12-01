@@ -1,5 +1,6 @@
 /** Re-exports de billing / costos de pedido. */
 export type { CostGuide, PriceGuide, SkuCostScope, StoredSkuLine } from "@/lib/store-order-billing";
+export * from "@/lib/store-order-exports-billing-more";
 export {
   accountHoldNote,
   adoptCatalogCosts,
@@ -21,24 +22,4 @@ export {
   fichaDriftNote,
   lineMargin,
   needsCatalogCost,
-  orderCostCopyNote,
-  orderMargin,
-  orderPriceStayNote,
-  orderRealizedMargin,
-  outsideCostCopyNote,
-  periodCostShiftNote,
-  previewMarginsWithCatalogCosts,
-  previewMarginsWithFreight,
-  priceDrift,
-  priceDriftNote,
-  readyCostGuide,
-  recordedReturnFreight,
-  resultDriftNote,
-  shippingClearedSummary,
-  skuCostGroupNote,
-  skuCostGroups,
-  skuCostPreviewNote,
-  skuCostScope,
-  storedSkuLines,
-  storedUtilityCaveat,
 } from "@/lib/store-order-billing";

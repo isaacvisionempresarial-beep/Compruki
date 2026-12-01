@@ -5,12 +5,7 @@ import { InboxAsideListItemBadgesBotQueue } from "@/components/panel/inbox-aside
 import type { InboxAsideListItemBadgesProps } from "@/components/panel/inbox-aside-list-item-badges-props";
 
 export function InboxAsideListItemBadges({
-  item,
-  activeId,
-  crmChip,
-  nowTick,
-  awaiting,
-  windowLeft,
+  item, activeId, crmChip, nowTick, awaiting, windowLeft,
 }: InboxAsideListItemBadgesProps) {
   return (
     <span className="flex shrink-0 items-center gap-1">
@@ -28,9 +23,7 @@ export function InboxAsideListItemBadges({
         </span>
       ) : null}
       {item.unreadCount > 0 ? (
-        <span className="rounded-full bg-accent px-1 text-[10px] font-bold text-primary-dark">
-          {item.unreadCount}
-        </span>
+        <span className="rounded-full bg-accent px-1 text-[10px] font-bold text-primary-dark">{item.unreadCount}</span>
       ) : null}
       {item.lastMessageAt ? (
         <span className="text-[9px] font-semibold text-muted tabular-nums" title={item.lastMessageAt}>

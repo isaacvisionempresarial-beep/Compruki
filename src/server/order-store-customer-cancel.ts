@@ -1,9 +1,5 @@
 import { bogotaNow } from "@/lib/catalog";
-import {
-  applyOrderAction,
-  validateCustomerReason,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { applyOrderAction, validateCustomerReason, type StoreOrder } from "@/lib/store-order";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 
 export async function cancelOrderByCustomer(id: string, token: string, rawReason: string) {

@@ -29,15 +29,8 @@ export function AccountProfileSection({ displayName, email, phone, emailOrderUpd
       <AccountProfileSectionHeader email={email} />
       <form action={action} className="mt-3 grid gap-2.5">
         <AccountProfileSectionFields
-          nameValue={nameValue}
-          setNameValue={setNameValue}
-          phoneValue={phoneValue}
-          setPhoneValue={setPhoneValue}
-          notifyMail={notifyMail}
-          setNotifyMail={setNotifyMail}
-          pending={pending}
-          error={state.error}
-          message={state.message}
+          nameValue={nameValue} setNameValue={setNameValue} phoneValue={phoneValue} setPhoneValue={setPhoneValue}
+          notifyMail={notifyMail} setNotifyMail={setNotifyMail} pending={pending} error={state.error} message={state.message}
         />
       </form>
       <AccountProfileLinks />

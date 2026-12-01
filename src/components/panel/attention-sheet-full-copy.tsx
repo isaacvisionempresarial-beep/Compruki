@@ -12,16 +12,13 @@ export function AttentionSheetFullCopy({ fullText }: AttentionSheetFullCopyProps
 
   async function copy() {
     const ok = await attentionSheetCopyText(fullText);
-    setCopied(ok);
-    setFailed(!ok);
+    setCopied(ok); setFailed(!ok);
   }
 
   return (
     <div className="elevate-1 rounded-[14px] border border-dashed border-line bg-card px-3 py-2.5">
       <p className="text-sm font-semibold">¿Necesitas pegar toda la cola de una vez?</p>
-      <p className="mt-0.5 text-xs leading-5 text-muted">
-        Solo si vas a pegar el listado completo en otro lado. Con muchos pedidos conviene copiar uno por uno.
-      </p>
+      <p className="mt-0.5 text-xs leading-5 text-muted">Solo si vas a pegar el listado completo en otro lado. Con muchos pedidos conviene copiar uno por uno.</p>
       <nav aria-label="Cola completa" className="mt-2 flex flex-wrap items-center gap-2">
         <button
           type="button"

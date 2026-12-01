@@ -5,14 +5,10 @@ import { insertContentDraftRow } from "@/server/agent-content-store-save-insert"
 import { mapInsertedContentDraft } from "@/server/agent-content-store-save-map";
 
 export async function persistContentDraft(input: {
-  facts: ProductFacts;
-  channel: ContentChannel;
-  title: string;
-  body: string;
-  cta: string;
+  facts: ProductFacts; channel: ContentChannel;
+  title: string; body: string; cta: string;
   source: ContentDraftSource;
-  createdBy?: string | null;
-  authorName?: string | null;
+  createdBy?: string | null; authorName?: string | null;
 }): Promise<{ error: string | null; draft: SavedContentDraft | null }> {
   try {
     const tenantId = await getPilotTenantId();

@@ -4,15 +4,7 @@ import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { InboxAsideListItem } from "@/components/panel/inbox-aside-list-item";
 
-export function InboxAsideConversationList({
-  visible,
-  conversations,
-  crmById,
-  activeId,
-  nowTick,
-  openConversation,
-  assigneeName,
-}: {
+export function InboxAsideConversationList({ visible, conversations, crmById, activeId, nowTick, openConversation, assigneeName }: {
   visible: InboxConversation[];
   conversations: InboxConversation[];
   crmById: Record<string, PhoneFollowupChip>;

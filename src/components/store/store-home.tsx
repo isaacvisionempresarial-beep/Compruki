@@ -8,13 +8,7 @@ import { StoreHomeHeroSection } from "@/components/store/store-home-hero-section
 import { StoreHomeHowToSection } from "@/components/store/store-home-how-to-section";
 import { useStoreHomeFilters } from "@/components/store/store-home-filters";
 
-export function StoreHome({
-  products,
-  identity,
-}: {
-  products: PublicProduct[];
-  identity: StoreIdentity;
-}) {
+export function StoreHome({ products, identity }: { products: PublicProduct[]; identity: StoreIdentity }) {
   const tagline = storePublicTagline(identity);
   const contactHref = identity.whatsapp
     ? whatsAppHref(identity.whatsapp, `Hola. Escribo por ${identity.name}.`)
@@ -34,14 +28,8 @@ export function StoreHome({
         <StoreHomeHowToSection />
 
         <StoreHomeCatalogSection
-          products={products}
-          visible={visible}
-          query={query}
-          setQuery={setQuery}
-          category={category}
-          setCategory={setCategory}
-          categories={categories}
-          hasUncategorized={hasUncategorized}
+          products={products} visible={visible} query={query} setQuery={setQuery}
+          category={category} setCategory={setCategory} categories={categories} hasUncategorized={hasUncategorized}
         />
       </div>
     </div>

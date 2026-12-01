@@ -2,12 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { assignConversation } from "@/server/whatsapp-inbox";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 
 export async function assignInboxConversationAction(
   _state: InboxActionState,

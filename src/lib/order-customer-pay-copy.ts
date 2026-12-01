@@ -1,16 +1,12 @@
 import type { OrderStatus } from "@/lib/demo-data";
 
 export function payableTotalLabel(status: OrderStatus) {
-  if (status === "cancelado" || status === "devuelto" || status === "entregado" || status === "incidencia") {
-    return "Total guardado";
-  }
+  if (status === "cancelado" || status === "devuelto" || status === "entregado" || status === "incidencia") return "Total guardado";
   return "Total al recibir";
 }
 
 export function customerPayLine(status: OrderStatus, collected = false) {
-  if (status === "cancelado" || status === "devuelto") {
-    return "Ya no se paga al recibir. Nadie cobra en la tienda. El total guardado no cambió. ";
-  }
+  if (status === "cancelado" || status === "devuelto") return "Ya no se paga al recibir. Nadie cobra en la tienda. El total guardado no cambió. ";
   if (status === "entregado") {
     return collected
       ? "La tienda anotó el cobro contra entrega. Nadie lo cobró en esta tienda. El total guardado no cambió. "

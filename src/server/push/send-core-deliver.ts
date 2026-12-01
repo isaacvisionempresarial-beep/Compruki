@@ -1,10 +1,5 @@
 import { setVapidDetails } from "web-push";
-import {
-  pushVapidConfigured,
-  pushVapidPrivateKey,
-  pushVapidPublicKey,
-  pushVapidSubject,
-} from "@/server/push/env";
+import { pushVapidConfigured, pushVapidPrivateKey, pushVapidPublicKey, pushVapidSubject } from "@/server/push/env";
 import { listTenantPushSubscriptions } from "@/server/push/subscriptions";
 import type { PanelPushPayload } from "@/server/push/send-types";
 import { deliverPushToSubscription } from "@/server/push/send-core-deliver-one";

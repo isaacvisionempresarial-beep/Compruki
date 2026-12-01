@@ -6,19 +6,7 @@ import type { StoreShellBodyProps } from "@/components/store/store-shell-body-pr
 import { cx } from "@/lib/cx";
 
 export function StoreShellBody({
-  children,
-  identity,
-  accountLabel,
-  contactHref,
-  productPage,
-  showBenefits,
-  shellWidth,
-  ready,
-  count,
-  pathname,
-  home,
-  order,
-  cart,
+  children, identity, accountLabel, contactHref, productPage, showBenefits, shellWidth, ready, count, pathname, home, order, cart,
 }: StoreShellBodyProps) {
   return (
     <div className="store-surface min-h-dvh">

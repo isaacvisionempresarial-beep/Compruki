@@ -22,9 +22,7 @@ export async function syncCustomerCartAction(localLinesJson: string): Promise<Sy
   const server = await loadCustomerCart(session.user.id);
   const merged = mergeCartLines(server, local);
   const saved = await saveCustomerCart(session.user.id, merged);
-  if (saved.error && !saved.skipped) {
-    return { error: "No se pudo sincronizar el carrito.", lines: merged };
-  }
+  if (saved.error && !saved.skipped) return { error: "No se pudo sincronizar el carrito.", lines: merged };
   revalidatePath("/tienda/carrito");
   return { error: null, lines: merged };
 }
@@ -41,8 +39,6 @@ export async function persistCustomerCartAction(linesJson: string): Promise<Sync
   }
 
   const saved = await saveCustomerCart(session.user.id, lines);
-  if (saved.error && !saved.skipped) {
-    return { error: "No se pudo guardar el carrito.", lines };
-  }
+  if (saved.error && !saved.skipped) return { error: "No se pudo guardar el carrito.", lines };
   return { error: null, lines };
 }

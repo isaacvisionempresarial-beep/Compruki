@@ -3,9 +3,7 @@
 import { freightInput } from "@/components/panel/order-panel-shared";
 import type { DeliveryLocationAddressFieldsProps } from "@/components/panel/order-panel-delivery-location-address-fields-props";
 
-export function DeliveryLocationAddressFields({
-  orderId, address, reference, setAddress, setReference, providerRef,
-}: DeliveryLocationAddressFieldsProps) {
+export function DeliveryLocationAddressFields({ orderId, address, reference, setAddress, setReference, providerRef }: DeliveryLocationAddressFieldsProps) {
   return (
     <>
       <label className="text-sm font-semibold" htmlFor={`entrega-direccion-${orderId}`}>

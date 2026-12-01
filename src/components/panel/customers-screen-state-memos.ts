@@ -3,10 +3,7 @@
 import { useMemo } from "react";
 import { groupFollowupsByStage } from "@/lib/crm-pipeline";
 import { type BoardFilter } from "@/components/panel/customers-screen-shared";
-import {
-  filterCustomersBoardTasks,
-  filterCustomersVisibleContacts,
-} from "@/components/panel/customers-screen-state-filters";
+import { filterCustomersBoardTasks, filterCustomersVisibleContacts } from "@/components/panel/customers-screen-state-filters";
 import { useCustomersScreenStateFilterCounts } from "@/components/panel/customers-screen-state-memos-counts";
 import type { UseCustomersScreenStateProps } from "@/components/panel/customers-screen-state-props";
 

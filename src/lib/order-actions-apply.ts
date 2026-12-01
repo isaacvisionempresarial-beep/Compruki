@@ -4,6 +4,7 @@ import { ORDER_ACTION_SPECS, type ActionOrder, type ActionSpec, type OrderAction
 import { actionAllowed } from "@/lib/order-actions-apply-allowed";
 
 export { actionAllowed } from "@/lib/order-actions-apply-allowed";
+export { needsCustomerReason, ownerOnlyOrderIntent } from "@/lib/order-actions-apply-intent";
 
 export function listOrderActions(
   order: ActionOrder,
@@ -38,12 +39,4 @@ export function applyOrderAction<T extends ActionOrder>(
     },
     summary: spec.summary,
   };
-}
-
-export function needsCustomerReason(action: OrderAction) {
-  return action === "cancelar" || action === "incidencia" || action === "devolver";
-}
-
-export function ownerOnlyOrderIntent(action: string) {
-  return action === "cobrar" || action === "quitar_cobro";
 }

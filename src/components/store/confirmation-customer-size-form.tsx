@@ -33,15 +33,7 @@ export function CustomerSizeForm({ order, token, images, choices }: {
           setPicked((current) => current.map((item, position) => (position === index ? value : item)))
         }
       />
-      <CustomerSizeFormFooter
-        order={order}
-        hint={hint}
-        preview={preview}
-        error={state.error}
-        pending={pending}
-        canSave={canSave}
-        saveLabel={saveLabel}
-      />
+      <CustomerSizeFormFooter order={order} hint={hint} preview={preview} error={state.error} pending={pending} canSave={canSave} saveLabel={saveLabel} />
     </form>
   );
 }

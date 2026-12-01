@@ -4,17 +4,11 @@ import type { ExplorerProduct } from "@/server/agent-explorer-types";
 
 export function toExplorer(product: CatalogProduct): ExplorerProduct {
   return {
-    sku: product.sku,
-    title: product.title,
-    category: product.category.trim() || "Sin categoría",
-    price: product.price,
-    margin: productMargin(product),
-    published: product.published,
-    available: product.available,
-    variants: product.variants,
-    sizeKind: product.sizeKind ?? null,
-    externalRef: product.externalRef.trim(),
-    source: "catalogo_local",
+    sku: product.sku, title: product.title, category: product.category.trim() || "Sin categoría",
+    price: product.price, margin: productMargin(product),
+    published: product.published, available: product.available,
+    variants: product.variants, sizeKind: product.sizeKind ?? null,
+    externalRef: product.externalRef.trim(), source: "catalogo_local",
   };
 }
 

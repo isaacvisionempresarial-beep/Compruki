@@ -2,15 +2,7 @@
 import type { OrderStatus } from "@/lib/demo-data";
 import { cancelledByCustomer, type FlagEvent } from "@/lib/order-flags-core";
 
-const NOTICE_STATUS: OrderStatus[] = [
-  "confirmado",
-  "en_preparacion",
-  "en_transporte",
-  "entregado",
-  "devuelto",
-  "cancelado",
-  "incidencia",
-];
+const NOTICE_STATUS: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado", "devuelto", "cancelado", "incidencia"];
 
 export function needsCustomerNotice(order: {
   status: OrderStatus;

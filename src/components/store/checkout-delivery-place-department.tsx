@@ -1,14 +1,6 @@
-import {
-  colombiaDepartments,
-  Field,
-  selectCompactClass,
-} from "@/components/store/checkout-screen-shared";
+import { colombiaDepartments, Field, selectCompactClass } from "@/components/store/checkout-screen-shared";
 
-export function CheckoutDeliveryPlaceDepartment({
-  department,
-  setDepartment,
-  setCity,
-}: {
+export function CheckoutDeliveryPlaceDepartment({ department, setDepartment, setCity }: {
   department: string;
   setDepartment: (value: string) => void;
   setCity: (value: string) => void;

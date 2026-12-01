@@ -1,11 +1,6 @@
 import { bogotaNow } from "@/lib/catalog";
 import {
-  nextOrderNumber,
-  pendingCheckoutMatch,
-  pendingPhoneIsFull,
-  validateCheckout,
-  type CheckoutInput,
-  type StoreOrder,
+  nextOrderNumber, pendingCheckoutMatch, pendingPhoneIsFull, validateCheckout, type CheckoutInput, type StoreOrder,
 } from "@/lib/store-order";
 import { CHECKOUT_BURST_ERROR, CHECKOUT_TRY_RULE } from "@/lib/public-limits";
 import { clientAddress, takePublicAttempt } from "@/server/public-guard";

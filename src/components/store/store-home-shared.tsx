@@ -13,16 +13,8 @@ export function storeEmptyMessage(total: number, category: string, query: string
   return "Ningún producto publicado coincide con el filtro. Los precios no cambian.";
 }
 
-export function StoreHomeCategoryChip({
-  label,
-  count,
-  selected,
-  onSelect,
-}: {
-  label: string;
-  count: number;
-  selected: boolean;
-  onSelect: () => void;
+export function StoreHomeCategoryChip({ label, count, selected, onSelect }: {
+  label: string; count: number; selected: boolean; onSelect: () => void;
 }) {
   return (
     <button

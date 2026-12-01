@@ -1,5 +1,4 @@
-import type { CostLine, CostOrder } from "@/lib/order-costs-types";
-import { skuCostScope } from "@/lib/order-costs-types";
+import { skuCostScope, type CostLine, type CostOrder } from "@/lib/order-costs-types";
 import { orderMargin, orderRealizedMargin } from "@/lib/order-costs-margin";
 import { catalogCostMix } from "@/lib/order-costs-adopt-summary-mix";
 import { costShiftSaved } from "@/lib/order-costs-adopt-summary-shift";
@@ -31,9 +30,7 @@ export function catalogCostSummary(mode: "anotar" | "reemplazar", order?: CostOr
     if (order.status === "entregado" && order.collected) {
       const profit = orderRealizedMargin(next);
       if (profit !== null) {
-        parts.push(
-          `La utilidad realizada ${costShiftSaved(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo.`,
-        );
+        parts.push(`La utilidad realizada ${costShiftSaved(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo.`);
       }
     }
   }

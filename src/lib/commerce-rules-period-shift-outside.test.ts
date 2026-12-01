@@ -6,11 +6,7 @@ import { OUTSIDE_COPY_ROWS, PREVIEW_GUIDE as previewGuide } from "@/lib/commerce
 
 describe("precio de la ficha", () => {
   it("periodCostShiftNote fuera del período y outsideCostCopyNote", () => {
-    const outsideSum = periodCostShiftNote(
-      [order({ number: "P-2090", status: "confirmado" })],
-      [previewGuide],
-      "este período",
-      [
+    const outsideSum = periodCostShiftNote([order({ number: "P-2090", status: "confirmado" })], [previewGuide], "este período", [
         order({ number: "P-2093", status: "confirmado" }),
         order({ number: "P-2094", status: "entregado", collected: true, actualShipping: 10_000, collectionCost: 3_000 }),
         order({ number: "P-2095", status: "cancelado" }),

@@ -1,9 +1,5 @@
 import { formatCop } from "@/lib/format";
-import {
-  collectionAmountSummary,
-  shippingClearedSummary,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { collectionAmountSummary, shippingClearedSummary, type StoreOrder } from "@/lib/store-order";
 
 export function applyFreightNotes(
   current: StoreOrder,

@@ -17,11 +17,8 @@ export async function searchExplorerAction(formData: FormData) {
   const policy = await evaluateAgentPolicy("AG-02");
   if (!policy.ok) {
     await recordAgentRun({
-      agentId: "AG-02",
-      status: "cancelled",
-      summary: policy.reason,
-      createdBy: access.user.id,
-      actorName: access.actorName,
+      agentId: "AG-02", status: "cancelled", summary: policy.reason,
+      createdBy: access.user.id, actorName: access.actorName,
     });
     redirect(agentDeniedRedirect("AG-02", policy.reason, { q, categoria, sku }));
   }
@@ -31,9 +28,7 @@ export async function searchExplorerAction(formData: FormData) {
   const filters = [q ? `«${q}»` : null, categoria ? `categoría ${categoria}` : null].filter(Boolean).join(", ");
 
   await recordAgentRun({
-    agentId: "AG-02",
-    status: "succeeded",
-    costEstimateCop: shortlist.costEstimateCop,
+    agentId: "AG-02", status: "succeeded", costEstimateCop: shortlist.costEstimateCop,
     summary: [
       `Explorador ${via}`,
       filters || "sin filtros",
@@ -41,8 +36,7 @@ export async function searchExplorerAction(formData: FormData) {
       "no cambia el catálogo",
       ...shortlist.bullets.slice(0, 2),
     ].join(" · "),
-    createdBy: access.user.id,
-    actorName: access.actorName,
+    createdBy: access.user.id, actorName: access.actorName,
   });
 
   redirect(agentesRedirect({ q, categoria, sku, explorado: "1" }));

@@ -5,14 +5,7 @@ import { OrderEditorToolsPreviews } from "@/components/panel/order-editor-tools-
 import { orderEditorToolsGate } from "@/components/panel/order-editor-tools-gate";
 import type { OrderEditorToolsProps } from "@/components/panel/order-editor-tools-props";
 
-export function OrderEditorTools({
-  order,
-  sizeGuides,
-  canManageOrderMoney,
-  action,
-  pending,
-  error,
-}: OrderEditorToolsProps) {
+export function OrderEditorTools({ order, sizeGuides, canManageOrderMoney, action, pending, error }: OrderEditorToolsProps) {
   const { actions, confirmBlocked, resolveBlocked, hasTools } = orderEditorToolsGate(order, sizeGuides);
 
   return (
@@ -27,12 +20,8 @@ export function OrderEditorTools({
       {hasTools ? (
         <>
           <OrderEditorToolsActions
-            order={order}
-            sizeGuides={sizeGuides}
-            canManageOrderMoney={canManageOrderMoney}
-            action={action}
-            pending={pending}
-            error={error}
+            order={order} sizeGuides={sizeGuides} canManageOrderMoney={canManageOrderMoney}
+            action={action} pending={pending} error={error}
           />
           <OrderEditorToolsBlocked order={order} confirmBlocked={confirmBlocked} resolveBlocked={resolveBlocked} />
           <OrderEditorToolsPreviews order={order} actions={actions} />

@@ -8,13 +8,7 @@ import { needsCustomerReason, type StoreOrder } from "@/lib/store-order";
 type ActionFn = (payload: FormData) => void;
 type ActionItem = ReturnType<typeof import("@/lib/store-order").actionsFor>[number];
 
-export function OrderEditorToolsActionsSimple({
-  order,
-  actions,
-  canManageOrderMoney,
-  action,
-  pending,
-}: {
+export function OrderEditorToolsActionsSimple({ order, actions, canManageOrderMoney, action, pending }: {
   order: StoreOrder;
   actions: ActionItem[];
   canManageOrderMoney: boolean;

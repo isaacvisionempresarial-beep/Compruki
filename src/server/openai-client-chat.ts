@@ -4,9 +4,7 @@ import type { OpenAIChatResult } from "@/server/openai-client-types";
 
 /** Chat corto con JSON. Solo hechos que el caller ya filtró; sin PII de clientes. */
 export async function chatJsonCompletion(input: {
-  system: string;
-  user: string;
-  maxTokens?: number;
+  system: string; user: string; maxTokens?: number;
 }): Promise<OpenAIChatResult> {
   const apiKey = readApiKey();
   if (!apiKey) return { ok: false, detail: "Falta OPENAI_API_KEY en el servidor." };
@@ -30,14 +28,7 @@ export async function chatJsonCompletion(input: {
     const completionTokens = completion.usage?.completion_tokens ?? 0;
     const total = promptTokens + completionTokens;
     const costEstimateCop = Math.max(1, Math.ceil((total / 1000) * copPerThousandTokens()));
-    return {
-      ok: true,
-      text,
-      model,
-      promptTokens,
-      completionTokens,
-      costEstimateCop,
-    };
+    return { ok: true, text, model, promptTokens, completionTokens, costEstimateCop };
   } catch (error) {
     return { ok: false, detail: safeOpenAIError(error) };
   }

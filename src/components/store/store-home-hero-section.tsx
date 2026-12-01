@@ -4,12 +4,7 @@ import { StoreHomeHeroMedia } from "@/components/store/store-home-hero-media";
 import type { PublicProduct } from "@/server/catalog-store";
 import type { StoreIdentity } from "@/lib/store-identity";
 
-export function StoreHomeHeroSection({
-  identity,
-  tagline,
-  contactHref,
-  heroProduct,
-}: {
+export function StoreHomeHeroSection({ identity, tagline, contactHref, heroProduct }: {
   identity: StoreIdentity;
   tagline: string;
   contactHref: string | null;

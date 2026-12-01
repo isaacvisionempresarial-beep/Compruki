@@ -18,13 +18,7 @@ export function useInboxThreadState({
   setCopiedMsgId,
   setBrokenMediaIds,
 }: UseInboxThreadStateInput) {
-  const threadMessages = useInboxThreadMessages({
-    activeId,
-    messages,
-    setPhoneCopied,
-    setCopiedMsgId,
-    setBrokenMediaIds,
-  });
+  const threadMessages = useInboxThreadMessages({ activeId, messages, setPhoneCopied, setCopiedMsgId, setBrokenMediaIds });
 
   const composer = useInboxThreadComposer({
     activeId,

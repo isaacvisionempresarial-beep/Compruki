@@ -1,12 +1,7 @@
 import Link from "next/link";
 import { orderFocusHref, type StoreOrder } from "@/lib/store-order";
 
-export function DispatchSheetRowActions({
-  order,
-  copiedId,
-  handoff,
-  onCopy,
-}: {
+export function DispatchSheetRowActions({ order, copiedId, handoff, onCopy }: {
   order: StoreOrder;
   copiedId: string | null;
   handoff: string;

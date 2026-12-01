@@ -18,11 +18,7 @@ export async function updateConversationPipeline(
   const supabase = createAdminSupabase();
   const { data, error } = await supabase
     .from("whatsapp_conversations")
-    .update({
-      pipeline_stage: stage,
-      ...(status ? { status } : {}),
-      updated_at: new Date().toISOString(),
-    })
+    .update({ pipeline_stage: stage, ...(status ? { status } : {}), updated_at: new Date().toISOString() })
     .eq("tenant_id", tenantId)
     .eq("id", conversationId)
     .select("phone")
@@ -31,11 +27,7 @@ export async function updateConversationPipeline(
   let syncWarning: string | null = null;
   if (stageChanged && data?.phone) {
     const sync = await syncOpenFollowupsFromConversation({
-      tenantId,
-      phone: String(data.phone),
-      stage,
-      previousStage,
-      stageScope: "soft",
+      tenantId, phone: String(data.phone), stage, previousStage, stageScope: "soft",
     });
     if (sync.error) {
       syncWarning = "Chat actualizado; no se pudo espejar la etapa al CRM.";

@@ -32,12 +32,8 @@ export function UsersScreen({ initialMembers, initialRoles, actorUserId }: Users
       />
       <UsersInvitePanel inviteAction={actions.inviteAction} inviting={actions.inviting} activeRoles={activeRoles} />
       <UsersRolesPanel
-        roles={roles}
-        activeRoles={activeRoles}
-        saveRoleAction={actions.saveRoleAction}
-        savingRole={actions.savingRole}
-        createAction={actions.createAction}
-        creating={actions.creating}
+        roles={roles} activeRoles={activeRoles} saveRoleAction={actions.saveRoleAction}
+        savingRole={actions.savingRole} createAction={actions.createAction} creating={actions.creating}
         initialSelectedRoleId={initialSelectedRoleId}
       />
     </div>

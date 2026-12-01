@@ -5,11 +5,7 @@ import { normalizePhone, orderTotal, validateDocument, type CheckoutInput, type 
 import { placedOrderHistory } from "@/server/order-store-customer-place-run-build-history";
 
 export function buildPlacedStoreOrder(input: {
-  checkout: CheckoutInput;
-  orderId: string;
-  number: string;
-  lines: StoreOrder["lines"];
-  customer: { userId: string; email: string };
+  checkout: CheckoutInput; orderId: string; number: string; lines: StoreOrder["lines"]; customer: { userId: string; email: string };
 }): StoreOrder {
   const { checkout, orderId, number, lines, customer } = input;
   const createdAt = bogotaNow();
@@ -17,14 +13,10 @@ export function buildPlacedStoreOrder(input: {
   const campaignSkus = campaignSkusInOrder(lines, checkout.campaignSkus ?? []);
   const document = validateDocument(checkout.document).value;
   return {
-    id: orderId,
-    number,
+    id: orderId, number,
     idempotencyKey: checkout.idempotencyKey,
     viewToken: randomUUID(),
-    status: "pendiente_confirmacion",
-    collected: false,
-    createdAt,
-    customerName,
+    status: "pendiente_confirmacion", collected: false, createdAt, customerName,
     phone: normalizePhone(checkout.phone),
     ...(document ? { document } : {}),
     city: checkout.city.trim(),

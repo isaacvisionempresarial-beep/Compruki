@@ -15,15 +15,9 @@ export function LoginFormPanelFields({ onRecover }: { onRecover: () => void }) {
     <form action={formAction} className="mt-5 space-y-3.5">
       <LoginField label="Correo" htmlFor="email">
         <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="username"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          required
-          defaultValue=""
+          id="email" name="email" type="email"
+          autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+          required defaultValue=""
           aria-invalid={state.error ? true : undefined}
           aria-describedby={state.error ? "login-error" : undefined}
           className={inputClass}

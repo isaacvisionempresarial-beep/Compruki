@@ -3,10 +3,7 @@
 import { redirect } from "next/navigation";
 import { normalizeFollowupStage } from "@/lib/crm-pipeline";
 import { createFollowup } from "@/server/followups";
-import {
-  readFollowupPriority,
-  requireCrmAccess,
-} from "@/server/followup-actions-shared";
+import { readFollowupPriority, requireCrmAccess } from "@/server/followup-actions-shared";
 import { redirectAfterCreateFollowup } from "@/server/followup-actions-crud-create-redirect";
 
 export { resolveFollowupAction } from "@/server/followup-actions-crud-resolve";

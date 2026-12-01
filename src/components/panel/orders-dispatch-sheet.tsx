@@ -29,13 +29,7 @@ export function DispatchSheet({ orders, moved }: { orders: StoreOrder[]; moved: 
         <div className="mt-2 space-y-2">
           <ul className="space-y-2">
             {rows.map((order) => (
-              <DispatchSheetRow
-                key={order.id}
-                order={order}
-                copiedId={copiedId}
-                failedId={failedId}
-                onCopy={copy}
-              />
+              <DispatchSheetRow key={order.id} order={order} copiedId={copiedId} failedId={failedId} onCopy={copy} />
             ))}
           </ul>
           <DispatchSheetBulk text={text} copiedId={copiedId} failedId={failedId} onCopy={copy} />

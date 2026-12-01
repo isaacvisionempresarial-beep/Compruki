@@ -4,12 +4,7 @@ import { CloseBasisControl, PeriodControl } from "@/components/panel/period-cont
 import { type Period } from "@/lib/demo-data";
 import { type CloseBasis } from "@/lib/store-order";
 
-export function ProfitabilityFilters({
-  basis,
-  storePeriod,
-  onBasisChange,
-  onPeriodChange,
-}: {
+export function ProfitabilityFilters({ basis, storePeriod, onBasisChange, onPeriodChange }: {
   basis: CloseBasis;
   storePeriod: Period;
   onBasisChange: (basis: CloseBasis) => void;

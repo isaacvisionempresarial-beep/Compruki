@@ -20,12 +20,7 @@ export function ProductEditorPricingFields({
 }: ProductEditorPricingFieldsProps) {
   return (
     <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
-      <ProductEditorPricingAmounts
-        amounts={amounts}
-        setAmounts={setAmounts}
-        margin={margin}
-        canManageCommerce={canManageCommerce}
-      />
+      <ProductEditorPricingAmounts amounts={amounts} setAmounts={setAmounts} margin={margin} canManageCommerce={canManageCommerce} />
       <ProductEditorPricingPublish
         published={published}
         setPublished={setPublished}

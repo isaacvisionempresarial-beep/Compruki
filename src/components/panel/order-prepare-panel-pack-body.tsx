@@ -2,11 +2,7 @@ import { OrderPreparePanelPackBodyBlockers } from "@/components/panel/order-prep
 import { OrderPreparePanelPackBodyCopyStatus } from "@/components/panel/order-prepare-panel-pack-body-copy-status";
 import type { OrderPreparePanelPackBodyProps } from "@/components/panel/order-prepare-panel-pack-body-props";
 
-export function OrderPreparePanelPackBody({
-  pack,
-  copied,
-  onCopyHandoff,
-}: OrderPreparePanelPackBodyProps) {
+export function OrderPreparePanelPackBody({ pack, copied, onCopyHandoff }: OrderPreparePanelPackBodyProps) {
   return (
     <>
       <OrderPreparePanelPackBodyBlockers pack={pack} />

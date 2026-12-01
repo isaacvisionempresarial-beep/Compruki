@@ -15,15 +15,9 @@ export async function saveFreight(
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
-  if (current.status !== "entregado" && current.status !== "devuelto") {
-    return { error: "El flete se anota cuando el pedido está entregado o devuelto.", order: null };
-  }
-  if (invalidPesos(input.actualShipping) || invalidPesos(input.returnFreight)) {
-    return { error: "Escribe el flete en pesos, sin centavos, hasta $5.000.000.", order: null };
-  }
-  if (invalidPesos(input.collectionCost)) {
-    return { error: "Escribe el recaudo en pesos, sin centavos, hasta $5.000.000.", order: null };
-  }
+  if (current.status !== "entregado" && current.status !== "devuelto") return { error: "El flete se anota cuando el pedido está entregado o devuelto.", order: null };
+  if (invalidPesos(input.actualShipping) || invalidPesos(input.returnFreight)) return { error: "Escribe el flete en pesos, sin centavos, hasta $5.000.000.", order: null };
+  if (invalidPesos(input.collectionCost)) return { error: "Escribe el recaudo en pesos, sin centavos, hasta $5.000.000.", order: null };
 
   const { next, notes } = applyFreightNotes(current, input);
   if (notes.length === 0) return { error: null, order: current };
@@ -32,9 +26,7 @@ export async function saveFreight(
     ...next,
     history: [
       {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
+        id: newHistoryEventId(), at: bogotaNow(), actorName,
         summary: `${notes.join(" ")} El total guardado no cambió. No es dinero cobrado.`,
       },
       ...current.history,

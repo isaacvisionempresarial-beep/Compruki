@@ -27,10 +27,7 @@ export function CustomersPriorityPanelListItem({
           Guardar en Lead
         </button>
         {item.phone && canOpenInbox ? (
-          <Link
-            href={`/panel/inbox?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.customerName)}`}
-            className={btn}
-          >
+          <Link href={`/panel/inbox?phone=${encodeURIComponent(item.phone)}&name=${encodeURIComponent(item.customerName)}`} className={btn}>
             Inbox
           </Link>
         ) : null}

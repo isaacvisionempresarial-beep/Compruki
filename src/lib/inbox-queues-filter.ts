@@ -1,7 +1,4 @@
-import {
-  isCrmNavFilter,
-  sortConversationsByCrm,
-} from "@/lib/inbox-shared";
+import { isCrmNavFilter, sortConversationsByCrm } from "@/lib/inbox-shared";
 import { conversationPassesFilters } from "@/lib/inbox-queues-filter-match";
 import type { FilterVisibleConversationsArgs } from "@/lib/inbox-queues-filter-args";
 

@@ -3,13 +3,7 @@ import { collectedWithoutCost } from "@/lib/store-order";
 import type { FreightFormDerivedInput } from "@/components/panel/order-panel-money-freight-derived-props";
 
 export function freightFormAmounts({
-  order,
-  showShipping,
-  showCollection,
-  showReturn,
-  shipping,
-  returning,
-  collection,
+  order, showShipping, showCollection, showReturn, shipping, returning, collection,
 }: FreightFormDerivedInput) {
   const withoutCost = collectedWithoutCost(order);
   const returnAmount = parsePesos(returning);
@@ -30,15 +24,7 @@ export function freightFormAmounts({
   const canSave = showReturn ? canSaveReturn : canSaveDelivered;
 
   return {
-    withoutCost,
-    returnAmount,
-    returnReady,
-    canSaveReturn,
-    shipAmount,
-    collectionAmount,
-    shipInvalid,
-    collectionInvalid,
-    canSaveDelivered,
-    canSave,
+    withoutCost, returnAmount, returnReady, canSaveReturn, shipAmount,
+    collectionAmount, shipInvalid, collectionInvalid, canSaveDelivered, canSave,
   };
 }

@@ -28,20 +28,14 @@ export function OrderSupportDraftBody({ draft, phone }: { draft: SupportResoluti
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pasos internos</p>
         <ul className="mt-1 space-y-1.5 text-sm text-muted">
-          {draft.bullets.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
+          {draft.bullets.map((line) => <li key={line}>{line}</li>)}
         </ul>
       </div>
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Aviso al cliente</p>
         <p className="mt-1 text-sm leading-5 text-ink whitespace-pre-wrap">{draft.customerNote}</p>
       </div>
-      <OrderSupportDraftBodyActions
-        copied={copied}
-        waHref={waHref}
-        onCopyNote={() => void copyNote()}
-      />
+      <OrderSupportDraftBodyActions copied={copied} waHref={waHref} onCopyNote={() => void copyNote()} />
     </div>
   );
 }

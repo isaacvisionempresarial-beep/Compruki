@@ -1,15 +1,7 @@
 import type { RoutePlan } from "@/server/agent-central-types";
-import {
-  extractOrderNumber,
-  extractSku,
-  scrubRouteFocus,
-} from "@/server/agent-central-route-plan-extract";
+import { extractOrderNumber, extractSku, scrubRouteFocus } from "@/server/agent-central-route-plan-extract";
 
-export {
-  extractOrderNumber,
-  extractSku,
-  planHasWork,
-} from "@/server/agent-central-route-plan-extract";
+export { extractOrderNumber, extractSku, planHasWork } from "@/server/agent-central-route-plan-extract";
 
 /** Interpreta JSON de OpenAI para el plan de enrutado. */
 export function parseOpenAIRoutePlan(

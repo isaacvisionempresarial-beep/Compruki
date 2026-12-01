@@ -2,10 +2,7 @@ import { normalizeCrmPhone } from "@/lib/crm-contacts";
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
 
 /** Une listas sin duplicar id ni el mismo celular normalizado (gana el de más actividad). */
-export function mergeInboxConversationLists(
-  primary: InboxConversation[],
-  extra: InboxConversation[],
-): InboxConversation[] {
+export function mergeInboxConversationLists(primary: InboxConversation[], extra: InboxConversation[]): InboxConversation[] {
   const bestByPhone = new Map<string, InboxConversation>();
   const noPhone: InboxConversation[] = [];
   for (const item of [...primary, ...extra]) {
@@ -15,9 +12,7 @@ export function mergeInboxConversationLists(
       continue;
     }
     const prev = bestByPhone.get(key);
-    if (!prev || (item.lastMessageAt || "") > (prev.lastMessageAt || "")) {
-      bestByPhone.set(key, item);
-    }
+    if (!prev || (item.lastMessageAt || "") > (prev.lastMessageAt || "")) bestByPhone.set(key, item);
   }
   const seen = new Set<string>();
   const out: InboxConversation[] = [];

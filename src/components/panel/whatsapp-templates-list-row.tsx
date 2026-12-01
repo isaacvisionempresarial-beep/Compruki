@@ -21,9 +21,7 @@ export function WhatsAppTemplatesListRow({ item }: { item: WhatsAppTemplateRow }
       <p className="font-semibold">
         {item.name} · {item.language}
         {isEs ? (
-          <span className="ml-1 rounded-[4px] bg-subtle px-1 text-[9px] font-bold text-muted">
-            ES
-          </span>
+          <span className="ml-1 rounded-[4px] bg-subtle px-1 text-[9px] font-bold text-muted">ES</span>
         ) : null}
         <span className={cx("ml-1.5 text-[10px] font-bold uppercase", statusClassName)}>
           {item.status || "—"}
@@ -31,9 +29,7 @@ export function WhatsAppTemplatesListRow({ item }: { item: WhatsAppTemplateRow }
         </span>
       </p>
       {item.body ? (
-        <p className="mt-0.5 truncate text-[10px] text-muted" title={item.body}>
-          {item.body}
-        </p>
+        <p className="mt-0.5 truncate text-[10px] text-muted" title={item.body}>{item.body}</p>
       ) : null}
       {item.rejectedReason ? (
         <p className="mt-0.5 text-[10px] text-danger">{item.rejectedReason}</p>

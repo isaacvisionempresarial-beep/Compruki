@@ -7,12 +7,8 @@ type Supabase = ReturnType<typeof createAdminSupabase>;
 export { clearNotedDropiNumber } from "@/server/dropi-connection-reconcile-apply-clear";
 
 export async function applyNotedDropiNumber(
-  supabase: Supabase,
-  tenantId: string,
-  order: { id: string; number: string },
-  noted: string,
-  link: LinkRow | undefined,
-  idempotencyKey: string,
+  supabase: Supabase, tenantId: string, order: { id: string; number: string },
+  noted: string, link: LinkRow | undefined, idempotencyKey: string,
 ) {
   if (link?.external_order_id === noted) {
     await supabase
@@ -25,13 +21,8 @@ export async function applyNotedDropiNumber(
   }
   if (!link) {
     const inserted = await supabase.from("provider_order_links").insert({
-      tenant_id: tenantId,
-      order_id: order.id,
-      order_number: order.number,
-      provider: "dropi",
-      external_order_id: noted,
-      idempotency_key: idempotencyKey,
-      sync_status: "bloqueado",
+      tenant_id: tenantId, order_id: order.id, order_number: order.number, provider: "dropi",
+      external_order_id: noted, idempotency_key: idempotencyKey, sync_status: "bloqueado",
     });
     if (inserted.error && inserted.error.code !== "23505") return;
   } else {

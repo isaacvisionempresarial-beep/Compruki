@@ -3,17 +3,7 @@ import { orderTotal, validateCheckout } from "@/lib/store-order";
 import type { CheckoutDerivedInput } from "@/components/store/use-checkout-screen-derived-input";
 
 export function buildCheckoutRowsPayload({
-  products,
-  lines,
-  idempotencyKey,
-  customerName,
-  phone,
-  documentId,
-  city,
-  department,
-  address,
-  reference,
-  accepted,
+  products, lines, idempotencyKey, customerName, phone, documentId, city, department, address, reference, accepted,
 }: CheckoutDerivedInput) {
   const rows = lines.map((line) => ({
     line,

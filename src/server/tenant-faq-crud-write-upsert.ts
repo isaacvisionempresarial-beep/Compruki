@@ -26,19 +26,14 @@ export async function upsertTenantFaqEntry(input: {
 
   if (input.id) {
     const { error } = await supabase
-      .from("tenant_faq_entries")
-      .update(payload)
-      .eq("tenant_id", tenantId)
-      .eq("id", input.id);
+      .from("tenant_faq_entries").update(payload)
+      .eq("tenant_id", tenantId).eq("id", input.id);
     if (error) return faqFail(error.message);
     return { error: null, id: input.id };
   }
 
   const { data, error } = await supabase
-    .from("tenant_faq_entries")
-    .insert(payload)
-    .select("id")
-    .maybeSingle();
+    .from("tenant_faq_entries").insert(payload).select("id").maybeSingle();
   if (error) return faqFail(error.message);
   return { error: null, id: data?.id ? String(data.id) : null };
 }

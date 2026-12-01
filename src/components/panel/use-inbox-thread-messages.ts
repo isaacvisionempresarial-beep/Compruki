@@ -39,13 +39,5 @@ export function useInboxThreadMessages({
     syncInboxThreadScroll(threadRef.current, threadQuery);
   }, [activeId, threadMessages, threadQuery]);
 
-  return {
-    threadRef,
-    showFailed,
-    setShowFailed,
-    threadQuery,
-    setThreadQuery,
-    failedCount,
-    threadMessages,
-  };
+  return { threadRef, showFailed, setShowFailed, threadQuery, setThreadQuery, failedCount, threadMessages };
 }

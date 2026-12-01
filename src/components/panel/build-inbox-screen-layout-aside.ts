@@ -7,15 +7,9 @@ import type { useInboxScreenSession } from "@/components/panel/use-inbox-screen-
 type Session = ReturnType<typeof useInboxScreenSession>;
 type Navigation = ReturnType<typeof useInboxScreenNavigation>;
 
-export type BuildInboxScreenLayoutAsideInput = {
-  session: Session;
-  navigation: Navigation;
-};
+export type BuildInboxScreenLayoutAsideInput = { session: Session; navigation: Navigation };
 
-export function buildInboxScreenLayoutAside({
-  session,
-  navigation,
-}: BuildInboxScreenLayoutAsideInput): Pick<InboxScreenLayoutProps, "aside"> {
+export function buildInboxScreenLayoutAside({ session, navigation }: BuildInboxScreenLayoutAsideInput): Pick<InboxScreenLayoutProps, "aside"> {
   const { actions } = session;
 
   return {

@@ -18,13 +18,7 @@ export function usePanelInboxAlertsPulse(enabled: boolean) {
     if (!enabled) return;
     let cancelled = false;
     const tick = () =>
-      void runPanelInboxAlertsPulseTick({
-        cancelled: () => cancelled,
-        pathname,
-        prevUnread,
-        primed,
-        setToast,
-      });
+      void runPanelInboxAlertsPulseTick({ cancelled: () => cancelled, pathname, prevUnread, primed, setToast });
 
     tick();
     const id = window.setInterval(tick, 4_000);

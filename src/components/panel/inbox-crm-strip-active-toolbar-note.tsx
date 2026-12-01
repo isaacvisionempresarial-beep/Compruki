@@ -6,10 +6,7 @@ import { inboxCrmStripActiveToolbarNoteDefault } from "@/components/panel/inbox-
 import type { InboxCrmStripActiveToolbarNoteProps } from "@/components/panel/inbox-crm-strip-active-toolbar-note-props";
 
 export function InboxCrmStripActiveToolbarNote({
-  active,
-  activeFollowup,
-  crmNoteAction,
-  savingCrmNote,
+  active, activeFollowup, crmNoteAction, savingCrmNote,
 }: InboxCrmStripActiveToolbarNoteProps) {
   return (
     <form

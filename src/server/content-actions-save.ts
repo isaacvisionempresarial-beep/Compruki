@@ -23,22 +23,14 @@ export async function runSaveContentDraftAction(access: Access, formData: FormDa
   });
 
   if (result.error || !result.draft) {
-    await recordAgentRun({
-      agentId: "AG-03",
-      status: "failed",
-      summary: `Guardar borrador falló · ${sku || "sin SKU"} · ${channel || "sin canal"} · ${result.error ?? "error"}`,
-      createdBy: access.user.id,
-      actorName: access.actorName,
-    });
+    const summary = `Guardar borrador falló · ${sku || "sin SKU"} · ${channel || "sin canal"} · ${result.error ?? "error"}`;
+    await recordAgentRun({ agentId: "AG-03", status: "failed", summary, createdBy: access.user.id, actorName: access.actorName });
     return { error: result.error ?? "No se pudo guardar el borrador.", message: null };
   }
 
   await recordAgentRun({
-    agentId: "AG-03",
-    status: "succeeded",
+    agentId: "AG-03", status: "succeeded", createdBy: access.user.id, actorName: access.actorName,
     summary: `Borrador guardado · pendiente revisión humana · no se publicó · el precio no cambió · ${result.draft.productSku} · ${result.draft.channel}`,
-    createdBy: access.user.id,
-    actorName: access.actorName,
   });
 
   revalidatePath("/panel/agentes");

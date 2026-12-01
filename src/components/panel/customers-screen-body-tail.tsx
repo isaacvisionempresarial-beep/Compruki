@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  CustomersAccountsPanel,
-  CustomersContactsPanel,
-} from "@/components/panel/customers-contacts-panel";
+import { CustomersAccountsPanel, CustomersContactsPanel } from "@/components/panel/customers-contacts-panel";
 import { CustomersPriorityPanel } from "@/components/panel/customers-priority-panel";
 import type { CustomersScreenBodyProps } from "@/components/panel/customers-screen-body-props";
 

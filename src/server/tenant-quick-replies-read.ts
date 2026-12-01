@@ -1,7 +1,4 @@
-import {
-  INBOX_QUICK_REPLIES,
-  type InboxQuickReply,
-} from "@/lib/inbox-quick-replies";
+import { INBOX_QUICK_REPLIES, type InboxQuickReply } from "@/lib/inbox-quick-replies";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { mapRow, missingTable } from "@/server/tenant-quick-replies-shared";

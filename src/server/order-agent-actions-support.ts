@@ -5,10 +5,7 @@ import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { generateSupportDraft } from "@/server/agent-support-draft";
 import {
-  orderSectionHref,
-  redirectMissingOrder,
-  redirectWithoutAgentsAccess,
-  requireAgentsAccess,
+  orderSectionHref, redirectMissingOrder, redirectWithoutAgentsAccess, requireAgentsAccess,
 } from "@/server/order-agent-actions-shared";
 
 export async function runSupportDraftAction(formData: FormData) {
@@ -27,9 +24,7 @@ export async function runSupportDraftAction(formData: FormData) {
       createdBy: access.user.id,
       actorName: access.actorName,
     });
-    redirect(
-      orderSectionHref(number, "pedido-posventa", { agente: "AG-09", agenteError: policy.reason.slice(0, 280) }),
-    );
+    redirect(orderSectionHref(number, "pedido-posventa", { agente: "AG-09", agenteError: policy.reason.slice(0, 280) }));
   }
 
   const draft = await generateSupportDraft(number);

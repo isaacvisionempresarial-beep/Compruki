@@ -5,14 +5,7 @@ import { DashboardHeaderNavLinks } from "@/components/panel/dashboard-header-nav
 import type { AgentPendingSummary } from "@/components/panel/dashboard-shared";
 import type { OpsSnapshot } from "@/server/ops-snapshot";
 
-export function DashboardHeaderNav({
-  orderWorkYours,
-  canOpenInbox,
-  ops,
-  agentPendingSummary,
-  agentPendingCount,
-  syncWorkCount,
-}: {
+export function DashboardHeaderNav({ orderWorkYours, canOpenInbox, ops, agentPendingSummary, agentPendingCount, syncWorkCount }: {
   orderWorkYours: number;
   canOpenInbox: boolean;
   ops: OpsSnapshot | null;

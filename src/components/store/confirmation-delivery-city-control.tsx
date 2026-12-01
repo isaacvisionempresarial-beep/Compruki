@@ -1,11 +1,6 @@
 import { fieldClass, selectClass } from "@/components/store/confirmation-shared";
 
-export function ConfirmationDeliveryCityControl({
-  department,
-  city,
-  setCity,
-  cities,
-}: {
+export function ConfirmationDeliveryCityControl({ department, city, setCity, cities }: {
   department: string;
   city: string;
   setCity: (value: string) => void;
@@ -14,10 +9,7 @@ export function ConfirmationDeliveryCityControl({
   if (department && cities.length > 0) {
     return (
       <select
-        id="city"
-        name="city"
-        required
-        autoComplete="address-level2"
+        id="city" name="city" required autoComplete="address-level2"
         value={city}
         onChange={(event) => setCity(event.target.value)}
         className={selectClass}

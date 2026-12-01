@@ -2,12 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { updateFollowupMeta } from "@/server/followups";
-import {
-  clientesRedirect,
-  followupLocalDayIso,
-  readFollowupPriority,
-  requireCrmAccess,
-} from "@/server/followup-actions-shared";
+import { clientesRedirect, followupLocalDayIso, readFollowupPriority, requireCrmAccess } from "@/server/followup-actions-shared";
 
 export async function updateFollowupMetaAction(formData: FormData) {
   const access = await requireCrmAccess();
