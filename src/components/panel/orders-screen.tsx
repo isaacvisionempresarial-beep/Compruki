@@ -1,22 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { OrdersAttentionSection } from "@/components/panel/orders-attention-section";
 import { DispatchSheet } from "@/components/panel/orders-dispatch-sheet";
 import { OrdersListSection } from "@/components/panel/orders-list-section";
 import { OrdersScreenIntro, OrdersScreenPeriod } from "@/components/panel/orders-screen-period";
+import { OrdersScreenEmpty } from "@/components/panel/orders-screen-empty";
 import { matchesOrder } from "@/components/panel/orders-screen-shared";
 import { OrdersSummarySection } from "@/components/panel/orders-summary-section";
 import { usePanelQuery } from "@/components/panel/panel-shell";
+import { useOrdersScreenHashFocus } from "@/components/panel/use-orders-screen-hash";
 import { STATUS_SEQUENCE, type OrderStatus } from "@/lib/demo-data";
 import { usePanelSectionHash } from "@/lib/use-panel-section-hash";
 import {
-  orderFocusHref,
-  ordersInSpan,
   periodCostShiftNote,
   syncSectionHref,
+  ordersInSpan,
   type CloseBasis,
   type CostGuide,
   type OrderSpan,
@@ -42,7 +42,6 @@ export function OrdersScreen({
   canManageOrderMoney?: boolean;
   today: string;
 }) {
-  const router = useRouter();
   const [status, setStatus] = useState<OrderStatus | "todos">("todos");
   const [span, setSpan] = useState<OrderSpan>("todo");
   const [basis, setBasis] = useState<CloseBasis>("creados");
@@ -68,19 +67,7 @@ export function OrdersScreen({
   const present = STATUS_SEQUENCE.filter((item) => spanOrders.some((order) => order.status === item));
   const visible = searched.filter((order) => status === "todos" || order.status === status);
 
-  useEffect(() => {
-    function focusFromHash() {
-      const prefix = "pedido-";
-      const hash = window.location.hash.replace(/^#/, "");
-      if (!hash.startsWith(prefix)) return;
-      const number = decodeURIComponent(hash.slice(prefix.length));
-      router.replace(orderFocusHref(number));
-    }
-    focusFromHash();
-    window.addEventListener("hashchange", focusFromHash);
-    return () => window.removeEventListener("hashchange", focusFromHash);
-  }, [router]);
-
+  useOrdersScreenHashFocus();
   usePanelSectionHash(["por-atender"]);
 
   return (
@@ -122,10 +109,7 @@ export function OrdersScreen({
       />
 
       {orders.length === 0 ? (
-        <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">Todavía no entra ningún pedido de la tienda.</p>
-        </div>
+        <OrdersScreenEmpty />
       ) : (
         <>
           <DispatchSheet orders={spanOrders} moved={span !== "todo" && basis === "movidos"} />

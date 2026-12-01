@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { OrderCrmPanel } from "@/components/panel/order-crm-panel";
 import { OrderEditorDelivery } from "@/components/panel/order-editor-delivery";
+import { OrderEditorAgentPanels } from "@/components/panel/order-editor-agent-panels";
 import { OrderEditorHeaderBar, OrderEditorScopeBanner } from "@/components/panel/order-editor-header";
 import {
   OrderEditorDropi,
@@ -13,14 +13,6 @@ import { OrderEditorProducts } from "@/components/panel/order-editor-products";
 import { orderEditorInitialState } from "@/components/panel/order-editor-shared";
 import { OrderEditorStatus } from "@/components/panel/order-editor-status";
 import { OrderEditorTools } from "@/components/panel/order-editor-tools";
-import { OrderMessageDraftPanel } from "@/components/panel/order-message-draft-panel";
-import { OrderPreparePanel } from "@/components/panel/order-prepare-panel";
-import { OrderReadingPanel } from "@/components/panel/order-reading-panel";
-import { OrderSupportDraftPanel } from "@/components/panel/order-support-draft-panel";
-import type { CustomerMessageDraft } from "@/server/agent-customer-draft";
-import type { OrderPreparePack } from "@/server/agent-order-prepare";
-import type { OrderReading } from "@/server/agent-order-reading";
-import type { SupportResolutionDraft } from "@/server/agent-support-draft";
 import { usePanelSectionHash } from "@/lib/use-panel-section-hash";
 import {
   ORDER_DETAIL_SECTION_IDS,
@@ -31,6 +23,10 @@ import {
 } from "@/lib/store-order";
 import type { OrderableProduct } from "@/server/catalog-store";
 import { updateOrderAction } from "@/server/store-actions";
+import type { CustomerMessageDraft } from "@/server/agent-customer-draft";
+import type { OrderPreparePack } from "@/server/agent-order-prepare";
+import type { OrderReading } from "@/server/agent-order-reading";
+import type { SupportResolutionDraft } from "@/server/agent-support-draft";
 
 export function OrderEditor({
   order,
@@ -94,42 +90,22 @@ export function OrderEditor({
         actionError={state.orderId === order.id ? state.error : null}
       />
 
-      <OrderReadingPanel
-        orderNumber={order.number}
-        reading={orderReading}
-        enabled={orderReadingEnabled}
-        policyError={orderReadingError}
-      />
-
-      <OrderPreparePanel
-        orderNumber={order.number}
-        pack={orderPrepare}
-        enabled={orderPrepareEnabled}
-        policyError={orderPrepareError}
-      />
-
-      <OrderMessageDraftPanel
-        orderNumber={order.number}
-        phone={order.phone}
-        draft={customerDraft}
-        enabled={customerDraftEnabled}
-        policyError={customerDraftError}
-      />
-
-      <OrderSupportDraftPanel
-        orderNumber={order.number}
-        phone={order.phone}
-        draft={supportDraft}
-        enabled={supportDraftEnabled}
-        policyError={supportDraftError}
-      />
-
-      <OrderCrmPanel
-        orderNumber={order.number}
-        customerName={order.customerName}
-        phone={order.phone}
-        flash={followupFlash}
-        error={followupError}
+      <OrderEditorAgentPanels
+        order={order}
+        orderReading={orderReading}
+        orderReadingEnabled={orderReadingEnabled}
+        orderReadingError={orderReadingError}
+        orderPrepare={orderPrepare}
+        orderPrepareEnabled={orderPrepareEnabled}
+        orderPrepareError={orderPrepareError}
+        customerDraft={customerDraft}
+        customerDraftEnabled={customerDraftEnabled}
+        customerDraftError={customerDraftError}
+        supportDraft={supportDraft}
+        supportDraftEnabled={supportDraftEnabled}
+        supportDraftError={supportDraftError}
+        followupFlash={followupFlash}
+        followupError={followupError}
       />
 
       <OrderEditorTools

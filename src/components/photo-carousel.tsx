@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { PhotoCarouselControls } from "@/components/photo-carousel-controls";
+import { PhotoCarouselBroken, PhotoCarouselImage } from "@/components/photo-carousel-slide";
+import { usePhotoCarouselNav } from "@/components/photo-carousel-use-nav";
 import type { PhotoSlide } from "@/components/photo-carousel-types";
 
 export type { PhotoSlide } from "@/components/photo-carousel-types";
@@ -43,59 +45,29 @@ export function PhotoCarousel({
   compact?: boolean;
   dense?: boolean;
 }) {
-  const [inner, setInner] = useState(0);
   const [failed, setFailed] = useState<Record<string, true>>({});
-  const start = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
   const count = slides.length;
   if (count === 0) return null;
 
-  const raw = index ?? inner;
-  const current = ((raw % count) + count) % count;
+  const { current, multiple, go, select, onPointerDown, onPointerUp, consumeSwipeOnOpen } = usePhotoCarouselNav({
+    count,
+    index,
+    onIndexChange,
+  });
   const slide = slides[current]!;
-  const multiple = count > 1;
   const broken = Boolean(failed[slide.key]);
 
-  function go(delta: number) {
-    const next = (current + delta + count) % count;
-    onIndexChange?.(next);
-    if (index === undefined) setInner(next);
-  }
-
-  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (!multiple) return;
-    if ((event.target as HTMLElement).closest("[data-carousel-control]")) return;
-    start.current = { x: event.clientX, y: event.clientY };
-  }
-
-  function onPointerUp(event: PointerEvent<HTMLDivElement>) {
-    if (!start.current) return;
-    const dx = event.clientX - start.current.x;
-    const dy = event.clientY - start.current.y;
-    start.current = null;
-    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
-    swiped.current = true;
-    go(dx < 0 ? 1 : -1);
-  }
-
   const photo = broken ? (
-    <div className={multiple ? "grid h-full w-full place-items-center px-3 text-center" : "grid min-h-36 w-full place-items-center px-3 text-center"}>
-      <span>
-        <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</span>
-        <span className="mt-0.5 block text-xs font-semibold text-muted">Sin foto</span>
-        <span className="mt-1 block text-[11px] leading-4 text-muted">{brokenNote}</span>
-      </span>
-    </div>
+    <PhotoCarouselBroken multiple={multiple} brokenNote={brokenNote} />
   ) : (
-    // Ruta local dinámica + Sin foto en onError; next/image no aporta aquí.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={slide.src}
-      alt={slide.alt}
-      className={multiple ? "h-full w-full object-contain" : singleClassName}
-      fetchPriority={priority && current === 0 ? "high" : "auto"}
-      draggable={false}
-      title={onOpen ? undefined : photoTitle}
+    <PhotoCarouselImage
+      slide={slide}
+      multiple={multiple}
+      singleClassName={singleClassName}
+      priority={priority}
+      current={current}
+      photoTitle={photoTitle}
+      onOpen={onOpen}
       onError={() => setFailed((prev) => (prev[slide.key] ? prev : { ...prev, [slide.key]: true }))}
     />
   );
@@ -124,14 +96,15 @@ export function PhotoCarousel({
       {onOpen ? (
         <button
           type="button"
-          className={multiple ? "absolute inset-0 cursor-zoom-in border-0 bg-transparent p-0" : "block w-full cursor-zoom-in border-0 bg-transparent p-0"}
+          className={
+            multiple
+              ? "absolute inset-0 cursor-zoom-in border-0 bg-transparent p-0"
+              : "block w-full cursor-zoom-in border-0 bg-transparent p-0"
+          }
           aria-label={openLabel}
           title={openTitle}
           onClick={() => {
-            if (swiped.current) {
-              swiped.current = false;
-              return;
-            }
+            if (consumeSwipeOnOpen()) return;
             onOpen();
           }}
         >
@@ -150,10 +123,7 @@ export function PhotoCarousel({
           compact={compact}
           moveTitle={moveTitle}
           onGo={go}
-          onSelect={(itemIndex) => {
-            onIndexChange?.(itemIndex);
-            if (index === undefined) setInner(itemIndex);
-          }}
+          onSelect={select}
         />
       ) : null}
     </div>
