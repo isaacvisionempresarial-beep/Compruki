@@ -1,7 +1,7 @@
 "use client";
 
-import { useInboxArrival } from "@/components/panel/use-inbox-arrival";
-import { useInboxOpen } from "@/components/panel/use-inbox-open";
+import { useInboxScreenNavigationArrival } from "@/components/panel/use-inbox-screen-navigation-arrival";
+import { useInboxScreenNavigationOpen } from "@/components/panel/use-inbox-screen-navigation-open";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 import {
   type InboxBundle,
@@ -9,6 +9,7 @@ import {
 } from "@/lib/inbox-shared";
 import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
+
 export type UseInboxScreenNavigationOpenArrivalInput = {
   router: AppRouterInstance;
   conversations: InboxConversation[];
@@ -31,81 +32,34 @@ export type UseInboxScreenNavigationOpenArrivalInput = {
   unreadTotal: number;
 };
 
-export function useInboxScreenNavigationOpenArrival({
-  router,
-  conversations,
-  actorUserId,
-  filter,
-  setFilter,
-  navIsCrm,
-  replyFilter,
-  navQueue,
-  crmQueue,
-  nextReply,
-  prevReply,
-  activeId,
-  setBundle,
-  setMobilePane,
-  setQueueNotice,
-  selectAction,
-  assignAction,
-  openFromNoticeRef,
-  unreadTotal,
-}: UseInboxScreenNavigationOpenArrivalInput) {
-  const {
-    arrivalNotice,
-    setArrivalNotice,
-    notifyOffer,
-    setNotifyOffer,
-    chimeMuted,
-    setChimeMuted,
-  } = useInboxArrival({
-    unreadTotal,
-    conversations,
-    openFromNoticeRef,
+export function useInboxScreenNavigationOpenArrival(input: UseInboxScreenNavigationOpenArrivalInput) {
+  const arrival = useInboxScreenNavigationArrival({
+    unreadTotal: input.unreadTotal,
+    conversations: input.conversations,
+    openFromNoticeRef: input.openFromNoticeRef,
   });
 
-  const {
-    navigateInboxFilter,
-    openConversation,
-    openCrmQueue,
-    openNextReply,
-    openPrevReply,
-    openNextCrm,
-  } = useInboxOpen({
-    conversations,
-    actorUserId,
-    filter,
-    setFilter,
-    navIsCrm,
-    replyFilter,
-    navQueue,
-    crmQueue,
-    nextReply,
-    prevReply,
-    activeId,
-    setBundle,
-    setMobilePane,
-    setQueueNotice,
-    setArrivalNotice,
-    selectAction,
-    assignAction,
-    openFromNoticeRef,
-    router,
+  const open = useInboxScreenNavigationOpen({
+    router: input.router,
+    conversations: input.conversations,
+    actorUserId: input.actorUserId,
+    filter: input.filter,
+    setFilter: input.setFilter,
+    navIsCrm: input.navIsCrm,
+    replyFilter: input.replyFilter,
+    navQueue: input.navQueue,
+    crmQueue: input.crmQueue,
+    nextReply: input.nextReply,
+    prevReply: input.prevReply,
+    activeId: input.activeId,
+    setBundle: input.setBundle,
+    setMobilePane: input.setMobilePane,
+    setQueueNotice: input.setQueueNotice,
+    setArrivalNotice: arrival.setArrivalNotice,
+    selectAction: input.selectAction,
+    assignAction: input.assignAction,
+    openFromNoticeRef: input.openFromNoticeRef,
   });
 
-  return {
-    arrivalNotice,
-    setArrivalNotice,
-    notifyOffer,
-    setNotifyOffer,
-    chimeMuted,
-    setChimeMuted,
-    navigateInboxFilter,
-    openConversation,
-    openCrmQueue,
-    openNextReply,
-    openPrevReply,
-    openNextCrm,
-  };
+  return { ...arrival, ...open };
 }

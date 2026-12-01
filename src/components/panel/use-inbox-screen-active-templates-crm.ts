@@ -1,7 +1,7 @@
 "use client";
 
-import { useInboxCrm } from "@/components/panel/use-inbox-crm";
-import { useInboxTemplateState } from "@/components/panel/use-inbox-template-state";
+import { useInboxScreenActiveCrmActions } from "@/components/panel/use-inbox-screen-active-crm-actions";
+import { useInboxScreenActiveTemplates } from "@/components/panel/use-inbox-screen-active-templates";
 import type { InboxActionState, InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import { type PhoneFollowupChip } from "@/lib/crm-contacts";
@@ -31,77 +31,31 @@ export type UseInboxScreenActiveTemplatesCrmInput = {
   openCrmQueue: (conversationId: string, preferFilter?: FilterId) => void;
 };
 
-export function useInboxScreenActiveTemplatesCrm({
-  templates = [],
-  active,
-  activeId,
-  activeFollowup,
-  messages,
-  filter,
-  actorUserId,
-  following,
-  savingCrmMeta,
-  movingCrmStage,
-  followAction,
-  crmMetaAction,
-  crmStageAction,
-  crmTriageAdvanceIntentRef,
-  crmQueueAdvanceRef,
-  setCrmFocusId,
-  setQueueNotice,
-  openCrmQueue,
-}: UseInboxScreenActiveTemplatesCrmInput) {
-  const {
-    templateKey,
-    setTemplateKey,
-    templateVarValues,
-    setTemplateVarValues,
-    selectedTemplate,
-    templatePositions,
-    templateValuesJoined,
-  } = useInboxTemplateState({
-    templates,
-    activeContactName: active?.contactName,
+export function useInboxScreenActiveTemplatesCrm(input: UseInboxScreenActiveTemplatesCrmInput) {
+  const templates = useInboxScreenActiveTemplates({
+    templates: input.templates,
+    activeContactName: input.active?.contactName,
   });
 
-  const {
-    createCrmHoy,
-    createCrmTomorrow,
-    snoozeActiveCrm,
-    advanceActiveCrmStage,
-    markActiveCrmHigh,
-  } = useInboxCrm({
-    activeId,
-    active,
-    activeFollowup,
-    messages,
-    filter,
-    actorUserId,
-    following,
-    savingCrmMeta,
-    movingCrmStage,
-    followAction,
-    crmMetaAction,
-    crmStageAction,
-    crmTriageAdvanceIntentRef,
-    crmQueueAdvanceRef,
-    setCrmFocusId,
-    setQueueNotice,
-    openCrmQueue,
+  const crmActions = useInboxScreenActiveCrmActions({
+    activeId: input.activeId,
+    active: input.active,
+    activeFollowup: input.activeFollowup,
+    messages: input.messages,
+    filter: input.filter,
+    actorUserId: input.actorUserId,
+    following: input.following,
+    savingCrmMeta: input.savingCrmMeta,
+    movingCrmStage: input.movingCrmStage,
+    followAction: input.followAction,
+    crmMetaAction: input.crmMetaAction,
+    crmStageAction: input.crmStageAction,
+    crmTriageAdvanceIntentRef: input.crmTriageAdvanceIntentRef,
+    crmQueueAdvanceRef: input.crmQueueAdvanceRef,
+    setCrmFocusId: input.setCrmFocusId,
+    setQueueNotice: input.setQueueNotice,
+    openCrmQueue: input.openCrmQueue,
   });
 
-  return {
-    templateKey,
-    setTemplateKey,
-    templateVarValues,
-    setTemplateVarValues,
-    selectedTemplate,
-    templatePositions,
-    templateValuesJoined,
-    createCrmHoy,
-    createCrmTomorrow,
-    snoozeActiveCrm,
-    advanceActiveCrmStage,
-    markActiveCrmHigh,
-  };
+  return { ...templates, ...crmActions };
 }

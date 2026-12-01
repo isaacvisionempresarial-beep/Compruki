@@ -1,20 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { DashboardAgentHomePanel } from "@/components/panel/dashboard-agent-home-panel";
-import { DashboardAgentPendingPanel } from "@/components/panel/dashboard-agent-pending-panel";
-import { DashboardAttentionSection } from "@/components/panel/dashboard-attention";
-import { DashboardEntradasPanel } from "@/components/panel/dashboard-entradas-panel";
 import { DashboardHeader } from "@/components/panel/dashboard-header";
-import { DashboardOpsPanel } from "@/components/panel/dashboard-ops-panel";
-import { DashboardProductSection } from "@/components/panel/dashboard-products";
+import { DashboardMainSections } from "@/components/panel/dashboard-main-sections";
 import {
   type AgentHomeBriefView,
   type AgentPendingSummary,
   buildOpsCards,
 } from "@/components/panel/dashboard-shared";
 import type { DashboardProps } from "@/components/panel/dashboard-screen-props";
-import { DashboardStorePanel } from "@/components/panel/dashboard-store-panel";
 import { useDashboardData } from "@/components/panel/use-dashboard-data";
 import { usePanelQuery } from "@/components/panel/panel-shell";
 import { type Period } from "@/lib/demo-data";
@@ -68,54 +62,21 @@ export function Dashboard({
         syncWorkCount={data.syncWorkCount}
       />
 
-      <DashboardOpsPanel cards={opsCards} />
-
-      {agentHome ? <DashboardAgentHomePanel agentHome={agentHome} /> : null}
-
-      {agentPendingSummary ? (
-        <DashboardAgentPendingPanel agentPendingSummary={agentPendingSummary} canApproveCatalog={canApproveCatalog} />
-      ) : null}
-
-      <DashboardStorePanel
+      <DashboardMainSections
+        storeOrders={storeOrders}
+        sizeGuides={sizeGuides}
+        priceGuides={priceGuides}
+        costGuides={costGuides}
+        canManageOrderMoney={canManageOrderMoney ?? false}
+        canApproveCatalog={canApproveCatalog ?? false}
+        agentPendingSummary={agentPendingSummary ?? null}
+        agentHome={agentHome ?? null}
+        opsCards={opsCards}
         storePeriod={storePeriod}
         basis={basis}
         onPeriodChange={setStorePeriod}
         onBasisChange={setBasis}
-        storeCards={data.storeCards}
-        storeSummary={data.storeSummary}
-        periodShift={data.periodShift}
-        canManageOrderMoney={canManageOrderMoney}
-      />
-
-      <DashboardEntradasPanel
-        orderWorkYours={data.orderWork.yours}
-        orderWorkOwnerMoney={data.orderWork.ownerMoney}
-        syncWorkCount={data.syncWorkCount}
-        canManageOrderMoney={canManageOrderMoney}
-      />
-
-      <DashboardProductSection
-        productResults={data.productResults}
-        productRows={data.productRows}
-        widerStorePeriod={data.widerStorePeriod}
-        storePeriod={storePeriod}
-        basis={basis}
-        storeInPeriod={data.storeInPeriod}
-        storeOrders={storeOrders}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
-      />
-
-      <DashboardAttentionSection
-        waiting={data.waiting}
-        attentionEmpty={data.attention.length === 0}
-        storeOrders={storeOrders}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
+        data={data}
       />
     </div>
   );
