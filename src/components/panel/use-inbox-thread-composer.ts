@@ -6,14 +6,10 @@ import {
   useMemo,
   useRef,
   useState,
-  type Dispatch,
-  type SetStateAction,
 } from "react";
 import { type QuickReplyCategory } from "@/lib/inbox-quick-replies";
-import type { InboxMessage } from "@/server/whatsapp-inbox";
-import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
-
-type FormAction = (payload: FormData) => void;
+import type { UseInboxThreadComposerInput } from "@/components/panel/use-inbox-thread-composer-types";
+import { buildCustomerWindow } from "@/components/panel/use-inbox-thread-composer-window";
 
 /** Composer, ventana 24h del cliente e indicador de escritura. */
 export function useInboxThreadComposer({
@@ -23,14 +19,7 @@ export function useInboxThreadComposer({
   sendState,
   draftState,
   typingAction,
-}: {
-  activeId: string | null;
-  messages: InboxMessage[];
-  nowTick: number;
-  sendState: InboxActionState;
-  draftState: InboxActionState;
-  typingAction: FormAction;
-}) {
+}: UseInboxThreadComposerInput) {
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const typingSentAtRef = useRef<{ id: string; at: number } | null>(null);
   const [composerKey, setComposerKey] = useState(0);
@@ -55,19 +44,10 @@ export function useInboxThreadComposer({
     setDraft("");
   }, [activeId, composerKey]);
 
-  const customerWindow = useMemo(() => {
-    const lastInbound = [...messages].reverse().find((msg) => msg.direction === "inbound");
-    if (!lastInbound) return { open: false, leftLabel: "", urgent: false };
-    const endsAt = new Date(lastInbound.createdAt).getTime() + 24 * 60 * 60 * 1000;
-    const leftMs = endsAt - nowTick;
-    if (!Number.isFinite(leftMs) || leftMs <= 0) {
-      return { open: false, leftLabel: "", urgent: false };
-    }
-    const hours = Math.floor(leftMs / 3_600_000);
-    const mins = Math.floor((leftMs % 3_600_000) / 60_000);
-    const leftLabel = hours > 0 ? `${hours}h ${mins}m` : `${Math.max(1, mins)}m`;
-    return { open: true, leftLabel, urgent: leftMs < 2 * 3_600_000 };
-  }, [messages, nowTick]);
+  const customerWindow = useMemo(
+    () => buildCustomerWindow(messages, nowTick),
+    [messages, nowTick],
+  );
   const withinCustomerWindow = customerWindow.open;
 
   useEffect(() => {

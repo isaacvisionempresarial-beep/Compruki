@@ -1,29 +1,17 @@
 "use server";
 
 import {
-  ensureQuickReplySeeds,
-  listTenantQuickReplies,
-} from "@/server/tenant-quick-replies";
-import { countOpenFollowupOps } from "@/server/followups";
-import {
-  countInboxOpsPressure,
-  countInboxUnreadConversations,
   openConversationByPhone,
   probeInboxTables,
   type InboxPressureFilter,
 } from "@/server/whatsapp-inbox";
-import { listTeamMembers } from "@/server/team";
-import {
-  PRESSURE_FILTERS,
-  type InboxAssignee,
-} from "@/server/whatsapp-inbox-pack-types";
-import { pack, requireWhatsAppAccess } from "@/server/whatsapp-inbox-pack-core";
-import { loadApprovedTemplates } from "@/server/whatsapp-inbox-pack-load-templates";
+import { PRESSURE_FILTERS } from "@/server/whatsapp-inbox-pack-types";
+import { requireWhatsAppAccess } from "@/server/whatsapp-inbox-pack-core";
 import {
   inboxPanelDataTableMissing,
   inboxPanelDataWithoutAccess,
-  inboxPanelFilterBadges,
 } from "@/server/whatsapp-inbox-pack-load-panel-empty";
+import { assembleInboxPanelData } from "@/server/whatsapp-inbox-pack-load-panel-assemble";
 
 export async function loadInboxPanelData(opts?: {
   activeId?: string | null;
@@ -62,39 +50,12 @@ export async function loadInboxPanelData(opts?: {
     ? (filterRaw as InboxPressureFilter)
     : null;
 
-  const { resolveBusinessPhoneLabel } = await import("@/server/whatsapp/connection");
-  await ensureQuickReplySeeds(access.tenantId).catch(() => 0);
-  const [data, members, templates, businessPhoneLabel, waPressure, unreadChats, crmOps, quickReplies] =
-    await Promise.all([
-      pack(access.tenantId, preferredId, {
-        pressureFilter,
-        actorUserId: access.user.id,
-      }),
-      listTeamMembers(access.tenantId).catch(() => []),
-      loadApprovedTemplates(),
-      resolveBusinessPhoneLabel(access.tenantId).catch(() => ""),
-      countInboxOpsPressure(access.tenantId, access.user.id).catch(() => null),
-      countInboxUnreadConversations(access.tenantId).catch(() => 0),
-      countOpenFollowupOps(access.user.id).catch(() => null),
-      listTenantQuickReplies(access.tenantId).catch(() => []),
-    ]);
-  const assignees: InboxAssignee[] = members.map((member) => ({
-    userId: member.userId,
-    name: member.name,
-    email: member.email,
-  }));
-  const filterBadges = inboxPanelFilterBadges({ waPressure, unreadChats, crmOps });
-  return {
-    canManage: true,
-    tableReady: true,
-    roleLabel: access.roleLabel,
+  return assembleInboxPanelData({
+    tenantId: access.tenantId,
     actorUserId: access.user.id,
-    assignees,
-    templates,
-    businessPhoneLabel,
+    roleLabel: access.roleLabel,
+    preferredId,
+    pressureFilter,
     bootError,
-    filterBadges,
-    quickReplies,
-    ...data,
-  };
+  });
 }

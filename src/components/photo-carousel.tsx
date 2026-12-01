@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { PhotoCarouselFrame } from "@/components/photo-carousel-frame";
+import type { PhotoCarouselProps } from "@/components/photo-carousel-props";
 import { PhotoCarouselBroken, PhotoCarouselImage } from "@/components/photo-carousel-slide";
 import { usePhotoCarouselNav } from "@/components/photo-carousel-use-nav";
-import type { PhotoSlide } from "@/components/photo-carousel-types";
 
 export type { PhotoSlide } from "@/components/photo-carousel-types";
 
@@ -26,25 +26,7 @@ export function PhotoCarousel({
   priority = false,
   compact = false,
   dense = false,
-}: {
-  slides: PhotoSlide[];
-  label: string;
-  frameClassName: string;
-  singleClassName?: string;
-  roundedClassName?: string;
-  index?: number;
-  onIndexChange?: (index: number) => void;
-  onOpen?: () => void;
-  openLabel?: string;
-  openTitle?: string;
-  photoTitle?: string;
-  moveTitle?: string;
-  brokenNote?: string;
-  corner?: ReactNode;
-  priority?: boolean;
-  compact?: boolean;
-  dense?: boolean;
-}) {
+}: PhotoCarouselProps) {
   const [failed, setFailed] = useState<Record<string, true>>({});
   const count = slides.length;
   if (count === 0) return null;

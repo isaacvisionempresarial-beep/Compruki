@@ -1,32 +1,18 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { PanelInboxAlerts } from "@/components/panel/panel-inbox-alerts";
+import { resolvePanelInboxLink } from "@/components/panel/panel-shell-inbox-href";
 import { PanelShellHeader } from "@/components/panel/panel-shell-header";
 import { PanelShellSidebar, buildNavGroups } from "@/components/panel/panel-shell-nav";
 import { PanelShellMobileOverlay } from "@/components/panel/panel-shell-mobile-overlay";
+import type { PanelShellProps } from "@/components/panel/panel-shell-types";
 import { PanelQueryProvider, usePanelQuery } from "@/components/panel/use-panel-query";
 import { usePanelShellMobileMenu, usePanelShellQuery } from "@/components/panel/use-panel-shell-effects";
 import { useRouteFocus } from "@/lib/use-route-focus";
 
 export { usePanelQuery };
-
-type PanelShellProps = {
-  children: ReactNode;
-  storeName: string;
-  actorName: string;
-  roleLabel: string;
-  initials: string;
-  canManageUsers?: boolean;
-  canOpenInbox?: boolean;
-  /** Badge + deep-link del Inbox (misma prioridad que el home). */
-  inboxBadge?: number;
-  inboxHref?: string;
-  /** @deprecated usar inboxBadge */
-  inboxUnread?: number;
-  crmOverdue?: number;
-};
 
 export function PanelShell({
   children,
@@ -41,16 +27,13 @@ export function PanelShell({
   inboxUnread = 0,
   crmOverdue = 0,
 }: PanelShellProps) {
-  const resolvedBadge = inboxBadge ?? inboxUnread;
-  const resolvedHref =
-    inboxHref ??
-    (!canOpenInbox
-      ? "/panel/whatsapp"
-      : inboxUnread > 0
-        ? "/panel/inbox?f=awaiting"
-        : crmOverdue > 0
-          ? "/panel/inbox?f=overdue"
-          : "/panel/inbox");
+  const { resolvedBadge, resolvedHref } = resolvePanelInboxLink({
+    canOpenInbox,
+    inboxBadge,
+    inboxHref,
+    inboxUnread,
+    crmOverdue,
+  });
   const groups = buildNavGroups(canManageUsers, resolvedBadge, resolvedHref, crmOverdue);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);

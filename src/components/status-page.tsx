@@ -1,14 +1,8 @@
-import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
-import { safeFailureCode } from "@/lib/failure-copy";
+import { StatusPageActionControl } from "@/components/status-page-action";
+import type { StatusPageProps } from "@/components/status-page-types";
 
-type Action = {
-  href?: string;
-  label: string;
-  title?: string;
-  primary?: boolean;
-  onClick?: () => void;
-};
+export { ErrorDigest } from "@/components/status-page-error";
 
 export function StatusPage({
   eyebrow,
@@ -18,16 +12,7 @@ export function StatusPage({
   asideTitle = "Qué puedes hacer",
   asideItems,
   showBrand = false,
-}: {
-  eyebrow: string;
-  title: string;
-  body: string;
-  actions: Action[];
-  asideTitle?: string;
-  asideItems: Array<{ label: string; text: string }>;
-  showBrand?: boolean;
-  wide?: boolean;
-}) {
+}: StatusPageProps) {
   return (
     <div className={showBrand ? "mx-auto max-w-6xl px-4 py-4" : undefined}>
       {showBrand ? (
@@ -57,7 +42,7 @@ export function StatusPage({
           <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
             {actions.filter((action) => action.primary).map((action) => (
-              <ActionControl key={action.label} action={action} />
+              <StatusPageActionControl key={action.label} action={action} />
             ))}
           </nav>
         ) : null}
@@ -65,37 +50,11 @@ export function StatusPage({
           <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
             {actions.filter((action) => !action.primary).map((action) => (
-              <ActionControl key={action.label} action={action} />
+              <StatusPageActionControl key={action.label} action={action} />
             ))}
           </nav>
         ) : null}
       </div>
     </div>
   );
-}
-
-function ActionControl({ action }: { action: Action }) {
-  const className = action.primary
-    ? "inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-on-dark"
-    : "inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold";
-
-  if (action.href) {
-    return (
-      <Link href={action.href} title={action.title} className={className}>
-        {action.label}
-      </Link>
-    );
-  }
-
-  return (
-    <button type="button" title={action.title} className={className} onClick={action.onClick}>
-      {action.label}
-    </button>
-  );
-}
-
-export function ErrorDigest({ digest }: { digest?: string }) {
-  const code = safeFailureCode(digest);
-  if (!code) return null;
-  return <p className="mt-3 text-xs leading-5 text-muted">Código de referencia: {code}</p>;
 }

@@ -66,38 +66,9 @@ export type RoutePlan = {
   costEstimateCop: number;
 };
 
-const routePreviewByIntent = new Map<string, CentralRouteResult>();
-
-/** Evita volver a llamar al modelo al recargar `?intent=` tras Enrutar. */
-export function rememberCentralRoute(result: CentralRouteResult) {
-  const key = result.intent.trim().toLocaleLowerCase("es");
-  if (!key || key === "(resumen general)") return;
-  routePreviewByIntent.set(key, result);
-}
-
-export function getRememberedCentralRoute(rawIntent: string): CentralRouteResult | null {
-  const key = rawIntent.trim().toLocaleLowerCase("es");
-  if (!key) return null;
-  return routePreviewByIntent.get(key) ?? null;
-}
-
-/** Solo tests. */
-export function clearCentralRoutePreviewCache() {
-  routePreviewByIntent.clear();
-}
-
-export function authorLine(name: string | null) {
-  return `Guardó ${name?.trim() || "el panel"}.`;
-}
-
-export const AGENT_LABEL: Record<RoutedAgent, string> = {
-  "AG-01": "Central",
-  "AG-02": "Explorador",
-  "AG-03": "Creador",
-  "AG-04": "Analista",
-  "AG-05": "Asesor",
-  "AG-06": "Pedidos",
-  "AG-07": "Clientes",
-  "AG-11": "Bot WA",
-};
-
+export {
+  clearCentralRoutePreviewCache,
+  getRememberedCentralRoute,
+  rememberCentralRoute,
+} from "@/server/agent-central-route-cache";
+export { AGENT_LABEL, authorLine } from "@/server/agent-central-labels";

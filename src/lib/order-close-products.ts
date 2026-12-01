@@ -1,17 +1,14 @@
-import { sizeChoiceLabel } from "@/lib/catalog";
-import type { OrderStatus } from "@/lib/demo-data";
 import { lineMargin, orderRealizedMargin, recordedReturnFreight } from "@/lib/order-costs";
 import type { SizeGuide } from "@/lib/order-size";
 import type { CloseOrder, ProductResult } from "@/lib/order-close-types";
-
-const CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
+import { CLOSE_CONFIRMED, sizeBucketLabel } from "@/lib/order-close-products-helpers";
 
 export function resultsByProduct(orders: CloseOrder[], guides: SizeGuide[] = []) {
   const rows = new Map<string, ProductResult>();
 
   for (const order of orders) {
     const returned = order.status === "devuelto";
-    const confirmed = CONFIRMED.includes(order.status);
+    const confirmed = CLOSE_CONFIRMED.includes(order.status);
     const realized = order.status === "entregado" && order.collected;
     if (!returned && !confirmed) continue;
 
@@ -64,14 +61,7 @@ export function resultsByProduct(orders: CloseOrder[], guides: SizeGuide[] = [])
         if (order.lines.length === 1) current.returnFreight += recordedReturnFreight(order);
       }
       const guide = guides.find((item) => item.sku === line.sku);
-      const chosen = (line.variant ?? "").trim();
-      const label = chosen
-        ? sizeChoiceLabel(line.sizeKind ?? guide?.sizeKind ?? undefined, chosen)
-        : guide?.sizeKind && guide.variants.length > 0
-          ? guide.sizeKind === "tamano"
-            ? "Sin tamaño anotado"
-            : "Sin talla anotada"
-          : "";
+      const label = sizeBucketLabel(line, guide);
       if (label && (confirmed || returned)) {
         const bucket = current.sizes.find((item) => item.label === label) ?? { label, confirmedUnits: 0, returnedUnits: 0 };
         if (!current.sizes.includes(bucket)) current.sizes.push(bucket);

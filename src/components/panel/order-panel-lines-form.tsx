@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { type StoreOrder } from "@/lib/store-order";
 import type { OrderableProduct } from "@/server/catalog-store";
 import { saveOrderLinesAction } from "@/server/store-actions";
 import { LinesFormItem } from "@/components/panel/order-panel-lines-form-item";
 import { FormTools, initialState } from "@/components/panel/order-panel-shared";
-import { linesFormDerived, type LinesFormLine } from "@/components/panel/order-panel-lines-form-derived";
+import { linesFormDerived } from "@/components/panel/order-panel-lines-form-derived";
+import { useOrderPanelLinesFormSync } from "@/components/panel/order-panel-lines-form-sync";
 
 export function LinesForm({
   order,
@@ -17,24 +18,8 @@ export function LinesForm({
   products: OrderableProduct[];
   canManageOrderMoney: boolean;
 }) {
-  const [lines, setLines] = useState<LinesFormLine[]>(() =>
-    order.lines.map((line) => ({ ...line, sourceVariant: line.variant ?? "", quantity: String(line.quantity) })),
-  );
   const [linesState, linesAction, linesPending] = useActionState(saveOrderLinesAction, initialState);
-  const [choiceEpoch, setChoiceEpoch] = useState(0);
-  const signature = order.lines.map((line) => `${line.sku}:${line.variant ?? ""}:${line.sizeKind ?? ""}:${line.quantity}`).join("|");
-  const [syncedSignature, setSyncedSignature] = useState(signature);
-  if (signature !== syncedSignature) {
-    setSyncedSignature(signature);
-    setLines(order.lines.map((line) => ({ ...line, sourceVariant: line.variant ?? "", quantity: String(line.quantity) })));
-  }
-  const errorToken = linesState.orderId === order.id && linesState.error ? String(linesState.error) : "";
-  const [syncedError, setSyncedError] = useState(errorToken);
-  if (errorToken !== syncedError) {
-    setSyncedError(errorToken);
-    if (errorToken) setChoiceEpoch((value) => value + 1);
-  }
-
+  const { lines, setLines, choiceEpoch, signature } = useOrderPanelLinesFormSync(order, linesState);
   const { canSave, helpCopy } = linesFormDerived(order, lines, products, canManageOrderMoney, signature);
 
   return (

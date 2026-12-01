@@ -1,46 +1,13 @@
-import type { OrderStatus } from "@/lib/demo-data";
 import { readyCostGuide, type CostGuide } from "@/lib/order-costs";
 import { formatCop } from "@/lib/format";
-import type { DriftLine, PriceGuide } from "@/lib/order-drift-types";
-
-const CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
-
-type ResultOrder = {
-  number: string;
-  status: OrderStatus;
-  lines: DriftLine[];
-};
-
-function resultEntries(orders: ResultOrder[], sku: string) {
-  return orders
-    .filter((order) => CONFIRMED.includes(order.status) || order.status === "devuelto")
-    .flatMap((order) => order.lines.filter((line) => line.sku === sku).map((line) => ({ number: order.number, line })));
-}
-
-function driftingNumbers(entries: Array<{ number: string; line: DriftLine }>, differs: (line: DriftLine) => boolean) {
-  const numbers: string[] = [];
-  for (const entry of entries) {
-    if (!differs(entry.line) || numbers.includes(entry.number)) continue;
-    numbers.push(entry.number);
-  }
-  return numbers;
-}
-
-function orderPhrase(numbers: string[]) {
-  if (numbers.length === 0) return "Estos pedidos";
-  if (numbers.length === 1) return numbers[0];
-  if (numbers.length === 2) return `${numbers[0]} y ${numbers[1]}`;
-  return `${numbers.slice(0, -1).join(", ")} y ${numbers[numbers.length - 1]}`;
-}
-
-function storedAmounts(lines: DriftLine[], pick: (line: DriftLine) => number | undefined, current: number) {
-  const values = new Set<number>();
-  for (const line of lines) {
-    const value = pick(line);
-    if (typeof value === "number" && value !== current) values.add(value);
-  }
-  return [...values];
-}
+import type { PriceGuide } from "@/lib/order-drift-types";
+import {
+  driftingNumbers,
+  orderPhrase,
+  resultEntries,
+  storedAmounts,
+  type ResultOrder,
+} from "@/lib/order-drift-cost-result-helpers";
 
 export function resultDriftNote(
   orders: ResultOrder[],

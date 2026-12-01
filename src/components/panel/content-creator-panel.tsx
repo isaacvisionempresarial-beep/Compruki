@@ -1,9 +1,9 @@
 "use client";
 
-import { ContentCreatorFactsDrafts } from "@/components/panel/content-creator-facts-drafts";
+import { ContentCreatorPanelBody } from "@/components/panel/content-creator-panel-body";
+import { ContentCreatorGenerateForm } from "@/components/panel/content-creator-panel-generate";
 import { ContentCreatorSavedList } from "@/components/panel/content-creator-saved-list";
 import type { ContentDraft, ProductFacts, SavedContentDraft } from "@/server/agent-content";
-import { generateContentDraftsAction } from "@/server/agent-panel-actions";
 
 export function ContentCreatorPanel({
   products,
@@ -48,55 +48,20 @@ export function ContentCreatorPanel({
         </p>
       ) : null}
 
-      <form
-        action={generateContentDraftsAction}
-        className="elevate-1 mt-3 grid gap-2 rounded-[14px] border border-line bg-card px-4 py-3 sm:grid-cols-[1fr_auto]"
-      >
-        <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase sm:col-span-2">Generar</p>
-        {preserveQuery ? <input type="hidden" name="q" value={preserveQuery} /> : null}
-        {preserveCategory ? <input type="hidden" name="categoria" value={preserveCategory} /> : null}
-        <label className="block">
-          <span className="mb-1 block text-sm font-semibold">Producto</span>
-          <select
-            name="sku"
-            defaultValue={selectedSku}
-            disabled={!enabled}
-            className="h-10 w-full rounded-[10px] border border-line bg-card px-3 text-sm focus:border-accent focus:outline-none disabled:opacity-55"
-          >
-            <option value="">Elige un SKU</option>
-            {products.map((product) => (
-              <option key={product.sku} value={product.sku}>
-                {product.title} · {product.sku}
-              </option>
-            ))}
-          </select>
-        </label>
-        <nav aria-label="Consulta" className="flex flex-wrap items-end gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
-          <button
-            type="submit"
-            title="Generar no publica."
-            disabled={!enabled}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55"
-          >
-            Generar borradores
-          </button>
-        </nav>
-      </form>
+      <ContentCreatorGenerateForm
+        products={products}
+        selectedSku={selectedSku}
+        preserveQuery={preserveQuery}
+        preserveCategory={preserveCategory}
+        enabled={enabled}
+      />
 
-      {!selectedSku ? (
-        <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">Elige un producto y genera borradores (OpenAI o plantilla).</p>
-        </div>
-      ) : !facts ? (
-        <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3" role="alert">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm font-medium text-danger">No encontré ese SKU en el catálogo local.</p>
-        </div>
-      ) : (
-        <ContentCreatorFactsDrafts facts={facts} drafts={drafts} enabled={enabled} />
-      )}
+      <ContentCreatorPanelBody
+        selectedSku={selectedSku}
+        facts={facts}
+        drafts={drafts}
+        enabled={enabled}
+      />
 
       <ContentCreatorSavedList saved={saved} />
     </section>

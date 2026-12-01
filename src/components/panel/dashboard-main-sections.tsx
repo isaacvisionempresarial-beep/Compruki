@@ -5,12 +5,9 @@ import { DashboardEntradasPanel } from "@/components/panel/dashboard-entradas-pa
 import { DashboardOpsPanel } from "@/components/panel/dashboard-ops-panel";
 import { DashboardProductSection } from "@/components/panel/dashboard-products";
 import { DashboardStorePanel } from "@/components/panel/dashboard-store-panel";
-import type { useDashboardData } from "@/components/panel/use-dashboard-data";
-import type { AgentHomeBriefView, AgentPendingSummary, DashboardOpsCard } from "@/components/panel/dashboard-shared";
-import type { CloseBasis, CostGuide, PriceGuide, SizeGuide, StoreOrder } from "@/lib/store-order";
-import { type Period } from "@/lib/demo-data";
+import type { DashboardMainSectionsProps } from "@/components/panel/dashboard-main-sections-types";
 
-type DashboardData = ReturnType<typeof useDashboardData>;
+export type { DashboardMainSectionsProps } from "@/components/panel/dashboard-main-sections-types";
 
 export function DashboardMainSections({
   storeOrders,
@@ -27,22 +24,7 @@ export function DashboardMainSections({
   onPeriodChange,
   onBasisChange,
   data,
-}: {
-  storeOrders: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-  canApproveCatalog: boolean;
-  agentPendingSummary: AgentPendingSummary | null;
-  agentHome: AgentHomeBriefView | null;
-  opsCards: DashboardOpsCard[];
-  storePeriod: Period;
-  basis: CloseBasis;
-  onPeriodChange: (period: Period) => void;
-  onBasisChange: (basis: CloseBasis) => void;
-  data: DashboardData;
-}) {
+}: DashboardMainSectionsProps) {
   return (
     <>
       <DashboardOpsPanel cards={opsCards} />

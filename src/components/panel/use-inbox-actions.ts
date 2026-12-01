@@ -1,22 +1,19 @@
 "use client";
 
 import { useActionState } from "react";
+import { useInboxActionsCrm } from "@/components/panel/use-inbox-actions-crm";
 import { inboxEmptyState as empty } from "@/lib/inbox-shared";
 import {
   assignInboxConversationAction,
   createFollowupFromInboxAction,
   draftInboxReplyAction,
   markAllInboxReadAction,
-  moveInboxFollowupStageAction,
   openInboxByPhoneAction,
   renameInboxContactAction,
-  resolveInboxFollowupAction,
   selectInboxConversationAction,
   sendInboxMessageAction,
   signalInboxTypingAction,
   takeOverInboxBotAction,
-  updateInboxFollowupMetaAction,
-  updateInboxFollowupNoteAction,
   updateInboxStageAction,
 } from "@/server/whatsapp-inbox-actions";
 
@@ -33,22 +30,7 @@ export function useInboxActions() {
   const [renameState, renameAction, renaming] = useActionState(renameInboxContactAction, empty);
   const [, typingAction] = useActionState(signalInboxTypingAction, empty);
   const [draftState, draftAction, drafting] = useActionState(draftInboxReplyAction, empty);
-  const [resolveFollowState, resolveFollowAction, resolvingFollow] = useActionState(
-    resolveInboxFollowupAction,
-    empty,
-  );
-  const [crmStageState, crmStageAction, movingCrmStage] = useActionState(
-    moveInboxFollowupStageAction,
-    empty,
-  );
-  const [crmMetaState, crmMetaAction, savingCrmMeta] = useActionState(
-    updateInboxFollowupMetaAction,
-    empty,
-  );
-  const [crmNoteState, crmNoteAction, savingCrmNote] = useActionState(
-    updateInboxFollowupNoteAction,
-    empty,
-  );
+  const crm = useInboxActionsCrm();
 
   return {
     selectState,
@@ -81,17 +63,6 @@ export function useInboxActions() {
     draftState,
     draftAction,
     drafting,
-    resolveFollowState,
-    resolveFollowAction,
-    resolvingFollow,
-    crmStageState,
-    crmStageAction,
-    movingCrmStage,
-    crmMetaState,
-    crmMetaAction,
-    savingCrmMeta,
-    crmNoteState,
-    crmNoteAction,
-    savingCrmNote,
+    ...crm,
   };
 }

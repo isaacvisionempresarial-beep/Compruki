@@ -1,19 +1,16 @@
 import {
-  insertWhatsAppMessage,
   listRecentWhatsAppMessages,
-  normalizeWaPhone,
   readWhatsAppConnection,
 } from "@/server/whatsapp/connection";
-import { requireMetaWaEnv } from "@/server/whatsapp/env";
-import {
-  MetaApiError,
-  sendWhatsAppTemplate,
-  sendWhatsAppText,
-} from "@/server/whatsapp/meta-client";
+import { MetaApiError } from "@/server/whatsapp/meta-client";
 import {
   emptyWhatsAppActionState,
   type WhatsAppActionState,
 } from "@/server/whatsapp-actions-types";
+import {
+  persistTestOutbound,
+  sendTestOutbound,
+} from "@/server/whatsapp-actions-send-dispatch-outbound";
 
 export async function dispatchWhatsAppTestSend(
   tenantId: string,
@@ -26,48 +23,25 @@ export async function dispatchWhatsAppTestSend(
   templateValues: string[],
 ): Promise<WhatsAppActionState> {
   try {
-    const env = requireMetaWaEnv();
-    let messageId: string;
-    let storedBody: string;
-    let messageType: string;
-
-    if (mode === "template") {
-      if (!templateName) {
-        return {
-          ...emptyWhatsAppActionState(),
-          error: "Indica el nombre de la plantilla aprobada en Meta.",
-          connection: await readWhatsAppConnection(tenantId),
-        };
-      }
-      messageId = await sendWhatsAppTemplate(env, {
-        toPhoneDigits: phone,
-        templateName,
-        language,
-        bodyValues: templateValues,
-      });
-      storedBody = `Plantilla ${templateName} (${language})${templateValues.length ? `: ${templateValues.join(", ")}` : ""}`;
-      messageType = "template";
-    } else {
-      if (!body || body.length > 4096) {
-        return {
-          ...emptyWhatsAppActionState(),
-          error: "Escribe un texto de prueba (1–4096 caracteres). Solo funciona dentro de la ventana 24 h.",
-          connection: await readWhatsAppConnection(tenantId),
-        };
-      }
-      messageId = await sendWhatsAppText(env, phone, body);
-      storedBody = body;
-      messageType = "text";
-    }
-
-    await insertWhatsAppMessage(tenantId, {
-      waMessageId: messageId,
-      direction: "outbound",
+    const sent = await sendTestOutbound({
+      tenantId,
+      actorName,
       phone,
-      body: storedBody,
-      messageType,
-      deliveryStatus: "sent",
-      createdBy: actorName,
+      mode,
+      body,
+      templateName,
+      language,
+      templateValues,
+    });
+    if ("error" in sent) return sent.error;
+
+    await persistTestOutbound({
+      tenantId,
+      actorName,
+      phone,
+      messageId: sent.messageId,
+      storedBody: sent.storedBody,
+      messageType: sent.messageType,
     });
 
     const [connection, recent] = await Promise.all([
@@ -77,7 +51,7 @@ export async function dispatchWhatsAppTestSend(
 
     return {
       error: null,
-      ok: `Enviado a ${phone} · id ${messageId.slice(0, 18)}…`,
+      ok: `Enviado a ${phone} · id ${sent.messageId.slice(0, 18)}…`,
       connection,
       templates: [],
       recent,

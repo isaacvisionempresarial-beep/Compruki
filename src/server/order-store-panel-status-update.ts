@@ -12,6 +12,8 @@ import {
 } from "@/lib/store-order";
 import { listProducts } from "@/server/catalog-store";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
+import { saleStopSummary } from "@/server/order-store-panel-status-update-helpers";
+import { notifyOrderStatusSideEffects } from "@/server/order-store-panel-status-update-notify";
 
 export async function updateOrder(id: string, action: OrderAction, actorName: string, rawReason = "") {
   const orders = await readOrders();
@@ -70,34 +72,7 @@ export async function updateOrder(id: string, action: OrderAction, actorName: st
   if (order.status !== current.status || order.collected !== current.collected) delete order.customerNotifiedAt;
 
   await writeOrders(orders.map((item) => (item.id === id ? order : item)));
-
-  if (order.status !== current.status) {
-    void import("@/server/customer-mail")
-      .then(({ notifyCustomerOrderStatus }) => notifyCustomerOrderStatus(order, current.status))
-      .catch(() => undefined);
-  }
-
-  if (action === "incidencia" && order.status === "incidencia") {
-    void import("@/server/tenant")
-      .then(async ({ getPilotTenantId }) => {
-        const { notifyOrderIncidenciaPush } = await import("@/server/push/send");
-        const tenantId = await getPilotTenantId();
-        await notifyOrderIncidenciaPush({
-          tenantId,
-          orderNumber: order.number,
-          customerName: order.customerName,
-          orderId: order.id,
-        });
-      })
-      .catch(() => undefined);
-  }
+  notifyOrderStatusSideEffects(order, current.status, action);
 
   return { error: null, order };
-}
-
-function saleStopSummary(action: OrderAction, summary: string, wasCollected: boolean) {
-  if (action !== "incidencia" && action !== "cancelar" && action !== "devolver") return summary;
-  const note = `${summary} El total guardado no cambió. Nadie cobra en el sitio.`;
-  if (action === "devolver" && wasCollected) return `${note} Se quitó la marca de cobro.`;
-  return note;
 }

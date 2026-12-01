@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ProbeOpenAIState } from "@/server/openai-actions";
+import { ConnectionsPlatformOpenAI } from "@/components/panel/connections-platform-openai";
 
 export function ConnectionsPlatformPanel({
   healthOk,
@@ -38,49 +39,14 @@ export function ConnectionsPlatformPanel({
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda piloto</p>
           <p className="mt-0.5 font-semibold">{tenantPilotOk ? "tienda-piloto" : "No responde"}</p>
         </li>
-        <li className="rounded-[10px] border border-line px-3 py-2 sm:col-span-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">OpenAI</p>
-          <p className={`mt-0.5 font-semibold ${openaiConnected || openaiProbe.result?.ok ? "text-ink" : "text-warning"}`}>
-            {openaiProbe.result?.ok || openaiConnected
-              ? "Conectado"
-              : openaiKeyConfigured || openaiProbe.result?.keyConfigured
-                ? "Clave presente · prueba falló"
-                : "No conectado"}
-          </p>
-          <p className="mt-0.5 text-xs leading-5 text-muted">
-            {openaiProbe.result?.detail ??
-              (openaiConnected
-                ? "La última prueba de health respondió OK. Agentes P0 siguen locales hasta AG-1."
-                : openaiKeyConfigured
-                  ? "Hay OPENAI_API_KEY. Prueba la conexión; el checkout no depende de OpenAI."
-                  : "Falta OPENAI_API_KEY en el servidor. El checkout no depende de OpenAI.")}
-          </p>
-          {canProbeOpenAI ? (
-            <form action={openaiAction} className="mt-2">
-              <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-                <button
-                  type="submit"
-                  disabled={openaiPending}
-                  title="No envía datos de la tienda."
-                  className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-60"
-                >
-                  {openaiPending ? "Probando…" : "Probar OpenAI"}
-                </button>
-              </nav>
-            </form>
-          ) : null}
-          {openaiProbe.error ? (
-            <p role="alert" className="mt-2 text-sm font-medium text-danger">
-              {openaiProbe.error}
-            </p>
-          ) : null}
-          {openaiProbe.result?.ok ? (
-            <p role="status" className="mt-2 text-sm font-medium text-accent-strong">
-              {openaiProbe.result.detail}
-            </p>
-          ) : null}
-        </li>
+        <ConnectionsPlatformOpenAI
+          openaiConnected={openaiConnected}
+          openaiKeyConfigured={openaiKeyConfigured}
+          canProbeOpenAI={canProbeOpenAI}
+          openaiProbe={openaiProbe}
+          openaiAction={openaiAction}
+          openaiPending={openaiPending}
+        />
         <li className="rounded-[10px] border border-line px-3 py-2 sm:col-span-2">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Agentes prioritarios</p>
           <p className="mt-0.5 font-semibold">Modo determinista</p>

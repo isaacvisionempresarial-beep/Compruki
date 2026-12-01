@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import type { CatalogProduct } from "@/lib/catalog";
 import { CatalogDriftSheet } from "@/components/panel/catalog-drift-sheet";
 import { CatalogListFilterBar } from "@/components/panel/catalog-list-filter-bar";
-import { CatalogProductRow } from "@/components/panel/catalog-product-row";
-import { catalogEmptyMessage, type CatalogFilterId } from "@/components/panel/catalog-screen-shared";
+import { CatalogListSectionBody } from "@/components/panel/catalog-list-section-body";
+import type { CatalogFilterId } from "@/components/panel/catalog-screen-shared";
 
 export function CatalogListSection({
   products,
@@ -64,35 +63,18 @@ export function CatalogListSection({
       ) : null}
       <CatalogDriftSheet text={driftText} />
 
-      {visible.length === 0 ? (
-        <div className="elevate-1 mt-2 rounded-[12px] border border-line bg-card px-3 py-2">
-          <p className="text-sm text-muted">
-            {catalogEmptyMessage(products.length, searched.length, filter, query, canManageCommerce)}
-          </p>
-          {products.length === 0 && canManageCommerce ? (
-            <Link
-              href="/panel/catalogo/nuevo"
-              className="mt-2 inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-            >
-              Nuevo producto
-            </Link>
-          ) : null}
-        </div>
-      ) : (
-        <ul className="elevate-1 mt-2 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-card">
-          {visible.map((product) => (
-            <CatalogProductRow
-              key={product.id}
-              product={product}
-              hasOrders={skusInOrders.has(product.sku)}
-              hold={holds.get(product.sku) ?? null}
-              drift={rowDrift.get(product.sku) ?? null}
-              openQuestionCount={openQuestionCounts[product.sku] ?? 0}
-              canManageCommerce={canManageCommerce}
-            />
-          ))}
-        </ul>
-      )}
+      <CatalogListSectionBody
+        products={products}
+        searched={searched}
+        visible={visible}
+        filter={filter}
+        query={query}
+        canManageCommerce={canManageCommerce}
+        skusInOrders={skusInOrders}
+        holds={holds}
+        rowDrift={rowDrift}
+        openQuestionCounts={openQuestionCounts}
+      />
     </>
   );
 }
