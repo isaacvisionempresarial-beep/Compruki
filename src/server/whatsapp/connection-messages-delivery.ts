@@ -1,17 +1,9 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 
-const DELIVERY_RANK: Record<string, number> = {
-  sent: 1,
-  delivered: 2,
-  read: 3,
-  failed: 4,
-};
+const DELIVERY_RANK: Record<string, number> = { sent: 1, delivered: 2, read: 3, failed: 4 };
 
 export async function updateWhatsAppDelivery(
-  tenantId: string,
-  waMessageId: string,
-  status: string,
-  detail = "",
+  tenantId: string, waMessageId: string, status: string, detail = "",
 ): Promise<boolean> {
   const supabase = createAdminSupabase();
   const { data: existing } = await supabase
@@ -21,7 +13,6 @@ export async function updateWhatsAppDelivery(
     .eq("wa_message_id", waMessageId)
     .maybeSingle();
   if (!existing?.id) return false;
-
   const current = String(existing.delivery_status || "");
   const nextRank = DELIVERY_RANK[status] ?? 0;
   const currentRank = DELIVERY_RANK[current] ?? 0;
@@ -29,7 +20,6 @@ export async function updateWhatsAppDelivery(
   if (status !== "failed" && nextRank > 0 && currentRank > nextRank) {
     return true;
   }
-
   const { error } = await supabase
     .from("whatsapp_messages")
     .update({

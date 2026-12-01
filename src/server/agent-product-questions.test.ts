@@ -1,18 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { PRODUCT_QUESTION_HANDOFF_REPLY } from "@/lib/product-answers";
-import {
-  buildOwnerAnswerTemplate,
-  parseOpenAIOwnerAnswerDraft,
-} from "@/server/agent-product-questions";
+import { buildOwnerAnswerTemplate, parseOpenAIOwnerAnswerDraft } from "@/server/agent-product-questions";
 
 const product = {
-  description: "Faja moldeadora de tela firme.",
-  highlights: "Cierre frontal.",
-  answers: "",
-  price: 79_000,
-  available: true,
-  variants: ["M", "L"],
-  sizeKind: null,
+  description: "Faja moldeadora de tela firme.", highlights: "Cierre frontal.", answers: "",
+  price: 79_000, available: true, variants: ["M", "L"], sizeKind: null,
 };
 
 describe("buildOwnerAnswerTemplate", () => {

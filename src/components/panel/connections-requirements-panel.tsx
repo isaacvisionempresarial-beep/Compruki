@@ -2,11 +2,7 @@ import { DROPI_MCP_HOST, DROPI_OAUTH_HOST, type DropiConnectionState, type Dropi
 import { ConnectionsRequirementsPanelJobs } from "@/components/panel/connections-requirements-panel-jobs";
 import { ConnectionsRequirementsPanelList } from "@/components/panel/connections-requirements-panel-list";
 
-export function ConnectionsRequirementsPanel({
-  plannedDomain,
-  connection,
-  jobs,
-}: {
+export function ConnectionsRequirementsPanel({ plannedDomain, connection, jobs }: {
   plannedDomain: string;
   connection: DropiConnectionState;
   jobs: DropiQueuedJob[];

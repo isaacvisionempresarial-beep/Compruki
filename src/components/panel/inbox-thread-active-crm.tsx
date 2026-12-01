@@ -5,33 +5,11 @@ import type { InboxThreadActiveProps } from "@/components/panel/inbox-thread-pro
 
 type Props = Pick<
   InboxThreadActiveProps,
-  | "active"
-  | "contextReady"
-  | "activeFollowup"
-  | "openFollowups"
-  | "cycleCrmFollowup"
-  | "crmById"
-  | "crmStageAction"
-  | "movingCrmStage"
-  | "crmTriageAdvanceIntentRef"
-  | "crmNoteAction"
-  | "savingCrmNote"
-  | "resolveFollowAction"
-  | "resolvingFollow"
-  | "crmMetaAction"
-  | "savingCrmMeta"
-  | "advanceActiveCrmStage"
-  | "snoozeActiveCrm"
-  | "markActiveCrmHigh"
-  | "assignees"
-  | "actorUserId"
-  | "assigneeName"
-  | "shownOrders"
-  | "extraOrders"
-  | "phoneKey"
-  | "following"
-  | "createCrmHoy"
-  | "createCrmTomorrow"
+  | "active" | "contextReady" | "activeFollowup" | "openFollowups" | "cycleCrmFollowup" | "crmById"
+  | "crmStageAction" | "movingCrmStage" | "crmTriageAdvanceIntentRef" | "crmNoteAction" | "savingCrmNote"
+  | "resolveFollowAction" | "resolvingFollow" | "crmMetaAction" | "savingCrmMeta" | "advanceActiveCrmStage"
+  | "snoozeActiveCrm" | "markActiveCrmHigh" | "assignees" | "actorUserId" | "assigneeName" | "shownOrders"
+  | "extraOrders" | "phoneKey" | "following" | "createCrmHoy" | "createCrmTomorrow"
 >;
 
 export function InboxThreadActiveCrm(props: Props) {

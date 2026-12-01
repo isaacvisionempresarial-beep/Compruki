@@ -5,16 +5,8 @@ import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function InboxThreadHeaderToolbarAssignOptions({
-  active,
-  assigning,
-  assignees,
-  actorUserId,
-}: {
-  active: InboxConversation;
-  assigning: boolean;
-  assignees: InboxAssignee[];
-  actorUserId: string;
+export function InboxThreadHeaderToolbarAssignOptions({ active, assigning, assignees, actorUserId }: {
+  active: InboxConversation; assigning: boolean; assignees: InboxAssignee[]; actorUserId: string;
 }) {
   return (
     <select

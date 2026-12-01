@@ -11,26 +11,17 @@ export async function saveOrderCustomerReason(
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null, saved: false };
-  if (current.status !== opts.expectedStatus) {
-    return { error: opts.wrongStatusError, order: null, saved: false };
-  }
+  if (current.status !== opts.expectedStatus) return { error: opts.wrongStatusError, order: null, saved: false };
 
   const checked = validateCustomerReason(rawReason);
-  if (checked.error || !checked.value) {
-    return { error: checked.error ?? "Escribe el motivo para el cliente.", order: null, saved: false };
-  }
+  if (checked.error || !checked.value) return { error: checked.error ?? "Escribe el motivo para el cliente.", order: null, saved: false };
   if ((current.customerReason ?? "") === checked.value) return { error: null, order: current, saved: false };
 
   const order: StoreOrder = {
     ...current,
     customerReason: checked.value,
     history: [
-      {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
-        summary: keptTotalNote(opts.historySummary),
-      },
+      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote(opts.historySummary) },
       ...current.history,
     ],
   };

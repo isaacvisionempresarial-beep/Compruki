@@ -6,11 +6,8 @@ export async function fetchOfficialJson(target: string): Promise<unknown | "time
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
     const response = await fetch(target, {
-      method: "GET",
-      redirect: "manual",
-      cache: "no-store",
-      signal: controller.signal,
-      headers: { accept: "application/json" },
+      method: "GET", redirect: "manual", cache: "no-store",
+      signal: controller.signal, headers: { accept: "application/json" },
     });
     if (response.status >= 300 && response.status < 400) return "redirect";
     const host = new URL(response.url).host;

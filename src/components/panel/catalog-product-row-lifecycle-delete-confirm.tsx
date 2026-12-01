@@ -15,11 +15,7 @@ export function CatalogRowLifecycleDeleteConfirm({ product, deleteState, deleteA
       <input type="hidden" name="id" value={product.id} />
       <button
         type="submit"
-        title={
-          deleteState.error
-            ? deleteState.error
-            : "Quita el producto del catálogo. No cobra ni confirma un pedido."
-        }
+        title={deleteState.error ? deleteState.error : "Quita el producto del catálogo. No cobra ni confirma un pedido."}
         disabled={deletePending}
         className={`inline-flex h-9 items-center justify-center rounded-[10px] bg-danger px-3 text-sm font-semibold text-on-dark ${
           deletePending ? "cursor-wait opacity-70" : ""

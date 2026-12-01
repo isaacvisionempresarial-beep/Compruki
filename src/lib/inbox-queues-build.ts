@@ -23,11 +23,7 @@ export function buildTemplateQueue(awaitingQueue: InboxConversation[], nowTick: 
   });
 }
 
-export function buildCrmNavQueues(
-  conversations: InboxConversation[],
-  crmById: Record<string, PhoneFollowupChip>,
-  actorUserId: string,
-) {
+export function buildCrmNavQueues(conversations: InboxConversation[], crmById: Record<string, PhoneFollowupChip>, actorUserId: string) {
   const crmQueue = sortConversationsByCrm(conversations, crmById);
   return {
     crmQueue,

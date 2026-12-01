@@ -3,36 +3,18 @@ import { DashboardMainSectionsTail } from "@/components/panel/dashboard-main-sec
 import type { DashboardMainSectionsProps } from "@/components/panel/dashboard-main-sections-types";
 
 export function DashboardMainSectionsLower({
-  storeOrders,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
-  storePeriod,
-  basis,
-  onPeriodChange,
-  onBasisChange,
-  data,
+  storeOrders, sizeGuides, priceGuides, costGuides, canManageOrderMoney,
+  storePeriod, basis, onPeriodChange, onBasisChange, data,
 }: DashboardMainSectionsProps) {
   return (
     <>
       <DashboardMainSectionsStore
-        canManageOrderMoney={canManageOrderMoney}
-        storePeriod={storePeriod}
-        basis={basis}
-        onPeriodChange={onPeriodChange}
-        onBasisChange={onBasisChange}
-        data={data}
+        canManageOrderMoney={canManageOrderMoney} storePeriod={storePeriod} basis={basis}
+        onPeriodChange={onPeriodChange} onBasisChange={onBasisChange} data={data}
       />
       <DashboardMainSectionsTail
-        storeOrders={storeOrders}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
-        storePeriod={storePeriod}
-        basis={basis}
-        data={data}
+        storeOrders={storeOrders} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides}
+        canManageOrderMoney={canManageOrderMoney} storePeriod={storePeriod} basis={basis} data={data}
       />
     </>
   );

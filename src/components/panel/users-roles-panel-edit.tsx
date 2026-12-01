@@ -14,11 +14,7 @@ export function UsersRolesPanelEdit({ selectedRole, saveRoleAction, savingRole }
         </label>
         <label className="grid gap-1 text-sm">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</span>
-          <select
-            name="active" defaultValue={selectedRole.active ? "true" : "false"}
-            disabled={selectedRole.key === "owner"}
-            className="h-10 rounded-[10px] border border-line bg-canvas px-2 disabled:opacity-60"
-          >
+          <select name="active" defaultValue={selectedRole.active ? "true" : "false"} disabled={selectedRole.key === "owner"} className="h-10 rounded-[10px] border border-line bg-canvas px-2 disabled:opacity-60">
             <option value="true">Activo</option>
             <option value="false">Inactivo</option>
           </select>
@@ -29,11 +25,7 @@ export function UsersRolesPanelEdit({ selectedRole, saveRoleAction, savingRole }
         <input name="description" defaultValue={selectedRole.description} className="h-10 rounded-[10px] border border-line bg-canvas px-3" />
       </label>
       <UsersRolesPanelEditPerms selectedRole={selectedRole} />
-      <button
-        type="submit"
-        disabled={savingRole}
-        className="h-10 rounded-[10px] bg-ink px-4 text-sm font-semibold text-canvas disabled:opacity-50"
-      >
+      <button type="submit" disabled={savingRole} className="h-10 rounded-[10px] bg-ink px-4 text-sm font-semibold text-canvas disabled:opacity-50">
         {savingRole ? "Guardando…" : "Guardar rol"}
       </button>
     </form>

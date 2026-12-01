@@ -14,17 +14,10 @@ function fieldDiff(field: string, before: string, after: string): CatalogFieldDi
   return { field, before: left, after: right, changed: left !== right };
 }
 
-export function compareDraftToProduct(
-  product: CatalogProduct | null,
-  input: ContentDraftApplyInput,
-): ContentDraftComparison {
+export function compareDraftToProduct(product: CatalogProduct | null, input: ContentDraftApplyInput): ContentDraftComparison {
   if (!product) {
-    return {
-      error: `No encontré ${input.sku} en el catálogo local.`,
-      diffs: [],
-      applyTarget: applyTargetLabel(input.channel),
-      fallbackTitle: "",
-    };
+    const error = `No encontré ${input.sku} en el catálogo local.`;
+    return { error, diffs: [], applyTarget: applyTargetLabel(input.channel), fallbackTitle: "" };
   }
 
   const proposed = proposeDraftFields(product, input);

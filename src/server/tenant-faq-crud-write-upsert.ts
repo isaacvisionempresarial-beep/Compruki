@@ -8,14 +8,8 @@ function faqFail(message: string) {
   return { error, id: null };
 }
 export async function upsertTenantFaqEntry(input: {
-  id?: string;
-  tenantId?: string;
-  category: string;
-  question: string;
-  answer: string;
-  keywords?: string;
-  enabled?: boolean;
-  sortOrder?: number;
+  id?: string; tenantId?: string; category: string; question: string; answer: string;
+  keywords?: string; enabled?: boolean; sortOrder?: number;
 }): Promise<{ error: string | null; id: string | null }> {
   const tenantId = input.tenantId ?? (await getPilotTenantId());
   const built = buildTenantFaqPayload({ ...input, tenantId });

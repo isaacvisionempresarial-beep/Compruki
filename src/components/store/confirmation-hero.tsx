@@ -15,19 +15,13 @@ export function ConfirmationHero({ order, heroEyebrow, heroNote }: { order: Cust
         <div className="min-w-0">
           <p className="text-[10px] font-bold tracking-[0.1em] text-accent-strong uppercase">{heroEyebrow}</p>
           <h1 className="store-display mt-1 text-[1.7rem] leading-tight font-extrabold tracking-[-0.03em]">{order.number}</h1>
-          <p className="mt-1.5 inline-flex items-center rounded-[8px] bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent-strong">
-            {STATUS_LABEL[order.status]}
-          </p>
+          <p className="mt-1.5 inline-flex items-center rounded-[8px] bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent-strong">{STATUS_LABEL[order.status]}</p>
           <p className="mt-1.5 text-sm leading-5 text-muted">{heroNote}</p>
         </div>
         <div className="relative isolate mx-auto w-full max-w-[12.5rem] sm:mx-0 sm:justify-self-end" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/store/order-hero.jpg?v=1"
-            alt=""
-            width={640}
-            height={360}
-            decoding="async"
+            src="/store/order-hero.jpg?v=1" alt="" width={640} height={360} decoding="async"
             className="h-24 w-full rounded-[14px] object-cover object-center ring-1 ring-line/80 sm:h-28"
           />
         </div>

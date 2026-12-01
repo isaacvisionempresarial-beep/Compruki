@@ -16,25 +16,12 @@ export function PanelShellFrame({
         <PanelShellSidebar storeName={storeName} groups={groups} />
       </aside>
 
-      <PanelShellMobileOverlay
-        open={open}
-        menuRef={menuRef}
-        storeName={storeName}
-        groups={groups}
-        onCloseMenu={() => setOpen(false)}
-      />
+      <PanelShellMobileOverlay open={open} menuRef={menuRef} storeName={storeName} groups={groups} onCloseMenu={() => setOpen(false)} />
 
       <div className="lg:pl-[260px]">
         <PanelShellHeader
-          menuButtonRef={menuButtonRef}
-          open={open}
-          onOpenMenu={() => setOpen(true)}
-          query={query}
-          onQueryChange={setQuery}
-          storeName={storeName}
-          initials={initials}
-          actorName={actorName}
-          roleLabel={roleLabel}
+          menuButtonRef={menuButtonRef} open={open} onOpenMenu={() => setOpen(true)} query={query} onQueryChange={setQuery}
+          storeName={storeName} initials={initials} actorName={actorName} roleLabel={roleLabel}
         />
         <PanelShellFrameContent>{children}</PanelShellFrameContent>
       </div>

@@ -18,9 +18,7 @@ export function SyncQueuePanel({ orders, jobs, tableReady, tableDetail, canEnque
   return (
     <section className="elevate-1 mt-5 rounded-[14px] border border-line bg-card px-3 py-3" aria-labelledby="cola-dropi">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cola</p>
-      <h2 id="cola-dropi" className="mt-0.5 scroll-mt-24 text-base font-bold">
-        Cola de envío ({blockedJobs.length} bloqueados · {noticeJobs.length} avisos · {reconciledJobs.length} conciliados)
-      </h2>
+      <h2 id="cola-dropi" className="mt-0.5 scroll-mt-24 text-base font-bold">Cola de envío ({blockedJobs.length} bloqueados · {noticeJobs.length} avisos · {reconciledJobs.length} conciliados)</h2>
       <p className="mt-0.5 text-xs leading-5 text-muted">
         {tableReady
           ? "Dejar un pedido aquí no lo envía a Dropi. Un aviso operativo no se reintenta ni le llega al cliente. Anotar el número lo concilia. El total guardado no cambia."
@@ -31,10 +29,7 @@ export function SyncQueuePanel({ orders, jobs, tableReady, tableDetail, canEnque
         jobs={jobs} blockedJobs={blockedJobs} noticeJobs={noticeJobs} reconciledJobs={reconciledJobs}
         tableReady={tableReady} noticeAction={noticeAction} noticePending={noticePending}
       />
-      <SyncQueueWaitingList
-        waiting={waiting} tableReady={tableReady} canEnqueue={canEnqueue}
-        queueAction={queueAction} queuePending={queuePending}
-      />
+      <SyncQueueWaitingList waiting={waiting} tableReady={tableReady} canEnqueue={canEnqueue} queueAction={queueAction} queuePending={queuePending} />
     </section>
   );
 }

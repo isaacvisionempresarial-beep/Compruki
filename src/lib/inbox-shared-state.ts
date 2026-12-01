@@ -23,13 +23,8 @@ export function bundleFromAction(prev: InboxBundle, state: InboxActionState, mod
 
 export function contextAfterSwitch(prev: InboxBundle, conversationId: string) {
   if (prev.activeId === conversationId) {
-    return {
-      activeOrders: prev.activeOrders,
-      activeOrderExtra: prev.activeOrderExtra,
-      activeFollowup: prev.activeFollowup,
-      activeFollowups: prev.activeFollowups,
-      ordersForId: prev.ordersForId,
-    };
+    const { activeOrders, activeOrderExtra, activeFollowup, activeFollowups, ordersForId } = prev;
+    return { activeOrders, activeOrderExtra, activeFollowup, activeFollowups, ordersForId };
   }
   return {
     activeOrders: [] as import("@/lib/crm-contacts").PhoneOrderChip[],

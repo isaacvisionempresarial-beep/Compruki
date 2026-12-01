@@ -14,10 +14,7 @@ export async function applyCatalogCosts(id: string, actorName: string) {
   const adopted = adoptCatalogCosts(
     current,
     products.map((product) => ({
-      sku: product.sku,
-      cost: product.cost,
-      shipping: product.shipping,
-      commissions: product.commissions,
+      sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions,
     })),
   );
   if (adopted.error) return { error: adopted.error, order: null, saved: false };
@@ -28,10 +25,7 @@ export async function applyCatalogCosts(id: string, actorName: string) {
     lines: adopted.lines,
     total: current.total,
     history: [
-      {
-        id: newHistoryEventId(), at: bogotaNow(), actorName,
-        summary: catalogCostSummary(adopted.mode, current, adopted.lines),
-      },
+      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: catalogCostSummary(adopted.mode, current, adopted.lines) },
       ...current.history,
     ],
   };

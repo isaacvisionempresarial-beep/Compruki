@@ -1,9 +1,8 @@
 import type { FailureLink, FailureScope } from "@/lib/failure-copy-types";
 
-export const FAILURE_COPY: Record<
-  FailureScope,
-  { eyebrow: string; title: string; body: string; retryTitle: string; links: FailureLink[] }
-> = {
+type FailureCopy = { eyebrow: string; title: string; body: string; retryTitle: string; links: FailureLink[] };
+
+export const FAILURE_COPY: Record<FailureScope, FailureCopy> = {
   tienda: {
     eyebrow: "Tienda",
     title: "No se pudo abrir esta pantalla",

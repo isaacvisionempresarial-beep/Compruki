@@ -1,15 +1,10 @@
 import { formatCop } from "@/lib/format";
 import type { MarginBreakdown, ProductScenarios } from "@/server/agent-tools-margin";
 
-export function cifrasFocusBullets(
-  margins: MarginBreakdown[],
-  scenarios: ProductScenarios[],
-  focus: string,
-): string[] {
+export function cifrasFocusBullets(margins: MarginBreakdown[], scenarios: ProductScenarios[], focus: string): string[] {
   const bullets: string[] = [];
   const row = focus ? margins.find((item) => item.sku === focus) : null;
   const scenario = focus ? scenarios.find((item) => item.sku === focus) : null;
-
   if (focus && !row) {
     bullets.push(`SKU ${focus} no está en el catálogo local.`);
   } else if (row) {

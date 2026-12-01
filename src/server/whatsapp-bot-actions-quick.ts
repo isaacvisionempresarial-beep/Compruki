@@ -5,10 +5,7 @@ import { deleteTenantQuickReply, upsertTenantQuickReply } from "@/server/tenant-
 import type { BotPanelState } from "@/server/whatsapp-bot-actions-shared";
 import { requireWaManage } from "@/server/whatsapp-bot-actions-shared";
 
-export async function upsertTenantQuickReplyAction(
-  _prev: BotPanelState,
-  formData: FormData,
-): Promise<BotPanelState> {
+export async function upsertTenantQuickReplyAction(_prev: BotPanelState, formData: FormData): Promise<BotPanelState> {
   const access = await requireWaManage();
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const result = await upsertTenantQuickReply({
@@ -26,10 +23,7 @@ export async function upsertTenantQuickReplyAction(
   return { error: null, ok: "Respuesta rápida guardada." };
 }
 
-export async function deleteTenantQuickReplyAction(
-  _prev: BotPanelState,
-  formData: FormData,
-): Promise<BotPanelState> {
+export async function deleteTenantQuickReplyAction(_prev: BotPanelState, formData: FormData): Promise<BotPanelState> {
   const access = await requireWaManage();
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const id = String(formData.get("id") || "").trim();

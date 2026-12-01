@@ -9,14 +9,7 @@ type Props = Pick<
   "active" | "assignAction" | "assigning" | "assigneeName" | "activeFollowup" | "actorUserId"
 >;
 
-export function InboxThreadHeaderToolbarAssignTake({
-  active,
-  assignAction,
-  assigning,
-  assigneeName,
-  activeFollowup,
-  actorUserId,
-}: Props) {
+export function InboxThreadHeaderToolbarAssignTake({ active, assignAction, assigning, assigneeName, activeFollowup, actorUserId }: Props) {
   if (active.assignedTo === actorUserId) return null;
   return (
     <form

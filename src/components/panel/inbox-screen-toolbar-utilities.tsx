@@ -6,22 +6,13 @@ import { inboxBtn as btn } from "@/lib/inbox-shared";
 import { InboxScreenToolbarUtilitiesNotify } from "@/components/panel/inbox-screen-toolbar-utilities-notify";
 import type { InboxScreenToolbarUtilitiesProps } from "@/components/panel/inbox-screen-toolbar-utilities-props";
 
-export function InboxScreenToolbarUtilities({
-  chimeMuted,
-  setChimeMuted,
-  notifyOffer,
-  setNotifyOffer,
-}: InboxScreenToolbarUtilitiesProps) {
+export function InboxScreenToolbarUtilities({ chimeMuted, setChimeMuted, notifyOffer, setNotifyOffer }: InboxScreenToolbarUtilitiesProps) {
   return (
     <div className="flex items-center gap-1 border-l border-line pl-1.5">
       <button
         type="button"
         className={btn}
-        title={
-          chimeMuted
-            ? "Activar pitido al llegar un mensaje"
-            : "Silenciar pitido al llegar un mensaje"
-        }
+        title={chimeMuted ? "Activar pitido al llegar un mensaje" : "Silenciar pitido al llegar un mensaje"}
         aria-pressed={chimeMuted}
         onClick={() => {
           const next = !chimeMuted;

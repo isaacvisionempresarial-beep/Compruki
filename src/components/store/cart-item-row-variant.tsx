@@ -16,14 +16,8 @@ export function CartItemRowVariant({ line, product, onSetVariant }: {
       {product.sizeKind === "tamano" ? "Tamaño" : "Talla"}
       <select
         value={product.variants.includes(line.variant) ? line.variant : ""}
-        title={
-          product.sizeKind === "tamano"
-            ? "Elegirlo no cambia el precio ni registra pedido."
-            : "Elegirla no cambia el precio ni registra pedido."
-        }
-        onChange={(event) =>
-          onSetVariant(line.sku, line.variant, event.target.value, product.sizeKind ?? undefined)
-        }
+        title={`Elegir${product.sizeKind === "tamano" ? "lo" : "la"} no cambia el precio ni registra pedido.`}
+        onChange={(event) => onSetVariant(line.sku, line.variant, event.target.value, product.sizeKind ?? undefined)}
         className="mt-1 h-8 w-full max-w-[13rem] rounded-[8px] border border-line bg-canvas px-2 text-sm font-semibold"
       >
         {product.variants.includes(line.variant) ? null : (

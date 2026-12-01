@@ -5,19 +5,14 @@ import type { SendProductQuestionState } from "@/server/product-question-actions
 import { ProductQuestionHandoffStatus } from "@/components/store/product-question-handoff-status";
 
 export function ProductQuestionHandoff({ product, question, needsHandoff, handoffState, handoffAction, handoffPending }: {
-  product: PublicProduct;
-  question: string;
-  needsHandoff: boolean;
-  handoffState: SendProductQuestionState;
-  handoffAction: (payload: FormData) => void;
-  handoffPending: boolean;
+  product: PublicProduct; question: string; needsHandoff: boolean;
+  handoffState: SendProductQuestionState; handoffAction: (payload: FormData) => void; handoffPending: boolean;
 }) {
   return (
     <>
       {needsHandoff && !handoffState.message ? (
         <form action={handoffAction} className="mt-2">
-          <input type="hidden" name="sku" value={product.sku} />
-          <input type="hidden" name="question" value={question.trim()} />
+          <input type="hidden" name="sku" value={product.sku} /><input type="hidden" name="question" value={question.trim()} />
           <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
             <button

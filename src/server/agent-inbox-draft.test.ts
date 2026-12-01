@@ -16,11 +16,7 @@ describe("buildInboxReplyTemplate", () => {
   });
 
   it("omite nombre si es solo teléfono", () => {
-    const draft = buildInboxReplyTemplate({
-      contactName: "573001112233",
-      messages: [],
-      orders: [],
-    });
+    const draft = buildInboxReplyTemplate({ contactName: "573001112233", messages: [], orders: [] });
     expect(draft.text.startsWith("Hola.")).toBe(true);
     expect(draft.costEstimateCop).toBe(0);
   });

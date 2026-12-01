@@ -3,14 +3,7 @@
 import { botPanelBtn, botPanelLabelCap } from "@/components/panel/whatsapp-bot-panel-styles";
 import { WhatsAppBotPanelFaqCreateForm } from "@/components/panel/whatsapp-bot-panel-faq-create-form";
 
-export function WhatsAppBotPanelFaqCreate({
-  faqReady,
-  faqAction,
-  savingFaq,
-  seedAction,
-  seeding,
-  faqCount,
-}: {
+export function WhatsAppBotPanelFaqCreate({ faqReady, faqAction, savingFaq, seedAction, seeding, faqCount }: {
   faqReady: boolean;
   faqAction: (payload: FormData) => void;
   savingFaq: boolean;

@@ -18,19 +18,13 @@ export function PhotoCarousel(raw: PhotoCarouselProps) {
     photoTitle: raw.photoTitle ?? D.photoTitle,
     moveTitle: raw.moveTitle ?? D.moveTitle,
     brokenNote: raw.brokenNote ?? D.brokenNote,
-    priority: raw.priority ?? false,
-    compact: raw.compact ?? false,
-    dense: raw.dense ?? false,
+    priority: raw.priority ?? false, compact: raw.compact ?? false, dense: raw.dense ?? false,
   };
   const [failed, setFailed] = useState<Record<string, true>>({});
   const count = props.slides.length;
   if (count === 0) return null;
 
-  const nav = usePhotoCarouselNav({
-    count,
-    index: props.index,
-    onIndexChange: props.onIndexChange,
-  });
+  const nav = usePhotoCarouselNav({ count, index: props.index, onIndexChange: props.onIndexChange });
 
   return (
     <PhotoCarouselView

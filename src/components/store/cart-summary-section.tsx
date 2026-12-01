@@ -3,12 +3,8 @@ import { CartSummarySectionBody } from "@/components/store/cart-summary-section-
 import { formatCop } from "@/lib/format";
 
 export function CartSummarySection({ rowCount, payableCount, total, canContinue, blockedHint, buyerName }: {
-  rowCount: number;
-  payableCount: number;
-  total: number;
-  canContinue: boolean;
-  blockedHint: string;
-  buyerName?: string | null;
+  rowCount: number; payableCount: number; total: number; canContinue: boolean;
+  blockedHint: string; buyerName?: string | null;
 }) {
   return (
     <aside
@@ -24,17 +20,10 @@ export function CartSummarySection({ rowCount, payableCount, total, canContinue,
             : `${payableCount} de ${rowCount} ${rowCount === 1 ? "producto listo" : "productos listos"}`}
         </p>
         <p className="mt-3 text-[11px] font-semibold tracking-[0.04em] text-muted uppercase">Total al recibir</p>
-        <p className="store-display mt-0.5 text-[1.85rem] leading-none font-extrabold tracking-tight tabular-nums">
-          {formatCop(total)}
-        </p>
+        <p className="store-display mt-0.5 text-[1.85rem] leading-none font-extrabold tracking-tight tabular-nums">{formatCop(total)}</p>
         <p className="mt-2 text-[11px] leading-4 text-muted">Envío aparte. Confirmar en el pago no cobra.</p>
       </div>
-      <CartSummarySectionBody
-        rowCount={rowCount}
-        canContinue={canContinue}
-        blockedHint={blockedHint}
-        buyerName={buyerName}
-      />
+      <CartSummarySectionBody rowCount={rowCount} canContinue={canContinue} blockedHint={blockedHint} buyerName={buyerName} />
     </aside>
   );
 }

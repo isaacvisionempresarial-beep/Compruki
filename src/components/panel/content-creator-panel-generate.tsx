@@ -5,10 +5,7 @@ export function ContentCreatorGenerateForm({
   products, selectedSku, preserveQuery = "", preserveCategory = "", enabled,
 }: ContentCreatorGenerateFormProps) {
   return (
-    <form
-      action={generateContentDraftsAction}
-      className="elevate-1 mt-3 grid gap-2 rounded-[14px] border border-line bg-card px-4 py-3 sm:grid-cols-[1fr_auto]"
-    >
+    <form action={generateContentDraftsAction} className="elevate-1 mt-3 grid gap-2 rounded-[14px] border border-line bg-card px-4 py-3 sm:grid-cols-[1fr_auto]">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase sm:col-span-2">Generar</p>
       {preserveQuery ? <input type="hidden" name="q" value={preserveQuery} /> : null}
       {preserveCategory ? <input type="hidden" name="categoria" value={preserveCategory} /> : null}
@@ -20,9 +17,7 @@ export function ContentCreatorGenerateForm({
         >
           <option value="">Elige un SKU</option>
           {products.map((product) => (
-            <option key={product.sku} value={product.sku}>
-              {product.title} · {product.sku}
-            </option>
+            <option key={product.sku} value={product.sku}>{product.title} · {product.sku}</option>
           ))}
         </select>
       </label>

@@ -17,14 +17,8 @@ export function DashboardStorePanelAccount({ storeSummary, canManageOrderMoney }
         <p className="text-xs text-muted">Estimado ≠ utilidad ≠ cobro del sitio.</p>
       </div>
       <dl className="mt-2 grid gap-2 sm:grid-cols-3">
-        <DashboardStorePanelAccountMargin
-          storeSummary={storeSummary}
-          canManageOrderMoney={canManageOrderMoney}
-        />
-        <DashboardStorePanelAccountRealized
-          storeSummary={storeSummary}
-          canManageOrderMoney={canManageOrderMoney}
-        />
+        <DashboardStorePanelAccountMargin storeSummary={storeSummary} canManageOrderMoney={canManageOrderMoney} />
+        <DashboardStorePanelAccountRealized storeSummary={storeSummary} canManageOrderMoney={canManageOrderMoney} />
         <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2">
           <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Devueltos</dt>
           <dd className="mt-1 text-base font-extrabold tabular-nums">{formatCop(storeSummary.returned.amount)}</dd>

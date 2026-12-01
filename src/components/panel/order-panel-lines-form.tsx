@@ -30,12 +30,7 @@ export function LinesForm({ order, products, canManageOrderMoney }: OrderPanelLi
           />
         ))}
       </ul>
-      <LinesFormFooter
-        helpCopy={helpCopy}
-        error={linesState.orderId === order.id ? linesState.error : null}
-        linesPending={linesPending}
-        canSave={canSave}
-      />
+      <LinesFormFooter helpCopy={helpCopy} error={linesState.orderId === order.id ? linesState.error : null} linesPending={linesPending} canSave={canSave} />
     </form>
   );
 }

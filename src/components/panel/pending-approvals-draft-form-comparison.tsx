@@ -30,11 +30,7 @@ export function PendingApprovalsDraftComparison({ preview, canApproveCatalog, di
         </nav>
       </div>
       {open ? (
-        <PendingApprovalsDraftComparisonBody
-          preview={preview}
-          canApproveCatalog={canApproveCatalog}
-          diffs={diffs}
-        />
+        <PendingApprovalsDraftComparisonBody preview={preview} canApproveCatalog={canApproveCatalog} diffs={diffs} />
       ) : null}
     </div>
   );

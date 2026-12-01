@@ -21,12 +21,7 @@ export function PipelineCard({ task, pipelineReady, crmProReady, assignees, assi
     <li className="rounded-[8px] border border-line bg-canvas px-1.5 py-1.5">
       <PipelineCardSummary task={task} assigneeLabel={assigneeLabel} />
       <PipelineCardStageControls task={task} pipelineReady={pipelineReady} boardFilterField={boardFilterField} />
-      <PipelineCardMetaForm
-        task={task}
-        crmProReady={crmProReady}
-        assignees={assignees}
-        boardFilterField={boardFilterField}
-      />
+      <PipelineCardMetaForm task={task} crmProReady={crmProReady} assignees={assignees} boardFilterField={boardFilterField} />
       <PipelineCardActions
         task={task}
         crmProReady={crmProReady}

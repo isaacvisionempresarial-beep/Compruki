@@ -7,25 +7,15 @@ import { CampaignDraftPanelResult } from "@/components/panel/campaign-draft-pane
 import type { CampaignDraftPanelProps } from "@/components/panel/campaign-draft-panel-props";
 
 export function CampaignDraftPanel({
-  products,
-  selectedSku,
-  draft = null,
-  preserveQuery = "",
-  preserveCategory = "",
-  preserveContentSku = "",
-  enabled = true,
-  canTurnOn = false,
+  products, selectedSku, draft = null, preserveQuery = "", preserveCategory = "",
+  preserveContentSku = "", enabled = true, canTurnOn = false,
 }: CampaignDraftPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="publicidad">
       <CampaignDraftPanelIntro enabled={enabled} canTurnOn={canTurnOn} />
       <CampaignDraftPanelForm
-        products={products}
-        selectedSku={selectedSku}
-        preserveQuery={preserveQuery}
-        preserveCategory={preserveCategory}
-        preserveContentSku={preserveContentSku}
-        enabled={enabled}
+        products={products} selectedSku={selectedSku} preserveQuery={preserveQuery}
+        preserveCategory={preserveCategory} preserveContentSku={preserveContentSku} enabled={enabled}
       />
       {draft ? (
         <CampaignDraftPanelResult draft={draft} />

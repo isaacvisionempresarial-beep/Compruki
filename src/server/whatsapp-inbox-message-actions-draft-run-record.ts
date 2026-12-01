@@ -4,11 +4,7 @@ import { getInboxConversation, listInboxMessages } from "@/server/whatsapp-inbox
 import { contextForActivePhone, emptyInboxAction, pack, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import { recordInboxDraftRun } from "@/server/whatsapp-inbox-message-actions-draft-run-record-agent";
 
-type Access = {
-  tenantId: string;
-  user: { id: string };
-  actorName: string;
-};
+type Access = { tenantId: string; user: { id: string }; actorName: string };
 
 export async function draftInboxReplyAfterPolicy(access: Access, conversationId: string): Promise<InboxActionState> {
   const conversation = await getInboxConversation(access.tenantId, conversationId);
@@ -27,12 +23,10 @@ export async function draftInboxReplyAfterPolicy(access: Access, conversationId:
   await recordInboxDraftRun(access, conversation.phone, draft);
   const data = await pack(access.tenantId, conversationId);
   return {
-    ...data,
-    error: null,
+    ...data, error: null, draft: draft.text,
     ok:
       draft.via === "openai"
         ? "Borrador AG-07 listo (revisa antes de enviar)."
         : "Borrador AG-07 (plantilla). Revisa antes de enviar.",
-    draft: draft.text,
   };
 }

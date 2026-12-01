@@ -1,12 +1,7 @@
 export type MetaJson = {
   error?: {
-    message?: string;
-    type?: string;
-    code?: number;
-    error_subcode?: number;
-    error_user_title?: string;
-    error_user_msg?: string;
-    fbtrace_id?: string;
+    message?: string; type?: string; code?: number; error_subcode?: number;
+    error_user_title?: string; error_user_msg?: string; fbtrace_id?: string;
   };
   success?: boolean;
   id?: string;

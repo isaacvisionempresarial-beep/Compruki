@@ -11,19 +11,9 @@ export function createOpenCrmQueue(
   };
 }
 
-export function createOpenNextCrm({
-  navIsCrm,
-  navQueue,
-  crmQueue,
-  activeId,
-  filter,
-  openCrmQueue,
-}: {
-  navIsCrm: boolean;
-  navQueue: InboxConversation[];
-  crmQueue: InboxConversation[];
-  activeId: string | null;
-  filter: FilterId;
+export function createOpenNextCrm({ navIsCrm, navQueue, crmQueue, activeId, filter, openCrmQueue }: {
+  navIsCrm: boolean; navQueue: InboxConversation[]; crmQueue: InboxConversation[];
+  activeId: string | null; filter: FilterId;
   openCrmQueue: (conversationId: string, preferFilter?: FilterId) => void;
 }) {
   return function openNextCrm() {

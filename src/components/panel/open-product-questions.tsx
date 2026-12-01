@@ -3,13 +3,7 @@
 import { QuestionReviewForm } from "@/components/panel/question-review-form";
 import type { ProductQuestionRow } from "@/server/product-questions";
 
-export function OpenProductQuestions({
-  items,
-  canApproveCatalog,
-}: {
-  items: ProductQuestionRow[];
-  canApproveCatalog: boolean;
-}) {
+export function OpenProductQuestions({ items, canApproveCatalog }: { items: ProductQuestionRow[]; canApproveCatalog: boolean }) {
   if (items.length === 0) return null;
 
   return (
@@ -28,11 +22,7 @@ export function OpenProductQuestions({
             <QuestionReviewForm
               id={item.id}
               canApproveCatalog={canApproveCatalog}
-              preview={{
-                question: item.question,
-                autoReply: item.autoReply,
-                sku: item.productSku,
-              }}
+              preview={{ question: item.question, autoReply: item.autoReply, sku: item.productSku }}
             />
           </li>
         ))}

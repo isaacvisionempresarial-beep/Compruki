@@ -4,12 +4,7 @@ import { crmBtn as btn } from "@/components/panel/customers-screen-shared";
 import { createSuggestedFollowupAction } from "@/server/followup-actions";
 import type { CustomersPriorityPanelListItemProps } from "@/components/panel/customers-priority-panel-list-item-props";
 
-export function CustomersPriorityPanelListItem({
-  item,
-  tableReady,
-  boardFilter,
-  canOpenInbox,
-}: CustomersPriorityPanelListItemProps) {
+export function CustomersPriorityPanelListItem({ item, tableReady, boardFilter, canOpenInbox }: CustomersPriorityPanelListItemProps) {
   return (
     <li className="rounded-[10px] border border-line bg-canvas px-3 py-2">
       <p className="text-sm font-semibold">

@@ -5,13 +5,7 @@ import { DashboardHeaderNavLinksMore } from "@/components/panel/dashboard-header
 import { DashboardHeaderNavLinksCrm } from "@/components/panel/dashboard-header-nav-links-crm";
 import type { DashboardHeaderNavLinksProps } from "@/components/panel/dashboard-header-nav-links-props";
 
-export function DashboardHeaderNavLinks({
-  canOpenInbox,
-  ops,
-  agentPendingSummary,
-  agentPendingCount,
-  syncWorkCount,
-}: DashboardHeaderNavLinksProps) {
+export function DashboardHeaderNavLinks({ canOpenInbox, ops, agentPendingSummary, agentPendingCount, syncWorkCount }: DashboardHeaderNavLinksProps) {
   return (
     <>
       {canOpenInbox ? (
@@ -21,9 +15,7 @@ export function DashboardHeaderNavLinks({
         >
           Inbox
           {ops && ops.unread > 0 ? (
-            <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">
-              {ops.unread}
-            </span>
+            <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">{ops.unread}</span>
           ) : null}
         </Link>
       ) : null}

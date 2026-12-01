@@ -23,9 +23,7 @@ export async function GET(request: NextRequest) {
 
   const supabase = createServerClient(supabaseUrl(), supabaseAnonKey(), {
     cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
+      getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.redirect(`${origin}${nextParam}`);
@@ -35,10 +33,8 @@ export async function GET(request: NextRequest) {
   });
 
   const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error || !data.user) {
-    const toLogin = nextParam.startsWith("/ingresar") || nextParam.includes("nueva-clave");
-    return NextResponse.redirect(`${origin}${toLogin ? "/ingresar" : "/tienda/cuenta"}?error=enlace`);
-  }
+  const toLogin = nextParam.startsWith("/ingresar") || nextParam.includes("nueva-clave");
+  if (error || !data.user) return NextResponse.redirect(`${origin}${toLogin ? "/ingresar" : "/tienda/cuenta"}?error=enlace`);
 
   return finishAuthCallback(data.user, origin, nextParam, response);
 }

@@ -28,11 +28,5 @@ export function buildSupportDraftTemplate(order: StoreOrder): SupportResolutionD
         ? `${hello} Tu pedido ${order.number} quedó marcado como devolución. Si necesitas algo más, escríbenos.`
         : `${hello} Sobre tu pedido ${order.number}: estamos revisando el caso. El total guardado no cambia desde este mensaje.`;
 
-  return {
-    orderNumber: order.number,
-    bullets,
-    customerNote: customerNote.slice(0, 400),
-    via: "plantilla",
-    costEstimateCop: 0,
-  };
+  return { orderNumber: order.number, bullets, customerNote: customerNote.slice(0, 400), via: "plantilla", costEstimateCop: 0 };
 }

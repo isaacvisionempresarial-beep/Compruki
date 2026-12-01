@@ -8,29 +8,12 @@ export async function tryOpenAISupportDraft(order: StoreOrder, template: Support
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const completion = await chatJsonCompletion({
-      system: SUPPORT_DRAFT_SYSTEM,
-      user: JSON.stringify(supportDraftUserPayload(order)),
-      maxTokens: 420,
+      system: SUPPORT_DRAFT_SYSTEM, user: JSON.stringify(supportDraftUserPayload(order)), maxTokens: 420,
     });
-
-    if (!completion.ok) {
-      rememberSupportDraft(template);
-      return template;
-    }
-
-    const parsed = parseOpenAISupportDraft(completion.text);
-    if (!parsed) {
-      rememberSupportDraft(template);
-      return template;
-    }
-
-    const draft: SupportResolutionDraft = {
-      orderNumber: order.number,
-      bullets: parsed.bullets,
-      customerNote: parsed.customerNote,
-      via: "openai",
-      costEstimateCop: completion.costEstimateCop,
-    };
+    const parsed = completion.ok ? parseOpenAISupportDraft(completion.text) : null;
+    const draft: SupportResolutionDraft = completion.ok && parsed
+      ? { orderNumber: order.number, bullets: parsed.bullets, customerNote: parsed.customerNote, via: "openai", costEstimateCop: completion.costEstimateCop }
+      : template;
     rememberSupportDraft(draft);
     return draft;
   } catch {

@@ -4,16 +4,8 @@ import { PendingApprovalRow, PendingApprovalsReadinessBanners } from "@/componen
 import { PendingApprovalsPanelEmpty } from "@/components/panel/pending-approvals-panel-empty";
 import type { PendingApproval } from "@/server/agent-central";
 
-export function PendingApprovalsPanel({
-  items,
-  canApproveCatalog = false,
-  productQuestionsReady = true,
-  followupsReady = true,
-}: {
-  items: PendingApproval[];
-  canApproveCatalog?: boolean;
-  productQuestionsReady?: boolean;
-  followupsReady?: boolean;
+export function PendingApprovalsPanel({ items, canApproveCatalog = false, productQuestionsReady = true, followupsReady = true }: {
+  items: PendingApproval[]; canApproveCatalog?: boolean; productQuestionsReady?: boolean; followupsReady?: boolean;
 }) {
   return (
     <section className="mt-4" aria-labelledby="pendientes-humanos">

@@ -5,11 +5,8 @@ import { persistCustomerCartAction, syncCustomerCartAction } from "@/server/cust
 import { readStoredLines, writeStoredLines, type CartLine } from "@/components/store/cart-state-storage";
 
 export function useCartAccountSync(
-  ready: boolean,
-  lines: CartLine[],
-  accountLinked: boolean,
-  setLines: Dispatch<SetStateAction<CartLine[]>>,
-  setAccountLinked: Dispatch<SetStateAction<boolean>>,
+  ready: boolean, lines: CartLine[], accountLinked: boolean,
+  setLines: Dispatch<SetStateAction<CartLine[]>>, setAccountLinked: Dispatch<SetStateAction<boolean>>,
   skipPersist: MutableRefObject<boolean>,
 ) {
   useEffect(() => {
@@ -22,9 +19,7 @@ export function useCartAccountSync(
       setLines(result.lines);
       writeStoredLines(result.lines);
     });
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [ready, setAccountLinked, setLines, skipPersist]);
 
   useEffect(() => {

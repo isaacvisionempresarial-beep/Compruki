@@ -8,22 +8,14 @@ import type { OrderableProduct } from "@/server/catalog-store";
 
 export type { LinesFormLine } from "@/components/panel/order-panel-lines-form-line";
 
-export function linesFormDerived(
-  order: StoreOrder,
-  lines: LinesFormLine[],
-  products: OrderableProduct[],
-  canManageOrderMoney: boolean,
-  signature: string,
-) {
+export function linesFormDerived(order: StoreOrder, lines: LinesFormLine[], products: OrderableProduct[], canManageOrderMoney: boolean, signature: string) {
   const preview = lines.reduce((sum, line) => {
     const quantity = Number(line.quantity);
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 5) return Number.NaN;
     return sum + line.unitPrice * quantity;
   }, 0);
   const sizeHold = linesFormSizeHold(lines, products);
-  const draftSignature = lines
-    .map((line) => `${line.sku}:${line.variant ?? ""}:${line.sizeKind ?? ""}:${line.quantity}`)
-    .join("|");
+  const draftSignature = lines.map((line) => `${line.sku}:${line.variant ?? ""}:${line.sizeKind ?? ""}:${line.quantity}`).join("|");
   const unchanged = draftSignature === signature;
   const moneyTouched = linesFormMoneyTouched(order, lines);
   const canSave = !sizeHold && !unchanged && Number.isFinite(preview) && (canManageOrderMoney || !moneyTouched);

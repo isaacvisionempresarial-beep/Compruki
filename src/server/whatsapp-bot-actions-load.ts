@@ -1,10 +1,7 @@
 "use server";
 
 import { listTenantFaq, probeTenantFaqTable } from "@/server/tenant-faq";
-import {
-  listTenantQuickRepliesAll,
-  probeTenantQuickRepliesTable,
-} from "@/server/tenant-quick-replies";
+import { listTenantQuickRepliesAll, probeTenantQuickRepliesTable } from "@/server/tenant-quick-replies";
 import { readWhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import { requireWaManage } from "@/server/whatsapp-bot-actions-shared";
 import { seedWhatsAppBotPanelTables } from "@/server/whatsapp-bot-actions-load-seeds";
@@ -22,15 +19,8 @@ export async function loadWhatsAppBotPanelData() {
       seedNote: null as string | null,
     };
   }
-  const [faqReady, quickReady] = await Promise.all([
-    probeTenantFaqTable(),
-    probeTenantQuickRepliesTable(),
-  ]);
-  const seedNote = await seedWhatsAppBotPanelTables({
-    tenantId: access.tenantId,
-    faqReady,
-    quickReady,
-  });
+  const [faqReady, quickReady] = await Promise.all([probeTenantFaqTable(), probeTenantQuickRepliesTable()]);
+  const seedNote = await seedWhatsAppBotPanelTables({ tenantId: access.tenantId, faqReady, quickReady });
   const [settings, faq, quickReplies] = await Promise.all([
     readWhatsAppBotSettings(access.tenantId),
     listTenantFaq(access.tenantId),

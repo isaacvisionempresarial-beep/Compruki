@@ -21,9 +21,7 @@ export function WhatsAppWebhookPanel({ webhookUrl }: { webhookUrl: string }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <p className={labelCap}>Webhook</p>
-          <h2 id="wa-webhook" className="mt-0.5 text-sm font-semibold">
-            URL Meta Developer
-          </h2>
+          <h2 id="wa-webhook" className="mt-0.5 text-sm font-semibold">URL Meta Developer</h2>
           <p className="mt-0.5 text-[11px] leading-4 text-muted">
             Verify = <code className="text-ink">META_WA_VERIFY_TOKEN</code> · fields{" "}
             <code className="text-ink">messages</code>
@@ -33,9 +31,7 @@ export function WhatsAppWebhookPanel({ webhookUrl }: { webhookUrl: string }) {
           {webhookCopied ? "Copiado" : "Copiar URL"}
         </button>
       </div>
-      <p className="mt-1.5 break-all rounded-[6px] border border-line bg-canvas px-2 py-1.5 text-[11px] font-semibold tabular-nums">
-        {webhookUrl}
-      </p>
+      <p className="mt-1.5 break-all rounded-[6px] border border-line bg-canvas px-2 py-1.5 text-[11px] font-semibold tabular-nums">{webhookUrl}</p>
     </section>
   );
 }

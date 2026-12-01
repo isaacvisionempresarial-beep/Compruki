@@ -2,19 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { getInboxConversation } from "@/server/whatsapp-inbox";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import { followupCreatedOkMessage } from "@/server/whatsapp-inbox-crm-actions-create-ok";
 import { createFollowupFromConversation } from "@/server/whatsapp-inbox-crm-actions-create-payload";
 
-export async function createFollowupFromInboxAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
+export async function createFollowupFromInboxAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");

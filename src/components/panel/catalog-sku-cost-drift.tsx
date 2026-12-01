@@ -12,12 +12,7 @@ export function FichaDriftNotice({ lines, amounts }: FichaDriftNoticeProps) {
   const note = fichaDriftNote(drift, amounts.price);
   if (!note) return null;
   const numbers = [...new Set([...drift.priceNumbers, ...drift.costNumbers])];
-  const hold = {
-    pending: drift.pendingNumbers,
-    cancel: drift.cancelNumbers,
-    incidence: drift.incidenceNumbers,
-    returned: drift.returnedNumbers,
-  };
+  const hold = { pending: drift.pendingNumbers, cancel: drift.cancelNumbers, incidence: drift.incidenceNumbers, returned: drift.returnedNumbers };
   return (
     <div className="mt-2 text-sm leading-5 text-warning">
       <p>{note}</p>
@@ -25,9 +20,7 @@ export function FichaDriftNotice({ lines, amounts }: FichaDriftNoticeProps) {
         <p className="mt-1">
           {numbers.map((number) => (
             <Link
-              key={number}
-              href={orderFocusHref(number)}
-              title={driftLinkTitle(number, hold)}
+              key={number} href={orderFocusHref(number)} title={driftLinkTitle(number, hold)}
               className="mr-2 font-semibold text-accent-strong"
             >
               {number}

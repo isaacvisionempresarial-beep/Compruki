@@ -1,15 +1,7 @@
 /** Texto de un solo pedido de la cola Por atender, para copiar a mano. */
-import {
-  attentionCostAside,
-  type AttentionOrder,
-} from "@/lib/order-attention";
+import { attentionCostAside, type AttentionOrder } from "@/lib/order-attention";
 import { accountHoldNote, type CostGuide } from "@/lib/order-costs";
-import {
-  costDrift,
-  costDriftNote,
-  orderPriceStayNote,
-  type PriceGuide,
-} from "@/lib/order-drift";
+import { costDrift, costDriftNote, orderPriceStayNote, type PriceGuide } from "@/lib/order-drift";
 import { appendAttentionRowCtaLines } from "@/lib/order-sheets-attention-row-cta";
 
 export function attentionRowCopyText<T extends AttentionOrder>(

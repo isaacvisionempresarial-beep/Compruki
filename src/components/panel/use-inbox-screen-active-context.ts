@@ -8,11 +8,7 @@ import type { UseInboxScreenActiveContextInput } from "@/components/panel/use-in
 export type { UseInboxScreenActiveContextInput } from "@/components/panel/use-inbox-screen-active-context-props";
 
 export function useInboxScreenActiveContext({
-  conversations,
-  activeId,
-  bundle,
-  crmFocusId,
-  setCrmFocusId,
+  conversations, activeId, bundle, crmFocusId, setCrmFocusId,
 }: UseInboxScreenActiveContextInput) {
   const active = useMemo(
     () => conversations.find((item) => item.id === activeId) ?? null,
@@ -29,11 +25,7 @@ export function useInboxScreenActiveContext({
   }, [contextReady, openFollowups, crmFocusId]);
 
   const cycleCrmFollowup = useInboxCrmFocus({
-    contextReady,
-    openFollowups,
-    activeFollowupId: activeFollowup?.id,
-    crmFocusId,
-    setCrmFocusId,
+    contextReady, openFollowups, activeFollowupId: activeFollowup?.id, crmFocusId, setCrmFocusId,
   });
 
   return { active, phoneKey, contextReady, shownOrders, extraOrders, openFollowups, activeFollowup, cycleCrmFollowup };

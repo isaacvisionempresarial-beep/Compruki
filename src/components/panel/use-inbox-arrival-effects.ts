@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import {
-  isInboxArrivalChimeMuted,
-  unlockInboxArrivalChime,
-} from "@/lib/inbox-arrival-chime";
+import { isInboxArrivalChimeMuted, unlockInboxArrivalChime } from "@/lib/inbox-arrival-chime";
 import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival-types";
 
 export function useInboxArrivalEffects({ unreadTotal, arrivalNotice, setArrivalNotice, setNotifyOffer, setChimeMuted }: {

@@ -28,16 +28,10 @@ export function SkuCostApply({ product, lines, amounts, costPreview, canManageCo
         costPreview={costPreview} dirty={view.dirty}
       />
       <SkuCostApplyActions
-        canManageCommerce={canManageCommerce}
-        pending={pending}
-        dirty={view.dirty}
-        countedLabel={view.countedLabel}
-        outsideLabel={view.outsideLabel}
-        countedCount={view.groups.counted.length}
-        outsideCount={view.groups.outside.length}
-        savedCostNumbers={view.saved.costNumbers}
-        state={state}
-        onApply={applyScope}
+        canManageCommerce={canManageCommerce} pending={pending} dirty={view.dirty}
+        countedLabel={view.countedLabel} outsideLabel={view.outsideLabel}
+        countedCount={view.groups.counted.length} outsideCount={view.groups.outside.length}
+        savedCostNumbers={view.saved.costNumbers} state={state} onApply={applyScope}
       />
     </div>
   );

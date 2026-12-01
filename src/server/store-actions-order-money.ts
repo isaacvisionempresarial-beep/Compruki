@@ -9,12 +9,8 @@ import type { UpdateOrderState } from "@/server/store-actions-types";
 export async function saveFreightAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
   const orderId = String(formData.get("orderId") ?? "");
   const access = await assertPanelAccess();
-  if (!access) {
-    return { error: "Tu sesión no permite anotar el flete.", orderId };
-  }
-  if (!hasPermission(access, "orders_money")) {
-    return { error: "Tu rol no permite anotar el flete y el recaudo.", orderId };
-  }
+  if (!access) return { error: "Tu sesión no permite anotar el flete.", orderId };
+  if (!hasPermission(access, "orders_money")) return { error: "Tu rol no permite anotar el flete y el recaudo.", orderId };
 
   const shipping = readPesos(String(formData.get("actualShipping") ?? ""), "el flete");
   const returning = readPesos(String(formData.get("returnFreight") ?? ""), "el flete");
@@ -28,9 +24,7 @@ export async function saveFreightAction(_state: UpdateOrderState, formData: Form
     { actualShipping: shipping.value, returnFreight: returning.value, collectionCost: collection.value },
     access.actorName,
   );
-  if (result.error || !result.order) {
-    return { error: result.error ?? "No se pudo guardar el flete.", orderId };
-  }
+  if (result.error || !result.order) return { error: result.error ?? "No se pudo guardar el flete.", orderId };
 
   refreshOrderScreens();
   revalidatePath("/panel/catalogo");

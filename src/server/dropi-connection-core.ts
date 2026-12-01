@@ -6,12 +6,8 @@ export const QUEUE_NOTE =
   "Quedó en la cola para Dropi. Sigue bloqueada: esta aplicación no tiene autorización. No se creó una orden allá. El total guardado no cambió. Nadie cobra en el sitio.";
 
 export type LinkRow = {
-  id: string;
-  order_id: string;
-  order_number: string;
-  sync_status: string;
-  external_order_id: string | null;
-  idempotency_key: string;
+  id: string; order_id: string; order_number: string;
+  sync_status: string; external_order_id: string | null; idempotency_key: string;
 };
 
 export function missingTable(message: string) {

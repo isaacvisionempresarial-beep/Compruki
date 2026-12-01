@@ -3,8 +3,7 @@ import { StatusPage } from "@/components/status-page";
 
 export const metadata: Metadata = {
   title: "No encontrado",
-  description:
-    "Ese pedido o producto no está en el panel. Puedes volver a pedidos o al catálogo. Dropi no está conectado.",
+  description: "Ese pedido o producto no está en el panel. Puedes volver a pedidos o al catálogo. Dropi no está conectado.",
 };
 
 export default function PanelNotFound() {
@@ -20,18 +19,9 @@ export default function PanelNotFound() {
         { href: "/panel", label: "Panel principal", title: "Abrirlo no cobra ni cambia pedidos." },
       ]}
       asideItems={[
-        {
-          label: "Pedidos",
-          text: "Confirmar, anotar datos y seguir el estado. Dropi no está conectado.",
-        },
-        {
-          label: "Catálogo",
-          text: "Fichas, precios y publicación de lo que se vende en la tienda.",
-        },
-        {
-          label: "Sincronización",
-          text: "Dropi no está conectado. El número se anota a mano; anotarlo no crea el pedido ahí.",
-        },
+        { label: "Pedidos", text: "Confirmar, anotar datos y seguir el estado. Dropi no está conectado." },
+        { label: "Catálogo", text: "Fichas, precios y publicación de lo que se vende en la tienda." },
+        { label: "Sincronización", text: "Dropi no está conectado. El número se anota a mano; anotarlo no crea el pedido ahí." },
       ]}
     />
   );

@@ -16,9 +16,7 @@ export function createInboxCrmSnoozeAdvanceHelpers({
     fd.set("assignedTo", activeFollowup.assignedTo);
     fd.set("duePreset", duePreset);
     crmTriageAdvanceIntentRef.current = true;
-    startTransition(() => {
-      crmMetaAction(fd);
-    });
+    startTransition(() => crmMetaAction(fd));
   }
 
   function advanceActiveCrmStage(stage?: FollowupStageId | null) {
@@ -30,9 +28,7 @@ export function createInboxCrmSnoozeAdvanceHelpers({
     fd.set("followupId", activeFollowup.id);
     fd.set("stage", next);
     crmTriageAdvanceIntentRef.current = true;
-    startTransition(() => {
-      crmStageAction(fd);
-    });
+    startTransition(() => crmStageAction(fd));
   }
 
   return { snoozeActiveCrm, advanceActiveCrmStage };

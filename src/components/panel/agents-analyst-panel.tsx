@@ -12,25 +12,15 @@ export function AgentsAnalystPanel({
   return (
     <section className="mt-6" aria-labelledby="analista">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Margen</p>
-      <h2 id="analista" className="mt-0.5 text-base font-bold">
-        Analista de rentabilidad
-      </h2>
+      <h2 id="analista" className="mt-0.5 text-base font-bold">Analista de rentabilidad</h2>
       <p className="mt-1 text-sm text-muted">
         AG-04: cifras locales siempre; si OpenAI responde, añade una lectura corta. También en{" "}
-        <Link href="/panel/rentabilidad" className="font-semibold text-accent-strong">
-          Rentabilidad
-        </Link>
+        <Link href="/panel/rentabilidad" className="font-semibold text-accent-strong">Rentabilidad</Link>
         . «Calcular» solo lee y deja corrida auditable: no cambia el precio
         {canApproveCatalog ? "" : " (lo guarda el propietario)"} ni el costo del pedido. No es utilidad realizada.
       </p>
       {!enabled ? <AgentsAnalystPanelDisabledNotice canApproveCatalog={canApproveCatalog} /> : null}
-      <AgentsAnalystPanelForm
-        marginSku={marginSku}
-        explorerQuery={explorerQuery}
-        explorerCategory={explorerCategory}
-        creatorSku={creatorSku}
-        enabled={enabled}
-      />
+      <AgentsAnalystPanelForm marginSku={marginSku} explorerQuery={explorerQuery} explorerCategory={explorerCategory} creatorSku={creatorSku} enabled={enabled} />
       {analystReading ? <AgentsAnalystPanelReading analystReading={analystReading} /> : null}
       <AgentsAnalystPanelOrders analyst={analyst} canApproveCatalog={canApproveCatalog} />
       <AgentsAnalystPanelScenarios scenarios={analyst.scenarios} canApproveCatalog={canApproveCatalog} />

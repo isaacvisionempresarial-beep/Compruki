@@ -13,12 +13,7 @@ describe("cierre de pedidos", () => {
     expect(openSheet).not.toContain("3001234567");
     expect(openSheet).not.toContain("Calle 10");
 
-    const missingReason = order({
-      status: "incidencia",
-      number: "P-2013",
-      id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
-      customerReason: "",
-    });
+    const missingReason = order({ status: "incidencia", number: "P-2013", id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", customerReason: "" });
     expect(attentionSheetText([missingReason], [], true)).toContain("Falta el motivo de la incidencia (1)");
 
     const closed = order({

@@ -14,24 +14,14 @@ export async function createTeamRole(
   let key = slugifyRoleKey(label);
   for (let i = 0; i < 5; i += 1) {
     const candidate = i === 0 ? key : `${key}_${i + 1}`;
-    const { data, error } = await admin
-      .from("panel_roles")
+    const { data, error } = await admin.from("panel_roles")
       .insert({
-        tenant_id: tenantId,
-        key: candidate,
-        label,
-        description: (input.description ?? "").trim().slice(0, 240),
-        permissions,
-        is_system: false,
-        active: true,
-        updated_at: new Date().toISOString(),
+        tenant_id: tenantId, key: candidate, label, permissions, is_system: false, active: true,
+        description: (input.description ?? "").trim().slice(0, 240), updated_at: new Date().toISOString(),
       })
-      .select("id, key, label, description, permissions, is_system, active")
-      .maybeSingle();
+      .select("id, key, label, description, permissions, is_system, active").maybeSingle();
     if (!error && data) return mapRole(data as RoleRow);
-    if (!error || !/duplicate|unique/i.test(error.message)) {
-      throw new Error(error?.message || "No se pudo crear el rol.");
-    }
+    if (!error || !/duplicate|unique/i.test(error.message)) throw new Error(error?.message || "No se pudo crear el rol.");
   }
   throw new Error("No se pudo crear el rol: clave duplicada.");
 }

@@ -3,10 +3,7 @@
 import type { DraftQuestionAnswerState } from "@/server/approval-actions";
 
 export function QuestionReviewDraftSection({ id, draftAction, drafting, draftState }: {
-  id: string;
-  draftAction: (payload: FormData) => void;
-  drafting: boolean;
-  draftState: DraftQuestionAnswerState;
+  id: string; draftAction: (payload: FormData) => void; drafting: boolean; draftState: DraftQuestionAnswerState;
 }) {
   return (
     <>
@@ -20,22 +17,10 @@ export function QuestionReviewDraftSection({ id, draftAction, drafting, draftSta
         >
           {drafting ? "Generando…" : "Generar borrador IA"}
         </button>
-        {draftState.via ? (
-          <span className="text-[11px] text-muted">
-            vía {draftState.via === "openai" ? "modelo" : "plantilla"}
-          </span>
-        ) : null}
+        {draftState.via ? <span className="text-[11px] text-muted">vía {draftState.via === "openai" ? "modelo" : "plantilla"}</span> : null}
       </form>
-      {draftState.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
-          {draftState.error}
-        </p>
-      ) : null}
-      {draftState.message ? (
-        <p role="status" className="text-sm font-medium text-accent-strong">
-          {draftState.message}
-        </p>
-      ) : null}
+      {draftState.error ? <p role="alert" className="text-sm font-medium text-danger">{draftState.error}</p> : null}
+      {draftState.message ? <p role="status" className="text-sm font-medium text-accent-strong">{draftState.message}</p> : null}
     </>
   );
 }

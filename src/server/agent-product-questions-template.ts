@@ -3,26 +3,18 @@ import { formatCop } from "@/lib/format";
 import type { OwnerAnswerDraft } from "@/server/agent-product-questions-types";
 
 export function scrubDraft(text: string) {
-  return text
-    .replace(/\bDropi\b/gi, "")
-    .replace(/\bOpenAI\b/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim();
 }
 
 /** Plantilla corta para el dueño cuando no hay modelo. */
 export function buildOwnerAnswerTemplate(product: AnswerableProduct, question: string): OwnerAnswerDraft {
-  const bits = [
-    product.highlights.trim().slice(0, 120),
-    product.description.trim().slice(0, 120),
-  ].filter(Boolean);
+  const bits = [product.highlights.trim().slice(0, 120), product.description.trim().slice(0, 120)].filter(Boolean);
   const base = bits[0]
     ? `Según la ficha: ${bits[0]}`
     : `El precio publicado es ${formatCop(product.price)}. Pagas al recibir.`;
   return {
     text: scrubDraft(`${base} (Revisa la pregunta: «${question.trim().slice(0, 80)}»).`).slice(0, 400),
-    via: "plantilla",
-    costEstimateCop: 0,
+    via: "plantilla", costEstimateCop: 0,
   };
 }
 

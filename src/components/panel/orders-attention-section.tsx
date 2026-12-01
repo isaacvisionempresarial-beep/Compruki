@@ -5,11 +5,7 @@ import { workQueues } from "@/components/panel/orders-screen-shared";
 import type { OrdersAttentionSectionProps } from "@/components/panel/orders-attention-section-props";
 
 export function OrdersAttentionSection({
-  orders,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
+  orders, sizeGuides, priceGuides, costGuides, canManageOrderMoney,
 }: OrdersAttentionSectionProps) {
   const work = workQueues(orders, sizeGuides, canManageOrderMoney, costGuides);
 
@@ -21,17 +17,11 @@ export function OrdersAttentionSection({
       </h2>
       <OrdersAttentionSectionIntro canManageOrderMoney={canManageOrderMoney} />
       <OrdersAttentionSectionQueues
-        work={work}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
+        work={work} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
       />
       <AttentionSheet
-        orders={orders}
-        guides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
+        orders={orders} guides={sizeGuides} priceGuides={priceGuides}
+        costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
       />
     </section>
   );

@@ -12,15 +12,8 @@ export function customerPayLine(status: OrderStatus, collected = false) {
       ? "La tienda anotó el cobro contra entrega. Nadie lo cobró en esta tienda. El total guardado no cambió. "
       : "El cobro contra entrega todavía no está anotado. Nadie cobra en la tienda. El total guardado no cambió. ";
   }
-  if (status === "incidencia") {
-    return "Mientras dure, no se paga al recibir. Si continúa, pagas al recibir. Nadie cobra en la tienda. El total guardado no cambió. ";
-  }
-  if (
-    status === "pendiente_confirmacion" ||
-    status === "confirmado" ||
-    status === "en_preparacion" ||
-    status === "en_transporte"
-  ) {
+  if (status === "incidencia") return "Mientras dure, no se paga al recibir. Si continúa, pagas al recibir. Nadie cobra en la tienda. El total guardado no cambió. ";
+  if (status === "pendiente_confirmacion" || status === "confirmado" || status === "en_preparacion" || status === "en_transporte") {
     return "Pagas al recibir. Nadie cobra en la tienda. El total guardado no cambió. ";
   }
   return "Pagas al recibir. Nadie cobra en la tienda. ";

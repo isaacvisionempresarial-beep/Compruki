@@ -6,12 +6,7 @@ import { isPressureFilter, type InboxFilterId as FilterId } from "@/lib/inbox-sh
 type RouterReplace = { replace: (href: string) => void };
 
 /** Sync de filtro en la URL al cambiar cola CRM/presión. */
-export function useInboxOpenNavigate({
-  filter,
-  setFilter,
-  activeId,
-  router,
-}: {
+export function useInboxOpenNavigate({ filter, setFilter, activeId, router }: {
   filter: FilterId;
   setFilter: Dispatch<SetStateAction<FilterId>>;
   activeId: string | null;

@@ -9,11 +9,7 @@ import { CartItemRowInfo } from "@/components/store/cart-item-row-info";
 export function CartItemRowBodyDetails({
   line, product, payableLine, unit, lineTotal, onRemove, onSetVariant, onSetQuantity,
 }: {
-  line: CartLine;
-  product: PublicProduct | null;
-  payableLine: boolean;
-  unit: number | null;
-  lineTotal: number | null;
+  line: CartLine; product: PublicProduct | null; payableLine: boolean; unit: number | null; lineTotal: number | null;
   onRemove: (sku: string, variant: string) => void;
   onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void;
   onSetQuantity: (sku: string, variant: string, amount: number) => void;
@@ -21,20 +17,12 @@ export function CartItemRowBodyDetails({
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3">
       <CartItemRowInfo
-        line={line}
-        product={product}
-        payableLine={payableLine}
-        unit={unit}
-        onRemove={onRemove}
-        onSetVariant={onSetVariant}
+        line={line} product={product} payableLine={payableLine} unit={unit}
+        onRemove={onRemove} onSetVariant={onSetVariant}
       />
       <CartItemRowFooter
-        line={line}
-        product={product}
-        payableLine={payableLine}
-        unit={unit}
-        lineTotal={lineTotal}
-        onSetQuantity={onSetQuantity}
+        line={line} product={product} payableLine={payableLine} unit={unit}
+        lineTotal={lineTotal} onSetQuantity={onSetQuantity}
       />
     </div>
   );

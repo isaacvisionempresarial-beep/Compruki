@@ -11,11 +11,7 @@ export function usePhotoCarouselNav({ count, index, onIndexChange }: { count: nu
   const current = ((raw % count) + count) % count;
   const multiple = count > 1;
 
-  function go(delta: number) {
-    const next = (current + delta + count) % count;
-    onIndexChange?.(next);
-    if (index === undefined) setInner(next);
-  }
+  const go = (delta: number) => select((current + delta + count) % count);
 
   function select(itemIndex: number) {
     onIndexChange?.(itemIndex);
@@ -30,8 +26,7 @@ export function usePhotoCarouselNav({ count, index, onIndexChange }: { count: nu
 
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
     if (!start.current) return;
-    const dx = event.clientX - start.current.x;
-    const dy = event.clientY - start.current.y;
+    const dx = event.clientX - start.current.x, dy = event.clientY - start.current.y;
     start.current = null;
     if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
     swiped.current = true;

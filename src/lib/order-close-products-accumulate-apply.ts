@@ -13,10 +13,8 @@ export function applyProductLineTotals(current: ProductResult, order: CloseOrder
 
   if (margin === null) source.missingCost = true;
   if (confirmed) {
-    current.confirmedUnits += line.quantity;
-    current.confirmedAmount += amount;
-    if (margin === null) current.estimatedMissingUnits += line.quantity;
-    else current.estimatedMargin += margin;
+    current.confirmedUnits += line.quantity; current.confirmedAmount += amount;
+    if (margin === null) current.estimatedMissingUnits += line.quantity; else current.estimatedMargin += margin;
   }
   if (realized) {
     current.realizedUnits += line.quantity;
@@ -25,12 +23,10 @@ export function applyProductLineTotals(current: ProductResult, order: CloseOrder
     else if (margin !== null) current.realizedMargin += margin;
   }
   if (returned) {
-    current.returnedUnits += line.quantity;
-    current.returnedAmount += amount;
+    current.returnedUnits += line.quantity; current.returnedAmount += amount;
     if (order.lines.length === 1) current.returnFreight += recordedReturnFreight(order);
   }
-  const guide = guides.find((item) => item.sku === line.sku);
-  const label = sizeBucketLabel(line, guide);
+  const label = sizeBucketLabel(line, guides.find((item) => item.sku === line.sku));
   if (label && (confirmed || returned)) {
     const bucket = current.sizes.find((item) => item.label === label) ?? { label, confirmedUnits: 0, returnedUnits: 0 };
     if (!current.sizes.includes(bucket)) current.sizes.push(bucket);

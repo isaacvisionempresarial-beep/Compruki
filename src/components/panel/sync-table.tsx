@@ -13,15 +13,11 @@ export function SyncRow({ order, note, number, cta = "Anotar número" }: { order
     <li>
       <Link href={syncFocusHref(order.number)} className={cx("grid items-start gap-3 px-3 py-2 text-sm hover:bg-canvas md:gap-4", syncGrid)}>
         <span>
-          <span className="text-sm font-bold">{order.number}</span>
-          <span className="mt-0.5 block text-xs text-muted">{formatDay(order.createdAt.slice(0, 10))}</span>
+          <span className="text-sm font-bold">{order.number}</span><span className="mt-0.5 block text-xs text-muted">{formatDay(order.createdAt.slice(0, 10))}</span>
         </span>
         <span className="min-w-0">
           <span className="block font-semibold">{order.customerName}</span>
-          <span className="mt-0.5 block text-xs text-muted">
-            {order.city}
-            {order.department ? ` · ${order.department}` : ""}
-          </span>
+          <span className="mt-0.5 block text-xs text-muted">{order.city}{order.department ? ` · ${order.department}` : ""}</span>
           {note ? <span className="mt-1.5 block text-xs font-semibold leading-5 text-warning">{note}</span> : null}
         </span>
         <span className="md:pt-0.5">

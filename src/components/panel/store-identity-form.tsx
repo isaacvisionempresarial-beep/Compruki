@@ -8,10 +8,7 @@ import { updateStoreIdentityAction, type StoreIdentityState } from "@/server/sto
 
 const initial: StoreIdentityState = { error: null, message: null };
 
-export function StoreIdentityForm({ identity, canEdit }: {
-  identity: StoreIdentity;
-  canEdit: boolean;
-}) {
+export function StoreIdentityForm({ identity, canEdit }: { identity: StoreIdentity; canEdit: boolean }) {
   const [state, action, pending] = useActionState(updateStoreIdentityAction, initial);
 
   return (

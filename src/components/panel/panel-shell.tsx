@@ -26,13 +26,7 @@ export function PanelShell({
   return (
     <PanelQueryProvider value={shell.query}>
       <PanelInboxAlerts enabled={canOpenInbox} />
-      <PanelShellView
-        shell={shell}
-        storeName={storeName}
-        actorName={actorName}
-        roleLabel={roleLabel}
-        initials={initials}
-      >
+      <PanelShellView shell={shell} storeName={storeName} actorName={actorName} roleLabel={roleLabel} initials={initials}>
         {children}
       </PanelShellView>
     </PanelQueryProvider>

@@ -17,10 +17,8 @@ export async function getOnboardingProgress(tenantLabel = "Tienda piloto"): Prom
     availableProducts: products.filter((product) => product.published && product.available).length,
     openOrders: orders.filter((order) => !["entregado", "cancelado", "devuelto"].includes(order.status)).length,
     pendingApprovals: pending.length,
-    openaiConnected: status.openaiConnected,
-    openaiKeyPresent: openAIKeyConfigured(),
-    dropiConnected: false,
-    planLabel: "Piloto local (sin cobro de suscripción)",
+    openaiConnected: status.openaiConnected, openaiKeyPresent: openAIKeyConfigured(),
+    dropiConnected: false, planLabel: "Piloto local (sin cobro de suscripción)",
     planLimits: [
       "Una tienda activa por sesión.",
       "Checkout y pedidos no dependen de agentes ni de sincronización externa.",
@@ -31,11 +29,9 @@ export async function getOnboardingProgress(tenantLabel = "Tienda piloto"): Prom
 }
 
 export function scoreLabel(progress: OnboardingProgress) {
-  let done = 0;
-  if (progress.publishedProducts > 0) done += 1;
-  if (progress.availableProducts > 0) done += 1;
-  if (progress.openOrders >= 0) done += 1; // siempre cuenta: flujo de pedidos listo
-  if (progress.pendingApprovals === 0) done += 1;
-  if (progress.openaiKeyPresent) done += 1;
+  const signals = [progress.publishedProducts > 0, progress.availableProducts > 0];
+  signals.push(progress.openOrders >= 0); // siempre cuenta: flujo de pedidos listo
+  signals.push(progress.pendingApprovals === 0, progress.openaiKeyPresent);
+  const done = signals.filter(Boolean).length;
   return `${done} de 5 señales listas`;
 }

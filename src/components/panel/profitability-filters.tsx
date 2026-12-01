@@ -5,10 +5,7 @@ import { type Period } from "@/lib/demo-data";
 import { type CloseBasis } from "@/lib/store-order";
 
 export function ProfitabilityFilters({ basis, storePeriod, onBasisChange, onPeriodChange }: {
-  basis: CloseBasis;
-  storePeriod: Period;
-  onBasisChange: (basis: CloseBasis) => void;
-  onPeriodChange: (period: Period) => void;
+  basis: CloseBasis; storePeriod: Period; onBasisChange: (basis: CloseBasis) => void; onPeriodChange: (period: Period) => void;
 }) {
   return (
     <div className="elevate-1 mt-3 grid items-stretch gap-4 rounded-[14px] border border-line bg-card px-3 py-3 sm:grid-cols-2 sm:gap-x-6">
@@ -27,13 +24,7 @@ export function ProfitabilityFilters({ basis, storePeriod, onBasisChange, onPeri
           Solo cambia las cifras de esta página. No cobra ni cambia pedidos.
         </p>
         <div className="mt-3 sm:mt-auto sm:pt-3">
-          <PeriodControl
-            period={storePeriod}
-            onChange={onPeriodChange}
-            name="periodo-resultados"
-            legend="Período de los resultados por producto"
-            wide
-          />
+          <PeriodControl period={storePeriod} onChange={onPeriodChange} name="periodo-resultados" legend="Período de los resultados por producto" wide />
         </div>
       </div>
     </div>

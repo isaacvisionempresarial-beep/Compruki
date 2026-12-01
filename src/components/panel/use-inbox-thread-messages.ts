@@ -9,13 +9,7 @@ import {
 import type { UseInboxThreadMessagesProps } from "@/components/panel/use-inbox-thread-messages-hook-props";
 
 /** Filtrado del hilo, búsqueda local y scroll automático. */
-export function useInboxThreadMessages({
-  activeId,
-  messages,
-  setPhoneCopied,
-  setCopiedMsgId,
-  setBrokenMediaIds,
-}: UseInboxThreadMessagesProps) {
+export function useInboxThreadMessages({ activeId, messages, setPhoneCopied, setCopiedMsgId, setBrokenMediaIds }: UseInboxThreadMessagesProps) {
   const threadRef = useRef<HTMLDivElement>(null);
   const [showFailed, setShowFailed] = useState(false);
   const [threadQuery, setThreadQuery] = useState("");
@@ -35,9 +29,7 @@ export function useInboxThreadMessages({
     setThreadQuery("");
   }, [activeId, setPhoneCopied, setCopiedMsgId, setBrokenMediaIds]);
 
-  useEffect(() => {
-    syncInboxThreadScroll(threadRef.current, threadQuery);
-  }, [activeId, threadMessages, threadQuery]);
+  useEffect(() => { syncInboxThreadScroll(threadRef.current, threadQuery); }, [activeId, threadMessages, threadQuery]);
 
   return { threadRef, showFailed, setShowFailed, threadQuery, setThreadQuery, failedCount, threadMessages };
 }

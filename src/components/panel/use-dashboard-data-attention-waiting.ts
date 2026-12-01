@@ -5,24 +5,15 @@ import {
 import type { AttentionWaitingQueue } from "@/components/panel/use-dashboard-data-attention-waiting-types";
 
 export function filterDashboardAttentionWaiting(
-  attention: AttentionWaitingQueue[],
-  query: string,
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
-  canManageOrderMoney: boolean,
+  attention: AttentionWaitingQueue[], query: string, priceGuides: PriceGuide[],
+  costGuides: CostGuide[], canManageOrderMoney: boolean,
 ) {
   const rows = attention.flatMap((queue) => queue.rows.map((row) => ({ ...row, queueTitle: queue.title })));
   if (!query) return rows;
   return rows.filter((row) =>
     [
-      row.queueTitle,
-      row.note,
-      row.cta,
-      ...row.also,
-      row.order.number,
-      row.order.customerName,
-      row.order.city,
-      row.order.department ?? "",
+      row.queueTitle, row.note, row.cta, ...row.also,
+      row.order.number, row.order.customerName, row.order.city, row.order.department ?? "",
       row.order.campaignEntry ? "campaña" : "",
       priceDrift(row.order, priceGuides).length > 0 ? "la ficha cambió" : "",
       orderPriceStayNote(row.order, priceGuides),

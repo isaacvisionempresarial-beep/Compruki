@@ -1,10 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { mapRow, missingTable } from "@/server/tenant-quick-replies-shared";
-import {
-  defaultQuickRepliesAll,
-  type TenantQuickReplyAll,
-} from "@/server/tenant-quick-replies-read-all-fallback";
+import { defaultQuickRepliesAll, type TenantQuickReplyAll } from "@/server/tenant-quick-replies-read-all-fallback";
 
 /** Incluye pausadas (panel de gestión). */
 export async function listTenantQuickRepliesAll(tenantId?: string): Promise<TenantQuickReplyAll[]> {
@@ -12,12 +9,9 @@ export async function listTenantQuickRepliesAll(tenantId?: string): Promise<Tena
     const id = tenantId ?? (await getPilotTenantId());
     const supabase = createAdminSupabase();
     const { data, error } = await supabase
-      .from("tenant_quick_replies")
-      .select("id, category, label, body, enabled, sort_order")
+      .from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order")
       .eq("tenant_id", id)
-      .order("sort_order", { ascending: true })
-      .order("created_at", { ascending: true })
-      .limit(300);
+      .order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(300);
     if (error) {
       if (missingTable(error.message)) return defaultQuickRepliesAll();
       throw new Error(error.message);

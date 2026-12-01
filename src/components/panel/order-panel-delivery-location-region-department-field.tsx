@@ -25,9 +25,7 @@ export function DeliveryLocationRegionDepartmentField({ orderId, department, dep
       >
         <option value="">Sin departamento</option>
         {departments.map((item) => (
-          <option key={item} value={item}>
-            {item}
-          </option>
+          <option key={item} value={item}>{item}</option>
         ))}
       </select>
       <span className="mt-1 block font-normal leading-5 text-muted">

@@ -7,34 +7,18 @@ import { ContentCreatorSavedList } from "@/components/panel/content-creator-save
 import type { ContentCreatorPanelProps } from "@/components/panel/content-creator-panel-props";
 
 export function ContentCreatorPanel({
-  products,
-  selectedSku,
-  facts,
-  drafts,
-  saved,
-  preserveQuery = "",
-  preserveCategory = "",
-  enabled = true,
-  canTurnOn = false,
+  products, selectedSku, facts, drafts, saved, preserveQuery = "", preserveCategory = "", enabled = true, canTurnOn = false,
 }: ContentCreatorPanelProps) {
   return (
     <section className="mt-6" aria-labelledby="creador">
       <ContentCreatorPanelHeader canTurnOn={canTurnOn} enabled={enabled} />
 
       <ContentCreatorGenerateForm
-        products={products}
-        selectedSku={selectedSku}
-        preserveQuery={preserveQuery}
-        preserveCategory={preserveCategory}
-        enabled={enabled}
+        products={products} selectedSku={selectedSku} preserveQuery={preserveQuery}
+        preserveCategory={preserveCategory} enabled={enabled}
       />
 
-      <ContentCreatorPanelBody
-        selectedSku={selectedSku}
-        facts={facts}
-        drafts={drafts}
-        enabled={enabled}
-      />
+      <ContentCreatorPanelBody selectedSku={selectedSku} facts={facts} drafts={drafts} enabled={enabled} />
 
       <ContentCreatorSavedList saved={saved} />
     </section>

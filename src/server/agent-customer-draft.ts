@@ -1,15 +1,9 @@
 import { listOrders } from "@/server/order-store";
 import type { CustomerMessageDraft } from "@/server/agent-customer-draft-types";
-import {
-  buildCustomerMessageTemplate,
-  generateCustomerMessageDraftWithOpenAI,
-} from "@/server/agent-customer-draft-openai";
+import { buildCustomerMessageTemplate, generateCustomerMessageDraftWithOpenAI } from "@/server/agent-customer-draft-openai";
 
 export type { CustomerDraftSource, CustomerMessageDraft } from "@/server/agent-customer-draft-types";
-export {
-  buildCustomerMessageTemplate,
-  parseOpenAICustomerDraft,
-} from "@/server/agent-customer-draft-openai";
+export { buildCustomerMessageTemplate, parseOpenAICustomerDraft } from "@/server/agent-customer-draft-openai";
 
 const draftCache = new Map<string, CustomerMessageDraft>();
 
@@ -35,7 +29,6 @@ export async function generateCustomerMessageDraft(orderNumber: string): Promise
   if (!needle) return null;
   const order = (await listOrders()).find((item) => item.number === needle || item.number === decodeURIComponent(needle));
   if (!order) return null;
-
   const template = buildCustomerMessageTemplate(order);
   const draft = await generateCustomerMessageDraftWithOpenAI(order, template);
   rememberCustomerDraft(draft);

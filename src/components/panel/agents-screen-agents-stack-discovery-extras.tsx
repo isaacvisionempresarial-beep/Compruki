@@ -3,25 +3,14 @@ import type { AgentsScreenAgentsStackDiscoveryProps } from "@/components/panel/a
 import { SaasGuidePanel } from "@/components/panel/saas-guide-panel";
 
 export function AgentsScreenAgentsStackDiscoveryExtras({
-  explorer,
-  creator,
-  campaign,
-  saasGuide,
-  ag08On,
-  ag10On,
-  canApproveCatalog,
+  explorer, creator, campaign, saasGuide, ag08On, ag10On, canApproveCatalog,
 }: AgentsScreenAgentsStackDiscoveryProps) {
   return (
     <>
       <CampaignDraftPanel
-        products={campaign.products}
-        selectedSku={campaign.selectedSku}
-        draft={campaign.draft}
-        preserveQuery={explorer.query}
-        preserveCategory={explorer.category}
-        preserveContentSku={creator.selectedSku}
-        enabled={ag08On}
-        canTurnOn={canApproveCatalog}
+        products={campaign.products} selectedSku={campaign.selectedSku} draft={campaign.draft}
+        preserveQuery={explorer.query} preserveCategory={explorer.category} preserveContentSku={creator.selectedSku}
+        enabled={ag08On} canTurnOn={canApproveCatalog}
       />
       <SaasGuidePanel
         guide={saasGuide}

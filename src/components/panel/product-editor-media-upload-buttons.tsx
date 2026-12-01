@@ -3,22 +3,13 @@
 import { MAX_PRODUCT_IMAGES } from "@/lib/catalog";
 import type { RefObject } from "react";
 
-export function ProductEditorMediaUploadButtons({
-  imagePickerRef,
-  videoPickerRef,
-  savedVideo,
-  videoPreview,
-}: {
-  imagePickerRef: RefObject<HTMLInputElement | null>;
-  videoPickerRef: RefObject<HTMLInputElement | null>;
-  savedVideo: boolean;
-  videoPreview: string | null;
+export function ProductEditorMediaUploadButtons({ imagePickerRef, videoPickerRef, savedVideo, videoPreview }: {
+  imagePickerRef: RefObject<HTMLInputElement | null>; videoPickerRef: RefObject<HTMLInputElement | null>;
+  savedVideo: boolean; videoPreview: string | null;
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-        Fotos · hasta {MAX_PRODUCT_IMAGES} · video MP4
-      </p>
+      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Fotos · hasta {MAX_PRODUCT_IMAGES} · video MP4</p>
       <div className="flex flex-wrap gap-2">
         <button
           type="button"

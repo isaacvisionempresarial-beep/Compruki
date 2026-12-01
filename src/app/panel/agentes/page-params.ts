@@ -1,16 +1,6 @@
 export type AgentsPageSearchParams = {
-  q?: string;
-  categoria?: string;
-  sku?: string;
-  intent?: string;
-  marginSku?: string;
-  lectura?: string;
-  explorado?: string;
-  campanaSku?: string;
-  campana?: string;
-  guia?: string;
-  agente?: string;
-  agenteError?: string;
+  q?: string; categoria?: string; sku?: string; intent?: string; marginSku?: string; lectura?: string;
+  explorado?: string; campanaSku?: string; campana?: string; guia?: string; agente?: string; agenteError?: string;
 };
 
 export function parseAgentsPageParams(params: AgentsPageSearchParams) {

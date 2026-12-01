@@ -4,11 +4,7 @@ import { followupStageLabel } from "@/lib/crm-pipeline";
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function InboxAsideListItemMeta({
-  item,
-  crmChip,
-  assigneeName,
-}: {
+export function InboxAsideListItemMeta({ item, crmChip, assigneeName }: {
   item: InboxConversation;
   crmChip: PhoneFollowupChip | undefined;
   assigneeName: (userId: string) => string;

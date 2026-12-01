@@ -11,6 +11,7 @@ export function DashboardProductSection({
   productResults, productRows, widerStorePeriod, storePeriod, basis, storeInPeriod,
   storeOrders, sizeGuides, priceGuides, costGuides, canManageOrderMoney,
 }: DashboardProductSectionProps) {
+  const rest = storeOrders.filter((order) => !storeInPeriod.some((shown) => shown.number === order.number));
   return (
     <section className="mt-4" aria-labelledby="por-producto">
       <DashboardProductsHeader productCount={productResults.length} />
@@ -18,23 +19,13 @@ export function DashboardProductSection({
         <DashboardProductsEmpty productRows={productRows} widerStorePeriod={widerStorePeriod} basis={basis} />
       ) : (
         <DashboardProductsTable
-          productResults={productResults}
-          storeInPeriod={storeInPeriod}
-          storeOrders={storeOrders}
-          priceGuides={priceGuides}
-          costGuides={costGuides}
-          canManageOrderMoney={canManageOrderMoney}
+          productResults={productResults} storeInPeriod={storeInPeriod} storeOrders={storeOrders}
+          priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
         />
       )}
       <CloseSheet
-        orders={storeInPeriod}
-        rest={storeOrders.filter((order) => !storeInPeriod.some((shown) => shown.number === order.number))}
-        period={storePeriod}
-        basis={basis}
-        guides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        fieldId="cierre-tienda"
+        orders={storeInPeriod} rest={rest} period={storePeriod} basis={basis} guides={sizeGuides}
+        priceGuides={priceGuides} costGuides={costGuides} fieldId="cierre-tienda"
       />
     </section>
   );

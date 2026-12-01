@@ -1,22 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import {
-  listTenantFaq,
-  upsertTenantFaqEntry,
-} from "@/server/tenant-faq";
+import { listTenantFaq, upsertTenantFaqEntry } from "@/server/tenant-faq";
 import type { BotPanelState } from "@/server/whatsapp-bot-actions-shared";
 import { requireWaManage } from "@/server/whatsapp-bot-actions-shared";
 
-export {
-  deleteTenantFaqAction,
-  upsertTenantFaqAction,
-} from "@/server/whatsapp-bot-actions-faq-crud-write";
+export { deleteTenantFaqAction, upsertTenantFaqAction } from "@/server/whatsapp-bot-actions-faq-crud-write";
 
-export async function toggleTenantFaqAction(
-  _prev: BotPanelState,
-  formData: FormData,
-): Promise<BotPanelState> {
+export async function toggleTenantFaqAction(_prev: BotPanelState, formData: FormData): Promise<BotPanelState> {
   const access = await requireWaManage();
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const id = String(formData.get("id") || "").trim();

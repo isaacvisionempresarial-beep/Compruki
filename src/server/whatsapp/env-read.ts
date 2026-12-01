@@ -1,12 +1,6 @@
-/** Credenciales Meta Cloud API (solo servidor / Railway). */
+import type { MetaWaEnv } from "@/server/whatsapp/env-types";
 
-export type MetaWaEnv = {
-  accessToken: string; phoneNumberId: string; businessAccountId: string;
-  verifyToken: string; appSecret: string;
-  /** Opcional. Si falta, se intenta leer del token con debug_token. */
-  appId: string;
-  graphVersion: string;
-};
+export type { MetaWaEnv };
 
 export function readMetaWaEnv(): Partial<MetaWaEnv> {
   return {

@@ -3,14 +3,7 @@ import { OrdersSummaryCards } from "@/components/panel/orders-summary-cards";
 import type { OrdersSummarySectionProps } from "@/components/panel/orders-summary-section-props";
 
 export function OrdersSummarySection({
-  spanOrders,
-  orders,
-  span,
-  basis,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  periodShift,
+  spanOrders, orders, span, basis, sizeGuides, priceGuides, costGuides, periodShift,
 }: OrdersSummarySectionProps) {
   return (
     <section className="mt-5" aria-labelledby="cifras-periodo">

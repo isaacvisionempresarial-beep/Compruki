@@ -6,15 +6,7 @@ import { AttentionSheetQueueRowBody } from "@/components/panel/attention-sheet-q
 import type { AttentionSheetQueueRowProps } from "@/components/panel/attention-sheet-queue-row-props";
 
 export function AttentionSheetQueueRow({
-  queueId,
-  queueTitle,
-  row,
-  canManageOrderMoney,
-  priceGuides,
-  costGuides,
-  copiedId,
-  failedId,
-  onCopy,
+  queueId, queueTitle, row, canManageOrderMoney, priceGuides, costGuides, copiedId, failedId, onCopy,
 }: AttentionSheetQueueRowProps) {
   const id = `${queueId}:${row.order.id}`;
   const text = attentionRowCopyText(queueTitle, row, canManageOrderMoney, priceGuides, costGuides);
@@ -28,11 +20,7 @@ export function AttentionSheetQueueRow({
           onCopy={() => void onCopy(id, text)}
         />
       </div>
-      {failedId === id ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          No se pudo copiar. Intenta de nuevo.
-        </p>
-      ) : null}
+      {failedId === id ? <p role="alert" className="mt-2 text-sm font-semibold text-danger">No se pudo copiar. Intenta de nuevo.</p> : null}
     </li>
   );
 }

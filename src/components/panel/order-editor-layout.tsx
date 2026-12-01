@@ -14,25 +14,13 @@ export function OrderEditorLayout({
       <OrderEditorScopeBanner canManageOrderMoney={canManageOrderMoney} />
       <OrderEditorHeaderBar order={order} />
       <OrderEditorStatus
-        order={order}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
-        actionError={actionError}
+        order={order} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides}
+        canManageOrderMoney={canManageOrderMoney} actionError={actionError}
       />
       <OrderEditorLayoutBodyShell
-        order={order}
-        orders={orders}
-        products={products}
-        sizeGuides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
-        action={action}
-        pending={pending}
-        actionError={actionError}
-        {...agent}
+        order={order} orders={orders} products={products} sizeGuides={sizeGuides}
+        priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
+        action={action} pending={pending} actionError={actionError} {...agent}
       />
     </div>
   );

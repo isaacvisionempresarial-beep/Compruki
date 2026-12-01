@@ -15,10 +15,7 @@ export async function pickProductImages(event: ChangeEvent<HTMLInputElement>, ct
   event.target.value = "";
   if (picked.length === 0) return;
   const queued = ctx.imagesRef.current?.files?.length ?? 0;
-  if (ctx.savedImageCount + queued + picked.length > MAX_PRODUCT_IMAGES) {
-    ctx.setImageError(`Puedes guardar hasta ${MAX_PRODUCT_IMAGES} fotos.`);
-    return;
-  }
+  if (ctx.savedImageCount + queued + picked.length > MAX_PRODUCT_IMAGES) return ctx.setImageError(`Puedes guardar hasta ${MAX_PRODUCT_IMAGES} fotos.`);
   const prepared: File[] = [];
   let reduced = false;
   for (const file of picked) {

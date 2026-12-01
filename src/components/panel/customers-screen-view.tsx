@@ -8,19 +8,8 @@ import type { useCustomersScreenState } from "@/components/panel/customers-scree
 
 type State = ReturnType<typeof useCustomersScreenState>;
 
-export function CustomersScreenView({ props, state }: {
-  props: CustomersScreenProps;
-  state: State;
-}) {
-  const {
-    tableReady,
-    pipelineReady = true,
-    crmProReady = false,
-    flash = null,
-    error = null,
-    policyError = null,
-    canOpenInbox = true,
-  } = props;
+export function CustomersScreenView({ props, state }: { props: CustomersScreenProps; state: State }) {
+  const { tableReady, pipelineReady = true, crmProReady = false, flash = null, error = null, policyError = null, canOpenInbox = true } = props;
 
   return (
     <div className="mx-auto max-w-[1600px] pb-6">

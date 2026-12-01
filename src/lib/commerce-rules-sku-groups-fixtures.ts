@@ -1,9 +1,4 @@
-import {
-  catalogDriftText,
-  skuCostGroupNote,
-  skuCostGroups,
-  skuCostScope,
-} from "@/lib/store-order";
+import { catalogDriftText, skuCostGroupNote, skuCostGroups, skuCostScope } from "@/lib/store-order";
 import { skuGroupsCostLines, skuGroupsDriftSource } from "@/lib/commerce-rules-sku-groups-fixtures-data";
 
 export function buildSkuGroupsCase() {

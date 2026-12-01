@@ -5,39 +5,19 @@ import { accumulateWebhookEvents } from "@/server/whatsapp/webhook-process-run-l
 import { getPilotTenantId } from "@/server/tenant";
 
 export async function processWhatsAppWebhook(payload: WebhookPayload): Promise<{
-  accepted: boolean;
-  inbound: number;
-  statuses: number;
-  ignored: boolean;
+  accepted: boolean; inbound: number; statuses: number; ignored: boolean;
 }> {
   if (payload.object !== "whatsapp_business_account") {
     return { accepted: true, inbound: 0, statuses: 0, ignored: true };
   }
 
   const tenantId = await getPilotTenantId();
-  const { inbound, statuses, templateEvents, templateNotes } = await accumulateWebhookEvents(
-    tenantId,
-    payload,
-  );
+  const { inbound, statuses, templateEvents, templateNotes } = await accumulateWebhookEvents(tenantId, payload);
 
-  const { receivedSomething, detail } = buildWebhookConnectionDetail({
-    inbound,
-    statuses,
-    templateEvents,
-    templateNotes,
-  });
+  const { receivedSomething, detail } = buildWebhookConnectionDetail({ inbound, statuses, templateEvents, templateNotes });
   await upsertWhatsAppConnection(tenantId, {
-    status: "verificada",
-    touchInbound: inbound > 0,
-    touchChecked: true,
-    detail,
-    lastError: "",
+    status: "verificada", touchInbound: inbound > 0, touchChecked: true, detail, lastError: "",
   });
 
-  return {
-    accepted: true,
-    inbound,
-    statuses,
-    ignored: !receivedSomething,
-  };
+  return { accepted: true, inbound, statuses, ignored: !receivedSomething };
 }

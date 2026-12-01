@@ -3,15 +3,10 @@
 import { resolveFollowup } from "@/server/followups";
 import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import {
-  packResolveFollowupError,
-  packResolveFollowupResult,
-  revalidateInboxCrm,
+  packResolveFollowupError, packResolveFollowupResult, revalidateInboxCrm,
 } from "@/server/whatsapp-inbox-crm-actions-resolve-done-helpers";
 
-export async function resolveInboxFollowupAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
+export async function resolveInboxFollowupAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");
@@ -20,11 +15,7 @@ export async function resolveInboxFollowupAction(
   const status = statusRaw === "dismissed" ? "dismissed" : "done";
   if (!followupId) return emptyInboxAction("Falta el seguimiento.");
   try {
-    const result = await resolveFollowup({
-      id: followupId,
-      status,
-      resolvedBy: access.actorName,
-    });
+    const result = await resolveFollowup({ id: followupId, status, resolvedBy: access.actorName });
     if (result.error) {
       const data = await pack(access.tenantId, conversationId || null);
       return { ...data, error: result.error, ok: null, draft: null };

@@ -21,16 +21,9 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
 
   return (
     <CustomersScreen
-      accounts={data.accounts}
-      contacts={data.contacts}
-      openTasks={data.openTasks}
-      assignees={data.assignees}
-      actorUserId={access.user.id}
-      initialBoardFilter={clientesBoardFilter(params.f)}
-      tableReady={data.tableReady}
-      pipelineReady={data.pipelineReady}
-      crmProReady={data.crmProReady}
-      priority={priority}
+      accounts={data.accounts} contacts={data.contacts} openTasks={data.openTasks} assignees={data.assignees}
+      actorUserId={access.user.id} initialBoardFilter={clientesBoardFilter(params.f)}
+      tableReady={data.tableReady} pipelineReady={data.pipelineReady} crmProReady={data.crmProReady} priority={priority}
       ag07Enabled={data.policy.ok}
       flash={clientesFlash(params)}
       error={params.error?.trim() || null}

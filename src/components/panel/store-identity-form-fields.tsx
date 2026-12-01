@@ -11,10 +11,7 @@ export function StoreIdentityFormFields({ identity, state, pending }: StoreIdent
       <label className="block">
         <span className="mb-1 block text-sm font-semibold">Frase pública</span>
         <textarea
-          name="tagline"
-          rows={3}
-          maxLength={220}
-          defaultValue={identity.tagline}
+          name="tagline" rows={3} maxLength={220} defaultValue={identity.tagline}
           placeholder="Ej. Ropa y accesorios. Pagas al recibir. El envío se acuerda aparte."
           className="w-full rounded-[10px] border border-line bg-canvas px-3 py-2 text-sm focus:border-accent focus:outline-none"
         />
@@ -23,10 +20,7 @@ export function StoreIdentityFormFields({ identity, state, pending }: StoreIdent
       <label className="block">
         <span className="mb-1 block text-sm font-semibold">WhatsApp de contacto</span>
         <input
-          name="whatsapp"
-          inputMode="tel"
-          maxLength={14}
-          defaultValue={identity.whatsapp}
+          name="whatsapp" inputMode="tel" maxLength={14} defaultValue={identity.whatsapp}
           placeholder="3001234567"
           className="h-10 w-full rounded-[10px] border border-line bg-canvas px-3 text-sm focus:border-accent focus:outline-none"
         />

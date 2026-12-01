@@ -13,21 +13,13 @@ export function StoreHomeCatalogSection({
     <section className="min-w-0" aria-labelledby="catalogo-publicado">
       <StoreHomeCatalogSectionHeader products={products} visible={visible} />
       <StoreHomeCatalogToolbar
-        products={products}
-        query={query}
-        setQuery={setQuery}
-        category={category}
-        setCategory={setCategory}
-        categories={categories}
-        hasUncategorized={hasUncategorized}
+        products={products} query={query} setQuery={setQuery} category={category} setCategory={setCategory}
+        categories={categories} hasUncategorized={hasUncategorized}
       />
       {visible.length === 0 ? (
         <StoreHomeCatalogSectionEmpty
-          productsLength={products.length}
-          category={category}
-          query={query}
-          setCategory={setCategory}
-          setQuery={setQuery}
+          productsLength={products.length} category={category} query={query}
+          setCategory={setCategory} setQuery={setQuery}
         />
       ) : (
         <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-2 xl:grid-cols-3">

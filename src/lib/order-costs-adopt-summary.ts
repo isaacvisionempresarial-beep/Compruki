@@ -23,15 +23,12 @@ export function catalogCostSummary(mode: "anotar" | "reemplazar", order?: CostOr
   } else if (scope === "cuentan") {
     const after = orderMargin(next);
     parts.push(
-      after === null
-        ? "El pedido ya contaba. El margen estimado no cierra: otra línea sigue sin costo, envío o comisiones."
+      after === null ? "El pedido ya contaba. El margen estimado no cierra: otra línea sigue sin costo, envío o comisiones."
         : `El pedido ya contaba. El margen estimado ${costShiftSaved(orderMargin(order), after)}.`,
     );
     if (order.status === "entregado" && order.collected) {
       const profit = orderRealizedMargin(next);
-      if (profit !== null) {
-        parts.push(`La utilidad realizada ${costShiftSaved(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo.`);
-      }
+      if (profit !== null) parts.push(`La utilidad realizada ${costShiftSaved(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo.`);
     }
   }
   parts.push(kept);

@@ -21,14 +21,7 @@ describe("cierre de pedidos", () => {
     expect(travelingSheet).toContain("recaudo sigue pendiente");
     expect(travelingSheet).not.toContain("Celular:");
 
-    const delivered = order({
-      status: "entregado",
-      number: "P-2011",
-      id: "99999999-9999-4999-8999-999999999999",
-      collected: false,
-      providerRef: "DP-11",
-      customerNotifiedAt: "2026-11-20T18:00:00.000Z",
-    });
+    const delivered = order({ status: "entregado", number: "P-2011", id: "99999999-9999-4999-8999-999999999999", collected: false, providerRef: "DP-11", customerNotifiedAt: "2026-11-20T18:00:00.000Z" });
     const ownerSheet = attentionSheetText([delivered], [], true);
     expect(ownerSheet).toContain("Falta anotar el recaudo (1)");
     expect(ownerSheet).toContain("Siguiente paso: Marcar cobrado.");

@@ -2,13 +2,11 @@ import { type ContentDraft, type ProductFacts } from "@/server/agent-content-typ
 import { templateHighlightLine, templateVariantLine } from "@/server/agent-content-generate-template-pack-lines";
 
 export function buildTemplateDrafts(facts: ProductFacts): ContentDraft[] {
-  const variantLine = templateVariantLine(facts);
-  const highlightLine = templateHighlightLine(facts);
+  const [variantLine, highlightLine] = [templateVariantLine(facts), templateHighlightLine(facts)];
 
   return [
     {
-      channel: "ficha",
-      title: facts.title,
+      channel: "ficha", title: facts.title,
       body: [
         facts.description.trim() || `${facts.title} en ${facts.category || "el catálogo"}.`,
         highlightLine, variantLine,
@@ -17,18 +15,15 @@ export function buildTemplateDrafts(facts: ProductFacts): ContentDraft[] {
       cta: "Ver producto", source: "plantilla",
     },
     {
-      channel: "anuncio",
-      title: `${facts.title} · ${facts.priceLabel}`,
+      channel: "anuncio", title: `${facts.title} · ${facts.priceLabel}`,
       body: [
-        highlightLine, variantLine,
-        `Precio ${facts.priceLabel}. Contra entrega. Envío por confirmar.`,
+        highlightLine, variantLine, `Precio ${facts.priceLabel}. Contra entrega. Envío por confirmar.`,
         "Información del catálogo local de COMPRUKI.",
       ].join(" "),
       cta: "Pedir ahora", source: "plantilla",
     },
     {
-      channel: "whatsapp",
-      title: `Consulta ${facts.sku}`,
+      channel: "whatsapp", title: `Consulta ${facts.sku}`,
       body: [
         `Hola, te escribo por ${facts.title} (${facts.sku}).`,
         `Va en ${facts.priceLabel}, pago contra entrega.`,

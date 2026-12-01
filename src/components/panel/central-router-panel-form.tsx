@@ -1,12 +1,6 @@
 import { routeCentralAction } from "@/server/central-actions";
 
-export function CentralRouterPanelForm({
-  defaultIntent,
-  enabled,
-}: {
-  defaultIntent: string;
-  enabled: boolean;
-}) {
+export function CentralRouterPanelForm({ defaultIntent, enabled }: { defaultIntent: string; enabled: boolean }) {
   return (
     <form
       action={routeCentralAction}
@@ -16,10 +10,7 @@ export function CentralRouterPanelForm({
       <label className="block">
         <span className="mb-1 block text-sm font-semibold">Intención o SKU</span>
         <input
-          name="intent"
-          defaultValue={defaultIntent}
-          disabled={!enabled}
-          placeholder="Ej. margen LAM-MES-01, borrador faja, buscar ropa"
+          name="intent" defaultValue={defaultIntent} disabled={!enabled} placeholder="Ej. margen LAM-MES-01, borrador faja, buscar ropa"
           className="h-10 w-full rounded-[10px] border border-line bg-card px-3 text-sm focus:border-accent focus:outline-none disabled:opacity-55"
         />
       </label>

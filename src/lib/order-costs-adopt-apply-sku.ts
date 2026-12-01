@@ -28,12 +28,7 @@ export function adoptSkuCosts(order: { lines: CostLine[]; total: number }, sku: 
       continue;
     }
     replaced = true;
-    lines.push({
-      ...line,
-      unitCost: guide.cost,
-      unitShipping: guide.shipping,
-      unitCommissions: guide.commissions,
-    });
+    lines.push({ ...line, unitCost: guide.cost, unitShipping: guide.shipping, unitCommissions: guide.commissions });
   }
   if (!replaced) return { lines: order.lines, total: order.total, mode: "igual" as const, error: null as string | null };
   return { lines, total: order.total, mode: "reemplazar" as const, error: null as string | null };

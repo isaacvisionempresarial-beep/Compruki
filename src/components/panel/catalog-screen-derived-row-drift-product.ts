@@ -1,11 +1,6 @@
 import {
-  fichaDriftNote,
-  outsideCostCopyNote,
-  skuCostGroupNote,
-  skuCostGroups,
-  skuCostPreviewNote,
-  storedSkuLines,
-  type StoreOrder,
+  fichaDriftNote, outsideCostCopyNote, skuCostGroupNote, skuCostGroups,
+  skuCostPreviewNote, storedSkuLines, type StoreOrder,
 } from "@/lib/store-order";
 import { type CatalogProduct } from "@/lib/catalog";
 import type { CatalogRowDrift } from "@/components/panel/catalog-screen-derived-types";

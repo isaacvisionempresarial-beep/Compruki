@@ -12,29 +12,20 @@ type ActionFn = (payload: FormData) => void;
 export function InboxCrmStripActiveMetaForm({
   active, activeFollowup, crmTriageAdvanceIntentRef, crmMetaAction, savingCrmMeta, assignees,
 }: {
-  active: InboxConversation | null;
-  activeFollowup: PhoneFollowupChip;
-  crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
-  crmMetaAction: ActionFn;
-  savingCrmMeta: boolean;
-  assignees: InboxAssignee[];
+  active: InboxConversation | null; activeFollowup: PhoneFollowupChip; crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
+  crmMetaAction: ActionFn; savingCrmMeta: boolean; assignees: InboxAssignee[];
 }) {
   return (
     <form
       action={crmMetaAction}
       className="flex min-w-0 flex-wrap items-center gap-1"
-      onSubmit={() => {
-        crmTriageAdvanceIntentRef.current = false;
-      }}
+      onSubmit={() => { crmTriageAdvanceIntentRef.current = false; }}
     >
       <input type="hidden" name="conversationId" value={active?.id || ""} />
       <input type="hidden" name="followupId" value={activeFollowup.id} />
       <InboxCrmStripActiveMetaFormTriage
-        activeFollowupId={activeFollowup.id}
-        assignedTo={activeFollowup.assignedTo}
-        priority={activeFollowup.priority}
-        assignees={assignees}
-        savingCrmMeta={savingCrmMeta}
+        activeFollowupId={activeFollowup.id} assignedTo={activeFollowup.assignedTo} priority={activeFollowup.priority}
+        assignees={assignees} savingCrmMeta={savingCrmMeta}
       />
       <InboxCrmStripActiveMetaFormDue activeFollowup={activeFollowup} savingCrmMeta={savingCrmMeta} />
     </form>

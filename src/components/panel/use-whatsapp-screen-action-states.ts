@@ -2,12 +2,7 @@
 
 import { useActionState } from "react";
 import { verifyInitial } from "@/components/panel/whatsapp-screen-shared";
-import {
-  refreshWhatsAppTemplatesAction,
-  sendWhatsAppTestAction,
-  submitWhatsAppTemplateAction,
-  verifyWhatsAppConnectionAction,
-} from "@/server/whatsapp-actions";
+import { refreshWhatsAppTemplatesAction, sendWhatsAppTestAction, submitWhatsAppTemplateAction, verifyWhatsAppConnectionAction } from "@/server/whatsapp-actions";
 
 export function useWhatsAppScreenActionStates() {
   const [verifyState, verifyAction, verifying] = useActionState(

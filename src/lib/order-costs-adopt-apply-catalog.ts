@@ -1,4 +1,4 @@
-import type { CostGuide, CostLine } from "@/lib/order-costs-types";
+import { lineNeedsCatalogCost, type CostGuide, type CostLine } from "@/lib/order-costs-types";
 import { readyCostGuide } from "@/lib/order-costs-adopt-apply-guide";
 
 export function adoptCatalogCosts(order: { lines: CostLine[] }, guides: CostGuide[]) {
@@ -8,13 +8,10 @@ export function adoptCatalogCosts(order: { lines: CostLine[] }, guides: CostGuid
   for (const line of order.lines) {
     const guide = guides.find((item) => item.sku === line.sku);
     const ready = readyCostGuide(guide);
-    const missingCost = typeof line.unitCost !== "number";
-    const missingShipping = typeof line.unitShipping !== "number";
-    const missingCommissions = typeof line.unitCommissions !== "number";
     const costDiffers = ready && typeof line.unitCost === "number" && line.unitCost !== guide.cost;
     const shippingDiffers = ready && typeof line.unitShipping === "number" && line.unitShipping !== guide.shipping;
     const commissionsDiffer = ready && typeof line.unitCommissions === "number" && line.unitCommissions !== guide.commissions;
-    const missing = missingCost || missingShipping || missingCommissions;
+    const missing = lineNeedsCatalogCost(line);
     const differs = Boolean(costDiffers || shippingDiffers || commissionsDiffer);
     if (!missing && !differs) {
       lines.push(line);

@@ -17,9 +17,7 @@ export async function probeOfficialDropi(_previous: DropiProbe | null = null): P
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
     const response = await fetch(OFFICIAL_MCP, {
-      method: "POST",
-      redirect: "manual",
-      signal: controller.signal,
+      method: "POST", redirect: "manual", signal: controller.signal,
       headers: { accept: "application/json, text/event-stream", "content-type": "application/json" },
       body: JSON.stringify({
         jsonrpc: "2.0", id: 1, method: "initialize",
@@ -29,10 +27,7 @@ export async function probeOfficialDropi(_previous: DropiProbe | null = null): P
     const text = (await response.text()).slice(0, 2000);
     return classifyDropiProbeResponse(response, text);
   } catch {
-    return {
-      state: "sin_respuesta",
-      detail: "No contestó a tiempo. Esta aplicación no está conectada.",
-    };
+    return { state: "sin_respuesta", detail: "No contestó a tiempo. Esta aplicación no está conectada." };
   } finally {
     clearTimeout(timer);
   }

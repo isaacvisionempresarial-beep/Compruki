@@ -4,27 +4,18 @@ import { markInvitePending } from "@/server/team-members-invite-resend-mark";
 
 export async function resendTeamInvite(tenantId: string, membershipId: string) {
   const admin = createAdminSupabase();
-  const { data: membership, error } = await admin
-    .from("memberships")
-    .select("id, user_id, invited_email")
-    .eq("tenant_id", tenantId)
-    .eq("id", membershipId)
-    .maybeSingle();
+  const { data: membership, error } = await admin.from("memberships").select("id, user_id, invited_email")
+    .eq("tenant_id", tenantId).eq("id", membershipId).maybeSingle();
   if (error || !membership) throw new Error("Miembro no encontrado.");
 
   const { data: userData } = await admin.auth.admin.getUserById(String(membership.user_id));
   const email = (userData.user?.email || String(membership.invited_email || "")).trim().toLowerCase();
   if (!email.includes("@")) throw new Error("No hay correo para reenviar la invitación.");
 
-  const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
-    redirectTo: siteUrl("/auth/callback?next=/panel"),
-  });
+  const redirectTo = siteUrl("/auth/callback?next=/panel");
+  const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo });
   if (inviteError) {
-    const { error: linkError } = await admin.auth.admin.generateLink({
-      type: "magiclink",
-      email,
-      options: { redirectTo: siteUrl("/auth/callback?next=/panel") },
-    });
+    const { error: linkError } = await admin.auth.admin.generateLink({ type: "magiclink", email, options: { redirectTo } });
     if (linkError) {
       throw new Error(
         inviteError.message.includes("already") || inviteError.message.includes("registered")

@@ -7,14 +7,10 @@ export function SettingsHealthSectionChecks({ health }: { health: HealthSnapshot
       {SETTINGS_CHECK_LABELS.map((item) => (
         <div key={item.key}>
           <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{item.label}</dt>
-          <dd
-            className={`mt-0.5 text-sm font-semibold ${settingsCheckStatusClass(item.key, Boolean(health.checks[item.key]))}`}
-          >
+          <dd className={`mt-0.5 text-sm font-semibold ${settingsCheckStatusClass(item.key, Boolean(health.checks[item.key]))}`}>
             {health.checks[item.key] ? "OK" : "Falta"}
           </dd>
-          {item.hint && !health.checks[item.key] ? (
-            <p className="mt-0.5 text-xs leading-5 text-muted">{item.hint}</p>
-          ) : null}
+          {item.hint && !health.checks[item.key] ? <p className="mt-0.5 text-xs leading-5 text-muted">{item.hint}</p> : null}
         </div>
       ))}
       <div>

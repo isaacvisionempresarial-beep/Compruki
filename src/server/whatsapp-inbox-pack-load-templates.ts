@@ -27,8 +27,7 @@ export async function loadApprovedTemplates(): Promise<InboxTemplateOption[]> {
       .sort((a, b) => {
         const lang = templateLanguageRank(a.language) - templateLanguageRank(b.language);
         if (lang !== 0) return lang;
-        if (a.name === "hello_world" && b.name !== "hello_world") return 1;
-        if (b.name === "hello_world" && a.name !== "hello_world") return -1;
+        if ((a.name === "hello_world") !== (b.name === "hello_world")) return a.name === "hello_world" ? 1 : -1;
         return a.name.localeCompare(b.name);
       })
       .slice(0, 40);

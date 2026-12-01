@@ -12,9 +12,7 @@ export function CartScreen({ products, buyerName = null }: { products: PublicPro
   const cart = useCart();
   const { rows, payable, total, canContinue, blockedHint } = cartScreenDerived(products, cart.lines);
 
-  if (!cart.ready) {
-    return <CartLoadingState />;
-  }
+  if (!cart.ready) return <CartLoadingState />;
 
   return (
     <div>
@@ -31,8 +29,7 @@ export function CartScreen({ products, buyerName = null }: { products: PublicPro
 
           <section aria-label="Productos en este carrito" className="min-w-0">
             <CartItemsSection
-              rows={rows}
-              onRemove={(sku, variant) => cart.remove(sku, variant)}
+              rows={rows} onRemove={(sku, variant) => cart.remove(sku, variant)}
               onSetVariant={(sku, from, to, sizeKind) => cart.setVariant(sku, from, to, sizeKind)}
               onSetQuantity={(sku, variant, amount) => cart.setQuantity(sku, variant, amount)}
             />

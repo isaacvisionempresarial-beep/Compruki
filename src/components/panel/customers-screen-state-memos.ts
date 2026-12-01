@@ -7,23 +7,9 @@ import { filterCustomersBoardTasks, filterCustomersVisibleContacts } from "@/com
 import { useCustomersScreenStateFilterCounts } from "@/components/panel/customers-screen-state-memos-counts";
 import type { UseCustomersScreenStateProps } from "@/components/panel/customers-screen-state-props";
 
-export function useCustomersScreenStateMemos({
-  openTasks,
-  contacts,
-  actorUserId,
-  boardFilter,
-  today,
-  panelQuery,
-  panelDigits,
-  boardBadges,
-}: {
-  openTasks: UseCustomersScreenStateProps["openTasks"];
-  contacts: UseCustomersScreenStateProps["contacts"];
-  actorUserId: string;
-  boardFilter: BoardFilter;
-  today: string;
-  panelQuery: string;
-  panelDigits: string;
+export function useCustomersScreenStateMemos({ openTasks, contacts, actorUserId, boardFilter, today, panelQuery, panelDigits, boardBadges }: {
+  openTasks: UseCustomersScreenStateProps["openTasks"]; contacts: UseCustomersScreenStateProps["contacts"];
+  actorUserId: string; boardFilter: BoardFilter; today: string; panelQuery: string; panelDigits: string;
   boardBadges: UseCustomersScreenStateProps["boardBadges"];
 }) {
   const filteredTasks = useMemo(

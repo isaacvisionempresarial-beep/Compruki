@@ -4,14 +4,7 @@ import { matchesCustomersPanelQuery } from "@/components/panel/customers-screen-
 
 export { matchesCustomersPanelQuery } from "@/components/panel/customers-screen-state-filters-match";
 
-export function filterCustomersBoardTasks({
-  openTasks,
-  boardFilter,
-  actorUserId,
-  today,
-  panelQuery,
-  panelDigits,
-}: FilterCustomersBoardTasksArgs) {
+export function filterCustomersBoardTasks({ openTasks, boardFilter, actorUserId, today, panelQuery, panelDigits }: FilterCustomersBoardTasksArgs) {
   let list = openTasks;
   if (boardFilter === "mine") {
     list = list.filter((task) => task.assignedTo && task.assignedTo === actorUserId);
@@ -30,11 +23,7 @@ export function filterCustomersBoardTasks({
   return list;
 }
 
-export function filterCustomersVisibleContacts(
-  contacts: CrmContact[],
-  panelQuery: string,
-  panelDigits: string,
-) {
+export function filterCustomersVisibleContacts(contacts: CrmContact[], panelQuery: string, panelDigits: string) {
   if (!panelQuery) return contacts;
   return contacts.filter((contact) =>
     matchesCustomersPanelQuery(contact.phone, contact.customerName, panelQuery, panelDigits),

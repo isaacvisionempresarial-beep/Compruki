@@ -21,13 +21,9 @@ export async function listTenantQuickReplies(tenantId?: string): Promise<InboxQu
     const id = tenantId ?? (await getPilotTenantId());
     const supabase = createAdminSupabase();
     const { data, error } = await supabase
-      .from("tenant_quick_replies")
-      .select("id, category, label, body, enabled, sort_order")
-      .eq("tenant_id", id)
-      .eq("enabled", true)
-      .order("sort_order", { ascending: true })
-      .order("created_at", { ascending: true })
-      .limit(200);
+      .from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order")
+      .eq("tenant_id", id).eq("enabled", true)
+      .order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(200);
     if (error) {
       if (missingTable(error.message)) return INBOX_QUICK_REPLIES;
       throw new Error(error.message);

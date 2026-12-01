@@ -2,17 +2,9 @@
 
 import { updateFollowupMeta } from "@/server/followups";
 import { revalidateInboxCrm } from "@/server/whatsapp-inbox-crm-actions-meta-revalidate";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 
-export async function updateInboxFollowupNoteAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
+export async function updateInboxFollowupNoteAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");

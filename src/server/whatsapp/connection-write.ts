@@ -7,23 +7,14 @@ import { buildWhatsAppConnectionPayload } from "@/server/whatsapp/connection-wri
 export async function upsertWhatsAppConnection(
   tenantId: string,
   patch: {
-    status: WhatsAppConnectionStatus;
-    phoneNumberId?: string;
-    businessAccountId?: string;
-    displayPhoneNumber?: string;
-    verifiedName?: string;
-    qualityRating?: string;
-    lastError?: string;
-    detail?: string;
-    touchChecked?: boolean;
-    touchInbound?: boolean;
+    status: WhatsAppConnectionStatus; phoneNumberId?: string; businessAccountId?: string;
+    displayPhoneNumber?: string; verifiedName?: string; qualityRating?: string;
+    lastError?: string; detail?: string; touchChecked?: boolean; touchInbound?: boolean;
   },
 ) {
   const supabase = createAdminSupabase();
   const payload = buildWhatsAppConnectionPayload(tenantId, patch);
-  const { error } = await supabase.from("whatsapp_connections").upsert(payload, {
-    onConflict: "tenant_id,provider",
-  });
+  const { error } = await supabase.from("whatsapp_connections").upsert(payload, { onConflict: "tenant_id,provider" });
   if (error) throw new Error(error.message);
 }
 

@@ -3,14 +3,8 @@
 import type { StoreIdentity } from "@/lib/store-identity";
 import type { StoreIdentityState } from "@/server/store-identity";
 
-export function StoreIdentityFormFieldsStatus({
-  identity,
-  state,
-  pending,
-}: {
-  identity: StoreIdentity;
-  state: StoreIdentityState;
-  pending: boolean;
+export function StoreIdentityFormFieldsStatus({ identity, state, pending }: {
+  identity: StoreIdentity; state: StoreIdentityState; pending: boolean;
 }) {
   return (
     <>
@@ -25,16 +19,8 @@ export function StoreIdentityFormFieldsStatus({
           {pending ? "Guardando…" : "Guardar identidad"}
         </button>
       </nav>
-      {state.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
-          {state.error}
-        </p>
-      ) : null}
-      {state.message ? (
-        <p role="status" className="text-sm font-medium text-accent-strong">
-          {state.message}
-        </p>
-      ) : null}
+      {state.error ? <p role="alert" className="text-sm font-medium text-danger">{state.error}</p> : null}
+      {state.message ? <p role="status" className="text-sm font-medium text-accent-strong">{state.message}</p> : null}
     </>
   );
 }

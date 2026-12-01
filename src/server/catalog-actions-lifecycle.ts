@@ -9,18 +9,11 @@ import { countOrdersForSku } from "@/server/order-store";
 
 export { deactivateProductAction } from "@/server/catalog-actions-lifecycle-deactivate";
 
-export async function deleteProductAction(
-  _state: ProductLifecycleState,
-  formData: FormData,
-): Promise<ProductLifecycleState> {
+export async function deleteProductAction(_state: ProductLifecycleState, formData: FormData): Promise<ProductLifecycleState> {
   const access = await assertPanelAccess();
-  if (!access) {
-    return { error: "Tu sesión no permite cambiar el catálogo.", message: null };
-  }
+  if (!access) return { error: "Tu sesión no permite cambiar el catálogo.", message: null };
 
-  if (!hasPermission(access, "catalog_manage")) {
-    return { error: "Tu rol no permite eliminar productos.", message: null };
-  }
+  if (!hasPermission(access, "catalog_manage")) return { error: "Tu rol no permite eliminar productos.", message: null };
 
   const id = String(formData.get("id") ?? "").trim();
   if (!id) return { error: "No encontré ese producto.", message: null };

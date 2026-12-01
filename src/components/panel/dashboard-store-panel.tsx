@@ -8,14 +8,7 @@ import { type Period } from "@/lib/demo-data";
 import { type CloseBasis } from "@/lib/store-order";
 
 export function DashboardStorePanel({
-  storePeriod,
-  basis,
-  onPeriodChange,
-  onBasisChange,
-  storeCards,
-  storeSummary,
-  periodShift,
-  canManageOrderMoney,
+  storePeriod, basis, onPeriodChange, onBasisChange, storeCards, storeSummary, periodShift, canManageOrderMoney,
 }: {
   storePeriod: Period;
   basis: CloseBasis;

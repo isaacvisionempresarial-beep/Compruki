@@ -18,17 +18,12 @@ export function InboxComposerTemplates({
       </summary>
       <div className="mt-1.5 flex flex-col gap-1.5">
         <InboxComposerTemplatesSelect
-          templates={templates}
-          templateKey={templateKey}
-          setTemplateKey={setTemplateKey}
-          selectedTemplate={selectedTemplate}
-          templateValuesJoined={templateValuesJoined}
-          sending={sending}
+          templates={templates} templateKey={templateKey} setTemplateKey={setTemplateKey}
+          selectedTemplate={selectedTemplate} templateValuesJoined={templateValuesJoined} sending={sending}
         />
         {selectedTemplate?.body ? <p className="text-[11px] leading-4 text-muted">{selectedTemplate.body}</p> : null}
         <InboxComposerTemplatesVars
-          templatePositions={templatePositions}
-          templateVarValues={templateVarValues}
+          templatePositions={templatePositions} templateVarValues={templateVarValues}
           setTemplateVarValues={setTemplateVarValues}
         />
       </div>

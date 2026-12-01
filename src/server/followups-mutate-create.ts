@@ -5,15 +5,8 @@ import { normalizePriority, type FollowupPriority } from "@/server/followups-cor
 import { insertFollowupWithFallback } from "@/server/followups-mutate-create-insert";
 
 export async function createFollowup(input: {
-  phone: string;
-  customerName: string;
-  orderNumber?: string;
-  note: string;
-  createdBy: string;
-  stage?: FollowupStageId;
-  assignedTo?: string;
-  dueAt?: string | null;
-  priority?: FollowupPriority;
+  phone: string; customerName: string; orderNumber?: string; note: string; createdBy: string;
+  stage?: FollowupStageId; assignedTo?: string; dueAt?: string | null; priority?: FollowupPriority;
 }): Promise<{ error: string | null; id: string | null; syncWarning?: string | null }> {
   const phone = normalizeCrmPhone(input.phone);
   const note = input.note.trim().replace(/\s+/g, " ").slice(0, 400);
@@ -24,7 +17,6 @@ export async function createFollowup(input: {
   if (phone.length < 7) return { error: "Falta un teléfono válido del pedido.", id: null };
   if (note.length < 4) return { error: "Escribe una nota corta para el seguimiento.", id: null };
   if (dueAt && Number.isNaN(Date.parse(dueAt))) return { error: "Fecha de vencimiento inválida.", id: null };
-
   try {
     const tenantId = await getPilotTenantId();
     return insertFollowupWithFallback({

@@ -3,15 +3,7 @@
 import type { DropiQueuedJob } from "@/lib/dropi-provider";
 import { SyncQueueJobsListItems } from "@/components/panel/sync-queue-jobs-list-items";
 
-export function SyncQueueJobsList({
-  jobs,
-  blockedJobs,
-  noticeJobs,
-  reconciledJobs,
-  tableReady,
-  noticeAction,
-  noticePending,
-}: {
+export function SyncQueueJobsList({ jobs, blockedJobs, noticeJobs, reconciledJobs, tableReady, noticeAction, noticePending }: {
   jobs: DropiQueuedJob[];
   blockedJobs: DropiQueuedJob[];
   noticeJobs: DropiQueuedJob[];
@@ -31,12 +23,8 @@ export function SyncQueueJobsList({
 
   return (
     <SyncQueueJobsListItems
-      blockedJobs={blockedJobs}
-      noticeJobs={noticeJobs}
-      reconciledJobs={reconciledJobs}
-      tableReady={tableReady}
-      noticeAction={noticeAction}
-      noticePending={noticePending}
+      blockedJobs={blockedJobs} noticeJobs={noticeJobs} reconciledJobs={reconciledJobs}
+      tableReady={tableReady} noticeAction={noticeAction} noticePending={noticePending}
     />
   );
 }

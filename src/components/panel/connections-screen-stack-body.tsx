@@ -5,20 +5,8 @@ import { ConnectionsRequirementsPanel } from "@/components/panel/connections-req
 import type { ConnectionsScreenStackBodyProps } from "@/components/panel/connections-screen-stack-body-props";
 
 export function ConnectionsScreenStackBody({
-  plannedDomain,
-  siteUrl,
-  oauthCallback,
-  storeHome,
-  connection,
-  jobs,
-  healthOk,
-  tenantPilotOk,
-  openaiConnected,
-  openaiKeyConfigured,
-  canProbeOpenAI,
-  openaiProbe,
-  openaiAction,
-  openaiPending,
+  plannedDomain, siteUrl, oauthCallback, storeHome, connection, jobs, healthOk, tenantPilotOk,
+  openaiConnected, openaiKeyConfigured, canProbeOpenAI, openaiProbe, openaiAction, openaiPending,
 }: ConnectionsScreenStackBodyProps) {
   return (
     <div className="mt-3 space-y-3">

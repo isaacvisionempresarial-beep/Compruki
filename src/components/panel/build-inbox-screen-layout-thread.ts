@@ -8,34 +8,15 @@ import type { InboxScreenLayoutProps } from "@/components/panel/inbox-screen-lay
 export type { BuildInboxScreenLayoutThreadInput } from "@/components/panel/build-inbox-screen-layout-thread-types";
 
 export function buildInboxScreenLayoutThread({
-  actorUserId,
-  assignees,
-  businessPhoneLabel = "",
-  templates = [],
-  quickReplies = [],
-  session,
-  navigation,
-  activeThread,
+  actorUserId, assignees, businessPhoneLabel = "", templates = [], quickReplies = [], session, navigation, activeThread,
 }: BuildInboxScreenLayoutThreadInput): Pick<InboxScreenLayoutProps, "thread"> {
   return {
     thread: {
       activeId: session.activeId,
       mobilePane: session.mobilePane,
       active: activeThread.active,
-      ...buildInboxScreenLayoutThreadCrm({
-        actorUserId,
-        assignees,
-        session,
-        navigation,
-        activeThread,
-      }),
-      ...buildInboxScreenLayoutThreadComposer({
-        businessPhoneLabel,
-        templates,
-        quickReplies,
-        session,
-        activeThread,
-      }),
+      ...buildInboxScreenLayoutThreadCrm({ actorUserId, assignees, session, navigation, activeThread }),
+      ...buildInboxScreenLayoutThreadComposer({ businessPhoneLabel, templates, quickReplies, session, activeThread }),
     },
   };
 }

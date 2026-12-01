@@ -9,25 +9,18 @@ export async function correctDeliveryByCustomer(id: string, token: string, input
   if (current.status !== "pendiente_confirmacion") {
     return { error: "La tienda ya está atendiendo este pedido. Para cambiar la entrega, escríbele.", order: null };
   }
-
   const checked = validateDelivery(input);
   if (checked.error || !checked.value) return { error: checked.error ?? "Revisa los datos de entrega.", order: null };
   const next = checked.value;
   const same =
-    current.customerName === next.customerName &&
-    current.phone === next.phone &&
-    current.city === next.city &&
-    (current.department?.trim() ?? "") === next.department &&
-    (current.document ?? "") === next.document &&
-    current.address === next.address &&
-    current.reference === next.reference;
+    current.customerName === next.customerName && current.phone === next.phone && current.city === next.city &&
+    (current.department?.trim() ?? "") === next.department && (current.document ?? "") === next.document &&
+    current.address === next.address && current.reference === next.reference;
   if (same) return { error: null, order: current };
-
   const order: StoreOrder = {
     ...current,
     ...next,
-    department: next.department || undefined,
-    document: next.document || undefined,
+    department: next.department || undefined, document: next.document || undefined,
     history: [
       {
         id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName,

@@ -23,17 +23,7 @@ export function useOrdersScreenState({ orders, sizeGuides, priceGuides, costGuid
   const visible = searched.filter((order) => status === "todos" || order.status === status);
 
   return {
-    status,
-    setStatus,
-    span,
-    setSpan,
-    basis,
-    setBasis,
-    query,
-    spanOrders,
-    periodShift,
-    searched,
-    present,
-    visible,
+    status, setStatus, span, setSpan, basis, setBasis,
+    query, spanOrders, periodShift, searched, present, visible,
   };
 }

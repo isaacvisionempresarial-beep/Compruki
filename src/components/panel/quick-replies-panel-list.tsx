@@ -25,13 +25,8 @@ export function QuickRepliesPanelList({
     <ul className="mt-2 space-y-1">
       {replies.map((entry) => (
         <QuickRepliesPanelRow
-          key={entry.id}
-          entry={entry}
-          editing={editingId === entry.id}
-          setEditingId={setEditingId}
-          saveAction={saveAction}
-          deleteAction={deleteAction}
-          saving={saving} deleting={deleting} ready={ready}
+          key={entry.id} entry={entry} editing={editingId === entry.id} setEditingId={setEditingId}
+          saveAction={saveAction} deleteAction={deleteAction} saving={saving} deleting={deleting} ready={ready}
         />
       ))}
     </ul>

@@ -11,21 +11,12 @@ export function liveDiffs(preview: NonNullable<PendingApproval["preview"]>, titl
   if (before.has("Título")) {
     rows.push(
       { field: "Título", before: before.get("Título") ?? "(vacío)", after: show(resolvedTitle) },
-      {
-        field: "Descripción", before: before.get("Descripción") ?? "(vacío)",
-        after: show([resolvedBody, ctaLine].filter(Boolean).join("\n\n")),
-      },
+      { field: "Descripción", before: before.get("Descripción") ?? "(vacío)", after: show([resolvedBody, ctaLine].filter(Boolean).join("\n\n")) },
     );
   } else if (before.has("Destacados")) {
-    rows.push({
-      field: "Destacados", before: before.get("Destacados") ?? "(vacío)",
-      after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n")),
-    });
+    rows.push({ field: "Destacados", before: before.get("Destacados") ?? "(vacío)", after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n")) });
   } else if (before.has("Respuestas / WhatsApp")) {
-    rows.push({
-      field: "Respuestas / WhatsApp", before: before.get("Respuestas / WhatsApp") ?? "(vacío)",
-      after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n\n")),
-    });
+    rows.push({ field: "Respuestas / WhatsApp", before: before.get("Respuestas / WhatsApp") ?? "(vacío)", after: show([resolvedTitle, resolvedBody, ctaLine].filter(Boolean).join("\n\n")) });
   }
   return rows.map((row) => ({ ...row, changed: row.before !== row.after }));
 }

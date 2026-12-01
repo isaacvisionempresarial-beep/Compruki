@@ -25,11 +25,7 @@ export function CatalogProductRowIdentityNav({ product, openQuestionCount, hasOr
         </a>
       ) : null}
       <Link
-        href={
-          openQuestionCount > 0
-            ? `/panel/catalogo/${product.sku}#preguntas-abiertas`
-            : `/panel/catalogo/${product.sku}`
-        }
+        href={ openQuestionCount > 0 ? `/panel/catalogo/${product.sku}#preguntas-abiertas` : `/panel/catalogo/${product.sku}` }
         className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-canvas"
       >
         {canManageCommerce ? "Editar" : "Editar textos"}

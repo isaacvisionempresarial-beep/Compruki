@@ -19,23 +19,14 @@ export async function replyWhatsAppBotInbound(input: {
 
   try {
     await sendInboxText({
-      tenantId: input.tenantId,
-      conversationId: input.conversationId,
-      body: built.reply.slice(0, 4000),
-      actorName: BOT_ACTOR,
+      tenantId: input.tenantId, conversationId: input.conversationId, body: built.reply.slice(0, 4000), actorName: BOT_ACTOR,
     });
     await recordAgentRun({
-      agentId: AGENT_ID,
-      status: "succeeded",
+      agentId: AGENT_ID, status: "succeeded", createdBy: null, actorName: BOT_ACTOR,
       summary: `Bot WA · ${built.intent}${built.handoff ? " · handoff" : ""} · ${input.phone}`,
-      createdBy: null,
-      actorName: BOT_ACTOR,
     }).catch(() => undefined);
     return { handled: true, reason: built.handoff ? "handoff-inicio" : "ok" };
   } catch (error) {
-    return {
-      handled: false,
-      reason: error instanceof Error ? error.message.slice(0, 80) : "envio-fallo",
-    };
+    return { handled: false, reason: error instanceof Error ? error.message.slice(0, 80) : "envio-fallo" };
   }
 }

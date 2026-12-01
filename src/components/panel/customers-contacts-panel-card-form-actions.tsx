@@ -1,19 +1,10 @@
 import Link from "next/link";
 import type { CrmContact } from "@/lib/crm-contacts";
 import { orderFocusHref } from "@/lib/store-order";
-import {
-  crmBtn as btn,
-  crmBtnPrimary as btnPrimary,
-} from "@/components/panel/customers-screen-shared";
+import { crmBtn as btn, crmBtnPrimary as btnPrimary } from "@/components/panel/customers-screen-shared";
 
-export function CustomersContactsPanelCardFormActions({
-  contact,
-  tableReady,
-  canOpenInbox,
-}: {
-  contact: CrmContact;
-  tableReady: boolean;
-  canOpenInbox: boolean;
+export function CustomersContactsPanelCardFormActions({ contact, tableReady, canOpenInbox }: {
+  contact: CrmContact; tableReady: boolean; canOpenInbox: boolean;
 }) {
   return (
     <div className="flex flex-wrap gap-1.5">

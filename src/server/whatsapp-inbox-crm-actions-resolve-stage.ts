@@ -5,10 +5,7 @@ import { moveFollowupStage } from "@/server/followups";
 import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import { revalidateInboxCrm } from "@/server/whatsapp-inbox-crm-actions-resolve-stage-revalidate";
 
-export async function moveInboxFollowupStageAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
+export async function moveInboxFollowupStageAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");
@@ -27,11 +24,6 @@ export async function moveInboxFollowupStageAction(
     return { ...data, error: null, ok: result.syncWarning || "Etapa CRM actualizada.", draft: null };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
-    return {
-      ...data,
-      error: error instanceof Error ? error.message : "No se pudo mover la etapa.",
-      ok: null,
-      draft: null,
-    };
+    return { ...data, error: error instanceof Error ? error.message : "No se pudo mover la etapa.", ok: null, draft: null };
   }
 }

@@ -6,20 +6,11 @@ import type { Dispatch, SetStateAction } from "react";
 
 export type UseInboxScreenActiveThreadFeedbackHotkeysInput = {
   bootError: string | null;
-  sendState: InboxActionState;
-  draftState: InboxActionState;
-  resolveFollowState: InboxActionState;
-  crmStageState: InboxActionState;
-  crmMetaState: InboxActionState;
-  crmNoteState: InboxActionState;
-  openState: InboxActionState;
-  stageState: InboxActionState;
-  assignState: InboxActionState;
-  takeOverState: InboxActionState;
-  renameState: InboxActionState;
-  followState: InboxActionState;
-  readState: InboxActionState;
-  selectState: InboxActionState;
+  sendState: InboxActionState; draftState: InboxActionState; resolveFollowState: InboxActionState;
+  crmStageState: InboxActionState; crmMetaState: InboxActionState; crmNoteState: InboxActionState;
+  openState: InboxActionState; stageState: InboxActionState; assignState: InboxActionState;
+  takeOverState: InboxActionState; renameState: InboxActionState; followState: InboxActionState;
+  readState: InboxActionState; selectState: InboxActionState;
   threadQuery: string;
   setThreadQuery: Dispatch<SetStateAction<string>>;
   arrivalNotice: InboxArrivalNotice | null;

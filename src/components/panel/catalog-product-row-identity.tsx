@@ -15,9 +15,7 @@ export function CatalogProductRowIdentity({
           <h2 className="truncate text-sm font-bold tracking-tight">{product.title}</h2>
           <ProductMarks product={product} inline />
         </div>
-        <p className="mt-0.5 truncate text-xs text-muted" title={meta}>
-          {meta}
-        </p>
+        <p className="mt-0.5 truncate text-xs text-muted" title={meta}>{meta}</p>
         {hold ? (
           <p className="mt-1 truncate text-xs font-semibold text-warning">
             {pendingSizeHoldPhrase(hold.orders, hold.kind, "ficha")}
@@ -30,12 +28,7 @@ export function CatalogProductRowIdentity({
         ) : null}
       </div>
 
-      <CatalogProductRowIdentityNav
-        product={product}
-        openQuestionCount={openQuestionCount}
-        hasOrders={hasOrders}
-        canManageCommerce={canManageCommerce}
-      />
+      <CatalogProductRowIdentityNav product={product} openQuestionCount={openQuestionCount} hasOrders={hasOrders} canManageCommerce={canManageCommerce} />
     </div>
   );
 }

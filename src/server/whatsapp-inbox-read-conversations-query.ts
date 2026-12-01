@@ -5,12 +5,8 @@ import { selectConversationOne, selectConversationRows } from "@/server/whatsapp
 export async function queryInboxConversationList(tenantId: string, limit: number): Promise<InboxConversation[]> {
   const supabase = createAdminSupabase();
   const rows = await selectConversationRows((select) =>
-    supabase
-      .from("whatsapp_conversations")
-      .select(select)
-      .eq("tenant_id", tenantId)
-      .order("last_message_at", { ascending: false })
-      .limit(limit),
+    supabase.from("whatsapp_conversations").select(select).eq("tenant_id", tenantId)
+      .order("last_message_at", { ascending: false }).limit(limit),
   );
   if (!rows) return [];
   return rows.map(mapConversation);
@@ -25,17 +21,9 @@ export async function queryInboxConversationsByPhones(tenantId: string, phones: 
   return rows.map(mapConversation);
 }
 
-export async function queryInboxConversationOne(
-  tenantId: string,
-  conversationId: string,
-): Promise<InboxConversation | null> {
+export async function queryInboxConversationOne(tenantId: string, conversationId: string): Promise<InboxConversation | null> {
   const supabase = createAdminSupabase();
   return selectConversationOne((select) =>
-    supabase
-      .from("whatsapp_conversations")
-      .select(select)
-      .eq("tenant_id", tenantId)
-      .eq("id", conversationId)
-      .maybeSingle(),
+    supabase.from("whatsapp_conversations").select(select).eq("tenant_id", tenantId).eq("id", conversationId).maybeSingle(),
   );
 }

@@ -1,8 +1,4 @@
-import {
-  needsBuyerNoteReview,
-  orderDetailSectionHref,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { needsBuyerNoteReview, orderDetailSectionHref, type StoreOrder } from "@/lib/store-order";
 import type { PendingApproval } from "@/server/agent-central-types";
 
 export function pendingBuyerNoteApprovals(orders: StoreOrder[]): PendingApproval[] {
@@ -11,8 +7,7 @@ export function pendingBuyerNoteApprovals(orders: StoreOrder[]): PendingApproval
     .slice(0, 8)
     .map((order) => ({
       id: `aviso-${order.id}`,
-      kind: "pedido" as const,
-      label: order.number,
+      kind: "pedido" as const, label: order.number,
       detail: `${order.customerName} · aviso del comprador sin leer (AG-07)`,
       href: orderDetailSectionHref(order.number, "pedido-entrega"),
       actionable: false,
@@ -25,16 +20,12 @@ export function pendingAttentionApprovals(orders: StoreOrder[]): PendingApproval
     .slice(0, 8)
     .map((order) => ({
       id: order.id,
-      kind: "pedido" as const,
-      label: order.number,
+      kind: "pedido" as const, label: order.number,
       detail:
         order.status === "incidencia"
           ? `${order.customerName} · incidencia (AG-09)`
           : `${order.customerName} · pendiente de confirmación`,
-      href:
-        order.status === "incidencia"
-          ? orderDetailSectionHref(order.number, "pedido-posventa")
-          : orderDetailSectionHref(order.number, "pedido-herramientas"),
+      href: orderDetailSectionHref(order.number, order.status === "incidencia" ? "pedido-posventa" : "pedido-herramientas"),
       actionable: false,
     }));
 }

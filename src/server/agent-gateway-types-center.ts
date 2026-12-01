@@ -5,18 +5,8 @@ import type { AgentConfigRow, AgentGatewayStatus, AgentMonthSpend } from "@/serv
 export type AgentCenterView = {
   status: AgentGatewayStatus;
   roles: Array<AgentRoleDefinition & { config: AgentConfigRow | null }>;
-  storeSummary: {
-    publishedProducts: number;
-    availableProducts: number;
-    openOrders: number;
-    pendingConfirmation: number;
-  };
-  monthSpend: {
-    periodLabel: string;
-    totalCostEstimateCop: number;
-    totalRuns: number;
-    byAgent: AgentMonthSpend[];
-  };
+  storeSummary: { publishedProducts: number; availableProducts: number; openOrders: number; pendingConfirmation: number };
+  monthSpend: { periodLabel: string; totalCostEstimateCop: number; totalRuns: number; byAgent: AgentMonthSpend[] };
   pendingApprovals: PendingApproval[];
   productQuestionsReady: boolean;
   followupsReady: boolean;

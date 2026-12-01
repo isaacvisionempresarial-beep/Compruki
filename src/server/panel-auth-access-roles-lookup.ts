@@ -2,9 +2,7 @@ import { normalizePermissions, type PanelPermissions } from "@/lib/panel-permiss
 import { createAdminSupabase } from "@/lib/supabase/admin";
 
 export async function loadRoleFromPanelRoles(
-  tenantId: string,
-  roleId: string | null,
-  legacyKey: string,
+  tenantId: string, roleId: string | null, legacyKey: string,
 ): Promise<{ roleId: string; roleKey: string; roleLabel: string; permissions: PanelPermissions } | null> {
   const admin = createAdminSupabase();
   if (roleId) {
@@ -15,10 +13,8 @@ export async function loadRoleFromPanelRoles(
       .maybeSingle();
     if (data?.active !== false && data?.key) {
       return {
-        roleId: String(data.id),
-        roleKey: String(data.key),
-        roleLabel: String(data.label || data.key),
-        permissions: normalizePermissions(data.permissions),
+        roleId: String(data.id), roleKey: String(data.key),
+        roleLabel: String(data.label || data.key), permissions: normalizePermissions(data.permissions),
       };
     }
   }
@@ -30,10 +26,8 @@ export async function loadRoleFromPanelRoles(
     .maybeSingle();
   if (byKey?.id) {
     return {
-      roleId: String(byKey.id),
-      roleKey: String(byKey.key),
-      roleLabel: String(byKey.label || byKey.key),
-      permissions: normalizePermissions(byKey.permissions),
+      roleId: String(byKey.id), roleKey: String(byKey.key),
+      roleLabel: String(byKey.label || byKey.key), permissions: normalizePermissions(byKey.permissions),
     };
   }
   return null;

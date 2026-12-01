@@ -12,9 +12,7 @@ export type BuildInboxScreenActiveTemplatesCrmInputArgs = {
 };
 
 export function buildInboxScreenActiveTemplatesCrmInput({
-  input,
-  active,
-  activeFollowup,
+  input, active, activeFollowup,
 }: BuildInboxScreenActiveTemplatesCrmInputArgs): UseInboxScreenActiveTemplatesCrmInput {
   return {
     templates: input.templates,

@@ -19,13 +19,8 @@ function lineKey(lines: Array<{ sku: string; quantity: number; variant?: string 
 /** Mismo celular, dirección y productos, todavía pendiente y dejado en la última media hora. */
 export function pendingCheckoutMatch(
   order: {
-    status: OrderStatus;
-    phone: string;
-    city: string;
-    address: string;
-    department?: string;
-    lines: Array<{ sku: string; quantity: number; variant?: string }>;
-    createdAt: string;
+    status: OrderStatus; phone: string; city: string; address: string; department?: string;
+    lines: Array<{ sku: string; quantity: number; variant?: string }>; createdAt: string;
   },
   input: CheckoutInput,
   nowIso: string,

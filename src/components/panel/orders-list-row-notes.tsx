@@ -1,12 +1,5 @@
 export function OrdersListRowNotes({
-  customerName,
-  city,
-  department,
-  notes,
-  drift,
-  costNote,
-  copyNote,
-  hold,
+  customerName, city, department, notes, drift, costNote, copyNote, hold,
 }: {
   customerName: string;
   city: string;

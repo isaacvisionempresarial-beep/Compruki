@@ -4,13 +4,7 @@ import { formatCop } from "@/lib/format";
 import { orderPriceStayNote, payableTotalLabel, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 import type { OrderableProduct } from "@/server/catalog-store";
 
-export function OrderEditorProducts({
-  order,
-  products,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
-}: {
+export function OrderEditorProducts({ order, products, priceGuides, costGuides, canManageOrderMoney }: {
   order: StoreOrder;
   products: OrderableProduct[];
   priceGuides: PriceGuide[];
@@ -25,11 +19,7 @@ export function OrderEditorProducts({
       <h2 id="pedido-productos" className="mt-0.5 scroll-mt-24 text-sm font-semibold">
         Productos
       </h2>
-      <OrderEditorProductsLines
-        order={order}
-        products={products}
-        canManageOrderMoney={canManageOrderMoney}
-      />
+      <OrderEditorProductsLines order={order} products={products} canManageOrderMoney={canManageOrderMoney} />
       {priceStay ? <p className="mt-2 text-sm leading-5 text-warning">{priceStay}</p> : null}
       <p className="mt-2 text-sm font-extrabold tabular-nums">
         {payableTotalLabel(order.status)} {formatCop(order.total)}

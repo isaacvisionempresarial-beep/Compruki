@@ -14,23 +14,16 @@ export function AgentsExplorerResultsCard({ product }: { product: Product }) {
           <h3 className="mt-0.5 text-sm font-semibold">{product.title}</h3>
           <p className="mt-0.5 text-xs text-muted">{product.sku}{product.externalRef ? ` · ref ${product.externalRef}` : ""}</p>
         </div>
-        <span className="shrink-0 rounded-[10px] border border-line px-2 py-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-          Local
-        </span>
+        <span className="shrink-0 rounded-[10px] border border-line px-2 py-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Local</span>
       </div>
-      <p className="mt-2 text-sm text-muted">
-        {product.category} · {publicationLabel(product)} · Precio de la ficha {formatCop(product.price)}
-      </p>
+      <p className="mt-2 text-sm text-muted">{product.category} · {publicationLabel(product)} · Precio de la ficha {formatCop(product.price)}</p>
       <p className="mt-1 text-sm">
         Margen estimado {formatCop(product.margin)}. No es dinero cobrado.
         {product.variants.length > 0 ? ` · ${product.variants.length} variantes` : ""}
       </p>
       <nav aria-label="Línea" className="mt-2 flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Línea</span>
-        <Link
-          href={`/panel/catalogo/${encodeURIComponent(product.sku)}`}
-          className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-        >
+        <Link href={`/panel/catalogo/${encodeURIComponent(product.sku)}`} className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">
           Abrir en catálogo
         </Link>
       </nav>

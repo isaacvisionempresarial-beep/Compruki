@@ -1,9 +1,4 @@
-import {
-  canNoteDropiNumber,
-  normalizeProviderRef,
-  validateProviderRef,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { canNoteDropiNumber, normalizeProviderRef, validateProviderRef, type StoreOrder } from "@/lib/store-order";
 import { bogotaNow } from "@/lib/catalog";
 import { keptTotalNote, newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 import { clearProviderRefOrder } from "@/server/order-store-panel-delivery-provider-clear";
@@ -15,15 +10,10 @@ export async function saveProviderRef(id: string, raw: string | null, actorName:
   if (!canNoteDropiNumber(current)) {
     return { error: "Confirma el pedido antes de anotar un número de Dropi.", order: null };
   }
-
-  if (raw === null) {
-    return clearProviderRefOrder(orders, current, id, actorName);
-  }
-
+  if (raw === null) return clearProviderRefOrder(orders, current, id, actorName);
   const checked = validateProviderRef(raw);
   if (checked.error || !checked.value) return { error: checked.error ?? "Escribe el número que te dio Dropi.", order: null };
   if (normalizeProviderRef(current.providerRef ?? "") === checked.value) return { error: null, order: current };
-
   const order: StoreOrder = {
     ...current,
     providerRef: checked.value,

@@ -9,14 +9,11 @@ import { useCartAccountSync } from "@/components/store/cart-state-sync";
 export type { CartLine } from "@/components/store/cart-state-storage";
 
 type CartApi = {
-  lines: CartLine[];
-  ready: boolean;
-  count: number;
+  lines: CartLine[]; ready: boolean; count: number;
   add: (sku: string, quantity?: number, variant?: string, sizeKind?: SizeKind) => void;
   setQuantity: (sku: string, variant: string, quantity: number) => void;
   setVariant: (sku: string, from: string, to: string, sizeKind?: SizeKind) => void;
-  remove: (sku: string, variant: string) => void;
-  clear: () => void;
+  remove: (sku: string, variant: string) => void; clear: () => void;
 };
 
 const CartContext = createContext<CartApi | null>(null);
@@ -25,14 +22,12 @@ const emptySubscribe = () => () => {};
 export function CartProvider({ children }: { children: ReactNode }) {
   const client = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [lines, setLines] = useState<CartLine[]>([]);
-  const [ready, setReady] = useState(false);
-  const [accountLinked, setAccountLinked] = useState(false);
+  const [ready, setReady] = useState(false), [accountLinked, setAccountLinked] = useState(false);
   const skipPersist = useRef(false);
   const { add, setQuantity, setVariant, remove, clear } = useCartMutations(setLines);
 
   if (client && !ready) {
-    setLines(readStoredLines());
-    setReady(true);
+    setLines(readStoredLines()); setReady(true);
   }
 
   useCartAccountSync(ready, lines, accountLinked, setLines, setAccountLinked, skipPersist);

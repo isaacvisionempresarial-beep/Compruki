@@ -2,17 +2,10 @@ import type { StoreOrder } from "@/lib/store-order";
 import type { FollowupSuggestion } from "@/server/agent-followup-priority-types";
 
 function scrub(text: string) {
-  return text
-    .replace(/\bDropi\b/gi, "")
-    .replace(/\bOpenAI\b/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim();
 }
 
-export function parseOpenAIFollowupPriority(
-  raw: string,
-  orders: StoreOrder[],
-): FollowupSuggestion[] | null {
+export function parseOpenAIFollowupPriority(raw: string, orders: StoreOrder[]): FollowupSuggestion[] | null {
   try {
     const data = JSON.parse(raw) as { suggestions?: unknown };
     if (!Array.isArray(data.suggestions)) return null;
@@ -26,10 +19,8 @@ export function parseOpenAIFollowupPriority(
       const order = byNumber.get(number);
       if (!order || reason.length < 8) continue;
       out.push({
-        orderNumber: order.number,
-        customerName: order.customerName.trim() || "Sin nombre",
-        phone: order.phone,
-        reason,
+        orderNumber: order.number, customerName: order.customerName.trim() || "Sin nombre",
+        phone: order.phone, reason,
       });
     }
     return out.length > 0 ? out.slice(0, 8) : null;

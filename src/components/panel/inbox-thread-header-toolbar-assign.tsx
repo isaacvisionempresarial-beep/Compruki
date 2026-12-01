@@ -5,16 +5,7 @@ import { inboxBtnDark as btnDark } from "@/lib/inbox-shared";
 import type { InboxThreadHeaderToolbarAssignProps } from "@/components/panel/inbox-thread-header-toolbar-assign-props";
 
 export function InboxThreadHeaderToolbarAssign({
-  active,
-  assignAction,
-  assigning,
-  assigneeName,
-  activeFollowup,
-  assignees,
-  actorUserId,
-  takeOverAction,
-  takingOver,
-  filter,
+  active, assignAction, assigning, assigneeName, activeFollowup, assignees, actorUserId, takeOverAction, takingOver, filter,
 }: InboxThreadHeaderToolbarAssignProps) {
   return (
     <>

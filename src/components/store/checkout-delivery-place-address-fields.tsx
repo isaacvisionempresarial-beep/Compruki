@@ -1,10 +1,8 @@
 import { Field, inputClass } from "@/components/store/checkout-screen-shared";
 
 export function CheckoutDeliveryPlaceAddressFields({ address, setAddress, reference, setReference }: {
-  address: string;
-  setAddress: (value: string) => void;
-  reference: string;
-  setReference: (value: string) => void;
+  address: string; setAddress: (value: string) => void;
+  reference: string; setReference: (value: string) => void;
 }) {
   return (
     <>
@@ -12,12 +10,8 @@ export function CheckoutDeliveryPlaceAddressFields({ address, setAddress, refere
         <Field label="Dirección" htmlFor="address">
           <input
             id="address" name="address"
-            title="Escribirla no confirma el pedido ni cobra."
-            required
-            autoComplete="street-address"
-            value={address}
-            onChange={(event) => setAddress(event.target.value)}
-            className={inputClass}
+            title="Escribirla no confirma el pedido ni cobra." required autoComplete="street-address"
+            value={address} onChange={(event) => setAddress(event.target.value)} className={inputClass}
           />
         </Field>
       </div>
@@ -26,10 +20,7 @@ export function CheckoutDeliveryPlaceAddressFields({ address, setAddress, refere
           <input
             id="reference" name="reference"
             title="Escribirla no confirma el pedido ni cobra."
-            autoComplete="off"
-            value={reference}
-            onChange={(event) => setReference(event.target.value)}
-            className={inputClass}
+            autoComplete="off" value={reference} onChange={(event) => setReference(event.target.value)} className={inputClass}
           />
         </Field>
       </div>

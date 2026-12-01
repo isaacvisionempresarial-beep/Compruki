@@ -2,12 +2,8 @@ import { buildCrmContacts } from "@/lib/crm-contacts";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { listRegisteredStoreAccounts } from "@/server/customer-auth";
 import {
-  countOpenFollowupOps,
-  countOpenFollowupsByPhone,
-  listOpenFollowups,
-  probeFollowupCrmPro,
-  probeFollowupPipeline,
-  probeFollowupsTable,
+  countOpenFollowupOps, countOpenFollowupsByPhone, listOpenFollowups,
+  probeFollowupCrmPro, probeFollowupPipeline, probeFollowupsTable,
 } from "@/server/followups";
 import { listOrders } from "@/server/order-store";
 import { listTeamMembers } from "@/server/team";
@@ -28,13 +24,7 @@ export async function loadClientesPageData(access: { tenantId: string; user: { i
     ]);
 
   return {
-    openTasks,
-    tableReady,
-    pipelineReady,
-    crmProReady,
-    policy,
-    accounts,
-    boardBadges,
+    openTasks, tableReady, pipelineReady, crmProReady, policy, accounts, boardBadges,
     contacts: buildCrmContacts(orders, openByPhone),
     assignees: members.map((member) => ({ userId: member.userId, name: member.name || member.email })),
   };

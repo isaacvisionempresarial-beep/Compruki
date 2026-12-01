@@ -9,17 +9,12 @@ function followupDueLabel(dueAt: string | null, today: string, overdue: boolean)
   return day.slice(5).replace("-", "/");
 }
 
-export function chipFromFollowupTask(
-  task: FollowupChipSource,
-  openCount: number,
-  today: string,
-): PhoneFollowupChip {
+export function chipFromFollowupTask(task: FollowupChipSource, openCount: number, today: string): PhoneFollowupChip {
   const dueDay = task.dueAt?.slice(0, 10) || "";
   const overdue = Boolean(dueDay && dueDay < today);
   const stage = normalizeFollowupStage(task.stage) as FollowupStageId;
   const note = task.note.trim().replace(/\s+/g, " ").slice(0, 400);
-  const priority =
-    task.priority === "high" ? "high" : task.priority === "low" ? "low" : "normal";
+  const priority = task.priority === "high" ? "high" : task.priority === "low" ? "low" : "normal";
   return {
     id: task.id,
     note,

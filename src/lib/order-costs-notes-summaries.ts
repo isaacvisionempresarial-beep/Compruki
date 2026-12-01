@@ -3,11 +3,7 @@ import type { CostLine } from "@/lib/order-costs-types";
 import { lineNeedsCatalogCost } from "@/lib/order-costs-types";
 import { collectedWithoutCost } from "@/lib/order-costs-adopt";
 
-export {
-  collectionAmountSummary,
-  collectionMarkSummary,
-  shippingClearedSummary,
-} from "@/lib/order-costs-notes-summaries-collection";
+export { collectionAmountSummary, collectionMarkSummary, shippingClearedSummary } from "@/lib/order-costs-notes-summaries-collection";
 export { storedUtilityCaveat } from "@/lib/order-costs-notes-summaries-utility";
 
 export function accountHoldNote(status: OrderStatus) {
@@ -27,11 +23,7 @@ export function catalogCostQueueNote(order: {
   return `Falta el costo de ${titles.slice(0, -1).join(", ")} y ${titles[titles.length - 1]}.`;
 }
 
-export function costQueueWarning(order: {
-  status: OrderStatus;
-  collected: boolean;
-  lines: CostLine[];
-}) {
+export function costQueueWarning(order: { status: OrderStatus; collected: boolean; lines: CostLine[] }) {
   const base = catalogCostQueueNote(order);
   if (!base) return base;
   const kept = " El total guardado no cambia.";

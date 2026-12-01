@@ -29,11 +29,5 @@ export function costPreviewParts(orders: CostPreviewOrder[], sku: string, guide:
       }
     }
   }
-  return buildCostPreviewParts({
-    margins,
-    open,
-    realized,
-    realizedOpen,
-    countedWhere: place ? ` de ${place}` : "",
-  });
+  return buildCostPreviewParts({ margins, open, realized, realizedOpen, countedWhere: place ? ` de ${place}` : "" });
 }

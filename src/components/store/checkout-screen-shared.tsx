@@ -3,29 +3,14 @@ import type { CartLine } from "@/components/store/cart-state";
 import type { PublicProduct } from "@/server/catalog-store";
 import { listColombiaDepartments } from "@/lib/colombia-places";
 
-export type CheckoutPayableRow = {
-  line: CartLine;
-  product: PublicProduct | null;
-};
+export type CheckoutPayableRow = { line: CartLine; product: PublicProduct | null };
 
 export const colombiaDepartments = listColombiaDepartments();
 
-export function Field({
-  label,
-  htmlFor,
-  hint,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  hint?: string;
-  children: ReactNode;
-}) {
+export function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <label htmlFor={htmlFor} className="mb-1 block text-xs font-semibold">
-        {label}
-      </label>
+      <label htmlFor={htmlFor} className="mb-1 block text-xs font-semibold">{label}</label>
       {children}
       {hint ? <p className="mt-1 text-[11px] leading-4 text-muted">{hint}</p> : null}
     </div>

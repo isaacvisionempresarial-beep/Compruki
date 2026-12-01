@@ -30,9 +30,7 @@ export function DispatchSheetRow({ order, copiedId, failedId, onCopy }: {
         <DispatchSheetRowActions order={order} copiedId={copiedId} handoff={handoff} onCopy={onCopy} />
       </div>
       {failedId === order.id ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          No se pudo copiar. Intenta de nuevo.
-        </p>
+        <p role="alert" className="mt-2 text-sm font-semibold text-danger">No se pudo copiar. Intenta de nuevo.</p>
       ) : null}
     </li>
   );

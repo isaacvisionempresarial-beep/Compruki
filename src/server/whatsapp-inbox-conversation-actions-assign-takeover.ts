@@ -2,19 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { assignConversation } from "@/server/whatsapp-inbox";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import { readPressureFilter } from "@/server/whatsapp-inbox-conversation-actions-shared";
 
 /** Pausa el bot sin enviar mensaje (el asesor lee / responde). */
-export async function takeOverInboxBotAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
+export async function takeOverInboxBotAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "").trim();
@@ -33,8 +25,7 @@ export async function takeOverInboxBotAction(
     const data = await pack(access.tenantId, conversationId);
     return {
       error: error instanceof Error ? error.message.slice(0, 160) : "No se pudo tomar el chat.",
-      ok: null,
-      ...data,
+      ok: null, ...data,
     };
   }
 }

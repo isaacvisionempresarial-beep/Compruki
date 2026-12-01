@@ -21,11 +21,8 @@ export function PanelShellSidebar({ storeName, groups, onCloseMenu, showClose = 
         </PanelMenuLink>
         {showClose ? (
           <button
-            type="button"
-            data-close
+            type="button" data-close aria-label="Cerrar menú" onClick={onCloseMenu}
             className="grid h-10 w-10 place-items-center rounded-[10px] hover:bg-white/10"
-            aria-label="Cerrar menú"
-            onClick={onCloseMenu}
           >
             <Icon name="close" className="h-5 w-5" />
           </button>

@@ -13,18 +13,12 @@ export function ClosedDepartmentFormFields({ orderId, department, setDepartment,
       <label className="text-sm font-semibold" htmlFor={`departamento-cerrado-${orderId}`}>
         Departamento
         <select
-          id={`departamento-cerrado-${orderId}`}
-          name="department"
-          autoComplete="address-level1"
-          value={department}
-          onChange={(event) => setDepartment(event.target.value)}
-          className={freightInput}
+          id={`departamento-cerrado-${orderId}`} name="department" autoComplete="address-level1"
+          value={department} onChange={(event) => setDepartment(event.target.value)} className={freightInput}
         >
           <option value="">Elegir</option>
           {colombiaDepartments.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
+            <option key={name} value={name}>{name}</option>
           ))}
         </select>
         <span className="mt-1 block font-normal leading-5 text-muted">

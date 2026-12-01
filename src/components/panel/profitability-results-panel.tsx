@@ -5,19 +5,7 @@ import { ProfitabilityResultsPanelIntro } from "@/components/panel/profitability
 import type { ProfitabilityResultsPanelProps } from "@/components/panel/profitability-results-panel-props";
 
 export function ProfitabilityResultsPanel({
-  results,
-  visible,
-  wider,
-  storePeriod,
-  basis,
-  spanOrders,
-  orders,
-  guides,
-  priceGuides,
-  costGuides,
-  holds,
-  periodShift,
-  canManageOrderMoney,
+  results, visible, wider, storePeriod, basis, spanOrders, orders, guides, priceGuides, costGuides, holds, periodShift, canManageOrderMoney,
 }: ProfitabilityResultsPanelProps) {
   return (
     <>

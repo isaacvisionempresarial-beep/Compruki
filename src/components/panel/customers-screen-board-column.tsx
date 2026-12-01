@@ -24,14 +24,8 @@ export function CustomersScreenBoardColumn({
         ) : (
           byStage[stage.id].map((task) => (
             <PipelineCard
-              key={task.id}
-              task={task}
-              pipelineReady={pipelineReady}
-              crmProReady={crmProReady}
-              assignees={assignees}
-              assigneeLabel={assigneeLabel(task.assignedTo)}
-              canOpenInbox={canOpenInbox}
-              boardFilter={boardFilter}
+              key={task.id} task={task} pipelineReady={pipelineReady} crmProReady={crmProReady} assignees={assignees}
+              assigneeLabel={assigneeLabel(task.assignedTo)} canOpenInbox={canOpenInbox} boardFilter={boardFilter}
             />
           ))
         )}

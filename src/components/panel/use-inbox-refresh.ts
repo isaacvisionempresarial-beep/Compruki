@@ -14,9 +14,7 @@ export function useInboxPollRefresh({ router, sendState, busyQueue }: {
   // Tras enviar, refresca seguido para ver ✓✓ entregado/leído.
   useEffect(() => {
     if (!sendState.ok) return;
-    const timers = [2_000, 5_000, 10_000, 18_000].map((ms) =>
-      window.setTimeout(() => router.refresh(), ms),
-    );
+    const timers = [2_000, 5_000, 10_000, 18_000].map((ms) => window.setTimeout(() => router.refresh(), ms));
     return () => timers.forEach((id) => window.clearTimeout(id));
   }, [sendState.ok, sendState.messages.length, router]);
 
@@ -24,13 +22,10 @@ export function useInboxPollRefresh({ router, sendState, busyQueue }: {
     const refreshIfVisible = () => {
       if (document.visibilityState === "visible") router.refresh();
     };
-    const onVisibility = () => {
-      if (document.visibilityState === "visible") router.refresh();
-    };
+    const onVisibility = refreshIfVisible;
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("focus", refreshIfVisible);
-    const intervalMs = busyQueue ? 6_000 : 12_000;
-    const id = window.setInterval(refreshIfVisible, intervalMs);
+    const id = window.setInterval(refreshIfVisible, busyQueue ? 6_000 : 12_000);
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("focus", refreshIfVisible);

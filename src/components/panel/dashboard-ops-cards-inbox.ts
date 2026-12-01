@@ -4,12 +4,7 @@ import type { OpsSnapshot } from "@/server/ops-snapshot";
 export function buildInboxOpsCards(ops: OpsSnapshot): DashboardOpsCard[] {
   return [
     { label: "WA sin leer", value: ops.unread, href: "/panel/inbox?f=unread", tone: ops.unread > 0 ? "warn" : "ok" },
-    {
-      label: "Chats libres",
-      value: ops.freeChats,
-      href: "/panel/inbox?f=unassigned",
-      tone: ops.freeChats > 0 ? "warn" : "ok",
-    },
+    { label: "Chats libres", value: ops.freeChats, href: "/panel/inbox?f=unassigned", tone: ops.freeChats > 0 ? "warn" : "ok" },
     {
       label: "Por responder",
       value: ops.awaitingReply,

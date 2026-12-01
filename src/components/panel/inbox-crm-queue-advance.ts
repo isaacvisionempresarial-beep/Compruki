@@ -10,10 +10,7 @@ export function createInboxCrmQueueAdvance({ filter, actorUserId, setCrmFocusId,
   return (state: InboxActionState, mode: "resolve" | "triage") => {
     if (!state.ok) return;
     if (mode === "resolve") {
-      if (state.activeFollowups.length > 0) {
-        setCrmFocusId(state.activeFollowups[0]!.id);
-        return;
-      }
+      if (state.activeFollowups.length > 0) return setCrmFocusId(state.activeFollowups[0]!.id);
     } else {
       if (!isCrmNavFilter(filter)) return;
       const chip = state.activeId ? state.crmById[state.activeId] : undefined;
@@ -22,13 +19,11 @@ export function createInboxCrmQueueAdvance({ filter, actorUserId, setCrmFocusId,
     const prefer = isCrmNavFilter(filter) ? filter : "crm";
     const next = filterCrmAdvanceQueue(state, prefer, actorUserId).find((row) => row.id !== state.activeId) ?? null;
     if (!next) {
-      if (prefer !== "crm") {
-        const fallback = sortConversationsByCrm(state.conversations, state.crmById).find((row) => row.id !== state.activeId);
-        if (fallback) {
-          setQueueNotice(crmQueueFallbackNotice(prefer));
-          openCrmQueue(fallback.id, "crm");
-          return;
-        }
+      const fallback = prefer !== "crm" ? sortConversationsByCrm(state.conversations, state.crmById).find((row) => row.id !== state.activeId) : undefined;
+      if (fallback) {
+        setQueueNotice(crmQueueFallbackNotice(prefer));
+        openCrmQueue(fallback.id, "crm");
+        return;
       }
       setQueueNotice(crmQueueExhaustedNotice(prefer));
       return;

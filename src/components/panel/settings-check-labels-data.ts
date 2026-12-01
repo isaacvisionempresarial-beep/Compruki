@@ -27,13 +27,6 @@ export const SETTINGS_CHECK_LABELS: SettingsCheckLabel[] = [
 ];
 
 export const SETTINGS_CRM_MIGRATION_KEYS = new Set<keyof HealthChecks>([
-  "productQuestions",
-  "followupTasks",
-  "customerProfiles",
-  "whatsappTables",
-  "whatsappInbox",
-  "whatsappBotFaq",
-  "quickReplies",
-  "whatsappMetaEnv",
-  "cronSecret",
+  "productQuestions", "followupTasks", "customerProfiles", "whatsappTables", "whatsappInbox",
+  "whatsappBotFaq", "quickReplies", "whatsappMetaEnv", "cronSecret",
 ]);

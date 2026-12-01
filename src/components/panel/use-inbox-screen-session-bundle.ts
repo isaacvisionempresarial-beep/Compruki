@@ -18,13 +18,9 @@ export type UseInboxScreenSessionBundleInput = {
 
 export function useInboxScreenSessionBundle(input: UseInboxScreenSessionBundleInput) {
   const state = useInboxScreenSessionBundleState({
-    initialConversations: input.initialConversations,
-    initialActiveId: input.initialActiveId,
-    initialMessages: input.initialMessages,
-    initialActiveOrders: input.initialActiveOrders ?? [],
-    initialActiveOrderExtra: input.initialActiveOrderExtra ?? 0,
-    initialActiveFollowup: input.initialActiveFollowup ?? null,
-    initialActiveFollowups: input.initialActiveFollowups ?? [],
+    initialConversations: input.initialConversations, initialActiveId: input.initialActiveId, initialMessages: input.initialMessages,
+    initialActiveOrders: input.initialActiveOrders ?? [], initialActiveOrderExtra: input.initialActiveOrderExtra ?? 0,
+    initialActiveFollowup: input.initialActiveFollowup ?? null, initialActiveFollowups: input.initialActiveFollowups ?? [],
     initialCrmById: input.initialCrmById ?? {},
   });
 

@@ -5,10 +5,7 @@ import { deleteTenantFaqEntry, upsertTenantFaqEntry } from "@/server/tenant-faq"
 import type { BotPanelState } from "@/server/whatsapp-bot-actions-shared";
 import { requireWaManage } from "@/server/whatsapp-bot-actions-shared";
 
-export async function upsertTenantFaqAction(
-  _prev: BotPanelState,
-  formData: FormData,
-): Promise<BotPanelState> {
+export async function upsertTenantFaqAction(_prev: BotPanelState, formData: FormData): Promise<BotPanelState> {
   const access = await requireWaManage();
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const result = await upsertTenantFaqEntry({
@@ -26,10 +23,7 @@ export async function upsertTenantFaqAction(
   return { error: null, ok: "FAQ guardada." };
 }
 
-export async function deleteTenantFaqAction(
-  _prev: BotPanelState,
-  formData: FormData,
-): Promise<BotPanelState> {
+export async function deleteTenantFaqAction(_prev: BotPanelState, formData: FormData): Promise<BotPanelState> {
   const access = await requireWaManage();
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const id = String(formData.get("id") || "").trim();

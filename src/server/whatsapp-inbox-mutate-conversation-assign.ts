@@ -3,9 +3,7 @@ import { syncOpenFollowupsFromConversation } from "@/server/followups";
 import { getInboxConversation } from "@/server/whatsapp-inbox-read";
 
 export async function assignConversation(
-  tenantId: string,
-  conversationId: string,
-  assignedTo: string,
+  tenantId: string, conversationId: string, assignedTo: string,
 ): Promise<{ syncWarning: string | null }> {
   const supabase = createAdminSupabase();
   const value = assignedTo.trim();
@@ -14,10 +12,7 @@ export async function assignConversation(
   const previousAssignedTo = existing.assignedTo;
   const { data, error } = await supabase
     .from("whatsapp_conversations")
-    .update({
-      assigned_to: value,
-      updated_at: new Date().toISOString(),
-    })
+    .update({ assigned_to: value, updated_at: new Date().toISOString() })
     .eq("tenant_id", tenantId)
     .eq("id", conversationId)
     .select("phone")
@@ -32,9 +27,7 @@ export async function assignConversation(
       previousAssignedTo,
       assignScope: "soft",
     });
-    if (sync.error) {
-      syncWarning = "Chat actualizado; no se pudo espejar el responsable al CRM.";
-    }
+    if (sync.error) syncWarning = "Chat actualizado; no se pudo espejar el responsable al CRM.";
   }
   return { syncWarning };
 }

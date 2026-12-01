@@ -5,14 +5,7 @@ import { CampaignDraftPanelFormPreserves } from "@/components/panel/campaign-dra
 import { CampaignDraftPanelFormProduct } from "@/components/panel/campaign-draft-panel-form-product";
 import type { CampaignDraftPanelFormProps } from "@/components/panel/campaign-draft-panel-form-props";
 
-export function CampaignDraftPanelForm({
-  products,
-  selectedSku,
-  preserveQuery,
-  preserveCategory,
-  preserveContentSku,
-  enabled,
-}: CampaignDraftPanelFormProps) {
+export function CampaignDraftPanelForm({ products, selectedSku, preserveQuery, preserveCategory, preserveContentSku, enabled }: CampaignDraftPanelFormProps) {
   return (
     <form
       action={generateCampaignDraftAction}

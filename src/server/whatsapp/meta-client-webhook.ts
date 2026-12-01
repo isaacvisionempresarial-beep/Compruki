@@ -12,9 +12,7 @@ import { whatsAppInboundSummary } from "@/server/whatsapp/meta-client-webhook-su
  * en ese caso solo registra el override de este phone number id.
  */
 export async function ensureWhatsAppInbound(env: MetaWaEnv, callbackUrl: string): Promise<string> {
-  const notes: string[] = [];
-  let wabaSubscribed = false;
-
+  const notes: string[] = []; let wabaSubscribed = false;
   const wabaId = (await resolveWhatsAppBusinessAccountId(env)) || env.businessAccountId;
   if (wabaId) {
     try {
@@ -28,12 +26,8 @@ export async function ensureWhatsAppInbound(env: MetaWaEnv, callbackUrl: string)
   let callbackReady = await ensureWhatsAppAppSubscription(env, callbackUrl, notes);
 
   try {
-    await metaRequest(env, env.phoneNumberId, "POST", {
-      webhook_configuration: {
-        override_callback_uri: callbackUrl,
-        verify_token: env.verifyToken,
-      },
-    });
+    const webhook_configuration = { override_callback_uri: callbackUrl, verify_token: env.verifyToken };
+    await metaRequest(env, env.phoneNumberId, "POST", { webhook_configuration });
     callbackReady = true;
   } catch (error) {
     if (!callbackReady) throw error;

@@ -3,19 +3,13 @@ import { fetchVapidPublicKey, panelPushSupported, urlBase64ToUint8Array } from "
 export { unsubscribePanelPush } from "@/lib/panel-push-unsubscribe";
 
 export async function subscribePanelPush(): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (!panelPushSupported()) {
-    return { ok: false, error: "Este navegador no admite avisos push." };
-  }
+  if (!panelPushSupported()) return { ok: false, error: "Este navegador no admite avisos push." };
 
   const permission = await Notification.requestPermission();
-  if (permission !== "granted") {
-    return { ok: false, error: "Permiso de avisos denegado." };
-  }
+  if (permission !== "granted") return { ok: false, error: "Permiso de avisos denegado." };
 
   const publicKey = await fetchVapidPublicKey();
-  if (!publicKey) {
-    return { ok: false, error: "Push no está configurado en el servidor." };
-  }
+  if (!publicKey) return { ok: false, error: "Push no está configurado en el servidor." };
 
   const registration = await navigator.serviceWorker.ready;
   let subscription = await registration.pushManager.getSubscription();
@@ -31,10 +25,7 @@ export async function subscribePanelPush(): Promise<{ ok: true } | { ok: false; 
     method: "POST",
     credentials: "same-origin",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      endpoint: json.endpoint,
-      keys: json.keys,
-    }),
+    body: JSON.stringify({ endpoint: json.endpoint, keys: json.keys }),
   });
 
   if (!res.ok) {

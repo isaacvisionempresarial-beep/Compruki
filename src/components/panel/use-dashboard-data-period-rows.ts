@@ -1,13 +1,5 @@
 import { productSearchHaystack } from "@/components/panel/dashboard-products";
-import {
-  resultsByProduct,
-  widerPeriodWithResults,
-  type CloseBasis,
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { resultsByProduct, widerPeriodWithResults, type CloseBasis, type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 import type { Period } from "@/lib/demo-data";
 
 export function dashboardProductRows(

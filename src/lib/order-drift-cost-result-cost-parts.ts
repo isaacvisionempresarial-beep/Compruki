@@ -1,20 +1,11 @@
 import { readyCostGuide, type CostGuide } from "@/lib/order-costs";
 import { formatCop } from "@/lib/format";
 import type { DriftLine } from "@/lib/order-drift-types";
-import {
-  driftingNumbers,
-  orderPhrase,
-  storedAmounts,
-} from "@/lib/order-drift-cost-result-helpers";
+import { driftingNumbers, orderPhrase, storedAmounts } from "@/lib/order-drift-cost-result-helpers";
 
 type Entry = { number: string; line: DriftLine };
 
-export function costDriftParts(
-  entries: Entry[],
-  lines: DriftLine[],
-  sku: string,
-  costGuides: CostGuide[],
-) {
+export function costDriftParts(entries: Entry[], lines: DriftLine[], sku: string, costGuides: CostGuide[]) {
   const cost = costGuides.find((guide) => guide.sku === sku);
   if (!readyCostGuide(cost)) return [];
   const fields = [

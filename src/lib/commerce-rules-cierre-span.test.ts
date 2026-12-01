@@ -1,13 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  closePhrase,
-  dispatchSheetOrders,
-  dispatchSheetText,
-  ordersInSpan,
-  resultsByProduct,
-  summarizeStoreOrders,
-  widerPeriodWithResults,
-} from "@/lib/store-order";
+import { closePhrase, dispatchSheetOrders, dispatchSheetText, ordersInSpan, resultsByProduct, summarizeStoreOrders, widerPeriodWithResults } from "@/lib/store-order";
 import { buildCierreSpanOrders } from "@/lib/commerce-rules-cierre-span-fixtures";
 
 describe("cierre de pedidos", () => {

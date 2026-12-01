@@ -11,19 +11,12 @@ import { getHealthSnapshot } from "@/server/health";
 import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 import { getStoreIdentity } from "@/server/store-identity";
 
-export const metadata: Metadata = {
-  title: "Configuración",
-  description: "Cuenta, tienda piloto y estado del entorno. Dropi en pausa.",
-};
+export const metadata: Metadata = { title: "Configuración", description: "Cuenta, tienda piloto y estado del entorno. Dropi en pausa." };
 
 export const dynamic = "force-dynamic";
 
 export default async function SettingsPage() {
-  const [access, health, identity] = await Promise.all([
-    requirePanelAccess(),
-    getHealthSnapshot(),
-    getStoreIdentity(),
-  ]);
+  const [access, health, identity] = await Promise.all([requirePanelAccess(), getHealthSnapshot(), getStoreIdentity()]);
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">

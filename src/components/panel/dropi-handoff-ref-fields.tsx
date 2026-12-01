@@ -5,16 +5,8 @@ import { dropiNumberHint, type StoreOrder } from "@/lib/store-order";
 const fieldClass =
   "mt-1 h-10 w-full rounded-[10px] border border-line bg-canvas px-3 text-sm font-normal text-ink focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none";
 
-export function DropiRefFields({
-  order,
-  value,
-  onChange,
-  canSave,
-}: {
-  order: StoreOrder;
-  value: string;
-  onChange: (value: string) => void;
-  canSave: boolean;
+export function DropiRefFields({ order, value, onChange, canSave }: {
+  order: StoreOrder; value: string; onChange: (value: string) => void; canSave: boolean;
 }) {
   return (
     <>

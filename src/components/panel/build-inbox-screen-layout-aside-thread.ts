@@ -24,19 +24,13 @@ export type BuildInboxScreenAsideThreadInput = {
   activeThread: ActiveThread;
 };
 
-export function buildInboxScreenAsideThread(
-  input: BuildInboxScreenAsideThreadInput,
-): Pick<InboxScreenLayoutProps, "aside" | "thread"> {
+export function buildInboxScreenAsideThread(input: BuildInboxScreenAsideThreadInput): Pick<InboxScreenLayoutProps, "aside" | "thread"> {
   const { session, navigation, activeThread } = input;
   return {
     ...buildInboxScreenLayoutAside({ session, navigation }),
     ...buildInboxScreenLayoutThread({
-      actorUserId: input.actorUserId,
-      assignees: input.assignees,
-      businessPhoneLabel: input.businessPhoneLabel,
-      templates: input.templates,
-      quickReplies: input.quickReplies,
-      session, navigation, activeThread,
+      actorUserId: input.actorUserId, assignees: input.assignees, businessPhoneLabel: input.businessPhoneLabel,
+      templates: input.templates, quickReplies: input.quickReplies, session, navigation, activeThread,
     }),
   };
 }

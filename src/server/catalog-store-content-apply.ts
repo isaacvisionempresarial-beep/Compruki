@@ -27,11 +27,8 @@ export async function applyApprovedContentDraft(
   if (!product) return { error: `No encontré ${input.sku} en el catálogo local.`, applied: false };
 
   const proposed = proposeDraftFields(product, input);
-  const sameText =
-    proposed.title.trim() === product.title.trim() &&
-    proposed.description.trim() === product.description.trim() &&
-    proposed.highlights.trim() === product.highlights.trim() &&
-    proposed.answers.trim() === product.answers.trim();
+  const textKeys = ["title", "description", "highlights", "answers"] as const;
+  const sameText = textKeys.every((key) => proposed[key].trim() === product[key].trim());
   if (sameText) return { error: null, applied: false };
 
   const draft = productToContentDraft(product, proposed);

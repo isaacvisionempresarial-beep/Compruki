@@ -17,12 +17,7 @@ export function AgentsScreen({
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
-      <AgentsScreenHeader
-        status={view.status}
-        roleLabel={roleLabel}
-        canApproveCatalog={canApproveCatalog}
-        policyError={policyError}
-      />
+      <AgentsScreenHeader status={view.status} roleLabel={roleLabel} canApproveCatalog={canApproveCatalog} policyError={policyError} />
       <AgentsScreenStoreSummary storeSummary={view.storeSummary} />
       <AgentsScreenAttention view={view} central={central} ag01={agentIsOn(view, "AG-01")} canApproveCatalog={canApproveCatalog} />
       <AgentsScreenAgentsStack

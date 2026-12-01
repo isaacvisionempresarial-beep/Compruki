@@ -5,12 +5,8 @@ import { FormTools } from "@/components/panel/order-panel-shared";
 export function DeliveryFormFooter({
   orderId, previewText, deliveryStateOrderId, deliveryError, deliveryPending, canSave,
 }: {
-  orderId: string;
-  previewText: string | null;
-  deliveryStateOrderId: string | null;
-  deliveryError: string | null;
-  deliveryPending: boolean;
-  canSave: boolean;
+  orderId: string; previewText: string | null; deliveryStateOrderId: string | null;
+  deliveryError: string | null; deliveryPending: boolean; canSave: boolean;
 }) {
   return (
     <>
@@ -20,9 +16,7 @@ export function DeliveryFormFooter({
           <span className="mt-1 block whitespace-pre-line font-normal text-muted">{previewText}</span>
         </p>
       ) : null}
-      {deliveryStateOrderId === orderId && deliveryError ? (
-        <p role="alert" className="text-sm font-semibold text-danger">{deliveryError}</p>
-      ) : null}
+      {deliveryStateOrderId === orderId && deliveryError ? <p role="alert" className="text-sm font-semibold text-danger">{deliveryError}</p> : null}
       <FormTools>
         <button
           type="submit"

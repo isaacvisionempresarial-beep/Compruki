@@ -13,9 +13,7 @@ export function CatalogRowLifecycle({ product, hasOrders, canManageCommerce }: C
   const [deactivateState, deactivateAction, deactivatePending] = useActionState(deactivateProductAction, lifecycleInitial);
 
   if (!canManageCommerce) {
-    if (!product.available) {
-      return <CatalogRowLifecycleInactive message={deactivateState.message} />;
-    }
+    if (!product.available) return <CatalogRowLifecycleInactive message={deactivateState.message} />;
     return (
       <CatalogRowLifecycleDeactivate
         product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction}
@@ -34,11 +32,8 @@ export function CatalogRowLifecycle({ product, hasOrders, canManageCommerce }: C
 
   return (
     <CatalogRowLifecycleDeactivate
-      product={product}
-      hasOrders={hasOrders}
-      deactivateState={deactivateState}
-      deactivateAction={deactivateAction}
-      deactivatePending={deactivatePending}
+      product={product} hasOrders={hasOrders} deactivateState={deactivateState}
+      deactivateAction={deactivateAction} deactivatePending={deactivatePending}
     />
   );
 }

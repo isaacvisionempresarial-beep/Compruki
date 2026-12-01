@@ -13,12 +13,7 @@ export function accumulateFichaDrift(
   const cancelNumbers: string[] = [];
   const incidenceNumbers: string[] = [];
   const returnedNumbers: string[] = [];
-  const holdLists: Partial<Record<OrderStatus, string[]>> = {
-    pendiente_confirmacion: pendingNumbers,
-    cancelado: cancelNumbers,
-    incidencia: incidenceNumbers,
-    devuelto: returnedNumbers,
-  };
+  const holdLists: Partial<Record<OrderStatus, string[]>> = { pendiente_confirmacion: pendingNumbers, cancelado: cancelNumbers, incidencia: incidenceNumbers, devuelto: returnedNumbers };
   const { costBuckets, remember } = createCostRemember();
   for (const line of lines) {
     if (current.price !== null && line.unitPrice !== current.price) {

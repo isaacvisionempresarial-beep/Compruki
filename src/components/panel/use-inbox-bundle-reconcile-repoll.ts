@@ -8,11 +8,8 @@ type SelectAction = (payload: FormData) => void;
 export function useInboxBundleReconcileRepoll({
   initialConversations, activeId, selectAction, activeStampRef, prevActiveForStampRef,
 }: {
-  initialConversations: InboxConversation[];
-  activeId: string | null;
-  selectAction: SelectAction;
-  activeStampRef: MutableRefObject<string>;
-  prevActiveForStampRef: MutableRefObject<string | null>;
+  initialConversations: InboxConversation[]; activeId: string | null; selectAction: SelectAction;
+  activeStampRef: MutableRefObject<string>; prevActiveForStampRef: MutableRefObject<string | null>;
 }) {
   useEffect(() => {
     const currentId = activeId;
@@ -32,8 +29,6 @@ export function useInboxBundleReconcileRepoll({
     activeStampRef.current = stamp;
     const fd = new FormData();
     fd.set("conversationId", currentId);
-    startTransition(() => {
-      selectAction(fd);
-    });
+    startTransition(() => selectAction(fd));
   }, [initialConversations, activeId, selectAction, activeStampRef, prevActiveForStampRef]);
 }

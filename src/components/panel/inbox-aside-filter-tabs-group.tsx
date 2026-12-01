@@ -5,12 +5,7 @@ import { INBOX_ASIDE_FILTER_GROUPS } from "@/components/panel/inbox-aside-filter
 import { cx } from "@/lib/cx";
 import type { InboxFilterId } from "@/lib/inbox-shared";
 
-export function InboxAsideFilterTabsGroup({
-  group,
-  filter,
-  navigateInboxFilter,
-  filterCounts,
-}: {
+export function InboxAsideFilterTabsGroup({ group, filter, navigateInboxFilter, filterCounts }: {
   group: (typeof INBOX_ASIDE_FILTER_GROUPS)[number];
   filter: InboxFilterId;
   navigateInboxFilter: (next: InboxFilterId) => void;
@@ -26,13 +21,8 @@ export function InboxAsideFilterTabsGroup({
       >
         {group.items.map(([id, label, title]) => (
           <InboxAsideFilterTabButton
-            key={id}
-            id={id}
-            label={label}
-            title={title}
-            filter={filter}
-            count={filterCounts[id]}
-            navigateInboxFilter={navigateInboxFilter}
+            key={id} id={id} label={label} title={title} filter={filter}
+            count={filterCounts[id]} navigateInboxFilter={navigateInboxFilter}
           />
         ))}
       </div>

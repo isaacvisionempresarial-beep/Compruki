@@ -2,6 +2,7 @@
 
 import { InboxThreadMessageBubbleAuthor, InboxThreadMessageBubbleFooter } from "@/components/panel/inbox-thread-message-bubble-meta";
 import type { InboxThreadMessageBubbleProps } from "@/components/panel/inbox-thread-message-bubble-types";
+import { inboxBubbleTone } from "@/components/panel/inbox-thread-message-bubble-tone";
 import { InboxThreadMessageMedia } from "@/components/panel/inbox-thread-message-media";
 import { cx } from "@/lib/cx";
 import { outboundAuthor } from "@/lib/inbox-shared";
@@ -21,13 +22,7 @@ export function InboxThreadMessageBubble({
       type="button"
       className={cx(
         "block w-full max-w-[min(88%,26rem)] rounded-[10px] px-2.5 py-1.5 text-left text-[13px] leading-snug",
-        msg.direction === "outbound"
-          ? failed
-            ? "bg-[#7f1d1d] text-on-dark"
-            : author?.kind === "bot"
-              ? "bg-ink text-canvas"
-              : "bg-primary text-on-dark"
-          : "bg-card text-ink shadow-[0_0_0_1px_var(--color-line)]",
+        inboxBubbleTone(msg.direction === "outbound", failed, author?.kind === "bot"),
       )}
       title={copied ? "Copiado" : "Clic para copiar"}
       onClick={() => void copyMessageBody(msg.id, msg.body)}

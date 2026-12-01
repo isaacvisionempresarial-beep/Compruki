@@ -7,14 +7,7 @@ import { CatalogProductRowIdentity } from "@/components/panel/catalog-product-ro
 import { catalogProductRowMeta } from "@/components/panel/catalog-product-row-derived";
 import type { CatalogProductRowProps } from "@/components/panel/catalog-product-row-props";
 
-export function CatalogProductRow({
-  product,
-  hasOrders,
-  hold,
-  drift,
-  openQuestionCount,
-  canManageCommerce,
-}: CatalogProductRowProps) {
+export function CatalogProductRow({ product, hasOrders, hold, drift, openQuestionCount, canManageCommerce }: CatalogProductRowProps) {
   const meta = catalogProductRowMeta(product);
 
   return (

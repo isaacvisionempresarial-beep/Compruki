@@ -1,13 +1,5 @@
-import {
-  changeSummary,
-  type CatalogProduct,
-  type ProductDraft,
-  type ProductImageType,
-} from "@/lib/catalog";
-import {
-  appendProductHistory,
-  buildHistoryNote,
-} from "@/server/catalog-store-mutate-save-build-history";
+import { changeSummary, type CatalogProduct, type ProductDraft, type ProductImageType } from "@/lib/catalog";
+import { appendProductHistory, buildHistoryNote } from "@/server/catalog-store-mutate-save-build-history";
 import { buildSavedProductFields } from "@/server/catalog-store-mutate-save-build-fields";
 
 export function buildSavedProduct(

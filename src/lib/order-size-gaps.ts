@@ -3,23 +3,11 @@ import { variantFits, type SizeKind } from "@/lib/catalog";
 import type { OrderStatus } from "@/lib/demo-data";
 import { canEditLines } from "@/lib/order-edit-gates";
 
-export type SizeGuide = {
-  sku: string;
-  variants: string[];
-  sizeKind: SizeKind | null;
-};
+export type SizeGuide = { sku: string; variants: string[]; sizeKind: SizeKind | null };
 
-type SizeLine = {
-  sku: string;
-  title: string;
-  variant?: string;
-  sizeKind?: SizeKind;
-};
+type SizeLine = { sku: string; title: string; variant?: string; sizeKind?: SizeKind };
 
-type SizeOrder = {
-  status: OrderStatus;
-  lines: SizeLine[];
-};
+type SizeOrder = { status: OrderStatus; lines: SizeLine[] };
 
 function sizeGaps(order: Pick<SizeOrder, "lines">, guides: SizeGuide[]) {
   return order.lines.flatMap((line) => {

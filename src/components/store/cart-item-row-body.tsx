@@ -20,22 +20,14 @@ export function CartItemRowBody({ line, product, onRemove, onSetVariant, onSetQu
   return (
     <div className="flex flex-col sm:flex-row">
       <CatalogPhoto
-        sku={line.sku}
-        alt={product?.title ?? ""}
+        sku={line.sku} alt={product?.title ?? ""} note="Sin foto en el catálogo."
         query={primaryImage ? `m=${primaryImage.id}` : undefined}
-        note="Sin foto en el catálogo."
         frameClassName="h-36 w-full shrink-0 bg-subtle sm:h-auto sm:w-36 lg:w-40"
         imgClassName="h-full w-full object-cover sm:min-h-[9.5rem]"
       />
       <CartItemRowBodyDetails
-        line={line}
-        product={product}
-        payableLine={payableLine}
-        unit={unit}
-        lineTotal={lineTotal}
-        onRemove={onRemove}
-        onSetVariant={onSetVariant}
-        onSetQuantity={onSetQuantity}
+        line={line} product={product} payableLine={payableLine} unit={unit} lineTotal={lineTotal}
+        onRemove={onRemove} onSetVariant={onSetVariant} onSetQuantity={onSetQuantity}
       />
     </div>
   );

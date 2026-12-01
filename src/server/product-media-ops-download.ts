@@ -20,9 +20,7 @@ export async function downloadProductMedia(
 
   // Fallback: archivos locales del piloto mientras se migra.
   const local = localAssetPath(productId, assetId);
-  if (local && existsSync(local)) {
-    return { type: contentType, bytes: readFileSync(local) };
-  }
+  if (local && existsSync(local)) return { type: contentType, bytes: readFileSync(local) };
 
   // Si el content-type no coincide con la extensión subida, probar otras.
   if (contentType !== "video/mp4") {
@@ -30,9 +28,7 @@ export async function downloadProductMedia(
       if (type === contentType) continue;
       const altKey = mediaObjectKey(tenantId, productId, assetId, type);
       const alt = await supabase.storage.from(PRODUCT_MEDIA_BUCKET).download(altKey);
-      if (!alt.error && alt.data) {
-        return { type, bytes: Buffer.from(await alt.data.arrayBuffer()) };
-      }
+      if (!alt.error && alt.data) return { type, bytes: Buffer.from(await alt.data.arrayBuffer()) };
     }
   }
 

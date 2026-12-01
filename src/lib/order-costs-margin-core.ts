@@ -18,12 +18,9 @@ export function orderMargin(order: { lines: CostLine[] }) {
 
 export function orderRealizedMargin(order: CostOrder) {
   if (order.status !== "entregado" || !order.collected) return null;
-  let cost = 0;
-  let commissions = 0;
-  let estimatedShipping = 0;
+  let cost = 0, commissions = 0, estimatedShipping = 0;
   for (const line of order.lines) {
-    if (typeof line.unitCost !== "number" || typeof line.unitCommissions !== "number") return null;
-    if (typeof order.actualShipping !== "number" && typeof line.unitShipping !== "number") return null;
+    if (typeof line.unitCost !== "number" || typeof line.unitCommissions !== "number" || (typeof order.actualShipping !== "number" && typeof line.unitShipping !== "number")) return null;
     cost += line.unitCost * line.quantity;
     commissions += line.unitCommissions * line.quantity;
     if (typeof line.unitShipping === "number") estimatedShipping += line.unitShipping * line.quantity;
@@ -34,8 +31,7 @@ export function orderRealizedMargin(order: CostOrder) {
 }
 
 export function appliedCollectionCost(order: CostOrder) {
-  if (typeof order.collectionCost !== "number") return 0;
-  return orderRealizedMargin(order) === null ? 0 : order.collectionCost;
+  return typeof order.collectionCost === "number" && orderRealizedMargin(order) !== null ? order.collectionCost : 0;
 }
 
 export function recordedReturnFreight(order: Pick<CostOrder, "status" | "returnFreight">) {

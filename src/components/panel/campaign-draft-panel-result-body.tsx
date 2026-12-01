@@ -4,10 +4,7 @@ export function CampaignDraftPanelResultBody({ draft }: { draft: CampaignDraft }
   return (
     <>
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-        Fuente: {draft.via === "openai" ? "OpenAI" : "plantilla"}
-        {draft.costEstimateCop > 0 ? ` · costo est. ${draft.costEstimateCop} COP` : ""}
-        {" · "}
-        {draft.sku}
+        Fuente: {draft.via === "openai" ? "OpenAI" : "plantilla"}{draft.costEstimateCop > 0 ? ` · costo est. ${draft.costEstimateCop} COP` : ""}{" · "}{draft.sku}
       </p>
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Hipótesis</p>
@@ -29,9 +26,7 @@ export function CampaignDraftPanelResultBody({ draft }: { draft: CampaignDraft }
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Presupuesto (nota)</p>
         <p className="mt-1 text-sm leading-5 text-muted">{draft.budgetNote}</p>
       </div>
-      <p className="text-sm text-muted">
-        CTA: <span className="font-semibold text-ink">{draft.cta}</span>
-      </p>
+      <p className="text-sm text-muted">CTA: <span className="font-semibold text-ink">{draft.cta}</span></p>
     </>
   );
 }

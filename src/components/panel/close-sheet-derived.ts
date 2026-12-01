@@ -4,22 +4,9 @@ import {
   type CloseBasis, type CostGuide, type OrderSpan, type PriceGuide, type SizeGuide, type StoreOrder,
 } from "@/lib/store-order";
 
-export function useCloseSheetDerived({
-  orders,
-  rest,
-  period,
-  basis,
-  guides,
-  priceGuides,
-  costGuides,
-}: {
-  orders: StoreOrder[];
-  rest: StoreOrder[];
-  period: OrderSpan;
-  basis: CloseBasis;
-  guides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
+export function useCloseSheetDerived({ orders, rest, period, basis, guides, priceGuides, costGuides }: {
+  orders: StoreOrder[]; rest: StoreOrder[]; period: OrderSpan; basis: CloseBasis;
+  guides: SizeGuide[]; priceGuides: PriceGuide[]; costGuides: CostGuide[];
 }) {
   const text = useMemo(
     () => closeSheetText(orders, period, basis, guides, priceGuides, costGuides, rest),

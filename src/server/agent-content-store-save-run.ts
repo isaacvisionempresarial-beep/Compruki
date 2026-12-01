@@ -5,10 +5,8 @@ import { insertContentDraftRow } from "@/server/agent-content-store-save-insert"
 import { mapInsertedContentDraft } from "@/server/agent-content-store-save-map";
 
 export async function persistContentDraft(input: {
-  facts: ProductFacts; channel: ContentChannel;
-  title: string; body: string; cta: string;
-  source: ContentDraftSource;
-  createdBy?: string | null; authorName?: string | null;
+  facts: ProductFacts; channel: ContentChannel; title: string; body: string; cta: string;
+  source: ContentDraftSource; createdBy?: string | null; authorName?: string | null;
 }): Promise<{ error: string | null; draft: SavedContentDraft | null }> {
   try {
     const tenantId = await getPilotTenantId();
@@ -25,9 +23,7 @@ export async function persistContentDraft(input: {
       created_by: input.createdBy ?? null,
       author_name: input.authorName?.trim().slice(0, 120) || undefined,
     });
-    if (inserted.error || !inserted.data) {
-      return { error: inserted.error ?? "No se pudo guardar el borrador.", draft: null };
-    }
+    if (inserted.error || !inserted.data) return { error: inserted.error ?? "No se pudo guardar el borrador.", draft: null };
     return {
       error: null,
       draft: mapInsertedContentDraft(inserted.data as Record<string, unknown>, inserted.storedAuthor),

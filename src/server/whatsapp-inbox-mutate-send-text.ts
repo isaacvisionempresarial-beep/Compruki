@@ -5,12 +5,7 @@ import { getInboxConversation } from "@/server/whatsapp-inbox-read";
 import { assertCustomerServiceWindow } from "@/server/whatsapp-inbox-mutate-read";
 import { persistOutboundInboxText } from "@/server/whatsapp-inbox-mutate-send-text-persist";
 
-export async function sendInboxText(input: {
-  tenantId: string;
-  conversationId: string;
-  body: string;
-  actorName: string;
-}) {
+export async function sendInboxText(input: { tenantId: string; conversationId: string; body: string; actorName: string }) {
   if (!metaWaConfigured()) throw new Error("Faltan META_WA_* en Railway.");
   const body = input.body.trim();
   if (!body || body.length > 4096) throw new Error("Escribe un mensaje de 1 a 4096 caracteres.");
@@ -31,12 +26,7 @@ export async function sendInboxText(input: {
   }
 
   return persistOutboundInboxText({
-    tenantId: input.tenantId,
-    conversationId: input.conversationId,
-    messageId,
-    phone,
-    contactName: conversation.contactName,
-    body,
-    actorName: input.actorName,
+    tenantId: input.tenantId, conversationId: input.conversationId, messageId, phone,
+    contactName: conversation.contactName, body, actorName: input.actorName,
   });
 }

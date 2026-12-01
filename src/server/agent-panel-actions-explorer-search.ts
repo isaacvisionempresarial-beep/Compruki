@@ -30,11 +30,9 @@ export async function searchExplorerAction(formData: FormData) {
   await recordAgentRun({
     agentId: "AG-02", status: "succeeded", costEstimateCop: shortlist.costEstimateCop,
     summary: [
-      `Explorador ${via}`,
-      filters || "sin filtros",
+      `Explorador ${via}`, filters || "sin filtros",
       `${agentPanelCountWord(shortlist.results.length, "producto", "productos")} en shortlist`,
-      "no cambia el catálogo",
-      ...shortlist.bullets.slice(0, 2),
+      "no cambia el catálogo", ...shortlist.bullets.slice(0, 2),
     ].join(" · "),
     createdBy: access.user.id, actorName: access.actorName,
   });

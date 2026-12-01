@@ -4,13 +4,8 @@ import type { OrderEvent, OrderLine } from "@/lib/store-order-types-line";
 export type { OrderEvent, OrderLine } from "@/lib/store-order-types-line";
 
 export type StoreOrder = {
-  id: string;
-  number: string;
-  idempotencyKey: string;
-  viewToken: string;
-  status: OrderStatus;
-  collected: boolean;
-  createdAt: string;
+  id: string; number: string; idempotencyKey: string; viewToken: string;
+  status: OrderStatus; collected: boolean; createdAt: string;
   customerName: string;
   phone: string;
   document?: string;

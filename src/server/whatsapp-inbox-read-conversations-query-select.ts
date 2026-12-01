@@ -26,9 +26,7 @@ export async function selectConversationOne(
   run: (select: string) => PromiseLike<{ data: unknown; error: { message: string } | null }>,
 ): Promise<InboxConversation | null> {
   const first = await run(CONVERSATION_SELECT);
-  if (!first.error && first.data) {
-    return mapConversation(first.data as ConversationRow);
-  }
+  if (!first.error && first.data) return mapConversation(first.data as ConversationRow);
   if (first.error && BOT_COL_ERROR.test(first.error.message)) {
     const retry = await run(CONVERSATION_SELECT_BASIC);
     if (retry.error || !retry.data) return null;

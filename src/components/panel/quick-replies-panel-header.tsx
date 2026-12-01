@@ -1,16 +1,8 @@
 "use client";
 
-import {
-  quickRepliesCard as card,
-  quickRepliesLabelCap as labelCap,
-} from "@/components/panel/quick-replies-panel-shared";
+import { quickRepliesCard as card, quickRepliesLabelCap as labelCap } from "@/components/panel/quick-replies-panel-shared";
 
-export function QuickRepliesPanelHeader({
-  replyCount,
-  ready,
-  error,
-  flash,
-}: {
+export function QuickRepliesPanelHeader({ replyCount, ready, error, flash }: {
   replyCount: number;
   ready: boolean;
   error: string | null | undefined;

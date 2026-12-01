@@ -3,9 +3,7 @@ import { getPilotTenantId } from "@/server/tenant";
 import { missingTable } from "@/server/followups-core";
 
 export async function resolveFollowup(input: {
-  id: string;
-  status: "done" | "dismissed";
-  resolvedBy: string;
+  id: string; status: "done" | "dismissed"; resolvedBy: string;
 }): Promise<{ error: string | null }> {
   const id = input.id.trim();
   if (!id) return { error: "Falta el seguimiento." };
@@ -13,16 +11,9 @@ export async function resolveFollowup(input: {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { error } = await supabase
-      .from("followup_tasks")
-      .update({
-        status: input.status,
-        resolved_by: input.resolvedBy.trim().slice(0, 80),
-        resolved_at: new Date().toISOString(),
-      })
-      .eq("tenant_id", tenantId)
-      .eq("id", id)
-      .eq("status", "open");
+    const { error } = await supabase.from("followup_tasks")
+      .update({ status: input.status, resolved_by: input.resolvedBy.trim().slice(0, 80), resolved_at: new Date().toISOString() })
+      .eq("tenant_id", tenantId).eq("id", id).eq("status", "open");
 
     if (error) {
       return {

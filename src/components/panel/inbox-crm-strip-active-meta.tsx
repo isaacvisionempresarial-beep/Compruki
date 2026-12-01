@@ -12,29 +12,15 @@ export function InboxCrmStripActiveMeta({
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-muted">
       <InboxCrmStripActiveMetaForm
-        active={active}
-        activeFollowup={activeFollowup}
-        crmTriageAdvanceIntentRef={crmTriageAdvanceIntentRef}
-        crmMetaAction={crmMetaAction}
-        savingCrmMeta={savingCrmMeta}
-        assignees={assignees}
+        active={active} activeFollowup={activeFollowup} crmTriageAdvanceIntentRef={crmTriageAdvanceIntentRef}
+        crmMetaAction={crmMetaAction} savingCrmMeta={savingCrmMeta} assignees={assignees}
       />
       {openFollowups.length > 1 ? (
-        <button
-          type="button"
-          className={btn}
-          title="Siguiente seguimiento de este celular"
-          onClick={cycleCrmFollowup}
-        >
+        <button type="button" className={btn} title="Siguiente seguimiento de este celular" onClick={cycleCrmFollowup}>
           Siguiente
         </button>
       ) : null}
-      <InboxCrmStripOrderLinks
-        shownOrders={shownOrders}
-        extraOrders={extraOrders}
-        phoneKey={phoneKey}
-        trailing
-      />
+      <InboxCrmStripOrderLinks shownOrders={shownOrders} extraOrders={extraOrders} phoneKey={phoneKey} trailing />
     </div>
   );
 }

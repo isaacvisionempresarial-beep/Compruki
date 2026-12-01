@@ -2,13 +2,7 @@
 
 import { generateSaasGuideAction } from "@/server/agent-panel-actions";
 
-export function SaasGuidePanelForm({
-  preserveQuery,
-  preserveCategory,
-  preserveContentSku,
-  preserveCampaignSku,
-  enabled,
-}: {
+export function SaasGuidePanelForm({ preserveQuery, preserveCategory, preserveContentSku, preserveCampaignSku, enabled }: {
   preserveQuery: string;
   preserveCategory: string;
   preserveContentSku: string;

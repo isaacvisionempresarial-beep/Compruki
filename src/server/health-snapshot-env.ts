@@ -15,14 +15,8 @@ export function buildEnvHealthChecks(): HealthChecks {
     serviceRole: Boolean(
       process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim(),
     ),
-    tenantPilot: false,
-    productQuestions: false,
-    followupTasks: false,
-    customerProfiles: false,
-    whatsappTables: false,
-    whatsappInbox: false,
-    whatsappBotFaq: false,
-    quickReplies: false,
+    tenantPilot: false, productQuestions: false, followupTasks: false, customerProfiles: false,
+    whatsappTables: false, whatsappInbox: false, whatsappBotFaq: false, quickReplies: false,
     whatsappMetaEnv: metaWaConfigured(),
     cronSecret: Boolean(
       process.env.CRON_SECRET?.trim() ||

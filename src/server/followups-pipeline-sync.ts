@@ -4,10 +4,7 @@ import { syncOpenFollowupsAll } from "@/server/followups-pipeline-sync-all";
 import { syncOpenFollowupsSoft } from "@/server/followups-pipeline-sync-soft";
 
 export async function syncOpenFollowupsFromConversation(input: {
-  tenantId: string;
-  phone: string;
-  assignedTo?: string;
-  stage?: FollowupStageId;
+  tenantId: string; phone: string; assignedTo?: string; stage?: FollowupStageId;
   /** Dueño previo del chat; con assignScope soft solo se tocan libres o de este dueño. */
   previousAssignedTo?: string;
   assignScope?: "all" | "soft";
@@ -24,20 +21,13 @@ export async function syncOpenFollowupsFromConversation(input: {
     if (input.stage && isFollowupStageId(input.stage)) patch.stage = input.stage;
     if (Object.keys(patch).length === 0) return { error: null };
 
-    const softAssign =
-      input.assignedTo !== undefined && (input.assignScope ?? "all") === "soft";
-    const softStage =
-      Boolean(input.stage && isFollowupStageId(input.stage)) &&
-      (input.stageScope ?? "all") === "soft";
+    const softAssign = input.assignedTo !== undefined && (input.assignScope ?? "all") === "soft";
+    const softStage = Boolean(input.stage && isFollowupStageId(input.stage)) && (input.stageScope ?? "all") === "soft";
 
-    if (softAssign || softStage) {
-      return syncOpenFollowupsSoft({ ...input, phones, patch });
-    }
+    if (softAssign || softStage) return syncOpenFollowupsSoft({ ...input, phones, patch });
 
     return syncOpenFollowupsAll({ tenantId: input.tenantId, phones, patch });
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "No se pudo espejar el chat al CRM.",
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo espejar el chat al CRM." };
   }
 }

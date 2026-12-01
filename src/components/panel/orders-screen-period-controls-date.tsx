@@ -16,22 +16,14 @@ export function OrdersScreenPeriodControlsDate({ orders, today, span, basis, set
       {span === "todo" ? (
         <p className="mt-3 text-sm font-semibold sm:mt-auto sm:pt-3">Todos los pedidos</p>
       ) : (
-        <div
-          className="mt-3 flex flex-wrap gap-2 sm:mt-auto sm:pt-3"
-          role="radiogroup"
-          aria-label="Qué fecha usa el período"
-        >
+        <div className="mt-3 flex flex-wrap gap-2 sm:mt-auto sm:pt-3" role="radiogroup" aria-label="Qué fecha usa el período">
           <StatusFilter
-            label="Creados"
-            count={ordersInSpan(orders, span, today, "creados").length}
-            selected={basis === "creados"}
-            onSelect={() => setBasis("creados")}
+            label="Creados" count={ordersInSpan(orders, span, today, "creados").length}
+            selected={basis === "creados"} onSelect={() => setBasis("creados")}
           />
           <StatusFilter
-            label="Movidos"
-            count={ordersInSpan(orders, span, today, "movidos").length}
-            selected={basis === "movidos"}
-            onSelect={() => setBasis("movidos")}
+            label="Movidos" count={ordersInSpan(orders, span, today, "movidos").length}
+            selected={basis === "movidos"} onSelect={() => setBasis("movidos")}
           />
         </div>
       )}

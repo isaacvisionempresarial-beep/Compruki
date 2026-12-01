@@ -8,9 +8,7 @@ export function CheckoutPaymentConfirm({ state, handoff, total, pending, canConf
   return (
     <>
       {state.error ? (
-        <p role="alert" className="mt-3 rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-          {state.error}
-        </p>
+        <p role="alert" className="mt-3 rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p>
       ) : null}
 
       {handoff ? (
@@ -26,9 +24,7 @@ export function CheckoutPaymentConfirm({ state, handoff, total, pending, canConf
           </p>
         </details>
       ) : (
-        <p className="mt-3 text-xs leading-5 text-muted">
-          Completa los datos y acepta las condiciones. Sin eso el botón queda bloqueado. Nadie cobra aquí.
-        </p>
+        <p className="mt-3 text-xs leading-5 text-muted">Completa los datos y acepta las condiciones. Sin eso el botón queda bloqueado. Nadie cobra aquí.</p>
       )}
 
       <p className="mt-3 text-xs leading-5 text-muted">

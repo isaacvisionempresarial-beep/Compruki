@@ -16,22 +16,10 @@ export async function generateFollowupPriorityOpenAI(
       maxTokens: 700,
     });
 
-    if (!completion.ok) {
-      rememberFollowupPriority(template);
-      return template;
-    }
-
-    const parsed = parseOpenAIFollowupPriority(completion.text, orders);
-    if (!parsed) {
-      rememberFollowupPriority(template);
-      return template;
-    }
-
-    const pack: FollowupPriority = {
-      suggestions: parsed,
-      via: "openai",
-      costEstimateCop: completion.costEstimateCop,
-    };
+    const parsed = completion.ok ? parseOpenAIFollowupPriority(completion.text, orders) : null;
+    const pack: FollowupPriority = completion.ok && parsed
+      ? { suggestions: parsed, via: "openai", costEstimateCop: completion.costEstimateCop }
+      : template;
     rememberFollowupPriority(pack);
     return pack;
   } catch {

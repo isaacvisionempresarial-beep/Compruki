@@ -4,11 +4,7 @@ import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { Dispatch, SetStateAction } from "react";
 
-export function InboxComposerTemplatesVars({
-  templatePositions,
-  templateVarValues,
-  setTemplateVarValues,
-}: {
+export function InboxComposerTemplatesVars({ templatePositions, templateVarValues, setTemplateVarValues }: {
   templatePositions: number[];
   templateVarValues: Record<string, string>;
   setTemplateVarValues: Dispatch<SetStateAction<Record<string, string>>>;

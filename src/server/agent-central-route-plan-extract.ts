@@ -10,30 +10,15 @@ export function extractOrderNumber(intent: string) {
 }
 
 export function scrubRouteFocus(text: string) {
-  return text
-    .replace(/\bDropi\b/gi, "")
-    .replace(/\bOpenAI\b/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim();
 }
 
 export function planHasWork(plan: Pick<
   RoutePlan,
-  | "wantsExplore"
-  | "wantsMargin"
-  | "wantsContent"
-  | "wantsInbox"
-  | "wantsCrm"
-  | "wantsOrders"
-  | "wantsQuestions"
+  "wantsExplore" | "wantsMargin" | "wantsContent" | "wantsInbox" | "wantsCrm" | "wantsOrders" | "wantsQuestions"
 >) {
   return (
-    plan.wantsExplore ||
-    plan.wantsMargin ||
-    plan.wantsContent ||
-    plan.wantsInbox ||
-    plan.wantsCrm ||
-    plan.wantsOrders ||
-    plan.wantsQuestions
+    plan.wantsExplore || plan.wantsMargin || plan.wantsContent || plan.wantsInbox ||
+    plan.wantsCrm || plan.wantsOrders || plan.wantsQuestions
   );
 }

@@ -11,13 +11,7 @@ export function CatalogListSection({
 }: CatalogListSectionProps) {
   return (
     <>
-      <CatalogListFilterBar
-        searched={searched}
-        filter={filter}
-        setFilter={setFilter}
-        rowDrift={rowDrift}
-        openQuestionCounts={openQuestionCounts}
-      />
+      <CatalogListFilterBar searched={searched} filter={filter} setFilter={setFilter} rowDrift={rowDrift} openQuestionCounts={openQuestionCounts} />
 
       {rowDrift.size > 0 ? (
         <p className="mt-2 text-[11px] leading-4 text-warning">
@@ -27,16 +21,9 @@ export function CatalogListSection({
       <CatalogDriftSheet text={driftText} />
 
       <CatalogListSectionBody
-        products={products}
-        searched={searched}
-        visible={visible}
-        filter={filter}
-        query={query}
-        canManageCommerce={canManageCommerce}
-        skusInOrders={skusInOrders}
-        holds={holds}
-        rowDrift={rowDrift}
-        openQuestionCounts={openQuestionCounts}
+        products={products} searched={searched} visible={visible} filter={filter} query={query}
+        canManageCommerce={canManageCommerce} skusInOrders={skusInOrders} holds={holds}
+        rowDrift={rowDrift} openQuestionCounts={openQuestionCounts}
       />
     </>
   );

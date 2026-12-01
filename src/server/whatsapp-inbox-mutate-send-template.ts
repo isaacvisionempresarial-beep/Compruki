@@ -24,14 +24,8 @@ export async function sendInboxTemplate(input: {
     input.values.length ? `: ${input.values.join(", ")}` : ""
   }`;
   await insertWhatsAppMessage(input.tenantId, {
-    waMessageId: messageId,
-    direction: "outbound",
-    phone,
-    contactName: conversation.contactName,
-    body: stored,
-    messageType: "template",
-    deliveryStatus: "sent",
-    createdBy: input.actorName,
+    waMessageId: messageId, direction: "outbound", phone, contactName: conversation.contactName,
+    body: stored, messageType: "template", deliveryStatus: "sent", createdBy: input.actorName,
   });
   return messageId;
 }

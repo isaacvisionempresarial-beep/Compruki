@@ -32,12 +32,7 @@ export function PendingApprovalsDraftForm({ id, preview, approveDisabled, canApp
         title={title} setTitle={setTitle} body={body} setBody={setBody} cta={cta} setCta={setCta}
         canApproveCatalog={canApproveCatalog}
       />
-      <PendingApprovalsDraftFormActions
-        pending={pending}
-        approveDisabled={approveDisabled}
-        canApproveCatalog={canApproveCatalog}
-        state={state}
-      />
+      <PendingApprovalsDraftFormActions pending={pending} approveDisabled={approveDisabled} canApproveCatalog={canApproveCatalog} state={state} />
     </form>
   );
 }

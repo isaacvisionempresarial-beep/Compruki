@@ -19,18 +19,10 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
 
   return (
     <InboxScreen
-      tableReady={data.tableReady}
-      initialConversations={data.conversations}
-      initialActiveId={data.activeId}
-      initialMessages={data.messages}
-      initialActiveOrders={data.activeOrders}
-      initialActiveOrderExtra={data.activeOrderExtra}
-      initialActiveFollowup={data.activeFollowup}
-      initialActiveFollowups={data.activeFollowups}
-      initialCrmById={data.crmById}
-      assignees={data.assignees}
-      templates={data.templates}
-      actorUserId={data.actorUserId}
+      tableReady={data.tableReady} initialConversations={data.conversations} initialActiveId={data.activeId}
+      initialMessages={data.messages} initialActiveOrders={data.activeOrders} initialActiveOrderExtra={data.activeOrderExtra}
+      initialActiveFollowup={data.activeFollowup} initialActiveFollowups={data.activeFollowups}
+      initialCrmById={data.crmById} assignees={data.assignees} templates={data.templates} actorUserId={data.actorUserId}
       roleLabel={data.roleLabel || access.roleLabel}
       bootError={data.bootError}
       businessPhoneLabel={data.businessPhoneLabel}

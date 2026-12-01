@@ -1,21 +1,10 @@
 import { STATUS_LABEL } from "@/lib/demo-data";
-import {
-  resultDriftNote,
-  resultsByProduct,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { resultDriftNote, resultsByProduct, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 import { CloseSheetProductsRowMetrics } from "@/components/panel/close-sheet-products-row-metrics";
 
 type ProductResultRow = ReturnType<typeof resultsByProduct>[number];
 
-export function CloseSheetProductsRow({
-  row,
-  orders,
-  priceGuides,
-  costGuides,
-}: {
+export function CloseSheetProductsRow({ row, orders, priceGuides, costGuides }: {
   row: ProductResultRow;
   orders: StoreOrder[];
   priceGuides: PriceGuide[];

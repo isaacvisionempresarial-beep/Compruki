@@ -5,9 +5,7 @@ import { listTeamRoles } from "@/server/team-roles";
 import type { TeamMember } from "@/server/team-types";
 
 export async function mapMembers(
-  tenantId: string,
-  rows: Array<Record<string, unknown>>,
-  legacy: boolean,
+  tenantId: string, rows: Array<Record<string, unknown>>, legacy: boolean,
 ): Promise<TeamMember[]> {
   const admin = createAdminSupabase();
   const roles = await listTeamRoles(tenantId);
@@ -25,16 +23,13 @@ export async function mapMembers(
       null;
     const inviteStatus = await resolveInviteStatus(admin, row, legacy, user);
     members.push({
-      membershipId: String(row.id),
-      userId,
+      membershipId: String(row.id), userId,
       email: user?.email || String(row.invited_email || ""),
       name: user ? panelActorName(user) : String(row.invited_email || "Invitado"),
       roleId: role?.id ?? (row.role_id ? String(row.role_id) : null),
       roleKey: role?.key ?? (row.role === "owner" ? "owner" : "operator"),
       roleLabel: role?.label ?? (row.role === "owner" ? "Propietario" : "Operador"),
-      inviteStatus,
-      invitedAt: row.invited_at ? String(row.invited_at) : null,
-      createdAt: String(row.created_at),
+      inviteStatus, invitedAt: row.invited_at ? String(row.invited_at) : null, createdAt: String(row.created_at),
     });
   }
   return members;

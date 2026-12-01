@@ -4,11 +4,7 @@ import type { StoreOrder } from "@/lib/store-order";
 import type { OrderReading } from "@/server/agent-order-reading-types";
 
 export function scrubOrderReadingText(text: string) {
-  return text
-    .replace(/\bDropi\b/gi, "")
-    .replace(/\bOpenAI\b/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim();
 }
 
 export { orderReadingLineSummary } from "@/server/agent-order-reading-local-lines";
@@ -31,10 +27,5 @@ export function buildOrderCifrasReading(order: StoreOrder): OrderReading {
   if (missingCost > 0) {
     bullets.push(`${missingCost} línea${missingCost === 1 ? "" : "s"} sin costo de ficha. El margen estimado no es utilidad realizada.`);
   }
-  return {
-    orderNumber: order.number,
-    bullets,
-    via: "cifras",
-    costEstimateCop: 0,
-  };
+  return { orderNumber: order.number, bullets, via: "cifras", costEstimateCop: 0 };
 }

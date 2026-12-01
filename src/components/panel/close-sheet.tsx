@@ -16,14 +16,7 @@ export function CloseSheet({
 
   return (
     <section className="mt-3" aria-labelledby={`${fieldId}-titulo`}>
-      <CloseSheetIntro
-        fieldId={fieldId}
-        period={period}
-        basis={basis}
-        drifted={drifted}
-        costDrifted={costDrifted}
-        periodShift={periodShift}
-      />
+      <CloseSheetIntro fieldId={fieldId} period={period} basis={basis} drifted={drifted} costDrifted={costDrifted} periodShift={periodShift} />
       <CloseSheetTotalsSection summary={summary} />
       <CloseSheetProductsSection
         period={period}

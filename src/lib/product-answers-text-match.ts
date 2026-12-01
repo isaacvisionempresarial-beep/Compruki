@@ -29,11 +29,7 @@ export function matchLines(question: string, lines: string[]) {
   const tokens = words(question).filter((word) => word.length >= 4 && !PRODUCT_ANSWER_STOP.has(word));
   if (tokens.length === 0) return [];
   return lines
-    .map((line) => {
-      const folded = fold(line);
-      const score = tokens.filter((token) => folded.includes(token)).length;
-      return { line, score };
-    })
+    .map((line) => ({ line, score: tokens.filter((token) => fold(line).includes(token)).length }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)

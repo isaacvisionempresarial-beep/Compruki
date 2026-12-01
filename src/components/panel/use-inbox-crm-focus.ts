@@ -4,13 +4,7 @@ import { useCallback, useEffect, type Dispatch, type SetStateAction } from "reac
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 
 /** Foco entre seguimientos abiertos del contacto activo. */
-export function useInboxCrmFocus({
-  contextReady,
-  openFollowups,
-  activeFollowupId,
-  crmFocusId,
-  setCrmFocusId,
-}: {
+export function useInboxCrmFocus({ contextReady, openFollowups, activeFollowupId, crmFocusId, setCrmFocusId }: {
   contextReady: boolean;
   openFollowups: PhoneFollowupChip[];
   activeFollowupId: string | undefined;

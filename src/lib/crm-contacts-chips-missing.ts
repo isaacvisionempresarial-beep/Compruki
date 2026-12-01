@@ -13,11 +13,7 @@ function pinRankForCrmChip(chip: PhoneFollowupChip) {
  * Celulares con CRM abierto que no están en la lista actual del Inbox
  * (p. ej. cayeron fuera del top-80 por inactividad). Prioriza vencidos → hoy → alta.
  */
-export function missingCrmPhonesNotInList(
-  chipsByPhone: Record<string, PhoneFollowupChip>,
-  presentPhones: Iterable<string>,
-  limit = 40,
-): string[] {
+export function missingCrmPhonesNotInList(chipsByPhone: Record<string, PhoneFollowupChip>, presentPhones: Iterable<string>, limit = 40): string[] {
   const present = new Set<string>();
   for (const raw of presentPhones) {
     const key = normalizeCrmPhone(raw);

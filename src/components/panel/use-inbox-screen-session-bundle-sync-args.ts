@@ -3,28 +3,18 @@ import type { useInboxScreenSessionBundleState } from "@/components/panel/use-in
 
 type BundleState = ReturnType<typeof useInboxScreenSessionBundleState>;
 
-export function inboxScreenSessionBundleSyncArgs(
-  input: UseInboxScreenSessionBundleInput,
-  state: BundleState,
-) {
+export function inboxScreenSessionBundleSyncArgs(input: UseInboxScreenSessionBundleInput, state: BundleState) {
+  const a = input.actions;
   return {
     setBundle: state.setBundle,
     setMobilePane: input.setMobilePane,
     crmQueueAdvanceRef: state.crmQueueAdvanceRef,
     crmTriageAdvanceIntentRef: state.crmTriageAdvanceIntentRef,
-    selectState: input.actions.selectState,
-    sendState: input.actions.sendState,
-    stageState: input.actions.stageState,
-    assignState: input.actions.assignState,
-    takeOverState: input.actions.takeOverState,
-    followState: input.actions.followState,
-    resolveFollowState: input.actions.resolveFollowState,
-    crmStageState: input.actions.crmStageState,
-    crmMetaState: input.actions.crmMetaState,
-    crmNoteState: input.actions.crmNoteState,
-    renameState: input.actions.renameState,
-    openState: input.actions.openState,
-    readState: input.actions.readState,
+    selectState: a.selectState, sendState: a.sendState, stageState: a.stageState,
+    assignState: a.assignState, takeOverState: a.takeOverState, followState: a.followState,
+    resolveFollowState: a.resolveFollowState, crmStageState: a.crmStageState,
+    crmMetaState: a.crmMetaState, crmNoteState: a.crmNoteState,
+    renameState: a.renameState, openState: a.openState, readState: a.readState,
     initialConversations: input.initialConversations,
     initialMessages: input.initialMessages,
     initialActiveId: input.initialActiveId,
@@ -34,7 +24,7 @@ export function inboxScreenSessionBundleSyncArgs(
     initialActiveFollowups: input.initialActiveFollowups ?? [],
     initialCrmById: input.initialCrmById ?? {},
     activeId: state.bundle.activeId,
-    selectAction: input.actions.selectAction,
+    selectAction: a.selectAction,
     activeStampRef: input.activeStampRef,
     prevActiveForStampRef: input.prevActiveForStampRef,
   };

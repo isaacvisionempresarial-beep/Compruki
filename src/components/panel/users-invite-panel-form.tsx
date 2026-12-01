@@ -15,20 +15,16 @@ export function UsersInvitePanelForm({ inviteAction, inviting, activeRoles }: Us
       <label className="grid gap-1 text-sm">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Rol</span>
         <select
-          name="roleId"
-          required
+          name="roleId" required
           defaultValue={activeRoles.find((r) => r.key === "operator")?.id || activeRoles[0]?.id || ""}
           className="h-10 rounded-[10px] border border-line bg-canvas px-2"
         >
-          {activeRoles.map((role) => (
-            <option key={role.id} value={role.id}>{role.label}</option>
-          ))}
+          {activeRoles.map((role) => <option key={role.id} value={role.id}>{role.label}</option>)}
         </select>
       </label>
       <div className="flex items-end">
         <button
-          type="submit"
-          disabled={inviting || activeRoles.length === 0}
+          type="submit" disabled={inviting || activeRoles.length === 0}
           className="h-10 w-full rounded-[10px] bg-ink px-4 text-sm font-semibold text-canvas disabled:opacity-50 sm:w-auto"
         >
           {inviting ? "Enviando…" : "Invitar"}

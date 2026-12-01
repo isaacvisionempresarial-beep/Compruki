@@ -5,11 +5,8 @@ import { formatMetaReject } from "@/server/whatsapp/meta-client-request-errors";
 export const DEFAULT_TIMEOUT_MS = 12_000;
 
 export async function metaFetchOnce(
-  env: Pick<MetaWaEnv, "accessToken" | "graphVersion">,
-  path: string,
-  method: "GET" | "POST",
-  payload: unknown | undefined,
-  accessToken: string,
+  env: Pick<MetaWaEnv, "accessToken" | "graphVersion">, path: string, method: "GET" | "POST",
+  payload: unknown | undefined, accessToken: string,
 ): Promise<{ response: Response; data: MetaJson } | { networkError: true }> {
   const form = payload instanceof URLSearchParams;
   try {
@@ -17,9 +14,7 @@ export async function metaFetchOnce(
       method,
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        ...(payload
-          ? { "Content-Type": form ? "application/x-www-form-urlencoded" : "application/json" }
-          : {}),
+        ...(payload ? { "Content-Type": form ? "application/x-www-form-urlencoded" : "application/json" } : {}),
       },
       body: payload ? (form ? payload : JSON.stringify(payload)) : undefined,
       signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),

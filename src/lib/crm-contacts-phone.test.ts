@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  normalizeCrmPhone,
-  phonesMatchLast10,
-  recentOrdersForPhone,
-} from "@/lib/crm-contacts";
+import { normalizeCrmPhone, phonesMatchLast10, recentOrdersForPhone } from "@/lib/crm-contacts";
 import { recentOrdersPhoneRows } from "@/lib/crm-contacts-phone-fixtures";
 
 describe("normalizeCrmPhone", () => {

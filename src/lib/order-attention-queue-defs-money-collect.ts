@@ -2,9 +2,7 @@ import { needsReturnFreight, readyToCollect } from "@/lib/store-order";
 import type { AttentionOrder } from "@/lib/order-attention-types";
 import type { AttentionQueueDef } from "@/lib/order-attention-queue-defs-type";
 
-export function attentionQueueDefsMoneyCollect<T extends AttentionOrder>(
-  canManageOrderMoney: boolean,
-): AttentionQueueDef<T>[] {
+export function attentionQueueDefsMoneyCollect<T extends AttentionOrder>(canManageOrderMoney: boolean): AttentionQueueDef<T>[] {
   return [
     {
       id: "cola-cobro",
@@ -12,8 +10,7 @@ export function attentionQueueDefsMoneyCollect<T extends AttentionOrder>(
       hint: canManageOrderMoney
         ? "Entregados sin la marca de cobro. Marcarla no es un cobro de este sitio. El total guardado no cambia."
         : "Entregados sin la marca de cobro. La marca la guarda el propietario. El total guardado no cambia.",
-      short: "recaudo",
-      cta: canManageOrderMoney ? "Marcar cobrado" : "Ver pedido",
+      short: "recaudo", cta: canManageOrderMoney ? "Marcar cobrado" : "Ver pedido",
       match: readyToCollect,
       note: () =>
         canManageOrderMoney
@@ -26,8 +23,7 @@ export function attentionQueueDefsMoneyCollect<T extends AttentionOrder>(
       hint: canManageOrderMoney
         ? "Vacío no resta. Si no hubo flete, anota 0; si lo hubo, anótalo. El total guardado no cambia."
         : "Vacío no resta. Lo anota el propietario. El total guardado no cambia.",
-      short: "flete devolución",
-      cta: canManageOrderMoney ? "Anotar flete" : "Ver pedido",
+      short: "flete devolución", cta: canManageOrderMoney ? "Anotar flete" : "Ver pedido",
       match: needsReturnFreight,
       note: () =>
         canManageOrderMoney

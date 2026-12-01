@@ -9,7 +9,6 @@ export async function markConversationRead(tenantId: string, conversationId: str
   const supabase = createAdminSupabase();
   await supabase.from("whatsapp_conversations").update({ unread_count: 0, updated_at: new Date().toISOString() })
     .eq("tenant_id", tenantId).eq("id", conversationId);
-
   await signalWhatsAppReadReceipt(tenantId, conversationId, { typing: false });
 }
 
@@ -30,11 +29,8 @@ export async function signalWhatsAppReadReceipt(tenantId: string, conversationId
 export async function markAllInboxRead(tenantId: string): Promise<number> {
   const supabase = createAdminSupabase();
   const { data, error } = await supabase
-    .from("whatsapp_conversations")
-    .update({ unread_count: 0, updated_at: new Date().toISOString() })
-    .eq("tenant_id", tenantId)
-    .gt("unread_count", 0)
-    .select("id");
+    .from("whatsapp_conversations").update({ unread_count: 0, updated_at: new Date().toISOString() })
+    .eq("tenant_id", tenantId).gt("unread_count", 0).select("id");
   if (error) throw new Error(error.message);
   return data?.length ?? 0;
 }

@@ -11,34 +11,22 @@ export { createSuggestedFollowupAction } from "@/server/followup-actions-agent-c
 export async function prioritizeFollowupsAction() {
   const access = await requireCrmAccess();
   if (!access) redirect("/ingresar?error=sin-acceso");
+  const who = { createdBy: access.user.id, actorName: access.actorName };
 
   const policy = await evaluateAgentPolicy("AG-07");
   if (!policy.ok) {
-    await recordAgentRun({
-      agentId: "AG-07",
-      status: "cancelled",
-      summary: policy.reason,
-      createdBy: access.user.id,
-      actorName: access.actorName,
-    });
+    await recordAgentRun({ agentId: "AG-07", status: "cancelled", summary: policy.reason, ...who });
     redirect(clientesRedirect({ agente: "AG-07", agenteError: policy.reason.slice(0, 280) }));
   }
 
   const pack = await generateFollowupPriority();
   const via = pack.via === "openai" ? "openai" : "plantilla";
-
   await recordAgentRun({
     agentId: "AG-07",
     status: "succeeded",
     costEstimateCop: pack.costEstimateCop,
-    summary: [
-      `Clientes priorizar ${via}`,
-      `${pack.suggestions.length} sugerencia(s)`,
-      "no creó tareas ni envió",
-    ].join(" · "),
-    createdBy: access.user.id,
-    actorName: access.actorName,
+    summary: [`Clientes priorizar ${via}`, `${pack.suggestions.length} sugerencia(s)`, "no creó tareas ni envió"].join(" · "),
+    ...who,
   });
-
   redirect(clientesRedirect({ prioridad: "1" }));
 }

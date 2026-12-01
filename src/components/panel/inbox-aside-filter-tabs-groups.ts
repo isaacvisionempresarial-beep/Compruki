@@ -1,10 +1,6 @@
 import type { InboxFilterId } from "@/lib/inbox-shared";
 
-export type InboxAsideFilterTabItem = readonly [
-  InboxFilterId,
-  string,
-  string,
-];
+export type InboxAsideFilterTabItem = readonly [InboxFilterId, string, string];
 
 export type InboxAsideFilterGroup = {
   label: "Chat" | "CRM";

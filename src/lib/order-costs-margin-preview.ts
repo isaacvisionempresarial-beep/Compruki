@@ -2,10 +2,7 @@ import type { CostGuide, CostOrder } from "@/lib/order-costs-types";
 import { lineNeedsCatalogCost } from "@/lib/order-costs-types";
 import { catalogCostLines } from "@/lib/order-costs-adopt";
 import { formatCop } from "@/lib/format";
-import {
-  orderMargin,
-  orderRealizedMargin,
-} from "@/lib/order-costs-margin-core";
+import { orderMargin, orderRealizedMargin } from "@/lib/order-costs-margin-core";
 
 export { previewMarginsWithFreight } from "@/lib/order-costs-margin-preview-freight";
 

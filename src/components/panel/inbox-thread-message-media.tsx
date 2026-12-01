@@ -30,12 +30,7 @@ export function InboxThreadMessageMedia({ msg, brokenMediaIds, setBrokenMediaIds
           {mediaLabel}
         </p>
       ) : null}
-      <InboxThreadMediaImage
-        msg={msg}
-        mediaLabel={mediaLabel}
-        broken={Boolean(brokenMediaIds[msg.id])}
-        setBrokenMediaIds={setBrokenMediaIds}
-      />
+      <InboxThreadMediaImage msg={msg} mediaLabel={mediaLabel} broken={Boolean(brokenMediaIds[msg.id])} setBrokenMediaIds={setBrokenMediaIds} />
       <InboxThreadMediaPlayers msg={msg} />
     </>
   );

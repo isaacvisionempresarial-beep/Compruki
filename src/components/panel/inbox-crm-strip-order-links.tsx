@@ -4,9 +4,7 @@ import Link from "next/link";
 import { orderFocusHref } from "@/lib/store-order";
 import type { InboxCrmStripOrderLinksProps } from "@/components/panel/inbox-crm-strip-order-links-props";
 
-export function InboxCrmStripOrderLinks({
-  shownOrders, extraOrders, phoneKey, trailing = false,
-}: InboxCrmStripOrderLinksProps) {
+export function InboxCrmStripOrderLinks({ shownOrders, extraOrders, phoneKey, trailing = false }: InboxCrmStripOrderLinksProps) {
   const links = (
     <>
       {shownOrders.map((order) => (

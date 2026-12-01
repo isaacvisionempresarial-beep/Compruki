@@ -15,24 +15,11 @@ export async function saveBuyerNoteByCustomer(id: string, token: string, raw: st
   const previous = current.buyerNote?.trim() ?? "";
   if (checked.value === previous) return { error: null, order: current };
 
-  const order: StoreOrder = {
-    ...current,
-    history: [
-      {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName: current.customerName,
-        summary: keptTotalNote(
-          checked.value
-            ? previous
-              ? "Actualizó el aviso para la tienda."
-              : "Dejó un aviso para la tienda."
-            : "Quitó el aviso para la tienda.",
-        ),
-      },
-      ...current.history,
-    ],
-  };
+  const summary = keptTotalNote(
+    checked.value ? (previous ? "Actualizó el aviso para la tienda." : "Dejó un aviso para la tienda.") : "Quitó el aviso para la tienda.",
+  );
+  const event = { id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName, summary };
+  const order: StoreOrder = { ...current, history: [event, ...current.history] };
   if (checked.value) order.buyerNote = checked.value;
   else delete order.buyerNote;
   delete order.buyerNoteSeenAt;

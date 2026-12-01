@@ -22,20 +22,11 @@ export function skuCostGroups(lines: StoredSkuLine[], current: { cost: number; s
 
 export function skuCostGroupNote(groups: { counted: string[]; outside: string[]; collected: string[] }) {
   const parts: string[] = [];
-  if (groups.counted.length === 1) {
-    parts.push(`${groups.counted[0]} ya cuenta. Si copias el costo de hoy, su margen estimado pasa a usarlo. El total guardado no cambia.`);
-  } else if (groups.counted.length > 1) {
-    parts.push(`${nameList(groups.counted)} ya cuentan. Si copias el costo de hoy, su margen estimado pasa a usarlo. El total guardado no cambia.`);
-  }
-  if (groups.collected.length === 1) {
-    parts.push(`${groups.collected[0]} ya está cobrado. La utilidad pasa a usar el costo de hoy. No es un cobro nuevo. El total guardado no cambia.`);
-  } else if (groups.collected.length > 1) {
-    parts.push(`${nameList(groups.collected)} ya están cobrados. La utilidad pasa a usar el costo de hoy. No es un cobro nuevo. El total guardado no cambia.`);
-  }
-  if (groups.outside.length === 1) {
-    parts.push(`${groups.outside[0]} sigue fuera de la cuenta. Copiar el costo no lo mete al margen ni a la utilidad.`);
-  } else if (groups.outside.length > 1) {
-    parts.push(`${nameList(groups.outside)} siguen fuera de la cuenta. Copiar el costo no los mete al margen ni a la utilidad.`);
-  }
+  if (groups.counted.length === 1) parts.push(`${groups.counted[0]} ya cuenta. Si copias el costo de hoy, su margen estimado pasa a usarlo. El total guardado no cambia.`);
+  else if (groups.counted.length > 1) parts.push(`${nameList(groups.counted)} ya cuentan. Si copias el costo de hoy, su margen estimado pasa a usarlo. El total guardado no cambia.`);
+  if (groups.collected.length === 1) parts.push(`${groups.collected[0]} ya está cobrado. La utilidad pasa a usar el costo de hoy. No es un cobro nuevo. El total guardado no cambia.`);
+  else if (groups.collected.length > 1) parts.push(`${nameList(groups.collected)} ya están cobrados. La utilidad pasa a usar el costo de hoy. No es un cobro nuevo. El total guardado no cambia.`);
+  if (groups.outside.length === 1) parts.push(`${groups.outside[0]} sigue fuera de la cuenta. Copiar el costo no lo mete al margen ni a la utilidad.`);
+  else if (groups.outside.length > 1) parts.push(`${nameList(groups.outside)} siguen fuera de la cuenta. Copiar el costo no los mete al margen ni a la utilidad.`);
   return parts.join(" ");
 }

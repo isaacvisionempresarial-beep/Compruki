@@ -9,11 +9,8 @@ export function LinesFormItemQuantity({ line, index, orderId, lines, setLines, c
       <label className="w-28 shrink-0 text-sm font-semibold" htmlFor={`cantidad-${orderId}-${index}`}>
         Cantidad
         <input
-          id={`cantidad-${orderId}-${index}`}
-          title="Escribirla no guarda sola. No es dinero cobrado."
-          inputMode="numeric"
-          value={line.quantity}
-          readOnly={!canManageOrderMoney}
+          id={`cantidad-${orderId}-${index}`} title="Escribirla no guarda sola. No es dinero cobrado."
+          inputMode="numeric" value={line.quantity} readOnly={!canManageOrderMoney}
           onChange={(event) =>
             setLines((current) => current.map((item, position) => (position === index ? { ...item, quantity: event.target.value } : item)))
           }
@@ -24,8 +21,7 @@ export function LinesFormItemQuantity({ line, index, orderId, lines, setLines, c
         <nav aria-label="Línea" className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Línea</span>
           <button
-            type="button"
-            title="Quitarla de esta lista no guarda sola. No es dinero cobrado."
+            type="button" title="Quitarla de esta lista no guarda sola. No es dinero cobrado."
             className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold"
             onClick={() => setLines((current) => current.filter((_, position) => position !== index))}
           >

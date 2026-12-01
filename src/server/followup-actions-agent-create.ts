@@ -16,11 +16,7 @@ export async function createSuggestedFollowupAction(formData: FormData) {
   const stage = normalizeFollowupStage(String(formData.get("stage") ?? "nuevo"));
 
   const result = await createFollowup({
-    phone,
-    customerName,
-    orderNumber,
-    note,
-    stage,
+    phone, customerName, orderNumber, note, stage,
     createdBy: access.actorName,
   });
 
@@ -29,11 +25,7 @@ export async function createSuggestedFollowupAction(formData: FormData) {
   }
   redirect(
     clientesRedirect(
-      {
-        creado: "1",
-        prioridad: "1",
-        ...(result.syncWarning ? { aviso: "sync" } : {}),
-      },
+      { creado: "1", prioridad: "1", ...(result.syncWarning ? { aviso: "sync" } : {}) },
       formData,
     ),
   );

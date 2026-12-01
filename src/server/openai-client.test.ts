@@ -9,13 +9,11 @@ vi.mock("openai", () => ({
 }));
 
 describe("openai-client AG-0", () => {
-  const originalKey = process.env.OPENAI_API_KEY;
-  const originalModel = process.env.OPENAI_MODEL;
+  const [originalKey, originalModel] = [process.env.OPENAI_API_KEY, process.env.OPENAI_MODEL];
 
   beforeEach(() => {
     listMock.mockReset();
-    delete process.env.OPENAI_API_KEY;
-    delete process.env.OPENAI_MODEL;
+    delete process.env.OPENAI_API_KEY; delete process.env.OPENAI_MODEL;
     vi.resetModules();
   });
   afterEach(() => {
@@ -33,8 +31,7 @@ describe("openai-client AG-0", () => {
   });
 
   it("marca ok cuando models.list responde", async () => {
-    process.env.OPENAI_API_KEY = "sk-test-not-real";
-    process.env.OPENAI_MODEL = "gpt-4.1-mini";
+    process.env.OPENAI_API_KEY = "sk-test-not-real"; process.env.OPENAI_MODEL = "gpt-4.1-mini";
     listMock.mockResolvedValueOnce({ data: [{ id: "gpt-4.1-mini" }] });
     const { probeOpenAI } = await import("@/server/openai-client");
     const result = await probeOpenAI({ force: true });

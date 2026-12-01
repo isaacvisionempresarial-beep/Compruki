@@ -3,12 +3,7 @@
 import type { OrderableProduct } from "@/server/catalog-store";
 import { freightInput } from "@/components/panel/order-panel-shared";
 
-export function AddProductVariantField({
-  orderId,
-  chosen,
-  variant,
-  setVariant,
-}: {
+export function AddProductVariantField({ orderId, chosen, variant, setVariant }: {
   orderId: string;
   chosen: OrderableProduct;
   variant: string;

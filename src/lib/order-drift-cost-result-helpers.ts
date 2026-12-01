@@ -3,11 +3,7 @@ import type { DriftLine } from "@/lib/order-drift-types";
 
 export const DRIFT_CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
 
-export type ResultOrder = {
-  number: string;
-  status: OrderStatus;
-  lines: DriftLine[];
-};
+export type ResultOrder = { number: string; status: OrderStatus; lines: DriftLine[] };
 
 export function resultEntries(orders: ResultOrder[], sku: string) {
   return orders

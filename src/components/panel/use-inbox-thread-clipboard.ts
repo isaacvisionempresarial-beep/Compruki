@@ -3,11 +3,7 @@
 import { type Dispatch, type SetStateAction } from "react";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function useInboxThreadClipboard({
-  active,
-  setPhoneCopied,
-  setCopiedMsgId,
-}: {
+export function useInboxThreadClipboard({ active, setPhoneCopied, setCopiedMsgId }: {
   active: InboxConversation | null;
   setPhoneCopied: (value: boolean) => void;
   setCopiedMsgId: Dispatch<SetStateAction<string | null>>;

@@ -18,17 +18,11 @@ export default async function AgentsPage({ searchParams }: { searchParams: Promi
 
   return (
     <AgentsScreen
-      view={data.view}
-      analyst={data.analyst}
-      analystReading={data.reading}
-      marginSku={parsed.marginSku}
-      explorer={data.explorer}
+      view={data.view} analyst={data.analyst} analystReading={data.reading}
+      marginSku={parsed.marginSku} explorer={data.explorer}
       creator={{
-        products: data.products,
-        selectedSku: parsed.selectedSku,
-        facts: data.packed?.facts ?? null,
-        drafts: data.packed?.drafts ?? [],
-        saved: data.saved,
+        products: data.products, selectedSku: parsed.selectedSku,
+        facts: data.packed?.facts ?? null, drafts: data.packed?.drafts ?? [], saved: data.saved,
       }}
       campaign={{ products: data.products, selectedSku: parsed.campaignSku, draft: data.campaignDraft }}
       saasGuide={data.saasGuide}

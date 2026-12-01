@@ -2,13 +2,7 @@ import Link from "next/link";
 import { orderFocusHref } from "@/lib/store-order";
 import type { SkuCostState } from "@/server/store-actions";
 
-export function CatalogSkuCostApplyActionsStatus({
-  savedCostNumbers,
-  state,
-}: {
-  savedCostNumbers: string[];
-  state: SkuCostState;
-}) {
+export function CatalogSkuCostApplyActionsStatus({ savedCostNumbers, state }: { savedCostNumbers: string[]; state: SkuCostState }) {
   return (
     <>
       {savedCostNumbers.length > 0 ? (
@@ -20,11 +14,7 @@ export function CatalogSkuCostApplyActionsStatus({
           ))}
         </p>
       ) : null}
-      {state.error ? (
-        <p role="alert" className="mt-1 text-sm font-semibold text-danger">
-          {state.error}
-        </p>
-      ) : null}
+      {state.error ? <p role="alert" className="mt-1 text-sm font-semibold text-danger">{state.error}</p> : null}
       {state.saved > 0 ? (
         <p role="status" className="mt-1 text-sm text-accent-strong">
           {state.scope === "fuera"

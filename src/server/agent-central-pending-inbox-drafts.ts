@@ -10,10 +10,7 @@ export async function listPendingDraftApprovals(): Promise<PendingApproval[]> {
 
   return drafts.map((draft, index) => {
     const comparison = comparisons[index] ?? {
-      error: `No encontré ${draft.productSku} en el catálogo local.`,
-      diffs: [],
-      applyTarget: "",
-      fallbackTitle: "",
+      error: `No encontré ${draft.productSku} en el catálogo local.`, diffs: [], applyTarget: "", fallbackTitle: "",
     };
     const changed = comparison.diffs.filter((diff) => diff.changed).length;
     const note = changed > 0 ? ` · ${changed} campo(s) cambian` : " · sin cambios detectados";
@@ -30,10 +27,8 @@ export async function listPendingDraftApprovals(): Promise<PendingApproval[]> {
         title: draft.title || "(sin título)",
         body: draft.body || "(sin cuerpo)",
         cta: draft.cta || "",
-        applyTarget: comparison.applyTarget,
-        diffs: comparison.diffs,
-        catalogError: comparison.error,
-        fallbackTitle: comparison.fallbackTitle,
+        applyTarget: comparison.applyTarget, diffs: comparison.diffs,
+        catalogError: comparison.error, fallbackTitle: comparison.fallbackTitle,
       },
     };
   });

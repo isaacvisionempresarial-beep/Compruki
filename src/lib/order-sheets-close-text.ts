@@ -10,13 +10,8 @@ import { appendClosePeriodShift, appendCloseProductSection } from "@/lib/order-s
 import { appendCloseSummaryMetrics } from "@/lib/order-sheets-close-text-metrics";
 
 export function closeSheetText<T extends CloseOrder>(
-  orders: T[],
-  span: OrderSpan,
-  basis: CloseBasis = "creados",
-  guides: SizeGuide[] = [],
-  priceGuides: PriceGuide[] = [],
-  costGuides: CostGuide[] = [],
-  rest: T[] = [],
+  orders: T[], span: OrderSpan, basis: CloseBasis = "creados", guides: SizeGuide[] = [],
+  priceGuides: PriceGuide[] = [], costGuides: CostGuide[] = [], rest: T[] = [],
 ) {
   const lines = [
     `Cierre · ${closeSpanPhrase(span, basis)}`,

@@ -5,29 +5,19 @@ import { patchConversationBot } from "@/server/whatsapp-bot-state";
 import { sendHandoffWaitNotice } from "@/server/whatsapp-bot-inbound-handoff-retry-wait";
 
 export async function retryWhatsAppBotHandoff(input: {
-  tenantId: string;
-  conversationId: string;
-  phone: string;
-  contactName: string;
-  body: string;
+  tenantId: string; conversationId: string; phone: string; contactName: string; body: string;
 }): Promise<{ handled: boolean; reason: string }> {
   const built = await buildReply({
-    tenantId: input.tenantId,
-    phone: input.phone,
-    contactName: input.contactName,
-    body: input.body,
+    tenantId: input.tenantId, phone: input.phone,
+    contactName: input.contactName, body: input.body,
   });
   if (built.reply && !built.handoff) {
     try {
       await sendInboxText({
-        tenantId: input.tenantId,
-        conversationId: input.conversationId,
-        body: built.reply.slice(0, 4000),
-        actorName: BOT_ACTOR,
+        tenantId: input.tenantId, conversationId: input.conversationId,
+        body: built.reply.slice(0, 4000), actorName: BOT_ACTOR,
       });
-      await patchConversationBot(input.tenantId, input.conversationId, {
-        bot_last_intent: built.intent,
-      });
+      await patchConversationBot(input.tenantId, input.conversationId, { bot_last_intent: built.intent });
       return { handled: true, reason: "reintento-ok" };
     } catch {
       return { handled: false, reason: "envio-fallo" };

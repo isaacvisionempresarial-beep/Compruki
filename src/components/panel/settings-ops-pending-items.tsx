@@ -13,15 +13,13 @@ export function SettingsOpsPendingItems({ checks }: { checks: HealthChecks }) {
       ) : null}
       {!checks.quickReplies ? (
         <li>
-          Supabase SQL Editor → ejecuta{" "}
-          <span className="font-semibold text-ink">026_tenant_quick_replies.sql</span>.
+          Supabase SQL Editor → ejecuta <span className="font-semibold text-ink">026_tenant_quick_replies.sql</span>.
         </li>
       ) : null}
       <SettingsOpsPendingCron cronSecret={checks.cronSecret} />
       {!checks.pushSubscriptions ? (
         <li>
-          Supabase SQL Editor → ejecuta{" "}
-          <span className="font-semibold text-ink">027_panel_push_subscriptions.sql</span>.
+          Supabase SQL Editor → ejecuta <span className="font-semibold text-ink">027_panel_push_subscriptions.sql</span>.
         </li>
       ) : null}
       {!checks.pushVapid ? (

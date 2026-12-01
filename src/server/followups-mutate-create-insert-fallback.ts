@@ -1,23 +1,14 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { FollowupStageId } from "@/lib/crm-pipeline";
 import { missingStageColumn, syncInboxStageByPhone } from "@/server/followups-core";
-import {
-  followupTableMissingMessage,
-  insertFollowupLegacyWithoutStage,
-} from "@/server/followups-mutate-create-insert-fallback-legacy";
+import { followupTableMissingMessage, insertFollowupLegacyWithoutStage } from "@/server/followups-mutate-create-insert-fallback-legacy";
 
 export async function insertFollowupWithoutProColumns(input: {
   tenantId: string;
   phone: string;
   base: {
-    tenant_id: string;
-    phone: string;
-    customer_name: string;
-    order_number: string;
-    note: string;
-    stage: FollowupStageId;
-    status: string;
-    created_by: string;
+    tenant_id: string; phone: string; customer_name: string; order_number: string;
+    note: string; stage: FollowupStageId; status: string; created_by: string;
   };
 }): Promise<{ error: string | null; id: string | null; syncWarning?: string | null }> {
   const supabase = createAdminSupabase();

@@ -20,16 +20,9 @@ export function LoginNewPasswordPanel({ onBack }: { onBack: () => void }) {
       <LoginNewPasswordPanelIntro />
       <form action={formAction} className="mt-5 space-y-3.5">
         <LoginNewPasswordPanelFields
-          email={email}
-          setEmail={setEmail}
-          currentPassword={currentPassword}
-          setCurrentPassword={setCurrentPassword}
-          password={password}
-          setPassword={setPassword}
-          confirm={confirm}
-          setConfirm={setConfirm}
-          visible={visible}
-          setVisible={setVisible}
+          email={email} setEmail={setEmail} currentPassword={currentPassword} setCurrentPassword={setCurrentPassword}
+          password={password} setPassword={setPassword} confirm={confirm} setConfirm={setConfirm}
+          visible={visible} setVisible={setVisible}
         />
         {state.error ? <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p> : null}
         <LoginNewPasswordSubmit canSave={canSave} pending={pending} />

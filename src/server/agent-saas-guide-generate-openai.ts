@@ -7,29 +7,21 @@ import { SAAS_GUIDE_SYSTEM } from "@/server/agent-saas-guide-generate-openai-sys
 export async function tryOpenAISaasGuide(progress: OnboardingProgress, template: SaasGuide): Promise<SaasGuide> {
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
-    const completion = await chatJsonCompletion({
-      system: SAAS_GUIDE_SYSTEM,
-      user: JSON.stringify(progress),
-      maxTokens: 700,
-    });
-
+    const completion = await chatJsonCompletion({ system: SAAS_GUIDE_SYSTEM, user: JSON.stringify(progress), maxTokens: 700 });
     if (!completion.ok) {
       rememberSaasGuide(template);
       return template;
     }
-
     const parsed = parseOpenAISaasGuide(completion.text, progress);
     if (!parsed) {
       rememberSaasGuide(template);
       return template;
     }
-
     const guide: SaasGuide = {
       progress,
       scoreLabel: scoreLabel(progress),
       steps: parsed.steps, nextFocus: parsed.nextFocus, supportNote: parsed.supportNote,
-      via: "openai",
-      costEstimateCop: completion.costEstimateCop,
+      via: "openai", costEstimateCop: completion.costEstimateCop,
     };
     rememberSaasGuide(guide);
     return guide;

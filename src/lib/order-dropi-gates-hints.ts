@@ -21,9 +21,7 @@ export function dropiCopyHint(order: { status: OrderStatus; department?: string 
 }
 
 export function dropiNumberHint(order: { status: OrderStatus; providerRef?: string }) {
-  if (prepareDropiError(order)) {
-    return "Sin este número el pedido no pasa a preparación. Dropi está en pausa: no es una guía y desde aquí no se envía.";
-  }
+  if (prepareDropiError(order)) return "Sin este número el pedido no pasa a preparación. Dropi está en pausa: no es una guía y desde aquí no se envía.";
   switch (order.status) {
     case "incidencia":
       return "El pedido está detenido. Dropi está en pausa: anotar el número no lo resuelve ni lo envía.";

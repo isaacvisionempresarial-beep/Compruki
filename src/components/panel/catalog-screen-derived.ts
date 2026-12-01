@@ -13,15 +13,7 @@ export function useCatalogScreenDerived({ products, orders, query, filter, openQ
   const skusInOrders = useMemo(() => skusFromOrders(orders), [orders]);
 
   const holds = useMemo(
-    () =>
-      pendingSizeHolds(
-        orders,
-        products.map((product) => ({
-          sku: product.sku,
-          variants: product.variants,
-          sizeKind: product.sizeKind ?? null,
-        })),
-      ),
+    () => pendingSizeHolds(orders, products.map((product) => ({ sku: product.sku, variants: product.variants, sizeKind: product.sizeKind ?? null }))),
     [orders, products],
   );
 

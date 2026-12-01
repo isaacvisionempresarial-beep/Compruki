@@ -6,18 +6,9 @@ import { WhatsAppScreenPanels } from "@/components/panel/whatsapp-screen-panels"
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 import type { RecentWaMessage, WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
-export function WhatsAppScreen({
-  connection: initialConnection,
-  recent: initialRecent,
-  templates: initialTemplates = [],
-  webhookUrl,
-  roleLabel,
-}: {
-  connection: WhatsAppConnectionState;
-  recent: RecentWaMessage[];
-  templates?: WhatsAppTemplateRow[];
-  webhookUrl: string;
-  roleLabel: string;
+export function WhatsAppScreen({ connection: initialConnection, recent: initialRecent, templates: initialTemplates = [], webhookUrl, roleLabel }: {
+  connection: WhatsAppConnectionState; recent: RecentWaMessage[]; templates?: WhatsAppTemplateRow[];
+  webhookUrl: string; roleLabel: string;
 }) {
   const wa = useWhatsAppScreenActions(initialConnection, initialRecent, initialTemplates);
 

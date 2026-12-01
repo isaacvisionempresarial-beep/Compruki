@@ -4,9 +4,7 @@ import Link from "next/link";
 import { syncSectionHref } from "@/lib/store-order";
 import type { DashboardEntradasPanelProps } from "@/components/panel/dashboard-entradas-panel-props";
 
-export function DashboardEntradasPanelList({
-  orderWorkYours, orderWorkOwnerMoney, syncWorkCount, canManageOrderMoney,
-}: DashboardEntradasPanelProps) {
+export function DashboardEntradasPanelList({ orderWorkYours, orderWorkOwnerMoney, syncWorkCount, canManageOrderMoney }: DashboardEntradasPanelProps) {
   return (
     <ul className="mt-2 grid gap-2 sm:grid-cols-2">
       <li>
@@ -17,11 +15,9 @@ export function DashboardEntradasPanelList({
           </span>
           <span className="mt-1 block text-sm font-bold">Por atender</span>
           <span className="mt-0.5 block text-[11px] leading-4 text-muted">
-            {canManageOrderMoney
-              ? "Un pedido, un siguiente paso."
-              : orderWorkOwnerMoney > 0
-                ? `${orderWorkOwnerMoney} con flete/costo/recaudo lo guarda el propietario.`
-                : "Estado, entrega, talla y aviso."}
+            {canManageOrderMoney ? "Un pedido, un siguiente paso."
+              : orderWorkOwnerMoney > 0 ? `${orderWorkOwnerMoney} con flete/costo/recaudo lo guarda el propietario.`
+              : "Estado, entrega, talla y aviso."}
           </span>
         </Link>
       </li>

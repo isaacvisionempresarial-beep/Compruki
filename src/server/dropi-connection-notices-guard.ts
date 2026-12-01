@@ -7,13 +7,8 @@ export async function guardOperationalNotice(orderId: string): Promise<DropiEnqu
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const link = await supabase
-      .from("provider_order_links")
-      .select("id, sync_status, external_order_id")
-      .eq("tenant_id", tenantId)
-      .eq("provider", "dropi")
-      .eq("order_id", orderId)
-      .maybeSingle();
+    const link = await supabase.from("provider_order_links").select("id, sync_status, external_order_id")
+      .eq("tenant_id", tenantId).eq("provider", "dropi").eq("order_id", orderId).maybeSingle();
     if (link.error) {
       return {
         error: missingTable(link.error.message)

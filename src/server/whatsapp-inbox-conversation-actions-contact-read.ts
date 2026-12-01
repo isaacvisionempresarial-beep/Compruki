@@ -2,28 +2,16 @@
 
 import { revalidatePath } from "next/cache";
 import { updateConversationContactName } from "@/server/whatsapp-inbox";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 
 export { markAllInboxReadAction } from "@/server/whatsapp-inbox-conversation-actions-contact-mark";
 
-export async function renameInboxContactAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
+export async function renameInboxContactAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");
   try {
-    await updateConversationContactName(
-      access.tenantId,
-      conversationId,
-      String(formData.get("contactName") || ""),
-    );
+    await updateConversationContactName(access.tenantId, conversationId, String(formData.get("contactName") || ""));
     revalidatePath("/panel/inbox");
     const data = await pack(access.tenantId, conversationId);
     return { error: null, ok: "Nombre del contacto guardado.", ...data };

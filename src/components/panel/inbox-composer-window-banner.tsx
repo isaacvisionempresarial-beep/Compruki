@@ -2,11 +2,7 @@
 
 import { cx } from "@/lib/cx";
 
-export function InboxComposerWindowBanner({
-  withinCustomerWindow,
-  customerWindow,
-  businessPhoneLabel,
-}: {
+export function InboxComposerWindowBanner({ withinCustomerWindow, customerWindow, businessPhoneLabel }: {
   withinCustomerWindow: boolean;
   customerWindow: { open: boolean; leftLabel: string; urgent: boolean };
   businessPhoneLabel: string;
@@ -25,18 +21,11 @@ export function InboxComposerWindowBanner({
 
   return (
     <p
-      className={cx(
-        "mb-1.5 rounded-[8px] px-2 py-1.5 text-[11px] leading-4",
-        customerWindow.urgent
-          ? "bg-warning-tint text-warning"
-          : "bg-success-tint text-success",
-      )}
+      className={cx("mb-1.5 rounded-[8px] px-2 py-1.5 text-[11px] leading-4", customerWindow.urgent ? "bg-warning-tint text-warning" : "bg-success-tint text-success")}
     >
       Ventana abierta · quedan{" "}
       <span className="font-semibold tabular-nums">{customerWindow.leftLabel}</span>
-      {customerWindow.urgent
-        ? " — responde pronto o usa plantilla."
-        : ": texto libre o respuestas rápidas."}
+      {customerWindow.urgent ? " — responde pronto o usa plantilla." : ": texto libre o respuestas rápidas."}
     </p>
   );
 }

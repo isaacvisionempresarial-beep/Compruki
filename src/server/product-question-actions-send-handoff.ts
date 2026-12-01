@@ -3,25 +3,15 @@ import { recordAgentRun } from "@/server/agent-runs";
 import { createProductQuestion } from "@/server/product-questions";
 import type { SendProductQuestionState } from "@/server/product-question-actions-types";
 
-export async function createProductQuestionHandoff(
-  sku: string,
-  question: string,
-  autoReply: string,
-): Promise<SendProductQuestionState> {
+export async function createProductQuestionHandoff(sku: string, question: string, autoReply: string): Promise<SendProductQuestionState> {
   // Público: solo bandeja. No llama OpenAI (evita abuso de coste desde la tienda).
-  const created = await createProductQuestion({
-    productSku: sku,
-    question,
-    autoReply,
-  });
+  const created = await createProductQuestion({ productSku: sku, question, autoReply });
   if (created.error) return { error: created.error, message: null };
 
   if (!created.duplicate) {
     await recordAgentRun({
-      agentId: "AG-05",
-      status: "succeeded",
+      agentId: "AG-05", status: "succeeded", costEstimateCop: 0,
       summary: `Handoff humano · sin modelo público · ${sku} · ${question.slice(0, 100)}`,
-      costEstimateCop: 0,
     });
 
     revalidatePath("/panel");

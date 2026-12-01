@@ -13,11 +13,7 @@ export async function syncCustomerCartAction(localLinesJson: string): Promise<Sy
   if (!session) return { error: null, lines: null };
 
   let local: CustomerCartLine[] = [];
-  try {
-    local = parseCustomerCartLines(JSON.parse(localLinesJson));
-  } catch {
-    local = [];
-  }
+  try { local = parseCustomerCartLines(JSON.parse(localLinesJson)); } catch { local = []; }
 
   const server = await loadCustomerCart(session.user.id);
   const merged = mergeCartLines(server, local);

@@ -23,17 +23,11 @@ export function mapConnectionRow(row: ConnectionRow | null): WhatsAppConnectionS
   else if (status === "sin_configurar") status = "configurada";
 
   return {
-    id: row.id,
-    status,
+    id: row.id, status,
     phoneNumberId: row.phone_number_id || readMetaWaEnv().phoneNumberId || "",
     businessAccountId: row.business_account_id || readMetaWaEnv().businessAccountId || "",
-    displayPhoneNumber: row.display_phone_number || "",
-    verifiedName: row.verified_name || "",
-    qualityRating: row.quality_rating || "",
-    lastCheckedAt: row.last_checked_at,
-    lastInboundAt: row.last_inbound_at,
-    lastError: row.last_error || "",
-    detail: row.detail || "",
-    env,
+    displayPhoneNumber: row.display_phone_number || "", verifiedName: row.verified_name || "",
+    qualityRating: row.quality_rating || "", lastCheckedAt: row.last_checked_at, lastInboundAt: row.last_inbound_at,
+    lastError: row.last_error || "", detail: row.detail || "", env,
   };
 }

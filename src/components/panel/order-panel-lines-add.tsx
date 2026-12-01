@@ -28,12 +28,7 @@ export function AddProductForm({ order, products }: { order: StoreOrder; product
         setVariant={state.setVariant} quantity={state.quantity} setQuantity={state.setQuantity} chosen={state.chosen}
         quantityReady={state.quantityReady} alreadyOnOrder={state.alreadyOnOrder} preview={state.preview}
       />
-      <AddProductFormSubmit
-        orderId={order.id}
-        error={addState.orderId === order.id ? addState.error : null}
-        addPending={addPending}
-        canAdd={state.canAdd}
-      />
+      <AddProductFormSubmit orderId={order.id} error={addState.orderId === order.id ? addState.error : null} addPending={addPending} canAdd={state.canAdd} />
     </form>
   );
 }

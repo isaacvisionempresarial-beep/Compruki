@@ -5,11 +5,7 @@ import { readResolvedDraftFields } from "@/server/approval-actions-resolve-draft
 import { getPilotTenantId } from "@/server/tenant";
 
 export async function resolveDraftCore(
-  id: string,
-  decision: "approve" | "reject",
-  userId: string,
-  actorName: string,
-  formData: FormData,
+  id: string, decision: "approve" | "reject", userId: string, actorName: string, formData: FormData,
 ): Promise<ResolveApprovalState> {
   const tenantId = await getPilotTenantId();
   const loaded = await loadPendingContentDraft(tenantId, id);
@@ -23,14 +19,8 @@ export async function resolveDraftCore(
 
 
   const finalized = await finalizeContentDraftReview({
-    tenantId,
-    id,
-    reviewStatus: decision === "approve" ? "approved" : "rejected",
-    title,
-    body,
-    cta,
-    reviewedBy: actorName.slice(0, 120),
-    reviewedAt: new Date().toISOString(),
+    tenantId, id, reviewStatus: decision === "approve" ? "approved" : "rejected", title, body, cta,
+    reviewedBy: actorName.slice(0, 120), reviewedAt: new Date().toISOString(),
   });
   if (finalized.error || !finalized.draft) return { error: finalized.error ?? "Ese borrador ya no está pendiente.", message: null };
 

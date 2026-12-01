@@ -9,9 +9,7 @@ export type CostLine = {
   quantity: number;
   variant?: string;
   sizeKind?: import("@/lib/catalog").SizeKind;
-  unitCost?: number;
-  unitShipping?: number;
-  unitCommissions?: number;
+  unitCost?: number; unitShipping?: number; unitCommissions?: number;
 };
 
 export type CostOrder = {

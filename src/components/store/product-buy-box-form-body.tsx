@@ -13,25 +13,13 @@ export function ProductBuyBoxFormBody({
   return (
     <>
       <ProductBuyBoxVariantField
-        product={product}
-        variant={variant}
-        onVariantChange={onVariantChange}
-        variantError={variantError}
-        needsSizeChoice={needsSizeChoice}
-        sizeLabelCap={sizeLabelCap}
+        product={product} variant={variant} onVariantChange={onVariantChange} variantError={variantError}
+        needsSizeChoice={needsSizeChoice} sizeLabelCap={sizeLabelCap}
       />
       <ProductBuyBoxQuantityField quantity={quantity} onQuantityChange={onQuantityChange} />
       <ProductBuyBoxFormBodyFoot
-        product={product}
-        canBuy={canBuy}
-        cartReady={cartReady}
-        nextQuantity={nextQuantity}
-        already={already}
-        capped={capped}
-        needsSizeChoice={needsSizeChoice}
-        onGoCheckout={onGoCheckout}
-        onAddToCart={onAddToCart}
-        added={added}
+        product={product} canBuy={canBuy} cartReady={cartReady} nextQuantity={nextQuantity} already={already}
+        capped={capped} needsSizeChoice={needsSizeChoice} onGoCheckout={onGoCheckout} onAddToCart={onAddToCart} added={added}
       />
     </>
   );

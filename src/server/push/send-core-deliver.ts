@@ -10,25 +10,15 @@ function ensureVapid() {
   return true;
 }
 
-export async function deliverToTenant(
-  tenantId: string,
-  payload: PanelPushPayload,
-  opts?: { excludeUserId?: string },
-) {
+export async function deliverToTenant(tenantId: string, payload: PanelPushPayload, opts?: { excludeUserId?: string }) {
   if (!ensureVapid()) return { sent: 0, skipped: true as const };
 
   const rows = await listTenantPushSubscriptions(tenantId);
-  const targets = opts?.excludeUserId
-    ? rows.filter((row) => row.userId !== opts.excludeUserId)
-    : rows;
+  const targets = opts?.excludeUserId ? rows.filter((row) => row.userId !== opts.excludeUserId) : rows;
   if (targets.length === 0) return { sent: 0, skipped: false as const };
 
   const body = JSON.stringify({
-    title: payload.title,
-    body: payload.body,
-    url: payload.url,
-    tag: payload.tag || payload.kind,
-    kind: payload.kind,
+    title: payload.title, body: payload.body, url: payload.url, tag: payload.tag || payload.kind, kind: payload.kind,
   });
 
   let sent = 0;

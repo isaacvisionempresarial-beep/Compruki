@@ -9,11 +9,7 @@ export function lineMoneyTouched(lines: StoreOrder["lines"], drafts: LineEdit[])
   });
 }
 
-export function orderLinesSaveLead(
-  current: StoreOrder,
-  lines: StoreOrder["lines"],
-  drafts: LineEdit[],
-) {
+export function orderLinesSaveLead(current: StoreOrder, lines: StoreOrder["lines"], drafts: LineEdit[]) {
   const removed = current.lines.length - lines.length;
   const changedQuantity = drafts.some((draft) => {
     const previous = current.lines.find((item) => item.sku === draft.sku.trim() && (item.variant ?? "") === draft.variant.trim());

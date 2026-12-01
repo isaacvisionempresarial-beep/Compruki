@@ -7,11 +7,7 @@ export async function probeFollowupPipeline(): Promise<boolean> {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { error } = await supabase
-      .from("followup_tasks")
-      .select("stage")
-      .eq("tenant_id", tenantId)
-      .limit(1);
+    const { error } = await supabase.from("followup_tasks").select("stage").eq("tenant_id", tenantId).limit(1);
     if (!error) return true;
     if (missingStageColumn(error.message)) return false;
     return !missingTable(error.message);
@@ -25,11 +21,8 @@ export async function probeFollowupCrmPro(): Promise<boolean> {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { error } = await supabase
-      .from("followup_tasks")
-      .select("assigned_to, due_at, priority")
-      .eq("tenant_id", tenantId)
-      .limit(1);
+    const { error } = await supabase.from("followup_tasks").select("assigned_to, due_at, priority")
+      .eq("tenant_id", tenantId).limit(1);
     if (!error) return true;
     if (missingCrmProColumn(error.message)) return false;
     return !missingTable(error.message);

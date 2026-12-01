@@ -10,14 +10,9 @@ export function useInboxBundleActionSyncBasic({
 }: {
   setBundle: Dispatch<SetStateAction<InboxBundle>>;
   setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;
-  selectState: InboxActionState;
-  sendState: InboxActionState;
-  stageState: InboxActionState;
-  assignState: InboxActionState;
-  takeOverState: InboxActionState;
-  renameState: InboxActionState;
-  openState: InboxActionState;
-  readState: InboxActionState;
+  selectState: InboxActionState; sendState: InboxActionState; stageState: InboxActionState;
+  assignState: InboxActionState; takeOverState: InboxActionState; renameState: InboxActionState;
+  openState: InboxActionState; readState: InboxActionState;
 }) {
   useInboxBundleActionAlwaysEffect(selectState, setBundle);
   useInboxBundleActionKeepEffect(sendState, setBundle);

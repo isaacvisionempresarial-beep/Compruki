@@ -1,12 +1,6 @@
 import type { OrderStatus } from "@/lib/demo-data";
 import { formatCop } from "@/lib/format";
-import {
-  attentionQueues,
-  type CostGuide,
-  type OrderSpan,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { attentionQueues, type CostGuide, type OrderSpan, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export function emptyListMessage(query: string, status: OrderStatus | "todos", span: OrderSpan) {
   if (query && status !== "todos") return "Ningún pedido de ese estado coincide con la búsqueda.";

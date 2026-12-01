@@ -20,14 +20,8 @@ export default async function OrderPage({
 }: {
   params: Promise<{ number: string }>;
   searchParams: Promise<{
-    lecturaPedido?: string;
-    prepararPedido?: string;
-    borradorMensaje?: string;
-    borradorPosventa?: string;
-    seguimiento?: string;
-    seguimientoError?: string;
-    agente?: string;
-    agenteError?: string;
+    lecturaPedido?: string; prepararPedido?: string; borradorMensaje?: string; borradorPosventa?: string;
+    seguimiento?: string; seguimientoError?: string; agente?: string; agenteError?: string;
   }>;
 }) {
   const { number } = await params;

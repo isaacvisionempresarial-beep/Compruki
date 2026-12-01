@@ -6,7 +6,6 @@ export async function markCustomerNotice(id: string, intent: "avisar" | "quitar"
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
-
   if (intent === "quitar") {
     if (!current.customerNotifiedAt) return { error: null, order: current };
     const cleared: StoreOrder = { ...current };
@@ -27,10 +26,7 @@ export async function markCustomerNotice(id: string, intent: "avisar" | "quitar"
     ...current,
     customerNotifiedAt: bogotaNow(),
     history: [
-      {
-        id: newHistoryEventId(), at: bogotaNow(), actorName,
-        summary: keptTotalNote("Marcó que avisó al cliente. Desde aquí no se envió el mensaje."),
-      },
+      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote("Marcó que avisó al cliente. Desde aquí no se envió el mensaje.") },
       ...current.history,
     ],
   };

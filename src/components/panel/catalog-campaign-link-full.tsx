@@ -8,18 +8,12 @@ export function CampaignLinkFullLayout({ product, path, copied, onCopy }: Campai
     <div className="mt-1">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Campaña</p>
       <p className="mt-0.5 text-sm font-semibold">Enlace de campaña</p>
-      <p className="mt-1 text-xs leading-5 break-all text-muted" title={path}>
-        {path}
-      </p>
-      {product.available ? null : (
-        <p className="text-xs leading-5 text-warning">La página se abre, pero ahora no se puede pedir.</p>
-      )}
+      <p className="mt-1 text-xs leading-5 break-all text-muted" title={path}>{path}</p>
+      {product.available ? null : <p className="text-xs leading-5 text-warning">La página se abre, pero ahora no se puede pedir.</p>}
       <nav aria-label="Vista" className="mt-2 flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
         <a
-          href={path}
-          target="_blank"
-          rel="noreferrer"
+          href={path} target="_blank" rel="noreferrer"
           className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle"
         >
           Abrir página

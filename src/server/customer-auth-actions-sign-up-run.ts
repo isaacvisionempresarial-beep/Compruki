@@ -1,17 +1,11 @@
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
-import {
-  ensureCustomerProfile,
-  userHasPanelMembership,
-} from "@/server/customer-auth";
+import { ensureCustomerProfile, userHasPanelMembership } from "@/server/customer-auth";
 import type { CustomerAuthState } from "@/server/customer-auth-actions-types";
 import { siteOrigin } from "@/server/customer-auth-actions-shared";
 
 export async function runCustomerSignUp(input: {
-  email: string;
-  password: string;
-  name: string;
-  next: string;
+  email: string; password: string; name: string; next: string;
 }): Promise<CustomerAuthState> {
   const supabase = await createServerSupabase();
   const origin = await siteOrigin();
@@ -29,9 +23,7 @@ export async function runCustomerSignUp(input: {
   }
 
   if (data.user && data.session) {
-    if (await userHasPanelMembership(data.user.id)) {
-      redirect("/panel");
-    }
+    if (await userHasPanelMembership(data.user.id)) redirect("/panel");
     await ensureCustomerProfile(data.user);
     redirect(input.next);
   }

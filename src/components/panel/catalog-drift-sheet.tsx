@@ -15,10 +15,7 @@ export function CatalogDriftSheet({ text }: { text: string }) {
       <label className="mt-2 block text-[11px] font-semibold" htmlFor="catalogo-fichas-distintas">
         Texto
         <textarea
-          id="catalogo-fichas-distintas"
-          readOnly
-          rows={5}
-          value={text}
+          id="catalogo-fichas-distintas" readOnly rows={5} value={text}
           className="mt-1 min-h-24 w-full rounded-[8px] border border-line bg-canvas px-2.5 py-1.5 text-[12px] leading-5 font-normal text-ink focus:border-accent focus:outline-none"
         />
       </label>
@@ -29,11 +26,7 @@ export function CatalogDriftSheet({ text }: { text: string }) {
       >
         {copied === "ok" ? "Copiado" : "Copiar"}
       </button>
-      {copied === "fail" ? (
-        <p role="alert" className="mt-1 text-[11px] font-semibold text-danger">
-          No se pudo copiar.
-        </p>
-      ) : null}
+      {copied === "fail" ? <p role="alert" className="mt-1 text-[11px] font-semibold text-danger">No se pudo copiar.</p> : null}
     </details>
   );
 }

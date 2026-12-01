@@ -16,8 +16,7 @@ export async function readWhatsAppBotSettings(tenantId?: string): Promise<WhatsA
       .select(
         "tenant_id, enabled, handoff_retry_minutes, handoff_escalate_minutes, daily_send_cap, reengage_enabled, reengage_hours_before_close",
       )
-      .eq("tenant_id", id)
-      .maybeSingle();
+      .eq("tenant_id", id).maybeSingle();
     if (error) {
       if (missingWhatsAppBotSettingsTable(error.message)) {
         return { tenantId: id, tableReady: false, ...WHATSAPP_BOT_SETTINGS_DEFAULTS, enabled: false };
@@ -26,9 +25,7 @@ export async function readWhatsAppBotSettings(tenantId?: string): Promise<WhatsA
     }
     if (!data) {
       await supabase.from("whatsapp_bot_settings").upsert({
-        tenant_id: id,
-        enabled: WHATSAPP_BOT_SETTINGS_DEFAULTS.enabled,
-        updated_at: new Date().toISOString(),
+        tenant_id: id, enabled: WHATSAPP_BOT_SETTINGS_DEFAULTS.enabled, updated_at: new Date().toISOString(),
       });
       return { tenantId: id, tableReady: true, ...WHATSAPP_BOT_SETTINGS_DEFAULTS };
     }

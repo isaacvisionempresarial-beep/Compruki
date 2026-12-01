@@ -14,10 +14,7 @@ export async function recordAgentRun(input: {
     const supabase = createAdminSupabase();
     const actorName = input.actorName?.trim().slice(0, 120) || null;
     const row = {
-      tenant_id: tenantId,
-      agent_id: input.agentId,
-      status: input.status,
-      summary: input.summary.slice(0, 2000),
+      tenant_id: tenantId, agent_id: input.agentId, status: input.status, summary: input.summary.slice(0, 2000),
       cost_estimate_cop: Math.max(0, Math.floor(input.costEstimateCop ?? 0)),
       created_by: input.createdBy ?? null,
       ...(actorName ? { actor_name: actorName } : {}),
@@ -29,9 +26,7 @@ export async function recordAgentRun(input: {
       ({ data, error } = await supabase.from("agent_runs").insert(withoutActor).select("id").single());
     }
 
-    if (error || !data) {
-      return { error: agentRunInsertError(error?.message ?? "No se pudo registrar la corrida."), id: null };
-    }
+    if (error || !data) return { error: agentRunInsertError(error?.message ?? "No se pudo registrar la corrida."), id: null };
 
     return { error: null, id: String(data.id) };
   } catch (error) {

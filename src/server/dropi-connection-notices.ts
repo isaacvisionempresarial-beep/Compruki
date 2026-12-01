@@ -2,10 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import type { DropiEnqueueState } from "@/lib/dropi-provider";
-import { isStoreOrderId, validateProviderRef } from "@/lib/store-order";
-import { appendOrderHistory, getOrder } from "@/server/order-store";
+import { appendOrderHistory } from "@/server/order-store";
 import { assertPanelAccess } from "@/server/panel-auth";
 import { guardOperationalNotice } from "@/server/dropi-connection-notices-guard";
+import { lookupNoticeOrder } from "@/server/dropi-connection-notices-lookup";
 import { syncQueueWithOrderIncident } from "@/server/dropi-connection-notices-mark";
 
 export { syncQueueWithOrderIncident } from "@/server/dropi-connection-notices-mark";
@@ -13,15 +13,9 @@ export { syncQueueWithOrderIncident } from "@/server/dropi-connection-notices-ma
 export async function recordOperationalNotice(_state: DropiEnqueueState, formData: FormData): Promise<DropiEnqueueState> {
   const access = await assertPanelAccess();
   if (!access) return { error: "Entra al panel para dejar el aviso.", message: null };
-  const orderId = String(formData.get("orderId") ?? "").trim();
-  if (!isStoreOrderId(orderId)) {
-    return { error: "No encontré ese pedido. El total guardado no cambió.", message: null };
-  }
-  const order = await getOrder(orderId);
-  if (!order) return { error: "No encontré ese pedido. El total guardado no cambió.", message: null };
-  if (validateProviderRef(order.providerRef ?? "").value) {
-    return { error: null, message: "Ya tiene número anotado. No hace falta un aviso de envío. El total guardado no cambió." };
-  }
+  const found = await lookupNoticeOrder(String(formData.get("orderId") ?? "").trim());
+  if (found.early) return found.early;
+  const order = found.order;
 
   const blocked = await guardOperationalNotice(order.id);
   if (blocked) return blocked;

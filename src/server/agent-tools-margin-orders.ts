@@ -10,7 +10,6 @@ export async function getOrderFinancials(): Promise<OrderFinancials> {
   let estimatedShipping = 0;
   let estimatedCommissions = 0;
   let missingCostLines = 0;
-
   for (const order of orders) {
     for (const line of order.lines) {
       lineCount += 1;
@@ -24,16 +23,9 @@ export async function getOrderFinancials(): Promise<OrderFinancials> {
       }
     }
   }
-
   const estimatedMargin = revenue - estimatedCost - estimatedShipping - estimatedCommissions;
   return {
-    orderCount: orders.length,
-    lineCount,
-    revenue,
-    estimatedCost,
-    estimatedShipping,
-    estimatedCommissions,
-    estimatedMargin,
-    missingCostLines,
+    orderCount: orders.length, lineCount, revenue, estimatedCost,
+    estimatedShipping, estimatedCommissions, estimatedMargin, missingCostLines,
   };
 }

@@ -12,13 +12,8 @@ describe("aislamiento y respaldo", () => {
   it("la copia de pedidos omite el enlace secreto y no trata el total como utilidad", () => {
     const csv = ordersToBackupCsv([order({ status: "entregado", collected: true, customerName: "=Ana", internalNote: "nota interna" })]);
 
-    expect(csv).toContain("P-2001");
-    expect(csv).toContain("80000");
-    expect(csv).toContain("30000");
-    expect(csv).toContain("'=Ana");
-    expect(csv).toContain("nota interna");
-    expect(csv).not.toContain("secreto-del-cliente");
-    expect(csv).not.toContain("22222222-2222-4222-8222-222222222222");
+    for (const text of ["P-2001", "80000", "30000", "'=Ana", "nota interna"]) expect(csv).toContain(text);
+    for (const text of ["secreto-del-cliente", "22222222-2222-4222-8222-222222222222"]) expect(csv).not.toContain(text);
   });
 
   it("la copia de fichas guarda el precio publicado y el margen estimado aparte", () => {

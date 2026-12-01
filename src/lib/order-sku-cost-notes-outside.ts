@@ -26,13 +26,8 @@ export function outsideCostCopyNote(lines: StoredSkuLine[], current: { cost: num
     bits.push(`${who} ${verb} ${field.label} en ${stored} y ${move} a ${formatCop(field.today)}`);
   }
   if (bits.length === 0) return "";
-  const holds = [
-    ...new Set(
-      outside
-        .filter((line) => touched.has(line.number) && line.status)
-        .map((line) => accountHoldNote(line.status as OrderStatus)),
-    ),
-  ].filter(Boolean);
+  const heldLines = outside.filter((line) => touched.has(line.number) && line.status);
+  const holds = [...new Set(heldLines.map((line) => accountHoldNote(line.status as OrderStatus)))].filter(Boolean);
   const stay = touched.size === 1 ? "Sigue fuera" : "Siguen fuera";
   return `Si copias en los que siguen fuera, ${bits.join(". ")}. ${holds.join(" ")} ${stay}: el margen estimado y la utilidad no se mueven. El precio y el total guardado no cambian.`;
 }

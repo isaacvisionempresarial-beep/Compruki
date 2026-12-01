@@ -5,15 +5,8 @@ import type { InboxThreadMessageItemProps } from "@/components/panel/inbox-threa
 
 type FailedProps = Pick<
   InboxThreadMessageItemProps,
-  | "msg"
-  | "brokenMediaIds"
-  | "setBrokenMediaIds"
-  | "copyMessageBody"
-  | "copiedMsgId"
-  | "deliveryMark"
-  | "withinCustomerWindow"
-  | "setDraft"
-  | "composerRef"
+  | "msg" | "brokenMediaIds" | "setBrokenMediaIds" | "copyMessageBody" | "copiedMsgId"
+  | "deliveryMark" | "withinCustomerWindow" | "setDraft" | "composerRef"
 >;
 
 export function InboxThreadMessageItemFailed(props: FailedProps) {

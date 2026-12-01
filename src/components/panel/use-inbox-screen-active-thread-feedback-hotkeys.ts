@@ -17,23 +17,14 @@ export function useInboxScreenActiveThreadFeedbackHotkeys(input: UseInboxScreenA
   });
 
   useInboxHotkeys({
-    threadQuery: input.threadQuery,
-    setThreadQuery: input.setThreadQuery,
-    arrivalNotice: input.arrivalNotice,
-    setArrivalNotice: input.setArrivalNotice,
-    active: input.active,
-    activeFollowup: input.activeFollowup,
-    resolvingFollow: input.resolvingFollow,
-    resolveFollowAction: input.resolveFollowAction,
-    createCrmHoy: input.createCrmHoy,
-    createCrmTomorrow: input.createCrmTomorrow,
-    advanceActiveCrmStage: input.advanceActiveCrmStage,
-    markActiveCrmHigh: input.markActiveCrmHigh,
-    snoozeActiveCrm: input.snoozeActiveCrm,
-    nextReply: input.nextReply,
-    prevReply: input.prevReply,
-    openNextReply: input.openNextReply,
-    openPrevReply: input.openPrevReply,
+    threadQuery: input.threadQuery, setThreadQuery: input.setThreadQuery,
+    arrivalNotice: input.arrivalNotice, setArrivalNotice: input.setArrivalNotice,
+    active: input.active, activeFollowup: input.activeFollowup,
+    resolvingFollow: input.resolvingFollow, resolveFollowAction: input.resolveFollowAction,
+    createCrmHoy: input.createCrmHoy, createCrmTomorrow: input.createCrmTomorrow,
+    advanceActiveCrmStage: input.advanceActiveCrmStage, markActiveCrmHigh: input.markActiveCrmHigh,
+    snoozeActiveCrm: input.snoozeActiveCrm, nextReply: input.nextReply, prevReply: input.prevReply,
+    openNextReply: input.openNextReply, openPrevReply: input.openPrevReply,
   });
 
   return { feedbackError, feedbackOk, feedbackOkIsWarn };

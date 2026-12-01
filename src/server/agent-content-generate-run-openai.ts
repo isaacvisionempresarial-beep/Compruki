@@ -7,29 +7,12 @@ export async function generateContentDraftsOpenAI(facts: ProductFacts): Promise<
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const completion = await chatJsonCompletion({
-      system: CONTENT_DRAFT_SYSTEM,
-      user: contentDraftUserPayload(facts),
-      maxTokens: 1000,
+      system: CONTENT_DRAFT_SYSTEM, user: contentDraftUserPayload(facts), maxTokens: 1000,
     });
-    if (!completion.ok) {
-      const pack = templatePack(facts);
-      rememberContentPreview(facts.sku, pack);
-      return pack;
-    }
-
-    const parsed = parseOpenAIDrafts(completion.text, facts);
-    if (!parsed) {
-      const pack = templatePack(facts);
-      rememberContentPreview(facts.sku, pack);
-      return pack;
-    }
-
-    const pack: DraftPack = {
-      facts,
-      drafts: parsed,
-      costEstimateCop: completion.costEstimateCop,
-      via: "openai",
-    };
+    const parsed = completion.ok ? parseOpenAIDrafts(completion.text, facts) : null;
+    const pack: DraftPack = completion.ok && parsed
+      ? { facts, drafts: parsed, costEstimateCop: completion.costEstimateCop, via: "openai" }
+      : templatePack(facts);
     rememberContentPreview(facts.sku, pack);
     return pack;
   } catch {

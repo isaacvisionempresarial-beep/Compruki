@@ -16,9 +16,7 @@ export function OrderEditorStatusMoney({ order, priceGuides, costGuides }: Order
   return (
     <>
       <p className="mt-2 text-sm font-extrabold tabular-nums">Total guardado {formatCop(order.total)}</p>
-      <p className={cx("mt-1 text-xs leading-5", collectedWithoutCost(order) ? "text-warning" : "text-muted")}>
-        {moneyNote(order, margin)}
-      </p>
+      <p className={cx("mt-1 text-xs leading-5", collectedWithoutCost(order) ? "text-warning" : "text-muted")}>{moneyNote(order, margin)}</p>
       {priceStay ? <p className="mt-2 text-sm leading-5 text-warning">{priceStay}</p> : null}
       {costNote ? <p className="mt-2 text-sm leading-5 text-warning">{costNote}</p> : null}
       {copyNote ? <p className="mt-1 text-sm leading-5">{copyNote}</p> : null}

@@ -1,11 +1,7 @@
 import { ConnectionsProbePanelResult } from "@/components/panel/connections-probe-panel-result";
 import type { DropiProbe } from "@/server/dropi-read";
 
-export function ConnectionsProbePanel({
-  probe,
-  action,
-  pending,
-}: {
+export function ConnectionsProbePanel({ probe, action, pending }: {
   probe: DropiProbe | null;
   action: (payload: FormData) => void;
   pending: boolean;

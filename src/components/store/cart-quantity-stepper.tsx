@@ -3,10 +3,7 @@
 import { CartQuantityStepperInput } from "@/components/store/cart-quantity-stepper-input";
 
 export function CartQuantityStepper({ title, variantLabel, quantity, draft, onDraftChange, onQuantity }: {
-  title: string;
-  variantLabel: string;
-  quantity: number;
-  draft: string;
+  title: string; variantLabel: string; quantity: number; draft: string;
   onDraftChange: (value: string) => void;
   onQuantity: (amount: number) => void;
 }) {
@@ -19,9 +16,7 @@ export function CartQuantityStepper({ title, variantLabel, quantity, draft, onDr
         aria-label={`Disminuir cantidad de ${label}`}
         title="Cambiarla no registra pedido ni cobra."
         onClick={() => onQuantity(Math.max(1, quantity - 1))}
-      >
-        −
-      </button>
+      >−</button>
       <CartQuantityStepperInput label={label} quantity={quantity} draft={draft} onDraftChange={onDraftChange} onQuantity={onQuantity} />
       <button
         type="button"
@@ -29,9 +24,7 @@ export function CartQuantityStepper({ title, variantLabel, quantity, draft, onDr
         aria-label={`Aumentar cantidad de ${label}`}
         title="Cambiarla no registra pedido ni cobra."
         onClick={() => onQuantity(Math.min(5, quantity + 1))}
-      >
-        +
-      </button>
+      >+</button>
     </div>
   );
 }

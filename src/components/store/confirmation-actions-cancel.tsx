@@ -7,23 +7,19 @@ import { cancelInitial } from "@/components/store/confirmation-shared";
 import { CustomerCancelTools } from "@/components/store/confirmation-actions-cancel-tools";
 
 export function CustomerCancel({ order, token }: { order: CustomerOrder; token: string }) {
-  const [state, action, pending] = useActionState(cancelCustomerOrderAction, cancelInitial);
-  const [reason, setReason] = useState("");
+  const [state, action, pending] = useActionState(cancelCustomerOrderAction, cancelInitial), [reason, setReason] = useState("");
   const next = reason.trim().replace(/\s+/g, " ");
   const canSave = Boolean(next) && next.length <= 160;
   const preview = canSave ? customerStatusNote("cancelado", next, true, order.collected) : null;
 
   return (
     <form action={action} className="rounded-[10px] border border-line bg-canvas px-3 py-2">
-      <input type="hidden" name="orderId" value={order.id} />
-      <input type="hidden" name="token" value={token} />
+      <input type="hidden" name="orderId" value={order.id} /><input type="hidden" name="token" value={token} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cancelar</p>
       <label className="mt-0.5 block text-sm font-semibold" htmlFor="cancel-reason">
         Cancelar este pedido
         <textarea
-          id="cancel-reason" name="reason" rows={3} maxLength={160}
-          value={reason}
-          onChange={(event) => setReason(event.target.value)}
+          id="cancel-reason" name="reason" rows={3} maxLength={160} value={reason} onChange={(event) => setReason(event.target.value)}
           className="mt-1 min-h-20 w-full rounded-[10px] border border-line bg-card px-3 py-2 text-sm font-normal leading-5 focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none"
         />
       </label>

@@ -6,11 +6,7 @@ import { appendOrderHistory } from "@/server/order-store";
 type Supabase = ReturnType<typeof createAdminSupabase>;
 
 export async function insertBlockedDropiJob(
-  supabase: Supabase,
-  tenantId: string,
-  order: { id: string; number: string },
-  idempotencyKey: string,
-  deniedDetail: string,
+  supabase: Supabase, tenantId: string, order: { id: string; number: string }, idempotencyKey: string, deniedDetail: string,
 ): Promise<DropiEnqueueState | null> {
   const job = await supabase.from("integration_jobs").insert({
     tenant_id: tenantId, job_type: "enviar_pedido", status: "bloqueado",

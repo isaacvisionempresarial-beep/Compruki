@@ -3,20 +3,8 @@
 import { formatCop } from "@/lib/format";
 import type { PublicProduct } from "@/server/catalog-store";
 
-export function ProductBuyBoxFormPreview({
-  product,
-  canBuy,
-  cartReady,
-  nextQuantity,
-  already,
-  capped,
-}: {
-  product: PublicProduct;
-  canBuy: boolean;
-  cartReady: boolean;
-  nextQuantity: number;
-  already: number;
-  capped: boolean;
+export function ProductBuyBoxFormPreview({ product, canBuy, cartReady, nextQuantity, already, capped }: {
+  product: PublicProduct; canBuy: boolean; cartReady: boolean; nextQuantity: number; already: number; capped: boolean;
 }) {
   if (!canBuy || !cartReady) return null;
   return (

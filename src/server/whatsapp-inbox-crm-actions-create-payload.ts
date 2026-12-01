@@ -5,10 +5,7 @@ import { dueAtFromInboxPreset, readInboxFollowupPriority } from "@/server/whatsa
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
 
 export async function createFollowupFromConversation(input: {
-  conversation: InboxConversation;
-  formData: FormData;
-  actorName: string;
-  actorUserId: string;
+  conversation: InboxConversation; formData: FormData; actorName: string; actorUserId: string;
 }) {
   const note = String(input.formData.get("note") || "").trim() || "Seguimiento desde Inbox WhatsApp";
   const duePreset = String(input.formData.get("duePreset") || "").trim();
@@ -23,14 +20,9 @@ export async function createFollowupFromConversation(input: {
   const orders = await listOrders().catch(() => []);
   const latestOrder = recentOrdersForPhone(orders, input.conversation.phone).shown[0];
   const result = await createFollowup({
-    phone: phoneKey,
-    customerName: input.conversation.contactName || input.conversation.phone,
-    orderNumber: latestOrder?.number || "",
-    note,
-    stage: input.conversation.pipelineStage,
-    createdBy: input.actorName,
-    dueAt,
-    priority,
+    phone: phoneKey, customerName: input.conversation.contactName || input.conversation.phone,
+    orderNumber: latestOrder?.number || "", note, stage: input.conversation.pipelineStage,
+    createdBy: input.actorName, dueAt, priority,
     assignedTo: assignSelf ? input.actorUserId : "",
   });
   return { result, duePreset };

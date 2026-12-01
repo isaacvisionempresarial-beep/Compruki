@@ -8,11 +8,7 @@ import { useCustomersScreenStateMemos } from "@/components/panel/customers-scree
 import type { UseCustomersScreenStateProps } from "@/components/panel/customers-screen-state-props";
 
 export function useCustomersScreenState({
-  openTasks,
-  contacts,
-  actorUserId,
-  initialBoardFilter,
-  boardBadges,
+  openTasks, contacts, actorUserId, initialBoardFilter, boardBadges,
 }: UseCustomersScreenStateProps) {
   const [boardFilter, setBoardFilter] = useState<BoardFilter>(initialBoardFilter);
   const today = new Date().toISOString().slice(0, 10);
@@ -22,22 +18,8 @@ export function useCustomersScreenState({
   useCustomersBoardFilterUrl(boardFilter);
 
   const { filteredTasks, visibleContacts, byStage, filterCounts } = useCustomersScreenStateMemos({
-    openTasks,
-    contacts,
-    actorUserId,
-    boardFilter,
-    today,
-    panelQuery,
-    panelDigits,
-    boardBadges,
+    openTasks, contacts, actorUserId, boardFilter, today, panelQuery, panelDigits, boardBadges,
   });
 
-  return {
-    boardFilter,
-    setBoardFilter,
-    filteredTasks,
-    visibleContacts,
-    byStage,
-    filterCounts,
-  };
+  return { boardFilter, setBoardFilter, filteredTasks, visibleContacts, byStage, filterCounts };
 }

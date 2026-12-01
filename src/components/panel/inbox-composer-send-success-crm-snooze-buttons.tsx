@@ -4,18 +4,9 @@ import { inboxBtn as btn } from "@/lib/inbox-shared";
 
 type Due = "today" | "tomorrow" | "plus2" | "plus7" | "clear";
 
-export function InboxComposerSendSuccessCrmSnoozeButtons({
-  snoozeActiveCrm,
-  markActiveCrmHigh,
-  savingCrmMeta,
-  high,
-  hasDue,
-}: {
-  snoozeActiveCrm: (due: Due) => void;
-  markActiveCrmHigh: () => void;
-  savingCrmMeta: boolean;
-  high: boolean;
-  hasDue: boolean;
+export function InboxComposerSendSuccessCrmSnoozeButtons({ snoozeActiveCrm, markActiveCrmHigh, savingCrmMeta, high, hasDue }: {
+  snoozeActiveCrm: (due: Due) => void; markActiveCrmHigh: () => void;
+  savingCrmMeta: boolean; high: boolean; hasDue: boolean;
 }) {
   return (
     <>

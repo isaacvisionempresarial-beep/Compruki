@@ -1,10 +1,4 @@
-import {
-  adoptCatalogCosts,
-  attentionQueues,
-  attentionSheetText,
-  catalogCostMix,
-  orderCostCopyNote,
-} from "@/lib/store-order";
+import { adoptCatalogCosts, attentionQueues, attentionSheetText, catalogCostMix, orderCostCopyNote } from "@/lib/store-order";
 import { order } from "@/lib/commerce-rules-fixtures";
 
 export function buildCostoHalfCase() {

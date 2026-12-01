@@ -17,9 +17,7 @@ export async function applyCatalogCostAction(_state: UpdateOrderState, formData:
   if (!result.saved) return { error: null, orderId };
 
   refreshOrderScreens();
-  revalidatePath("/panel/catalogo");
-  revalidatePath("/panel/rentabilidad");
-  revalidatePath("/panel");
+  for (const path of ["/panel/catalogo", "/panel/rentabilidad", "/panel"]) revalidatePath(path);
   return { error: null, orderId };
 }
 
@@ -34,9 +32,7 @@ export async function applySkuCatalogCostAction(_state: SkuCostState, formData: 
   if (result.error) return { error: result.error, saved: 0, scope };
   if (result.saved === 0) return { error: null, saved: 0, scope };
   refreshOrderScreens();
-  revalidatePath("/panel/catalogo");
-  revalidatePath(`/panel/catalogo/${encodeURIComponent(sku.trim().toUpperCase())}`);
-  revalidatePath("/panel/rentabilidad");
-  revalidatePath("/panel");
+  const skuPath = `/panel/catalogo/${encodeURIComponent(sku.trim().toUpperCase())}`;
+  for (const path of ["/panel/catalogo", skuPath, "/panel/rentabilidad", "/panel"]) revalidatePath(path);
   return { error: null, saved: result.saved, scope };
 }

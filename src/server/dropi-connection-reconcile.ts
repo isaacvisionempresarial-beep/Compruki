@@ -17,12 +17,9 @@ export async function reconcileNotedDropiNumbers() {
   const supabase = createAdminSupabase();
   const [orders, links] = await Promise.all([
     listOrders(),
-    supabase
-      .from("provider_order_links")
+    supabase.from("provider_order_links")
       .select("id, order_id, order_number, sync_status, external_order_id, idempotency_key")
-      .eq("tenant_id", tenantId)
-      .eq("provider", "dropi")
-      .limit(200),
+      .eq("tenant_id", tenantId).eq("provider", "dropi").limit(200),
   ]);
   if (links.error) return;
 
@@ -33,8 +30,7 @@ export async function reconcileNotedDropiNumbers() {
     const stableKey = /^[0-9a-f-]{36}$/i.test(order.idempotencyKey);
     const idempotencyKey = link?.idempotency_key || (stableKey ? `dropi:${order.idempotencyKey}` : "");
     if (noted) {
-      if (!idempotencyKey) continue;
-      await applyNotedDropiNumber(supabase, tenantId, order, noted, link, idempotencyKey);
+      if (idempotencyKey) await applyNotedDropiNumber(supabase, tenantId, order, noted, link, idempotencyKey);
       continue;
     }
     if (link?.external_order_id) await clearNotedDropiNumber(supabase, tenantId, order, link, idempotencyKey);

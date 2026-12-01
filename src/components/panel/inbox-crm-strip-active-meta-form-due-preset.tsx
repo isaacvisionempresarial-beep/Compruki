@@ -11,17 +11,11 @@ export function InboxCrmStripActiveMetaFormDuePreset({ activeFollowup, savingCrm
 }) {
   return (
     <select
-      name="duePreset"
-      defaultValue=""
+      name="duePreset" defaultValue="" aria-label="Vencimiento" disabled={savingCrmMeta}
       key={`${activeFollowup.id}-preset-${activeFollowup.dueAt || "none"}`}
-      aria-label="Vencimiento"
       title={inboxCrmStripActiveMetaFormDuePresetTitle(activeFollowup)}
-      disabled={savingCrmMeta}
       className={cx(ctrl, "w-[6.5rem]", activeFollowup.overdue ? "border-danger text-danger" : "")}
-      onChange={(event) => {
-        if (!event.currentTarget.value) return;
-        event.currentTarget.form?.requestSubmit();
-      }}
+      onChange={(event) => { if (event.currentTarget.value) event.currentTarget.form?.requestSubmit(); }}
     >
       <option value="">
         {activeFollowup.dueLabel

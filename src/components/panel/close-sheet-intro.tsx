@@ -1,14 +1,7 @@
 import { closeSpanPhrase } from "@/lib/store-order";
 import type { CloseSheetIntroProps } from "@/components/panel/close-sheet-intro-props";
 
-export function CloseSheetIntro({
-  fieldId,
-  period,
-  basis,
-  drifted,
-  costDrifted,
-  periodShift,
-}: CloseSheetIntroProps) {
+export function CloseSheetIntro({ fieldId, period, basis, drifted, costDrifted, periodShift }: CloseSheetIntroProps) {
   return (
     <>
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Copia</p>

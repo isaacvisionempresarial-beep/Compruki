@@ -17,10 +17,8 @@ export async function listRegisteredStoreAccounts(): Promise<RegisteredStoreAcco
     (profiles ?? []).map((row) => [
       String(row.user_id),
       {
-        displayName: String(row.display_name ?? ""),
-        phone: String(row.phone ?? ""),
-        emailOrderUpdates: row.email_order_updates !== false,
-        createdAt: String(row.created_at ?? ""),
+        displayName: String(row.display_name ?? ""), phone: String(row.phone ?? ""),
+        emailOrderUpdates: row.email_order_updates !== false, createdAt: String(row.created_at ?? ""),
       },
     ]),
   );
@@ -31,10 +29,5 @@ export async function listRegisteredStoreAccounts(): Promise<RegisteredStoreAcco
     orderCountByUser.set(order.customerUserId, (orderCountByUser.get(order.customerUserId) ?? 0) + 1);
   }
 
-  return mapRegisteredStoreAccounts({
-    users: authPage.users ?? [],
-    memberIds,
-    profileByUser,
-    orderCountByUser,
-  });
+  return mapRegisteredStoreAccounts({ users: authPage.users ?? [], memberIds, profileByUser, orderCountByUser });
 }

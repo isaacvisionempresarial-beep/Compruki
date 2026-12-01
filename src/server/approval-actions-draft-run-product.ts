@@ -6,9 +6,7 @@ import { draftQuestionInitial, type DraftQuestionAnswerState } from "@/server/ap
 type Access = { user: { id: string }; actorName: string };
 
 export async function draftOwnerAnswerForOpenQuestion(input: {
-  access: Access;
-  productSku: string;
-  question: string;
+  access: Access; productSku: string; question: string;
 }): Promise<DraftQuestionAnswerState> {
   const product = await getProductBySku(input.productSku);
   if (!product) return { ...draftQuestionInitial, error: `No se encontró la ficha ${input.productSku}.` };
@@ -23,12 +21,9 @@ export async function draftOwnerAnswerForOpenQuestion(input: {
   );
 
   await recordAgentRun({
-    agentId: "AG-05",
-    status: "succeeded",
+    agentId: "AG-05", status: "succeeded",
     summary: `Borrador dueño (${result.via}) · ${input.productSku} · ${input.question.slice(0, 80)}`,
-    costEstimateCop: result.costEstimateCop,
-    createdBy: input.access.user.id,
-    actorName: input.access.actorName,
+    costEstimateCop: result.costEstimateCop, createdBy: input.access.user.id, actorName: input.access.actorName,
   });
 
   return {

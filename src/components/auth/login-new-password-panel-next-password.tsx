@@ -3,9 +3,7 @@
 import { inputClass, LoginField } from "@/components/auth/login-screen-shared";
 
 export function LoginNewPasswordPanelNextPassword({ password, setPassword, visible, setVisible }: {
-  password: string;
-  setPassword: (value: string) => void;
-  visible: boolean;
+  password: string; setPassword: (value: string) => void; visible: boolean;
   setVisible: (value: boolean | ((current: boolean) => boolean)) => void;
 }) {
   return (
@@ -14,14 +12,8 @@ export function LoginNewPasswordPanelNextPassword({ password, setPassword, visib
         <input
           id="new-password"
           title="Escribirla no guarda la contraseña ni cobra."
-          name="password"
-          type={visible ? "text" : "password"}
-          autoComplete="new-password"
-          required
-          minLength={8}
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          className={`${inputClass} pr-20`}
+          name="password" type={visible ? "text" : "password"} autoComplete="new-password" required minLength={8}
+          value={password} onChange={(event) => setPassword(event.target.value)} className={`${inputClass} pr-20`}
         />
         <button
           type="button"

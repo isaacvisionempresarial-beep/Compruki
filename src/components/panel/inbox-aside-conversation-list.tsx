@@ -16,9 +16,7 @@ export function InboxAsideConversationList({ visible, conversations, crmById, ac
   return (
     <ul className="min-h-0 flex-1 overflow-y-auto">
       {visible.length === 0 ? (
-        <li className="px-2.5 py-3 text-[11px] text-muted">
-          {conversations.length === 0 ? "Sin chats." : "Nada con esa búsqueda/filtro."}
-        </li>
+        <li className="px-2.5 py-3 text-[11px] text-muted">{conversations.length === 0 ? "Sin chats." : "Nada con esa búsqueda/filtro."}</li>
       ) : (
         visible.map((item) => (
           <InboxAsideListItem

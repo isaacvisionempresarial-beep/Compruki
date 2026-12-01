@@ -11,8 +11,7 @@ import { ProductQuestionPanelIntro } from "@/components/store/product-question-p
 const handoffInitial: SendProductQuestionState = { error: null, message: null };
 
 export function ProductQuestion({ product }: { product: PublicProduct }) {
-  const [question, setQuestion] = useState("");
-  const [reply, setReply] = useState<string | null>(null);
+  const [question, setQuestion] = useState(""), [reply, setReply] = useState<string | null>(null);
   const [handoffState, handoffAction, handoffPending] = useActionState(sendProductQuestionAction, handoffInitial);
   const canAsk = Boolean(question.trim());
   const needsHandoff = Boolean(reply && productQuestionNeedsHandoff(reply));
@@ -29,12 +28,8 @@ export function ProductQuestion({ product }: { product: PublicProduct }) {
       <ProductQuestionAskForm question={question} setQuestion={setQuestion} setReply={setReply} canAsk={canAsk} onAsk={ask} />
       {reply ? <p role="status" className="mt-3 text-xs leading-5 whitespace-pre-line text-ink">{reply}</p> : null}
       <ProductQuestionHandoff
-        product={product}
-        question={question}
-        needsHandoff={needsHandoff}
-        handoffState={handoffState}
-        handoffAction={handoffAction}
-        handoffPending={handoffPending}
+        product={product} question={question} needsHandoff={needsHandoff}
+        handoffState={handoffState} handoffAction={handoffAction} handoffPending={handoffPending}
       />
     </section>
   );

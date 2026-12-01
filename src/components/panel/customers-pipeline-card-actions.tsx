@@ -5,12 +5,7 @@ import { crmBtn as btn } from "@/components/panel/customers-screen-shared";
 import { PipelineCardActionForms } from "@/components/panel/customers-pipeline-card-actions-forms";
 import type { FollowupTask } from "@/server/followups";
 
-export function PipelineCardActions({
-  task,
-  crmProReady,
-  canOpenInbox,
-  boardFilterField,
-}: {
+export function PipelineCardActions({ task, crmProReady, canOpenInbox, boardFilterField }: {
   task: FollowupTask;
   crmProReady: boolean;
   canOpenInbox: boolean;

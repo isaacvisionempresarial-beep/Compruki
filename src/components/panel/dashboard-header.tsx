@@ -4,14 +4,7 @@ import { DashboardHeaderNav } from "@/components/panel/dashboard-header-nav";
 import type { DashboardHeaderProps } from "@/components/panel/dashboard-header-props";
 
 export function DashboardHeader({
-  greetingName,
-  canManageOrderMoney,
-  orderWorkYours,
-  canOpenInbox,
-  ops,
-  agentPendingSummary,
-  agentPendingCount,
-  syncWorkCount,
+  greetingName, canManageOrderMoney, orderWorkYours, canOpenInbox, ops, agentPendingSummary, agentPendingCount, syncWorkCount,
 }: DashboardHeaderProps) {
   return (
     <header className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-3 sm:px-4">
@@ -26,12 +19,8 @@ export function DashboardHeader({
         </div>
         <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto pb-0.5">
           <DashboardHeaderNav
-            orderWorkYours={orderWorkYours}
-            canOpenInbox={canOpenInbox}
-            ops={ops}
-            agentPendingSummary={agentPendingSummary}
-            agentPendingCount={agentPendingCount}
-            syncWorkCount={syncWorkCount}
+            orderWorkYours={orderWorkYours} canOpenInbox={canOpenInbox} ops={ops}
+            agentPendingSummary={agentPendingSummary} agentPendingCount={agentPendingCount} syncWorkCount={syncWorkCount}
           />
         </div>
       </div>

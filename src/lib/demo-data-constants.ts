@@ -23,14 +23,8 @@ export const STATUS_LABEL: Record<OrderStatus, string> = {
 };
 
 export const STATUS_SEQUENCE: OrderStatus[] = [
-  "pendiente_confirmacion",
-  "confirmado",
-  "en_preparacion",
-  "en_transporte",
-  "entregado",
-  "devuelto",
-  "incidencia",
-  "cancelado",
+  "pendiente_confirmacion", "confirmado", "en_preparacion", "en_transporte",
+  "entregado", "devuelto", "incidencia", "cancelado",
 ];
 
 export type Period = "hoy" | "7d" | "30d";

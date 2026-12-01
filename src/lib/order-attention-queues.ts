@@ -11,12 +11,7 @@ export function attentionQueues<T extends AttentionOrder>(orders: T[], guides: S
   const defs = attentionQueueDefs<T>(guides, canManageOrderMoney, costGuides);
 
   const claimed = new Set<string>();
-  const ordered = canManageOrderMoney
-    ? defs
-    : [
-        ...defs.filter((def) => !attentionQueueIsOwnerMoney(def.id)),
-        ...defs.filter((def) => attentionQueueIsOwnerMoney(def.id)),
-      ];
+  const ordered = canManageOrderMoney ? defs : [...defs.filter((def) => !attentionQueueIsOwnerMoney(def.id)), ...defs.filter((def) => attentionQueueIsOwnerMoney(def.id))];
   return ordered
     .map((def) => {
       const rows: AttentionRow<T>[] = [];

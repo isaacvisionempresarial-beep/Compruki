@@ -2,8 +2,7 @@ import { useMemo, useState } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
 
 export function useStoreHomeFilters(products: PublicProduct[]) {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("todas");
+  const [query, setQuery] = useState(""), [category, setCategory] = useState("todas");
   const categories = useMemo(() => {
     const seen = new Map<string, string>();
     for (const product of products) {
@@ -24,15 +23,8 @@ export function useStoreHomeFilters(products: PublicProduct[]) {
       if (!needle) return true;
       const sizes = product.variants.join(" ");
       const sizeWord = product.sizeKind === "tamano" ? "tamaño tamaños" : product.sizeKind === "talla" ? "talla tallas" : "";
-      return (
-        key.includes(needle) ||
-        product.title.toLocaleLowerCase("es").includes(needle) ||
-        product.sku.toLocaleLowerCase("es").includes(needle) ||
-        product.highlights.toLocaleLowerCase("es").includes(needle) ||
-        product.answers.toLocaleLowerCase("es").includes(needle) ||
-        sizes.toLocaleLowerCase("es").includes(needle) ||
-        sizeWord.includes(needle)
-      );
+      const fields = [key, product.title, product.sku, product.highlights, product.answers, sizes];
+      return fields.some((field) => field.toLocaleLowerCase("es").includes(needle)) || sizeWord.includes(needle);
     });
   }, [products, query, category]);
   return { query, setQuery, category, setCategory, categories, hasUncategorized, visible };

@@ -6,16 +6,8 @@ type State = ReturnType<typeof useCustomersScreenState>;
 
 export function customersScreenBodyProps(props: CustomersScreenProps, state: State) {
   const {
-    accounts = [],
-    contacts,
-    openTasks,
-    assignees = [],
-    tableReady,
-    pipelineReady = true,
-    crmProReady = false,
-    priority = null,
-    ag07Enabled = true,
-    canOpenInbox = true,
+    accounts = [], contacts, openTasks, assignees = [], tableReady, pipelineReady = true,
+    crmProReady = false, priority = null, ag07Enabled = true, canOpenInbox = true,
   } = props;
 
   return {

@@ -1,12 +1,6 @@
 "use client";
 
-export function ProductEditorMediaVideo({
-  productSku,
-  videoPreview,
-  savedVideo,
-  clearVideo,
-  setClearVideo,
-}: {
+export function ProductEditorMediaVideo({ productSku, videoPreview, savedVideo, clearVideo, setClearVideo }: {
   productSku: string | undefined;
   videoPreview: string | null;
   savedVideo: boolean;

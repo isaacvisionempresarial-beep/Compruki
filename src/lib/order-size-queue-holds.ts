@@ -6,10 +6,7 @@ import { variantFits } from "@/lib/catalog";
 
 type SizeLine = { sku: string; title: string; variant?: string; sizeKind?: SizeKind };
 
-export function pendingSizeHolds(
-  orders: Array<{ status: OrderStatus; lines: SizeLine[] }>,
-  guides: SizeGuide[],
-) {
+export function pendingSizeHolds(orders: Array<{ status: OrderStatus; lines: SizeLine[] }>, guides: SizeGuide[]) {
   const counts = new Map<string, { orders: number; kind: SizeKind }>();
   for (const order of orders) {
     if (!canEditLines(order)) continue;

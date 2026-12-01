@@ -17,15 +17,10 @@ export function useInboxTemplateState({ templates, activeContactName }: {
     setTemplateKey((current) => current || defaultTemplateKey);
   }, [defaultTemplateKey]);
 
-  const { selectedTemplate, templatePositions, templateValuesJoined } = useInboxTemplateStateDerived({
-    templates,
-    templateKey,
-    templateVarValues,
-  });
+  const { selectedTemplate, templatePositions, templateValuesJoined } = useInboxTemplateStateDerived({ templates, templateKey, templateVarValues });
 
   useEffect(() => {
-    const firstName =
-      (activeContactName || "").trim().split(/\s+/).filter(Boolean)[0] || "";
+    const firstName = (activeContactName || "").trim().split(/\s+/).filter(Boolean)[0] || "";
     setTemplateVarValues((prev) => {
       const next: Record<string, string> = {};
       for (const position of templatePositions) {
@@ -38,8 +33,5 @@ export function useInboxTemplateState({ templates, activeContactName }: {
     });
   }, [templateKey, selectedTemplate?.body, activeContactName, templatePositions]);
 
-  return {
-    templateKey, setTemplateKey, templateVarValues, setTemplateVarValues,
-    selectedTemplate, templatePositions, templateValuesJoined,
-  };
+  return { templateKey, setTemplateKey, templateVarValues, setTemplateVarValues, selectedTemplate, templatePositions, templateValuesJoined };
 }

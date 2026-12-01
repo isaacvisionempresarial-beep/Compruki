@@ -2,6 +2,7 @@ import type { PhoneOrderChip } from "@/lib/crm-contacts";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 import type { InboxReplyDraft } from "@/server/agent-inbox-draft-types";
 import { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template";
+import { INBOX_DRAFT_OPENAI_SYSTEM } from "@/server/agent-inbox-draft-openai-system";
 
 export async function generateInboxReplyWithOpenAI(input: {
   contactName: string;
@@ -14,15 +15,7 @@ export async function generateInboxReplyWithOpenAI(input: {
     dir: msg.direction === "inbound" ? "cliente" : "tienda", type: msg.messageType, text: msg.body.slice(0, 180),
   }));
   const completion = await chatJsonCompletion({
-    system: [
-      "Eres AG-07 Gestor de Clientes de COMPRUKI (Inbox WhatsApp, Colombia).",
-      "Devuelve SOLO JSON: {message:string}.",
-      "message: respuesta corta ≤400 chars, tono claro y respetuoso, español de Colombia.",
-      "No inventes guías, fechas de entrega, pagos cobrados ni descuentos.",
-      "Pago contra entrega. Nadie cobra en la tienda web. No menciones Dropi, OpenAI ni que eres una IA.",
-      "Si botQueue es handoff/escalated, habla como asesor humano que tomó el chat (sin decir «bot»).",
-      "Esto es un borrador: un humano lo revisa y envía.",
-    ].join(" "),
+    system: INBOX_DRAFT_OPENAI_SYSTEM,
     user: JSON.stringify({
       firstName: firstNameFrom(input.contactName) || null,
       orders: input.orders.slice(0, 3),

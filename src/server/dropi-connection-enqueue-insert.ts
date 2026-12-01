@@ -4,16 +4,10 @@ import { missingTable } from "@/server/dropi-connection-core";
 
 type Supabase = ReturnType<typeof createAdminSupabase>;
 
-export {
-  insertBlockedDropiJob,
-  noteQueuedDropiHistory,
-} from "@/server/dropi-connection-enqueue-insert-job";
+export { insertBlockedDropiJob, noteQueuedDropiHistory } from "@/server/dropi-connection-enqueue-insert-job";
 
 export async function insertBlockedDropiLink(
-  supabase: Supabase,
-  tenantId: string,
-  order: { id: string; number: string },
-  idempotencyKey: string,
+  supabase: Supabase, tenantId: string, order: { id: string; number: string }, idempotencyKey: string,
 ): Promise<{ error: DropiEnqueueState | null; alreadyQueued: boolean }> {
   const inserted = await supabase.from("provider_order_links").insert({
     tenant_id: tenantId,
@@ -25,9 +19,7 @@ export async function insertBlockedDropiLink(
     sync_status: "bloqueado",
   });
   if (inserted.error) {
-    if (inserted.error.code === "23505") {
-      return { error: null, alreadyQueued: true };
-    }
+    if (inserted.error.code === "23505") return { error: null, alreadyQueued: true };
     return {
       error: {
         error: missingTable(inserted.error.message)

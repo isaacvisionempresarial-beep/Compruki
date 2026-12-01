@@ -10,13 +10,9 @@ export const dynamic = "force-dynamic";
 
 export { generateMetadata } from "@/app/tienda/pedido/[id]/order-page-metadata";
 
-export default async function OrderPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ t?: string; nuevo?: string; ya?: string }>;
-}) {
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string; nuevo?: string; ya?: string }> };
+
+export default async function OrderPage({ params, searchParams }: Props) {
   const { id } = await params;
   const { t, nuevo, ya } = await searchParams;
   const order = await getOrder(id);
@@ -25,14 +21,8 @@ export default async function OrderPage({
   const { images, sizes } = publicOrderMedia(published);
   return (
     <ConfirmationScreen
-      order={toCustomerOrder(order)}
-      justPlaced={nuevo === "1"}
-      repeated={ya === "1"}
-      images={images}
-      sizes={sizes}
-      token={t}
-      storeName={identity.name}
-      storeWhatsapp={identity.whatsapp}
+      order={toCustomerOrder(order)} justPlaced={nuevo === "1"} repeated={ya === "1"}
+      images={images} sizes={sizes} token={t} storeName={identity.name} storeWhatsapp={identity.whatsapp}
     />
   );
 }

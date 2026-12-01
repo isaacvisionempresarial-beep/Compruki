@@ -12,23 +12,12 @@ export function CheckoutDeliverySection({
       <CheckoutDeliverySectionHeading />
       <div className="mt-2 grid grid-cols-12 gap-x-2 gap-y-2">
         <CheckoutDeliveryPersonFields
-          customerName={customerName}
-          setCustomerName={setCustomerName}
-          phone={phone}
-          setPhone={setPhone}
-          documentId={documentId}
-          setDocumentId={setDocumentId}
+          customerName={customerName} setCustomerName={setCustomerName} phone={phone} setPhone={setPhone}
+          documentId={documentId} setDocumentId={setDocumentId}
         />
         <CheckoutDeliveryPlaceFields
-          department={department}
-          setDepartment={setDepartment}
-          city={city}
-          setCity={setCity}
-          address={address}
-          setAddress={setAddress}
-          reference={reference}
-          setReference={setReference}
-          cities={cities}
+          department={department} setDepartment={setDepartment} city={city} setCity={setCity}
+          address={address} setAddress={setAddress} reference={reference} setReference={setReference} cities={cities}
         />
       </div>
     </section>

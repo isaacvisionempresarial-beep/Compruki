@@ -8,13 +8,8 @@ import type { MouseEvent, ReactNode } from "react";
 export function PanelMenuLink({
   href, title, className, children, onCloseMenu, "aria-current": ariaCurrent, "aria-label": ariaLabel,
 }: {
-  href: string;
-  title?: string;
-  className?: string;
-  children: ReactNode;
-  onCloseMenu?: () => void;
-  "aria-current"?: "page" | undefined;
-  "aria-label"?: string;
+  href: string; title?: string; className?: string; children: ReactNode; onCloseMenu?: () => void;
+  "aria-current"?: "page" | undefined; "aria-label"?: string;
 }) {
   const router = useRouter();
 
@@ -29,13 +24,8 @@ export function PanelMenuLink({
 
   return (
     <Link
-      href={href}
-      target="_self"
-      title={title}
-      aria-current={ariaCurrent}
-      aria-label={ariaLabel}
-      className={className}
-      onClick={go}
+      href={href} target="_self" title={title} aria-current={ariaCurrent}
+      aria-label={ariaLabel} className={className} onClick={go}
     >
       {children}
     </Link>

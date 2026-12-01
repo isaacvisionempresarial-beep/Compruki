@@ -7,13 +7,7 @@ import { UsersRolesPanelTabs } from "@/components/panel/users-roles-panel-tabs";
 import type { TeamRole } from "@/server/team";
 
 export function UsersRolesPanel({
-  roles,
-  activeRoles,
-  saveRoleAction,
-  savingRole,
-  createAction,
-  creating,
-  initialSelectedRoleId,
+  roles, activeRoles, saveRoleAction, savingRole, createAction, creating, initialSelectedRoleId,
 }: {
   roles: TeamRole[];
   activeRoles: TeamRole[];

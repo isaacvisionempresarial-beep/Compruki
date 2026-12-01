@@ -4,10 +4,7 @@ import { parseOpenAIOrderPrepare } from "@/server/agent-order-prepare-parse";
 import type { OrderPreparePack } from "@/server/agent-order-prepare-types";
 import { ORDER_PREPARE_SYSTEM, orderPrepareUserPayload } from "@/server/agent-order-prepare-generate-openai-prompt";
 
-export async function generateOrderPrepareViaOpenAI(
-  order: StoreOrder,
-  template: OrderPreparePack,
-): Promise<OrderPreparePack> {
+export async function generateOrderPrepareViaOpenAI(order: StoreOrder, template: OrderPreparePack): Promise<OrderPreparePack> {
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const completion = await chatJsonCompletion({
@@ -15,21 +12,17 @@ export async function generateOrderPrepareViaOpenAI(
       user: JSON.stringify(orderPrepareUserPayload(order, template)),
       maxTokens: 550,
     });
-
     const parsed = completion.ok ? parseOpenAIOrderPrepare(completion.text) : null;
     if (!completion.ok || !parsed) {
       rememberOrderPrepare(template);
       return template;
     }
-
     const pack: OrderPreparePack = {
       orderNumber: order.number,
       ready: (parsed.blockers.length === 0 ? template.blockers : parsed.blockers).length === 0,
       blockers: parsed.blockers.length > 0 ? parsed.blockers : template.blockers,
-      checklist: parsed.checklist,
-      handoffText: template.handoffText,
-      via: "openai",
-      costEstimateCop: completion.costEstimateCop,
+      checklist: parsed.checklist, handoffText: template.handoffText,
+      via: "openai", costEstimateCop: completion.costEstimateCop,
     };
     rememberOrderPrepare(pack);
     return pack;

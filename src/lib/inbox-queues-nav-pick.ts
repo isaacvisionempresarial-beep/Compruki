@@ -4,14 +4,8 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 export function pickNavQueue(
   filter: InboxFilterId,
   queues: {
-    awaitingQueue: InboxConversation[];
-    urgentQueue: InboxConversation[];
-    templateQueue: InboxConversation[];
-    crmQueue: InboxConversation[];
-    overdueQueue: InboxConversation[];
-    crmHighQueue: InboxConversation[];
-    crmMineQueue: InboxConversation[];
-    crmTodayQueue: InboxConversation[];
+    awaitingQueue: InboxConversation[]; urgentQueue: InboxConversation[]; templateQueue: InboxConversation[]; crmQueue: InboxConversation[];
+    overdueQueue: InboxConversation[]; crmHighQueue: InboxConversation[]; crmMineQueue: InboxConversation[]; crmTodayQueue: InboxConversation[];
   },
 ) {
   const navIsCrm = isCrmNavFilter(filter);

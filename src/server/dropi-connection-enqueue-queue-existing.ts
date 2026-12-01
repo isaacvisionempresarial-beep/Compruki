@@ -10,11 +10,8 @@ export async function readExistingDropiQueueLink(orderId: string): Promise<
   const tenantId = await getPilotTenantId();
   const supabase = createAdminSupabase();
   const existing = await supabase
-    .from("provider_order_links")
-    .select("id, external_order_id")
-    .eq("tenant_id", tenantId)
-    .eq("provider", "dropi")
-    .eq("order_id", orderId)
+    .from("provider_order_links").select("id, external_order_id")
+    .eq("tenant_id", tenantId).eq("provider", "dropi").eq("order_id", orderId)
     .maybeSingle();
   if (existing.error) {
     return {
@@ -27,9 +24,7 @@ export async function readExistingDropiQueueLink(orderId: string): Promise<
     };
   }
   return {
-    error: null,
-    tenantId,
-    supabase,
+    error: null, tenantId, supabase,
     alreadyQueued: Boolean(existing.data),
     reconciled: Boolean(existing.data?.external_order_id),
   };

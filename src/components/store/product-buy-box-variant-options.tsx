@@ -1,9 +1,7 @@
 import type { PublicProduct } from "@/server/catalog-store";
 
 export function ProductBuyBoxVariantOptions({ product, variant, onVariantChange }: {
-  product: PublicProduct;
-  variant: string;
-  onVariantChange: (value: string) => void;
+  product: PublicProduct; variant: string; onVariantChange: (value: string) => void;
 }) {
   return (
     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -20,13 +18,8 @@ export function ProductBuyBoxVariantOptions({ product, variant, onVariantChange 
           >
             <input
               type="radio" name="variant" value={name} checked={selected}
-              title={
-                product.sizeKind === "tamano"
-                  ? "Elegirlo no cambia el precio publicado ni crea un pedido."
-                  : "Elegirla no cambia el precio publicado ni crea un pedido."
-              }
-              className="sr-only"
-              onChange={() => onVariantChange(name)}
+              title={`Elegir${product.sizeKind === "tamano" ? "lo" : "la"} no cambia el precio publicado ni crea un pedido.`}
+              className="sr-only" onChange={() => onVariantChange(name)}
             />
             {product.sizeKind === "tamano" ? `Tamaño ${name}` : `Talla ${name}`}
           </label>

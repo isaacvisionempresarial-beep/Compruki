@@ -8,11 +8,7 @@ import { plain } from "@/app/api/whatsapp/webhook/route-plain";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-/**
- * Verificación del webhook (Meta → Compruki).
- * Tiene que responder el challenge sin importar Supabase: si este GET se
- * cuelga, el edge devuelve 504 y Meta no guarda el callback.
- */
+/** Verificación del webhook (Meta → Compruki). Responde el challenge sin Supabase: si este GET se cuelga, el edge da 504 y Meta no guarda el callback. */
 export async function GET(request: Request) {
   try {
     if (!metaWaConfigured()) return plain("WhatsApp no configurado", 503);

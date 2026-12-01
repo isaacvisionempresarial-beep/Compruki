@@ -12,27 +12,20 @@ export async function runSaveContentDraftAction(access: Access, formData: FormDa
   const sku = String(formData.get("sku") ?? "");
   const sourceRaw = String(formData.get("source") ?? "").trim();
   const result = await saveContentDraft({
-    sku,
-    channel,
-    title: String(formData.get("title") ?? ""),
-    body: String(formData.get("body") ?? ""),
-    cta: String(formData.get("cta") ?? ""),
-    source: sourceRaw === "openai" ? "openai" : "plantilla",
-    createdBy: access.user.id,
-    authorName: access.actorName,
+    sku, channel,
+    title: String(formData.get("title") ?? ""), body: String(formData.get("body") ?? ""),
+    cta: String(formData.get("cta") ?? ""), source: sourceRaw === "openai" ? "openai" : "plantilla",
+    createdBy: access.user.id, authorName: access.actorName,
   });
-
   if (result.error || !result.draft) {
     const summary = `Guardar borrador falló · ${sku || "sin SKU"} · ${channel || "sin canal"} · ${result.error ?? "error"}`;
     await recordAgentRun({ agentId: "AG-03", status: "failed", summary, createdBy: access.user.id, actorName: access.actorName });
     return { error: result.error ?? "No se pudo guardar el borrador.", message: null };
   }
-
   await recordAgentRun({
     agentId: "AG-03", status: "succeeded", createdBy: access.user.id, actorName: access.actorName,
     summary: `Borrador guardado · pendiente revisión humana · no se publicó · el precio no cambió · ${result.draft.productSku} · ${result.draft.channel}`,
   });
-
   revalidatePath("/panel/agentes");
   revalidatePath("/panel");
   return {

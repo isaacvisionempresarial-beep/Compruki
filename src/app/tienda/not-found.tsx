@@ -3,8 +3,7 @@ import { StatusPage } from "@/components/status-page";
 
 export const metadata: Metadata = {
   title: "No encontrado",
-  description:
-    "Ese producto o pedido no está en la tienda. Puedes volver al catálogo o consultar con número y celular.",
+  description: "Ese producto o pedido no está en la tienda. Puedes volver al catálogo o consultar con número y celular.",
 };
 
 export default function StoreNotFound() {
@@ -19,18 +18,9 @@ export default function StoreNotFound() {
         { href: "/tienda/carrito", label: "Ver carrito", title: "Abrirlo no cobra ni registra un pedido." },
       ]}
       asideItems={[
-        {
-          label: "Productos",
-          text: "Solo se muestran los publicados y revisados por la tienda. El precio publicado no cambia.",
-        },
-        {
-          label: "Pedidos",
-          text: "Se abren con el número y el celular de la entrega. Sin guía ni fecha exacta.",
-        },
-        {
-          label: "Pago",
-          text: "Nadie cobra en COMPRUKI. Pagas al recibir el precio publicado. Confirmar no cobra.",
-        },
+        { label: "Productos", text: "Solo se muestran los publicados y revisados por la tienda. El precio publicado no cambia." },
+        { label: "Pedidos", text: "Se abren con el número y el celular de la entrega. Sin guía ni fecha exacta." },
+        { label: "Pago", text: "Nadie cobra en COMPRUKI. Pagas al recibir el precio publicado. Confirmar no cobra." },
       ]}
     />
   );

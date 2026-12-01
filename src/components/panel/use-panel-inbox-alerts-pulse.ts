@@ -17,14 +17,10 @@ export function usePanelInboxAlertsPulse(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
-    const tick = () =>
-      void runPanelInboxAlertsPulseTick({ cancelled: () => cancelled, pathname, prevUnread, primed, setToast });
-
+    const tick = () => void runPanelInboxAlertsPulseTick({ cancelled: () => cancelled, pathname, prevUnread, primed, setToast });
     tick();
     const id = window.setInterval(tick, 4_000);
-    const onVis = () => {
-      if (document.visibilityState === "visible") tick();
-    };
+    const onVis = () => { if (document.visibilityState === "visible") tick(); };
     document.addEventListener("visibilitychange", onVis);
     return () => {
       cancelled = true;

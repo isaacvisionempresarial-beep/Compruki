@@ -17,18 +17,13 @@ export async function placeOrderAction(_state: PlaceOrderState, formData: FormDa
   const parsed = parsePlaceOrderLines(formData);
   if ("error" in parsed) return { error: parsed.error };
 
+  const field = (name: string) => String(formData.get(name) ?? "");
   const result = await placeOrder(
     {
-      idempotencyKey: String(formData.get("idempotencyKey") ?? ""),
-      customerName: String(formData.get("customerName") ?? ""),
-      phone: normalizePhone(String(formData.get("phone") ?? "")),
-      document: String(formData.get("document") ?? ""),
-      city: String(formData.get("city") ?? ""),
-      department: String(formData.get("department") ?? ""),
-      address: String(formData.get("address") ?? ""),
-      reference: String(formData.get("reference") ?? ""),
-      accepted: formData.get("accepted") === "on",
-      lines: parsed.lines,
+      idempotencyKey: field("idempotencyKey"), customerName: field("customerName"),
+      phone: normalizePhone(field("phone")), document: field("document"),
+      city: field("city"), department: field("department"), address: field("address"), reference: field("reference"),
+      accepted: formData.get("accepted") === "on", lines: parsed.lines,
       campaignSkus: campaignSkusFrom(formData.get("campaignSkus")),
     },
     { userId: session.user.id, email: session.profile.email || session.user.email || "" },

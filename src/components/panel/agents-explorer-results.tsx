@@ -16,9 +16,7 @@ export function AgentsExplorerResults({ explorer }: { explorer: ExplorerShortlis
         <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Lectura</p>
           <ul className="mt-1.5 space-y-1.5 text-sm text-muted">
-            {explorer.bullets.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
+            {explorer.bullets.map((line) => <li key={line}>{line}</li>)}
           </ul>
         </div>
       ) : null}
@@ -29,9 +27,7 @@ export function AgentsExplorerResults({ explorer }: { explorer: ExplorerShortlis
         </div>
       ) : (
         <ul className="mt-3 grid gap-2 md:grid-cols-2">
-          {explorer.results.map((product) => (
-            <AgentsExplorerResultsCard key={product.sku} product={product} />
-          ))}
+          {explorer.results.map((product) => <AgentsExplorerResultsCard key={product.sku} product={product} />)}
         </ul>
       )}
     </>

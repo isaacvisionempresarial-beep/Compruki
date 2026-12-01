@@ -2,12 +2,7 @@ import { ConnectionsPlatformOpenAIProbe } from "@/components/panel/connections-p
 import type { ConnectionsPlatformOpenAIProps } from "@/components/panel/connections-platform-openai-props";
 
 export function ConnectionsPlatformOpenAI({
-  openaiConnected,
-  openaiKeyConfigured,
-  canProbeOpenAI,
-  openaiProbe,
-  openaiAction,
-  openaiPending,
+  openaiConnected, openaiKeyConfigured, canProbeOpenAI, openaiProbe, openaiAction, openaiPending,
 }: ConnectionsPlatformOpenAIProps) {
   return (
     <li className="rounded-[10px] border border-line px-3 py-2 sm:col-span-2">
@@ -28,10 +23,7 @@ export function ConnectionsPlatformOpenAI({
               : "Falta OPENAI_API_KEY en el servidor. El checkout no depende de OpenAI.")}
       </p>
       <ConnectionsPlatformOpenAIProbe
-        canProbeOpenAI={canProbeOpenAI}
-        openaiAction={openaiAction}
-        openaiPending={openaiPending}
-        openaiProbe={openaiProbe}
+        canProbeOpenAI={canProbeOpenAI} openaiAction={openaiAction} openaiPending={openaiPending} openaiProbe={openaiProbe}
       />
     </li>
   );

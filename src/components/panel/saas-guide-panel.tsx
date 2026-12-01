@@ -1,6 +1,7 @@
 "use client";
 
 import type { SaasGuide } from "@/server/agent-saas-guide";
+import { SaasGuidePanelOff } from "@/components/panel/saas-guide-panel-off";
 import { SaasGuidePanelForm } from "@/components/panel/saas-guide-panel-form";
 import { SaasGuidePanelResult } from "@/components/panel/saas-guide-panel-result";
 
@@ -23,13 +24,7 @@ export function SaasGuidePanel({
       <p className="mt-1 text-sm text-muted">
         AG-10: guía de alta según el estado local (OpenAI o plantilla). No crea tickets reales ni cambia la tienda.
       </p>
-      {!enabled ? (
-        <p role="status" className="mt-2 text-sm font-medium text-coral">
-          {canTurnOn
-            ? "AG-10 está apagado. Actívalo en Presupuesto y activación."
-            : "AG-10 está apagado. Lo enciende el propietario en Presupuesto y activación."}
-        </p>
-      ) : null}
+      {!enabled ? <SaasGuidePanelOff canTurnOn={canTurnOn} /> : null}
 
       <SaasGuidePanelForm
         preserveQuery={preserveQuery} preserveCategory={preserveCategory} preserveContentSku={preserveContentSku}

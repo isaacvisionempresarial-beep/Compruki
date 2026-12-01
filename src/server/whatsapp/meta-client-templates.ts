@@ -12,16 +12,11 @@ export { listWhatsAppTemplates } from "@/server/whatsapp/meta-client-templates-l
 export async function createWhatsAppTemplate(
   env: MetaWaEnv,
   input: {
-    name: string;
-    category: "MARKETING" | "UTILITY";
-    language: string;
-    body: string;
+    name: string; category: "MARKETING" | "UTILITY"; language: string; body: string;
     variables: Array<{ position: number; example: string }>;
   },
 ): Promise<{ id: string | null; name: string; status: string }> {
-  if (!env.businessAccountId) {
-    throw new MetaApiError(422, "Falta META_WA_WABA_ID para crear plantillas.");
-  }
+  if (!env.businessAccountId) throw new MetaApiError(422, "Falta META_WA_WABA_ID para crear plantillas.");
   const { name, body, provided } = validateWhatsAppTemplateInput(input);
 
   const bodyComponent: Record<string, unknown> = { type: "BODY", text: body };

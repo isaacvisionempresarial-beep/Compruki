@@ -2,12 +2,7 @@ import { formatCop } from "@/lib/format";
 import type { AgentMonthSpend } from "@/server/agent-gateway";
 import type { AgentBudgetRoleCard } from "@/components/panel/agent-budget-config-form-types";
 
-export function AgentBudgetConfigFormHeader({ role, spend, enabled, budget }: {
-  role: AgentBudgetRoleCard;
-  spend: AgentMonthSpend;
-  enabled: boolean;
-  budget: number;
-}) {
+export function AgentBudgetConfigFormHeader({ role, spend, enabled, budget }: { role: AgentBudgetRoleCard; spend: AgentMonthSpend; enabled: boolean; budget: number }) {
   return (
     <>
       <div className="flex items-start justify-between gap-3">
@@ -27,10 +22,7 @@ export function AgentBudgetConfigFormHeader({ role, spend, enabled, budget }: {
       {budget > 0 ? (
         <div className="mt-2" aria-hidden="true">
           <div className="h-1.5 overflow-hidden rounded-full bg-subtle">
-            <div
-              className="h-full rounded-full bg-accent"
-              style={{ width: `${Math.min(100, Math.round((spend.costEstimateCop / budget) * 100))}%` }}
-            />
+            <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, Math.round((spend.costEstimateCop / budget) * 100))}%` }} />
           </div>
         </div>
       ) : null}

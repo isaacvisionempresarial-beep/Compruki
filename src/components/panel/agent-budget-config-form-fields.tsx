@@ -5,14 +5,7 @@ import { AgentBudgetConfigFormFieldsInputs } from "@/components/panel/agent-budg
 import { AgentBudgetConfigFormFieldsStatus } from "@/components/panel/agent-budget-config-form-fields-status";
 
 export function AgentBudgetConfigFormFields({
-  role,
-  enabled,
-  budget,
-  notes,
-  canEdit,
-  pending,
-  state,
-  action,
+  role, enabled, budget, notes, canEdit, pending, state, action,
 }: AgentBudgetConfigFormFieldsProps) {
   return (
     <>

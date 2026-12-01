@@ -15,10 +15,7 @@ export function DashboardAttentionRow({ row, storeOrders, priceGuides, costGuide
 
   return (
     <li>
-      <Link
-        href={orderFocusHref(order.number)}
-        className="flex flex-col gap-2 px-3 py-2 hover:bg-canvas sm:flex-row sm:items-center sm:gap-3"
-      >
+      <Link href={orderFocusHref(order.number)} className="flex flex-col gap-2 px-3 py-2 hover:bg-canvas sm:flex-row sm:items-center sm:gap-3">
         <DashboardAttentionRowIdentity number={order.number} createdAt={order.createdAt} />
         <DashboardAttentionRowNotes
           customerName={order.customerName}

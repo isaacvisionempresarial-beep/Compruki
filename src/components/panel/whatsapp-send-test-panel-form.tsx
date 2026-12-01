@@ -4,10 +4,7 @@ import { btnDark, ctrl, labelCap } from "@/components/panel/whatsapp-screen-shar
 import { WhatsAppSendTestFormFields } from "@/components/panel/whatsapp-send-test-panel-form-fields";
 
 export function WhatsAppSendTestForm({ connection, templates, sendAction, sending }: {
-  connection: WhatsAppConnectionState;
-  templates: WhatsAppTemplateRow[];
-  sendAction: (payload: FormData) => void;
-  sending: boolean;
+  connection: WhatsAppConnectionState; templates: WhatsAppTemplateRow[]; sendAction: (payload: FormData) => void; sending: boolean;
 }) {
   return (
     <form action={sendAction} className="mt-2 grid gap-1.5">

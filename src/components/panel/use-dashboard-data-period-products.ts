@@ -1,20 +1,9 @@
 import { useMemo } from "react";
 import { productSearchHaystack } from "@/components/panel/dashboard-products";
-import {
-  resultsByProduct,
-  type CostGuide,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { resultsByProduct, type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export function useDashboardPeriodProductResults({
-  storeInPeriod,
-  storeOrders,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  query,
+  storeInPeriod, storeOrders, sizeGuides, priceGuides, costGuides, query,
 }: {
   storeInPeriod: StoreOrder[];
   storeOrders: StoreOrder[];

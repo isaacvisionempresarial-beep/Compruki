@@ -9,14 +9,8 @@ import type { useCheckoutScreen } from "@/components/store/use-checkout-screen";
 
 type Checkout = ReturnType<typeof useCheckoutScreen>;
 
-export function CheckoutScreenFormFields({
-  checkout,
-  state,
-  pending,
-}: {
-  checkout: Checkout;
-  state: PlaceOrderState;
-  pending: boolean;
+export function CheckoutScreenFormFields({ checkout, state, pending }: {
+  checkout: Checkout; state: PlaceOrderState; pending: boolean;
 }) {
   return (
     <>
@@ -27,13 +21,8 @@ export function CheckoutScreenFormFields({
       <div className="space-y-3 lg:order-1">
         <CheckoutScreenFormDelivery checkout={checkout} />
         <CheckoutPaymentSection
-          accepted={checkout.accepted}
-          setAccepted={checkout.setAccepted}
-          state={state}
-          handoff={checkout.handoff}
-          total={checkout.total}
-          pending={pending}
-          canConfirm={checkout.canConfirm}
+          accepted={checkout.accepted} setAccepted={checkout.setAccepted} state={state}
+          handoff={checkout.handoff} total={checkout.total} pending={pending} canConfirm={checkout.canConfirm}
         />
       </div>
     </>

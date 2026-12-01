@@ -1,12 +1,6 @@
 export type WhatsAppBotSettings = {
-  tenantId: string;
-  enabled: boolean;
-  handoffRetryMinutes: number;
-  handoffEscalateMinutes: number;
-  dailySendCap: number;
-  reengageEnabled: boolean;
-  reengageHoursBeforeClose: number;
-  tableReady: boolean;
+  tenantId: string; enabled: boolean; handoffRetryMinutes: number; handoffEscalateMinutes: number;
+  dailySendCap: number; reengageEnabled: boolean; reengageHoursBeforeClose: number; tableReady: boolean;
 };
 
 export const WHATSAPP_BOT_SETTINGS_DEFAULTS: Omit<WhatsAppBotSettings, "tenantId" | "tableReady"> = {
@@ -21,9 +15,7 @@ export function missingWhatsAppBotSettingsTable(message: string) {
 export function mapWhatsAppBotSettingsRow(tenantId: string, row: Record<string, unknown> | null): WhatsAppBotSettings {
   if (!row) return { tenantId, tableReady: true, ...WHATSAPP_BOT_SETTINGS_DEFAULTS };
   return {
-    tenantId,
-    tableReady: true,
-    enabled: row.enabled !== false,
+    tenantId, tableReady: true, enabled: row.enabled !== false,
     handoffRetryMinutes: Math.max(1, Number(row.handoff_retry_minutes ?? WHATSAPP_BOT_SETTINGS_DEFAULTS.handoffRetryMinutes)),
     handoffEscalateMinutes: Math.max(
       1,

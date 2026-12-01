@@ -17,16 +17,11 @@ export async function inviteTeamMember(
   let invited = false;
 
   if (userId) {
-    const { data: existing } = await admin
-      .from("memberships")
-      .select("id")
-      .eq("tenant_id", tenantId).eq("user_id", userId)
-      .maybeSingle();
+    const { data: existing } = await admin.from("memberships").select("id")
+      .eq("tenant_id", tenantId).eq("user_id", userId).maybeSingle();
     if (existing?.id) throw new Error("Ese correo ya tiene acceso al panel.");
   } else {
-    const { data, error } = await admin.auth.admin.inviteUserByEmail(email, {
-      redirectTo: siteUrl("/auth/callback?next=/panel"),
-    });
+    const { data, error } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: siteUrl("/auth/callback?next=/panel") });
     if (error || !data.user) throw new Error(error?.message || "No se pudo enviar la invitación.");
     userId = data.user.id;
     invited = true;

@@ -24,9 +24,7 @@ export function validateProduct(draft: ProductDraft, products: CatalogProduct[])
   if (draft.variants.length > 0 && draft.sizeKind !== "talla" && draft.sizeKind !== "tamano") return "Elige si el comprador va a escoger una talla o un tamaño.";
   const seen = new Set<string>();
   for (const name of draft.variants) {
-    if (!validSizeName(name)) {
-      return "Cada talla o tamaño puede tener hasta 24 caracteres: letras, números, punto, guion o barra. Escribe una por línea.";
-    }
+    if (!validSizeName(name)) return "Cada talla o tamaño puede tener hasta 24 caracteres: letras, números, punto, guion o barra. Escribe una por línea.";
     const key = name.toLocaleLowerCase("es");
     if (seen.has(key)) return "Hay dos tallas o tamaños con el mismo nombre.";
     seen.add(key);
@@ -34,8 +32,6 @@ export function validateProduct(draft: ProductDraft, products: CatalogProduct[])
   if (!Number.isInteger(draft.price) || draft.price <= 0) return "Escribe un precio de venta mayor que cero, en pesos y sin centavos.";
   if (!Number.isInteger(draft.cost) || draft.cost < 0) return "Escribe el costo del producto en pesos.";
   if (!Number.isInteger(draft.shipping) || draft.shipping < 0) return "Escribe el envío estimado en pesos.";
-  if (!Number.isInteger(draft.commissions) || draft.commissions < 0) {
-    return "Escribe las comisiones estimadas en pesos.";
-  }
+  if (!Number.isInteger(draft.commissions) || draft.commissions < 0) return "Escribe las comisiones estimadas en pesos.";
   return null;
 }

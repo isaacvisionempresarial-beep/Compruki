@@ -14,21 +14,13 @@ export function LoginRecoveryForm({ formAction, pending, state, email, setEmail,
         <input
           id="recovery-email"
           title="Escribirlo no envía el enlace ni cobra."
-          name="email"
-          type="email"
-          autoComplete="username"
-          autoCapitalize="none"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          className={inputClass}
+          name="email" type="email" autoComplete="username" autoCapitalize="none" required
+          value={email} onChange={(event) => setEmail(event.target.value)} className={inputClass}
         />
       </LoginField>
       <LoginRecoveryFormStatus state={state} />
       <button
-        type="submit"
-        title="Enviarlo no cobra ni cambia pedidos."
-        disabled={!canSend || pending}
+        type="submit" title="Enviarlo no cobra ni cambia pedidos." disabled={!canSend || pending}
         className="inline-flex h-11 w-full items-center justify-center rounded-[12px] bg-primary text-sm font-semibold text-on-dark hover:bg-primary-soft active:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-55"
       >
         {pending ? "Enviando…" : state.sent ? "Volver a enviar" : "Enviar enlace"}

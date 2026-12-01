@@ -1,7 +1,4 @@
-import {
-  answerProductQuestion,
-  productQuestionNeedsHandoff,
-} from "@/lib/product-answers";
+import { answerProductQuestion, productQuestionNeedsHandoff } from "@/lib/product-answers";
 import { listPublicProducts } from "@/server/catalog-store";
 import { pickProductForMessage, type BotIntent } from "@/server/whatsapp-bot-core";
 
@@ -25,18 +22,10 @@ export async function buildProductReply(input: {
   }
 
   if (input.intent === "product") {
-    return {
-      intent: "product",
-      reply:
-        "¿De qué producto hablas? Dime el nombre o SKU. También puedo ayudarte con pedidos, envíos o pagos.",
-      handoff: false,
-    };
+    const reply = "¿De qué producto hablas? Dime el nombre o SKU. También puedo ayudarte con pedidos, envíos o pagos.";
+    return { intent: "product", reply, handoff: false };
   }
 
-  return {
-    intent: "handoff",
-    reply:
-      "No tengo esa respuesta en la base de la tienda. Te dejo con un asesor. Si puedes, resume tu duda en una frase.",
-    handoff: true,
-  };
+  const reply = "No tengo esa respuesta en la base de la tienda. Te dejo con un asesor. Si puedes, resume tu duda en una frase.";
+  return { intent: "handoff", reply, handoff: true };
 }

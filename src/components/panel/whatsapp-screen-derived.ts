@@ -7,25 +7,11 @@ type WaActionSlice = {
 };
 
 export function whatsappScreenDerived(
-  initialConnection: WhatsAppConnectionState,
-  initialRecent: RecentWaMessage[],
-  initialTemplates: WhatsAppTemplateRow[],
-  verifyState: WaActionSlice,
-  sendState: WaActionSlice,
-  tplState: WaActionSlice,
-  listState: WaActionSlice,
+  initialConnection: WhatsAppConnectionState, initialRecent: RecentWaMessage[], initialTemplates: WhatsAppTemplateRow[],
+  verifyState: WaActionSlice, sendState: WaActionSlice, tplState: WaActionSlice, listState: WaActionSlice,
 ) {
-  const connection =
-    tplState.connection ??
-    listState.connection ??
-    sendState.connection ??
-    verifyState.connection ??
-    initialConnection;
-  const recent = sendState.recent.length
-    ? sendState.recent
-    : verifyState.recent.length
-      ? verifyState.recent
-      : initialRecent;
+  const connection = tplState.connection ?? listState.connection ?? sendState.connection ?? verifyState.connection ?? initialConnection;
+  const recent = sendState.recent.length ? sendState.recent : verifyState.recent.length ? verifyState.recent : initialRecent;
   const templates =
     tplState.templates.length || listState.templates.length || verifyState.templates.length
       ? tplState.templates.length

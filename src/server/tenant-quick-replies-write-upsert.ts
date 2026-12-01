@@ -1,21 +1,11 @@
-import {
-  type QuickReplyCategory,
-} from "@/lib/inbox-quick-replies";
+import { type QuickReplyCategory } from "@/lib/inbox-quick-replies";
 import { getPilotTenantId } from "@/server/tenant";
 import { CATEGORIES } from "@/server/tenant-quick-replies-shared";
-import {
-  insertTenantQuickReplyRow,
-  updateTenantQuickReplyRow,
-} from "@/server/tenant-quick-replies-write-upsert-db";
+import { insertTenantQuickReplyRow, updateTenantQuickReplyRow } from "@/server/tenant-quick-replies-write-upsert-db";
 
 export async function upsertTenantQuickReply(input: {
-  id?: string;
-  tenantId?: string;
-  category: string;
-  label: string;
-  body: string;
-  enabled?: boolean;
-  sortOrder?: number;
+  id?: string; tenantId?: string; category: string; label: string; body: string;
+  enabled?: boolean; sortOrder?: number;
 }): Promise<{ error: string | null; id: string | null }> {
   const tenantId = input.tenantId ?? (await getPilotTenantId());
   const category = CATEGORIES.has(input.category as QuickReplyCategory)

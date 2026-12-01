@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-const WINDOW_MS = 24 * 60 * 60 * 1000;
-const URGENT_LEFT_MS = 2 * 60 * 60 * 1000;
+const [WINDOW_MS, URGENT_LEFT_MS] = [24 * 60 * 60 * 1000, 2 * 60 * 60 * 1000];
 
 /** Rangos ISO que usa countInboxOpsPressure para filtros exactos en DB. */
 export function inboxWindowBounds(now: number) {
@@ -14,8 +13,7 @@ function inUrgentRange(lastMessageAt: string, now: number) {
 }
 
 function needsTemplate(lastMessageAt: string | null, now: number) {
-  if (!lastMessageAt) return true;
-  return lastMessageAt <= inboxWindowBounds(now).windowClosedAt;
+  return !lastMessageAt || lastMessageAt <= inboxWindowBounds(now).windowClosedAt;
 }
 
 describe("inboxWindowBounds", () => {
@@ -35,8 +33,7 @@ describe("inboxWindowBounds", () => {
 
   it("no marca urgente con ventana holgada", () => {
     const fresh = new Date(now - 60 * 60_000).toISOString();
-    expect(inUrgentRange(fresh, now)).toBe(false);
-    expect(needsTemplate(fresh, now)).toBe(false);
+    expect([inUrgentRange(fresh, now), needsTemplate(fresh, now)]).toEqual([false, false]);
   });
 
   it("expone bounds alineados con list/count de presión", () => {

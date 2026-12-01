@@ -1,9 +1,4 @@
-import {
-  awaitsDropiNumber,
-  needsClosedDropiNumber,
-  needsIncidenceDropiNumber,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { awaitsDropiNumber, needsClosedDropiNumber, needsIncidenceDropiNumber, type StoreOrder } from "@/lib/store-order";
 
 export function syncAnnotateGroups(orders: StoreOrder[]) {
   return [

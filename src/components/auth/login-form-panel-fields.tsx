@@ -18,20 +18,13 @@ export function LoginFormPanelFields({ onRecover }: { onRecover: () => void }) {
           id="email" name="email" type="email"
           autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false}
           required defaultValue=""
-          aria-invalid={state.error ? true : undefined}
-          aria-describedby={state.error ? "login-error" : undefined}
+          aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "login-error" : undefined}
           className={inputClass}
         />
       </LoginField>
-      <LoginFormPanelFieldsPassword
-        visible={visible}
-        onToggleVisible={() => setVisible((current) => !current)}
-        hasError={Boolean(state.error)}
-      />
+      <LoginFormPanelFieldsPassword visible={visible} onToggleVisible={() => setVisible((current) => !current)} hasError={Boolean(state.error)} />
       {state.error ? (
-        <p id="login-error" role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-          {state.error}
-        </p>
+        <p id="login-error" role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p>
       ) : null}
       <LoginFormPanelFieldsSubmit pending={pending} />
       <LoginFormPanelFieldsFooter onRecover={onRecover} />

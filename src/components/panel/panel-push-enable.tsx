@@ -2,20 +2,14 @@
 
 import { PanelPushEnableUnsupported } from "@/components/panel/panel-push-enable-unsupported";
 import { usePanelPushEnable } from "@/components/panel/panel-push-enable-state";
-import {
-  panelPushEnableButtonClassName,
-  panelPushEnableButtonTitle,
-  panelPushEnableLabel,
-} from "@/components/panel/panel-push-enable-derived";
+import { panelPushEnableButtonClassName, panelPushEnableButtonTitle, panelPushEnableLabel } from "@/components/panel/panel-push-enable-derived";
 import type { PanelPushEnableProps } from "@/components/panel/panel-push-enable-props";
 
 /** Activa/desactiva Web Push para el miembro del panel (este dispositivo). */
 export function PanelPushEnable({ compact = false }: PanelPushEnableProps) {
   const { status, hint, toggle } = usePanelPushEnable();
 
-  if (status === "unsupported") {
-    return <PanelPushEnableUnsupported compact={compact} />;
-  }
+  if (status === "unsupported") return <PanelPushEnableUnsupported compact={compact} />;
 
   const label = panelPushEnableLabel(status, compact);
 
@@ -32,11 +26,7 @@ export function PanelPushEnable({ compact = false }: PanelPushEnableProps) {
         {label}
       </button>
       {!compact && hint ? <p className="text-sm text-muted">{hint}</p> : null}
-      {!compact && status === "on" ? (
-        <p className="text-sm text-muted">
-          Este dispositivo recibirá WhatsApp entrante, pedidos nuevos e incidencias.
-        </p>
-      ) : null}
+      {!compact && status === "on" ? <p className="text-sm text-muted">Este dispositivo recibirá WhatsApp entrante, pedidos nuevos e incidencias.</p> : null}
     </div>
   );
 }

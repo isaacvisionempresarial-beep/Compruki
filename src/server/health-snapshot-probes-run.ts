@@ -14,15 +14,9 @@ export async function assignTableHealthProbes(checks: HealthChecks): Promise<voi
     productQuestions, followupTasks, customerProfiles, whatsappTables, whatsappInbox,
     whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed,
   ] = await Promise.all([
-    probeProductQuestionsTable(),
-    probeFollowupsTable(),
-    probeCustomerProfilesTable(),
-    probeWhatsAppTables(),
-    probeInboxTables(),
-    probeTenantFaqTable(),
-    probeTenantQuickRepliesTable(),
-    probePushSubscriptionsTable(),
-    probeOrdersIndexedColumns(),
+    probeProductQuestionsTable(), probeFollowupsTable(), probeCustomerProfilesTable(),
+    probeWhatsAppTables(), probeInboxTables(), probeTenantFaqTable(),
+    probeTenantQuickRepliesTable(), probePushSubscriptionsTable(), probeOrdersIndexedColumns(),
   ]);
   checks.productQuestions = productQuestions;
   checks.followupTasks = followupTasks;

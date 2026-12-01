@@ -11,12 +11,7 @@ export function OrderSupportDraftBody({ draft, phone }: { draft: SupportResoluti
 
   async function copyNote() {
     if (!draft.customerNote) return;
-    try {
-      await navigator.clipboard.writeText(draft.customerNote);
-      setCopied("ok");
-    } catch {
-      setCopied("fail");
-    }
+    try { await navigator.clipboard.writeText(draft.customerNote); setCopied("ok"); } catch { setCopied("fail"); }
   }
 
   return (
@@ -27,9 +22,7 @@ export function OrderSupportDraftBody({ draft, phone }: { draft: SupportResoluti
       </p>
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pasos internos</p>
-        <ul className="mt-1 space-y-1.5 text-sm text-muted">
-          {draft.bullets.map((line) => <li key={line}>{line}</li>)}
-        </ul>
+        <ul className="mt-1 space-y-1.5 text-sm text-muted">{draft.bullets.map((line) => <li key={line}>{line}</li>)}</ul>
       </div>
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Aviso al cliente</p>

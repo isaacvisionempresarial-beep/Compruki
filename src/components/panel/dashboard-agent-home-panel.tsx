@@ -10,9 +10,7 @@ export function DashboardAgentHomePanel({ agentHome }: { agentHome: AgentHomeBri
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">IA</p>
-          <h2 id="uso-ia-home" className="text-sm font-semibold">
-            OpenAI {agentHome.openaiConnected ? "conectado" : "no conectado"}
-          </h2>
+          <h2 id="uso-ia-home" className="text-sm font-semibold">OpenAI {agentHome.openaiConnected ? "conectado" : "no conectado"}</h2>
           <p className="mt-0.5 text-xs text-muted">
             {agentHome.periodLabel}: {agentHome.monthRuns} corrida{agentHome.monthRuns === 1 ? "" : "s"}
             {" · "}
@@ -21,16 +19,10 @@ export function DashboardAgentHomePanel({ agentHome }: { agentHome: AgentHomeBri
         </div>
         <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-          <Link
-            href="/panel/agentes#corridas"
-            className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle"
-          >
+          <Link href="/panel/agentes#corridas" className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle">
             Ver corridas
           </Link>
-          <Link
-            href="/panel/agentes#presupuesto-ia"
-            className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle"
-          >
+          <Link href="/panel/agentes#presupuesto-ia" className="inline-flex h-8 items-center rounded-[10px] border border-line bg-canvas px-2.5 text-sm font-semibold text-ink hover:bg-subtle">
             Presupuesto
           </Link>
         </nav>

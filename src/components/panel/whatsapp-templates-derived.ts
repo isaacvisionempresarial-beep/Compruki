@@ -3,9 +3,7 @@ import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 export { sortWhatsAppTemplates } from "@/components/panel/whatsapp-templates-derived-sort";
 
 export function draftBodyPositions(draftBody: string) {
-  return [
-    ...new Set([...draftBody.matchAll(/{{(\d+)}}/g)].map((match) => Number(match[1]))),
-  ].sort((a, b) => a - b);
+  return [...new Set([...draftBody.matchAll(/{{(\d+)}}/g)].map((match) => Number(match[1])))].sort((a, b) => a - b);
 }
 
 export function computeTemplateStats(templates: WhatsAppTemplateRow[]) {

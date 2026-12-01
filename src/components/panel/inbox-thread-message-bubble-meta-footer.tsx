@@ -5,9 +5,7 @@ import { outboundAuthor } from "@/lib/inbox-shared";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 
 export function InboxThreadMessageBubbleFooter({ msg, copied, mark }: {
-  msg: InboxMessage;
-  copied: boolean;
-  mark: { text: string; title: string; className: string } | null;
+  msg: InboxMessage; copied: boolean; mark: { text: string; title: string; className: string } | null;
 }) {
   const author = msg.direction === "outbound" ? outboundAuthor(msg.createdBy) : null;
 
@@ -25,12 +23,7 @@ export function InboxThreadMessageBubbleFooter({ msg, copied, mark }: {
       <span>
         {copied
           ? "Copiado"
-          : new Date(msg.createdAt).toLocaleString("es-CO", {
-              day: "2-digit",
-              month: "2-digit",
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
+          : new Date(msg.createdAt).toLocaleString("es-CO", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
       </span>
       {!copied && mark ? (
         <span className={cx("font-semibold tracking-tight", mark.className)} title={mark.title}>

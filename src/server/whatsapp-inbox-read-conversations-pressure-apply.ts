@@ -5,16 +5,11 @@ import type { PressureQuery } from "@/server/whatsapp-inbox-read-conversations-p
 export function applyPressurePredicates<T extends PressureQuery<T>>(
   query: T,
   filter: InboxPressureFilter,
-  actorUserId: string,
-  windowClosedAt: string,
-  urgentBefore: string,
+  actorUserId: string, windowClosedAt: string, urgentBefore: string,
   opts?: { includeBotCols?: boolean },
 ): T | null {
   const includeBotCols = opts?.includeBotCols !== false;
-  if (filter === "mine") {
-    if (!actorUserId) return null;
-    return query.eq("assigned_to", actorUserId).neq("status", "closed");
-  }
+  if (filter === "mine") return actorUserId ? query.eq("assigned_to", actorUserId).neq("status", "closed") : null;
   if (filter === "unassigned") return query.neq("status", "closed").or("assigned_to.is.null,assigned_to.eq.");
   if (filter === "unread") return query.gt("unread_count", 0);
   if (filter === "awaiting") return query.eq("last_direction", "inbound").neq("status", "closed");
@@ -25,8 +20,7 @@ export function applyPressurePredicates<T extends PressureQuery<T>>(
   }
   if (filter === "template") {
     return query
-      .eq("last_direction", "inbound")
-      .neq("status", "closed")
+      .eq("last_direction", "inbound").neq("status", "closed")
       .or(`last_message_at.is.null,last_message_at.lte."${windowClosedAt}"`);
   }
   if (filter === "bot") {

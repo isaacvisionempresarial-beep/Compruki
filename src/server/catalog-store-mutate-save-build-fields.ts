@@ -1,13 +1,8 @@
 import { bogotaNow, isSizeKind, type CatalogProduct, type ProductDraft, type ProductImageType } from "@/lib/catalog";
 
 export function buildSavedProductFields(
-  draft: ProductDraft,
-  current: CatalogProduct | undefined,
-  productId: string,
-  applied: {
-    image: ProductImageType | null;
-    assets: CatalogProduct["assets"];
-  },
+  draft: ProductDraft, current: CatalogProduct | undefined, productId: string,
+  applied: { image: ProductImageType | null; assets: CatalogProduct["assets"] },
 ): CatalogProduct {
   const now = bogotaNow();
   return {

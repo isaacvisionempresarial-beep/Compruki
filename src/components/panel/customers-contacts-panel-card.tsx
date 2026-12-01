@@ -2,14 +2,7 @@ import type { CrmContact } from "@/lib/crm-contacts";
 import type { BoardFilter, CrmAssignee } from "@/components/panel/customers-screen-shared";
 import { CustomersContactsPanelCardForm } from "@/components/panel/customers-contacts-panel-card-form";
 
-export function CustomersContactsPanelCard({
-  contact,
-  boardFilter,
-  assignees,
-  tableReady,
-  crmProReady,
-  canOpenInbox,
-}: {
+export function CustomersContactsPanelCard({ contact, boardFilter, assignees, tableReady, crmProReady, canOpenInbox }: {
   contact: CrmContact;
   boardFilter: BoardFilter;
   assignees: CrmAssignee[];
@@ -27,12 +20,8 @@ export function CustomersContactsPanelCard({
         {contact.latestOrderNumber}
       </p>
       <CustomersContactsPanelCardForm
-        contact={contact}
-        boardFilter={boardFilter}
-        assignees={assignees}
-        tableReady={tableReady}
-        crmProReady={crmProReady}
-        canOpenInbox={canOpenInbox}
+        contact={contact} boardFilter={boardFilter} assignees={assignees}
+        tableReady={tableReady} crmProReady={crmProReady} canOpenInbox={canOpenInbox}
       />
     </li>
   );

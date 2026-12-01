@@ -11,15 +11,7 @@ export type { AgentBudgetRoleCard } from "@/components/panel/agent-budget-config
 
 const initial: SaveAgentConfigState = { error: null, message: null };
 
-export function AgentBudgetConfigForm({
-  role,
-  spend,
-  canEdit,
-}: {
-  role: AgentBudgetRoleCard;
-  spend: AgentMonthSpend;
-  canEdit: boolean;
-}) {
+export function AgentBudgetConfigForm({ role, spend, canEdit }: { role: AgentBudgetRoleCard; spend: AgentMonthSpend; canEdit: boolean }) {
   const [state, action, pending] = useActionState(saveAgentConfigAction, initial);
   const enabled = role.config?.enabled === true;
   const budget = role.config?.monthlyBudgetCop ?? 0;
@@ -29,14 +21,8 @@ export function AgentBudgetConfigForm({
     <article className="elevate-1 rounded-[14px] border border-line bg-card px-4 py-3">
       <AgentBudgetConfigFormHeader role={role} spend={spend} enabled={enabled} budget={budget} />
       <AgentBudgetConfigFormFields
-        role={role}
-        enabled={enabled}
-        budget={budget}
-        notes={notes}
-        canEdit={canEdit}
-        pending={pending}
-        state={state}
-        action={action}
+        role={role} enabled={enabled} budget={budget} notes={notes}
+        canEdit={canEdit} pending={pending} state={state} action={action}
       />
     </article>
   );

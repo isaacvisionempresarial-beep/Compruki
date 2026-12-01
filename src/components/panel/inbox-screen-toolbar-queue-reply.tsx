@@ -25,12 +25,7 @@ export function InboxScreenToolbarQueueReply({
       >
         Ant.
       </button>
-      <button
-        type="button"
-        className={btnDark}
-        title={inboxToolbarNextTitle(filter, replyFilter, navIsCrm)}
-        onClick={openNextReply}
-      >
+      <button type="button" className={btnDark} title={inboxToolbarNextTitle(filter, replyFilter, navIsCrm)} onClick={openNextReply}>
         {inboxToolbarNextLabel(filter, navIsCrm, replyFilter)}
         {replyQueueForUi.length > 1 ? ` (${replyQueueForUi.length})` : ""}
       </button>

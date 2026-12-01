@@ -21,20 +21,13 @@ export async function getAgentCenterView(): Promise<AgentCenterView> {
 
   return {
     status,
-    roles: AGENT_ROLES.map((role) => ({
-      ...role,
-      config: configById.get(role.id) ?? null,
-    })),
+    roles: AGENT_ROLES.map((role) => ({ ...role, config: configById.get(role.id) ?? null })),
     storeSummary: {
       publishedProducts: products.filter((product) => product.published).length,
       availableProducts: products.filter((product) => product.published && product.available).length,
       openOrders: orders.filter((order) => !["entregado", "cancelado", "devuelto"].includes(order.status)).length,
       pendingConfirmation: orders.filter((order) => order.status === "pendiente_confirmacion").length,
     },
-    monthSpend,
-    pendingApprovals,
-    productQuestionsReady,
-    followupsReady,
-    recentRuns,
+    monthSpend, pendingApprovals, productQuestionsReady, followupsReady, recentRuns,
   };
 }

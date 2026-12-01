@@ -21,19 +21,12 @@ export function DashboardAttentionSection({
         </p>
       </div>
       <DashboardAttentionList
-        waiting={waiting}
-        attentionEmpty={attentionEmpty}
-        storeOrders={storeOrders}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
+        waiting={waiting} attentionEmpty={attentionEmpty} storeOrders={storeOrders}
+        priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
       />
       <AttentionSheet
-        orders={storeOrders}
-        guides={sizeGuides}
-        priceGuides={priceGuides}
-        costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney}
+        orders={storeOrders} guides={sizeGuides} priceGuides={priceGuides}
+        costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
       />
     </section>
   );

@@ -8,8 +8,7 @@ import { parseProfitabilityParams, type ProfitabilitySearchParams } from "@/app/
 
 export const metadata: Metadata = {
   title: "Rentabilidad",
-  description:
-    "Margen estimado y utilidad realizada por producto y período. El margen no es dinero cobrado. Dropi no está conectado.",
+  description: "Margen estimado y utilidad realizada por producto y período. El margen no es dinero cobrado. Dropi no está conectado.",
 };
 
 export const dynamic = "force-dynamic";
@@ -18,10 +17,7 @@ export default async function ProfitabilityPage({ searchParams }: { searchParams
   const { today, marginSku, showReading, agentError } = parseProfitabilityParams(await searchParams);
 
   const [products, orders, access, analyst] = await Promise.all([
-    listProducts(),
-    listOrders(),
-    requirePanelAccess(),
-    getAnalystToolkit(),
+    listProducts(), listOrders(), requirePanelAccess(), getAnalystToolkit(),
   ]);
   const reading = showReading ? getAnalystReadingPreview(marginSku || undefined) : null;
 

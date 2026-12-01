@@ -24,10 +24,7 @@ export async function applySkuCatalogCosts(sku: string, actorName: string, scope
         : "Desde la ficha, reemplazó el costo guardado con las cifras de hoy. El pedido sigue fuera de la cuenta. El precio no cambió. El total guardado no cambió. No es dinero cobrado.";
     return {
       ...current, lines: adopted.lines, total: current.total,
-      history: [
-        { id: newHistoryEventId(), at: bogotaNow(), actorName, summary },
-        ...current.history,
-      ],
+      history: [{ id: newHistoryEventId(), at: bogotaNow(), actorName, summary }, ...current.history],
     } satisfies StoreOrder;
   });
   if (saved === 0) return { error: null, saved: 0 };

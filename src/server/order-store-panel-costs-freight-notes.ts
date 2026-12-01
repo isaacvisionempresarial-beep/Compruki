@@ -19,13 +19,9 @@ export function applyFreightNotes(
   }
 
   if (current.status === "entregado" && current.collected && input.collectionCost !== (current.collectionCost ?? null)) {
-    if (input.collectionCost === null) {
-      delete next.collectionCost;
-      notes.push(collectionAmountSummary(next, null));
-    } else {
-      next.collectionCost = input.collectionCost;
-      notes.push(collectionAmountSummary(next, input.collectionCost));
-    }
+    if (input.collectionCost === null) delete next.collectionCost;
+    else next.collectionCost = input.collectionCost;
+    notes.push(collectionAmountSummary(next, input.collectionCost));
   }
 
   if (current.status === "devuelto" && input.returnFreight !== (current.returnFreight ?? null)) {

@@ -10,9 +10,7 @@ export function WhatsAppBotPanelFaqCreateFormFields() {
         <label className="block">
           <span className={botPanelLabelCap}>Categoría</span>
           <select name="category" defaultValue="general" className={cx(botPanelCtrl, "mt-0.5")}>
-            {BOT_FAQ_CATEGORIES.map(([id, label]) => (
-              <option key={id} value={id}>{label}</option>
-            ))}
+            {BOT_FAQ_CATEGORIES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
         </label>
         <label className="block">

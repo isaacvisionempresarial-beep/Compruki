@@ -6,24 +6,9 @@ import { runProductCartNav } from "@/components/store/use-product-screen-actions
 
 type CartApi = ReturnType<typeof useCart>;
 
-export function useProductScreenActions({
-  product,
-  quantity,
-  variant,
-  needsSizeChoice,
-  cart,
-  router,
-  setVariantError,
-  setAdded,
-}: {
-  product: PublicProduct;
-  quantity: number;
-  variant: string;
-  needsSizeChoice: boolean;
-  cart: CartApi;
-  router: { push: (href: string) => void };
-  setVariantError: (value: boolean) => void;
-  setAdded: (value: boolean) => void;
+export function useProductScreenActions({ product, quantity, variant, needsSizeChoice, cart, router, setVariantError, setAdded }: {
+  product: PublicProduct; quantity: number; variant: string; needsSizeChoice: boolean; cart: CartApi;
+  router: { push: (href: string) => void }; setVariantError: (value: boolean) => void; setAdded: (value: boolean) => void;
 }) {
   const shared = { needsSizeChoice, setVariantError, cart, product, quantity, variant, setAdded, router };
 

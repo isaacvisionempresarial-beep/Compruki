@@ -14,24 +14,13 @@ export function ConfirmationDeliveryAddress({
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <ConfirmationDeliveryAddressContact
-        customerName={customerName}
-        setCustomerName={setCustomerName}
-        phone={phone}
-        setPhone={setPhone}
-        documentId={documentId}
-        setDocumentId={setDocumentId}
+        customerName={customerName} setCustomerName={setCustomerName} phone={phone} setPhone={setPhone}
+        documentId={documentId} setDocumentId={setDocumentId}
       />
       <ConfirmationDeliveryAddressPlace
-        department={department}
-        setDepartment={setDepartment}
-        city={city}
-        setCity={setCity}
-        address={address}
-        setAddress={setAddress}
-        reference={reference}
-        setReference={setReference}
-        departments={departments}
-        cities={cities}
+        department={department} setDepartment={setDepartment} city={city} setCity={setCity}
+        address={address} setAddress={setAddress} reference={reference} setReference={setReference}
+        departments={departments} cities={cities}
       />
     </div>
   );

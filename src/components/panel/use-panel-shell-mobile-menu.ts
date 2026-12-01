@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import { trapPanelShellMenuTab } from "@/components/panel/use-panel-shell-mobile-menu-trap";
 
 export function usePanelShellMobileMenu(
   open: boolean, menuRef: RefObject<HTMLDivElement | null>,
@@ -18,19 +19,7 @@ export function usePanelShellMobileMenu(
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") return setOpen(false);
       if (event.key !== "Tab" || !menu) return;
-      const items = Array.from(
-        menu.querySelectorAll<HTMLElement>("button, a, input, select, textarea, [tabindex]:not([tabindex='-1'])"),
-      ).filter((item) => !item.hasAttribute("disabled"));
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      trapPanelShellMenuTab(event, menu);
     }
 
     document.addEventListener("keydown", onKey);

@@ -14,9 +14,7 @@ export function SaasGuidePanelResultBody({ guide, copied, onCopySupport }: {
         {" · "}
         {guide.scoreLabel}
       </p>
-      <p className="text-sm text-muted">
-        {guide.progress.tenantLabel} · {guide.progress.planLabel}
-      </p>
+      <p className="text-sm text-muted">{guide.progress.tenantLabel} · {guide.progress.planLabel}</p>
       <SaasGuidePanelResultSections guide={guide} />
       <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
@@ -29,12 +27,8 @@ export function SaasGuidePanelResultBody({ guide, copied, onCopySupport }: {
           {copied === "ok" ? "Nota copiada" : "Copiar nota"}
         </button>
       </nav>
-      {copied === "ok" ? (
-        <p role="status" className="text-xs text-accent-strong">Listo para pegarla. Desde aquí no se abre ticket.</p>
-      ) : null}
-      {copied === "fail" ? (
-        <p role="alert" className="text-xs text-danger">No se pudo copiar.</p>
-      ) : null}
+      {copied === "ok" ? <p role="status" className="text-xs text-accent-strong">Listo para pegarla. Desde aquí no se abre ticket.</p> : null}
+      {copied === "fail" ? <p role="alert" className="text-xs text-danger">No se pudo copiar.</p> : null}
     </div>
   );
 }

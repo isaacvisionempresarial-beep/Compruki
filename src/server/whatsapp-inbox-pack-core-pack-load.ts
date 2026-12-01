@@ -6,13 +6,11 @@ import { crmByIdFromConversations } from "@/server/whatsapp-inbox-pack-core-pack
 import { mergePinnedAndActiveConversations } from "@/server/whatsapp-inbox-pack-core-pack-load-merge";
 
 export async function loadPackConversations(
-  tenantId: string,
-  activeId: string | null,
+  tenantId: string, activeId: string | null,
   opts?: { pressureFilter?: InboxPressureFilter | null; actorUserId?: string },
 ): Promise<{
-  conversations: InboxConversation[];
+  conversations: InboxConversation[]; crmById: Record<string, PhoneFollowupChip>;
   followups: Awaited<ReturnType<typeof listOpenFollowups>>;
-  crmById: Record<string, PhoneFollowupChip>;
 }> {
   const pressureFilter = opts?.pressureFilter ?? null;
   const actorUserId = opts?.actorUserId ?? "";
@@ -25,15 +23,7 @@ export async function loadPackConversations(
   ]);
   const chipsByPhone = indexOpenFollowupChipsByPhone(followups);
   const conversations = await mergePinnedAndActiveConversations({
-    tenantId,
-    activeId,
-    recent: recentConversations,
-    pressureRows,
-    chipsByPhone,
+    tenantId, activeId, recent: recentConversations, pressureRows, chipsByPhone,
   });
-  return {
-    conversations,
-    followups,
-    crmById: crmByIdFromConversations(conversations, chipsByPhone),
-  };
+  return { conversations, followups, crmById: crmByIdFromConversations(conversations, chipsByPhone) };
 }

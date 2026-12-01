@@ -6,21 +6,13 @@ import { InboxComposerTemplatesSelectList } from "@/components/panel/inbox-compo
 import type { InboxComposerTemplatesSelectProps } from "@/components/panel/inbox-composer-templates-select-props";
 
 export function InboxComposerTemplatesSelect({
-  templates,
-  templateKey,
-  setTemplateKey,
-  selectedTemplate,
-  templateValuesJoined,
-  sending,
+  templates, templateKey, setTemplateKey, selectedTemplate, templateValuesJoined, sending,
 }: InboxComposerTemplatesSelectProps) {
   return (
     <div className="flex flex-wrap gap-1">
       {templates.length > 0 ? (
         <InboxComposerTemplatesSelectList
-          templates={templates}
-          templateKey={templateKey}
-          setTemplateKey={setTemplateKey}
-          selectedTemplate={selectedTemplate}
+          templates={templates} templateKey={templateKey} setTemplateKey={setTemplateKey} selectedTemplate={selectedTemplate}
         />
       ) : (
         <>

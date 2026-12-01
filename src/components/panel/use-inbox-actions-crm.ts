@@ -2,12 +2,7 @@
 
 import { useActionState } from "react";
 import { inboxEmptyState as empty } from "@/lib/inbox-shared";
-import {
-  moveInboxFollowupStageAction,
-  resolveInboxFollowupAction,
-  updateInboxFollowupMetaAction,
-  updateInboxFollowupNoteAction,
-} from "@/server/whatsapp-inbox-actions";
+import { moveInboxFollowupStageAction, resolveInboxFollowupAction, updateInboxFollowupMetaAction, updateInboxFollowupNoteAction } from "@/server/whatsapp-inbox-actions";
 
 export function useInboxActionsCrm() {
   const [resolveFollowState, resolveFollowAction, resolvingFollow] = useActionState(resolveInboxFollowupAction, empty);

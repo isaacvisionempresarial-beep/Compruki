@@ -3,17 +3,12 @@ import { CentralRouterPanelForm } from "@/components/panel/central-router-panel-
 import { CentralRouterPanelResult } from "@/components/panel/central-router-panel-result";
 
 export function CentralRouterPanel({ route, defaultIntent = "", enabled = true, canTurnOn = false }: {
-  route: CentralRouteResult | null;
-  defaultIntent?: string;
-  enabled?: boolean;
-  canTurnOn?: boolean;
+  route: CentralRouteResult | null; defaultIntent?: string; enabled?: boolean; canTurnOn?: boolean;
 }) {
   return (
     <section className="mt-4" aria-labelledby="central">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Enrutar</p>
-      <h2 id="central" className="mt-0.5 text-base font-bold">
-        COMPRUKI Central
-      </h2>
+      <h2 id="central" className="mt-0.5 text-base font-bold">COMPRUKI Central</h2>
       <p className="mt-1 text-sm text-muted">
         AG-01: si OpenAI responde, interpreta la intención; si no, usa reglas. Llama a Explorador, Analista y
         Creador (plantillas). Cada «Enrutar» deja una corrida y no escribe el catálogo ni cambia el precio. Sin Dropi en vivo.

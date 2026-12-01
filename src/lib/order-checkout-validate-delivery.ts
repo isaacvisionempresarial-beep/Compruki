@@ -25,13 +25,8 @@ export function validateDelivery(input: DeliveryDraft) {
   if (reference.length > 120) return { value: null, error: "La referencia es demasiado larga." };
   return {
     value: {
-      customerName,
-      phone,
-      city,
-      department: input.department.trim().replace(/\s+/g, " "),
-      address,
-      reference,
-      document: document.value,
+      customerName, phone, city, department: input.department.trim().replace(/\s+/g, " "),
+      address, reference, document: document.value,
     } satisfies DeliveryDraft,
     error: null as string | null,
   };

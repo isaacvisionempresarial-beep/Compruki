@@ -23,16 +23,11 @@ export function DeliveryForm({ order }: { order: StoreOrder }) {
         city={fields.city} address={fields.address} reference={fields.reference}
         departments={fields.departments} cities={fields.cities} setName={fields.setName} setPhone={fields.setPhone}
         setDocumentId={fields.setDocumentId} setDepartment={fields.setDepartment} setCity={fields.setCity}
-        setAddress={fields.setAddress} setReference={fields.setReference}
-        providerRef={order.providerRef}
+        setAddress={fields.setAddress} setReference={fields.setReference} providerRef={order.providerRef}
       />
       <DeliveryFormFooter
-        orderId={order.id}
-        previewText={fields.previewText}
-        deliveryStateOrderId={deliveryState.orderId}
-        deliveryError={deliveryState.error}
-        deliveryPending={deliveryPending}
-        canSave={fields.canSave}
+        orderId={order.id} previewText={fields.previewText} deliveryStateOrderId={deliveryState.orderId}
+        deliveryError={deliveryState.error} deliveryPending={deliveryPending} canSave={fields.canSave}
       />
     </form>
   );

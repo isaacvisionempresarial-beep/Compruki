@@ -19,20 +19,12 @@ export default async function WhatsAppPage() {
   return (
     <>
       <WhatsAppScreen
-        connection={data.connection}
-        recent={data.recent}
-        templates={data.templates}
-        webhookUrl={data.webhookUrl}
-        roleLabel={access.roleLabel}
+        connection={data.connection} recent={data.recent} templates={data.templates}
+        webhookUrl={data.webhookUrl} roleLabel={access.roleLabel}
       />
       {bot.canManage && bot.settings ? (
         <div className="mx-auto max-w-[1600px] space-y-0 px-0 pb-6">
-          <WhatsAppBotPanel
-            settings={bot.settings}
-            faq={bot.faq}
-            faqReady={bot.faqReady}
-            seedNote={bot.seedNote}
-          />
+          <WhatsAppBotPanel settings={bot.settings} faq={bot.faq} faqReady={bot.faqReady} seedNote={bot.seedNote} />
           <QuickRepliesPanel replies={bot.quickReplies} ready={bot.quickReady} />
         </div>
       ) : null}

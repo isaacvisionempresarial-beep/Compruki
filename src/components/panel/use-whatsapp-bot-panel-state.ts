@@ -18,21 +18,12 @@ export function useWhatsAppBotPanelState(seedNote: string | null = null) {
   );
 
   return {
-    settingsAction: actions.settingsAction,
-    savingSettings: actions.savingSettings,
-    faqAction: actions.faqAction,
-    savingFaq: actions.savingFaq,
-    deleteAction: actions.deleteAction,
-    deleting: actions.deleting,
-    toggleAction: actions.toggleAction,
-    toggling: actions.toggling,
-    seedAction: actions.seedAction,
-    seeding: actions.seeding,
-    maintAction: actions.maintAction,
-    runningMaint: actions.runningMaint,
-    editingId,
-    setEditingId,
-    flash,
-    error,
+    settingsAction: actions.settingsAction, savingSettings: actions.savingSettings,
+    faqAction: actions.faqAction, savingFaq: actions.savingFaq,
+    deleteAction: actions.deleteAction, deleting: actions.deleting,
+    toggleAction: actions.toggleAction, toggling: actions.toggling,
+    seedAction: actions.seedAction, seeding: actions.seeding,
+    maintAction: actions.maintAction, runningMaint: actions.runningMaint,
+    editingId, setEditingId, flash, error,
   };
 }

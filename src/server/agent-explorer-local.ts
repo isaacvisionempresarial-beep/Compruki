@@ -22,10 +22,7 @@ export async function getProductDetails(sku: string): Promise<ExplorerProduct | 
   return product ? toExplorer(product) : null;
 }
 
-/**
- * AG-02 · search_provider_products (modo local).
- * No consulta Dropi. Deja trazado source=catalogo_local.
- */
+/** AG-02 · search_provider_products (modo local). No consulta Dropi. Deja trazado source=catalogo_local. */
 export async function searchLocalCatalog(query = "", category = ""): Promise<ExplorerShortlist> {
   const products = await listProducts();
   const categories = await getCatalogCategories();

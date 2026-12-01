@@ -6,14 +6,7 @@ import { useInboxBundleActionSyncCrmMeta } from "@/components/panel/use-inbox-bu
 import type { UseInboxBundleActionSyncCrmProps } from "@/components/panel/use-inbox-bundle-action-sync-crm-props";
 
 export function useInboxBundleActionSyncCrm({
-  setBundle,
-  crmQueueAdvanceRef,
-  crmTriageAdvanceIntentRef,
-  followState,
-  resolveFollowState,
-  crmStageState,
-  crmMetaState,
-  crmNoteState,
+  setBundle, crmQueueAdvanceRef, crmTriageAdvanceIntentRef, followState, resolveFollowState, crmStageState, crmMetaState, crmNoteState,
 }: UseInboxBundleActionSyncCrmProps) {
   useEffect(() => {
     if (!followState.activeId && !followState.ok && !followState.error) return;
@@ -23,9 +16,7 @@ export function useInboxBundleActionSyncCrm({
   useEffect(() => {
     if (!resolveFollowState.activeId && !resolveFollowState.ok && !resolveFollowState.error) return;
     setBundle((prev) => bundleFromAction(prev, resolveFollowState, "keep"));
-    if (resolveFollowState.ok) {
-      crmQueueAdvanceRef.current(resolveFollowState, "resolve");
-    }
+    if (resolveFollowState.ok) crmQueueAdvanceRef.current(resolveFollowState, "resolve");
   }, [resolveFollowState, setBundle, crmQueueAdvanceRef]);
 
   useEffect(() => {

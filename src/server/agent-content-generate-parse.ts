@@ -1,12 +1,7 @@
 import { type ContentChannel, type ContentDraft, type ProductFacts } from "@/server/agent-content-types";
 
 export function scrubPublicDraft(value: string) {
-  return value
-    .replace(/\bDropi\b/gi, "")
-    .replace(/\bOpenAI\b/gi, "")
-    .replace(/[ \t]{2,}/g, " ")
-    .replace(/\s+([.,;:!?])/g, "$1")
-    .trim();
+  return value.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/[ \t]{2,}/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
 }
 
 export function parseOpenAIDrafts(raw: string, facts: ProductFacts): ContentDraft[] | null {

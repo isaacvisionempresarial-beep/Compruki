@@ -2,9 +2,7 @@
 
 import { useId } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
-import {
-  ProductBeforeOrderSections, ProductDescriptionSection, ProductHighlightsSection, ProductScreenFooterNav,
-} from "@/components/store/product-detail-sections";
+import { ProductBeforeOrderSections, ProductDescriptionSection, ProductHighlightsSection, ProductScreenFooterNav } from "@/components/store/product-detail-sections";
 import { ProductGalleryColumn, ProductPhotoLightbox } from "@/components/store/product-gallery";
 import { ProductScreenHeader } from "@/components/store/product-screen-header";
 import { ProductScreenBuyBox } from "@/components/store/product-screen-buy-box";
@@ -22,8 +20,7 @@ export function ProductScreen({ product, fromCampaign = false }: { product: Publ
         <ProductScreenBuyBox product={product} buyFormId={buyFormId} screen={screen} />
         <ProductGalleryColumn
           product={product} slides={screen.slides} photo={screen.photo}
-          onPhotoChange={screen.setPhoto}
-          onOpenLightbox={() => screen.setLightboxOpen(true)}
+          onPhotoChange={screen.setPhoto} onOpenLightbox={() => screen.setLightboxOpen(true)}
         />
       </div>
 
@@ -33,10 +30,8 @@ export function ProductScreen({ product, fromCampaign = false }: { product: Publ
       <ProductScreenFooterNav />
 
       <ProductPhotoLightbox
-        product={product} slides={screen.slides} photo={screen.photo}
-        onPhotoChange={screen.setPhoto}
-        lightboxOpen={screen.lightboxOpen} onLightboxOpenChange={screen.setLightboxOpen}
-        dialogRef={screen.dialogRef}
+        product={product} slides={screen.slides} photo={screen.photo} onPhotoChange={screen.setPhoto}
+        lightboxOpen={screen.lightboxOpen} onLightboxOpenChange={screen.setLightboxOpen} dialogRef={screen.dialogRef}
       />
     </article>
   );

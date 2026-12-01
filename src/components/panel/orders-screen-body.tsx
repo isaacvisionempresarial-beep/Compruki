@@ -4,14 +4,7 @@ import { OrdersScreenBodyList } from "@/components/panel/orders-screen-body-list
 import { OrdersSummarySection } from "@/components/panel/orders-summary-section";
 import type { OrdersScreenBodyProps } from "@/components/panel/orders-screen-body-props";
 
-export function OrdersScreenBody({
-  orders,
-  sizeGuides,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
-  screen,
-}: OrdersScreenBodyProps) {
+export function OrdersScreenBody({ orders, sizeGuides, priceGuides, costGuides, canManageOrderMoney, screen }: OrdersScreenBodyProps) {
   const guides = { sizeGuides, priceGuides, costGuides, canManageOrderMoney };
   return (
     <>

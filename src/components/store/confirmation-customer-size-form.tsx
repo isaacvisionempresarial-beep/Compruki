@@ -9,10 +9,7 @@ import { CustomerSizeFormLines } from "@/components/store/confirmation-customer-
 import { customerSizeFormDerived } from "@/components/store/confirmation-customer-size-form-derived";
 
 export function CustomerSizeForm({ order, token, images, choices }: {
-  order: CustomerOrder;
-  token: string;
-  images: CustomerImages[];
-  choices: Array<CustomerSizeChoice | null>;
+  order: CustomerOrder; token: string; images: CustomerImages[]; choices: Array<CustomerSizeChoice | null>;
 }) {
   const [state, action, pending] = useActionState(chooseCustomerSizeAction, sizeInitial);
   const [picked, setPicked] = useState(order.lines.map((line) => line.variant ?? ""));
@@ -20,18 +17,12 @@ export function CustomerSizeForm({ order, token, images, choices }: {
 
   return (
     <form action={action} className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2">
-      <input type="hidden" name="orderId" value={order.id} />
-      <input type="hidden" name="token" value={token} />
+      <input type="hidden" name="orderId" value={order.id} /><input type="hidden" name="token" value={token} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Líneas</p>
       <h2 className="mt-0.5 text-sm font-semibold">Productos</h2>
       <CustomerSizeFormLines
-        order={order}
-        images={images}
-        choices={choices}
-        picked={picked}
-        onPick={(index, value) =>
-          setPicked((current) => current.map((item, position) => (position === index ? value : item)))
-        }
+        order={order} images={images} choices={choices} picked={picked}
+        onPick={(index, value) => setPicked((current) => current.map((item, position) => (position === index ? value : item)))}
       />
       <CustomerSizeFormFooter order={order} hint={hint} preview={preview} error={state.error} pending={pending} canSave={canSave} saveLabel={saveLabel} />
     </form>

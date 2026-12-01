@@ -14,12 +14,9 @@ export function PendingApprovalsDraftFormFieldsText({ title, setTitle, body, set
       <label className="block">
         <span className="mb-1 block text-sm font-semibold">Título a escribir</span>
         <input
-          name="title"
-          title="Escribirlo no publica ni cobra. El precio y la publicación no cambian."
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          maxLength={200}
-          readOnly={!canApproveCatalog}
+          name="title" title="Escribirlo no publica ni cobra. El precio y la publicación no cambian."
+          value={title} onChange={(event) => setTitle(event.target.value)}
+          maxLength={200} readOnly={!canApproveCatalog}
           className={inputClass}
         />
       </label>

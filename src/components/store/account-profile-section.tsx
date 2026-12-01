@@ -8,10 +8,7 @@ import { AccountProfileSectionFields } from "@/components/store/account-profile-
 import { AccountProfileSectionHeader } from "@/components/store/account-profile-section-header";
 
 export function AccountProfileSection({ displayName, email, phone, emailOrderUpdates }: {
-  displayName: string;
-  email: string;
-  phone: string;
-  emailOrderUpdates: boolean;
+  displayName: string; email: string; phone: string; emailOrderUpdates: boolean;
 }) {
   const [state, action, pending] = useActionState(customerSaveProfileAction, initial);
   const [nameValue, setNameValue] = useState(displayName);

@@ -18,13 +18,8 @@ export async function generateContentDraftsAction(formData: FormData) {
 
   const policy = await evaluateAgentPolicy("AG-03");
   if (!policy.ok) {
-    await recordAgentRun({
-      agentId: "AG-03",
-      status: "cancelled",
-      summary: policy.reason,
-      createdBy: access.user.id,
-      actorName: access.actorName,
-    });
+    await recordAgentRun({ agentId: "AG-03", status: "cancelled", summary: policy.reason,
+      createdBy: access.user.id, actorName: access.actorName });
     redirect(agentDeniedRedirect("AG-03", policy.reason, { q, categoria, sku }));
   }
 

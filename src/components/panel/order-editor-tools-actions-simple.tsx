@@ -1,19 +1,11 @@
-import {
-  buttonTone,
-  FormTools,
-  moneyStatusAction,
-} from "@/components/panel/order-panel-forms";
+import { buttonTone, FormTools, moneyStatusAction } from "@/components/panel/order-panel-forms";
 import { needsCustomerReason, type StoreOrder } from "@/lib/store-order";
 
 type ActionFn = (payload: FormData) => void;
 type ActionItem = ReturnType<typeof import("@/lib/store-order").actionsFor>[number];
 
 export function OrderEditorToolsActionsSimple({ order, actions, canManageOrderMoney, action, pending }: {
-  order: StoreOrder;
-  actions: ActionItem[];
-  canManageOrderMoney: boolean;
-  action: ActionFn;
-  pending: boolean;
+  order: StoreOrder; actions: ActionItem[]; canManageOrderMoney: boolean; action: ActionFn; pending: boolean;
 }) {
   const simpleActions = actions.filter((item) => !needsCustomerReason(item.id));
   if (simpleActions.length === 0) return null;

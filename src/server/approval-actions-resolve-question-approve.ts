@@ -4,27 +4,18 @@ import type { ResolveApprovalState } from "@/server/approval-actions-types";
 import { finishApprovedQuestion } from "@/server/approval-actions-resolve-question-approve-finish";
 
 export async function approveQuestion(
-  id: string,
-  userId: string,
-  actorName: string,
-  productSku: string,
-  question: string,
-  formData: FormData,
+  id: string, userId: string, actorName: string,
+  productSku: string, question: string, formData: FormData,
 ): Promise<ResolveApprovalState> {
-  const answer = String(formData.get("answer") ?? "")
-    .trim()
-    .replace(/\s+/g, " ")
-    .slice(0, 400);
+  const answer = String(formData.get("answer") ?? "").trim().replace(/\s+/g, " ").slice(0, 400);
   if (answer.length < 4) {
     return { error: "Escribe la respuesta que quieres anotar en Respuestas de la ficha.", message: null };
   }
-
   const line = `P: ${question}\nR: ${answer}`.slice(0, 400);
   const applied = await appendProductAnswerLine(productSku, line, actorName);
   if (applied.error || !applied.product) {
     return { error: applied.error ?? "No se pudo anotar en el catálogo.", message: null };
   }
-
   const resolved = await resolveProductQuestion({
     id,
     status: "answered",
@@ -37,6 +28,5 @@ export async function approveQuestion(
       message: null,
     };
   }
-
   return finishApprovedQuestion({ userId, actorName, productSku, question });
 }

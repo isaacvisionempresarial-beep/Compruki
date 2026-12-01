@@ -27,12 +27,7 @@ export function PendingApprovalsDraftFormFields({
         inputClass={inputClass}
         areaClass={areaClass}
       />
-      <PendingApprovalsDraftFormFieldsCta
-        cta={cta}
-        setCta={setCta}
-        canApproveCatalog={canApproveCatalog}
-        inputClass={inputClass}
-      />
+      <PendingApprovalsDraftFormFieldsCta cta={cta} setCta={setCta} canApproveCatalog={canApproveCatalog} inputClass={inputClass} />
     </>
   );
 }

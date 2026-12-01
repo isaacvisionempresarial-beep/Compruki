@@ -2,13 +2,7 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 
 export async function insertWhatsAppConversation(
   tenantId: string,
-  input: {
-    phone: string;
-    contactName?: string;
-    preview: string;
-    direction: "inbound" | "outbound";
-    bumpUnread?: boolean;
-  },
+  input: { phone: string; contactName?: string; preview: string; direction: "inbound" | "outbound"; bumpUnread?: boolean },
 ): Promise<string | null> {
   const supabase = createAdminSupabase();
   const now = new Date().toISOString();

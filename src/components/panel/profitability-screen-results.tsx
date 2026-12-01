@@ -14,12 +14,7 @@ export function ProfitabilityScreenResults({
         Cifras de {closePhrase(storePeriod, basis)}. Entran confirmados y devoluciones. Devuelto es el total guardado, no el margen. La muestra no entra.
         {basis === "movidos" ? " El total guardado es el del pedido, no lo cobrado en ese día." : ""}
       </p>
-      <ProfitabilityFilters
-        basis={basis}
-        storePeriod={storePeriod}
-        onBasisChange={onBasisChange}
-        onPeriodChange={onPeriodChange}
-      />
+      <ProfitabilityFilters basis={basis} storePeriod={storePeriod} onBasisChange={onBasisChange} onPeriodChange={onPeriodChange} />
       <ProfitabilityResultsPanel
         results={data.results}
         visible={data.visible}

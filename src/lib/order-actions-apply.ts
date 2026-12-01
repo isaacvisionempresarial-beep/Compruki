@@ -13,11 +13,7 @@ export function listOrderActions(
   return ORDER_ACTION_SPECS.filter((action) => {
     if (action.id === "confirmar" && opts?.blockConfirm) return false;
     return actionAllowed(order, action.id);
-  }).map((action) => ({
-    id: action.id,
-    label: action.label,
-    tone: action.tone,
-  }));
+  }).map((action) => ({ id: action.id, label: action.label, tone: action.tone }));
 }
 
 export function applyOrderAction<T extends ActionOrder>(
@@ -32,11 +28,7 @@ export function applyOrderAction<T extends ActionOrder>(
   }
   return {
     error: null,
-    order: {
-      ...order,
-      status: spec.status ?? order.status,
-      collected: spec.collected ?? order.collected,
-    },
+    order: { ...order, status: spec.status ?? order.status, collected: spec.collected ?? order.collected },
     summary: spec.summary,
   };
 }

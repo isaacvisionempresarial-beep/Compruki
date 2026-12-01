@@ -11,19 +11,13 @@ export async function resolveProductQuestion(input: {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { data, error } = await supabase
-      .from("product_questions")
+    const { data, error } = await supabase.from("product_questions")
       .update({
-        status: input.status,
-        answered_line: (input.answeredLine ?? "").trim().slice(0, 400),
-        resolved_by: input.resolvedBy.trim().slice(0, 120),
-        resolved_at: new Date().toISOString(),
+        status: input.status, answered_line: (input.answeredLine ?? "").trim().slice(0, 400),
+        resolved_by: input.resolvedBy.trim().slice(0, 120), resolved_at: new Date().toISOString(),
       })
-      .eq("tenant_id", tenantId)
-      .eq("id", input.id)
-      .eq("status", "open")
-      .select(PRODUCT_QUESTION_SELECT)
-      .maybeSingle();
+      .eq("tenant_id", tenantId).eq("id", input.id).eq("status", "open")
+      .select(PRODUCT_QUESTION_SELECT).maybeSingle();
 
     if (error) {
       const missing = missingProductQuestionsTable(error.message);

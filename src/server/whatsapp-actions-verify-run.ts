@@ -13,14 +13,9 @@ export async function runWhatsAppVerifyGraph(
   const verified = await verifyMetaPhone(env);
   const { inboundNote, inboundWarn } = await ensureVerifiedWhatsAppInbound(env);
   await upsertWhatsAppConnection(tenantId, {
-    status: "verificada",
-    phoneNumberId: verified.phoneNumberId,
-    businessAccountId: env.businessAccountId,
-    displayPhoneNumber: verified.displayPhoneNumber,
-    verifiedName: verified.verifiedName,
-    qualityRating: verified.qualityRating,
-    touchChecked: true,
-    lastError: inboundWarn,
+    status: "verificada", phoneNumberId: verified.phoneNumberId, businessAccountId: env.businessAccountId,
+    displayPhoneNumber: verified.displayPhoneNumber, verifiedName: verified.verifiedName,
+    qualityRating: verified.qualityRating, touchChecked: true, lastError: inboundWarn,
     detail: `Número verificado con Graph API. ${inboundNote}`,
   });
 

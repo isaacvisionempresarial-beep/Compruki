@@ -6,21 +6,15 @@ export function buildSeedCatalogProducts(): CatalogProduct[] {
   const base = seedCatalogBase;
   return [
     {
-      id: "prd_organizador",
-      ...base,
-      ...organizador,
+      id: "prd_organizador", ...base, ...organizador,
       history: [seedHistoryEntry("his_organizador", base.updatedAt, withSkuFields(organizador), "Alta del producto.")],
     },
     {
-      id: "prd_audifonos",
-      ...base,
-      ...audifonos,
+      id: "prd_audifonos", ...base, ...audifonos,
       history: [seedHistoryEntry("his_audifonos", base.updatedAt, withSkuFields(audifonos), "Alta del producto.")],
     },
     {
-      id: "prd_taza",
-      ...base,
-      ...taza,
+      id: "prd_taza", ...base, ...taza,
       history: [seedHistoryEntry("his_taza", base.createdAt, withSkuFields(taza), "Alta del producto.")],
     },
     {

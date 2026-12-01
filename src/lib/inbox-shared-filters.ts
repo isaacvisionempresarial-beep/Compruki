@@ -8,15 +8,7 @@ export function isCrmNavFilter(filter: InboxFilterId) {
 
 /** Filtros que pack() hidrata desde DB; al cambiarlos hay que remount con ?f=. */
 export function isPressureFilter(filter: InboxFilterId) {
-  return (
-    filter === "mine" ||
-    filter === "unassigned" ||
-    filter === "unread" ||
-    filter === "awaiting" ||
-    filter === "urgent" ||
-    filter === "template" ||
-    filter === "bot"
-  );
+  return filter === "mine" || filter === "unassigned" || filter === "unread" || filter === "awaiting" || filter === "urgent" || filter === "template" || filter === "bot";
 }
 
 export function sortConversationsByCrm(

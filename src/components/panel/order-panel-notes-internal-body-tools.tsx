@@ -2,12 +2,7 @@
 
 import { FormTools } from "@/components/panel/order-panel-shared";
 
-export function InternalNoteFormBodyTools({ canSave, nextNote, error, notePending }: {
-  canSave: boolean;
-  nextNote: string;
-  error: string | null | undefined;
-  notePending: boolean;
-}) {
+export function InternalNoteFormBodyTools({ canSave, nextNote, error, notePending }: { canSave: boolean; nextNote: string; error: string | null | undefined; notePending: boolean }) {
   return (
     <>
       {canSave ? (
@@ -19,9 +14,7 @@ export function InternalNoteFormBodyTools({ canSave, nextNote, error, notePendin
         </p>
       ) : null}
       {error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {error}
-        </p>
+        <p role="alert" className="text-sm font-semibold text-danger">{error}</p>
       ) : null}
       <FormTools>
         <button

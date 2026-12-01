@@ -2,22 +2,13 @@
 
 import { cx } from "@/lib/cx";
 import { resultDriftNote } from "@/lib/store-order";
-import {
-  homeProductGrid,
-  outsideCopyNote,
-  periodCostPreview,
-} from "@/components/panel/dashboard-product-helpers";
+import { homeProductGrid, outsideCopyNote, periodCostPreview } from "@/components/panel/dashboard-product-helpers";
 import { DashboardProductRowFigures } from "@/components/panel/dashboard-product-row-figures";
 import type { DashboardProductRowProps } from "@/components/panel/dashboard-product-row-props";
 import { DashboardProductRowSources } from "@/components/panel/dashboard-product-row-sources";
 
 export function DashboardProductRow({
-  row,
-  storeInPeriod,
-  storeOrders,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
+  row, storeInPeriod, storeOrders, priceGuides, costGuides, canManageOrderMoney,
 }: DashboardProductRowProps) {
   const drift = resultDriftNote(storeInPeriod, row.sku, priceGuides, costGuides);
   const periodCost = periodCostPreview(storeInPeriod, storeOrders, row.sku, costGuides);

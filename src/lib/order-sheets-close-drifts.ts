@@ -3,10 +3,7 @@ import { costDrift, costDriftNote, orderPriceStayNote, type PriceGuide } from "@
 import type { CloseOrder } from "@/lib/order-close";
 
 export function appendCloseDriftLines<T extends CloseOrder>(
-  lines: string[],
-  orders: T[],
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
+  lines: string[], orders: T[], priceGuides: PriceGuide[], costGuides: CostGuide[],
 ) {
   const holdSeen = new Set<string>();
   const driftLine = (order: T, note: string) => {

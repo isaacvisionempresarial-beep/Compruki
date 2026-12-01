@@ -4,10 +4,7 @@ import { isFollowupStageId } from "@/lib/crm-pipeline";
 import { updateInboxPipeline } from "@/server/whatsapp-inbox-conversation-actions-contact-open-stage-apply";
 import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 
-export async function updateInboxStageAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
+export async function updateInboxStageAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");
@@ -22,17 +19,11 @@ export async function updateInboxStageAction(
     const data = await pack(access.tenantId, conversationId);
     return {
       error: null,
-      ok:
-        pipeline.syncWarning ||
-        "Pipeline actualizado. En CRM solo se mueven seguimientos que estaban en la misma etapa del chat.",
+      ok: pipeline.syncWarning || "Pipeline actualizado. En CRM solo se mueven seguimientos que estaban en la misma etapa del chat.",
       ...data,
     };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
-    return {
-      error: error instanceof Error ? error.message : "No se pudo actualizar.",
-      ok: null,
-      ...data,
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo actualizar.", ok: null, ...data };
   }
 }

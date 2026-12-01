@@ -8,15 +8,9 @@ import { buildPlacedStoreOrder } from "@/server/order-store-customer-place-run-b
 import { scheduleNewOrderPush } from "@/server/order-store-customer-place-notify";
 import { guardPlaceOrder } from "@/server/order-store-customer-place-run-guard";
 
-export async function placeOrder(
-  input: CheckoutInput,
-  customer?: { userId: string; email: string } | null,
-) {
+export async function placeOrder(input: CheckoutInput, customer?: { userId: string; email: string } | null) {
   if (!customer?.userId) {
-    return {
-      error: "Entra con tu cuenta para dejar el pedido. No se creó. Nadie cobra en la tienda.",
-      order: null,
-    };
+    return { error: "Entra con tu cuenta para dejar el pedido. No se creó. Nadie cobra en la tienda.", order: null };
   }
 
   const orders = await readOrders();

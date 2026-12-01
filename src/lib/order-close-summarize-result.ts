@@ -4,11 +4,7 @@ import { marginGroups, marginOf, orderNumbers, sumTotals } from "@/lib/order-clo
 
 
 export function buildStoreOrderSummary(
-  active: CloseOrder[],
-  confirmed: CloseOrder[],
-  delivered: CloseOrder[],
-  collected: CloseOrder[],
-  returned: CloseOrder[],
+  active: CloseOrder[], confirmed: CloseOrder[], delivered: CloseOrder[], collected: CloseOrder[], returned: CloseOrder[],
 ) {
   const returnFreight = returned.reduce((sum, order) => sum + recordedReturnFreight(order), 0);
   const realized = marginOf(collected, orderRealizedMargin);
@@ -21,16 +17,10 @@ export function buildStoreOrderSummary(
     delivered: { count: delivered.length, amount: sumTotals(delivered), numbers: orderNumbers(delivered) },
     collected: { count: collected.length, amount: sumTotals(collected), numbers: orderNumbers(collected) },
     returned: { count: returned.length, amount: sumTotals(returned), numbers: orderNumbers(returned) },
-    estimatedMargin: {
-      ...marginOf(confirmed, orderMargin),
-      numbers: estimatedGroups.counted,
-      missingNumbers: estimatedGroups.missing,
-    },
+    estimatedMargin: { ...marginOf(confirmed, orderMargin), numbers: estimatedGroups.counted, missingNumbers: estimatedGroups.missing },
     realized: {
-      amount: realized.amount - returnFreight,
-      missing: realized.missing,
-      numbers: realizedGroups.counted,
-      missingNumbers: realizedGroups.missing,
+      amount: realized.amount - returnFreight, missing: realized.missing,
+      numbers: realizedGroups.counted, missingNumbers: realizedGroups.missing,
     },
     returnFreight,
     returnFreightNumbers: orderNumbers(returned.filter((order) => recordedReturnFreight(order) > 0)),

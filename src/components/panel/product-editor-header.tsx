@@ -16,9 +16,7 @@ export function ProductEditorHeader({ product, published, unavailable, margin }:
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda</p>
           <ProductMarks product={{ published, available: !unavailable }} inline />
         </div>
-        <h1 id="ficha-titulo" className="mt-0.5 text-[22px] leading-7 font-extrabold tracking-tight">
-          {product ? product.title : "Nuevo producto"}
-        </h1>
+        <h1 id="ficha-titulo" className="mt-0.5 text-[22px] leading-7 font-extrabold tracking-tight">{product ? product.title : "Nuevo producto"}</h1>
         <p className="mt-0.5 text-xs text-muted">
           {product ? `SKU ${product.sku}` : "Alta de producto"}
           <ProductEditorHeaderMargin margin={margin} />

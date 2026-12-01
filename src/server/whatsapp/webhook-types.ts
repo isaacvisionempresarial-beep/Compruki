@@ -1,15 +1,10 @@
 import type { WebhookStatus } from "@/server/whatsapp/webhook-types-status";
 
 export type InboundMessage = {
-  id?: string;
-  from?: string;
-  type?: string;
+  id?: string; from?: string; type?: string;
   text?: { body?: string };
   button?: { text?: string };
-  interactive?: {
-    button_reply?: { title?: string };
-    list_reply?: { title?: string };
-  };
+  interactive?: { button_reply?: { title?: string }; list_reply?: { title?: string } };
   image?: { id?: string; caption?: string };
   document?: { id?: string; caption?: string; filename?: string };
   video?: { id?: string; caption?: string };
@@ -28,11 +23,8 @@ export type WebhookPayload = {
         contacts?: Array<{ wa_id?: string; profile?: { name?: string } }>;
         messages?: InboundMessage[];
         statuses?: WebhookStatus[];
-        event?: string;
-        message_template_id?: string;
-        message_template_name?: string;
-        message_template_language?: string;
-        reason?: string;
+        event?: string; reason?: string;
+        message_template_id?: string; message_template_name?: string; message_template_language?: string;
       };
     }>;
   }>;

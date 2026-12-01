@@ -1,7 +1,7 @@
 "use client";
 
 import type { PendingApproval } from "@/server/agent-central";
-import { clip } from "@/components/panel/pending-approvals-draft-form-helpers";
+import { PendingApprovalsDraftComparisonRow } from "@/components/panel/pending-approvals-draft-form-comparison-row";
 
 export function PendingApprovalsDraftComparisonBody({ preview, canApproveCatalog, diffs }: {
   preview: NonNullable<PendingApproval["preview"]>;
@@ -14,21 +14,7 @@ export function PendingApprovalsDraftComparisonBody({ preview, canApproveCatalog
         <p role="alert" className="font-medium text-danger">{preview.catalogError}</p>
       ) : (
         diffs.map((diff) => (
-          <div key={diff.field} className="grid gap-2 sm:grid-cols-2">
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{diff.field} · ahora</p>
-              <p className="mt-1 whitespace-pre-wrap text-muted">{clip(diff.before)}</p>
-            </div>
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-                {diff.field} · {canApproveCatalog ? "si apruebas" : "si el propietario aprueba"}
-                {diff.changed ? "" : " · igual"}
-              </p>
-              <p className={`mt-1 whitespace-pre-wrap ${diff.changed ? "font-medium text-ink" : "text-muted"}`}>
-                {clip(diff.after)}
-              </p>
-            </div>
-          </div>
+          <PendingApprovalsDraftComparisonRow key={diff.field} diff={diff} canApproveCatalog={canApproveCatalog} />
         ))
       )}
       <p className="border-t border-line pt-2 text-xs text-muted">

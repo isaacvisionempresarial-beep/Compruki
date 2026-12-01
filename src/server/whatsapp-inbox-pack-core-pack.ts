@@ -12,8 +12,7 @@ export async function pack(
   opts?: { pressureFilter?: InboxPressureFilter | null; actorUserId?: string },
 ): Promise<Omit<InboxActionState, "error" | "ok">> {
   const { conversations, followups, crmById } = await loadPackConversations(tenantId, activeId, opts);
-  const selected =
-    (activeId && conversations.find((item) => item.id === activeId)?.id) || conversations[0]?.id || null;
+  const selected = (activeId && conversations.find((item) => item.id === activeId)?.id) || conversations[0]?.id || null;
   const activePhone = selected ? conversations.find((item) => item.id === selected)?.phone ?? "" : "";
   const [messages, phoneContext] = await Promise.all([
     selected ? listInboxMessages(tenantId, selected) : Promise.resolve([] as InboxMessage[]),
@@ -28,11 +27,8 @@ export async function pack(
       : conversations,
     activeId: selected,
     messages,
-    activeOrders: phoneContext.shown,
-    activeOrderExtra: phoneContext.extra,
-    activeFollowup: phoneContext.followups[0] ?? null,
-    activeFollowups: phoneContext.followups,
-    crmById,
-    draft: null,
+    activeOrders: phoneContext.shown, activeOrderExtra: phoneContext.extra,
+    activeFollowup: phoneContext.followups[0] ?? null, activeFollowups: phoneContext.followups,
+    crmById, draft: null,
   };
 }

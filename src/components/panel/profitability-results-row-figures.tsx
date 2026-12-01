@@ -2,12 +2,7 @@
 
 import { formatCop } from "@/lib/format";
 import type { ProductResult } from "@/lib/store-order";
-import {
-  confirmedLabel,
-  figureValue,
-  realizedLabel,
-  unitLabel,
-} from "@/components/panel/profitability-results-copy";
+import { confirmedLabel, figureValue, realizedLabel, unitLabel } from "@/components/panel/profitability-results-copy";
 import { ResultFigure } from "@/components/panel/profitability-results-figure";
 
 export function ProfitabilityResultRowFigures({ row }: { row: ProductResult }) {

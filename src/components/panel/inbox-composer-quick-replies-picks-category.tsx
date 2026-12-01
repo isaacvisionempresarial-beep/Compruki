@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  QUICK_REPLY_CATEGORIES,
-  type QuickReplyCategory,
-} from "@/lib/inbox-quick-replies";
+import { QUICK_REPLY_CATEGORIES, type QuickReplyCategory } from "@/lib/inbox-quick-replies";
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxComposerQuickRepliesPicksProps } from "@/components/panel/inbox-composer-quick-replies-picks-props";
@@ -32,9 +29,7 @@ export function InboxComposerQuickRepliesPicksCategory({
       {QUICK_REPLY_CATEGORIES.filter((cat) =>
         quickReplies.some((item) => item.category === cat.id),
       ).map((cat) => (
-        <option key={cat.id} value={cat.id}>
-          {cat.label}
-        </option>
+        <option key={cat.id} value={cat.id}>{cat.label}</option>
       ))}
     </select>
   );

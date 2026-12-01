@@ -13,22 +13,16 @@ export function PhotoCarouselControls({
         {current + 1} / {count}
       </p>
       <button
-        type="button"
-        data-carousel-control="prev"
+        type="button" data-carousel-control="prev"
         className={`absolute top-1/2 z-10 grid -translate-y-1/2 place-items-center rounded-full border-0 bg-card/90 text-ink shadow-md backdrop-blur-sm hover:bg-card ${dense ? "left-1.5 h-7 w-7" : compact ? "left-3 h-8 w-8" : "left-3 h-10 w-10"}`}
-        aria-label="Foto anterior"
-        title={moveTitle}
-        onClick={() => onGo(-1)}
+        aria-label="Foto anterior" title={moveTitle} onClick={() => onGo(-1)}
       >
         <PhotoCarouselChevron direction="left" small={dense} />
       </button>
       <button
-        type="button"
-        data-carousel-control="next"
+        type="button" data-carousel-control="next"
         className={`absolute top-1/2 z-10 grid -translate-y-1/2 place-items-center rounded-full border-0 bg-card/90 text-ink shadow-md backdrop-blur-sm hover:bg-card ${dense ? "right-1.5 h-7 w-7" : compact ? "right-3 h-8 w-8" : "right-3 h-10 w-10"}`}
-        aria-label="Foto siguiente"
-        title={moveTitle}
-        onClick={() => onGo(1)}
+        aria-label="Foto siguiente" title={moveTitle} onClick={() => onGo(1)}
       >
         <PhotoCarouselChevron direction="right" small={dense} />
       </button>

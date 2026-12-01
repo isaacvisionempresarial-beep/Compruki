@@ -5,8 +5,7 @@ import { followupMetaDbError } from "@/server/followups-mutate-meta-errors";
 import { loadFollowupAssigneeContext, syncFollowupAssignee } from "@/server/followups-mutate-meta-sync";
 
 export async function runFollowupMetaUpdate(input: {
-  id: string; assignedTo?: string;
-  dueAt?: string | null; priority?: FollowupPriority;
+  id: string; assignedTo?: string; dueAt?: string | null; priority?: FollowupPriority;
   note?: string; patch: Record<string, unknown>;
 }): Promise<{ error: string | null; syncWarning?: string | null }> {
   try {
@@ -21,12 +20,9 @@ export async function runFollowupMetaUpdate(input: {
       phoneForSync = ctx.phoneForSync;
     }
     const { data, error } = await supabase
-      .from("followup_tasks")
-      .update(input.patch)
+      .from("followup_tasks").update(input.patch)
       .eq("tenant_id", tenantId).eq("id", input.id).eq("status", "open")
-      .select("phone")
-      .maybeSingle();
-
+      .select("phone").maybeSingle();
     if (error) return { error: followupMetaDbError(error.message) };
     const phone = phoneForSync || String(data?.phone ?? "");
     let syncWarning: string | null = null;

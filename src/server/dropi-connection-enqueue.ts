@@ -14,14 +14,11 @@ export async function enqueueDropiSend(_state: DropiEnqueueState, formData: Form
   if (!hasPermission(access, "store_settings")) {
     return { error: "Tu rol no permite dejar pedidos en la cola. No se envió ni se cobró.", message: null };
   }
-
+  const notFound: DropiEnqueueState = { error: "No encontré ese pedido. El total guardado no cambió.", message: null };
   const orderId = String(formData.get("orderId") ?? "").trim();
-  if (!isStoreOrderId(orderId)) {
-    return { error: "No encontré ese pedido. El total guardado no cambió.", message: null };
-  }
-
+  if (!isStoreOrderId(orderId)) return notFound;
   const order = await getOrder(orderId);
-  if (!order) return { error: "No encontré ese pedido. El total guardado no cambió.", message: null };
+  if (!order) return notFound;
   if (!awaitsDropiNumber(order)) {
     return {
       error: "Este pedido no se encola. Hace falta confirmarlo y que todavía no tenga número de Dropi. El total guardado no cambió.",
@@ -31,12 +28,9 @@ export async function enqueueDropiSend(_state: DropiEnqueueState, formData: Form
   if (!/^[0-9a-f-]{36}$/i.test(order.idempotencyKey)) {
     return { error: "Este pedido no tiene una clave estable. No se encoló.", message: null };
   }
-
   const result = await placeBlockedDropiQueue(order, access.actorName, denied.detail);
   if (result.error) return result;
-
-  revalidatePath("/panel/sincronizacion");
-  revalidatePath("/panel/conexiones");
+  for (const path of ["/panel/sincronizacion", "/panel/conexiones"]) revalidatePath(path);
   revalidatePath("/panel/pedidos", "layout");
   return result;
 }

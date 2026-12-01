@@ -6,26 +6,14 @@ import { countBotSendsToday, readConversationBotState } from "@/server/whatsapp-
 
 type ConversationBotState = NonNullable<Awaited<ReturnType<typeof readConversationBotState>>>;
 
-export type BotInboundGateOk = {
-  ok: true;
-  conversationId: string;
-  settings: WhatsAppBotSettings;
-  state: ConversationBotState;
-};
+export type BotInboundGateOk = { ok: true; conversationId: string; settings: WhatsAppBotSettings; state: ConversationBotState };
 
-export type BotInboundGateFail = {
-  ok: false;
-  reason: string;
-};
+export type BotInboundGateFail = { ok: false; reason: string };
 
 export async function gateWhatsAppBotInbound(input: {
-  tenantId: string;
-  conversationId: string | null;
-  body: string;
+  tenantId: string; conversationId: string | null; body: string;
 }): Promise<BotInboundGateOk | BotInboundGateFail> {
-  if (!input.conversationId || !input.body.trim()) {
-    return { ok: false, reason: "sin-conversacion" };
-  }
+  if (!input.conversationId || !input.body.trim()) return { ok: false, reason: "sin-conversacion" };
   if (!metaWaConfigured()) return { ok: false, reason: "meta-off" };
 
   const settings = await readWhatsAppBotSettings(input.tenantId);

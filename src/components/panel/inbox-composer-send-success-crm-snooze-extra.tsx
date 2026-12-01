@@ -10,13 +10,7 @@ export function InboxComposerSendSuccessCrmSnoozeExtra({ activeFollowup, snoozeA
 }) {
   return (
     <>
-      <button
-        type="button"
-        className={btn}
-        title="Posponer 7 días"
-        disabled={savingCrmMeta}
-        onClick={() => snoozeActiveCrm("plus7")}
-      >
+      <button type="button" className={btn} title="Posponer 7 días" disabled={savingCrmMeta} onClick={() => snoozeActiveCrm("plus7")}>
         {savingCrmMeta ? "…" : "+7d"}
       </button>
       <button
@@ -29,10 +23,7 @@ export function InboxComposerSendSuccessCrmSnoozeExtra({ activeFollowup, snoozeA
         {savingCrmMeta ? "…" : "Alta"}
       </button>
       {activeFollowup.dueAt ? (
-        <InboxComposerSendSuccessCrmSnoozeClear
-          snoozeActiveCrm={snoozeActiveCrm}
-          savingCrmMeta={savingCrmMeta}
-        />
+        <InboxComposerSendSuccessCrmSnoozeClear snoozeActiveCrm={snoozeActiveCrm} savingCrmMeta={savingCrmMeta} />
       ) : null}
     </>
   );

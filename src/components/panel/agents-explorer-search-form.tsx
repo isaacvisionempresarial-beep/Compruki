@@ -4,10 +4,7 @@ import type { AgentsExplorerSearchFormProps } from "@/components/panel/agents-ex
 
 export function AgentsExplorerSearchForm({ explorer, creatorSku, enabled }: AgentsExplorerSearchFormProps) {
   return (
-    <form
-      action={searchExplorerAction}
-      className="elevate-1 mt-3 grid gap-2 rounded-[14px] border border-line bg-card px-4 py-3 sm:grid-cols-[1fr_12rem_auto]"
-    >
+    <form action={searchExplorerAction} className="elevate-1 mt-3 grid gap-2 rounded-[14px] border border-line bg-card px-4 py-3 sm:grid-cols-[1fr_12rem_auto]">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase sm:col-span-3">Filtro</p>
       {creatorSku ? <input type="hidden" name="sku" value={creatorSku} /> : null}
       <label className="block">

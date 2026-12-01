@@ -16,22 +16,16 @@ export async function updateConversationPipeline(
   const previousStage = existing.pipelineStage;
   const stageChanged = previousStage !== stage;
   const supabase = createAdminSupabase();
-  const { data, error } = await supabase
-    .from("whatsapp_conversations")
+  const { data, error } = await supabase.from("whatsapp_conversations")
     .update({ pipeline_stage: stage, ...(status ? { status } : {}), updated_at: new Date().toISOString() })
-    .eq("tenant_id", tenantId)
-    .eq("id", conversationId)
-    .select("phone")
-    .maybeSingle();
+    .eq("tenant_id", tenantId).eq("id", conversationId).select("phone").maybeSingle();
   if (error) throw new Error(error.message);
   let syncWarning: string | null = null;
   if (stageChanged && data?.phone) {
     const sync = await syncOpenFollowupsFromConversation({
       tenantId, phone: String(data.phone), stage, previousStage, stageScope: "soft",
     });
-    if (sync.error) {
-      syncWarning = "Chat actualizado; no se pudo espejar la etapa al CRM.";
-    }
+    if (sync.error) syncWarning = "Chat actualizado; no se pudo espejar la etapa al CRM.";
   }
   return { syncWarning };
 }

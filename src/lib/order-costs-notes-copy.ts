@@ -13,9 +13,7 @@ export function orderCostCopyNote(order: CostOrder, guides: CostGuide[]) {
   const scope = skuCostScope(order.status);
   if (scope === "fuera") {
     const hold = accountHoldNote(order.status);
-    const body = mixed
-      ? `Este pedido sigue fuera. ${hold} El margen estimado y la utilidad no se mueven. El precio y el total guardado no cambian.`
-      : `${verb}, este pedido sigue fuera. ${hold} El margen estimado y la utilidad no se mueven. El precio y el total guardado no cambian.`;
+    const body = `${mixed ? "Este" : `${verb}, este`} pedido sigue fuera. ${hold} El margen estimado y la utilidad no se mueven. El precio y el total guardado no cambian.`;
     return `${preface} ${body}`.replace(/ +/g, " ").trim();
   }
   if (scope !== "cuentan") return preface.trim();
@@ -24,11 +22,8 @@ export function orderCostCopyNote(order: CostOrder, guides: CostGuide[]) {
   const parts: string[] = [];
   if (preface) parts.push(preface);
   if (after !== null) {
-    parts.push(
-      mixed
-        ? `El margen estimado de este pedido ${costShiftPhrase(orderMargin(order), after)}. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.`
-        : `${verb}, el margen estimado de este pedido ${costShiftPhrase(orderMargin(order), after)}. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.`,
-    );
+    const lead = mixed ? "El" : `${verb}, el`;
+    parts.push(`${lead} margen estimado de este pedido ${costShiftPhrase(orderMargin(order), after)}. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.`);
   }
   if (order.status === "entregado" && order.collected) {
     const profit = orderRealizedMargin(next);

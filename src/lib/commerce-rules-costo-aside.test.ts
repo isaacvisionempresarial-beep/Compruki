@@ -17,13 +17,8 @@ describe("precio de la ficha", () => {
       providerRef: "DP-35",
       customerNotifiedAt: "2026-11-20T16:00:00.000Z",
     });
-    const ready = order({
-      status: "confirmado",
-      number: "P-2036",
-      providerRef: "DP-36",
-      customerNotifiedAt: "2026-11-20T16:00:00.000Z",
-      id: "66666666-6666-4666-8666-666666666666",
-    });
+    const notified = "2026-11-20T16:00:00.000Z";
+    const ready = order({ status: "confirmado", number: "P-2036", providerRef: "DP-36", customerNotifiedAt: notified, id: "66666666-6666-4666-8666-666666666666" });
     const mixed = attentionSheetText([ready], [], true, [], todayCost);
     expect(mixed).toContain("Siguiente paso: Preparar paquete.");
     expect(mixed).toContain("También: costo de hoy.");
@@ -32,8 +27,7 @@ describe("precio de la ficha", () => {
     expect(mixed).toContain("Si las usas, el margen estimado de este pedido pasa de $30.000 a $20.000");
     expect(mixed).toContain("Este pedido ya cuenta");
     expect(mixed).toContain("El botón del pedido lo copia. Esta lista no lo guarda.");
-    expect(mixed).not.toContain("3001234567");
-    expect(mixed).not.toContain("Calle 10");
+    for (const text of ["3001234567", "Calle 10"]) expect(mixed).not.toContain(text);
     expect(attentionCostAside("Si las usas, el margen estimado de este pedido pasa de $30.000 a $20.000. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.", ready, todayCost)).toBe("");
     expect(attentionQueues([quiet], [], true, sameCosts).some((queue) => queue.id === "cola-costo-hoy")).toBe(false);
   });

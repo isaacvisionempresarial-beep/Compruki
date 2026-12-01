@@ -28,10 +28,7 @@ export function fichaDriftCaseNotes() {
     cancelNote: fichaDriftNote(fichaDrift([{ number: "P-2048", status: "cancelado", ...money }], aside), 90_000),
     incidenceNote: fichaDriftNote(fichaDrift([{ number: "P-2049", status: "incidencia", ...money }], aside), 90_000),
     returnedNote: fichaDriftNote(fichaDrift([{ number: "P-2050", status: "devuelto", ...money }], aside), 90_000),
-    holdConfirmado: accountHoldNote("confirmado"),
-    holdEntregado: accountHoldNote("entregado"),
-    holdCancelado: accountHoldNote("cancelado"),
-    holdIncidencia: accountHoldNote("incidencia"),
-    holdDevuelto: accountHoldNote("devuelto"),
+    holdConfirmado: accountHoldNote("confirmado"), holdEntregado: accountHoldNote("entregado"), holdCancelado: accountHoldNote("cancelado"),
+    holdIncidencia: accountHoldNote("incidencia"), holdDevuelto: accountHoldNote("devuelto"),
   };
 }

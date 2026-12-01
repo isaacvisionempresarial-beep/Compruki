@@ -21,15 +21,9 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   );
   return (
     <PanelShell
-      storeName={access.tenantName}
-      actorName={access.actorName}
-      roleLabel={access.roleLabel}
-      initials={access.initials}
-      canManageUsers={hasPermission(access, "users_manage")}
-      canOpenInbox={canWa}
-      inboxBadge={navInbox.badge}
-      inboxHref={navInbox.href}
-      crmOverdue={crmOverdue}
+      storeName={access.tenantName} actorName={access.actorName} roleLabel={access.roleLabel} initials={access.initials}
+      canManageUsers={hasPermission(access, "users_manage")} canOpenInbox={canWa}
+      inboxBadge={navInbox.badge} inboxHref={navInbox.href} crmOverdue={crmOverdue}
     >
       {children}
     </PanelShell>

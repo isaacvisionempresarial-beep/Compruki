@@ -18,20 +18,12 @@ export function ProfitabilityScreen({
     <div className="mx-auto max-w-[1600px] pb-8">
       <ProfitabilityScreenHeader canManageOrderMoney={canManageOrderMoney} />
       <ProfitabilityScreenAnalyst
-        products={products}
-        analystReading={analystReading}
-        analystMarginSku={analystMarginSku}
-        analystError={analystError}
-        analystOrders={analystOrders}
+        products={products} analystReading={analystReading} analystMarginSku={analystMarginSku}
+        analystError={analystError} analystOrders={analystOrders}
       />
       <ProfitabilityScreenResults
-        storePeriod={storePeriod}
-        basis={basis}
-        onBasisChange={setBasis}
-        onPeriodChange={setStorePeriod}
-        data={data}
-        orders={orders}
-        canManageOrderMoney={canManageOrderMoney}
+        storePeriod={storePeriod} basis={basis} onBasisChange={setBasis} onPeriodChange={setStorePeriod}
+        data={data} orders={orders} canManageOrderMoney={canManageOrderMoney}
       />
       <p className="mt-3 text-xs leading-5 text-muted">Cifras de COMPRUKI. Dropi no está conectado.</p>
     </div>

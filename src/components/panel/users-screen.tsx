@@ -20,15 +20,10 @@ export function UsersScreen({ initialMembers, initialRoles, actorUserId }: Users
     <div className="mx-auto max-w-[1100px] pb-8">
       <UsersScreenHeader feedbackError={feedbackError} feedbackOk={feedbackOk} />
       <UsersMembersPanel
-        members={members}
-        activeRoles={activeRoles}
-        actorUserId={actorUserId}
-        roleUpdateAction={actions.roleUpdateAction}
-        updatingRole={actions.updatingRole}
-        resendAction={actions.resendAction}
-        resending={actions.resending}
-        removeAction={actions.removeAction}
-        removing={actions.removing}
+        members={members} activeRoles={activeRoles} actorUserId={actorUserId}
+        roleUpdateAction={actions.roleUpdateAction} updatingRole={actions.updatingRole}
+        resendAction={actions.resendAction} resending={actions.resending}
+        removeAction={actions.removeAction} removing={actions.removing}
       />
       <UsersInvitePanel inviteAction={actions.inviteAction} inviting={actions.inviting} activeRoles={activeRoles} />
       <UsersRolesPanel

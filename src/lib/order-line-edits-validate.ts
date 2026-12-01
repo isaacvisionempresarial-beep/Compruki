@@ -7,11 +7,7 @@ import { rejectDuplicateLineVariants } from "@/lib/order-line-edits-validate-dup
 
 export { validateInternalNote, validateProviderRef } from "@/lib/order-line-edits-validate-notes";
 
-export function validateLineEdits(
-  order: { status: OrderStatus; lines: EditableLine[] },
-  drafts: LineEdit[],
-  findProduct: (sku: string) => SizeCatalog | null = () => null,
-) {
+export function validateLineEdits(order: { status: OrderStatus; lines: EditableLine[] }, drafts: LineEdit[], findProduct: (sku: string) => SizeCatalog | null = () => null) {
   if (!canEditLines(order)) return { lines: null, error: "Las cantidades solo se corrigen mientras el pedido está pendiente de confirmación." };
 
   if (drafts.length === 0) return { lines: null, error: "Para anular el pedido usa Cancelar." };
@@ -31,10 +27,7 @@ export function validateLineEdits(
     const product = findProduct(current.sku);
     const sizeError = sizeChoiceError(product, nextVariant);
     if (sizeError) return { lines: null, error: sizeError };
-    if (nextVariant === variant) {
-      lines.push({ ...current, quantity: draft.quantity });
-      continue;
-    }
+    if (nextVariant === variant) { lines.push({ ...current, quantity: draft.quantity }); continue; }
     if (!product?.sizeKind || product.variants.length === 0) return { lines: null, error: "Ese producto no tiene tallas ni tamaños." };
 
     lines.push({ ...current, quantity: draft.quantity, variant: nextVariant, sizeKind: product.sizeKind });

@@ -14,29 +14,17 @@ type Navigation = ReturnType<typeof useInboxScreenNavigation>;
 type ActiveThread = ReturnType<typeof useInboxScreenActiveThread>;
 
 export type BuildInboxScreenLayoutPropsInput = {
-  roleLabel: string;
-  actorUserId: string;
-  assignees: InboxAssignee[];
-  businessPhoneLabel?: string;
-  templates?: InboxTemplateOption[];
-  quickReplies?: InboxQuickReply[];
-  session: Session;
-  navigation: Navigation;
-  activeThread: ActiveThread;
+  roleLabel: string; actorUserId: string; assignees: InboxAssignee[]; businessPhoneLabel?: string;
+  templates?: InboxTemplateOption[]; quickReplies?: InboxQuickReply[];
+  session: Session; navigation: Navigation; activeThread: ActiveThread;
 };
 
-export function buildInboxScreenLayoutProps(
-  input: BuildInboxScreenLayoutPropsInput,
-): InboxScreenLayoutProps {
+export function buildInboxScreenLayoutProps(input: BuildInboxScreenLayoutPropsInput): InboxScreenLayoutProps {
   const { session, navigation, activeThread } = input;
   const chrome = buildInboxScreenToolbarNotices({ roleLabel: input.roleLabel, session, navigation, activeThread });
   const panes = buildInboxScreenAsideThread({
-    actorUserId: input.actorUserId,
-    assignees: input.assignees,
-    businessPhoneLabel: input.businessPhoneLabel,
-    templates: input.templates,
-    quickReplies: input.quickReplies,
-    session, navigation, activeThread,
+    actorUserId: input.actorUserId, assignees: input.assignees, businessPhoneLabel: input.businessPhoneLabel,
+    templates: input.templates, quickReplies: input.quickReplies, session, navigation, activeThread,
   });
 
   return { ...chrome, ...panes };

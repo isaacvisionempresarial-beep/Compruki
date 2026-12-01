@@ -3,11 +3,7 @@ import { formatCop } from "@/lib/format";
 import { canEditLines, lineName, type StoreOrder } from "@/lib/store-order";
 import type { OrderableProduct } from "@/server/catalog-store";
 
-export function OrderEditorProductsLines({ order, products, canManageOrderMoney }: {
-  order: StoreOrder;
-  products: OrderableProduct[];
-  canManageOrderMoney: boolean;
-}) {
+export function OrderEditorProductsLines({ order, products, canManageOrderMoney }: { order: StoreOrder; products: OrderableProduct[]; canManageOrderMoney: boolean }) {
   if (canEditLines(order)) {
     return (
       <>
@@ -15,9 +11,7 @@ export function OrderEditorProductsLines({ order, products, canManageOrderMoney 
         {canManageOrderMoney ? (
           <AddProductForm order={order} products={products} />
         ) : (
-          <p className="mt-3 text-sm text-muted">
-            Solo el propietario agrega productos a este pedido. No cobra. No es dinero cobrado.
-          </p>
+          <p className="mt-3 text-sm text-muted">Solo el propietario agrega productos a este pedido. No cobra. No es dinero cobrado.</p>
         )}
       </>
     );

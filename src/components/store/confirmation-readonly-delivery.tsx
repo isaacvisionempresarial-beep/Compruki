@@ -18,22 +18,14 @@ export function ConfirmationReadonlyDelivery({ order }: { order: CustomerOrder }
         </div>
         <div>
           <dt className="sr-only">Dirección</dt>
-          <dd>
-            {order.address}
-            {order.reference ? ` · ${order.reference}` : ""}
-          </dd>
+          <dd>{order.address}{order.reference ? ` · ${order.reference}` : ""}</dd>
         </div>
         <div>
           <dt className="sr-only">Ciudad</dt>
-          <dd className="text-muted">
-            {order.city}
-            {order.department ? ` · ${order.department}` : ""}
-          </dd>
+          <dd className="text-muted">{order.city}{order.department ? ` · ${order.department}` : ""}</dd>
         </div>
       </dl>
-      <p className="mt-2 inline-flex rounded-[8px] border border-line bg-canvas px-2 py-1 text-xs font-semibold">
-        Pago contra entrega
-      </p>
+      <p className="mt-2 inline-flex rounded-[8px] border border-line bg-canvas px-2 py-1 text-xs font-semibold">Pago contra entrega</p>
     </section>
   );
 }

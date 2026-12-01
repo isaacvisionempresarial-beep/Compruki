@@ -8,11 +8,7 @@ export async function listPendingFollowupApprovals(): Promise<PendingApproval[]>
     id: task.id,
     kind: "seguimiento" as const,
     label: task.orderNumber || task.customerName || task.phone,
-    detail: [
-      task.customerName || "Sin nombre",
-      task.note.slice(0, 120),
-      "CRM · no enviado",
-    ]
+    detail: [task.customerName || "Sin nombre", task.note.slice(0, 120), "CRM · no enviado"]
       .filter(Boolean)
       .join(" · "),
     href: "/panel/clientes",
@@ -29,10 +25,6 @@ export async function listPendingQuestionApprovals(): Promise<PendingApproval[]>
     detail: `Pregunta de ficha · ${item.question.slice(0, 140)}`,
     href: `/panel/catalogo/${encodeURIComponent(item.productSku)}#preguntas-abiertas`,
     actionable: true,
-    questionPreview: {
-      question: item.question,
-      autoReply: item.autoReply,
-      sku: item.productSku,
-    },
+    questionPreview: { question: item.question, autoReply: item.autoReply, sku: item.productSku },
   }));
 }

@@ -5,13 +5,7 @@ import { escalateToCrm } from "@/server/whatsapp-bot-handoffs-escalate";
 
 export async function escalateTimedHandoffRow(
   tenantId: string,
-  row: {
-    id: unknown;
-    phone?: unknown;
-    contact_name?: unknown;
-    bot_mode?: unknown;
-    human_took_over_at?: unknown;
-  },
+  row: { id: unknown; phone?: unknown; contact_name?: unknown; bot_mode?: unknown; human_took_over_at?: unknown },
 ) {
   if (row.human_took_over_at || row.bot_mode === "human") return false;
   const conversationId = String(row.id);
@@ -21,10 +15,7 @@ export async function escalateTimedHandoffRow(
   const lastInbound = [...messages].reverse().find((m) => m.direction === "inbound");
   const lastBody = lastInbound?.body?.trim() || "Sin mensaje reciente";
   await escalateToCrm(tenantId, phone, contactName, lastBody);
-  await patchConversationBot(tenantId, conversationId, {
-    bot_mode: "paused",
-    bot_escalated_at: new Date().toISOString(),
-  });
+  await patchConversationBot(tenantId, conversationId, { bot_mode: "paused", bot_escalated_at: new Date().toISOString() });
   try {
     await sendInboxText({
       tenantId,

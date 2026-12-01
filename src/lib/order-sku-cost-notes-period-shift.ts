@@ -27,10 +27,7 @@ export function countedCostShift(orders: SkuCostOrder[], guides: CostGuide[]) {
   const before = summarizeStoreOrders(orders);
   const after = summarizeStoreOrders(nextOrders);
   return {
-    touchedCollected,
-    marginBefore: before.estimatedMargin.amount,
-    marginAfter: after.estimatedMargin.amount,
-    realizedBefore: before.realized.amount,
-    realizedAfter: after.realized.amount,
+    touchedCollected, marginBefore: before.estimatedMargin.amount, marginAfter: after.estimatedMargin.amount,
+    realizedBefore: before.realized.amount, realizedAfter: after.realized.amount,
   };
 }

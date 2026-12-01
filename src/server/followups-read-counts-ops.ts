@@ -11,10 +11,8 @@ export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollow
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const openBase = () =>
-      supabase
-        .from("followup_tasks").select("id", { count: "exact", head: true })
-        .eq("tenant_id", tenantId).eq("status", "open");
+    const openBase = () => supabase.from("followup_tasks").select("id", { count: "exact", head: true })
+      .eq("tenant_id", tenantId).eq("status", "open");
 
     const [open, overdue, dueToday, high, mine] = await Promise.all([
       openBase(),
@@ -34,8 +32,6 @@ export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollow
     if (anyMissingCrmProColumn([open, overdue, dueToday, high, mine])) {
       return countOpenFollowupOpsFromList(today, actorUserId);
     }
-  } catch {
-    /* empty abajo */
-  }
+  } catch { /* empty abajo */ }
   return empty;
 }

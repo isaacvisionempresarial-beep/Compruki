@@ -6,19 +6,13 @@ import { InboxCrmStripActiveMetaFormTriageAssign } from "@/components/panel/inbo
 import type { InboxCrmStripActiveMetaFormTriageProps } from "@/components/panel/inbox-crm-strip-active-meta-form-triage-props";
 
 export function InboxCrmStripActiveMetaFormTriage({
-  activeFollowupId,
-  assignedTo,
-  priority,
-  assignees,
-  savingCrmMeta,
+  activeFollowupId, assignedTo, priority, assignees, savingCrmMeta,
 }: InboxCrmStripActiveMetaFormTriageProps) {
   return (
     <>
       <InboxCrmStripActiveMetaFormTriageAssign
-        activeFollowupId={activeFollowupId}
-        assignedTo={assignedTo}
-        assignees={assignees}
-        savingCrmMeta={savingCrmMeta}
+        activeFollowupId={activeFollowupId} assignedTo={assignedTo}
+        assignees={assignees} savingCrmMeta={savingCrmMeta}
       />
       <select
         name="priority"

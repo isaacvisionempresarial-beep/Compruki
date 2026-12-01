@@ -8,14 +8,8 @@ export async function countOrdersByStatusColumn(): Promise<OrderStatusCount[] | 
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const { data, error } = await supabase
-      .from("orders")
-      .select("status")
-      .eq("tenant_id", tenantId);
-    if (error) {
-      if (/status|schema cache|does not exist/i.test(error.message)) return null;
-      return null;
-    }
+    const { data, error } = await supabase.from("orders").select("status").eq("tenant_id", tenantId);
+    if (error) return null;
     const map = new Map<string, number>();
     for (const row of data ?? []) {
       const status = String(row.status || "pendiente_confirmacion");

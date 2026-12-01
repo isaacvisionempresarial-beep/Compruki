@@ -17,9 +17,7 @@ export function ProductList({ order, images }: { order: CustomerOrder; images: C
                 <ProductThumb sku={line.sku} show={photos.length === 1} />
                 <span className="min-w-0 flex-1 leading-5">
                   <span className="font-semibold">{lineName(line)}</span>
-                  <span className="mt-0.5 block text-xs text-muted">
-                    {line.quantity} × {formatCop(line.unitPrice)}
-                  </span>
+                  <span className="mt-0.5 block text-xs text-muted">{line.quantity} × {formatCop(line.unitPrice)}</span>
                 </span>
                 <span className="font-semibold tabular-nums">{formatCop(line.unitPrice * line.quantity)}</span>
               </div>
@@ -28,8 +26,7 @@ export function ProductList({ order, images }: { order: CustomerOrder; images: C
         })}
       </ul>
       <p className="mt-2.5 flex justify-between border-t border-line pt-2.5 text-sm font-extrabold">
-        <span>{payableTotalLabel(order.status)}</span>
-        <span className="tabular-nums">{formatCop(order.total)}</span>
+        <span>{payableTotalLabel(order.status)}</span><span className="tabular-nums">{formatCop(order.total)}</span>
       </p>
     </section>
   );

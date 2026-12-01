@@ -4,23 +4,15 @@ import type { PendingContentDraftRow } from "@/server/approval-actions-resolve-d
 import { revertContentDraftToPending } from "@/server/approval-actions-resolve-draft-persist";
 
 export async function applyResolvedDraftToCatalog(
-  draft: PendingContentDraftRow,
-  title: string,
-  body: string,
-  cta: string,
-  actorName: string,
-  tenantId: string,
-  id: string,
+  draft: PendingContentDraftRow, title: string, body: string, cta: string,
+  actorName: string, tenantId: string, id: string,
 ): Promise<{ error: string | null; applyNote: string }> {
   const channel = String(draft.channel) as "ficha" | "anuncio" | "whatsapp";
   const sku = String(draft.product_sku);
   const applied = await applyApprovedContentDraft({ sku, channel, title, body, cta }, actorName);
   if (applied.error) {
     await revertContentDraftToPending(tenantId, id);
-    return {
-      error: `Aprobado en bandeja falló al escribir catálogo: ${applied.error}`,
-      applyNote: "",
-    };
+    return { error: `Aprobado en bandeja falló al escribir catálogo: ${applied.error}`, applyNote: "" };
   }
   const applyNote = !applied.applied
     ? "El catálogo ya tenía ese texto."

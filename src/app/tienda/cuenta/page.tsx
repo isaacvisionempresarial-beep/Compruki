@@ -15,10 +15,8 @@ export const dynamic = "force-dynamic";
 export default async function CustomerAccountPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; modo?: string }> }) {
 
   const params = await searchParams;
-  const nextPath =
-    params.next?.startsWith("/") && !params.next.startsWith("//") && !params.next.startsWith("/panel")
-      ? params.next
-      : "/tienda/pagar";
+  const next = params.next ?? "";
+  const nextPath = next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/panel") ? next : "/tienda/pagar";
   const session = await getCustomerSession();
   const orders = session ? await listOrdersForCustomer(session.user.id) : [];
   const initialMode = params.modo === "nueva-clave" ? "nueva-clave" : "login";
@@ -28,10 +26,8 @@ export default async function CustomerAccountPage({ searchParams }: { searchPara
       <AccountScreen
         nextPath={nextPath}
         signedIn={Boolean(session)}
-        displayName={session?.profile.displayName}
-        email={session?.profile.email}
-        phone={session?.profile.phone}
-        emailOrderUpdates={session?.profile.emailOrderUpdates}
+        displayName={session?.profile.displayName} email={session?.profile.email}
+        phone={session?.profile.phone} emailOrderUpdates={session?.profile.emailOrderUpdates}
         orders={orders}
         bootError={bootErrorMessage(params.error)}
         initialMode={initialMode}

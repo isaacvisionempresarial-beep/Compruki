@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  missingCrmPhonesNotInList,
-  type PhoneFollowupChip,
-} from "@/lib/crm-contacts";
+import { missingCrmPhonesNotInList, type PhoneFollowupChip } from "@/lib/crm-contacts";
 
 describe("missingCrmPhonesNotInList", () => {
   it("prioriza vencidos y omite celulares ya presentes", () => {

@@ -17,16 +17,11 @@ export function mapRegisteredStoreAccounts(input: {
       const profile = input.profileByUser.get(user.id);
       const identities = Array.isArray(user.identities) ? user.identities : [];
       const providersMeta = Array.isArray(user.app_metadata?.providers) ? user.app_metadata.providers : [];
-      const provider =
-        user.app_metadata?.provider === "google" ||
-        providersMeta.includes("google") ||
-        identities.some((item) => item.provider === "google")
-          ? "Google"
-          : "Correo";
-      const metaName =
-        (typeof user.user_metadata?.full_name === "string" && user.user_metadata.full_name.trim()) ||
-        (typeof user.user_metadata?.name === "string" && user.user_metadata.name.trim()) ||
-        "";
+      const isGoogle = user.app_metadata?.provider === "google" || providersMeta.includes("google") ||
+        identities.some((item) => item.provider === "google");
+      const provider = isGoogle ? "Google" : "Correo";
+      const { full_name: fullName, name } = user.user_metadata ?? {};
+      const metaName = (typeof fullName === "string" && fullName.trim()) || (typeof name === "string" && name.trim()) || "";
       return {
         userId: user.id, email: user.email ?? "",
         displayName: (profile?.displayName || metaName || user.email?.split("@")[0] || "Cliente").trim(),

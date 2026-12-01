@@ -4,16 +4,11 @@ import { DEFAULT_TIMEOUT_MS, metaFetchOnce, throwMetaReject } from "@/server/wha
 
 export { DEFAULT_TIMEOUT_MS };
 
-async function sleepMs(ms: number) {
-  await new Promise((resolve) => setTimeout(resolve, ms));
-}
+const sleepMs = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function metaRequest(
-  env: Pick<MetaWaEnv, "accessToken" | "graphVersion">,
-  path: string,
-  method: "GET" | "POST",
-  payload?: unknown,
-  accessToken = env.accessToken,
+  env: Pick<MetaWaEnv, "accessToken" | "graphVersion">, path: string, method: "GET" | "POST",
+  payload?: unknown, accessToken = env.accessToken,
 ): Promise<MetaJson> {
   let lastNetworkError = false;
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -34,8 +29,6 @@ export async function metaRequest(
     if (!response.ok) throwMetaReject(response, data);
     return data;
   }
-  throw new MetaApiError(
-    502,
-    lastNetworkError ? "No fue posible conectar con Meta. Intenta de nuevo." : "Meta rechazó la solicitud. Revisa token e IDs.",
-  );
+  const message = lastNetworkError ? "No fue posible conectar con Meta. Intenta de nuevo." : "Meta rechazó la solicitud. Revisa token e IDs.";
+  throw new MetaApiError(502, message);
 }

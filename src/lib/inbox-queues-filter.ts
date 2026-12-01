@@ -28,11 +28,7 @@ export function filterVisibleConversations({
       crmById,
     }),
   );
-  if (isCrmNavFilter(filter)) {
-    return sortConversationsByCrm(list, crmById);
-  }
-  if (filter !== "awaiting" && filter !== "urgent" && filter !== "template" && filter !== "bot") {
-    return list;
-  }
+  if (isCrmNavFilter(filter)) return sortConversationsByCrm(list, crmById);
+  if (filter !== "awaiting" && filter !== "urgent" && filter !== "template" && filter !== "bot") return list;
   return [...list].sort((a, b) => (a.lastMessageAt || "").localeCompare(b.lastMessageAt || ""));
 }

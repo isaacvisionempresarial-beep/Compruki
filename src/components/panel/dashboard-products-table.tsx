@@ -4,14 +4,7 @@ import { type CostGuide, type PriceGuide, type ProductResult, type StoreOrder } 
 import { DashboardProductRow } from "@/components/panel/dashboard-product-row";
 import { DashboardProductsTableHead } from "@/components/panel/dashboard-products-table-head";
 
-export function DashboardProductsTable({
-  productResults,
-  storeInPeriod,
-  storeOrders,
-  priceGuides,
-  costGuides,
-  canManageOrderMoney,
-}: {
+export function DashboardProductsTable({ productResults, storeInPeriod, storeOrders, priceGuides, costGuides, canManageOrderMoney }: {
   productResults: ProductResult[];
   storeInPeriod: StoreOrder[];
   storeOrders: StoreOrder[];

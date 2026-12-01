@@ -1,20 +1,8 @@
 import { STATUS_LABEL } from "@/lib/demo-data";
 import { formatCop } from "@/lib/format";
-import { needsDepartment, needsSize, prepareDropiError, readyToPrepare, type SizeGuide, type StoreOrder } from "@/lib/store-order";
-import { scrubPrepareText } from "@/server/agent-order-prepare-local-scrub";
+import { readyToPrepare, type StoreOrder } from "@/lib/store-order";
 
-export function localBlockers(order: StoreOrder, sizeGuides: SizeGuide[] = []): string[] {
-  const blockers: string[] = [];
-  const dropiErr = prepareDropiError(order);
-  if (dropiErr) blockers.push(scrubPrepareText(dropiErr));
-  if (needsDepartment(order)) blockers.push("Falta el departamento en la entrega.");
-  if (needsSize(order, sizeGuides)) blockers.push("Falta talla o tamaño en alguna línea.");
-  if (order.lines.length === 0) blockers.push("El pedido no tiene líneas de producto.");
-  if (["cancelado", "devuelto"].includes(order.status)) {
-    blockers.push(`Estado «${STATUS_LABEL[order.status] ?? order.status}»: no se prepara envío.`);
-  }
-  return blockers;
-}
+export { localBlockers } from "@/server/agent-order-prepare-local-blockers";
 
 export function localChecklist(order: StoreOrder, blockers: string[]): string[] {
   const status = STATUS_LABEL[order.status] ?? order.status;

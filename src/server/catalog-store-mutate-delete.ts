@@ -1,9 +1,6 @@
 import { existsSync, unlinkSync } from "node:fs";
 import { readProducts, writeProducts } from "@/server/catalog-store-io";
-import {
-  localAssetPath,
-  removeAllProductMedia,
-} from "@/server/product-media";
+import { localAssetPath, removeAllProductMedia } from "@/server/product-media";
 
 export async function deleteProduct(id: string, relatedOrderCount: number) {
   const products = await readProducts();
@@ -12,14 +9,8 @@ export async function deleteProduct(id: string, relatedOrderCount: number) {
 
   const orderCount = Math.max(0, Math.floor(relatedOrderCount));
   if (orderCount > 0) {
-    return {
-      error:
-        orderCount === 1
-          ? "Hay 1 pedido con este producto. No se puede eliminar; márcalo como no disponible."
-          : `Hay ${orderCount} pedidos con este producto. No se puede eliminar; márcalo como no disponible.`,
-      deleted: false as const,
-      orderCount,
-    };
+    const count = orderCount === 1 ? "Hay 1 pedido" : `Hay ${orderCount} pedidos`;
+    return { error: `${count} con este producto. No se puede eliminar; márcalo como no disponible.`, deleted: false as const, orderCount };
   }
 
   await writeProducts(products.filter((product) => product.id !== current.id));

@@ -10,10 +10,8 @@ export function WhatsAppBotPanelSettings({
 }: {
   settings: WhatsAppBotSettings;
   faqReady: boolean;
-  settingsAction: (payload: FormData) => void;
-  savingSettings: boolean;
-  maintAction: (payload: FormData) => void;
-  runningMaint: boolean;
+  settingsAction: (payload: FormData) => void; savingSettings: boolean;
+  maintAction: (payload: FormData) => void; runningMaint: boolean;
 }) {
   return (
     <form action={settingsAction} className="mt-2 space-y-2">
@@ -23,10 +21,8 @@ export function WhatsAppBotPanelSettings({
           {savingSettings ? "Guardando…" : "Guardar bot"}
         </button>
         <button
-          type="submit"
-          formAction={maintAction}
+          type="submit" formAction={maintAction} className={botPanelBtn}
           disabled={runningMaint || !faqReady || !settings.enabled}
-          className={botPanelBtn}
           title="Retoma ventanas <N h y escala handoffs vencidos a CRM"
         >
           {runningMaint ? "Ejecutando…" : "Ejecutar retoma / handoff"}

@@ -9,16 +9,10 @@ export async function generateMetadata({ params }: { params: Promise<{ sku: stri
 
   const blurb =
     product.description.trim() ||
-    product.highlights
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .find(Boolean) ||
+    product.highlights.split(/\r?\n/).map((line) => line.trim()).find(Boolean) ||
     "Pagas al recibir. El pedido queda pendiente de confirmación.";
   const availability = product.available ? "Disponible" : "No disponible";
-  const description = `${product.title}. Precio publicado ${formatCop(product.price)}. Pagas al recibir. ${availability}. ${blurb} El envío se confirma aparte. Nadie cobra aquí.`.slice(
-    0,
-    300,
-  );
+  const description = `${product.title}. Precio publicado ${formatCop(product.price)}. Pagas al recibir. ${availability}. ${blurb} El envío se confirma aparte. Nadie cobra aquí.`.slice(0, 300);
 
   return {
     title: product.title,

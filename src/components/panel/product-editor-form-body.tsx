@@ -19,20 +19,12 @@ export function ProductEditorFormBody({
       {product ? <input type="hidden" name="id" value={product.id} /> : null}
       {product ? <input type="hidden" name="previousSku" value={product.sku} /> : null}
 
-      <ProductEditorFormBodyFields
-        product={product}
-        form={form}
-        canManageCommerce={canManageCommerce}
-        storedLines={storedLines}
-        costPreview={costPreview}
-      />
+      <ProductEditorFormBodyFields product={product} form={form} canManageCommerce={canManageCommerce} storedLines={storedLines} costPreview={costPreview} />
 
       <ProductEditorMediaSection product={product} media={media} />
 
       {error ? (
-        <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
-          {error}
-        </p>
+        <p role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{error}</p>
       ) : null}
 
       {product ? <ProductEditorHistory product={product} /> : null}

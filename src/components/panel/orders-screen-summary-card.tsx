@@ -2,18 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { orderFocusHref } from "@/lib/store-order";
 
-export function SummaryCard({
-  label,
-  value,
-  detail,
-  numbers = [],
-  extra,
-}: {
-  label: string;
-  value: string;
-  detail: string;
-  numbers?: string[];
-  extra?: ReactNode;
+export function SummaryCard({ label, value, detail, numbers = [], extra }: {
+  label: string; value: string; detail: string; numbers?: string[]; extra?: ReactNode;
 }) {
   return (
     <div className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2">

@@ -16,14 +16,7 @@ export function mergeInboxConversationLists(primary: InboxConversation[], extra:
   }
   const seen = new Set<string>();
   const out: InboxConversation[] = [];
-  for (const item of primary) {
-    const key = normalizeCrmPhone(item.phone);
-    const chosen = key.length === 10 ? bestByPhone.get(key) : item;
-    if (!chosen || seen.has(chosen.id)) continue;
-    seen.add(chosen.id);
-    out.push(chosen);
-  }
-  for (const item of extra) {
+  for (const item of [...primary, ...extra]) {
     const key = normalizeCrmPhone(item.phone);
     const chosen = key.length === 10 ? bestByPhone.get(key) : item;
     if (!chosen || seen.has(chosen.id)) continue;

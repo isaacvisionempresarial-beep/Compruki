@@ -5,11 +5,7 @@ import { parseOpenAIAnalystReading } from "@/server/agent-tools-reading-parse";
 import type { AnalystReading } from "@/server/agent-tools-reading-types";
 
 export async function generateAnalystReadingWithOpenAI(input: {
-  focus: string;
-  margins: MarginBreakdown[];
-  scenarios: ProductScenarios[];
-  orders: OrderFinancials;
-  cifras: AnalystReading;
+  focus: string; margins: MarginBreakdown[]; scenarios: ProductScenarios[]; orders: OrderFinancials; cifras: AnalystReading;
 }): Promise<AnalystReading> {
   const { focus, margins, scenarios, orders, cifras } = input;
   const keep = (reading: AnalystReading) => {
@@ -21,11 +17,7 @@ export async function generateAnalystReadingWithOpenAI(input: {
   try {
     const { chatJsonCompletion } = await import("@/server/openai-client");
     const payload = buildAnalystOpenAIPayload({ focus, margins, scenarios, orders });
-    const completion = await chatJsonCompletion({
-      system: payload.system,
-      user: payload.user,
-      maxTokens: 400,
-    });
+    const completion = await chatJsonCompletion({ system: payload.system, user: payload.user, maxTokens: 400 });
     if (!completion.ok) return keep(cifras);
     const bullets = parseOpenAIAnalystReading(completion.text);
     if (!bullets) return keep(cifras);

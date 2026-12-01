@@ -9,12 +9,8 @@ export function WhatsAppTemplatesCreateMetaFields() {
       <label className="grid gap-0.5">
         <span className={labelCap}>Nombre</span>
         <input
-          name="name"
-          required
-          pattern="[a-z0-9_]{2,64}"
-          defaultValue="saludo_compruki"
-          placeholder="saludo_compruki"
-          className={ctrl}
+          name="name" required pattern="[a-z0-9_]{2,64}"
+          defaultValue="saludo_compruki" placeholder="saludo_compruki" className={ctrl}
         />
       </label>
       <label className="grid gap-0.5">

@@ -8,17 +8,12 @@ function missingPushTable(message: string) {
 }
 
 export async function upsertPushSubscription(input: {
-  tenantId: string; userId: string;
-  subscription: BrowserPushSubscription;
-  userAgent?: string;
+  tenantId: string; userId: string; subscription: BrowserPushSubscription; userAgent?: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
   const endpoint = input.subscription.endpoint?.trim() || "";
   const p256dh = input.subscription.keys?.p256dh?.trim() || "";
   const auth = input.subscription.keys?.auth?.trim() || "";
-  if (!endpoint || !p256dh || !auth) {
-    return { ok: false, error: "Suscripción incompleta." };
-  }
-
+  if (!endpoint || !p256dh || !auth) return { ok: false, error: "Suscripción incompleta." };
   const supabase = createAdminSupabase();
   const now = new Date().toISOString();
   const { error } = await supabase.from("panel_push_subscriptions").upsert(
@@ -29,11 +24,8 @@ export async function upsertPushSubscription(input: {
     },
     { onConflict: "endpoint" },
   );
-
   if (error) {
-    if (missingPushTable(error.message)) {
-      return { ok: false, error: "Falta la migración 027_panel_push_subscriptions.sql." };
-    }
+    if (missingPushTable(error.message)) return { ok: false, error: "Falta la migración 027_panel_push_subscriptions.sql." };
     return { ok: false, error: error.message };
   }
   return { ok: true };

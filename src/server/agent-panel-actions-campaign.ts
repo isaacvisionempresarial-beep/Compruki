@@ -14,18 +14,13 @@ export async function generateCampaignDraftAction(formData: FormData) {
   const q = String(formData.get("q") ?? "").trim();
   const categoria = String(formData.get("categoria") ?? "").trim();
   const sku = String(formData.get("sku") ?? "").trim();
+  const who = { createdBy: access.user.id, actorName: access.actorName };
 
   if (!campanaSku) redirect(agentesRedirect({ q, categoria, sku }));
 
   const policy = await evaluateAgentPolicy("AG-08");
   if (!policy.ok) {
-    await recordAgentRun({
-      agentId: "AG-08",
-      status: "cancelled",
-      summary: policy.reason,
-      createdBy: access.user.id,
-      actorName: access.actorName,
-    });
+    await recordAgentRun({ agentId: "AG-08", status: "cancelled", summary: policy.reason, ...who });
     redirect(agentDeniedRedirect("AG-08", policy.reason, { q, categoria, sku, campanaSku }));
   }
 
@@ -39,8 +34,7 @@ export async function generateCampaignDraftAction(formData: FormData) {
     summary: draft
       ? `Publicidad ${via} · ${draft.sku} · ${draft.headline.slice(0, 80)} · no compró anuncios ni publicó`
       : `Publicidad · SKU ${campanaSku} no encontrado en catálogo local`,
-    createdBy: access.user.id,
-    actorName: access.actorName,
+    ...who,
   });
 
   redirect(agentesRedirect({ q, categoria, sku, campanaSku, campana: "1" }));

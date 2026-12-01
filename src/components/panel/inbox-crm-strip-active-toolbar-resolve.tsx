@@ -16,24 +16,12 @@ export function InboxCrmStripActiveToolbarResolve({ active, activeFollowup, reso
     <form action={resolveFollowAction} className="ml-auto flex shrink-0 items-center gap-1">
       <input type="hidden" name="conversationId" value={active?.id || ""} />
       <input type="hidden" name="followupId" value={activeFollowup.id} />
-      <button
-        type="submit"
-        name="status"
-        value="done"
-        disabled={resolvingFollow}
-        className={btnDark}
-        title="Marcar hecho (tecla H)"
-      >
+      <button type="submit" name="status" value="done" disabled={resolvingFollow} className={btnDark} title="Marcar hecho (tecla H)">
         {resolvingFollow ? "…" : "Hecho"}
       </button>
       <button
-        type="submit"
-        name="status"
-        value="dismissed"
-        disabled={resolvingFollow}
-        className={btn}
-        title="Descartar (tecla D)"
-        aria-label="Descartar seguimiento"
+        type="submit" name="status" value="dismissed" disabled={resolvingFollow} className={btn}
+        title="Descartar (tecla D)" aria-label="Descartar seguimiento"
       >
         ×
       </button>

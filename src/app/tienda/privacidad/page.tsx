@@ -7,16 +7,8 @@ export const metadata: Metadata = {
   title: "Privacidad",
   description: privacyDescription,
   robots: { index: false, follow: false },
-  openGraph: {
-    title: "Privacidad · COMPRUKI",
-    description: privacyDescription,
-    url: "/tienda/privacidad",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Privacidad · COMPRUKI",
-    description: privacyDescription,
-  },
+  openGraph: { title: "Privacidad · COMPRUKI", description: privacyDescription, url: "/tienda/privacidad" },
+  twitter: { card: "summary_large_image", title: "Privacidad · COMPRUKI", description: privacyDescription },
 };
 
 export default function PrivacyPage() {

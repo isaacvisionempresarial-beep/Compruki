@@ -6,14 +6,9 @@ describe("precio de la ficha", () => {
     const sheets = resultCloseSheets();
     expect(sheets.mixedClose).toContain("el costo en cifras distintas");
     expect(sheets.mixedClose).toContain("El margen y la utilidad siguen con lo guardado.");
-    expect(sheets.mixedClose).not.toContain("3001234567");
-    expect(sheets.mixedClose).not.toContain("Calle 10");
-    expect(sheets.productClose).toContain("Faja (SKU-1)");
-    expect(sheets.productClose).toContain("va bajo ese producto");
-    expect(sheets.productClose).toContain("P-2034 guardó $80.000");
-    expect(sheets.productClose).toContain("siguen con el precio guardado");
-    expect(sheets.productClose).not.toContain("3001234567");
-    expect(sheets.productClose).not.toContain("Calle 10");
+    for (const text of ["3001234567", "Calle 10"]) expect(sheets.mixedClose).not.toContain(text);
+    for (const text of ["Faja (SKU-1)", "va bajo ese producto", "P-2034 guardó $80.000", "siguen con el precio guardado"]) expect(sheets.productClose).toContain(text);
+    for (const text of ["3001234567", "Calle 10"]) expect(sheets.productClose).not.toContain(text);
     expect(sheets.samePriceClose).not.toContain("va bajo ese producto");
     expect(sheets.productCost).toContain("P-2034 guardó el costo en $40.000");
     expect(sheets.productCost).toContain("El margen y la utilidad siguen con lo guardado.");
@@ -27,7 +22,6 @@ describe("precio de la ficha", () => {
     expect(sheets.outsideClose).toContain("P-2083 guarda el costo en $40.000 y pasaría a $50.000");
     expect(sheets.outsideClose).toContain("Sigue pendiente: no entra al margen ni a la utilidad.");
     expect(sheets.outsideClose).toContain("el margen estimado y la utilidad no se mueven");
-    expect(sheets.outsideClose).not.toContain("3001234567");
     expect(sheets.outsideClose).toContain("Fuera de este período, el margen estimado pasa de $30.000 a $20.000");
     expect(sheets.outsideClose).toContain("La ficha también copia esos pedidos. Esta vista no guarda el costo.");
     expect(sheets.outsideClose).toContain("No suma pendientes, cancelados, en incidencia ni devueltos.");

@@ -15,16 +15,13 @@ export function CustomerNoteActions({ orderNumber, href, copied, onCopy }: {
         <button
           type="button"
           className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle"
-          aria-label={`Copiar mensaje de ${orderNumber}`}
-          onClick={onCopy}
+          aria-label={`Copiar mensaje de ${orderNumber}`} onClick={onCopy}
         >
           {copied === "ok" ? "Mensaje copiado" : "Copiar mensaje"}
         </button>
         {href ? (
           <a
-            href={href}
-            target="_blank"
-            rel="noreferrer"
+            href={href} target="_blank" rel="noreferrer"
             title="Abrirlo no envía el mensaje. El total guardado no cambia."
             className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle"
           >

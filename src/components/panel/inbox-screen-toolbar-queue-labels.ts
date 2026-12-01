@@ -1,7 +1,6 @@
 import { type InboxFilterId } from "@/lib/inbox-shared";
 
-const crmSuffix = " (tecla [); te asigna si está libre";
-const crmSuffixNext = " (tecla ]); te asigna si está libre";
+const [crmSuffix, crmSuffixNext] = [" (tecla [); te asigna si está libre", " (tecla ]); te asigna si está libre"];
 
 export function inboxToolbarPrevTitle(filter: InboxFilterId, replyFilter: InboxFilterId, navIsCrm: boolean) {
   if (filter === "overdue") return `Anterior CRM vencido${crmSuffix}`;
@@ -14,11 +13,7 @@ export function inboxToolbarPrevTitle(filter: InboxFilterId, replyFilter: InboxF
   return `Anterior por responder${crmSuffix}`;
 }
 
-export function inboxToolbarNextTitle(
-  filter: InboxFilterId,
-  replyFilter: InboxFilterId,
-  navIsCrm: boolean,
-) {
+export function inboxToolbarNextTitle(filter: InboxFilterId, replyFilter: InboxFilterId, navIsCrm: boolean) {
   if (filter === "overdue") return `Siguiente CRM vencido${crmSuffixNext}`;
   if (filter === "crmtoday") return `Siguiente CRM de hoy${crmSuffixNext}`;
   if (filter === "crmhigh") return `Siguiente CRM alta${crmSuffixNext}`;

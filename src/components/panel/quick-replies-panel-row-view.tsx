@@ -5,16 +5,9 @@ import { QuickRepliesPanelRowViewActions } from "@/components/panel/quick-replie
 import type { QuickRepliesPanelRowViewProps } from "@/components/panel/quick-replies-panel-row-view-props";
 
 export function QuickRepliesPanelRowView({
-  entry,
-  setEditingId,
-  saveAction,
-  deleteAction,
-  saving,
-  deleting,
-  ready,
+  entry, setEditingId, saveAction, deleteAction, saving, deleting, ready,
 }: QuickRepliesPanelRowViewProps) {
-  const catLabel =
-    QUICK_REPLY_CATEGORIES.find((c) => c.id === entry.category)?.label || entry.category;
+  const catLabel = QUICK_REPLY_CATEGORIES.find((c) => c.id === entry.category)?.label || entry.category;
 
   return (
     <div className="flex flex-wrap items-start justify-between gap-2">

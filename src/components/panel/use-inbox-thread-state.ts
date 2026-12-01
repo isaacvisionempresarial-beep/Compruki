@@ -7,37 +7,13 @@ import type { UseInboxThreadStateInput } from "@/components/panel/use-inbox-thre
 
 /** Estado local del hilo: mensajes filtrados, composer, ventana 24h y clipboard. */
 export function useInboxThreadState({
-  activeId,
-  active,
-  messages,
-  nowTick,
-  sendState,
-  draftState,
-  typingAction,
-  setPhoneCopied,
-  setCopiedMsgId,
-  setBrokenMediaIds,
+  activeId, active, messages, nowTick, sendState, draftState, typingAction, setPhoneCopied, setCopiedMsgId, setBrokenMediaIds,
 }: UseInboxThreadStateInput) {
   const threadMessages = useInboxThreadMessages({ activeId, messages, setPhoneCopied, setCopiedMsgId, setBrokenMediaIds });
 
-  const composer = useInboxThreadComposer({
-    activeId,
-    messages,
-    nowTick,
-    sendState,
-    draftState,
-    typingAction,
-  });
+  const composer = useInboxThreadComposer({ activeId, messages, nowTick, sendState, draftState, typingAction });
 
-  const clipboard = useInboxThreadClipboard({
-    active,
-    setPhoneCopied,
-    setCopiedMsgId,
-  });
+  const clipboard = useInboxThreadClipboard({ active, setPhoneCopied, setCopiedMsgId });
 
-  return {
-    ...threadMessages,
-    ...composer,
-    ...clipboard,
-  };
+  return { ...threadMessages, ...composer, ...clipboard };
 }

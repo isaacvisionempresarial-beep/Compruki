@@ -14,12 +14,7 @@ export function catalogProductMatchesQuery({ product, query, holds, rowDrift, op
     product.highlights.toLocaleLowerCase("es").includes(query) ||
     product.answers.toLocaleLowerCase("es").includes(query) ||
     product.variants.some((name) => name.toLocaleLowerCase("es").includes(query)) ||
-    (holds.get(product.sku)
-      ? pendingSizeHoldPhrase(holds.get(product.sku)!.orders, holds.get(product.sku)!.kind, "ficha")
-      : ""
-    )
-      .toLocaleLowerCase("es")
-      .includes(query) ||
+    (holds.get(product.sku) ? pendingSizeHoldPhrase(holds.get(product.sku)!.orders, holds.get(product.sku)!.kind, "ficha") : "").toLocaleLowerCase("es").includes(query) ||
     openPhrase.toLocaleLowerCase("es").includes(query) ||
     (rowDrift.get(product.sku)?.note ?? "").toLocaleLowerCase("es").includes(query) ||
     (rowDrift.get(product.sku)?.plan ?? "").toLocaleLowerCase("es").includes(query) ||

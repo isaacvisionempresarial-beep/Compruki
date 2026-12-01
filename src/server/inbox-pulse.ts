@@ -1,16 +1,8 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 
-export type InboxPulseLatest = {
-  id: string;
-  name: string;
-  preview: string;
-  at: string;
-};
+export type InboxPulseLatest = { id: string; name: string; preview: string; at: string };
 
-export type InboxPulse = {
-  unread: number;
-  latest: InboxPulseLatest | null;
-};
+export type InboxPulse = { unread: number; latest: InboxPulseLatest | null };
 
 /** Pulso liviano para avisar en cualquier pantalla del panel. */
 export async function getInboxPulse(tenantId: string): Promise<InboxPulse> {

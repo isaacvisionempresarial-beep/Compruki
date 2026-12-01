@@ -20,18 +20,11 @@ export function OrdersAttentionQueueRow({ queueId, row, costGuides, canManageOrd
         </span>
         <span className="min-w-0">
           <span className="block font-semibold">{order.customerName}</span>
-          <span className="mt-1 block text-xs text-muted">
-            {order.city}
-            {order.department ? ` · ${order.department}` : ""}
-          </span>
+          <span className="mt-1 block text-xs text-muted">{order.city}{order.department ? ` · ${order.department}` : ""}</span>
         </span>
         <OrdersAttentionQueueRowNote
-          rowNote={row.note}
-          also={row.also}
-          order={order}
-          costGuides={costGuides}
-          canManageOrderMoney={canManageOrderMoney}
-          priceGuides={priceGuides}
+          rowNote={row.note} also={row.also} order={order}
+          costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} priceGuides={priceGuides}
         />
         <span className="whitespace-nowrap font-semibold text-primary md:pt-0.5">{row.cta}</span>
       </a>

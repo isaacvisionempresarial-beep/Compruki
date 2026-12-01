@@ -13,9 +13,7 @@ export function InboxCrmStripActiveToolbarNote({
       action={crmNoteAction}
       className="min-w-0 flex-1 basis-[8rem]"
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          event.currentTarget.requestSubmit();
-        }
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.requestSubmit();
       }}
     >
       <input type="hidden" name="conversationId" value={active?.id || ""} />
@@ -24,12 +22,9 @@ export function InboxCrmStripActiveToolbarNote({
         name="note"
         defaultValue={inboxCrmStripActiveToolbarNoteDefault(activeFollowup.note)}
         key={`${activeFollowup.id}-note-${activeFollowup.note}`}
-        maxLength={400}
-        placeholder="Nota…"
-        aria-label="Nota del seguimiento"
+        maxLength={400} placeholder="Nota…" aria-label="Nota del seguimiento"
         title="Nota del seguimiento. Enter o salir para guardar."
-        disabled={savingCrmNote}
-        className={cx(ctrl, "w-full max-w-[12rem]")}
+        disabled={savingCrmNote} className={cx(ctrl, "w-full max-w-[12rem]")}
         onKeyDown={(event) => {
           if (event.key !== "Enter") return;
           event.preventDefault();

@@ -26,14 +26,7 @@ export async function updateFollowupMetaAction(formData: FormData) {
               ? null
               : dueAtRaw || null;
 
-  const result = await updateFollowupMeta({
-    id,
-    assignedTo,
-    dueAt,
-    priority,
-  });
-  if (result.error) {
-    redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
-  }
+  const result = await updateFollowupMeta({ id, assignedTo, dueAt, priority });
+  if (result.error) redirect(clientesRedirect({ error: result.error.slice(0, 200) }, formData));
   redirect(clientesRedirect({ movido: "1", ...(result.syncWarning ? { aviso: "sync" } : {}) }, formData));
 }

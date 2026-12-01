@@ -10,20 +10,12 @@ import type { CatalogScreenProps } from "@/components/panel/catalog-screen-props
 export { ProductEditor, ProductDangerZone } from "@/components/panel/product-editor";
 
 export function CatalogScreen({
-  products,
-  orders,
-  canManageCommerce = false,
-  openQuestionCounts = {},
-  initialFilter = "todos",
+  products, orders, canManageCommerce = false, openQuestionCounts = {}, initialFilter = "todos",
 }: CatalogScreenProps) {
   const [filter, setFilter] = useCatalogScreenFilter(initialFilter);
   const query = usePanelQuery().trim().toLocaleLowerCase("es");
   const { skusInOrders, holds, rowDrift, driftText, searched, visible } = useCatalogScreenDerived({
-    products,
-    orders,
-    query,
-    filter,
-    openQuestionCounts,
+    products, orders, query, filter, openQuestionCounts,
   });
 
   return (

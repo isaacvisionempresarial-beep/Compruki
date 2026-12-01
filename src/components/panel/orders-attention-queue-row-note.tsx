@@ -1,25 +1,8 @@
-import {
-  attentionCostAside,
-  orderPriceStayNote,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { attentionCostAside, orderPriceStayNote, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 
-export function OrdersAttentionQueueRowNote({
-  rowNote,
-  also,
-  order,
-  costGuides,
-  canManageOrderMoney,
-  priceGuides,
-}: {
-  rowNote: string;
-  also: string[];
-  order: StoreOrder;
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-  priceGuides: PriceGuide[];
+export function OrdersAttentionQueueRowNote({ rowNote, also, order, costGuides, canManageOrderMoney, priceGuides }: {
+  rowNote: string; also: string[]; order: StoreOrder; costGuides: CostGuide[];
+  canManageOrderMoney: boolean; priceGuides: PriceGuide[];
 }) {
   const costAside = attentionCostAside(rowNote, order, costGuides, canManageOrderMoney);
   const priceStay = orderPriceStayNote(order, priceGuides);

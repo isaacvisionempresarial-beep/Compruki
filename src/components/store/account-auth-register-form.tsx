@@ -24,16 +24,11 @@ export function AccountAuthRegister({ nextPath, onLogin }: { nextPath: string; o
         {state.error ? <p role="alert" className="text-sm font-semibold text-danger">{state.error}</p> : null}
         {state.message ? <p role="status" className="text-sm text-accent-strong">{state.message}</p> : null}
         <button
-          type="submit"
-          disabled={pending}
+          type="submit" disabled={pending}
           className="inline-flex h-10 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark disabled:cursor-wait"
-        >
-          Crear cuenta
-        </button>
+        >Crear cuenta</button>
       </form>
-      <button type="button" className="text-sm font-semibold text-accent-strong underline-offset-2 hover:underline" onClick={onLogin}>
-        Ya tengo cuenta
-      </button>
+      <button type="button" className="text-sm font-semibold text-accent-strong underline-offset-2 hover:underline" onClick={onLogin}>Ya tengo cuenta</button>
     </div>
   );
 }

@@ -1,15 +1,8 @@
-import {
-  type BoardFilter,
-} from "@/components/panel/customers-screen-shared";
+import { type BoardFilter } from "@/components/panel/customers-screen-shared";
 import { CustomersPriorityPanelListItem } from "@/components/panel/customers-priority-panel-list-item";
 import type { FollowupPriority as AgentPriority } from "@/server/agent-followup-priority";
 
-export function CustomersPriorityPanelList({
-  priority,
-  tableReady,
-  boardFilter,
-  canOpenInbox,
-}: {
+export function CustomersPriorityPanelList({ priority, tableReady, boardFilter, canOpenInbox }: {
   priority: NonNullable<AgentPriority>;
   tableReady: boolean;
   boardFilter: BoardFilter;

@@ -27,11 +27,7 @@ export function ProductEditorPricingAmounts({
       {!canManageCommerce ? (
         <p className="mt-1 text-[11px] text-muted">Precio y publicación: solo propietario. Puedes cambiar disponibilidad.</p>
       ) : null}
-      <ProductEditorPricingAmountsFields
-        amounts={amounts}
-        setAmounts={setAmounts}
-        canManageCommerce={canManageCommerce}
-      />
+      <ProductEditorPricingAmountsFields amounts={amounts} setAmounts={setAmounts} canManageCommerce={canManageCommerce} />
       {margin !== null && margin < 0 ? (
         <p className="mt-1.5 text-[11px] text-warning">Margen negativo: revísalo antes de publicar.</p>
       ) : null}

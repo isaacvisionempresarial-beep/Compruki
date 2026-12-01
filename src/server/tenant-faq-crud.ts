@@ -1,10 +1,8 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { mapFaqRow, missingFaqTable, type TenantFaqEntry } from "@/server/tenant-faq-types";
-export {
-  deleteTenantFaqEntry,
-  upsertTenantFaqEntry,
-} from "@/server/tenant-faq-crud-write";
+
+export { deleteTenantFaqEntry, upsertTenantFaqEntry } from "@/server/tenant-faq-crud-write";
 
 export async function probeTenantFaqTable(): Promise<boolean> {
   try {
@@ -22,11 +20,8 @@ export async function listTenantFaq(tenantId?: string): Promise<TenantFaqEntry[]
     const id = tenantId ?? (await getPilotTenantId());
     const supabase = createAdminSupabase();
     const { data, error } = await supabase
-      .from("tenant_faq_entries")
-      .select("id, category, question, answer, keywords, enabled, sort_order, updated_at")
-      .eq("tenant_id", id)
-      .order("sort_order", { ascending: true })
-      .limit(500);
+      .from("tenant_faq_entries").select("id, category, question, answer, keywords, enabled, sort_order, updated_at")
+      .eq("tenant_id", id).order("sort_order", { ascending: true }).limit(500);
     if (error) {
       if (missingFaqTable(error.message)) return [];
       throw new Error(error.message);

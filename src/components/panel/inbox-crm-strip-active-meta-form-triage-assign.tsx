@@ -4,25 +4,13 @@ import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
 
-export function InboxCrmStripActiveMetaFormTriageAssign({
-  activeFollowupId,
-  assignedTo,
-  assignees,
-  savingCrmMeta,
-}: {
-  activeFollowupId: string;
-  assignedTo: string;
-  assignees: InboxAssignee[];
-  savingCrmMeta: boolean;
+export function InboxCrmStripActiveMetaFormTriageAssign({ activeFollowupId, assignedTo, assignees, savingCrmMeta }: {
+  activeFollowupId: string; assignedTo: string; assignees: InboxAssignee[]; savingCrmMeta: boolean;
 }) {
   return (
     <select
-      name="assignedTo"
-      defaultValue={assignedTo}
-      key={`${activeFollowupId}-asg-${assignedTo || "none"}`}
-      aria-label="Responsable CRM"
-      title="Responsable del seguimiento"
-      disabled={savingCrmMeta}
+      name="assignedTo" defaultValue={assignedTo} key={`${activeFollowupId}-asg-${assignedTo || "none"}`}
+      aria-label="Responsable CRM" title="Responsable del seguimiento" disabled={savingCrmMeta}
       className={cx(ctrl, "max-w-[7.5rem]")}
       onChange={(event) => event.currentTarget.form?.requestSubmit()}
     >

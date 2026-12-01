@@ -2,11 +2,8 @@ const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "
 
 export function formatCop(value: number) {
   const rounded = Math.round(value);
-  const sign = rounded < 0 ? "-" : "";
-  const amount = Math.abs(rounded)
-    .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return `${sign}$${amount}`;
+  const amount = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `${rounded < 0 ? "-" : ""}$${amount}`;
 }
 
 export function formatDay(iso: string) {
@@ -16,7 +13,6 @@ export function formatDay(iso: string) {
 
 /** Relativo corto para listas (es): "ahora", "5m", "2h", "3d", "12 nov". */
 export function formatRelativeShort(iso: string, now = Date.now()) {
-  if (!iso) return "";
   const at = new Date(iso).getTime();
   if (!Number.isFinite(at)) return "";
   const deltaSec = Math.round((now - at) / 1000);
@@ -32,7 +28,6 @@ const CUSTOMER_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 /** Tiempo restante de ventana Meta 24 h desde el último entrante. */
 export function formatWindowLeft(lastInboundAt: string, now = Date.now()) {
-  if (!lastInboundAt) return null;
   const at = new Date(lastInboundAt).getTime();
   if (!Number.isFinite(at)) return null;
   const leftMs = at + CUSTOMER_WINDOW_MS - now;

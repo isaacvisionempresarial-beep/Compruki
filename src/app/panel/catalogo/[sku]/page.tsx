@@ -20,22 +20,15 @@ export default async function CatalogProductPage({ params }: { params: Promise<{
   const [product, access] = await Promise.all([getCatalogProduct(sku), requirePanelAccess()]);
   if (!product) notFound();
   const [relatedOrderCount, storedLines, orders, openQuestions] = await Promise.all([
-    countOrdersForSku(product.sku),
-    storedLinesForSku(product.sku),
-    listOrders(),
-    listOpenProductQuestionsForSku(product.sku),
+    countOrdersForSku(product.sku), storedLinesForSku(product.sku), listOrders(), listOpenProductQuestionsForSku(product.sku),
   ]);
   const guide = { sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions };
   const mine = orders.filter((order) => order.lines.some((line) => line.sku === product.sku));
   const costPreview = skuCostPreviewNote(mine, product.sku, guide);
   return (
     <ProductEditorPage
-      product={product}
-      relatedOrderCount={relatedOrderCount}
-      storedLines={storedLines}
-      costPreview={costPreview}
-      canManageCommerce={hasPermission(access, "catalog_manage")}
-      openQuestions={openQuestions}
+      product={product} relatedOrderCount={relatedOrderCount} storedLines={storedLines} costPreview={costPreview}
+      canManageCommerce={hasPermission(access, "catalog_manage")} openQuestions={openQuestions}
     />
   );
 }

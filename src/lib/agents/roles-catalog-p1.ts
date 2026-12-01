@@ -26,13 +26,7 @@ export const AGENT_ROLES_P1: AgentRoleDefinition[] = [
     id: "AG-11",
     name: "Bot WhatsApp",
     job: "Auto-responde en Inbox con FAQ de operación y ficha de producto; handoff temporizado a CRM y retoma ventana 24 h.",
-    tools: [
-      "match_tenant_faq",
-      "answer_product_question",
-      "send_whatsapp_text",
-      "create_followup_task",
-      "reengage_window",
-    ],
+    tools: ["match_tenant_faq", "answer_product_question", "send_whatsapp_text", "create_followup_task", "reengage_window"],
     priority: "P1",
   },
 ];

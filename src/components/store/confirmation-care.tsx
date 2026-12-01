@@ -4,20 +4,12 @@ import { CustomerBuyerNote, CustomerCancel } from "@/components/store/confirmati
 import { ConfirmationCareNav } from "@/components/store/confirmation-care-nav";
 import { customerPayLine, type CustomerOrder } from "@/lib/store-order";
 
-export function ConfirmationCare({
-  order,
-  token,
-}: {
-  order: CustomerOrder;
-  token: string;
-}) {
+export function ConfirmationCare({ order, token }: { order: CustomerOrder; token: string }) {
   const editable = order.status === "pendiente_confirmacion" && token;
 
   return (
     <>
-      <p className="px-0.5 text-xs leading-5 text-muted">
-        {customerPayLine(order.status, order.collected)} Sin guía ni fecha exacta.
-      </p>
+      <p className="px-0.5 text-xs leading-5 text-muted">{customerPayLine(order.status, order.collected)} Sin guía ni fecha exacta.</p>
       {editable ? (
         <details className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2">
           <summary className="cursor-pointer">

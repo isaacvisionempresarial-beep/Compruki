@@ -4,22 +4,12 @@ import { PRODUCT_MEDIA_BUCKET, mediaObjectKey, mediaObjectPrefix, type MediaCont
 
 export { downloadProductMedia } from "@/server/product-media-ops-download";
 
-export async function uploadProductMedia(
-  productId: string,
-  assetId: string,
-  bytes: Buffer,
-  contentType: MediaContentType,
-) {
+export async function uploadProductMedia(productId: string, assetId: string, bytes: Buffer, contentType: MediaContentType) {
   const tenantId = await getPilotTenantId();
   const key = mediaObjectKey(tenantId, productId, assetId, contentType);
   const supabase = createAdminSupabase();
-  const { error } = await supabase.storage.from(PRODUCT_MEDIA_BUCKET).upload(key, bytes, {
-    contentType,
-    upsert: true,
-  });
-  if (error) {
-    throw new Error(`No se pudo subir el archivo: ${error.message}`);
-  }
+  const { error } = await supabase.storage.from(PRODUCT_MEDIA_BUCKET).upload(key, bytes, { contentType, upsert: true });
+  if (error) throw new Error(`No se pudo subir el archivo: ${error.message}`);
   return key;
 }
 

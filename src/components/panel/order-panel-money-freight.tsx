@@ -12,32 +12,19 @@ export function FreightForm({ order, canManageOrderMoney }: FreightFormProps) {
   if (!showShipping && !showReturn) return null;
 
   const derived = freightFormDerived({
-    order,
-    showShipping,
-    showCollection,
-    showReturn,
-    shipping: state.shipping,
-    returning: state.returning,
-    collection: state.collection,
+    order, showShipping, showCollection, showReturn,
+    shipping: state.shipping, returning: state.returning, collection: state.collection,
   });
 
   return (
     <FreightFormBody
-      order={order}
-      canManageOrderMoney={canManageOrderMoney}
-      freightAction={state.freightAction}
-      showShipping={showShipping}
-      showCollection={showCollection}
-      showReturn={showReturn}
+      order={order} canManageOrderMoney={canManageOrderMoney} freightAction={state.freightAction}
+      showShipping={showShipping} showCollection={showCollection} showReturn={showReturn}
       freightError={state.freightState.orderId === order.id ? state.freightState.error : null}
       freightPending={state.freightPending}
       {...derived}
-      shipping={state.shipping}
-      setShipping={state.setShipping}
-      collection={state.collection}
-      setCollection={state.setCollection}
-      returning={state.returning}
-      setReturning={state.setReturning}
+      shipping={state.shipping} setShipping={state.setShipping} collection={state.collection}
+      setCollection={state.setCollection} returning={state.returning} setReturning={state.setReturning}
     />
   );
 }

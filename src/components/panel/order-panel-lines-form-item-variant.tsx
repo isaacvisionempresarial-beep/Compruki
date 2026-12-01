@@ -10,10 +10,9 @@ export function LinesFormItemVariant({ line, index, orderId, product, choiceEpoc
     <label className="text-sm font-semibold" htmlFor={`talla-${orderId}-${index}`}>
       {sizeKind === "tamano" ? "Tamaño" : "Talla"}
       <select
-        id={`talla-${orderId}-${index}`}
+        id={`talla-${orderId}-${index}`} value={line.variant ?? ""}
         title={sizeKind === "tamano" ? "Elegirlo no cambia el precio guardado de la línea." : "Elegirla no cambia el precio guardado de la línea."}
         key={`${choiceEpoch}:${line.sourceVariant}:${line.variant ?? ""}`}
-        value={line.variant ?? ""}
         onChange={(event) =>
           setLines((current) =>
             current.map((item, position) =>
@@ -28,11 +27,7 @@ export function LinesFormItemVariant({ line, index, orderId, product, choiceEpoc
         {line.sourceVariant === "" || !product.variants.includes(line.variant ?? "") ? (
           <option value="">{sizeKind === "tamano" ? "Sin tamaño anotado" : "Sin talla anotada"}</option>
         ) : null}
-        {product.variants.map((name) => (
-          <option key={name} value={name}>
-            {sizeChoiceLabel(product.sizeKind ?? undefined, name)}
-          </option>
-        ))}
+        {product.variants.map((name) => <option key={name} value={name}>{sizeChoiceLabel(product.sizeKind ?? undefined, name)}</option>)}
       </select>
     </label>
   );
