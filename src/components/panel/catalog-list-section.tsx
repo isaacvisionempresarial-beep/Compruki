@@ -2,15 +2,10 @@
 
 import Link from "next/link";
 import type { CatalogProduct } from "@/lib/catalog";
-import { cx } from "@/lib/cx";
 import { CatalogDriftSheet } from "@/components/panel/catalog-drift-sheet";
+import { CatalogListFilterBar } from "@/components/panel/catalog-list-filter-bar";
 import { CatalogProductRow } from "@/components/panel/catalog-product-row";
-import {
-  CATALOG_FILTERS,
-  catalogEmptyMessage,
-  matchesCatalogProduct,
-  type CatalogFilterId,
-} from "@/components/panel/catalog-screen-shared";
+import { catalogEmptyMessage, type CatalogFilterId } from "@/components/panel/catalog-screen-shared";
 
 export function CatalogListSection({
   products,
@@ -54,37 +49,13 @@ export function CatalogListSection({
 }) {
   return (
     <>
-      <div className="elevate-1 mt-3 rounded-[12px] border border-line bg-card px-3 py-2.5">
-        <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Filtrar productos">
-          {CATALOG_FILTERS.map((item) => {
-            const count = searched.filter((product) =>
-              matchesCatalogProduct(
-                product,
-                item.id,
-                rowDrift.has(product.sku),
-                openQuestionCounts[product.sku] ?? 0,
-              ),
-            ).length;
-            const selectedFilter = filter === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="radio"
-                aria-checked={selectedFilter}
-                className={cx(
-                  "min-h-8 rounded-[8px] px-2.5 text-[12px] font-semibold",
-                  selectedFilter ? "bg-primary text-on-dark" : "border border-line bg-canvas text-muted",
-                )}
-                onClick={() => setFilter(item.id)}
-              >
-                {item.label}
-                <span className="ml-1 tabular-nums">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <CatalogListFilterBar
+        searched={searched}
+        filter={filter}
+        setFilter={setFilter}
+        rowDrift={rowDrift}
+        openQuestionCounts={openQuestionCounts}
+      />
 
       {rowDrift.size > 0 ? (
         <p className="mt-2 text-[11px] leading-4 text-warning">

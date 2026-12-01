@@ -1,18 +1,16 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { LinePhotos, ProductThumb } from "@/components/store/product-thumb";
-import { sizeChoiceLabel } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 import { type CustomerOrder } from "@/lib/store-order";
 import { chooseCustomerSizeAction } from "@/server/customer-lookup";
+import { sizeInitial, type CustomerImages, type CustomerSizeChoice } from "@/components/store/confirmation-shared";
+import { CustomerSizeFormLine } from "@/components/store/confirmation-customer-size-line";
 import {
-  fieldClass,
-  photosOf,
-  sizeInitial,
-  type CustomerImages,
-  type CustomerSizeChoice,
-} from "@/components/store/confirmation-shared";
+  customerSizeFormLabels,
+  customerSizeFormPreview,
+  customerSizeFormSaveState,
+} from "@/components/store/confirmation-customer-size-form-shared";
 
 export function CustomerSizeForm({
   order,
@@ -27,31 +25,9 @@ export function CustomerSizeForm({
 }) {
   const [state, action, pending] = useActionState(chooseCustomerSizeAction, sizeInitial);
   const [picked, setPicked] = useState(order.lines.map((line) => line.variant ?? ""));
-  const kinds = choices.flatMap((choice) => (choice ? [choice.sizeKind] : []));
-  const onlySize = kinds.every((kind) => kind === "tamano");
-  const onlyFit = kinds.every((kind) => kind === "talla");
-  const saveLabel = onlySize ? "Guardar tamaño" : onlyFit ? "Guardar talla" : "Guardar talla o tamaño";
-  const incomplete = choices.some((choice, index) => choice && !choice.variants.includes(picked[index] ?? ""));
-  const unchanged = order.lines.every((line, index) => (picked[index] ?? "") === (line.variant ?? ""));
-  const canSave = !incomplete && !unchanged;
-  const wasMissing = choices.some(
-    (choice, index) => choice && !choice.variants.includes(order.lines[index]?.variant ?? ""),
-  );
-  const preview = canSave
-    ? order.lines
-        .map((line, index) => {
-          const choice = choices[index];
-          if (!choice) return "";
-          return `${line.title}: ${sizeChoiceLabel(choice.sizeKind, picked[index] ?? "")}`;
-        })
-        .filter(Boolean)
-        .join(". ")
-    : "";
-  const hint = onlySize
-    ? "Mientras sigue pendiente, puedes cambiar el tamaño. El precio guardado no cambia. Sin una elección o sin un cambio el botón queda bloqueado."
-    : onlyFit
-      ? "Mientras sigue pendiente, puedes cambiar la talla. El precio guardado no cambia. Sin una elección o sin un cambio el botón queda bloqueado."
-      : "Mientras sigue pendiente, puedes cambiar la talla o el tamaño. El precio guardado no cambia. Sin una elección o sin un cambio el botón queda bloqueado.";
+  const { onlySize, onlyFit, saveLabel, hint } = customerSizeFormLabels(choices);
+  const { canSave, wasMissing } = customerSizeFormSaveState(order, choices, picked);
+  const preview = customerSizeFormPreview(order, choices, picked, canSave, onlySize, onlyFit, wasMissing);
 
   return (
     <form action={action} className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2">
@@ -60,65 +36,26 @@ export function CustomerSizeForm({
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Líneas</p>
       <h2 className="mt-0.5 text-sm font-semibold">Productos</h2>
       <ul className="mt-2 space-y-2">
-        {order.lines.map((line, index) => {
-          const choice = choices[index];
-          return (
-            <li key={`${line.sku}:${line.variant ?? ""}:${index}`} className="text-sm">
-              <input type="hidden" name="sku" value={line.sku} />
-              <input type="hidden" name="variant" value={line.variant ?? ""} />
-              <LinePhotos sku={line.sku} title={line.title} images={photosOf(images, line.sku)} />
-              <div className={`flex items-center gap-3 ${photosOf(images, line.sku).length > 1 ? "mt-3" : ""}`}>
-                <ProductThumb sku={line.sku} show={photosOf(images, line.sku).length === 1} />
-                <span className="min-w-0 flex-1">
-                  {line.title} · {line.quantity}
-                </span>
-                <span className="tabular-nums">{formatCop(line.unitPrice * line.quantity)}</span>
-              </div>
-              {choice ? (
-                <label className="mt-2 block font-semibold" htmlFor={`linea-talla-${index}`}>
-                  {choice.sizeKind === "tamano" ? "Tamaño" : "Talla"}
-                  <select
-                    id={`linea-talla-${index}`}
-                    title={choice.sizeKind === "tamano" ? "Elegirlo no cambia el total guardado ni cobra." : "Elegirla no cambia el total guardado ni cobra."}
-                    name="next"
-                    value={picked[index] ?? ""}
-                    onChange={(event) =>
-                      setPicked((current) => current.map((item, position) => (position === index ? event.target.value : item)))
-                    }
-                    className={`mt-1 ${fieldClass}`}
-                  >
-                    <option value="">{choice.sizeKind === "tamano" ? "Elige el tamaño" : "Elige la talla"}</option>
-                    {choice.variants.map((name) => (
-                      <option key={name} value={name}>
-                        {sizeChoiceLabel(choice.sizeKind, name)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : (
-                <input type="hidden" name="next" value={line.variant ?? ""} />
-              )}
-            </li>
-          );
-        })}
+        {order.lines.map((line, index) => (
+          <CustomerSizeFormLine
+            key={`${line.sku}:${line.variant ?? ""}:${index}`}
+            line={line}
+            index={index}
+            choice={choices[index] ?? null}
+            images={images}
+            picked={picked[index] ?? ""}
+            onPick={(value) =>
+              setPicked((current) => current.map((item, position) => (position === index ? value : item)))
+            }
+          />
+        ))}
       </ul>
       <p className="mt-3 flex justify-between border-t border-line pt-3 font-extrabold">
         <span>Total al recibir</span>
         <span className="tabular-nums">{formatCop(order.total)}</span>
       </p>
       <p className="mt-2 text-xs leading-5 text-muted">{hint}</p>
-      {preview ? (
-        <p className="mt-2 text-sm leading-5 text-ink">
-          Si guardas, queda así: {preview}. El total guardado sigue en {formatCop(order.total)}.
-          {wasMissing
-            ? onlySize
-              ? " Con el tamaño anotado, la tienda puede confirmarlo."
-              : onlyFit
-                ? " Con la talla anotada, la tienda puede confirmarlo."
-                : " Con la talla o el tamaño anotado, la tienda puede confirmarlo."
-            : ""}
-        </p>
-      ) : null}
+      {preview ? <p className="mt-2 text-sm leading-5 text-ink">{preview}</p> : null}
       {state.error ? (
         <p role="alert" className="mt-2 text-sm font-semibold text-danger">
           {state.error}

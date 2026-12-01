@@ -1,29 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
 import { OrdersAttentionSection } from "@/components/panel/orders-attention-section";
 import { DispatchSheet } from "@/components/panel/orders-dispatch-sheet";
 import { OrdersListSection } from "@/components/panel/orders-list-section";
 import { OrdersScreenIntro, OrdersScreenPeriod } from "@/components/panel/orders-screen-period";
 import { OrdersScreenEmpty } from "@/components/panel/orders-screen-empty";
-import { matchesOrder } from "@/components/panel/orders-screen-shared";
+import { OrdersScreenTitleBlock } from "@/components/panel/orders-screen-intro";
 import { OrdersSummarySection } from "@/components/panel/orders-summary-section";
-import { usePanelQuery } from "@/components/panel/panel-shell";
 import { useOrdersScreenHashFocus } from "@/components/panel/use-orders-screen-hash";
-import { STATUS_SEQUENCE, type OrderStatus } from "@/lib/demo-data";
+import { useOrdersScreenState } from "@/components/panel/use-orders-screen-state";
 import { usePanelSectionHash } from "@/lib/use-panel-section-hash";
-import {
-  periodCostShiftNote,
-  syncSectionHref,
-  ordersInSpan,
-  type CloseBasis,
-  type CostGuide,
-  type OrderSpan,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export { OrderEditor } from "@/components/panel/order-editor";
 
@@ -42,62 +29,33 @@ export function OrdersScreen({
   canManageOrderMoney?: boolean;
   today: string;
 }) {
-  const [status, setStatus] = useState<OrderStatus | "todos">("todos");
-  const [span, setSpan] = useState<OrderSpan>("todo");
-  const [basis, setBasis] = useState<CloseBasis>("creados");
-  const query = usePanelQuery().trim().toLocaleLowerCase("es");
-  const spanOrders = useMemo(
-    () => ordersInSpan(orders, span, today, basis),
-    [orders, span, today, basis],
-  );
-  const periodShift = useMemo(() => {
-    const seen = new Set(spanOrders.map((order) => order.number));
-    return periodCostShiftNote(
-      spanOrders,
-      costGuides,
-      span === "todo" ? "" : "este período",
-      span === "todo" ? [] : orders.filter((order) => !seen.has(order.number)),
-    );
-  }, [costGuides, orders, span, spanOrders]);
-  const searched = useMemo(
-    () =>
-      spanOrders.filter((order) => matchesOrder(order, query, sizeGuides, priceGuides, costGuides)),
-    [spanOrders, query, sizeGuides, priceGuides, costGuides],
-  );
-  const present = STATUS_SEQUENCE.filter((item) => spanOrders.some((order) => order.status === item));
-  const visible = searched.filter((order) => status === "todos" || order.status === status);
+  const screen = useOrdersScreenState({ orders, sizeGuides, priceGuides, costGuides, today });
 
   useOrdersScreenHashFocus();
   usePanelSectionHash(["por-atender"]);
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda</p>
-      <h1 className="mt-0.5 text-[24px] leading-7 font-extrabold tracking-tight">Pedidos recibidos</h1>
-      <OrdersScreenIntro span={span} basis={basis} />
-      <OrdersScreenPeriod orders={orders} today={today} span={span} setSpan={setSpan} basis={basis} setBasis={setBasis} />
-      <p className="mt-2 text-xs leading-5 text-muted">
-        Dropi no está conectado. El número se anota en Sincronización. El total guardado no cambia.
-      </p>
-      <nav aria-label="Vista" className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-        <Link
-          href={syncSectionHref("sync-crear")}
-          className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle"
-        >
-          Abrir sincronización
-        </Link>
-      </nav>
+      <OrdersScreenTitleBlock />
+      <OrdersScreenIntro span={screen.span} basis={screen.basis} />
+      <OrdersScreenPeriod
+        orders={orders}
+        today={today}
+        span={screen.span}
+        setSpan={screen.setSpan}
+        basis={screen.basis}
+        setBasis={screen.setBasis}
+      />
 
       <OrdersSummarySection
-        spanOrders={spanOrders}
+        spanOrders={screen.spanOrders}
         orders={orders}
-        span={span}
-        basis={basis}
+        span={screen.span}
+        basis={screen.basis}
         sizeGuides={sizeGuides}
         priceGuides={priceGuides}
         costGuides={costGuides}
-        periodShift={periodShift}
+        periodShift={screen.periodShift}
       />
 
       <OrdersAttentionSection
@@ -112,16 +70,16 @@ export function OrdersScreen({
         <OrdersScreenEmpty />
       ) : (
         <>
-          <DispatchSheet orders={spanOrders} moved={span !== "todo" && basis === "movidos"} />
+          <DispatchSheet orders={screen.spanOrders} moved={screen.span !== "todo" && screen.basis === "movidos"} />
           <OrdersListSection
-            span={span}
-            basis={basis}
-            status={status}
-            setStatus={setStatus}
-            query={query}
-            searched={searched}
-            present={present}
-            visible={visible}
+            span={screen.span}
+            basis={screen.basis}
+            status={screen.status}
+            setStatus={screen.setStatus}
+            query={screen.query}
+            searched={screen.searched}
+            present={screen.present}
+            visible={screen.visible}
             sizeGuides={sizeGuides}
             priceGuides={priceGuides}
             costGuides={costGuides}

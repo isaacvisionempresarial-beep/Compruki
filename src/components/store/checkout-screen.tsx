@@ -1,18 +1,14 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
-import { readCampaignSkus } from "@/lib/campaign";
-import { variantFits } from "@/lib/catalog";
-import { citiesForDepartment } from "@/lib/colombia-places";
-import { useCart } from "@/components/store/cart-state";
-import { customerDeliveryPreviewText, normalizePhone, orderTotal, validateCheckout } from "@/lib/store-order";
 import { placeOrderAction, type PlaceOrderState } from "@/server/store-actions";
 import { CheckoutDeliverySection } from "@/components/store/checkout-delivery-section";
 import { CheckoutPaymentSection } from "@/components/store/checkout-payment-section";
 import { CheckoutScreenHeader } from "@/components/store/checkout-screen-header";
 import { CheckoutBlockedState, CheckoutLoadingState } from "@/components/store/checkout-screen-states";
 import { CheckoutSummarySection } from "@/components/store/checkout-summary-section";
+import { useCheckoutScreen } from "@/components/store/use-checkout-screen";
 
 const initialState: PlaceOrderState = { error: null };
 
@@ -23,116 +19,61 @@ export function CheckoutScreen({
   products: PublicProduct[];
   defaults?: { customerName?: string; phone?: string };
 }) {
-  const cart = useCart();
   const [state, formAction, pending] = useActionState(placeOrderAction, initialState);
-  const [idempotencyKey] = useState(() => crypto.randomUUID());
-  const [campaignSkus] = useState(() => readCampaignSkus());
-  const [customerName, setCustomerName] = useState(defaults?.customerName ?? "");
-  const [phone, setPhone] = useState(defaults?.phone ?? "");
-  const [documentId, setDocumentId] = useState("");
-  const [city, setCity] = useState("");
-  const [department, setDepartment] = useState("");
-  const [address, setAddress] = useState("");
-  const [reference, setReference] = useState("");
-  const [accepted, setAccepted] = useState(false);
-  const cities = useMemo(() => citiesForDepartment(department), [department]);
-  const rows = cart.lines.map((line) => ({
-    line,
-    product: products.find((item) => item.sku === line.sku) ?? null,
-  }));
-  const payable = rows.filter(
-    (row) => row.product?.available && variantFits(row.product.variants, row.line.variant),
-  );
-  const total = orderTotal(payable.map((row) => ({ unitPrice: row.product?.price ?? 0, quantity: row.line.quantity })));
-  const payload = payable.map((row) => ({ sku: row.line.sku, quantity: row.line.quantity, variant: row.line.variant }));
-  const blocked = rows.some((row) => !payable.includes(row));
-  const checkoutError = validateCheckout({
-    idempotencyKey,
-    customerName,
-    phone,
-    document: documentId,
-    city,
-    department,
-    address,
-    reference,
-    accepted,
-    lines: payload,
-  });
-  const canConfirm = !checkoutError;
-  const handoff = canConfirm
-    ? customerDeliveryPreviewText({
-        number: "sin número",
-        customerName: customerName.trim(),
-        phone: normalizePhone(phone),
-        document: documentId.trim() || undefined,
-        department: department.trim().replace(/\s+/g, " "),
-        city: city.trim(),
-        address: address.trim(),
-        reference: reference.trim(),
-        lines: payable.map(({ line, product }) => ({
-          sku: line.sku,
-          title: product?.title ?? line.sku,
-          variant: line.variant,
-          sizeKind: line.sizeKind ?? product?.sizeKind ?? undefined,
-          unitPrice: product?.price ?? 0,
-          quantity: line.quantity,
-        })),
-        total,
-      })
-    : null;
+  const checkout = useCheckoutScreen(products, defaults);
 
-  if (!cart.ready) {
+  if (!checkout.cart.ready) {
     return <CheckoutLoadingState />;
   }
 
-  if (blocked || payload.length === 0) {
+  if (checkout.blocked || checkout.payload.length === 0) {
     return <CheckoutBlockedState />;
   }
 
   return (
     <div className="space-y-3">
-      <CheckoutScreenHeader total={total} />
+      <CheckoutScreenHeader total={checkout.total} />
 
       <form action={formAction} className="store-rise grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)]" style={{ animationDelay: "120ms" }}>
-        <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
-        <input type="hidden" name="lines" value={JSON.stringify(payload)} />
+        <input type="hidden" name="idempotencyKey" value={checkout.idempotencyKey} />
+        <input type="hidden" name="lines" value={JSON.stringify(checkout.payload)} />
         <input
           type="hidden"
           name="campaignSkus"
-          value={JSON.stringify(payload.filter((line) => campaignSkus.includes(line.sku)).map((line) => line.sku))}
+          value={JSON.stringify(checkout.payload.filter((line) => checkout.campaignSkus.includes(line.sku)).map((line) => line.sku))}
         />
 
         <div className="space-y-3 lg:order-2">
-          <CheckoutSummarySection payable={payable} total={total} />
+          <CheckoutSummarySection payable={checkout.payable} total={checkout.total} />
         </div>
 
         <div className="space-y-3 lg:order-1">
           <CheckoutDeliverySection
-            customerName={customerName}
-            setCustomerName={setCustomerName}
-            phone={phone}
-            setPhone={setPhone}
-            documentId={documentId}
-            setDocumentId={setDocumentId}
-            department={department}
-            setDepartment={setDepartment}
-            city={city}
-            setCity={setCity}
-            address={address}
-            setAddress={setAddress}
-            reference={reference}
-            setReference={setReference}
-            cities={cities}
+            customerName={checkout.customerName}
+            setCustomerName={checkout.setCustomerName}
+            phone={checkout.phone}
+            setPhone={checkout.setPhone}
+            documentId={checkout.documentId}
+            setDocumentId={checkout.setDocumentId}
+            department={checkout.department}
+            setDepartment={checkout.setDepartment}
+            city={checkout.city}
+            setCity={checkout.setCity}
+            address={checkout.address}
+            setAddress={checkout.setAddress}
+            reference={checkout.reference}
+            setReference={checkout.setReference}
+            cities={checkout.cities}
           />
 
           <CheckoutPaymentSection
-            accepted={accepted}
-            setAccepted={setAccepted}
+            accepted={checkout.accepted}
+            setAccepted={checkout.setAccepted}
             state={state}
-            handoff={handoff}
-            total={total}
+            handoff={checkout.handoff}
+            total={checkout.total}
             pending={pending}
-            canConfirm={canConfirm}
+            canConfirm={checkout.canConfirm}
           />
         </div>
       </form>

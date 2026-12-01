@@ -1,24 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { CatalogProduct } from "@/lib/catalog";
 import { type Period } from "@/lib/demo-data";
-import {
-  closePhrase,
-  ordersInSpan,
-  pendingSizeHolds,
-  periodCostShiftNote,
-  resultDriftNote,
-  resultsByProduct,
-  widerPeriodWithResults,
-  type CloseBasis,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { closePhrase, type CloseBasis, type StoreOrder } from "@/lib/store-order";
 import { ProfitabilityAnalystPanel } from "@/components/panel/profitability-analyst-panel";
 import { ProfitabilityFilters } from "@/components/panel/profitability-filters";
 import { ProfitabilityResultsPanel } from "@/components/panel/profitability-results-panel";
-import { outsideCopyNote, periodCostPreview } from "@/components/panel/profitability-screen-shared";
-import { usePanelQuery } from "@/components/panel/panel-shell";
+import { useProfitabilityScreenData } from "@/components/panel/use-profitability-screen-data";
 import type { AnalystReading } from "@/server/agent-tools";
 
 export function ProfitabilityScreen({
@@ -47,34 +36,7 @@ export function ProfitabilityScreen({
 }) {
   const [storePeriod, setStorePeriod] = useState<Period>("7d");
   const [basis, setBasis] = useState<CloseBasis>("creados");
-  const query = usePanelQuery().trim().toLocaleLowerCase("es");
-  const guides = useMemo(
-    () => products.map((product) => ({ sku: product.sku, variants: product.variants, sizeKind: product.sizeKind ?? null })),
-    [products],
-  );
-  const priceGuides = useMemo(() => products.map((product) => ({ sku: product.sku, price: product.price })), [products]);
-  const costGuides = useMemo(
-    () => products.map((product) => ({ sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions })),
-    [products],
-  );
-  const holds = useMemo(() => pendingSizeHolds(orders, guides), [orders, guides]);
-  const spanOrders = useMemo(() => ordersInSpan(orders, storePeriod, today, basis), [orders, storePeriod, today, basis]);
-  const periodShift = useMemo(() => {
-    const seen = new Set(spanOrders.map((order) => order.number));
-    return periodCostShiftNote(spanOrders, costGuides, "este período", orders.filter((order) => !seen.has(order.number)));
-  }, [costGuides, orders, spanOrders]);
-  const results = useMemo(() => resultsByProduct(spanOrders, guides), [spanOrders, guides]);
-  const wider = results.length === 0 ? widerPeriodWithResults(orders, storePeriod, guides, today, basis) : null;
-  const visible = results.filter(
-    (row) =>
-      !query ||
-      row.title.toLocaleLowerCase("es").includes(query) ||
-      row.sku.toLocaleLowerCase("es").includes(query) ||
-      row.sources.some((source) => source.number.toLocaleLowerCase("es").includes(query)) ||
-      resultDriftNote(spanOrders, row.sku, priceGuides, costGuides).toLocaleLowerCase("es").includes(query) ||
-      periodCostPreview(spanOrders, orders, row.sku, costGuides).toLocaleLowerCase("es").includes(query) ||
-      outsideCopyNote(orders, row.sku, costGuides).toLocaleLowerCase("es").includes(query),
-  );
+  const data = useProfitabilityScreenData({ products, orders, today, storePeriod, basis });
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
@@ -110,18 +72,18 @@ export function ProfitabilityScreen({
           onPeriodChange={setStorePeriod}
         />
         <ProfitabilityResultsPanel
-          results={results}
-          visible={visible}
-          wider={wider}
+          results={data.results}
+          visible={data.visible}
+          wider={data.wider}
           storePeriod={storePeriod}
           basis={basis}
-          spanOrders={spanOrders}
+          spanOrders={data.spanOrders}
           orders={orders}
-          guides={guides}
-          priceGuides={priceGuides}
-          costGuides={costGuides}
-          holds={holds}
-          periodShift={periodShift}
+          guides={data.guides}
+          priceGuides={data.priceGuides}
+          costGuides={data.costGuides}
+          holds={data.holds}
+          periodShift={data.periodShift}
           canManageOrderMoney={canManageOrderMoney}
         />
       </section>
