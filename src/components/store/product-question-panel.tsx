@@ -18,8 +18,7 @@ export function ProductQuestion({ product }: { product: PublicProduct }) {
 
   function ask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canAsk) return;
-    setReply(answerProductQuestion(product, question));
+    if (canAsk) setReply(answerProductQuestion(product, question));
   }
 
   return (
@@ -27,10 +26,8 @@ export function ProductQuestion({ product }: { product: PublicProduct }) {
       <ProductQuestionPanelIntro />
       <ProductQuestionAskForm question={question} setQuestion={setQuestion} setReply={setReply} canAsk={canAsk} onAsk={ask} />
       {reply ? <p role="status" className="mt-3 text-xs leading-5 whitespace-pre-line text-ink">{reply}</p> : null}
-      <ProductQuestionHandoff
-        product={product} question={question} needsHandoff={needsHandoff}
-        handoffState={handoffState} handoffAction={handoffAction} handoffPending={handoffPending}
-      />
+      <ProductQuestionHandoff product={product} question={question} needsHandoff={needsHandoff}
+        handoffState={handoffState} handoffAction={handoffAction} handoffPending={handoffPending} />
     </section>
   );
 }

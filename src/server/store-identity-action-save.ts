@@ -28,8 +28,5 @@ export async function saveStoreIdentityFields(input: {
   revalidatePath("/tienda");
   revalidatePath("/tienda", "layout");
 
-  return {
-    error: null,
-    message: "Identidad pública guardada. Se ve en la tienda. No conecta Dropi ni envía WhatsApp.",
-  };
+  return { error: null, message: "Identidad pública guardada. Se ve en la tienda. No conecta Dropi ni envía WhatsApp." };
 }

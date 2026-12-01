@@ -14,9 +14,7 @@ export async function enrichCatalogAnalyst(sku: string, uniqueAgents: RoutedAgen
       marginNote = `${row.sku}: margen estimado ${formatCop(row.margin)} sobre el precio de la ficha ${formatCop(row.price)}. No es dinero cobrado.`;
       summary.push(`Analista: ${marginNote}`);
       if (down && up) {
-        summary.push(
-          `Escenarios ±10 %: ${formatCop(down.margin)} / ${formatCop(up.margin)} (lectura: no guarda el precio ni es utilidad realizada).`,
-        );
+        summary.push(`Escenarios ±10 %: ${formatCop(down.margin)} / ${formatCop(up.margin)} (lectura: no guarda el precio ni es utilidad realizada).`);
       }
     } else {
       summary.push(`Analista: no hay SKU ${sku} en el catálogo local.`);
@@ -24,9 +22,7 @@ export async function enrichCatalogAnalyst(sku: string, uniqueAgents: RoutedAgen
   } else {
     const margins = await calculateMargin();
     const positive = margins.filter((row) => row.margin > 0).length;
-    summary.push(
-      `Analista: ${margins.length} productos; ${positive} con margen estimado positivo de la ficha. No es dinero cobrado.`,
-    );
+    summary.push(`Analista: ${margins.length} productos; ${positive} con margen estimado positivo de la ficha. No es dinero cobrado.`);
   }
   return marginNote;
 }

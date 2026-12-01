@@ -1,15 +1,12 @@
 import type { SizeKind } from "@/lib/catalog-types-draft";
+import type { CatalogAsset, ProductImageType } from "@/lib/catalog-types-assets";
 import type { PriceHistoryEntry } from "@/lib/catalog-types-history";
 
 export type { SizeKind, ProductDraft } from "@/lib/catalog-types-draft";
 export type { PriceHistoryEntry } from "@/lib/catalog-types-history";
 
-export const PRODUCT_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
-export type ProductImageType = (typeof PRODUCT_IMAGE_TYPES)[number];
-export const MAX_PRODUCT_IMAGES = 6;
-export const MAX_PRODUCT_VIDEO_BYTES = 8_000_000;
-
-export type CatalogAsset = { id: string; kind: "image" | "video"; type: ProductImageType | "video/mp4" };
+export { PRODUCT_IMAGE_TYPES, MAX_PRODUCT_IMAGES, MAX_PRODUCT_VIDEO_BYTES } from "@/lib/catalog-types-assets";
+export type { CatalogAsset, ProductImageType } from "@/lib/catalog-types-assets";
 
 export type CatalogProduct = {
   id: string;
@@ -22,15 +19,12 @@ export type CatalogProduct = {
   category: string;
   price: number;
   cost: number;
-  shipping: number;
-  commissions: number;
-  published: boolean;
-  available: boolean;
+  shipping: number; commissions: number;
+  published: boolean; available: boolean;
   image: ProductImageType | null;
   assets: CatalogAsset[];
   variants: string[];
   sizeKind?: SizeKind;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string; updatedAt: string;
   history: PriceHistoryEntry[];
 };

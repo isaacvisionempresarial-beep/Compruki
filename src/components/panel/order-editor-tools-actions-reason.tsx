@@ -22,14 +22,7 @@ export function OrderEditorToolsActionsReason({
   return (
     <div className="mt-2 space-y-2">
       {reasonActions.map((item) => (
-        <ReasonAction
-          key={item.id}
-          order={order}
-          item={item}
-          action={action}
-          pending={pending}
-          error={error?.includes("motivo") ? error : null}
-        />
+        <ReasonAction key={item.id} order={order} item={item} action={action} pending={pending} error={error?.includes("motivo") ? error : null} />
       ))}
     </div>
   );

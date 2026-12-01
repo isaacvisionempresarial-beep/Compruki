@@ -12,11 +12,7 @@ export function attentionRowCopyText<T extends AttentionOrder>(
   costGuides: CostGuide[] = [],
 ): string {
   const place = [row.order.city, row.order.department].filter(Boolean).join(" · ");
-  const lines = [
-    queueTitle,
-    `${row.order.number} · ${row.order.customerName}${place ? ` · ${place}` : ""}`,
-    row.note,
-  ];
+  const lines = [queueTitle, `${row.order.number} · ${row.order.customerName}${place ? ` · ${place}` : ""}`, row.note];
   if (row.also.length > 0) lines.push(`También: ${row.also.join(", ")}.`);
   const costAside = attentionCostAside(row.note, row.order, costGuides, canManageOrderMoney);
   if (costAside) lines.push(costAside);

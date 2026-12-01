@@ -4,13 +4,7 @@ import Link from "next/link";
 import type { CatalogProduct } from "@/lib/catalog";
 import { catalogEmptyMessage, type CatalogFilterId } from "@/components/panel/catalog-screen-shared";
 
-export function CatalogListSectionBodyEmpty({
-  products,
-  searched,
-  filter,
-  query,
-  canManageCommerce,
-}: {
+export function CatalogListSectionBodyEmpty({ products, searched, filter, query, canManageCommerce }: {
   products: CatalogProduct[];
   searched: CatalogProduct[];
   filter: CatalogFilterId;

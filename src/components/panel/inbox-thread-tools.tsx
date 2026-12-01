@@ -4,12 +4,7 @@ import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 
-export function InboxThreadTools({
-  threadQuery,
-  setThreadQuery,
-  messages,
-  threadMessages,
-}: {
+export function InboxThreadTools({ threadQuery, setThreadQuery, messages, threadMessages }: {
   threadQuery: string;
   setThreadQuery: (value: string) => void;
   messages: InboxMessage[];

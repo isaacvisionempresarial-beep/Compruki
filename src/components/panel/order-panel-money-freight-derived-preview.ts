@@ -2,10 +2,7 @@ import { formatCop } from "@/lib/format";
 import { orderRealizedMargin, previewMarginsWithFreight } from "@/lib/store-order";
 import type { FreightFormPreviewsInput } from "@/components/panel/order-panel-money-freight-derived-preview-props";
 
-export function freightFormPreviews({
-  order, showShipping, showReturn, withoutCost, canSaveReturn, canSaveDelivered, returnAmount, shipAmount,
-  collectionAmount, showCollection,
-}: FreightFormPreviewsInput) {
+export function freightFormPreviews({ order, showShipping, showReturn, withoutCost, canSaveReturn, canSaveDelivered, returnAmount, shipAmount, collectionAmount, showCollection }: FreightFormPreviewsInput) {
   const currentRealized = orderRealizedMargin(order);
   const draftFreight =
     showReturn && canSaveReturn

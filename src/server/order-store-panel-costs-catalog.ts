@@ -11,12 +11,7 @@ export async function applyCatalogCosts(id: string, actorName: string) {
   if (!current) return { error: "No encontré ese pedido.", order: null, saved: false };
 
   const products = await listProducts();
-  const adopted = adoptCatalogCosts(
-    current,
-    products.map((product) => ({
-      sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions,
-    })),
-  );
+  const adopted = adoptCatalogCosts(current, products.map((product) => ({ sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions })));
   if (adopted.error) return { error: adopted.error, order: null, saved: false };
   if (adopted.mode === "igual") return { error: null, order: current, saved: false };
 

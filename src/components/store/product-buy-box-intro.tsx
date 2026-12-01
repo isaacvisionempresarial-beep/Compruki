@@ -1,9 +1,9 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import { formatCop } from "@/lib/format";
 
-export function ProductBuyBoxIntro({ product, descriptionParagraphs, descriptionIsLong }: {
-  product: PublicProduct; descriptionParagraphs: string[]; descriptionIsLong: boolean;
-}) {
+type Props = { product: PublicProduct; descriptionParagraphs: string[]; descriptionIsLong: boolean };
+
+export function ProductBuyBoxIntro({ product, descriptionParagraphs, descriptionIsLong }: Props) {
   return (
     <>
       <p className="text-[10px] font-bold tracking-[0.1em] text-accent-strong uppercase">{product.category ? product.category : "Ficha"}</p>
@@ -15,9 +15,7 @@ export function ProductBuyBoxIntro({ product, descriptionParagraphs, description
           {descriptionIsLong ? (
             <nav aria-label="Vista" className="mt-2 flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-              <a href="#descripcion" title="Leerla no cambia el precio publicado ni crea un pedido." className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">
-                Leer la descripción completa
-              </a>
+              <a href="#descripcion" title="Leerla no cambia el precio publicado ni crea un pedido." className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Leer la descripción completa</a>
             </nav>
           ) : null}
           <p className="mt-1 text-xs leading-5 text-muted">Leerla no cambia el precio publicado ni crea un pedido.</p>

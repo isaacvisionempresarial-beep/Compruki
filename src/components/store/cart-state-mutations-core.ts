@@ -9,13 +9,10 @@ export function useCartAddMutation(setLines: Dispatch<SetStateAction<CartLine[]>
     setLines((current) => {
       const found = current.find((line) => sameLine(line, sku, variant));
       const kind = isSizeKind(sizeKind) ? sizeKind : undefined;
+      const grow = (line: CartLine) => ({ ...line, quantity: Math.min(5, line.quantity + quantity), ...(kind ? { sizeKind: kind } : {}) });
       const next = !found
         ? [...current, { sku, variant, quantity: Math.min(5, quantity), ...(kind ? { sizeKind: kind } : {}) }]
-        : current.map((line) =>
-            sameLine(line, sku, variant)
-              ? { ...line, quantity: Math.min(5, line.quantity + quantity), ...(kind ? { sizeKind: kind } : {}) }
-              : line,
-          );
+        : current.map((line) => (sameLine(line, sku, variant) ? grow(line) : line));
       writeStoredLines(next);
       return next;
     });
@@ -25,10 +22,9 @@ export function useCartAddMutation(setLines: Dispatch<SetStateAction<CartLine[]>
 export function useCartSetQuantityMutation(setLines: Dispatch<SetStateAction<CartLine[]>>) {
   return useCallback((sku: string, variant: string, quantity: number) => {
     setLines((current) => {
-      const next =
-        quantity < 1
-          ? current.filter((line) => !sameLine(line, sku, variant))
-          : current.map((line) => (sameLine(line, sku, variant) ? { ...line, quantity: Math.min(5, quantity) } : line));
+      const next = quantity < 1
+        ? current.filter((line) => !sameLine(line, sku, variant))
+        : current.map((line) => (sameLine(line, sku, variant) ? { ...line, quantity: Math.min(5, quantity) } : line));
       writeStoredLines(next);
       return next;
     });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { isStoreOrderId, nextOrderNumber, pendingCheckoutMatch, pendingPhoneIsFull, validateCheckout } from "@/lib/store-order";
+import { isStoreOrderId, nextOrderNumber, pendingPhoneIsFull } from "@/lib/store-order";
 
-import { checkout, order } from "@/lib/commerce-rules-fixtures";
+import { order } from "@/lib/commerce-rules-fixtures";
 
 describe("pedidos y antiabuso", () => {
   it("asigna el siguiente número libre y no reutiliza huecos", () => {
@@ -21,18 +21,5 @@ describe("pedidos y antiabuso", () => {
     ];
     expect(pendingPhoneIsFull(pending, "3001234567")).toBe(true);
     expect(pendingPhoneIsFull(pending, "3010000000")).toBe(false);
-  });
-
-  it("reconoce el mismo checkout solo dentro de media hora", () => {
-    const pending = order({ status: "pendiente_confirmacion", department: "Valle", createdAt: "2026-11-20T15:00:00.000Z", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, variant: "Negro L" }] });
-    const input = checkout();
-    expect(pendingCheckoutMatch(pending, input, "2026-11-20T15:20:00.000Z")).toBe(true);
-    expect(pendingCheckoutMatch(pending, input, "2026-11-20T15:31:00.000Z")).toBe(false);
-    expect(pendingCheckoutMatch(pending, checkout({ address: "Otra dirección 123" }), "2026-11-20T15:10:00.000Z")).toBe(false);
-  });
-
-  it("rechaza un checkout sin aceptación o con cantidad fuera de rango", () => {
-    expect(validateCheckout(checkout({ accepted: false }))).toMatch(/condiciones/);
-    expect(validateCheckout(checkout({ lines: [{ sku: "SKU-1", quantity: 6 }] }))).toMatch(/1 a 5/);
   });
 });

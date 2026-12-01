@@ -4,12 +4,7 @@ import { PipelineCardMetaPriority } from "@/components/panel/customers-pipeline-
 import type { PipelineCardMetaFormProps } from "@/components/panel/customers-pipeline-card-meta-props";
 import { updateFollowupMetaAction } from "@/server/followup-actions";
 
-export function PipelineCardMetaForm({
-  task,
-  crmProReady,
-  assignees,
-  boardFilterField,
-}: PipelineCardMetaFormProps) {
+export function PipelineCardMetaForm({ task, crmProReady, assignees, boardFilterField }: PipelineCardMetaFormProps) {
   if (!crmProReady) return null;
 
   return (
@@ -24,9 +19,7 @@ export function PipelineCardMetaForm({
       >
         <option value="">Sin asignar</option>
         {assignees.map((person) => (
-          <option key={person.userId} value={person.userId}>
-            {person.name}
-          </option>
+          <option key={person.userId} value={person.userId}>{person.name}</option>
         ))}
       </select>
       <PipelineCardMetaPriority task={task} />

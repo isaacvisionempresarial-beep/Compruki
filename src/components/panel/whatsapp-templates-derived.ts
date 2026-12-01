@@ -7,10 +7,7 @@ export function draftBodyPositions(draftBody: string) {
 }
 
 export function computeTemplateStats(templates: WhatsAppTemplateRow[]) {
-  let approved = 0;
-  let pending = 0;
-  let rejected = 0;
-  let approvedEs = 0;
+  let approved = 0; let pending = 0; let rejected = 0; let approvedEs = 0;
   for (const item of templates) {
     const status = item.status.toUpperCase();
     if (status === "APPROVED") {
@@ -28,8 +25,7 @@ export function pickSaludoTemplate(templates: WhatsAppTemplateRow[]) {
   const rank = (item: (typeof matches)[number]) => {
     const status = item.status.toUpperCase();
     const lang = (item.language || "").toLowerCase();
-    const statusScore =
-      status === "APPROVED" ? 0 : status === "PENDING" || status === "IN_APPEAL" ? 1 : 2;
+    const statusScore = status === "APPROVED" ? 0 : status === "PENDING" || status === "IN_APPEAL" ? 1 : 2;
     const langScore = lang === "es" || lang.startsWith("es_") ? 0 : lang.startsWith("en") ? 2 : 1;
     return statusScore * 10 + langScore;
   };

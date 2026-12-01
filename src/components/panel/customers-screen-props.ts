@@ -22,11 +22,5 @@ export type CustomersScreenProps = {
   /** Quién tiene whatsapp_manage; sin eso el Inbox redirige y frustra. */
   canOpenInbox?: boolean;
   /** Conteos exactos del tablero (DB); el listado local puede ser un subset del tope 400. */
-  boardBadges?: {
-    all: number;
-    mine: number;
-    overdue: number;
-    today: number;
-    high: number;
-  } | null;
+  boardBadges?: { all: number; mine: number; overdue: number; today: number; high: number } | null;
 };

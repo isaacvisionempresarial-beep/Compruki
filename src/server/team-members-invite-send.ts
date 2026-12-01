@@ -3,10 +3,7 @@ import { siteUrl } from "@/lib/site-url";
 import { findAuthUserIdByEmail, insertTeamMembership } from "@/server/team-members-invite-send-auth";
 import { loadInviteRole } from "@/server/team-members-invite-send-role";
 
-export async function inviteTeamMember(
-  tenantId: string,
-  input: { email: string; roleId: string },
-): Promise<{ invited: boolean; membershipId: string; userId: string }> {
+export async function inviteTeamMember(tenantId: string, input: { email: string; roleId: string }): Promise<{ invited: boolean; membershipId: string; userId: string }> {
   const email = input.email.trim().toLowerCase();
   if (!email.includes("@")) throw new Error("Correo inválido.");
 

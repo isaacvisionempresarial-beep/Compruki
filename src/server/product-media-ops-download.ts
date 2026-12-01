@@ -3,20 +3,13 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { PRODUCT_MEDIA_BUCKET, localAssetPath, mediaObjectKey, type MediaContentType } from "@/server/product-media-keys";
 
-export async function downloadProductMedia(
-  productId: string,
-  assetId: string,
-  contentType: MediaContentType,
-): Promise<{ type: MediaContentType; bytes: Buffer } | null> {
+export async function downloadProductMedia(productId: string, assetId: string, contentType: MediaContentType): Promise<{ type: MediaContentType; bytes: Buffer } | null> {
   const tenantId = await getPilotTenantId();
   const key = mediaObjectKey(tenantId, productId, assetId, contentType);
   const supabase = createAdminSupabase();
   const { data, error } = await supabase.storage.from(PRODUCT_MEDIA_BUCKET).download(key);
 
-  if (!error && data) {
-    const buffer = Buffer.from(await data.arrayBuffer());
-    return { type: contentType, bytes: buffer };
-  }
+  if (!error && data) return { type: contentType, bytes: Buffer.from(await data.arrayBuffer()) };
 
   // Fallback: archivos locales del piloto mientras se migra.
   const local = localAssetPath(productId, assetId);

@@ -4,13 +4,7 @@ import { freightInput } from "@/components/panel/order-panel-shared";
 import { DeliveryLocationCitySelect } from "@/components/panel/order-panel-delivery-location-city-select";
 import type { DeliveryLocationCityFieldProps } from "@/components/panel/order-panel-delivery-location-city-field-props";
 
-export function DeliveryLocationCityField({
-  orderId,
-  department,
-  city,
-  cities,
-  setCity,
-}: DeliveryLocationCityFieldProps) {
+export function DeliveryLocationCityField({ orderId, department, city, cities, setCity }: DeliveryLocationCityFieldProps) {
   return (
     <label className="text-sm font-semibold" htmlFor={`entrega-ciudad-${orderId}`}>
       Ciudad

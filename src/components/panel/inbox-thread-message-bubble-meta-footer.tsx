@@ -25,11 +25,7 @@ export function InboxThreadMessageBubbleFooter({ msg, copied, mark }: {
           ? "Copiado"
           : new Date(msg.createdAt).toLocaleString("es-CO", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
       </span>
-      {!copied && mark ? (
-        <span className={cx("font-semibold tracking-tight", mark.className)} title={mark.title}>
-          {mark.text}
-        </span>
-      ) : null}
+      {!copied && mark ? <span className={cx("font-semibold tracking-tight", mark.className)} title={mark.title}>{mark.text}</span> : null}
     </p>
   );
 }

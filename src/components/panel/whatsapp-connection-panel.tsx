@@ -12,17 +12,13 @@ export function WhatsAppConnectionPanel({ connection, verifyAction, verifying }:
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</p>
           <h2 id="wa-estado" className={cx("mt-0.5 text-sm font-semibold", statusClass(connection.status))}>
             {statusLabel(connection.status)}
-            {connection.status === "verificada" && connection.lastInboundAt ? (
-              <span className="ml-1.5 text-[11px] font-semibold text-success">· listo para Inbox</span>
-            ) : null}
+            {connection.status === "verificada" && connection.lastInboundAt ? <span className="ml-1.5 text-[11px] font-semibold text-success">· listo para Inbox</span> : null}
           </h2>
           <p className="mt-0.5 truncate text-[11px] leading-4 text-muted">{connection.detail || "—"}</p>
           {connection.lastError && !isSoftWaWarning(connection.lastError) ? <p className="mt-0.5 text-[11px] leading-4 text-danger">{connection.lastError}</p> : null}
         </div>
         <form action={verifyAction}>
-          <button type="submit" disabled={verifying || !connection.env.ready} className="inline-flex h-7 items-center rounded-[6px] bg-ink px-2.5 text-[11px] font-semibold text-canvas disabled:opacity-50">
-            {verifying ? "Verificando…" : "Verificar"}
-          </button>
+          <button type="submit" disabled={verifying || !connection.env.ready} className="inline-flex h-7 items-center rounded-[6px] bg-ink px-2.5 text-[11px] font-semibold text-canvas disabled:opacity-50">{verifying ? "Verificando…" : "Verificar"}</button>
         </form>
       </div>
       <WhatsAppConnectionPanelMeta connection={connection} />

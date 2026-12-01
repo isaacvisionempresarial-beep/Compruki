@@ -6,9 +6,7 @@ import { ProductEditorMediaGalleryEmpty } from "@/components/panel/product-edito
 import { productEditorMediaGallerySlides } from "@/components/panel/product-editor-media-gallery-slides";
 import type { ProductEditorMediaGalleryProps } from "@/components/panel/product-editor-media-gallery-props";
 
-export function ProductEditorMediaGallery({
-  product, savedImages, pendingPreviews, shownPhoto, setPhotoIndex, removed, setRemoved,
-}: ProductEditorMediaGalleryProps) {
+export function ProductEditorMediaGallery({ product, savedImages, pendingPreviews, shownPhoto, setPhotoIndex, removed, setRemoved }: ProductEditorMediaGalleryProps) {
   if (savedImages.length === 0 && pendingPreviews.length === 0) {
     return <ProductEditorMediaGalleryEmpty />;
   }

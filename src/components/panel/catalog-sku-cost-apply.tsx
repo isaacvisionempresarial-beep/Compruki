@@ -16,20 +16,15 @@ export function SkuCostApply({ product, lines, amounts, costPreview, canManageCo
 
   function applyScope(scope: "cuentan" | "fuera") {
     const data = new FormData();
-    data.set("sku", product.sku);
-    data.set("scope", scope === "cuentan" ? "cuentan" : "fuera");
+    data.set("sku", product.sku); data.set("scope", scope === "cuentan" ? "cuentan" : "fuera");
     action(data);
   }
 
   return (
     <div className="mt-2 rounded-[8px] border border-line bg-canvas px-2.5 py-2">
-      <SkuCostApplyCopy
-        canManageCommerce={canManageCommerce} plan={view.plan} outsideCopy={view.outsideCopy}
-        costPreview={costPreview} dirty={view.dirty}
-      />
+      <SkuCostApplyCopy canManageCommerce={canManageCommerce} plan={view.plan} outsideCopy={view.outsideCopy} costPreview={costPreview} dirty={view.dirty} />
       <SkuCostApplyActions
-        canManageCommerce={canManageCommerce} pending={pending} dirty={view.dirty}
-        countedLabel={view.countedLabel} outsideLabel={view.outsideLabel}
+        canManageCommerce={canManageCommerce} pending={pending} dirty={view.dirty} countedLabel={view.countedLabel} outsideLabel={view.outsideLabel}
         countedCount={view.groups.counted.length} outsideCount={view.groups.outside.length}
         savedCostNumbers={view.saved.costNumbers} state={state} onApply={applyScope}
       />

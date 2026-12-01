@@ -20,12 +20,9 @@ export async function loadRecentRuns() {
         : first;
     if (loaded.error || !loaded.data) return [];
     return loaded.data.map((row) => ({
-      id: String(row.id),
-      agentId: String(row.agent_id),
-      status: String(row.status),
+      id: String(row.id), agentId: String(row.agent_id), status: String(row.status),
       summary: typeof row.summary === "string" ? row.summary : "",
-      costEstimateCop: Math.max(0, Number(row.cost_estimate_cop) || 0),
-      createdAt: String(row.created_at),
+      costEstimateCop: Math.max(0, Number(row.cost_estimate_cop) || 0), createdAt: String(row.created_at),
       actorName: "actor_name" in row && typeof row.actor_name === "string" ? row.actor_name.trim() : "",
     }));
   } catch {

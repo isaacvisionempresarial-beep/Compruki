@@ -16,18 +16,8 @@ export function PanelShellView({
 }) {
   return (
     <PanelShellFrame
-      storeName={storeName}
-      groups={shell.groups}
-      open={shell.open}
-      menuRef={shell.menuRef}
-      menuButtonRef={shell.menuButtonRef}
-      query={shell.query}
-      setQuery={shell.setQuery}
-      setOpen={shell.setOpen}
-      initials={initials}
-      actorName={actorName}
-      roleLabel={roleLabel}
-    >
+      storeName={storeName} groups={shell.groups} open={shell.open} menuRef={shell.menuRef} menuButtonRef={shell.menuButtonRef} query={shell.query}
+      setQuery={shell.setQuery} setOpen={shell.setOpen} initials={initials} actorName={actorName} roleLabel={roleLabel}>
       {children}
     </PanelShellFrame>
   );

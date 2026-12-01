@@ -1,6 +1,8 @@
 import { prepareDropiError, resolveIncidenceError } from "@/lib/order-dropi-gates";
 import type { ActionOrder, OrderAction } from "@/lib/order-actions-specs";
 
+const MOVING = ["confirmado", "en_preparacion", "en_transporte"];
+
 export function actionAllowed(order: ActionOrder, action: OrderAction) {
   switch (action) {
     case "confirmar":
@@ -16,15 +18,9 @@ export function actionAllowed(order: ActionOrder, action: OrderAction) {
     case "quitar_cobro":
       return order.status === "entregado" && order.collected;
     case "incidencia":
-      return order.status === "confirmado" || order.status === "en_preparacion" || order.status === "en_transporte";
+      return MOVING.includes(order.status);
     case "cancelar":
-      return (
-        order.status === "pendiente_confirmacion" ||
-        order.status === "confirmado" ||
-        order.status === "en_preparacion" ||
-        order.status === "en_transporte" ||
-        order.status === "incidencia"
-      );
+      return order.status === "pendiente_confirmacion" || order.status === "incidencia" || MOVING.includes(order.status);
     case "resolver":
       return order.status === "incidencia" && !resolveIncidenceError(order);
     case "devolver":

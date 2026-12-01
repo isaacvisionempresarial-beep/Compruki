@@ -17,16 +17,10 @@ export function parseOpenAIRoutePlan(
     const orderNumber = extractOrderNumber(orderRaw) || extractOrderNumber(fallbackOrder) || fallbackOrder;
     const focus = scrubRouteFocus(typeof data.focus === "string" ? data.focus : "").slice(0, 160);
     return {
-      wantsExplore: Boolean(data.explore),
-      wantsMargin: Boolean(data.margin),
-      wantsContent: Boolean(data.content),
-      wantsInbox: Boolean(data.inbox),
-      wantsCrm: Boolean(data.crm),
-      wantsOrders: Boolean(data.orders),
-      wantsQuestions: Boolean(data.questions),
-      sku,
-      orderNumber,
-      focus,
+      wantsExplore: Boolean(data.explore), wantsMargin: Boolean(data.margin),
+      wantsContent: Boolean(data.content), wantsInbox: Boolean(data.inbox),
+      wantsCrm: Boolean(data.crm), wantsOrders: Boolean(data.orders), wantsQuestions: Boolean(data.questions),
+      sku, orderNumber, focus,
     };
   } catch {
     return null;

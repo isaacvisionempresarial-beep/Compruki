@@ -12,9 +12,7 @@ describe("precios y utilidad", () => {
       [{ sku: "SKU-1", variant: "Negro L", nextVariant: "Beige Xl", quantity: 2 }],
       () => ({ variants: ["Negro L", "Beige Xl"], sizeKind: "talla" }),
     );
-    expect(edited.error).toBeNull();
-    expect(edited.lines?.[0]?.unitPrice).toBe(80_000);
-    expect(orderTotal(edited.lines ?? [])).toBe(160_000);
+    expect([edited.error, edited.lines?.[0]?.unitPrice, orderTotal(edited.lines ?? [])]).toEqual([null, 80_000, 160_000]);
   });
 
   it("separa el total cobrado de la utilidad y resta el flete de devolución", () => {
@@ -23,8 +21,7 @@ describe("precios y utilidad", () => {
     const summary = summarizeStoreOrders([collected, returned]);
 
     expect(orderRealizedMargin(collected)).toBe(30_000);
-    expect(summary.collected.amount).toBe(80_000);
-    expect(summary.realized.amount).toBe(25_000);
+    expect([summary.collected.amount, summary.realized.amount]).toEqual([80_000, 25_000]);
     expect(summary.estimatedMargin.amount).not.toBe(summary.collected.amount);
   });
 

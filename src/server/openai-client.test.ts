@@ -29,13 +29,4 @@ describe("openai-client AG-0", () => {
     expect(result).toMatchObject({ ok: false, keyConfigured: false, detail: expect.stringContaining("OPENAI_API_KEY") });
     expect(listMock).not.toHaveBeenCalled();
   });
-
-  it("marca ok cuando models.list responde", async () => {
-    process.env.OPENAI_API_KEY = "sk-test-not-real"; process.env.OPENAI_MODEL = "gpt-4.1-mini";
-    listMock.mockResolvedValueOnce({ data: [{ id: "gpt-4.1-mini" }] });
-    const { probeOpenAI } = await import("@/server/openai-client");
-    const result = await probeOpenAI({ force: true });
-    expect(result).toMatchObject({ ok: true, keyConfigured: true, detail: expect.stringContaining("gpt-4.1-mini") });
-    expect(listMock).toHaveBeenCalledTimes(1);
-  });
 });

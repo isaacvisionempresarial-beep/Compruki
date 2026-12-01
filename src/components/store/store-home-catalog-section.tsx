@@ -6,9 +6,7 @@ import { StoreHomeCatalogSectionEmpty } from "@/components/store/store-home-cata
 import { StoreHomeCatalogSectionHeader } from "@/components/store/store-home-catalog-section-header";
 import type { StoreHomeCatalogSectionProps } from "@/components/store/store-home-catalog-section-props";
 
-export function StoreHomeCatalogSection({
-  products, visible, query, setQuery, category, setCategory, categories, hasUncategorized,
-}: StoreHomeCatalogSectionProps) {
+export function StoreHomeCatalogSection({ products, visible, query, setQuery, category, setCategory, categories, hasUncategorized }: StoreHomeCatalogSectionProps) {
   return (
     <section className="min-w-0" aria-labelledby="catalogo-publicado">
       <StoreHomeCatalogSectionHeader products={products} visible={visible} />
@@ -23,9 +21,7 @@ export function StoreHomeCatalogSection({
         />
       ) : (
         <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-2 xl:grid-cols-3">
-          {visible.map((product, index) => (
-            <StoreHomeCatalogCard key={product.id} product={product} index={index} />
-          ))}
+          {visible.map((product, index) => <StoreHomeCatalogCard key={product.id} product={product} index={index} />)}
         </ul>
       )}
     </section>

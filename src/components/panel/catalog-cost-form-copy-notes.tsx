@@ -2,14 +2,7 @@ import { costShiftPhrase, orderCostCopyNote } from "@/lib/store-order";
 import { CatalogCostFormCopyNotesDelivered } from "@/components/panel/catalog-cost-form-copy-notes-delivered";
 import type { CatalogCostFormCopyNotesProps } from "@/components/panel/catalog-cost-form-copy-notes-props";
 
-export function CatalogCostFormCopyNotes({
-  order,
-  guides,
-  ready,
-  replacing,
-  mixed,
-  preview,
-}: CatalogCostFormCopyNotesProps) {
+export function CatalogCostFormCopyNotes({ order, guides, ready, replacing, mixed, preview }: CatalogCostFormCopyNotesProps) {
   const copyNote = orderCostCopyNote(order, guides);
 
   return (

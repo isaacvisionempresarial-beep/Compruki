@@ -4,15 +4,7 @@ export { PANEL_PERMISSION_META } from "@/lib/panel-permissions-meta";
 import { PANEL_PERMISSION_KEYS, type PanelPermissions } from "@/lib/panel-permissions-keys";
 
 export function emptyPermissions(value = false): PanelPermissions {
-  return {
-    orders_money: value,
-    catalog_manage: value,
-    agents_manage: value,
-    store_settings: value,
-    users_manage: value,
-    backups: value,
-    whatsapp_manage: value,
-  };
+  return { orders_money: value, catalog_manage: value, agents_manage: value, store_settings: value, users_manage: value, backups: value, whatsapp_manage: value };
 }
 
 export function normalizePermissions(raw: unknown): PanelPermissions {

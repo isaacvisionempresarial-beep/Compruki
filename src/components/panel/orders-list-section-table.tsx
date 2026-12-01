@@ -22,10 +22,7 @@ export function OrdersListSectionTable({
       <OrdersListSectionTableHeader />
       <ul className="divide-y divide-line">
         {visible.map((order) => (
-          <OrdersListRow
-            key={order.id} order={order} sizeGuides={sizeGuides} priceGuides={priceGuides}
-            costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
-          />
+          <OrdersListRow key={order.id} order={order} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
         ))}
       </ul>
     </div>

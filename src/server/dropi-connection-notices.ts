@@ -5,6 +5,7 @@ import type { DropiEnqueueState } from "@/lib/dropi-provider";
 import { appendOrderHistory } from "@/server/order-store";
 import { assertPanelAccess } from "@/server/panel-auth";
 import { guardOperationalNotice } from "@/server/dropi-connection-notices-guard";
+import { NOTICE_HISTORY, NOTICE_MESSAGE } from "@/server/dropi-connection-notices-text";
 import { lookupNoticeOrder } from "@/server/dropi-connection-notices-lookup";
 import { syncQueueWithOrderIncident } from "@/server/dropi-connection-notices-mark";
 
@@ -22,18 +23,11 @@ export async function recordOperationalNotice(_state: DropiEnqueueState, formDat
 
   const marked = await syncQueueWithOrderIncident(order.id, true);
   if (marked.error) return { error: marked.error, message: null };
-  const noted = await appendOrderHistory(
-    order.id,
-    "Dejó un aviso operativo en la cola de Dropi. No se envió, no se reintenta y el cliente no recibe este aviso. El total guardado no cambió. Nadie cobra en el sitio.",
-    access.actorName,
-  );
+  const noted = await appendOrderHistory(order.id, NOTICE_HISTORY, access.actorName);
   if (noted.error) return { error: "El aviso quedó en la cola, pero el historial no se anotó. No se envió a Dropi.", message: null };
 
   revalidatePath("/panel/sincronizacion");
   revalidatePath("/panel/conexiones");
   revalidatePath("/panel/pedidos", "layout");
-  return {
-    error: null,
-    message: "Quedó el aviso operativo. No se envió a Dropi, no se reintenta y el cliente no lo recibe. El total guardado no cambió.",
-  };
+  return { error: null, message: NOTICE_MESSAGE };
 }

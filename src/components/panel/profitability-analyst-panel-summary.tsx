@@ -22,12 +22,7 @@ export function ProfitabilityAnalystPanelSummary({ ordersSummary }: {
         </p>
       </div>
       <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] sm:grid-cols-4">
-        {stats.map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-muted">{label}</dt>
-            <dd className="font-semibold tabular-nums">{value}</dd>
-          </div>
-        ))}
+        {stats.map(([label, value]) => (<div key={label}> <dt className="text-muted">{label}</dt> <dd className="font-semibold tabular-nums">{value}</dd> </div>))}
       </dl>
     </div>
   );

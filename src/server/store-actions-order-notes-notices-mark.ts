@@ -24,9 +24,7 @@ export async function markBuyerNoteSeenAction(_state: UpdateOrderState, formData
   if (!access) return { error: "Tu sesión no permite anotar en este pedido.", orderId };
   const intent = formData.get("intent") === "quitar" ? "quitar" : "leer";
   const result = await markBuyerNoteSeen(orderId, intent, access.actorName);
-  if (result.error || !result.order) {
-    return { error: result.error ?? "No se pudo marcar el aviso del comprador.", orderId };
-  }
+  if (result.error || !result.order) return { error: result.error ?? "No se pudo marcar el aviso del comprador.", orderId };
   refreshOrderScreens();
   revalidatePath("/panel");
   return { error: null, orderId };

@@ -11,18 +11,14 @@ export async function runFollowupMetaUpdate(input: {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    let previousAssignee = "";
-    let phoneForSync = "";
+    let previousAssignee = "", phoneForSync = "";
     if (input.assignedTo !== undefined) {
       const ctx = await loadFollowupAssigneeContext(tenantId, input.id);
       if (ctx.error) return { error: ctx.error };
-      previousAssignee = ctx.previousAssignee;
-      phoneForSync = ctx.phoneForSync;
+      ({ previousAssignee, phoneForSync } = ctx);
     }
-    const { data, error } = await supabase
-      .from("followup_tasks").update(input.patch)
-      .eq("tenant_id", tenantId).eq("id", input.id).eq("status", "open")
-      .select("phone").maybeSingle();
+    const { data, error } = await supabase.from("followup_tasks").update(input.patch)
+      .eq("tenant_id", tenantId).eq("id", input.id).eq("status", "open").select("phone").maybeSingle();
     if (error) return { error: followupMetaDbError(error.message) };
     const phone = phoneForSync || String(data?.phone ?? "");
     let syncWarning: string | null = null;

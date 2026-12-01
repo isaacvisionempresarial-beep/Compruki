@@ -17,8 +17,7 @@ export function OrderSupportDraftBody({ draft, phone }: { draft: SupportResoluti
   return (
     <div className="mt-2 space-y-2 rounded-[10px] border border-line bg-canvas px-3 py-2">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-        Fuente: {draft.via === "openai" ? "OpenAI" : "plantilla"}
-        {draft.costEstimateCop > 0 ? ` · costo est. ${draft.costEstimateCop} COP` : ""}
+        Fuente: {draft.via === "openai" ? "OpenAI" : "plantilla"}{draft.costEstimateCop > 0 ? ` · costo est. ${draft.costEstimateCop} COP` : ""}
       </p>
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pasos internos</p>

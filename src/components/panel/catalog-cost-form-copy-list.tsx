@@ -1,18 +1,7 @@
 import { formatCop } from "@/lib/format";
-import {
-  catalogCostLines,
-  costDrift,
-  type CostGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { catalogCostLines, costDrift, type CostGuide, type StoreOrder } from "@/lib/store-order";
 
-export function CatalogCostFormCopyList({
-  order,
-  guides,
-}: {
-  order: StoreOrder;
-  guides: CostGuide[];
-}) {
+export function CatalogCostFormCopyList({ order, guides }: { order: StoreOrder; guides: CostGuide[] }) {
   const rows = catalogCostLines(order, guides);
   return (
     <ul className="space-y-1 text-sm leading-5">

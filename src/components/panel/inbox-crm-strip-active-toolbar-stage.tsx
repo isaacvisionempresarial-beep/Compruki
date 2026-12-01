@@ -4,14 +4,7 @@ import { InboxCrmStripActiveToolbarStageNext } from "@/components/panel/inbox-cr
 import { InboxCrmStripActiveToolbarStageSelect } from "@/components/panel/inbox-crm-strip-active-toolbar-stage-select";
 import type { InboxCrmStripActiveToolbarStageProps } from "@/components/panel/inbox-crm-strip-active-toolbar-stage-props";
 
-export function InboxCrmStripActiveToolbarStage({
-  active,
-  activeFollowup,
-  crmStageAction,
-  movingCrmStage,
-  crmTriageAdvanceIntentRef,
-  advanceActiveCrmStage,
-}: InboxCrmStripActiveToolbarStageProps) {
+export function InboxCrmStripActiveToolbarStage({ active, activeFollowup, crmStageAction, movingCrmStage, crmTriageAdvanceIntentRef, advanceActiveCrmStage }: InboxCrmStripActiveToolbarStageProps) {
   return (
     <form
       action={crmStageAction}

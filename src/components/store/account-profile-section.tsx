@@ -11,14 +11,11 @@ export function AccountProfileSection({ displayName, email, phone, emailOrderUpd
   displayName: string; email: string; phone: string; emailOrderUpdates: boolean;
 }) {
   const [state, action, pending] = useActionState(customerSaveProfileAction, initial);
-  const [nameValue, setNameValue] = useState(displayName);
-  const [phoneValue, setPhoneValue] = useState(phone);
+  const [nameValue, setNameValue] = useState(displayName), [phoneValue, setPhoneValue] = useState(phone);
   const [notifyMail, setNotifyMail] = useState(emailOrderUpdates);
 
   useEffect(() => {
-    setNameValue(displayName);
-    setPhoneValue(phone);
-    setNotifyMail(emailOrderUpdates);
+    setNameValue(displayName); setPhoneValue(phone); setNotifyMail(emailOrderUpdates);
   }, [displayName, phone, emailOrderUpdates]);
 
   return (

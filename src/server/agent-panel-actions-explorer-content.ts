@@ -5,6 +5,7 @@ import { generateContentDrafts } from "@/server/agent-content";
 import { agentDeniedRedirect, evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { agentesRedirect, requireAgentsAccess } from "@/server/agent-panel-actions-shared";
+import { recordContentDraftsRun } from "@/server/agent-panel-actions-explorer-content-record";
 
 export async function generateContentDraftsAction(formData: FormData) {
   const access = await requireAgentsAccess();
@@ -24,19 +25,7 @@ export async function generateContentDraftsAction(formData: FormData) {
   }
 
   const packed = await generateContentDrafts(sku);
-  const channels = packed?.drafts.map((draft) => draft.channel) ?? [];
-  const via = packed?.via ?? "plantilla";
-
-  await recordAgentRun({
-    agentId: "AG-03",
-    status: packed ? "succeeded" : "failed",
-    costEstimateCop: packed?.costEstimateCop ?? 0,
-    summary: packed
-      ? `Creador ${via} · ${sku} · ${channels.join(", ") || "ninguno"} · no se guardaron ni se publicaron. El precio no cambió`
-      : `Creador · SKU ${sku} no encontrado en catálogo local`,
-    createdBy: access.user.id,
-    actorName: access.actorName,
-  });
+  await recordContentDraftsRun(packed, sku, { userId: access.user.id, actorName: access.actorName });
 
   redirect(agentesRedirect({ q, categoria, sku }));
 }

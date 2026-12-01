@@ -10,11 +10,8 @@ export async function upsertWhatsAppConversation(
   const supabase = createAdminSupabase();
   const now = new Date().toISOString();
   const { data: existing } = await supabase
-    .from("whatsapp_conversations")
-    .select("id, unread_count, contact_name")
-    .eq("tenant_id", tenantId)
-    .eq("phone", phone)
-    .maybeSingle();
+    .from("whatsapp_conversations").select("id, unread_count, contact_name")
+    .eq("tenant_id", tenantId).eq("phone", phone).maybeSingle();
 
   if (existing?.id) {
     const unread = input.bumpUnread ? Number(existing.unread_count || 0) + 1 : Number(existing.unread_count || 0);

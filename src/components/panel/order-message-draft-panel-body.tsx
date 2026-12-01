@@ -5,13 +5,7 @@ import type { CustomerMessageDraft } from "@/server/agent-customer-draft";
 import { whatsAppHref } from "@/lib/store-order";
 import { OrderMessageDraftPanelTools } from "@/components/panel/order-message-draft-panel-tools";
 
-export function OrderMessageDraftPanelBody({
-  draft,
-  phone,
-}: {
-  draft: CustomerMessageDraft;
-  phone: string;
-}) {
+export function OrderMessageDraftPanelBody({ draft, phone }: { draft: CustomerMessageDraft; phone: string }) {
   const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
   const waHref = draft.text ? whatsAppHref(phone, draft.text) : null;
 

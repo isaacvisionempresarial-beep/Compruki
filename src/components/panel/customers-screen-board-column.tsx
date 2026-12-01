@@ -7,9 +7,7 @@ type Props = Pick<
   "byStage" | "pipelineReady" | "crmProReady" | "assignees" | "assigneeLabel" | "canOpenInbox" | "boardFilter"
 > & { stage: FollowupStageDef };
 
-export function CustomersScreenBoardColumn({
-  stage, byStage, pipelineReady, crmProReady, assignees, assigneeLabel, canOpenInbox, boardFilter,
-}: Props) {
+export function CustomersScreenBoardColumn({ stage, byStage, pipelineReady, crmProReady, assignees, assigneeLabel, canOpenInbox, boardFilter }: Props) {
   return (
     <div className="elevate-1 flex w-[200px] shrink-0 flex-col rounded-[10px] border border-line bg-card">
       <div className="border-b border-line px-2 py-1.5">
@@ -23,10 +21,7 @@ export function CustomersScreenBoardColumn({
           <li className="px-1 py-2 text-[11px] text-muted">Vacío</li>
         ) : (
           byStage[stage.id].map((task) => (
-            <PipelineCard
-              key={task.id} task={task} pipelineReady={pipelineReady} crmProReady={crmProReady} assignees={assignees}
-              assigneeLabel={assigneeLabel(task.assignedTo)} canOpenInbox={canOpenInbox} boardFilter={boardFilter}
-            />
+            <PipelineCard key={task.id} task={task} pipelineReady={pipelineReady} crmProReady={crmProReady} assignees={assignees} assigneeLabel={assigneeLabel(task.assignedTo)} canOpenInbox={canOpenInbox} boardFilter={boardFilter} />
           ))
         )}
       </ul>

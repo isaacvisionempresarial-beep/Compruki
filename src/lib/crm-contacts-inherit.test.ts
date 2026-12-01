@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  shouldInheritConversationAssignee,
-  shouldInheritConversationStage,
-  shouldMirrorFollowupAssigneeToConversation,
-  shouldMirrorFollowupStageToConversation,
+  shouldInheritConversationAssignee, shouldInheritConversationStage,
+  shouldMirrorFollowupAssigneeToConversation, shouldMirrorFollowupStageToConversation,
 } from "@/lib/crm-contacts";
 
 describe("shouldInheritConversationAssignee", () => {

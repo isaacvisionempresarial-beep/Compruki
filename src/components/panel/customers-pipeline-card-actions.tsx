@@ -24,11 +24,7 @@ export function PipelineCardActions({ task, crmProReady, canOpenInbox, boardFilt
           Inbox
         </Link>
       ) : null}
-      {task.orderNumber ? (
-        <Link href={orderFocusHref(task.orderNumber)} className={btn}>
-          Pedido
-        </Link>
-      ) : null}
+      {task.orderNumber ? <Link href={orderFocusHref(task.orderNumber)} className={btn}>Pedido</Link> : null}
     </div>
   );
 }

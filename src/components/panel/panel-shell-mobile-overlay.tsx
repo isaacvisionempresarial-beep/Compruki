@@ -3,13 +3,7 @@
 import type { RefObject } from "react";
 import { PanelShellSidebar, type PanelNavGroup } from "@/components/panel/panel-shell-nav";
 
-export function PanelShellMobileOverlay({
-  open,
-  menuRef,
-  storeName,
-  groups,
-  onCloseMenu,
-}: {
+export function PanelShellMobileOverlay({ open, menuRef, storeName, groups, onCloseMenu }: {
   open: boolean;
   menuRef: RefObject<HTMLDivElement | null>;
   storeName: string;

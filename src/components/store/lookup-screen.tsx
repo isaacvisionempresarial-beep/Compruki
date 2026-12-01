@@ -21,16 +21,8 @@ export function LookupScreen() {
     <div className="mx-auto max-w-xl space-y-3">
       <LookupScreenHero />
       <LookupScreenForm
-        formAction={formAction}
-        pending={pending}
-        number={number}
-        setNumber={setNumber}
-        phone={phone}
-        setPhone={setPhone}
-        orderNumber={orderNumber}
-        phoneNumber={phoneNumber}
-        canSearch={canSearch}
-        state={state}
+        formAction={formAction} pending={pending} number={number} setNumber={setNumber} phone={phone} setPhone={setPhone}
+        orderNumber={orderNumber} phoneNumber={phoneNumber} canSearch={canSearch} state={state}
       />
       <LookupScreenNav />
     </div>

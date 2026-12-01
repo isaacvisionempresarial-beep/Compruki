@@ -1,4 +1,5 @@
 import type { OnboardingProgress } from "@/server/agent-saas-guide-types";
+import { saasGuideModelStep } from "@/server/agent-saas-guide-template-model-step";
 
 export { saasGuideNextFocus } from "@/server/agent-saas-guide-template-next-focus";
 
@@ -24,13 +25,7 @@ export function buildSaasGuideSteps(progress: OnboardingProgress): string[] {
       ? `Hay ${progress.pendingApprovals} pendiente(s) humano(s) en Centro de agentes. Aprobar o rechazar no cobra en la tienda.`
       : "No hay pendientes humanos abiertos. Los borradores de agentes siguen esperando tu revisión cuando salgan.",
   );
-  if (!progress.openaiKeyPresent) {
-    steps.push("Sin clave de modelo: los agentes usan plantilla/cifras locales. Configurarla es opcional para el piloto.");
-  } else if (!progress.openaiConnected) {
-    steps.push("Hay clave de modelo pero la prueba no confirmó. Los agentes caerán a plantilla hasta que responda.");
-  } else {
-    steps.push("La prueba de modelo respondió. Los borradores pueden usar OpenAI con costo estimado en corridas.");
-  }
+  steps.push(saasGuideModelStep(progress));
   steps.push("Sincronización externa sigue desconectada a propósito. Pedidos y checkout no dependen de ella.");
   return steps;
 }

@@ -1,21 +1,12 @@
 import { formatCop } from "@/lib/format";
 import type { DriftLine, PriceGuide } from "@/lib/order-drift-types";
-import {
-  driftingNumbers,
-  orderPhrase,
-  storedAmounts,
-} from "@/lib/order-drift-cost-result-helpers";
+import { driftingNumbers, orderPhrase, storedAmounts } from "@/lib/order-drift-cost-result-helpers";
 
 export { costDriftParts } from "@/lib/order-drift-cost-result-cost-parts";
 
 type Entry = { number: string; line: DriftLine };
 
-export function priceDriftParts(
-  entries: Entry[],
-  lines: DriftLine[],
-  sku: string,
-  priceGuides: PriceGuide[],
-) {
+export function priceDriftParts(entries: Entry[], lines: DriftLine[], sku: string, priceGuides: PriceGuide[]) {
   const price = priceGuides.find((guide) => guide.sku === sku);
   if (!price) return [];
   const stored = storedAmounts(lines, (line) => line.unitPrice, price.price);

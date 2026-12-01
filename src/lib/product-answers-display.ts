@@ -1,5 +1,7 @@
 import type { AnswersDisplay } from "@/lib/product-answers-types";
 
+const unmark = (line: string) => line.match(/^P:\s*(.+)$/i)?.[1].trim() ?? line.match(/^R:\s*(.+)$/i)?.[1].trim() ?? line;
+
 /** Separa texto libre y pares P:/R: para mostrar al comprador sin el markup interno. */
 export function formatAnswersForDisplay(answers: string): AnswersDisplay {
   const lines = answers.split(/\n/).map((line) => line.trim()).filter(Boolean);
@@ -22,13 +24,7 @@ export function formatAnswersForDisplay(answers: string): AnswersDisplay {
 
   const prose = lines
     .filter((_, index) => !consumed.has(index))
-    .map((line) => {
-      const asPrompt = line.match(/^P:\s*(.+)$/i);
-      if (asPrompt) return asPrompt[1].trim();
-      const asReply = line.match(/^R:\s*(.+)$/i);
-      if (asReply) return asReply[1].trim();
-      return line;
-    })
+    .map(unmark)
     .filter(Boolean)
     .join("\n");
 

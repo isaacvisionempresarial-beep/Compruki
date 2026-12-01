@@ -1,6 +1,6 @@
 import { skuCostScope, type CostGuide, type CostOrder } from "@/lib/order-costs-types";
 import { adoptCatalogCosts, catalogCostMix } from "@/lib/order-costs-adopt";
-import { costShiftPhrase, orderMargin, orderRealizedMargin } from "@/lib/order-costs-margin";
+import { countedCopyNote } from "@/lib/order-costs-notes-copy-counted";
 import { accountHoldNote } from "@/lib/order-costs-notes-summaries";
 
 export function orderCostCopyNote(order: CostOrder, guides: CostGuide[]) {
@@ -17,19 +17,5 @@ export function orderCostCopyNote(order: CostOrder, guides: CostGuide[]) {
     return `${preface} ${body}`.replace(/ +/g, " ").trim();
   }
   if (scope !== "cuentan") return preface.trim();
-  const next = { ...order, lines: adopted.lines };
-  const after = orderMargin(next);
-  const parts: string[] = [];
-  if (preface) parts.push(preface);
-  if (after !== null) {
-    const lead = mixed ? "El" : `${verb}, el`;
-    parts.push(`${lead} margen estimado de este pedido ${costShiftPhrase(orderMargin(order), after)}. Este pedido ya cuenta. No es dinero cobrado. El total guardado no cambia.`);
-  }
-  if (order.status === "entregado" && order.collected) {
-    const profit = orderRealizedMargin(next);
-    if (profit !== null) {
-      parts.push(`La utilidad realizada ${costShiftPhrase(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo. El total guardado no cambia.`);
-    }
-  }
-  return parts.join(" ").replace(/ +/g, " ").trim();
+  return countedCopyNote(order, adopted.lines, preface, mixed, verb);
 }

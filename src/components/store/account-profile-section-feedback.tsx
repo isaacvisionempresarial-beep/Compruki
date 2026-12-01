@@ -1,26 +1,12 @@
 "use client";
 
-export function AccountProfileSectionFeedback({
-  pending,
-  error,
-  message,
-}: {
-  pending: boolean;
-  error: string | null;
-  message: string | null;
-}) {
+type Props = { pending: boolean; error: string | null; message: string | null };
+
+export function AccountProfileSectionFeedback({ pending, error, message }: Props) {
   return (
     <>
-      {error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {error}
-        </p>
-      ) : null}
-      {message ? (
-        <p role="status" className="text-sm text-accent-strong">
-          {message}
-        </p>
-      ) : null}
+      {error ? <p role="alert" className="text-sm font-semibold text-danger">{error}</p> : null}
+      {message ? <p role="status" className="text-sm text-accent-strong">{message}</p> : null}
       <button
         type="submit"
         disabled={pending}

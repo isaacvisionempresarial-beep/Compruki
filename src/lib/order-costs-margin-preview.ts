@@ -1,5 +1,4 @@
-import type { CostGuide, CostOrder } from "@/lib/order-costs-types";
-import { lineNeedsCatalogCost } from "@/lib/order-costs-types";
+import { lineNeedsCatalogCost, type CostGuide, type CostOrder } from "@/lib/order-costs-types";
 import { catalogCostLines } from "@/lib/order-costs-adopt";
 import { formatCop } from "@/lib/format";
 import { orderMargin, orderRealizedMargin } from "@/lib/order-costs-margin-core";
@@ -22,10 +21,7 @@ export function previewMarginsWithCatalogCosts(order: CostOrder, guides: CostGui
     };
   });
   const draft = { ...order, lines };
-  return {
-    estimated: orderMargin(draft),
-    realized: orderRealizedMargin(draft),
-  };
+  return { estimated: orderMargin(draft), realized: orderRealizedMargin(draft) };
 }
 
 export function costShiftPhrase(before: number | null, after: number) {

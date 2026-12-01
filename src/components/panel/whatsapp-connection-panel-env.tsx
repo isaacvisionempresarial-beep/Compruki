@@ -14,15 +14,8 @@ export function WhatsAppConnectionPanelEnv({ connection }: { connection: WhatsAp
   return (
     <div className="mt-2 flex flex-wrap gap-1" aria-label="Variables de entorno">
       {flags.map(([label, ok]) => (
-        <span
-          key={label}
-          className={cx(
-            "inline-flex h-6 items-center rounded-[5px] border px-1.5 text-[10px] font-semibold",
-            ok
-              ? "border-success/30 bg-success-tint text-success"
-              : "border-danger/30 bg-danger-tint text-danger",
-          )}
-        >
+        <span key={label} className={cx("inline-flex h-6 items-center rounded-[5px] border px-1.5 text-[10px] font-semibold",
+          ok ? "border-success/30 bg-success-tint text-success" : "border-danger/30 bg-danger-tint text-danger")}>
           {label} {ok ? "OK" : "Falta"}
         </span>
       ))}

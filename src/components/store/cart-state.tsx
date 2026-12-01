@@ -1,20 +1,12 @@
 "use client";
 
 import { createContext, useContext, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import type { SizeKind } from "@/lib/catalog";
 import { readStoredLines, type CartLine } from "@/components/store/cart-state-storage";
 import { useCartMutations } from "@/components/store/cart-state-mutations";
 import { useCartAccountSync } from "@/components/store/cart-state-sync";
+import type { CartApi } from "@/components/store/cart-state-api";
 
 export type { CartLine } from "@/components/store/cart-state-storage";
-
-type CartApi = {
-  lines: CartLine[]; ready: boolean; count: number;
-  add: (sku: string, quantity?: number, variant?: string, sizeKind?: SizeKind) => void;
-  setQuantity: (sku: string, variant: string, quantity: number) => void;
-  setVariant: (sku: string, from: string, to: string, sizeKind?: SizeKind) => void;
-  remove: (sku: string, variant: string) => void; clear: () => void;
-};
 
 const CartContext = createContext<CartApi | null>(null);
 const emptySubscribe = () => () => {};

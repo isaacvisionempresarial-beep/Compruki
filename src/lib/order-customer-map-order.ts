@@ -20,11 +20,7 @@ export function toCustomerOrder(order: CustomerOrderInput): CustomerOrder {
     cancelledByCustomer: cancelledByCustomer(order),
     collected: order.collected,
     lines: order.lines.map((line) => ({
-      sku: line.sku,
-      title: line.title,
-      unitPrice: line.unitPrice,
-      quantity: line.quantity,
-      variant: line.variant,
+      sku: line.sku, title: line.title, unitPrice: line.unitPrice, quantity: line.quantity, variant: line.variant,
       ...(line.sizeKind ? { sizeKind: line.sizeKind } : {}),
     })),
     total: order.total,

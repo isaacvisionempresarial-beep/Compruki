@@ -11,9 +11,7 @@ type Body = {
 
 export async function postPushSubscribe(request: Request) {
   const access = await getPanelAccess();
-  if (!access) {
-    return NextResponse.json({ error: "No autenticado." }, { status: 401 });
-  }
+  if (!access) return NextResponse.json({ error: "No autenticado." }, { status: 401 });
 
   let body: Body;
   try {
@@ -25,15 +23,10 @@ export async function postPushSubscribe(request: Request) {
   const result = await upsertPushSubscription({
     tenantId: access.tenantId,
     userId: access.user.id,
-    subscription: {
-      endpoint: body.endpoint || "",
-      keys: body.keys,
-    },
+    subscription: { endpoint: body.endpoint || "", keys: body.keys },
     userAgent: request.headers.get("user-agent") || "",
   });
 
-  if (!result.ok) {
-    return NextResponse.json({ error: result.error }, { status: 400 });
-  }
+  if (!result.ok) return NextResponse.json({ error: result.error }, { status: 400 });
   return NextResponse.json({ ok: true });
 }

@@ -1,16 +1,9 @@
 "use server";
 
 import { signalWhatsAppReadReceipt } from "@/server/whatsapp-inbox";
-import {
-  emptyInboxAction,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 
-export async function signalInboxTypingAction(
-  _state: InboxActionState,
-  formData: FormData,
-): Promise<InboxActionState> {
+export async function signalInboxTypingAction(_state: InboxActionState, formData: FormData): Promise<InboxActionState> {
   const access = await requireWhatsAppAccess();
   if (!access) return emptyInboxAction("Sin permiso WhatsApp.");
   const conversationId = String(formData.get("conversationId") || "");

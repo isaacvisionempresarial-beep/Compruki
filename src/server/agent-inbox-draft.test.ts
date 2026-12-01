@@ -5,8 +5,7 @@ import { msg } from "@/server/agent-inbox-draft-test-msg";
 describe("buildInboxReplyTemplate", () => {
   it("usa pedido cuando hay chip", () => {
     const draft = buildInboxReplyTemplate({
-      contactName: "María López",
-      messages: [msg({ direction: "inbound", body: "Hola" })],
+      contactName: "María López", messages: [msg({ direction: "inbound", body: "Hola" })],
       orders: [{ number: "P-100", statusLabel: "Confirmado", totalLabel: "$50.000" }],
     });
     expect(draft.via).toBe("plantilla");
@@ -23,10 +22,8 @@ describe("buildInboxReplyTemplate", () => {
 
   it("habla como asesor si el bot escaló", () => {
     const draft = buildInboxReplyTemplate({
-      contactName: "Ana",
-      messages: [msg({ direction: "inbound", body: "¿Cuándo llega?" })],
-      orders: [],
-      botQueue: "escalated",
+      contactName: "Ana", messages: [msg({ direction: "inbound", body: "¿Cuándo llega?" })],
+      orders: [], botQueue: "escalated",
     });
     expect(draft.text).toContain("asesor");
     expect(draft.text).toContain("Cuándo llega");

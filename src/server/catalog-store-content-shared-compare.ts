@@ -23,10 +23,7 @@ export function compareDraftToProduct(product: CatalogProduct | null, input: Con
   const proposed = proposeDraftFields(product, input);
   const diffs: CatalogFieldDiff[] =
     input.channel === "ficha"
-      ? [
-          fieldDiff("Título", product.title, proposed.title),
-          fieldDiff("Descripción", product.description, proposed.description),
-        ]
+      ? [fieldDiff("Título", product.title, proposed.title), fieldDiff("Descripción", product.description, proposed.description)]
       : input.channel === "anuncio"
         ? [fieldDiff("Destacados", product.highlights, proposed.highlights)]
         : [fieldDiff("Respuestas / WhatsApp", product.answers, proposed.answers)];

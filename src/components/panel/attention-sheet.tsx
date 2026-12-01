@@ -19,15 +19,7 @@ export function AttentionSheet(props: AttentionSheetProps) {
         </div>
       ) : (
         <div className="mt-2 space-y-3">
-          <AttentionSheetQueues
-            queues={queues}
-            canManageOrderMoney={props.canManageOrderMoney}
-            priceGuides={props.priceGuides ?? []}
-            costGuides={props.costGuides ?? []}
-            copiedId={copiedId}
-            failedId={failedId}
-            onCopy={copy}
-          />
+          <AttentionSheetQueues queues={queues} canManageOrderMoney={props.canManageOrderMoney} priceGuides={props.priceGuides ?? []} costGuides={props.costGuides ?? []} copiedId={copiedId} failedId={failedId} onCopy={copy} />
           <AttentionSheetFullCopy fullText={fullText} />
         </div>
       )}

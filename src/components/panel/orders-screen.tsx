@@ -10,9 +10,7 @@ import { usePanelSectionHash } from "@/lib/use-panel-section-hash";
 
 export { OrderEditor } from "@/components/panel/order-editor";
 
-export function OrdersScreen({
-  orders, sizeGuides, priceGuides = [], costGuides = [], canManageOrderMoney = false, today,
-}: OrdersScreenProps) {
+export function OrdersScreen({ orders, sizeGuides, priceGuides = [], costGuides = [], canManageOrderMoney = false, today }: OrdersScreenProps) {
   const screen = useOrdersScreenState({ orders, sizeGuides, priceGuides, costGuides, today });
 
   useOrdersScreenHashFocus();
@@ -22,14 +20,8 @@ export function OrdersScreen({
     <div className="mx-auto max-w-[1600px] pb-8">
       <OrdersScreenTitleBlock />
       <OrdersScreenIntro span={screen.span} basis={screen.basis} />
-      <OrdersScreenPeriod
-        orders={orders} today={today} span={screen.span} setSpan={screen.setSpan}
-        basis={screen.basis} setBasis={screen.setBasis}
-      />
-      <OrdersScreenBody
-        orders={orders} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides}
-        canManageOrderMoney={canManageOrderMoney} screen={screen}
-      />
+      <OrdersScreenPeriod orders={orders} today={today} span={screen.span} setSpan={screen.setSpan} basis={screen.basis} setBasis={screen.setBasis} />
+      <OrdersScreenBody orders={orders} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} screen={screen} />
     </div>
   );
 }

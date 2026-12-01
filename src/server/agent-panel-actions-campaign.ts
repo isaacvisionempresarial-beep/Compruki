@@ -25,16 +25,12 @@ export async function generateCampaignDraftAction(formData: FormData) {
   }
 
   const draft = await generateCampaignDraft(campanaSku);
-  const via = draft?.via === "openai" ? "openai" : "plantilla";
 
   await recordAgentRun({
-    agentId: "AG-08",
-    status: draft ? "succeeded" : "failed",
-    costEstimateCop: draft?.costEstimateCop ?? 0,
+    agentId: "AG-08", status: draft ? "succeeded" : "failed", costEstimateCop: draft?.costEstimateCop ?? 0,
     summary: draft
-      ? `Publicidad ${via} · ${draft.sku} · ${draft.headline.slice(0, 80)} · no compró anuncios ni publicó`
-      : `Publicidad · SKU ${campanaSku} no encontrado en catálogo local`,
-    ...who,
+      ? `Publicidad ${draft.via === "openai" ? "openai" : "plantilla"} · ${draft.sku} · ${draft.headline.slice(0, 80)} · no compró anuncios ni publicó`
+      : `Publicidad · SKU ${campanaSku} no encontrado en catálogo local`, ...who,
   });
 
   redirect(agentesRedirect({ q, categoria, sku, campanaSku, campana: "1" }));

@@ -4,28 +4,14 @@ export type FollowupStatus = "open" | "done" | "dismissed";
 export type FollowupPriority = "low" | "normal" | "high";
 
 export type FollowupTask = {
-  id: string;
-  phone: string;
-  customerName: string;
-  orderNumber: string;
-  note: string;
-  stage: FollowupStageId;
-  status: FollowupStatus;
-  assignedTo: string;
-  dueAt: string | null;
-  priority: FollowupPriority;
-  createdBy: string;
-  resolvedBy: string;
-  resolvedAt: string | null;
+  id: string; phone: string; customerName: string; orderNumber: string; note: string;
+  stage: FollowupStageId; status: FollowupStatus; assignedTo: string; dueAt: string | null;
+  priority: FollowupPriority; createdBy: string; resolvedBy: string; resolvedAt: string | null;
   createdAt: string;
 };
 
 export type OpenFollowupOpsCounts = {
-  open: number;
-  overdue: number;
-  today: number;
-  high: number;
-  mine: number;
+  open: number; overdue: number; today: number; high: number; mine: number;
 };
 
 export const SELECT_PRO =

@@ -13,14 +13,7 @@ export function WhatsAppRecentMessagesPanelRow({ msg }: { msg: RecentWaMessage }
           <p className="text-[10px] text-muted tabular-nums">
             {new Date(msg.createdAt).toLocaleString("es-CO")}
           </p>
-          {msg.phone ? (
-            <Link
-              href={`/panel/inbox?phone=${encodeURIComponent(msg.phone)}&name=${encodeURIComponent(msg.contactName || "")}`}
-              className="text-[10px] font-semibold text-accent-strong hover:underline"
-            >
-              Abrir
-            </Link>
-          ) : null}
+          {msg.phone ? (<Link href={`/panel/inbox?phone=${encodeURIComponent(msg.phone)}&name=${encodeURIComponent(msg.contactName || "")}`} className="text-[10px] font-semibold text-accent-strong hover:underline" > Abrir </Link>) : null}
         </div>
       </div>
       <p className="mt-0.5 truncate text-muted" title={msg.body}>

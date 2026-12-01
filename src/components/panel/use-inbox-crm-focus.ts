@@ -25,8 +25,7 @@ export function useInboxCrmFocus({ contextReady, openFollowups, activeFollowupId
   const cycleCrmFollowup = useCallback(() => {
     if (openFollowups.length < 2) return;
     const currentIndex = openFollowups.findIndex((item) => item.id === activeFollowupId);
-    const next =
-      openFollowups[(currentIndex < 0 ? 0 : currentIndex + 1) % openFollowups.length] ?? null;
+    const next = openFollowups[(currentIndex < 0 ? 0 : currentIndex + 1) % openFollowups.length] ?? null;
     if (next) setCrmFocusId(next.id);
   }, [openFollowups, activeFollowupId, setCrmFocusId]);
 

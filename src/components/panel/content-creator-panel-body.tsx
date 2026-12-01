@@ -1,12 +1,7 @@
 import { ContentCreatorFactsDrafts } from "@/components/panel/content-creator-facts-drafts";
 import type { ContentDraft, ProductFacts } from "@/server/agent-content";
 
-export function ContentCreatorPanelBody({
-  selectedSku,
-  facts,
-  drafts,
-  enabled,
-}: {
+export function ContentCreatorPanelBody({ selectedSku, facts, drafts, enabled }: {
   selectedSku: string;
   facts: ProductFacts | null;
   drafts: ContentDraft[];

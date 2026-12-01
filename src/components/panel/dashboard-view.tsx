@@ -14,20 +14,10 @@ export function DashboardView(props: DashboardViewProps) {
         agentPendingCount={props.agentPendingCount ?? 0} syncWorkCount={props.data.syncWorkCount}
       />
       <DashboardMainSections
-        storeOrders={props.storeOrders}
-        sizeGuides={props.sizeGuides}
-        priceGuides={props.priceGuides ?? []}
-        costGuides={props.costGuides ?? []}
-        canManageOrderMoney={props.canManageOrderMoney ?? false}
-        canApproveCatalog={props.canApproveCatalog ?? false}
-        agentPendingSummary={props.agentPendingSummary ?? null}
-        agentHome={props.agentHome ?? null}
-        opsCards={props.opsCards}
-        storePeriod={props.storePeriod}
-        basis={props.basis}
-        onPeriodChange={props.onPeriodChange}
-        onBasisChange={props.onBasisChange}
-        data={props.data}
+        storeOrders={props.storeOrders} sizeGuides={props.sizeGuides} priceGuides={props.priceGuides ?? []} costGuides={props.costGuides ?? []}
+        canManageOrderMoney={props.canManageOrderMoney ?? false} canApproveCatalog={props.canApproveCatalog ?? false}
+        agentPendingSummary={props.agentPendingSummary ?? null} agentHome={props.agentHome ?? null} opsCards={props.opsCards}
+        storePeriod={props.storePeriod} basis={props.basis} onPeriodChange={props.onPeriodChange} onBasisChange={props.onBasisChange} data={props.data}
       />
     </div>
   );

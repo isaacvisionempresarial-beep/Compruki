@@ -3,12 +3,7 @@ import type { IconName } from "@/components/icons-types";
 import { NAV_OPS_PATHS } from "@/components/icons-paths-nav-ops";
 
 export const NAV_PATHS: Pick<Record<IconName, ReactNode>, "panel" | "orders" | "catalog" | "store" | "people" | "chart" | "link" | "settings" | "logout"> = {
-  panel: (
-    <>
-      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-    </>
-  ),
+  panel: <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>,
   orders: (
     <>
       <path d="M7.2 3.8h6.6l4 4V19a1.6 1.6 0 0 1-1.6 1.6H7.2A1.6 1.6 0 0 1 5.6 19V5.4A1.6 1.6 0 0 1 7.2 3.8Z" />

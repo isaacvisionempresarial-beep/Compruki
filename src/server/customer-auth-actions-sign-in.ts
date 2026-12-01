@@ -6,13 +6,8 @@ import { ensureCustomerProfile, userHasPanelMembership } from "@/server/customer
 import type { CustomerAuthState } from "@/server/customer-auth-actions-types";
 import { AUTH_BURST_ERROR, authAllowed, safeNext } from "@/server/customer-auth-actions-shared";
 
-export async function customerSignInAction(
-  _state: CustomerAuthState,
-  formData: FormData,
-): Promise<CustomerAuthState> {
-  const email = String(formData.get("email") ?? "")
-    .trim()
-    .toLowerCase();
+export async function customerSignInAction(_state: CustomerAuthState, formData: FormData): Promise<CustomerAuthState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const next = safeNext(String(formData.get("next") ?? ""));
 
@@ -21,13 +16,9 @@ export async function customerSignInAction(
 
   const supabase = await createServerSupabase();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error || !data.user) {
-    return { error: "Correo o contraseña incorrectos.", message: null };
-  }
+  if (error || !data.user) return { error: "Correo o contraseña incorrectos.", message: null };
 
-  if (await userHasPanelMembership(data.user.id)) {
-    redirect("/panel");
-  }
+  if (await userHasPanelMembership(data.user.id)) redirect("/panel");
 
   await ensureCustomerProfile(data.user);
   redirect(next);

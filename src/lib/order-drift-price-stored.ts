@@ -3,9 +3,7 @@ import type { DriftLine, StoredSkuLine } from "@/lib/order-drift-types";
 
 export function storedSkuLines(
   orders: Array<{
-    number: string;
-    status?: OrderStatus;
-    collected?: boolean;
+    number: string; status?: OrderStatus; collected?: boolean;
     lines: Array<Pick<DriftLine, "sku" | "unitPrice" | "unitCost" | "unitShipping" | "unitCommissions">>;
   }>,
   sku: string,

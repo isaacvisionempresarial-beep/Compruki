@@ -6,15 +6,7 @@ import { initial } from "@/components/store/account-screen-shared";
 import { GoogleSignInButton } from "@/components/store/account-auth-google-button";
 import { AccountAuthLoginFormFields } from "@/components/store/account-auth-login-form-fields";
 
-export function AccountAuthLogin({
-  nextPath,
-  onRegister,
-  onRecover,
-}: {
-  nextPath: string;
-  onRegister: () => void;
-  onRecover: () => void;
-}) {
+export function AccountAuthLogin({ nextPath, onRegister, onRecover }: { nextPath: string; onRegister: () => void; onRecover: () => void }) {
   const [state, action, pending] = useActionState(customerSignInAction, initial);
   return (
     <div className="mt-4 grid gap-3">

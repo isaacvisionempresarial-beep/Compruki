@@ -4,9 +4,7 @@ import { QUICK_REPLY_CATEGORIES } from "@/lib/inbox-quick-replies";
 import { QuickRepliesPanelRowViewActions } from "@/components/panel/quick-replies-panel-row-view-actions";
 import type { QuickRepliesPanelRowViewProps } from "@/components/panel/quick-replies-panel-row-view-props";
 
-export function QuickRepliesPanelRowView({
-  entry, setEditingId, saveAction, deleteAction, saving, deleting, ready,
-}: QuickRepliesPanelRowViewProps) {
+export function QuickRepliesPanelRowView({ entry, setEditingId, saveAction, deleteAction, saving, deleting, ready }: QuickRepliesPanelRowViewProps) {
   const catLabel = QUICK_REPLY_CATEGORIES.find((c) => c.id === entry.category)?.label || entry.category;
 
   return (

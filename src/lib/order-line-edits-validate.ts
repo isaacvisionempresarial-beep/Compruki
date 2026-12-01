@@ -1,17 +1,15 @@
 /** Validación de líneas y notas al editar pedidos. */
 import type { OrderStatus } from "@/lib/demo-data";
-import { canEditLines } from "@/lib/order-edit-gates";
 import type { EditableLine, LineEdit, SizeCatalog } from "@/lib/order-line-edits-types";
 import { findDraftLineIndex, sizeChoiceError } from "@/lib/order-line-edits-validate-match";
+import { lineEditsGuard } from "@/lib/order-line-edits-validate-guard";
 import { rejectDuplicateLineVariants } from "@/lib/order-line-edits-validate-dupes";
 
 export { validateInternalNote, validateProviderRef } from "@/lib/order-line-edits-validate-notes";
 
 export function validateLineEdits(order: { status: OrderStatus; lines: EditableLine[] }, drafts: LineEdit[], findProduct: (sku: string) => SizeCatalog | null = () => null) {
-  if (!canEditLines(order)) return { lines: null, error: "Las cantidades solo se corrigen mientras el pedido está pendiente de confirmación." };
-
-  if (drafts.length === 0) return { lines: null, error: "Para anular el pedido usa Cancelar." };
-  if (drafts.length > order.lines.length) return { lines: null, error: "No se pueden agregar productos desde aquí." };
+  const guard = lineEditsGuard(order, drafts);
+  if (guard) return guard;
 
   const used = new Set<number>();
   const lines: EditableLine[] = [];

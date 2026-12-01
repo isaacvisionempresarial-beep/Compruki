@@ -19,18 +19,5 @@ export function useOrderPanelLinesAddState(order: StoreOrder, products: Orderabl
   const canAdd = Boolean(sku) && !needsChoice && quantityReady && !alreadyOnOrder;
   const preview = canAdd && chosen ? order.total + chosen.price * qty : null;
 
-  return {
-    sku,
-    setSku,
-    variant,
-    setVariant,
-    quantity,
-    setQuantity,
-    chosen,
-    nextVariant,
-    quantityReady,
-    alreadyOnOrder,
-    canAdd,
-    preview,
-  };
+  return { sku, setSku, variant, setVariant, quantity, setQuantity, chosen, nextVariant, quantityReady, alreadyOnOrder, canAdd, preview };
 }

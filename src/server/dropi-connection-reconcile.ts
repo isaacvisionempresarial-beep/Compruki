@@ -1,9 +1,8 @@
 "use server";
 
-import { validateProviderRef } from "@/lib/store-order";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { type LinkRow } from "@/server/dropi-connection-core";
-import { applyNotedDropiNumber, clearNotedDropiNumber } from "@/server/dropi-connection-reconcile-apply";
+import { reconcileNotedOrder } from "@/server/dropi-connection-reconcile-order";
 import { listOrders } from "@/server/order-store";
 import { assertPanelAccess } from "@/server/panel-auth";
 import { getPilotTenantId } from "@/server/tenant";
@@ -24,15 +23,5 @@ export async function reconcileNotedDropiNumbers() {
   if (links.error) return;
 
   const linkByOrder = new Map((links.data as LinkRow[]).map((row) => [row.order_id, row]));
-  for (const order of orders) {
-    const noted = validateProviderRef(order.providerRef ?? "").value;
-    const link = linkByOrder.get(order.id);
-    const stableKey = /^[0-9a-f-]{36}$/i.test(order.idempotencyKey);
-    const idempotencyKey = link?.idempotency_key || (stableKey ? `dropi:${order.idempotencyKey}` : "");
-    if (noted) {
-      if (idempotencyKey) await applyNotedDropiNumber(supabase, tenantId, order, noted, link, idempotencyKey);
-      continue;
-    }
-    if (link?.external_order_id) await clearNotedDropiNumber(supabase, tenantId, order, link, idempotencyKey);
-  }
+  for (const order of orders) await reconcileNotedOrder(supabase, tenantId, order, linkByOrder.get(order.id));
 }

@@ -19,11 +19,7 @@ export type AgentsScreenProps = {
     drafts: ContentDraft[];
     saved: SavedContentDraft[];
   };
-  campaign: {
-    products: Array<{ sku: string; title: string }>;
-    selectedSku: string;
-    draft: CampaignDraft | null;
-  };
+  campaign: { products: Array<{ sku: string; title: string }>; selectedSku: string; draft: CampaignDraft | null };
   saasGuide?: SaasGuide | null;
   central: { route: CentralRouteResult | null; defaultIntent: string };
   policyError?: { agentId: string | null; message: string } | null;

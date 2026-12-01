@@ -24,8 +24,6 @@ export type InboxThreadComposerDraftProps = {
   templatePositions: number[];
   templateVarValues: Record<string, string>;
   setTemplateVarValues: Dispatch<SetStateAction<Record<string, string>>>;
-  templateValuesJoined: string;
-  businessPhoneLabel: string;
-  draftAction: InboxThreadActionFn;
-  drafting: boolean;
+  templateValuesJoined: string; businessPhoneLabel: string;
+  draftAction: InboxThreadActionFn; drafting: boolean;
 };

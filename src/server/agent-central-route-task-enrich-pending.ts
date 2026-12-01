@@ -21,15 +21,8 @@ export async function enrichProductQuestions(
         : "Preguntas de ficha: revisa Pendientes humanos o la ficha del SKU.",
   );
   suggestedLinks.push({ label: "Pendientes humanos", href: "/panel/agentes#pendientes-humanos" });
-  if (sku) {
-    suggestedLinks.push({
-      label: `Ficha ${sku}`,
-      href: `/panel/catalogo/${encodeURIComponent(sku)}#preguntas-abiertas`,
-    });
-  } else if (forSku[0]) {
-    suggestedLinks.push({
-      label: `Ficha ${forSku[0].productSku}`,
-      href: `/panel/catalogo/${encodeURIComponent(forSku[0].productSku)}#preguntas-abiertas`,
-    });
+  const ficha = sku || forSku[0]?.productSku;
+  if (ficha) {
+    suggestedLinks.push({ label: `Ficha ${ficha}`, href: `/panel/catalogo/${encodeURIComponent(ficha)}#preguntas-abiertas` });
   }
 }

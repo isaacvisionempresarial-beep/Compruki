@@ -13,19 +13,13 @@ export function buildPlacedStoreOrder(input: {
   const campaignSkus = campaignSkusInOrder(lines, checkout.campaignSkus ?? []);
   const document = validateDocument(checkout.document).value;
   return {
-    id: orderId, number,
-    idempotencyKey: checkout.idempotencyKey,
-    viewToken: randomUUID(),
+    id: orderId, number, idempotencyKey: checkout.idempotencyKey, viewToken: randomUUID(),
     status: "pendiente_confirmacion", collected: false, createdAt, customerName,
     phone: normalizePhone(checkout.phone),
     ...(document ? { document } : {}),
-    city: checkout.city.trim(),
-    department: checkout.department.trim().replace(/\s+/g, " "),
-    address: checkout.address.trim(),
-    reference: checkout.reference.trim(),
-    lines,
-    total: orderTotal(lines),
-    payment: "contra_entrega",
+    city: checkout.city.trim(), department: checkout.department.trim().replace(/\s+/g, " "),
+    address: checkout.address.trim(), reference: checkout.reference.trim(),
+    lines, total: orderTotal(lines), payment: "contra_entrega",
     customerUserId: customer.userId,
     ...(customer.email ? { customerEmail: customer.email } : {}),
     ...(campaignSkus.length > 0 ? { campaignEntry: true } : {}),

@@ -4,10 +4,7 @@ import { dropiHandoffText, type StoreOrder } from "@/lib/store-order";
 import { DispatchSheetRowActions } from "@/components/panel/orders-dispatch-sheet-row-actions";
 
 export function DispatchSheetRow({ order, copiedId, failedId, onCopy }: {
-  order: StoreOrder;
-  copiedId: string | null;
-  failedId: string | null;
-  onCopy: (id: string, value: string) => void;
+  order: StoreOrder; copiedId: string | null; failedId: string | null; onCopy: (id: string, value: string) => void;
 }) {
   const handoff = dropiHandoffText(order);
 
@@ -29,9 +26,7 @@ export function DispatchSheetRow({ order, copiedId, failedId, onCopy }: {
         </div>
         <DispatchSheetRowActions order={order} copiedId={copiedId} handoff={handoff} onCopy={onCopy} />
       </div>
-      {failedId === order.id ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">No se pudo copiar. Intenta de nuevo.</p>
-      ) : null}
+      {failedId === order.id ? <p role="alert" className="mt-2 text-sm font-semibold text-danger">No se pudo copiar. Intenta de nuevo.</p> : null}
     </li>
   );
 }

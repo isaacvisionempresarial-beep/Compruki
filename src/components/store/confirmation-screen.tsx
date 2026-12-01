@@ -18,9 +18,7 @@ export function ConfirmationScreen({
   sizes?: CustomerSizeChoice[]; token?: string; storeName?: string; storeWhatsapp?: string;
 }) {
   useConfirmationScreenClear(justPlaced, repeated);
-  const contactHref = storeWhatsapp
-    ? whatsAppHref(storeWhatsapp, orderWhatsAppText(order.number, storeName))
-    : null;
+  const contactHref = storeWhatsapp ? whatsAppHref(storeWhatsapp, orderWhatsAppText(order.number, storeName)) : null;
   const { heroEyebrow, heroNote } = confirmationHeroCopy(order, justPlaced, repeated);
   const editable = order.status === "pendiente_confirmacion" && token;
 

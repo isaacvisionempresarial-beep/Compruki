@@ -9,10 +9,7 @@ export async function downloadWhatsAppMedia(env: MetaWaEnv, mediaId: string) {
   const path = `${id}?phone_number_id=${encodeURIComponent(env.phoneNumberId)}`;
   const meta = await metaRequest(env, path, "GET");
   const url = typeof meta.url === "string" ? meta.url : "";
-  const mimeType =
-    typeof meta.mime_type === "string" && meta.mime_type
-      ? meta.mime_type
-      : "application/octet-stream";
+  const mimeType = typeof meta.mime_type === "string" && meta.mime_type ? meta.mime_type : "application/octet-stream";
   if (!url) throw new MetaApiError(502, "Meta no devolvió URL de media.");
 
   let response: Response;
@@ -24,11 +21,6 @@ export async function downloadWhatsAppMedia(env: MetaWaEnv, mediaId: string) {
   } catch {
     throw new MetaApiError(502, "No fue posible descargar el archivo de Meta.");
   }
-  if (!response.ok) {
-    throw new MetaApiError(502, "Meta rechazó la descarga del archivo.");
-  }
-  return {
-    bytes: await response.arrayBuffer(),
-    mimeType: response.headers.get("content-type") || mimeType,
-  };
+  if (!response.ok) throw new MetaApiError(502, "Meta rechazó la descarga del archivo.");
+  return { bytes: await response.arrayBuffer(), mimeType: response.headers.get("content-type") || mimeType };
 }

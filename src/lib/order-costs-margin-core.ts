@@ -1,4 +1,7 @@
 import type { CostLine, CostOrder } from "@/lib/order-costs-types";
+import { orderRealizedMargin } from "@/lib/order-costs-margin-realized";
+
+export { orderRealizedMargin };
 
 export function lineMargin(line: CostLine) {
   const { unitCost: cost, unitShipping: shipping, unitCommissions: commissions } = line;
@@ -14,20 +17,6 @@ export function orderMargin(order: { lines: CostLine[] }) {
     sum += margin;
   }
   return sum;
-}
-
-export function orderRealizedMargin(order: CostOrder) {
-  if (order.status !== "entregado" || !order.collected) return null;
-  let cost = 0, commissions = 0, estimatedShipping = 0;
-  for (const line of order.lines) {
-    if (typeof line.unitCost !== "number" || typeof line.unitCommissions !== "number" || (typeof order.actualShipping !== "number" && typeof line.unitShipping !== "number")) return null;
-    cost += line.unitCost * line.quantity;
-    commissions += line.unitCommissions * line.quantity;
-    if (typeof line.unitShipping === "number") estimatedShipping += line.unitShipping * line.quantity;
-  }
-  const shipping = typeof order.actualShipping === "number" ? order.actualShipping : estimatedShipping;
-  const fees = typeof order.collectionCost === "number" ? order.collectionCost : commissions;
-  return order.total - cost - fees - shipping;
 }
 
 export function appliedCollectionCost(order: CostOrder) {

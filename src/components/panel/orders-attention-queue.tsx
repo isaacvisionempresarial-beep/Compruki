@@ -20,14 +20,7 @@ export function OrdersAttentionQueueSection({ queue, costGuides, canManageOrderM
         <OrdersAttentionQueueHeader />
         <ul className="divide-y divide-line">
           {queue.rows.map((row) => (
-            <OrdersAttentionQueueRow
-              key={row.order.id}
-              queueId={queue.id}
-              row={row}
-              costGuides={costGuides}
-              canManageOrderMoney={canManageOrderMoney}
-              priceGuides={priceGuides}
-            />
+            <OrdersAttentionQueueRow key={row.order.id} queueId={queue.id} row={row} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} priceGuides={priceGuides} />
           ))}
         </ul>
       </div>

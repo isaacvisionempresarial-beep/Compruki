@@ -13,10 +13,7 @@ export function resultEntries(orders: ResultOrder[], sku: string) {
 
 export function driftingNumbers(entries: Array<{ number: string; line: DriftLine }>, differs: (line: DriftLine) => boolean) {
   const numbers: string[] = [];
-  for (const entry of entries) {
-    if (!differs(entry.line) || numbers.includes(entry.number)) continue;
-    numbers.push(entry.number);
-  }
+  for (const entry of entries) if (differs(entry.line) && !numbers.includes(entry.number)) numbers.push(entry.number);
   return numbers;
 }
 

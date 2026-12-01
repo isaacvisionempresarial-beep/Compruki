@@ -3,13 +3,8 @@ import { recordAgentRun } from "@/server/agent-runs";
 import type { ResolveApprovalState } from "@/server/approval-actions-types";
 
 export async function recordResolvedDraftRun(input: {
-  decision: "approve" | "reject";
-  userId: string;
-  actorName: string;
-  productSku: string;
-  channel: string;
-  applyNote: string;
-  edited: boolean;
+  decision: "approve" | "reject"; userId: string; actorName: string;
+  productSku: string; channel: string; applyNote: string; edited: boolean;
 }): Promise<ResolveApprovalState> {
   const { decision, userId, actorName, productSku, channel, applyNote, edited } = input;
   const editNote = edited ? " · texto editado en bandeja" : "";

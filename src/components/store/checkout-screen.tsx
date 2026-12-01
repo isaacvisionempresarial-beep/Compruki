@@ -9,30 +9,13 @@ import { useCheckoutScreen } from "@/components/store/use-checkout-screen";
 
 const initialState: PlaceOrderState = { error: null };
 
-export function CheckoutScreen({
-  products,
-  defaults,
-}: {
-  products: PublicProduct[];
-  defaults?: { customerName?: string; phone?: string };
-}) {
+export function CheckoutScreen({ products, defaults }: { products: PublicProduct[]; defaults?: { customerName?: string; phone?: string } }) {
   const [state, formAction, pending] = useActionState(placeOrderAction, initialState);
   const checkout = useCheckoutScreen(products, defaults);
 
-  if (!checkout.cart.ready) {
-    return <CheckoutLoadingState />;
-  }
+  if (!checkout.cart.ready) return <CheckoutLoadingState />;
 
-  if (checkout.blocked || checkout.payload.length === 0) {
-    return <CheckoutBlockedState />;
-  }
+  if (checkout.blocked || checkout.payload.length === 0) return <CheckoutBlockedState />;
 
-  return (
-    <CheckoutScreenForm
-      checkout={checkout}
-      formAction={formAction}
-      state={state}
-      pending={pending}
-    />
-  );
+  return <CheckoutScreenForm checkout={checkout} formAction={formAction} state={state} pending={pending} />;
 }

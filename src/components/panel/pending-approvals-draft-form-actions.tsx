@@ -11,11 +11,7 @@ export function PendingApprovalsDraftFormActions({ pending, approveDisabled, can
 }) {
   return (
     <>
-      {approveDisabled ? (
-        <p role="status" className="text-sm font-medium text-coral">
-          No se puede aprobar: el SKU no está en el catálogo local. Puedes rechazar el borrador.
-        </p>
-      ) : null}
+      {approveDisabled ? (<p role="status" className="text-sm font-medium text-coral"> No se puede aprobar: el SKU no está en el catálogo local. Puedes rechazar el borrador. </p>) : null}
       {!canApproveCatalog ? (
         <p role="status" className="text-sm font-medium text-coral">
           Solo el propietario puede aprobar y escribir en el catálogo. Puedes rechazar el borrador.

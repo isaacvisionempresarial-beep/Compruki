@@ -1,12 +1,9 @@
 import type { CatalogProduct } from "@/lib/catalog";
 
 export const CATALOG_FILTERS = [
-  { id: "todos", label: "Todos" },
-  { id: "diferencia", label: "Otra cifra" },
-  { id: "preguntas", label: "Preguntas abiertas" },
-  { id: "tienda", label: "En tienda" },
-  { id: "agotados", label: "Publicado no pedible" },
-  { id: "ocultos", label: "Borrador" },
+  { id: "todos", label: "Todos" }, { id: "diferencia", label: "Otra cifra" },
+  { id: "preguntas", label: "Preguntas abiertas" }, { id: "tienda", label: "En tienda" },
+  { id: "agotados", label: "Publicado no pedible" }, { id: "ocultos", label: "Borrador" },
 ] as const;
 
 export type CatalogFilterId = (typeof CATALOG_FILTERS)[number]["id"];

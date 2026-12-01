@@ -3,12 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useProductEditorMediaStateRefs() {
-  const imagesRef = useRef<HTMLInputElement>(null);
-  const imagePickerRef = useRef<HTMLInputElement>(null);
-  const videoRef = useRef<HTMLInputElement>(null);
-  const videoPickerRef = useRef<HTMLInputElement>(null);
-  const previewsRef = useRef<string[]>([]);
-  const videoUrlRef = useRef<string | null>(null);
+  const imagesRef = useRef<HTMLInputElement>(null), imagePickerRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLInputElement>(null), videoPickerRef = useRef<HTMLInputElement>(null);
+  const previewsRef = useRef<string[]>([]), videoUrlRef = useRef<string | null>(null);
   const [pendingPreviews, setPendingPreviews] = useState<string[]>([]);
   const [videoPreview, setVideoPreview] = useState<string | null>(null);
   const [imageNote, setImageNote] = useState<string | null>(null);

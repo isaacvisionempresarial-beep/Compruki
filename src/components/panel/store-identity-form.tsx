@@ -22,19 +22,11 @@ export function StoreIdentityForm({ identity, canEdit }: { identity: StoreIdenti
         mensajes.
       </p>
 
-      {!identity.tableReady ? (
-        <p role="status" className="mt-2 text-sm font-medium text-coral">
-          Falta supabase/migrations/015_store_identity.sql. Sin ella no se guarda la frase ni el WhatsApp.
-        </p>
-      ) : null}
+      {!identity.tableReady ? (<p role="status" className="mt-2 text-sm font-medium text-coral"> Falta supabase/migrations/015_store_identity.sql. Sin ella no se guarda la frase ni el WhatsApp. </p>) : null}
 
       {!canEdit ? (
         <StoreIdentityFormReadonly identity={identity} />
-      ) : (
-        <form action={action} className="mt-3 space-y-3">
-          <StoreIdentityFormFields identity={identity} pending={pending} state={state} />
-        </form>
-      )}
+      ) : (<form action={action} className="mt-3 space-y-3"> <StoreIdentityFormFields identity={identity} pending={pending} state={state} /> </form>)}
     </section>
   );
 }

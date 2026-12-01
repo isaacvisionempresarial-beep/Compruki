@@ -7,12 +7,8 @@ export { filterExplorerProducts, buildLocalExplorerBullets } from "@/server/agen
 /** AG-02 · get_catalog_categories — solo catálogo propio. */
 export async function getCatalogCategories(): Promise<string[]> {
   const products = await listProducts();
-  const set = new Set<string>();
-  for (const product of products) {
-    const category = product.category.trim();
-    if (category) set.add(category);
-  }
-  return [...set].sort((a, b) => a.localeCompare(b, "es"));
+  const names = products.map((product) => product.category.trim()).filter(Boolean);
+  return [...new Set(names)].sort((a, b) => a.localeCompare(b, "es"));
 }
 
 /** AG-02 · get_product_details — ficha local por SKU. */
@@ -26,8 +22,7 @@ export async function getProductDetails(sku: string): Promise<ExplorerProduct | 
 export async function searchLocalCatalog(query = "", category = ""): Promise<ExplorerShortlist> {
   const products = await listProducts();
   const categories = await getCatalogCategories();
-  const mapped = products.map(toExplorer);
-  const results = filterExplorerProducts(mapped, query, category);
+  const results = filterExplorerProducts(products.map(toExplorer), query, category);
   const q = query.trim();
   const cat = category.trim();
 

@@ -9,9 +9,7 @@ import { outboundAuthor } from "@/lib/inbox-shared";
 
 export type { InboxThreadMessageBubbleProps } from "@/components/panel/inbox-thread-message-bubble-types";
 
-export function InboxThreadMessageBubble({
-  msg, brokenMediaIds, setBrokenMediaIds, copyMessageBody, copiedMsgId, deliveryMark,
-}: InboxThreadMessageBubbleProps) {
+export function InboxThreadMessageBubble({ msg, brokenMediaIds, setBrokenMediaIds, copyMessageBody, copiedMsgId, deliveryMark }: InboxThreadMessageBubbleProps) {
   const failed = msg.direction === "outbound" && msg.deliveryStatus === "failed";
   const author = msg.direction === "outbound" ? outboundAuthor(msg.createdBy) : null;
   const mark = deliveryMark(msg.deliveryStatus, msg.direction === "outbound", msg.deliveryDetail);
@@ -20,10 +18,7 @@ export function InboxThreadMessageBubble({
   return (
     <button
       type="button"
-      className={cx(
-        "block w-full max-w-[min(88%,26rem)] rounded-[10px] px-2.5 py-1.5 text-left text-[13px] leading-snug",
-        inboxBubbleTone(msg.direction === "outbound", failed, author?.kind === "bot"),
-      )}
+      className={cx("block w-full max-w-[min(88%,26rem)] rounded-[10px] px-2.5 py-1.5 text-left text-[13px] leading-snug", inboxBubbleTone(msg.direction === "outbound", failed, author?.kind === "bot"))}
       title={copied ? "Copiado" : "Clic para copiar"}
       onClick={() => void copyMessageBody(msg.id, msg.body)}
     >

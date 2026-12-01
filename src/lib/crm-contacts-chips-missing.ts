@@ -1,13 +1,6 @@
 import type { PhoneFollowupChip } from "@/lib/crm-contacts-types";
 import { normalizeCrmPhone } from "@/lib/crm-contacts-phone";
-
-function pinRankForCrmChip(chip: PhoneFollowupChip) {
-  if (chip.overdue) return 0;
-  if (chip.dueToday) return 1;
-  if (chip.high) return 2;
-  if (chip.dueAt) return 3;
-  return 4;
-}
+import { compareMissingChips } from "@/lib/crm-contacts-chips-missing-sort";
 
 /**
  * Celulares con CRM abierto que no están en la lista actual del Inbox
@@ -22,13 +15,7 @@ export function missingCrmPhonesNotInList(chipsByPhone: Record<string, PhoneFoll
   const max = Math.max(0, limit);
   return Object.entries(chipsByPhone)
     .filter(([phone]) => phone.length === 10 && !present.has(phone))
-    .sort(([phoneA, a], [phoneB, b]) => {
-      const rank = pinRankForCrmChip(a) - pinRankForCrmChip(b);
-      if (rank !== 0) return rank;
-      const due = (a.dueAt || "9999-99-99").localeCompare(b.dueAt || "9999-99-99");
-      if (due !== 0) return due;
-      return phoneA.localeCompare(phoneB);
-    })
+    .sort(compareMissingChips)
     .slice(0, max)
     .map(([phone]) => phone);
 }

@@ -8,23 +8,19 @@ import { CatalogPhoto } from "@/components/store/product-thumb";
 export function StoreHomeCatalogCardMedia({ product }: { product: PublicProduct }) {
   const router = useRouter();
 
-  if (product.images.length > 1) {
-    return (
-      <PhotoCarousel
-        slides={product.images.map((image, imageIndex) => ({ key: image.id, src: `/tienda/imagen/${product.sku}?m=${image.id}`, alt: imageIndex === 0 ? product.title : "" }))}
-        label={`Fotos de ${product.title}`} frameClassName="h-36 w-full bg-subtle sm:h-40"
-        roundedClassName="rounded-none" compact openLabel={`Ver ${product.title}`}
-        openTitle="Abrirla no cambia el precio publicado ni crea un pedido." onOpen={() => router.push(`/tienda/producto/${product.sku}`)}
-      />
-    );
-  }
+  if (product.images.length > 1) return (
+    <PhotoCarousel
+      slides={product.images.map((image, imageIndex) => ({ key: image.id, src: `/tienda/imagen/${product.sku}?m=${image.id}`, alt: imageIndex === 0 ? product.title : "" }))}
+      label={`Fotos de ${product.title}`} frameClassName="h-36 w-full bg-subtle sm:h-40"
+      roundedClassName="rounded-none" compact openLabel={`Ver ${product.title}`}
+      openTitle="Abrirla no cambia el precio publicado ni crea un pedido." onOpen={() => router.push(`/tienda/producto/${product.sku}`)}
+    />
+  );
 
-  if (product.hasImage) {
-    return (
-      <CatalogPhoto sku={product.sku} alt={product.title} frameClassName="h-36 bg-subtle sm:h-40"
-        imgClassName="h-36 w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:h-40" note="" />
-    );
-  }
+  if (product.hasImage) return (
+    <CatalogPhoto sku={product.sku} alt={product.title} frameClassName="h-36 bg-subtle sm:h-40"
+      imgClassName="h-36 w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:h-40" note="" />
+  );
 
   if (product.images.length === 0) {
     return (

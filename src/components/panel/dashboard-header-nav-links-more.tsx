@@ -3,13 +3,7 @@
 import Link from "next/link";
 import { syncSectionHref } from "@/lib/store-order";
 
-export function DashboardHeaderNavLinksMore({
-  agentPendingCount,
-  syncWorkCount,
-}: {
-  agentPendingCount: number;
-  syncWorkCount: number;
-}) {
+export function DashboardHeaderNavLinksMore({ agentPendingCount, syncWorkCount }: { agentPendingCount: number; syncWorkCount: number }) {
   return (
     <>
       {agentPendingCount > 0 ? (

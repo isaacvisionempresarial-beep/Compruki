@@ -11,15 +11,7 @@ export function useWhatsAppScreenActions(
   initialTemplates: WhatsAppTemplateRow[],
 ) {
   const states = useWhatsAppScreenActionStates();
-  const derived = whatsappScreenDerived(
-    initialConnection,
-    initialRecent,
-    initialTemplates,
-    states.verifyState,
-    states.sendState,
-    states.tplState,
-    states.listState,
-  );
+  const derived = whatsappScreenDerived(initialConnection, initialRecent, initialTemplates, states.verifyState, states.sendState, states.tplState, states.listState);
 
   return {
     ...derived,

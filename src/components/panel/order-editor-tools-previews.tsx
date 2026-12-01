@@ -2,10 +2,7 @@ import { actionsFor, applyOrderAction, customerMessage, needsCustomerReason, typ
 
 type ListedAction = ReturnType<typeof actionsFor>[number];
 
-export function OrderEditorToolsPreviews({
-  order,
-  actions,
-}: {
+export function OrderEditorToolsPreviews({ order, actions }: {
   order: StoreOrder;
   actions: ListedAction[];
 }) {

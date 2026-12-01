@@ -21,13 +21,8 @@ export function useDeliveryFormState(order: StoreOrder) {
     return listed;
   }, [fields.department, fields.city]);
   const { canSave, previewText } = buildDeliveryFormDraft(order, {
-    name: fields.name,
-    phone: fields.phone,
-    documentId: fields.documentId,
-    city: fields.city,
-    department: fields.department,
-    address: fields.address,
-    reference: fields.reference,
+    name: fields.name, phone: fields.phone, documentId: fields.documentId, city: fields.city,
+    department: fields.department, address: fields.address, reference: fields.reference,
   });
   return { ...fields, departments, cities, canSave, previewText };
 }

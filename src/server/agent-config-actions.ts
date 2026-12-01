@@ -2,10 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
-import {
-  editableAgentConfigIds,
-  type SaveAgentConfigState,
-} from "@/server/agent-config-actions-ids";
+import { editableAgentConfigIds, type SaveAgentConfigState } from "@/server/agent-config-actions-ids";
+import { agentConfigSavedMessage, parseAgentConfigForm } from "@/server/agent-config-actions-parse";
 import { upsertAgentConfig } from "@/server/agent-config-actions-upsert";
 
 export type { SaveAgentConfigState } from "@/server/agent-config-actions-ids";
@@ -20,22 +18,14 @@ export async function saveAgentConfigAction(
     return { error: "Tu rol no permite cambiar activación y presupuesto.", message: null };
   }
 
-  const agentId = String(formData.get("agentId") ?? "").trim().toUpperCase();
-  if (!editableAgentConfigIds.has(agentId)) {
+  const parsed = parseAgentConfigForm(formData);
+  if (!editableAgentConfigIds.has(parsed.agentId)) {
     return { error: "Solo se puede editar presupuesto de P0-IA y AG-05…11 en este piloto.", message: null };
   }
 
-  const enabled = formData.get("enabled") === "on" || formData.get("enabled") === "true";
-  const rawBudget = String(formData.get("monthlyBudgetCop") ?? "0").replace(/\D/g, "");
-  const monthlyBudgetCop = Math.min(50_000_000, Math.max(0, Number(rawBudget) || 0));
-  const notes = String(formData.get("notes") ?? "").trim().slice(0, 500);
-
-  const failed = await upsertAgentConfig({ agentId, enabled, monthlyBudgetCop, notes });
+  const failed = await upsertAgentConfig(parsed);
   if (failed) return failed;
 
   revalidatePath("/panel/agentes");
-  return {
-    error: null,
-    message: `${agentId} guardado · ${enabled ? "activo" : "apagado"} · tope ${monthlyBudgetCop.toLocaleString("es-CO")} COP/mes.`,
-  };
+  return { error: null, message: agentConfigSavedMessage(parsed) };
 }

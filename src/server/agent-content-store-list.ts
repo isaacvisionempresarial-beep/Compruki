@@ -13,8 +13,7 @@ async function loadDraftRows(options: { sku?: string; pendingOnly?: boolean; lim
   const supabase = createAdminSupabase();
   const columnSets = [DRAFT_LIST_COLUMNS, DRAFT_LIST_COLUMNS_WITHOUT_AUTHOR, DRAFT_LIST_COLUMNS_WITHOUT_REVIEWER];
   for (const columns of columnSets) {
-    let query = supabase.from("content_drafts").select(columns).eq("tenant_id", tenantId)
-      .order("created_at", { ascending: false }).limit(options.limit);
+    let query = supabase.from("content_drafts").select(columns).eq("tenant_id", tenantId).order("created_at", { ascending: false }).limit(options.limit);
     if (options.pendingOnly) query = query.eq("review_status", "pending");
     if (options.sku?.trim()) query = query.eq("product_sku", options.sku.trim().toUpperCase());
     const { data, error } = await query;
@@ -25,11 +24,7 @@ async function loadDraftRows(options: { sku?: string; pendingOnly?: boolean; lim
 }
 
 async function listDrafts(options: Parameters<typeof loadDraftRows>[0]): Promise<SavedContentDraft[]> {
-  try {
-    return (await loadDraftRows(options)).map((row) => mapSavedDraft(row));
-  } catch {
-    return [];
-  }
+  try { return (await loadDraftRows(options)).map((row) => mapSavedDraft(row)); } catch { return []; }
 }
 
 export const listContentDrafts = (sku?: string, limit = 12) => listDrafts({ sku, limit });

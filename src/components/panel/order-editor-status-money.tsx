@@ -2,10 +2,7 @@ import { moneyNote } from "@/components/panel/order-panel-forms";
 import { cx } from "@/lib/cx";
 import { formatCop } from "@/lib/format";
 import type { OrderEditorStatusMoneyProps } from "@/components/panel/order-editor-status-money-props";
-import {
-  accountHoldNote, collectedWithoutCost, costDrift, costDriftNote, orderCostCopyNote, orderMargin, orderPriceStayNote,
-  priceDrift,
-} from "@/lib/store-order";
+import { accountHoldNote, collectedWithoutCost, costDrift, costDriftNote, orderCostCopyNote, orderMargin, orderPriceStayNote, priceDrift } from "@/lib/store-order";
 
 export function OrderEditorStatusMoney({ order, priceGuides, costGuides }: OrderEditorStatusMoneyProps) {
   const margin = orderMargin(order);
@@ -21,9 +18,7 @@ export function OrderEditorStatusMoney({ order, priceGuides, costGuides }: Order
       {costNote ? <p className="mt-2 text-sm leading-5 text-warning">{costNote}</p> : null}
       {copyNote ? <p className="mt-1 text-sm leading-5">{copyNote}</p> : null}
       {priceDrift(order, priceGuides).length > 0 || costNote ? (
-        accountHoldNote(order.status) ? (
-          <p className="mt-2 text-sm leading-5 text-warning">{accountHoldNote(order.status)}</p>
-        ) : null
+        accountHoldNote(order.status) ? (<p className="mt-2 text-sm leading-5 text-warning">{accountHoldNote(order.status)}</p>) : null
       ) : null}
       {order.campaignEntry ? (
         <p className="mt-1 text-xs text-accent-strong">

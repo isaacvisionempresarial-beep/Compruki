@@ -1,8 +1,5 @@
 import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival";
-import {
-  type InboxBundle,
-  type InboxFilterId as FilterId,
-} from "@/lib/inbox-shared";
+import { type InboxBundle, type InboxFilterId as FilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 import type {
   Dispatch,

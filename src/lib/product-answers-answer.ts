@@ -1,8 +1,8 @@
 import { formatCop } from "@/lib/format";
 import type { AnswerableProduct } from "@/lib/product-answers-types";
+import { variantsAnswer } from "@/lib/product-answers-answer-variants";
 import { PRODUCT_QUESTION_HANDOFF_REPLY } from "@/lib/product-answers-constants";
-import { factLines, fold, isBarePrice, isPrice, joinLines, joinNames, matchLines, matchStoredQa } from "@/lib/product-answers-text";
-
+import { factLines, fold, isBarePrice, isPrice, joinLines, matchLines, matchStoredQa } from "@/lib/product-answers-text";
 
 export function answerProductQuestion(product: AnswerableProduct, raw: string) {
   const question = fold(raw).trim();
@@ -24,13 +24,7 @@ export function answerProductQuestion(product: AnswerableProduct, raw: string) {
   }
   if (/\b(envio|despacho|demora|llega|flete|domicilio)\b/.test(question)) return "El envío no está incluido y se acuerda antes de despachar. No hay una fecha prometida. No se cobra aquí.";
   if (/\b(pagar|pago|contraentrega)\b/.test(question) || question.includes("contra entrega")) return "Pagas el precio publicado cuando los recibes. Nadie cobra aquí. El pedido queda pendiente de confirmación.";
-  if (/\b(variante|variantes|color|colores|talla|tallas|medida|medidas|tamano|tamanos|modelo)\b/.test(question)) {
-    if (product.variants.length > 0) {
-      const noun = product.sizeKind === "tamano" ? "Los tamaños son" : "Las tallas son";
-      return `${noun} ${joinNames(product.variants)}. El precio publicado es el mismo para todas. Elegir una no cobra ni crea un pedido.`;
-    }
-    return "En la ficha no hay tallas ni tamaños.";
-  }
+  if (/\b(variante|variantes|color|colores|talla|tallas|medida|medidas|tamano|tamanos|modelo)\b/.test(question)) return variantsAnswer(product);
   if (matched.length > 0) return joinLines(matched);
   return PRODUCT_QUESTION_HANDOFF_REPLY;
 }

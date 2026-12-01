@@ -1,9 +1,4 @@
-import {
-  confirmQueueNote,
-  missingDepartmentNote,
-  missingSizeNote,
-  readyToConfirm,
-} from "@/lib/store-order";
+import { confirmQueueNote, missingDepartmentNote, missingSizeNote, readyToConfirm } from "@/lib/store-order";
 import { OrderEditorStatusQueuesDropi } from "@/components/panel/order-editor-status-queues-dropi";
 import { OrderEditorStatusQueuesFlags } from "@/components/panel/order-editor-status-queues-flags";
 import { OrderEditorStatusQueuesTail } from "@/components/panel/order-editor-status-queues-tail";

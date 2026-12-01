@@ -5,9 +5,7 @@ import { bundleFromAction, type InboxBundle } from "@/lib/inbox-shared";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 import { useInboxBundleActionAlwaysEffect, useInboxBundleActionKeepEffect } from "@/components/panel/use-inbox-bundle-action-sync-basic-effects";
 
-export function useInboxBundleActionSyncBasic({
-  setBundle, setMobilePane, selectState, sendState, stageState, assignState, takeOverState, renameState, openState, readState,
-}: {
+export function useInboxBundleActionSyncBasic({ setBundle, setMobilePane, selectState, sendState, stageState, assignState, takeOverState, renameState, openState, readState }: {
   setBundle: Dispatch<SetStateAction<InboxBundle>>;
   setMobilePane: Dispatch<SetStateAction<"list" | "thread">>;
   selectState: InboxActionState; sendState: InboxActionState; stageState: InboxActionState;

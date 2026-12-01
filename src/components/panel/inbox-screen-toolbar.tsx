@@ -24,12 +24,7 @@ export function InboxScreenToolbar({
           openNextReply={openNextReply}
           openNextCrm={openNextCrm}
         />
-        <InboxScreenToolbarUtilities
-          chimeMuted={chimeMuted}
-          setChimeMuted={setChimeMuted}
-          notifyOffer={notifyOffer}
-          setNotifyOffer={setNotifyOffer}
-        />
+        <InboxScreenToolbarUtilities chimeMuted={chimeMuted} setChimeMuted={setChimeMuted} notifyOffer={notifyOffer} setNotifyOffer={setNotifyOffer} />
       </div>
     </div>
   );

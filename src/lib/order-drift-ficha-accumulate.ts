@@ -6,13 +6,9 @@ export function accumulateFichaDrift(
   lines: StoredSkuLine[],
   current: { price: number | null; cost: number | null; shipping: number | null; commissions: number | null },
 ) {
-  const priceNumbers: string[] = [];
+  const priceNumbers: string[] = [], costNumbers: string[] = [], pendingNumbers: string[] = [];
+  const cancelNumbers: string[] = [], incidenceNumbers: string[] = [], returnedNumbers: string[] = [];
   const storedPrices = new Set<number>();
-  const costNumbers: string[] = [];
-  const pendingNumbers: string[] = [];
-  const cancelNumbers: string[] = [];
-  const incidenceNumbers: string[] = [];
-  const returnedNumbers: string[] = [];
   const holdLists: Partial<Record<OrderStatus, string[]>> = { pendiente_confirmacion: pendingNumbers, cancelado: cancelNumbers, incidencia: incidenceNumbers, devuelto: returnedNumbers };
   const { costBuckets, remember } = createCostRemember();
   for (const line of lines) {
@@ -30,5 +26,4 @@ export function accumulateFichaDrift(
     if (drifted && hold && !hold.includes(line.number)) hold.push(line.number);
   }
   return { priceNumbers, storedPrices: [...storedPrices], costNumbers, pendingNumbers, cancelNumbers, incidenceNumbers, returnedNumbers, costBuckets };
-
 }

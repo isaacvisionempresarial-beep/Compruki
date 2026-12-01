@@ -24,13 +24,10 @@ export async function runAnalystAction(formData: FormData) {
   }
 
   const reading = await generateAnalystReading(focusSku || undefined);
-  const via = reading.via === "openai" ? "openai" : "cifras";
   const missingFocus = Boolean(focusSku) && reading.bullets.some((line) => line.includes("no está en el catálogo"));
   await recordAgentRun({
-    agentId: "AG-04", status: missingFocus ? "failed" : "succeeded",
-    costEstimateCop: reading.costEstimateCop,
-    summary: [`Analista ${via}`, focusSku ? `SKU ${focusSku}` : "catálogo completo", ...reading.bullets.slice(0, 3)]
-      .join(" · "),
+    agentId: "AG-04", status: missingFocus ? "failed" : "succeeded", costEstimateCop: reading.costEstimateCop,
+    summary: [`Analista ${reading.via === "openai" ? "openai" : "cifras"}`, focusSku ? `SKU ${focusSku}` : "catálogo completo", ...reading.bullets.slice(0, 3)].join(" · "),
     ...who,
   });
   redirectAnalystSuccess(toRentabilidad, focusSku, filters);

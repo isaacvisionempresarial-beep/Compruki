@@ -3,12 +3,7 @@
 import { CloseBasisControl, PeriodControl } from "@/components/panel/period-control";
 import type { DashboardStorePanelControlsProps } from "@/components/panel/dashboard-store-panel-controls-props";
 
-export function DashboardStorePanelControlsGrid({
-  storePeriod,
-  basis,
-  onPeriodChange,
-  onBasisChange,
-}: DashboardStorePanelControlsProps) {
+export function DashboardStorePanelControlsGrid({ storePeriod, basis, onPeriodChange, onBasisChange }: DashboardStorePanelControlsProps) {
   return (
     <div className="elevate-1 mt-2 grid gap-3 rounded-[14px] border border-line bg-card px-3 py-2.5 sm:grid-cols-2 sm:items-center sm:gap-x-5">
       <div className="min-w-0">

@@ -24,9 +24,7 @@ export function ProductBeforeOrderSections({ product }: { product: PublicProduct
         {product.answers ? <ProductAnswersBlock answers={product.answers} /> : null}
       </section>
 
-      <div id="preguntas" className="elevate-1 max-w-xl rounded-[14px] border border-line bg-card px-3 py-3">
-        <ProductQuestion product={product} />
-      </div>
+      <div id="preguntas" className="elevate-1 max-w-xl rounded-[14px] border border-line bg-card px-3 py-3"><ProductQuestion product={product} /></div>
     </div>
   );
 }

@@ -6,18 +6,9 @@ import { CheckoutScreenFormFields } from "@/components/store/checkout-screen-for
 import type { useCheckoutScreen } from "@/components/store/use-checkout-screen";
 
 type Checkout = ReturnType<typeof useCheckoutScreen>;
+type Props = { checkout: Checkout; formAction: (payload: FormData) => void; state: PlaceOrderState; pending: boolean };
 
-export function CheckoutScreenForm({
-  checkout,
-  formAction,
-  state,
-  pending,
-}: {
-  checkout: Checkout;
-  formAction: (payload: FormData) => void;
-  state: PlaceOrderState;
-  pending: boolean;
-}) {
+export function CheckoutScreenForm({ checkout, formAction, state, pending }: Props) {
   return (
     <div className="space-y-3">
       <CheckoutScreenHeader total={checkout.total} />

@@ -2,10 +2,7 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { missingCrmProColumn, type SyncResult } from "@/server/followups-core";
 
 export async function listOpenFollowupsForSoftSync(input: {
-  tenantId: string;
-  phones: string[];
-  patch: Record<string, unknown>;
-  softStage: boolean;
+  tenantId: string; phones: string[]; patch: Record<string, unknown>; softStage: boolean;
 }): Promise<SyncResult | { rows: Array<{ id: unknown; assigned_to: unknown; stage: unknown }> }> {
   const supabase = createAdminSupabase();
   const listed = await supabase
@@ -22,8 +19,7 @@ export async function listOpenFollowupsForSoftSync(input: {
         .eq("tenant_id", input.tenantId)
         .eq("status", "open")
         .in("phone", input.phones);
-      if (fallback.error) return { error: fallback.error.message };
-      return { error: null };
+      return { error: fallback.error ? fallback.error.message : null };
     }
     return { error: listed.error.message };
   }

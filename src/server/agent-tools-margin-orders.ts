@@ -4,12 +4,8 @@ import type { OrderFinancials } from "@/server/agent-tools-margin-types";
 /** AG-04 · get_order_financials — estimado a partir de líneas con costo. */
 export async function getOrderFinancials(): Promise<OrderFinancials> {
   const orders = await listOrders();
-  let lineCount = 0;
-  let revenue = 0;
-  let estimatedCost = 0;
-  let estimatedShipping = 0;
-  let estimatedCommissions = 0;
-  let missingCostLines = 0;
+  let lineCount = 0, revenue = 0, estimatedCost = 0;
+  let estimatedShipping = 0, estimatedCommissions = 0, missingCostLines = 0;
   for (const order of orders) {
     for (const line of order.lines) {
       lineCount += 1;

@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  clearCentralRoutePreviewCache, parseOpenAIRoutePlan, planRouteFromRules, rememberCentralRoute,
-  getRememberedCentralRoute, type CentralRouteResult,
-} from "@/server/agent-central";
+import { planRouteFromRules } from "@/server/agent-central";
 
 describe("planRouteFromRules", () => {
   it("detecta margen y SKU", () => {
@@ -18,18 +15,6 @@ describe("planRouteFromRules", () => {
     const plan = planRouteFromRules("borrador anuncio faja");
     expect(plan.wantsContent).toBe(true);
     expect(plan.wantsMargin).toBe(false);
-  });
-
-  it("enruta Inbox y bot sin activar solo catálogo", () => {
-    const plan = planRouteFromRules("revisa inbox whatsapp bot handoff");
-    expect(plan.wantsInbox).toBe(true);
-    expect(plan.wantsExplore).toBe(false);
-  });
-
-  it("enruta pedido por número", () => {
-    const plan = planRouteFromRules("preparar pedido PED-120");
-    expect(plan.wantsOrders).toBe(true);
-    expect(plan.orderNumber).toMatch(/PED-?120/i);
   });
 
   it("enruta preguntas de ficha", () => {

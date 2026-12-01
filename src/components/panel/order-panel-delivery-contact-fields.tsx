@@ -3,15 +3,7 @@
 import { DeliveryContactNamePhoneFields } from "@/components/panel/order-panel-delivery-contact-fields-inputs";
 import { DeliveryContactDocumentField } from "@/components/panel/order-panel-delivery-contact-fields-doc";
 
-export function DeliveryContactFields({
-  orderId,
-  name,
-  phone,
-  documentId,
-  setName,
-  setPhone,
-  setDocumentId,
-}: {
+export function DeliveryContactFields({ orderId, name, phone, documentId, setName, setPhone, setDocumentId }: {
   orderId: string;
   name: string;
   phone: string;

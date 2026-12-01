@@ -17,8 +17,7 @@ export async function createRoleAction(
 
   try {
     await createTeamRole(access.tenantId, {
-      label: String(formData.get("label") || ""),
-      description: String(formData.get("description") || ""),
+      label: String(formData.get("label") || ""), description: String(formData.get("description") || ""),
       permissions: parsePermissionsForm(formData),
     });
     revalidatePath("/panel/usuarios");
@@ -26,10 +25,6 @@ export async function createRoleAction(
     return { error: null, ok: "Rol creado.", ...data };
   } catch (error) {
     const data = await teamActionsSnapshot(access.tenantId);
-    return {
-      error: error instanceof Error ? error.message : "No se pudo crear el rol.",
-      ok: null,
-      ...data,
-    };
+    return { error: error instanceof Error ? error.message : "No se pudo crear el rol.", ok: null, ...data };
   }
 }

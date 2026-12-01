@@ -15,22 +15,16 @@ export function advertisementUnusable(): DropiAdvertisement {
 }
 
 export function advertisementNamedHost(named: string): DropiAdvertisement {
-  return {
-    state: "anuncia_autorizacion",
-    detail: `Anuncia autorización en ${named}. Esta aplicación no está registrada: no hay client_id ni token. La contraseña no se pide aquí. El total guardado no cambió.`,
-  };
+  const detail = `Anuncia autorización en ${named}. Esta aplicación no está registrada: no hay client_id ni token. La contraseña no se pide aquí. El total guardado no cambió.`;
+  return { state: "anuncia_autorizacion", detail };
 }
 
 export function advertisementNoAuthServer(): DropiAdvertisement {
-  return {
-    state: "sin_documento",
-    detail: "Contestó, pero no anunció un servidor de autorización en dropi.co. Conectar sigue bloqueado. La contraseña no se pide aquí.",
-  };
+  const detail = "Contestó, pero no anunció un servidor de autorización en dropi.co. Conectar sigue bloqueado. La contraseña no se pide aquí.";
+  return { state: "sin_documento", detail };
 }
 
 export function advertisementMissingDocument(): DropiAdvertisement {
-  return {
-    state: "sin_documento",
-    detail: "No publicó el documento de autorización. Conectar sigue bloqueado. La contraseña no se pide aquí. El total guardado no cambió.",
-  };
+  const detail = "No publicó el documento de autorización. Conectar sigue bloqueado. La contraseña no se pide aquí. El total guardado no cambió.";
+  return { state: "sin_documento", detail };
 }

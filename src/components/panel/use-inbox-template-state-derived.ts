@@ -3,14 +3,8 @@
 import { useMemo } from "react";
 import type { InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 
-export function useInboxTemplateStateDerived({
-  templates,
-  templateKey,
-  templateVarValues,
-}: {
-  templates: InboxTemplateOption[];
-  templateKey: string;
-  templateVarValues: Record<string, string>;
+export function useInboxTemplateStateDerived({ templates, templateKey, templateVarValues }: {
+  templates: InboxTemplateOption[]; templateKey: string; templateVarValues: Record<string, string>;
 }) {
   const selectedTemplate = useMemo(() => {
     if (!templateKey) return null;

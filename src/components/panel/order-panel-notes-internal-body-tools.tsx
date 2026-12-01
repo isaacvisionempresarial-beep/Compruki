@@ -13,9 +13,7 @@ export function InternalNoteFormBodyTools({ canSave, nextNote, error, notePendin
           {nextNote ? <span className="mt-1 block font-normal whitespace-pre-wrap text-muted">{nextNote}</span> : null}
         </p>
       ) : null}
-      {error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">{error}</p>
-      ) : null}
+      {error ? <p role="alert" className="text-sm font-semibold text-danger">{error}</p> : null}
       <FormTools>
         <button
           type="submit"

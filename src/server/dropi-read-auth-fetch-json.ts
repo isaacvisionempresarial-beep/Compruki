@@ -5,16 +5,11 @@ export async function fetchOfficialJson(target: string): Promise<unknown | "time
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    const response = await fetch(target, {
-      method: "GET", redirect: "manual", cache: "no-store",
-      signal: controller.signal, headers: { accept: "application/json" },
-    });
+    const response = await fetch(target, { method: "GET", redirect: "manual", cache: "no-store", signal: controller.signal, headers: { accept: "application/json" } });
     if (response.status >= 300 && response.status < 400) return "redirect";
-    const host = new URL(response.url).host;
-    if (!officialDropiHost(`https://${host}`)) return "offhost";
+    if (!officialDropiHost(`https://${new URL(response.url).host}`)) return "offhost";
     if (!response.ok) return null;
-    const text = (await response.text()).slice(0, 8000);
-    return JSON.parse(text) as unknown;
+    return JSON.parse((await response.text()).slice(0, 8000)) as unknown;
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") return "timeout";
     return null;

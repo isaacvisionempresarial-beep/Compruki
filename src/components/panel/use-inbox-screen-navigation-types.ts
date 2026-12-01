@@ -1,15 +1,7 @@
 import { type PhoneFollowupChip } from "@/lib/crm-contacts";
-import {
-  type InboxBundle,
-  type InboxFilterId as FilterId,
-  type InboxStageFilter as StageFilter,
-} from "@/lib/inbox-shared";
+import { type InboxBundle, type InboxFilterId as FilterId, type InboxStageFilter as StageFilter, } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
-import {
-  type InboxFilterBadgeCounts,
-  type InboxAssignee,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-actions";
+import { type InboxFilterBadgeCounts, type InboxAssignee, type InboxActionState, } from "@/server/whatsapp-inbox-actions";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
 export type UseInboxScreenNavigationInput = {

@@ -6,17 +6,10 @@ type Supabase = ReturnType<typeof createAdminSupabase>;
 
 export { insertBlockedDropiJob, noteQueuedDropiHistory } from "@/server/dropi-connection-enqueue-insert-job";
 
-export async function insertBlockedDropiLink(
-  supabase: Supabase, tenantId: string, order: { id: string; number: string }, idempotencyKey: string,
-): Promise<{ error: DropiEnqueueState | null; alreadyQueued: boolean }> {
+export async function insertBlockedDropiLink(supabase: Supabase, tenantId: string, order: { id: string; number: string }, idempotencyKey: string): Promise<{ error: DropiEnqueueState | null; alreadyQueued: boolean }> {
   const inserted = await supabase.from("provider_order_links").insert({
-    tenant_id: tenantId,
-    order_id: order.id,
-    order_number: order.number,
-    provider: "dropi",
-    external_order_id: null,
-    idempotency_key: idempotencyKey,
-    sync_status: "bloqueado",
+    tenant_id: tenantId, order_id: order.id, order_number: order.number, provider: "dropi",
+    external_order_id: null, idempotency_key: idempotencyKey, sync_status: "bloqueado",
   });
   if (inserted.error) {
     if (inserted.error.code === "23505") return { error: null, alreadyQueued: true };

@@ -6,20 +6,14 @@ import { type SizeKind } from "@/lib/catalog";
 import { CartItemsEmpty } from "@/components/store/cart-items-empty";
 import { CartItemRow } from "@/components/store/cart-item-row";
 
-export type CartRow = {
-  line: CartLine;
-  product: PublicProduct | null;
-};
+export type CartRow = { line: CartLine; product: PublicProduct | null };
 
 export function CartItemsSection({ rows, onRemove, onSetVariant, onSetQuantity }: {
-  rows: CartRow[];
-  onRemove: (sku: string, variant: string) => void;
+  rows: CartRow[]; onRemove: (sku: string, variant: string) => void;
   onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void;
   onSetQuantity: (sku: string, variant: string, amount: number) => void;
 }) {
-  if (rows.length === 0) {
-    return <CartItemsEmpty />;
-  }
+  if (rows.length === 0) return <CartItemsEmpty />;
 
   return (
     <ul className="space-y-2.5">

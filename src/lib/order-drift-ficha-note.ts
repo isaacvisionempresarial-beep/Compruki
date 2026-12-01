@@ -1,19 +1,13 @@
 import { formatCop } from "@/lib/format";
 import { fichaDriftHoldParts } from "@/lib/order-drift-ficha-note-holds";
 
-export function fichaDriftNote(
-  drift: {
-    priceNumbers: string[];
-    storedPrices: number[];
-    costNumbers: string[];
-    pendingNumbers: string[];
-    cancelNumbers: string[];
-    incidenceNumbers: string[];
-    returnedNumbers: string[];
-    costFields: Array<{ label: string; current: number; stored: number[] }>;
-  },
-  price: number | null,
-) {
+type FichaDrift = {
+  priceNumbers: string[]; storedPrices: number[]; costNumbers: string[]; pendingNumbers: string[];
+  cancelNumbers: string[]; incidenceNumbers: string[]; returnedNumbers: string[];
+  costFields: Array<{ label: string; current: number; stored: number[] }>;
+};
+
+export function fichaDriftNote(drift: FichaDrift, price: number | null) {
   const parts: string[] = [];
   if (price !== null && drift.priceNumbers.length > 0) {
     const count = drift.priceNumbers.length === 1 ? "1 pedido guardó" : `${drift.priceNumbers.length} pedidos guardaron`;

@@ -4,10 +4,7 @@ export function formatMetaReject(error: MetaJson["error"] | undefined): string {
   const code = typeof error?.code === "number" ? error.code : null;
   const raw = (error?.error_user_msg || error?.message || "").replace(/\s+/g, " ").trim();
   const lower = raw.toLowerCase();
-  const authLike =
-    code === 190 ||
-    code === 102 ||
-    /authentication|access token|expired|invalid.*token|oauth/i.test(lower);
+  const authLike = code === 190 || code === 102 || /authentication|access token|expired|invalid.*token|oauth/i.test(lower);
 
   if (authLike) {
     return (
@@ -18,10 +15,7 @@ export function formatMetaReject(error: MetaJson["error"] | undefined): string {
     );
   }
 
-  if (
-    code === 10 ||
-    /paid message account|cannot access the provided/i.test(lower)
-  ) {
+  if (code === 10 || /paid message account|cannot access the provided/i.test(lower)) {
     return (
       "El token no tiene acceso a la cuenta de mensajería de este número (error 10). " +
       "En Meta Business → Usuarios del sistema → Asignar activos, " +

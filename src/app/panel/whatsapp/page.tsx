@@ -7,8 +7,7 @@ import { loadWhatsAppBotPanelData } from "@/server/whatsapp-bot-actions";
 import { loadWhatsAppPanelData } from "@/server/whatsapp-actions";
 
 export const metadata: Metadata = {
-  title: "WhatsApp",
-  description: "Conexión Meta Cloud API, webhook y envío de prueba para operadores del panel.",
+  title: "WhatsApp", description: "Conexión Meta Cloud API, webhook y envío de prueba para operadores del panel.",
 };
 
 export const dynamic = "force-dynamic";

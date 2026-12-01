@@ -1,10 +1,6 @@
 import { listProducts } from "@/server/catalog-store-read-list";
 import { readProducts } from "@/server/catalog-store-io";
-import {
-  toPublicProduct,
-  type OrderableProduct,
-  type PublicProduct,
-} from "@/server/catalog-store-read-public-map";
+import { toPublicProduct, type OrderableProduct, type PublicProduct } from "@/server/catalog-store-read-public-map";
 
 export type { OrderableProduct, PublicProduct } from "@/server/catalog-store-read-public-map";
 

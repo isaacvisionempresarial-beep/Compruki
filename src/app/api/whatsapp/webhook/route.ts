@@ -16,9 +16,7 @@ export async function GET(request: Request) {
     const challenge = verifyWebhookChallenge(new URL(request.url).searchParams);
     if (!challenge) return plain("Forbidden", 403);
     return plain(challenge, 200);
-  } catch {
-    return plain("Forbidden", 403);
-  }
+  } catch { return plain("Forbidden", 403); }
 }
 
 /** Eventos entrantes (mensajes y estados de entrega). */
@@ -30,7 +28,5 @@ export async function POST(request: Request) {
     const { processWhatsAppWebhook } = await import("@/server/whatsapp/webhook");
     const result = await processWhatsAppWebhook(parsed.payload as Parameters<typeof processWhatsAppWebhook>[0]);
     return NextResponse.json({ ok: true, ...result }, { status: 200 });
-  } catch (error) {
-    return reportWhatsAppWebhookError(error);
-  }
+  } catch (error) { return reportWhatsAppWebhookError(error); }
 }

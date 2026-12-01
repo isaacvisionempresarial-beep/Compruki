@@ -11,18 +11,12 @@ describe("precio de la ficha", () => {
     const lines = [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, unitShipping: 8_000, unitCommissions: 2_000 }];
     const later = order({ status: "confirmado", number: "P-2110", providerRef: "DP-2110", customerNotifiedAt: "2026-11-20T16:00:00.000Z", id: "99999999-9999-4999-8999-999999999999", lines });
     const laterSheet = attentionSheetText([later], [], true, [], halfGuide);
-    expect(laterSheet).toContain("Siguiente paso: Preparar paquete.");
-    expect(laterSheet).toContain("También: costo y cifras, costo de hoy.");
-    expect(laterSheet).toContain("Ese costo no es el siguiente paso");
-    expect(laterSheet).toContain("anotas lo que falta y reemplazas lo que ya no coincide");
-    expect(laterSheet).toContain("hoy no cierra y quedaría en $19.000");
+    for (const text of ["Siguiente paso: Preparar paquete.", "También: costo y cifras, costo de hoy.", "Ese costo no es el siguiente paso", "anotas lo que falta y reemplazas lo que ya no coincide", "hoy no cierra y quedaría en $19.000"]) expect(laterSheet).toContain(text);
     for (const text of ["3001234567", "Calle 10"]) expect(laterSheet).not.toContain(text);
     const waitFill = order({ status: "pendiente_confirmacion", number: "P-2111", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }] });
 
     const waitSheet = attentionSheetText([waitFill], [], true, [], todayCost);
-    expect(waitSheet).toContain("También: costo.");
-    expect(waitSheet).toContain("Ese costo no es el siguiente paso");
-    expect(waitSheet).toContain("Si las anotas, este pedido sigue fuera");
+    for (const text of ["También: costo.", "Ese costo no es el siguiente paso", "Si las anotas, este pedido sigue fuera"]) expect(waitSheet).toContain(text);
     expect(waitSheet).not.toContain("ya cuenta");
     for (const text of ["3001234567", "Calle 10"]) expect(waitSheet).not.toContain(text);
     const operatorLater = attentionSheetText([ready], [], false, [], todayCost);

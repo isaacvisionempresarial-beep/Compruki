@@ -13,21 +13,7 @@ export function useCheckoutScreenForm(defaults?: { customerName?: string; phone?
   const [accepted, setAccepted] = useState(false);
 
   return {
-    customerName,
-    setCustomerName,
-    phone,
-    setPhone,
-    documentId,
-    setDocumentId,
-    city,
-    setCity,
-    department,
-    setDepartment,
-    address,
-    setAddress,
-    reference,
-    setReference,
-    accepted,
-    setAccepted,
+    customerName, setCustomerName, phone, setPhone, documentId, setDocumentId, city, setCity,
+    department, setDepartment, address, setAddress, reference, setReference, accepted, setAccepted,
   };
 }

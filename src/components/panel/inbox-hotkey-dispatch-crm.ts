@@ -20,13 +20,10 @@ export function dispatchInboxCrmHotkey(event: KeyboardEvent, ctx: InboxHotkeyCon
       fd.set("conversationId", ctx.active.id);
       fd.set("followupId", ctx.activeFollowup.id);
       fd.set("status", key === "d" ? "dismissed" : "done");
-      startTransition(() => {
-        ctx.resolveFollowAction(fd);
-      });
+      startTransition(() => { ctx.resolveFollowAction(fd); });
       return true;
     }
-    ctx.snoozeActiveCrm(key === "t" ? "today" : "tomorrow");
-    return true;
+    ctx.snoozeActiveCrm(key === "t" ? "today" : "tomorrow"); return true;
   }
   return false;
 }

@@ -3,14 +3,7 @@ import { OrderEditorDropi, OrderEditorHistory, OrderEditorNotes } from "@/compon
 import { OrderEditorProducts } from "@/components/panel/order-editor-products";
 import type { OrderEditorProps } from "@/components/panel/order-editor-screen-props";
 
-export function OrderEditorLayoutBody({
-  order,
-  orders,
-  products,
-  priceGuides = [],
-  costGuides,
-  canManageOrderMoney = false,
-}: Pick<
+export function OrderEditorLayoutBody({ order, orders, products, priceGuides = [], costGuides, canManageOrderMoney = false }: Pick<
   OrderEditorProps,
   "order" | "orders" | "products" | "priceGuides" | "costGuides" | "canManageOrderMoney"
 >) {

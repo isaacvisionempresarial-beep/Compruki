@@ -5,9 +5,7 @@ import { ProductMarks } from "@/components/panel/catalog-shared";
 import { CatalogProductRowIdentityNav } from "@/components/panel/catalog-product-row-identity-nav";
 import type { CatalogProductRowIdentityProps } from "@/components/panel/catalog-product-row-identity-props";
 
-export function CatalogProductRowIdentity({
-  product, meta, hold, openQuestionCount, hasOrders, canManageCommerce,
-}: CatalogProductRowIdentityProps) {
+export function CatalogProductRowIdentity({ product, meta, hold, openQuestionCount, hasOrders, canManageCommerce }: CatalogProductRowIdentityProps) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
       <div className="min-w-0">
@@ -16,11 +14,7 @@ export function CatalogProductRowIdentity({
           <ProductMarks product={product} inline />
         </div>
         <p className="mt-0.5 truncate text-xs text-muted" title={meta}>{meta}</p>
-        {hold ? (
-          <p className="mt-1 truncate text-xs font-semibold text-warning">
-            {pendingSizeHoldPhrase(hold.orders, hold.kind, "ficha")}
-          </p>
-        ) : null}
+        {hold ? <p className="mt-1 truncate text-xs font-semibold text-warning">{pendingSizeHoldPhrase(hold.orders, hold.kind, "ficha")}</p> : null}
         {openQuestionCount > 0 ? (
           <p className="mt-1 truncate text-xs font-semibold text-warning">
             {openQuestionCount === 1 ? "1 pregunta abierta" : `${openQuestionCount} preguntas abiertas`}

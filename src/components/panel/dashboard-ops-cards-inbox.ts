@@ -23,11 +23,6 @@ export function buildInboxOpsCards(ops: OpsSnapshot): DashboardOpsCard[] {
       href: "/panel/inbox?f=template",
       tone: ops.needsTemplate > 0 ? "warn" : "ok",
     },
-    {
-      label: "Cola bot",
-      value: ops.botQueue,
-      href: "/panel/inbox?f=bot",
-      tone: ops.botQueue > 0 ? "warn" : "ok",
-    },
+    { label: "Cola bot", value: ops.botQueue, href: "/panel/inbox?f=bot", tone: ops.botQueue > 0 ? "warn" : "ok" },
   ];
 }

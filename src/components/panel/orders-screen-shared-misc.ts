@@ -11,12 +11,7 @@ export function emptyListMessage(query: string, status: OrderStatus | "todos", s
   return "No hay pedidos en este estado.";
 }
 
-export function workQueues(
-  orders: StoreOrder[],
-  guides: SizeGuide[],
-  canManageOrderMoney: boolean,
-  costGuides: CostGuide[] = [],
-) {
+export function workQueues(orders: StoreOrder[], guides: SizeGuide[], canManageOrderMoney: boolean, costGuides: CostGuide[] = []) {
   return attentionQueues(orders, guides, canManageOrderMoney, costGuides);
 }
 

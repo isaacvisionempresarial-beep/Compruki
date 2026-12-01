@@ -26,10 +26,5 @@ export function factsFromProduct(product: CatalogProduct): ProductFacts {
 }
 
 export function firstNonEmptyLine(text: string) {
-  return (
-    text
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .find(Boolean) ?? ""
-  );
+  return text.split(/\r?\n/).map((line) => line.trim()).find(Boolean) ?? "";
 }

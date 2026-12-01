@@ -11,9 +11,7 @@ export function QuickRepliesPanelHeader({ replyCount, ready, error, flash }: {
   return (
     <>
       <p className={labelCap}>Inbox</p>
-      <h2 id="quick-replies" className="text-sm font-bold text-ink">
-        Respuestas rápidas · {replyCount}
-      </h2>
+      <h2 id="quick-replies" className="text-sm font-bold text-ink">Respuestas rápidas · {replyCount}</h2>
       <p className="mt-0.5 text-[11px] text-muted">
         Se usan en el composer del Inbox (filtro por categoría + lista). Usa{" "}
         <span className="font-semibold text-ink">{"{nombre}"}</span> para el nombre del contacto.

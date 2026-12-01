@@ -13,16 +13,9 @@ export function InboxComposerDraftBodyTextarea({ activeId, composerKey, composer
       name="body"
       rows={4}
       value={draft}
-      onChange={(event) => {
-        setDraft(event.target.value);
-        maybeSignalTyping();
-      }}
+      onChange={(event) => { setDraft(event.target.value); maybeSignalTyping(); }}
       onFocus={() => maybeSignalTyping()}
-      placeholder={
-        withinCustomerWindow
-          ? "Escribe el mensaje… (Enter envía, Shift+Enter salto de línea)"
-          : "Texto libre bloqueado — usa plantilla Meta"
-      }
+      placeholder={ withinCustomerWindow ? "Escribe el mensaje… (Enter envía, Shift+Enter salto de línea)" : "Texto libre bloqueado — usa plantilla Meta" }
       disabled={!withinCustomerWindow}
       onKeyDown={(event) => {
         if (!withinCustomerWindow) return;

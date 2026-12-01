@@ -3,9 +3,7 @@ import { normalizeCrmPhone, phonesMatchLast10, recentOrdersForPhone } from "@/li
 import { recentOrdersPhoneRows } from "@/lib/crm-contacts-phone-fixtures";
 
 describe("normalizeCrmPhone", () => {
-  it("deja 10 dígitos", () => {
-    expect(normalizeCrmPhone("+57 300 123 4567")).toBe("3001234567");
-  });
+  it("deja 10 dígitos", () => expect(normalizeCrmPhone("+57 300 123 4567")).toBe("3001234567"));
 });
 
 describe("phonesMatchLast10", () => {
@@ -16,9 +14,7 @@ describe("phonesMatchLast10", () => {
   });
 
   it("no trata un fragmento corto como el celular completo", () => {
-    expect(phonesMatchLast10("300", "3001234567")).toBe(false);
-    expect(phonesMatchLast10("", "3001234567")).toBe(false);
-    expect(phonesMatchLast10("573001234567", "")).toBe(false);
+    expect([phonesMatchLast10("300", "3001234567"), phonesMatchLast10("", "3001234567"), phonesMatchLast10("573001234567", "")]).toEqual([false, false, false]);
   });
 });
 

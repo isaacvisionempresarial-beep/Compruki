@@ -8,12 +8,7 @@ export function CatalogListFilterBar({ searched, filter, setFilter, rowDrift, op
       <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Filtrar productos">
         {CATALOG_FILTERS.map((item) => {
           const count = searched.filter((product) =>
-            matchesCatalogProduct(
-              product,
-              item.id,
-              rowDrift.has(product.sku),
-              openQuestionCounts[product.sku] ?? 0,
-            ),
+            matchesCatalogProduct(product, item.id, rowDrift.has(product.sku), openQuestionCounts[product.sku] ?? 0),
           ).length;
           return (
             <CatalogListFilterButton

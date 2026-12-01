@@ -23,11 +23,7 @@ export function LinesForm({ order, products, canManageOrderMoney }: OrderPanelLi
       <p className="mt-0.5 text-sm font-semibold">Productos del pedido</p>
       <ul className="mt-2 grid gap-3">
         {lines.map((line, index) => (
-          <LinesFormItem
-            key={`${line.sku}:${line.sourceVariant}:${index}`} line={line} index={index} orderId={order.id}
-            products={products} lines={lines} setLines={setLines} canManageOrderMoney={canManageOrderMoney}
-            choiceEpoch={choiceEpoch}
-          />
+          <LinesFormItem key={`${line.sku}:${line.sourceVariant}:${index}`} line={line} index={index} orderId={order.id} products={products} lines={lines} setLines={setLines} canManageOrderMoney={canManageOrderMoney} choiceEpoch={choiceEpoch} />
         ))}
       </ul>
       <LinesFormFooter helpCopy={helpCopy} error={linesState.orderId === order.id ? linesState.error : null} linesPending={linesPending} canSave={canSave} />

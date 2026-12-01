@@ -20,16 +20,6 @@ export function useInboxQueuesNavQueue({
         crmMineQueue,
         crmTodayQueue,
       }),
-    [
-      filter,
-      awaitingQueue,
-      urgentQueue,
-      templateQueue,
-      crmQueue,
-      overdueQueue,
-      crmHighQueue,
-      crmMineQueue,
-      crmTodayQueue,
-    ],
+    [filter, awaitingQueue, urgentQueue, templateQueue, crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue],
   );
 }

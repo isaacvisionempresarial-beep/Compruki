@@ -5,10 +5,8 @@ import { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template";
 import { INBOX_DRAFT_OPENAI_SYSTEM } from "@/server/agent-inbox-draft-openai-system";
 
 export async function generateInboxReplyWithOpenAI(input: {
-  contactName: string;
-  messages: InboxMessage[]; orders: PhoneOrderChip[];
-  botQueue?: null | "handoff" | "escalated";
-  template: InboxReplyDraft;
+  contactName: string; messages: InboxMessage[]; orders: PhoneOrderChip[];
+  botQueue?: null | "handoff" | "escalated"; template: InboxReplyDraft;
 }): Promise<InboxReplyDraft> {
   const { chatJsonCompletion } = await import("@/server/openai-client");
   const recent = input.messages.slice(-8).map((msg) => ({
@@ -17,11 +15,8 @@ export async function generateInboxReplyWithOpenAI(input: {
   const completion = await chatJsonCompletion({
     system: INBOX_DRAFT_OPENAI_SYSTEM,
     user: JSON.stringify({
-      firstName: firstNameFrom(input.contactName) || null,
-      orders: input.orders.slice(0, 3),
-      botQueue: input.botQueue ?? null,
-      recent,
-      template: input.template.text,
+      firstName: firstNameFrom(input.contactName) || null, orders: input.orders.slice(0, 3),
+      botQueue: input.botQueue ?? null, recent, template: input.template.text,
     }),
     maxTokens: 400,
   });

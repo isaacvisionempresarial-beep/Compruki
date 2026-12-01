@@ -13,16 +13,9 @@ export function adoptCatalogCosts(order: { lines: CostLine[] }, guides: CostGuid
     const commissionsDiffer = ready && typeof line.unitCommissions === "number" && line.unitCommissions !== guide.commissions;
     const missing = lineNeedsCatalogCost(line);
     const differs = Boolean(costDiffers || shippingDiffers || commissionsDiffer);
-    if (!missing && !differs) {
-      lines.push(line);
-      continue;
-    }
+    if (!missing && !differs) { lines.push(line); continue; }
     if (!readyCostGuide(guide)) {
-      return {
-        lines: order.lines,
-        mode: "igual" as const,
-        error: `La ficha de ${line.title} ya no tiene el costo, el envío y las comisiones.`,
-      };
+      return { lines: order.lines, mode: "igual" as const, error: `La ficha de ${line.title} ya no tiene el costo, el envío y las comisiones.` };
     }
     if (missing) filled = true;
     if (differs) replaced = true;

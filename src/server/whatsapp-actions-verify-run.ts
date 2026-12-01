@@ -6,10 +6,7 @@ import { ensureVerifiedWhatsAppInbound } from "@/server/whatsapp-actions-verify-
 
 export { failWhatsAppVerifyGraph } from "@/server/whatsapp-actions-verify-run-fail";
 
-export async function runWhatsAppVerifyGraph(
-  tenantId: string,
-  env: MetaWaEnv,
-): Promise<WhatsAppActionState> {
+export async function runWhatsAppVerifyGraph(tenantId: string, env: MetaWaEnv): Promise<WhatsAppActionState> {
   const verified = await verifyMetaPhone(env);
   const { inboundNote, inboundWarn } = await ensureVerifiedWhatsAppInbound(env);
   await upsertWhatsAppConnection(tenantId, {

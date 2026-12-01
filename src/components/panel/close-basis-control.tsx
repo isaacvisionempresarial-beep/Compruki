@@ -1,5 +1,6 @@
 "use client";
 
+import { cx } from "@/lib/cx";
 import { CLOSE_BASIS_OPTIONS, type CloseBasisControlProps } from "@/components/panel/close-basis-control-props";
 
 export function CloseBasisControl({ basis, onChange, name, wide = false }: CloseBasisControlProps) {
@@ -19,13 +20,7 @@ export function CloseBasisControl({ basis, onChange, name, wide = false }: Close
               onChange={() => onChange(item.id)}
               className="peer sr-only"
             />
-            <span
-              className={
-                basis === item.id
-                  ? "flex min-h-8 items-center justify-center rounded-[8px] bg-primary px-2.5 text-sm font-semibold text-on-dark peer-focus-visible:outline peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#25C7A5]"
-                  : "flex min-h-8 items-center justify-center rounded-[8px] px-2.5 text-sm font-semibold text-muted peer-focus-visible:outline peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#25C7A5]"
-              }
-            >
+            <span className={cx("flex min-h-8 items-center justify-center rounded-[8px] px-2.5 text-sm font-semibold peer-focus-visible:outline peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#25C7A5]", basis === item.id ? "bg-primary text-on-dark" : "text-muted")}>
               {item.label}
             </span>
           </label>

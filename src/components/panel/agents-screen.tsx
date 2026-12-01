@@ -20,17 +20,7 @@ export function AgentsScreen({
       <AgentsScreenHeader status={view.status} roleLabel={roleLabel} canApproveCatalog={canApproveCatalog} policyError={policyError} />
       <AgentsScreenStoreSummary storeSummary={view.storeSummary} />
       <AgentsScreenAttention view={view} central={central} ag01={agentIsOn(view, "AG-01")} canApproveCatalog={canApproveCatalog} />
-      <AgentsScreenAgentsStack
-        view={view}
-        analyst={analyst}
-        analystReading={analystReading}
-        marginSku={marginSku}
-        explorer={explorer}
-        creator={creator}
-        campaign={campaign}
-        saasGuide={saasGuide}
-        canApproveCatalog={canApproveCatalog}
-      />
+      <AgentsScreenAgentsStack view={view} analyst={analyst} analystReading={analystReading} marginSku={marginSku} explorer={explorer} creator={creator} campaign={campaign} saasGuide={saasGuide} canApproveCatalog={canApproveCatalog} />
       <AgentsScreenHistory recentRuns={view.recentRuns} />
     </div>
   );

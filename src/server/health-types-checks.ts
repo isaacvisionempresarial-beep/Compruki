@@ -1,9 +1,5 @@
 export type HealthChecks = {
-  siteUrl: boolean;
-  supabaseUrl: boolean;
-  supabaseAnon: boolean;
-  serviceRole: boolean;
-  tenantPilot: boolean;
+  siteUrl: boolean; supabaseUrl: boolean; supabaseAnon: boolean; serviceRole: boolean; tenantPilot: boolean;
   /** Tabla AG-05; no bloquea ok del deploy. */
   productQuestions: boolean;
   /** Tabla AG-07 CRM; no bloquea ok. */

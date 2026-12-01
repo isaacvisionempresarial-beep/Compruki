@@ -20,14 +20,7 @@ export function ConnectionsPlatformPanel({
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda piloto</p>
           <p className="mt-0.5 font-semibold">{tenantPilotOk ? "tienda-piloto" : "No responde"}</p>
         </li>
-        <ConnectionsPlatformOpenAI
-          openaiConnected={openaiConnected}
-          openaiKeyConfigured={openaiKeyConfigured}
-          canProbeOpenAI={canProbeOpenAI}
-          openaiProbe={openaiProbe}
-          openaiAction={openaiAction}
-          openaiPending={openaiPending}
-        />
+        <ConnectionsPlatformOpenAI openaiConnected={openaiConnected} openaiKeyConfigured={openaiKeyConfigured} canProbeOpenAI={canProbeOpenAI} openaiProbe={openaiProbe} openaiAction={openaiAction} openaiPending={openaiPending} />
         <ConnectionsPlatformPanelAgents />
       </ul>
     </section>

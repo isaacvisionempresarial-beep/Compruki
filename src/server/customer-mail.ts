@@ -9,16 +9,13 @@ async function wantsEmailUpdates(userId: string | undefined) {
     const supabase = createAdminSupabase();
     const { data, error } = await supabase
       .from("customer_profiles").select("email_order_updates").eq("user_id", userId).maybeSingle();
-    if (error || !data) return true;
-    return data.email_order_updates !== false;
+    return error || !data ? true : data.email_order_updates !== false;
   } catch {
     return true;
   }
 }
 
-/**
- * Aviso de cambio de estado. Best-effort: sin RESEND_API_KEY no falla el pedido.
- */
+/** Aviso de cambio de estado. Best-effort: sin RESEND_API_KEY no falla el pedido. */
 export async function notifyCustomerOrderStatus(order: StoreOrder, previousStatus: OrderStatus) {
   if (!order.customerEmail?.includes("@")) return { sent: false, reason: "sin-correo" as const };
   if (order.status === previousStatus) return { sent: false, reason: "sin-cambio" as const };

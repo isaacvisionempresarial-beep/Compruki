@@ -17,8 +17,7 @@ export function StoreShell({ children, identity = null, accountLabel = null }: {
 }) {
   const contactHref = identity?.whatsapp && identity.name ? whatsAppHref(identity.whatsapp, `Hola. Escribo por ${identity.name}.`) : null;
   const pathname = usePathname(), { count, ready } = useCart();
-  const showBenefits = useStoreShellBenefits();
-  useRouteFocus();
+  const showBenefits = useStoreShellBenefits(); useRouteFocus();
   const { home, order, cart, productPage, shellWidth } = storeShellRouteFlags(pathname);
 
   return (
@@ -26,8 +25,6 @@ export function StoreShell({ children, identity = null, accountLabel = null }: {
       identity={identity} accountLabel={accountLabel} contactHref={contactHref}
       productPage={productPage} showBenefits={showBenefits} shellWidth={shellWidth}
       ready={ready} count={count} pathname={pathname} home={home} order={order} cart={cart}
-    >
-      {children}
-    </StoreShellBody>
+    >{children}</StoreShellBody>
   );
 }

@@ -1,9 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 import { applyCatalogCosts, applySkuCatalogCosts } from "@/server/order-store";
-import { refreshOrderScreens } from "@/server/store-actions-shared";
+import { revalidateCatalogCostPaths } from "@/server/store-actions-catalog-costs-paths";
 import type { SkuCostState, UpdateOrderState } from "@/server/store-actions-types";
 
 export async function applyCatalogCostAction(_state: UpdateOrderState, formData: FormData): Promise<UpdateOrderState> {
@@ -16,8 +15,7 @@ export async function applyCatalogCostAction(_state: UpdateOrderState, formData:
   if (result.error || !result.order) return { error: result.error ?? "No se pudo anotar el costo de la ficha.", orderId };
   if (!result.saved) return { error: null, orderId };
 
-  refreshOrderScreens();
-  for (const path of ["/panel/catalogo", "/panel/rentabilidad", "/panel"]) revalidatePath(path);
+  revalidateCatalogCostPaths();
   return { error: null, orderId };
 }
 
@@ -31,8 +29,6 @@ export async function applySkuCatalogCostAction(_state: SkuCostState, formData: 
   const result = await applySkuCatalogCosts(sku, access.actorName, scope);
   if (result.error) return { error: result.error, saved: 0, scope };
   if (result.saved === 0) return { error: null, saved: 0, scope };
-  refreshOrderScreens();
-  const skuPath = `/panel/catalogo/${encodeURIComponent(sku.trim().toUpperCase())}`;
-  for (const path of ["/panel/catalogo", skuPath, "/panel/rentabilidad", "/panel"]) revalidatePath(path);
+  revalidateCatalogCostPaths(sku);
   return { error: null, saved: result.saved, scope };
 }

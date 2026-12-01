@@ -11,17 +11,7 @@ import { type UseInboxScreenNavigationQueuesInput } from "@/components/panel/use
 export type { UseInboxScreenNavigationQueuesInput } from "@/components/panel/use-inbox-screen-navigation-queues-types";
 
 export function useInboxScreenNavigationQueues({
-  conversations,
-  activeId,
-  actorUserId,
-  crmById,
-  filterBadges = null,
-  filter,
-  stageFilter,
-  query,
-  panelQuery,
-  assignees,
-  sendState,
+  conversations, activeId, actorUserId, crmById, filterBadges = null, filter, stageFilter, query, panelQuery, assignees, sendState,
 }: UseInboxScreenNavigationQueuesInput) {
   const router = useRouter();
   const nowTick = useInboxNowTick();

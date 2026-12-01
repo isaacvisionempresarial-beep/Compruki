@@ -18,10 +18,7 @@ export function agentPolicyFromConfig(input: {
     };
   }
 
-  return {
-    ok: true, enabled: input.enabled,
-    monthlyBudgetCop: input.monthlyBudgetCop, monthSpendCop: input.monthSpendCop,
-  };
+  return { ok: true, enabled: input.enabled, monthlyBudgetCop: input.monthlyBudgetCop, monthSpendCop: input.monthSpendCop };
 }
 
 export function agentPolicyVerifyError(agentId: string, kind: "config" | "spend"): AgentPolicy {

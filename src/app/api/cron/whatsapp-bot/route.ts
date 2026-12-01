@@ -16,10 +16,8 @@ async function run(request: Request) {
     return NextResponse.json({
       ok: true,
       tenantId,
-      reengageSent: result.reengage.sent,
-      reengageScanned: result.reengage.scanned,
-      handoffsEscalated: result.handoffs.escalated,
-      handoffsScanned: result.handoffs.scanned,
+      reengageSent: result.reengage.sent, reengageScanned: result.reengage.scanned,
+      handoffsEscalated: result.handoffs.escalated, handoffsScanned: result.handoffs.scanned,
       at: new Date().toISOString(),
     });
   } catch (error) {
@@ -29,10 +27,5 @@ async function run(request: Request) {
 }
 
 /** Railway / cron externo: GET o POST con Authorization: Bearer $CRON_SECRET */
-export async function GET(request: Request) {
-  return run(request);
-}
-
-export async function POST(request: Request) {
-  return run(request);
-}
+export const GET = run;
+export const POST = run;

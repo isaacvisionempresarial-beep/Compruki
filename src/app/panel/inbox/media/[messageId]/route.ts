@@ -7,14 +7,10 @@ import { mediaResponse } from "@/app/panel/inbox/media/[messageId]/route-respons
 
 export async function GET(_request: Request, { params }: { params: Promise<{ messageId: string }> }) {
   const access = await requirePanelAccess();
-  if (!hasPermission(access, "whatsapp_manage")) {
-    return new Response("Sin permiso", { status: 403 });
-  }
+  if (!hasPermission(access, "whatsapp_manage")) return new Response("Sin permiso", { status: 403 });
   const { messageId } = await params;
   const message = await getInboxMessageById(access.tenantId, messageId).catch(() => null);
-  if (!message?.mediaId) {
-    return new Response("No encontrado", { status: 404 });
-  }
+  if (!message?.mediaId) return new Response("No encontrado", { status: 404 });
 
   const cached = await loadCachedInboxMedia(access.tenantId, message.id);
   if (cached) return mediaResponse(cached.bytes, cached.mimeType, true);

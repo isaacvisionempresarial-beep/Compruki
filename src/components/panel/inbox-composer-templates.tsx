@@ -12,10 +12,7 @@ export function InboxComposerTemplates({
 }: InboxComposerTemplatesProps) {
   return (
     <details className="text-xs text-muted" open={!withinCustomerWindow}>
-      <summary className="cursor-pointer font-semibold hover:text-ink">
-        Plantilla Meta{templates.length ? ` (${templates.length})` : ""}
-        {!withinCustomerWindow ? " · requerida" : ""}
-      </summary>
+      <summary className="cursor-pointer font-semibold hover:text-ink">Plantilla Meta{templates.length ? ` (${templates.length})` : ""}{!withinCustomerWindow ? " · requerida" : ""}</summary>
       <div className="mt-1.5 flex flex-col gap-1.5">
         <InboxComposerTemplatesSelect
           templates={templates} templateKey={templateKey} setTemplateKey={setTemplateKey}
@@ -27,11 +24,7 @@ export function InboxComposerTemplates({
           setTemplateVarValues={setTemplateVarValues}
         />
       </div>
-      <p className="mt-1 text-[11px] text-muted">
-        {templates.length === 0
-          ? "Sin plantillas aprobadas. Créalas en Conexión → Plantillas."
-          : "Las plantillas en español aparecen primero. Si Meta aún revisa saludo_compruki, usa hello_world."}
-      </p>
+      <p className="mt-1 text-[11px] text-muted">{templates.length === 0 ? "Sin plantillas aprobadas. Créalas en Conexión → Plantillas." : "Las plantillas en español aparecen primero. Si Meta aún revisa saludo_compruki, usa hello_world."}</p>
     </details>
   );
 }

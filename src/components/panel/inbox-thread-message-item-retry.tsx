@@ -4,12 +4,7 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 import { inboxBtn as btn } from "@/lib/inbox-shared";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 
-export function InboxThreadMessageItemRetry({
-  msg,
-  withinCustomerWindow,
-  setDraft,
-  composerRef,
-}: {
+export function InboxThreadMessageItemRetry({ msg, withinCustomerWindow, setDraft, composerRef }: {
   msg: InboxMessage;
   withinCustomerWindow: boolean;
   setDraft: Dispatch<SetStateAction<string>>;

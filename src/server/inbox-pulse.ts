@@ -11,10 +11,8 @@ export async function getInboxPulse(tenantId: string): Promise<InboxPulse> {
     const { data, error } = await supabase
       .from("whatsapp_conversations")
       .select("id, phone, contact_name, last_message_preview, last_message_at, unread_count")
-      .eq("tenant_id", tenantId)
-      .gt("unread_count", 0)
-      .order("last_message_at", { ascending: false })
-      .limit(40);
+      .eq("tenant_id", tenantId).gt("unread_count", 0)
+      .order("last_message_at", { ascending: false }).limit(40);
 
     if (error || !data?.length) return { unread: 0, latest: null };
 

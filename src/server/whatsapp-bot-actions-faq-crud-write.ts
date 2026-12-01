@@ -10,12 +10,9 @@ export async function upsertTenantFaqAction(_prev: BotPanelState, formData: Form
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const result = await upsertTenantFaqEntry({
     id: String(formData.get("id") || "").trim() || undefined,
-    tenantId: access.tenantId,
-    category: String(formData.get("category") || "general"),
-    question: String(formData.get("question") || ""),
-    answer: String(formData.get("answer") || ""),
-    keywords: String(formData.get("keywords") || ""),
-    enabled: formData.getAll("enabled").map(String).includes("1"),
+    tenantId: access.tenantId, category: String(formData.get("category") || "general"),
+    question: String(formData.get("question") || ""), answer: String(formData.get("answer") || ""),
+    keywords: String(formData.get("keywords") || ""), enabled: formData.getAll("enabled").map(String).includes("1"),
     sortOrder: Number(formData.get("sortOrder") || 100),
   });
   if (result.error) return { error: result.error, ok: null };

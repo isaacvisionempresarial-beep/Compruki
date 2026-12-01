@@ -3,13 +3,7 @@
 import { ProductDangerZoneDeleteConfirm } from "@/components/panel/product-danger-zone-delete-confirm";
 import type { ProductDangerZoneDeleteProps } from "@/components/panel/product-danger-zone-delete-props";
 
-export function ProductDangerZoneDelete({
-  product,
-  confirmDelete,
-  setConfirmDelete,
-  deleteAction,
-  deletePending,
-}: ProductDangerZoneDeleteProps) {
+export function ProductDangerZoneDelete({ product, confirmDelete, setConfirmDelete, deleteAction, deletePending }: ProductDangerZoneDeleteProps) {
   if (confirmDelete) {
     return (
       <ProductDangerZoneDeleteConfirm

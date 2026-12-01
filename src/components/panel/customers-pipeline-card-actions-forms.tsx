@@ -4,14 +4,8 @@ import { PipelineCardResolveForms } from "@/components/panel/customers-pipeline-
 import type { FollowupTask } from "@/server/followups";
 import { updateFollowupMetaAction } from "@/server/followup-actions";
 
-export function PipelineCardActionForms({
-  task,
-  crmProReady,
-  boardFilterField,
-}: {
-  task: FollowupTask;
-  crmProReady: boolean;
-  boardFilterField: ReactNode;
+export function PipelineCardActionForms({ task, crmProReady, boardFilterField }: {
+  task: FollowupTask; crmProReady: boolean; boardFilterField: ReactNode;
 }) {
   return (
     <>
@@ -22,9 +16,7 @@ export function PipelineCardActionForms({
           <input type="hidden" name="assignedTo" value={task.assignedTo} />
           <input type="hidden" name="dueAt" value={task.dueAt ? task.dueAt.slice(0, 10) : ""} />
           <input type="hidden" name="priority" value="high" />
-          <button type="submit" className={btn} title="Marcar prioridad alta">
-            Alta
-          </button>
+          <button type="submit" className={btn} title="Marcar prioridad alta">Alta</button>
         </form>
       ) : null}
       <PipelineCardResolveForms id={task.id} boardFilterField={boardFilterField} />

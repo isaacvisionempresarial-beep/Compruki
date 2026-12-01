@@ -2,17 +2,9 @@
 
 import { ConfirmationDeliveryToolsSubmit } from "@/components/store/confirmation-delivery-tools-submit";
 
-export function ConfirmationDeliveryTools({
-  pending,
-  canSave,
-  error,
-  previewText,
-}: {
-  pending: boolean;
-  canSave: boolean;
-  error: string | null;
-  previewText: string | null;
-}) {
+type Props = { pending: boolean; canSave: boolean; error: string | null; previewText: string | null };
+
+export function ConfirmationDeliveryTools({ pending, canSave, error, previewText }: Props) {
   return (
     <>
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pago</p>

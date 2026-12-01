@@ -2,13 +2,7 @@ import { ORDER_SPANS, StatusFilter } from "@/components/panel/orders-screen-shar
 import type { OrdersScreenPeriodControlsProps } from "@/components/panel/orders-screen-period-controls-props";
 import { ordersInSpan } from "@/lib/store-order";
 
-export function OrdersScreenPeriodControlsSpan({
-  orders,
-  today,
-  span,
-  setSpan,
-  basis,
-}: Omit<OrdersScreenPeriodControlsProps, "setBasis">) {
+export function OrdersScreenPeriodControlsSpan({ orders, today, span, setSpan, basis }: Omit<OrdersScreenPeriodControlsProps, "setBasis">) {
   return (
     <div className="flex min-w-0 flex-col">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Período</p>

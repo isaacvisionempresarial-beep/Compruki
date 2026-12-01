@@ -9,13 +9,7 @@ export function InboxCrmStripActiveToolbarNote({
   active, activeFollowup, crmNoteAction, savingCrmNote,
 }: InboxCrmStripActiveToolbarNoteProps) {
   return (
-    <form
-      action={crmNoteAction}
-      className="min-w-0 flex-1 basis-[8rem]"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.requestSubmit();
-      }}
-    >
+    <form action={crmNoteAction} className="min-w-0 flex-1 basis-[8rem]" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.requestSubmit(); }}>
       <input type="hidden" name="conversationId" value={active?.id || ""} />
       <input type="hidden" name="followupId" value={activeFollowup.id} />
       <input

@@ -2,16 +2,10 @@ import { bogotaNow } from "@/lib/catalog";
 import { formatCop } from "@/lib/format";
 import { lineName, orderTotal, type StoreOrder } from "@/lib/store-order";
 import { newHistoryEventId } from "@/server/order-store-io";
-import {
-  buildLineFromProduct,
-  type AddLineProduct,
-} from "@/server/order-store-panel-lines-add-line";
+import { buildLineFromProduct, type AddLineProduct } from "@/server/order-store-panel-lines-add-line";
 
 export function buildAddedOrderLine(
-  current: StoreOrder,
-  product: AddLineProduct,
-  input: { variant: string; quantity: number },
-  actorName: string,
+  current: StoreOrder, product: AddLineProduct, input: { variant: string; quantity: number }, actorName: string,
 ) {
   const line = buildLineFromProduct(product, input);
   const lines = [...current.lines, line];

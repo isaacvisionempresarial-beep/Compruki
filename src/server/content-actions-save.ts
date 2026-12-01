@@ -10,11 +10,10 @@ type Access = { user: { id: string }; actorName: string };
 export async function runSaveContentDraftAction(access: Access, formData: FormData): Promise<SaveDraftState> {
   const channel = String(formData.get("channel") ?? "") as ContentChannel;
   const sku = String(formData.get("sku") ?? "");
-  const sourceRaw = String(formData.get("source") ?? "").trim();
   const result = await saveContentDraft({
     sku, channel,
     title: String(formData.get("title") ?? ""), body: String(formData.get("body") ?? ""),
-    cta: String(formData.get("cta") ?? ""), source: sourceRaw === "openai" ? "openai" : "plantilla",
+    cta: String(formData.get("cta") ?? ""), source: String(formData.get("source") ?? "").trim() === "openai" ? "openai" : "plantilla",
     createdBy: access.user.id, authorName: access.actorName,
   });
   if (result.error || !result.draft) {
@@ -28,8 +27,6 @@ export async function runSaveContentDraftAction(access: Access, formData: FormDa
   });
   revalidatePath("/panel/agentes");
   revalidatePath("/panel");
-  return {
-    error: null,
-    message: `Borrador ${result.draft.channel} guardado para ${result.draft.productSku}. Quedó en Pendientes humanos. No se publicó. El precio no cambió.`,
-  };
+  const { channel: savedChannel, productSku } = result.draft;
+  return { error: null, message: `Borrador ${savedChannel} guardado para ${productSku}. Quedó en Pendientes humanos. No se publicó. El precio no cambió.` };
 }

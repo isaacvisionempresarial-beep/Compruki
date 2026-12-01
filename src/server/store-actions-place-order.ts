@@ -2,13 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { normalizePhone } from "@/lib/store-order";
 import { assertCustomerSession } from "@/server/customer-auth";
 import { saveCustomerCart } from "@/server/customer-cart";
 import { placeOrder } from "@/server/order-store";
-import { campaignSkusFrom, refreshOrderScreens } from "@/server/store-actions-shared";
+import { refreshOrderScreens } from "@/server/store-actions-shared";
 import type { PlaceOrderState } from "@/server/store-actions-types";
 import { parsePlaceOrderLines } from "@/server/store-actions-place-order-parse";
+import { placeOrderCheckoutInput } from "@/server/store-actions-place-order-input";
 
 export async function placeOrderAction(_state: PlaceOrderState, formData: FormData): Promise<PlaceOrderState> {
   const session = await assertCustomerSession();
@@ -17,15 +17,8 @@ export async function placeOrderAction(_state: PlaceOrderState, formData: FormDa
   const parsed = parsePlaceOrderLines(formData);
   if ("error" in parsed) return { error: parsed.error };
 
-  const field = (name: string) => String(formData.get(name) ?? "");
   const result = await placeOrder(
-    {
-      idempotencyKey: field("idempotencyKey"), customerName: field("customerName"),
-      phone: normalizePhone(field("phone")), document: field("document"),
-      city: field("city"), department: field("department"), address: field("address"), reference: field("reference"),
-      accepted: formData.get("accepted") === "on", lines: parsed.lines,
-      campaignSkus: campaignSkusFrom(formData.get("campaignSkus")),
-    },
+    placeOrderCheckoutInput(formData, parsed.lines),
     { userId: session.user.id, email: session.profile.email || session.user.email || "" },
   );
 

@@ -3,8 +3,7 @@ import { listOrders } from "@/server/order-store";
 import type { BotIntent } from "@/server/whatsapp-bot-core";
 
 export async function buildOrderReply(input: {
-  phone: string;
-  intent: BotIntent;
+  phone: string; intent: BotIntent;
 }): Promise<{ intent: BotIntent; reply: string | null; handoff: boolean } | null> {
   if (input.intent !== "order" && input.intent !== "faq") return null;
 
@@ -23,10 +22,8 @@ export async function buildOrderReply(input: {
   }
   if (input.intent === "order") {
     return {
-      intent: "order",
-      reply:
-        "No veo pedidos abiertos con este celular. Compártenos el número de pedido o el celular con el que compraste y un asesor lo revisa.",
-      handoff: true,
+      intent: "order", handoff: true,
+      reply: "No veo pedidos abiertos con este celular. Compártenos el número de pedido o el celular con el que compraste y un asesor lo revisa.",
     };
   }
   return null;

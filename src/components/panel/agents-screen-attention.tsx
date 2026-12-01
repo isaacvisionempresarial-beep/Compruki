@@ -3,12 +3,7 @@ import { PendingApprovalsPanel } from "@/components/panel/pending-approvals-pane
 import type { AgentCenterView } from "@/server/agent-gateway";
 import type { CentralRouteResult } from "@/server/agent-central";
 
-export function AgentsScreenAttention({
-  view,
-  central,
-  ag01,
-  canApproveCatalog,
-}: {
+export function AgentsScreenAttention({ view, central, ag01, canApproveCatalog }: {
   view: AgentCenterView;
   central: { route: CentralRouteResult | null; defaultIntent: string };
   ag01: boolean;

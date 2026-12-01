@@ -5,15 +5,7 @@ import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxComposerQuickRepliesPicksProps } from "@/components/panel/inbox-composer-quick-replies-picks-props";
 
-export function InboxComposerQuickRepliesPicksCategory({
-  quickCategory,
-  setQuickCategory,
-  setQuickReplyId,
-  quickReplies,
-}: Pick<
-  InboxComposerQuickRepliesPicksProps,
-  "quickCategory" | "setQuickCategory" | "setQuickReplyId" | "quickReplies"
->) {
+export function InboxComposerQuickRepliesPicksCategory({ quickCategory, setQuickCategory, setQuickReplyId, quickReplies }: Pick<InboxComposerQuickRepliesPicksProps, "quickCategory" | "setQuickCategory" | "setQuickReplyId" | "quickReplies">) {
   return (
     <select
       value={quickCategory}

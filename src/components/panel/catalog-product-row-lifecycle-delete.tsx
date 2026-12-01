@@ -13,13 +13,7 @@ export function CatalogRowLifecycleDelete({ product }: { product: CatalogProduct
 
   if (confirmDelete) {
     return (
-      <CatalogRowLifecycleDeleteConfirm
-        product={product}
-        deleteState={deleteState}
-        deleteAction={deleteAction}
-        deletePending={deletePending}
-        setConfirmDelete={setConfirmDelete}
-      />
+      <CatalogRowLifecycleDeleteConfirm product={product} deleteState={deleteState} deleteAction={deleteAction} deletePending={deletePending} setConfirmDelete={setConfirmDelete} />
     );
   }
 

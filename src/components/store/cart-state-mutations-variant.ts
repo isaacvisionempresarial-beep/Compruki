@@ -3,11 +3,7 @@ import { isSizeKind, type SizeKind } from "@/lib/catalog";
 import { sameLine, writeStoredLines, type CartLine } from "@/components/store/cart-state-storage";
 
 export function applyCartSetVariant(
-  setLines: Dispatch<SetStateAction<CartLine[]>>,
-  sku: string,
-  from: string,
-  to: string,
-  sizeKind?: SizeKind,
+  setLines: Dispatch<SetStateAction<CartLine[]>>, sku: string, from: string, to: string, sizeKind?: SizeKind,
 ) {
   setLines((current) => {
     if (from === to) return current;

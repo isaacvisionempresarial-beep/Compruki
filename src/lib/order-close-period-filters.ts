@@ -15,22 +15,13 @@ export function storeOrdersInPeriod<T extends CloseOrder>(orders: T[], period: P
   return orders.filter((order) => dateInSpan(order.createdAt, period, today));
 }
 
-export function orderTouchedInSpan(
-  order: Pick<CloseOrder, "createdAt" | "history">,
-  span: OrderSpan,
-  today = bogotaNow().slice(0, 10),
-) {
+export function orderTouchedInSpan(order: Pick<CloseOrder, "createdAt" | "history">, span: OrderSpan, today = bogotaNow().slice(0, 10)) {
   if (span === "todo") return true;
   if (dateInSpan(order.createdAt, span, today)) return true;
   return (order.history ?? []).some((event) => dateInSpan(event.at, span, today));
 }
 
-export function ordersInSpan<T extends CloseOrder>(
-  orders: T[],
-  span: OrderSpan,
-  today = bogotaNow().slice(0, 10),
-  basis: CloseBasis = "creados",
-) {
+export function ordersInSpan<T extends CloseOrder>(orders: T[], span: OrderSpan, today = bogotaNow().slice(0, 10), basis: CloseBasis = "creados") {
   if (span === "todo") return orders;
   if (basis === "movidos") return orders.filter((order) => orderTouchedInSpan(order, span, today));
   return storeOrdersInPeriod(orders, span, today);

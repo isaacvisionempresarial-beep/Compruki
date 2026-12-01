@@ -2,10 +2,7 @@
 
 import Link from "next/link";
 
-export function ProfitabilityResultsPanelIntro({
-  canManageOrderMoney,
-  periodShift,
-}: {
+export function ProfitabilityResultsPanelIntro({ canManageOrderMoney, periodShift }: {
   canManageOrderMoney: boolean;
   periodShift?: string;
 }) {

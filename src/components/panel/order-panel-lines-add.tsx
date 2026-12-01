@@ -14,9 +14,7 @@ export function AddProductForm({ order, products }: { order: StoreOrder; product
   const [addState, addAction, addPending] = useActionState(addOrderLineAction, initialState);
   const state = useOrderPanelLinesAddState(order, products);
 
-  if (products.length === 0) {
-    return <AddProductFormEmpty />;
-  }
+  if (products.length === 0) return <AddProductFormEmpty />;
 
   return (
     <form action={addAction} className="mt-3 grid gap-3 rounded-[10px] border border-line bg-canvas px-3 py-2">

@@ -24,12 +24,8 @@ export function blockedDropiAnswer(capability: DropiCapabilityId): DropiBlock {
 
 /** Adaptador local. Ningún método llama a Dropi ni devuelve datos inventados. */
 export const dropiAdapter = {
-  searchProducts: () => blockedDropiAnswer("searchProducts"),
-  getProduct: () => blockedDropiAnswer("getProduct"),
-  getAvailability: () => blockedDropiAnswer("getAvailability"),
-  quoteShipping: () => blockedDropiAnswer("quoteShipping"),
-  createOrder: () => blockedDropiAnswer("createOrder"),
-  getOrder: () => blockedDropiAnswer("getOrder"),
-  listOrders: () => blockedDropiAnswer("listOrders"),
-  getOrderStatuses: () => blockedDropiAnswer("getOrderStatuses"),
+  searchProducts: () => blockedDropiAnswer("searchProducts"), getProduct: () => blockedDropiAnswer("getProduct"),
+  getAvailability: () => blockedDropiAnswer("getAvailability"), quoteShipping: () => blockedDropiAnswer("quoteShipping"),
+  createOrder: () => blockedDropiAnswer("createOrder"), getOrder: () => blockedDropiAnswer("getOrder"),
+  listOrders: () => blockedDropiAnswer("listOrders"), getOrderStatuses: () => blockedDropiAnswer("getOrderStatuses"),
 };

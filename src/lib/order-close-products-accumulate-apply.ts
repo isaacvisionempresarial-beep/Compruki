@@ -1,7 +1,8 @@
 import { lineMargin, orderRealizedMargin, recordedReturnFreight } from "@/lib/order-costs";
 import type { SizeGuide } from "@/lib/order-size";
 import type { CloseOrder, ProductResult } from "@/lib/order-close-types";
-import { CLOSE_CONFIRMED, sizeBucketLabel } from "@/lib/order-close-products-helpers";
+import { CLOSE_CONFIRMED } from "@/lib/order-close-products-helpers";
+import { addSizeBucket } from "@/lib/order-close-products-accumulate-size";
 
 export function applyProductLineTotals(current: ProductResult, order: CloseOrder, line: CloseOrder["lines"][number], source: ProductResult["sources"][number], guides: SizeGuide[]) {
   const returned = order.status === "devuelto";
@@ -26,11 +27,5 @@ export function applyProductLineTotals(current: ProductResult, order: CloseOrder
     current.returnedUnits += line.quantity; current.returnedAmount += amount;
     if (order.lines.length === 1) current.returnFreight += recordedReturnFreight(order);
   }
-  const label = sizeBucketLabel(line, guides.find((item) => item.sku === line.sku));
-  if (label && (confirmed || returned)) {
-    const bucket = current.sizes.find((item) => item.label === label) ?? { label, confirmedUnits: 0, returnedUnits: 0 };
-    if (!current.sizes.includes(bucket)) current.sizes.push(bucket);
-    if (confirmed) bucket.confirmedUnits += line.quantity;
-    if (returned) bucket.returnedUnits += line.quantity;
-  }
+  addSizeBucket(current, line, guides, confirmed, returned);
 }

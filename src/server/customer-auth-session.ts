@@ -1,10 +1,7 @@
 import { redirect } from "next/navigation";
 import type { CustomerSession } from "@/server/customer-auth-types";
 import { ensureCustomerProfile } from "@/server/customer-auth-session-ensure";
-import {
-  getAuthUser,
-  userHasPanelMembership,
-} from "@/server/customer-auth-session-membership";
+import { getAuthUser, userHasPanelMembership } from "@/server/customer-auth-session-membership";
 
 export { ensureCustomerProfile } from "@/server/customer-auth-session-ensure";
 export { getAuthUser, userHasPanelMembership } from "@/server/customer-auth-session-membership";
@@ -26,9 +23,7 @@ export async function requireCustomerSession(nextPath = "/tienda/pagar"): Promis
   const session = await getCustomerSession();
   if (!session) {
     const user = await getAuthUser();
-    if (user && (await userHasPanelMembership(user.id))) {
-      redirect("/panel");
-    }
+    if (user && (await userHasPanelMembership(user.id))) redirect("/panel");
     const next = encodeURIComponent(nextPath.startsWith("/") ? nextPath : `/${nextPath}`);
     redirect(`/tienda/cuenta?next=${next}`);
   }

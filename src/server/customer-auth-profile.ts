@@ -1,18 +1,13 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 
-export async function updateCustomerProfile(
-  userId: string,
-  patch: { displayName?: string; phone?: string; emailOrderUpdates?: boolean },
-) {
+export async function updateCustomerProfile(userId: string, patch: { displayName?: string; phone?: string; emailOrderUpdates?: boolean }) {
   const supabase = createAdminSupabase();
   const row: Record<string, unknown> = { updated_at: new Date().toISOString() };
   if (patch.displayName !== undefined) row.display_name = patch.displayName.trim().replace(/\s+/g, " ").slice(0, 80);
   if (patch.phone !== undefined) row.phone = patch.phone.replace(/\D/g, "").slice(0, 10);
   if (patch.emailOrderUpdates !== undefined) row.email_order_updates = patch.emailOrderUpdates;
-  const { data, error } = await supabase
-    .from("customer_profiles").update(row).eq("user_id", userId)
-    .select("user_id, phone").maybeSingle();
+  const { data, error } = await supabase.from("customer_profiles").update(row).eq("user_id", userId).select("user_id, phone").maybeSingle();
   if (error) return { error: error.message };
   if (!data?.user_id) {
     const tenantId = await getPilotTenantId();

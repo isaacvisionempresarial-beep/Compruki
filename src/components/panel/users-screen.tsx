@@ -13,23 +13,19 @@ export function UsersScreen({ initialMembers, initialRoles, actorUserId }: Users
   const actions = useUsersScreenActions();
   const { members, roles } = mergeTeamFromActions(actions.actionStates, initialMembers, initialRoles);
   const { error: feedbackError, ok: feedbackOk } = teamFeedback(actions.actionStates);
-  const activeRoles = useMemo(() => roles.filter((role) => role.active), [roles]);
-  const initialSelectedRoleId = activeRoles[0]?.id ?? roles[0]?.id ?? "";
+  const activeRoles = useMemo(() => roles.filter((role) => role.active), [roles]); const initialSelectedRoleId = activeRoles[0]?.id ?? roles[0]?.id ?? "";
 
   return (
     <div className="mx-auto max-w-[1100px] pb-8">
       <UsersScreenHeader feedbackError={feedbackError} feedbackOk={feedbackOk} />
       <UsersMembersPanel
-        members={members} activeRoles={activeRoles} actorUserId={actorUserId}
-        roleUpdateAction={actions.roleUpdateAction} updatingRole={actions.updatingRole}
-        resendAction={actions.resendAction} resending={actions.resending}
-        removeAction={actions.removeAction} removing={actions.removing}
+        members={members} activeRoles={activeRoles} actorUserId={actorUserId} roleUpdateAction={actions.roleUpdateAction} updatingRole={actions.updatingRole}
+        resendAction={actions.resendAction} resending={actions.resending} removeAction={actions.removeAction} removing={actions.removing}
       />
       <UsersInvitePanel inviteAction={actions.inviteAction} inviting={actions.inviting} activeRoles={activeRoles} />
       <UsersRolesPanel
-        roles={roles} activeRoles={activeRoles} saveRoleAction={actions.saveRoleAction}
-        savingRole={actions.savingRole} createAction={actions.createAction} creating={actions.creating}
-        initialSelectedRoleId={initialSelectedRoleId}
+        roles={roles} activeRoles={activeRoles} saveRoleAction={actions.saveRoleAction} savingRole={actions.savingRole}
+        createAction={actions.createAction} creating={actions.creating} initialSelectedRoleId={initialSelectedRoleId}
       />
     </div>
   );

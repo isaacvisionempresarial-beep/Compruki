@@ -11,13 +11,8 @@ export async function countOrdersByStatusColumn(): Promise<OrderStatusCount[] | 
     const { data, error } = await supabase.from("orders").select("status").eq("tenant_id", tenantId);
     if (error) return null;
     const map = new Map<string, number>();
-    for (const row of data ?? []) {
-      const status = String(row.status || "pendiente_confirmacion");
-      map.set(status, (map.get(status) ?? 0) + 1);
-    }
-    return [...map.entries()]
-      .map(([status, count]) => ({ status, count }))
-      .sort((a, b) => a.status.localeCompare(b.status, "es"));
+    for (const row of data ?? []) { const status = String(row.status || "pendiente_confirmacion"); map.set(status, (map.get(status) ?? 0) + 1); }
+    return [...map.entries()].map(([status, count]) => ({ status, count })).sort((a, b) => a.status.localeCompare(b.status, "es"));
   } catch {
     return null;
   }

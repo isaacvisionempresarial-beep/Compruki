@@ -5,15 +5,11 @@ import { normalizePhone } from "@/lib/order-checkout-normalize";
 
 const REPEAT_WINDOW_MS = 30 * 60 * 1000;
 
-function samePlace(value: string) {
-  return value.trim().replace(/\s+/g, " ").toLocaleLowerCase("es");
-}
+const samePlace = (value: string) => value.trim().replace(/\s+/g, " ").toLocaleLowerCase("es");
 
 function lineKey(lines: Array<{ sku: string; quantity: number; variant?: string }>) {
-  return lines
-    .map((line) => `${line.sku.trim().toUpperCase()}|${(line.variant ?? "").trim().toLocaleLowerCase("es")}|${line.quantity}`)
-    .sort()
-    .join(";");
+  const key = (line: (typeof lines)[number]) => `${line.sku.trim().toUpperCase()}|${(line.variant ?? "").trim().toLocaleLowerCase("es")}|${line.quantity}`;
+  return lines.map(key).sort().join(";");
 }
 
 /** Mismo celular, dirección y productos, todavía pendiente y dejado en la última media hora. */
@@ -22,8 +18,7 @@ export function pendingCheckoutMatch(
     status: OrderStatus; phone: string; city: string; address: string; department?: string;
     lines: Array<{ sku: string; quantity: number; variant?: string }>; createdAt: string;
   },
-  input: CheckoutInput,
-  nowIso: string,
+  input: CheckoutInput, nowIso: string,
 ) {
   if (order.status !== "pendiente_confirmacion") return false;
   if (order.phone !== normalizePhone(input.phone)) return false;

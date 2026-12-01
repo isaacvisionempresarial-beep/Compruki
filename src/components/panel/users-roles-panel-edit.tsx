@@ -8,10 +8,7 @@ export function UsersRolesPanelEdit({ selectedRole, saveRoleAction, savingRole }
     <form key={selectedRole.id} action={saveRoleAction} className="mt-4 space-y-3">
       <input type="hidden" name="roleId" value={selectedRole.id} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="grid gap-1 text-sm">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Nombre</span>
-          <input name="label" defaultValue={selectedRole.label} required className="h-10 rounded-[10px] border border-line bg-canvas px-3" />
-        </label>
+        <label className="grid gap-1 text-sm"><span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Nombre</span><input name="label" defaultValue={selectedRole.label} required className="h-10 rounded-[10px] border border-line bg-canvas px-3" /></label>
         <label className="grid gap-1 text-sm">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Estado</span>
           <select name="active" defaultValue={selectedRole.active ? "true" : "false"} disabled={selectedRole.key === "owner"} className="h-10 rounded-[10px] border border-line bg-canvas px-2 disabled:opacity-60">
@@ -20,10 +17,7 @@ export function UsersRolesPanelEdit({ selectedRole, saveRoleAction, savingRole }
           </select>
         </label>
       </div>
-      <label className="grid gap-1 text-sm">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Descripción</span>
-        <input name="description" defaultValue={selectedRole.description} className="h-10 rounded-[10px] border border-line bg-canvas px-3" />
-      </label>
+      <label className="grid gap-1 text-sm"><span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Descripción</span><input name="description" defaultValue={selectedRole.description} className="h-10 rounded-[10px] border border-line bg-canvas px-3" /></label>
       <UsersRolesPanelEditPerms selectedRole={selectedRole} />
       <button type="submit" disabled={savingRole} className="h-10 rounded-[10px] bg-ink px-4 text-sm font-semibold text-canvas disabled:opacity-50">
         {savingRole ? "Guardando…" : "Guardar rol"}

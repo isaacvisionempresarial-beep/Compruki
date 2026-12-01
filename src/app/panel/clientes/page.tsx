@@ -7,8 +7,7 @@ import { hasPermission, requirePanelAccess } from "@/server/panel-auth";
 import { loadClientesPageData } from "@/app/panel/clientes/clientes-page-load";
 
 export const metadata: Metadata = {
-  title: "Clientes",
-  description: "CRM con pipeline Lead → Postventa, cuentas de tienda e Inbox WhatsApp.",
+  title: "Clientes", description: "CRM con pipeline Lead → Postventa, cuentas de tienda e Inbox WhatsApp.",
 };
 
 export const dynamic = "force-dynamic";

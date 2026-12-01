@@ -1,9 +1,6 @@
 "use client";
 
-export function ContentCreatorPanelHeader({
-  canTurnOn,
-  enabled,
-}: {
+export function ContentCreatorPanelHeader({ canTurnOn, enabled }: {
   canTurnOn: boolean;
   enabled: boolean;
 }) {

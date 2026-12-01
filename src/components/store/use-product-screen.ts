@@ -6,10 +6,7 @@ import { useCart } from "@/components/store/cart-state";
 import { productScreenDerived } from "@/components/store/use-product-screen-derived";
 import { useProductScreenActions } from "@/components/store/use-product-screen-actions";
 import { packProductScreenReturn } from "@/components/store/use-product-screen-return";
-import {
-  useProductScreenBeneficiosFlag,
-  useProductScreenCampaign,
-} from "@/components/store/use-product-screen-effects";
+import { useProductScreenBeneficiosFlag, useProductScreenCampaign } from "@/components/store/use-product-screen-effects";
 import { useProductScreenState } from "@/components/store/use-product-screen-state";
 
 export function useProductScreen(product: PublicProduct, fromCampaign: boolean) {
@@ -26,14 +23,8 @@ export function useProductScreen(product: PublicProduct, fromCampaign: boolean) 
   useProductScreenBeneficiosFlag(derived.pieces.length);
 
   const actions = useProductScreenActions({
-    product,
-    quantity: state.quantity,
-    variant: state.variant,
-    needsSizeChoice: derived.needsSizeChoice,
-    cart,
-    router,
-    setVariantError: state.setVariantError,
-    setAdded: state.setAdded,
+    product, quantity: state.quantity, variant: state.variant, needsSizeChoice: derived.needsSizeChoice,
+    cart, router, setVariantError: state.setVariantError, setAdded: state.setAdded,
   });
 
   return packProductScreenReturn({ ...state, derived, already, actions });

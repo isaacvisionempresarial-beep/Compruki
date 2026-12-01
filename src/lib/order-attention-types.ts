@@ -2,10 +2,7 @@ import type { OrderStatus } from "@/lib/demo-data";
 import type { CostLine } from "@/lib/order-costs";
 
 export type AttentionOrder = {
-  id: string;
-  number: string;
-  status: OrderStatus;
-  collected: boolean;
+  id: string; number: string; status: OrderStatus; collected: boolean;
   customerName: string; phone: string; city: string; address: string; reference: string;
   createdAt: string;
   department?: string;

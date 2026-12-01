@@ -4,15 +4,9 @@ import { CatalogProductRow } from "@/components/panel/catalog-product-row";
 import { CatalogListSectionBodyEmpty } from "@/components/panel/catalog-list-section-body-empty";
 import type { CatalogListSectionBodyProps } from "@/components/panel/catalog-list-section-body-props";
 
-export function CatalogListSectionBody({
-  products, searched, visible, filter, query, canManageCommerce, skusInOrders, holds, rowDrift, openQuestionCounts,
-}: CatalogListSectionBodyProps) {
+export function CatalogListSectionBody({ products, searched, visible, filter, query, canManageCommerce, skusInOrders, holds, rowDrift, openQuestionCounts }: CatalogListSectionBodyProps) {
   if (visible.length === 0) {
-    return (
-      <CatalogListSectionBodyEmpty
-        products={products} searched={searched} filter={filter} query={query} canManageCommerce={canManageCommerce}
-      />
-    );
+    return <CatalogListSectionBodyEmpty products={products} searched={searched} filter={filter} query={query} canManageCommerce={canManageCommerce} />;
   }
 
   return (

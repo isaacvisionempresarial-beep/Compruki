@@ -8,13 +8,8 @@ export function buildEnvHealthChecks(): HealthChecks {
   return {
     siteUrl: Boolean(process.env.NEXT_PUBLIC_SITE_URL?.trim()),
     supabaseUrl: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()),
-    supabaseAnon: Boolean(
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
-        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim(),
-    ),
-    serviceRole: Boolean(
-      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim(),
-    ),
+    supabaseAnon: Boolean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim()),
+    serviceRole: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim()),
     tenantPilot: false, productQuestions: false, followupTasks: false, customerProfiles: false,
     whatsappTables: false, whatsappInbox: false, whatsappBotFaq: false, quickReplies: false,
     whatsappMetaEnv: metaWaConfigured(),

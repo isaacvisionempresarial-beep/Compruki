@@ -5,24 +5,17 @@ import { isInboxArrivalChimeMuted, unlockInboxArrivalChime } from "@/lib/inbox-a
 import type { InboxArrivalNotice } from "@/components/panel/use-inbox-arrival-types";
 
 export function useInboxArrivalEffects({ unreadTotal, arrivalNotice, setArrivalNotice, setNotifyOffer, setChimeMuted }: {
-  unreadTotal: number;
-  arrivalNotice: InboxArrivalNotice | null;
-  setArrivalNotice: (notice: InboxArrivalNotice | null) => void;
-  setNotifyOffer: (offer: boolean) => void;
-  setChimeMuted: (muted: boolean) => void;
+  unreadTotal: number; arrivalNotice: InboxArrivalNotice | null; setArrivalNotice: (notice: InboxArrivalNotice | null) => void;
+  setNotifyOffer: (offer: boolean) => void; setChimeMuted: (muted: boolean) => void;
 }) {
   useEffect(() => {
     if (typeof window === "undefined" || !("Notification" in window)) return;
     setNotifyOffer(Notification.permission === "default");
   }, [setNotifyOffer]);
 
-  useEffect(() => {
-    setChimeMuted(isInboxArrivalChimeMuted());
-  }, [setChimeMuted]);
+  useEffect(() => { setChimeMuted(isInboxArrivalChimeMuted()); }, [setChimeMuted]);
 
-  useEffect(() => {
-    unlockInboxArrivalChime();
-  }, []);
+  useEffect(() => { unlockInboxArrivalChime(); }, []);
 
   useEffect(() => {
     if (!arrivalNotice) return;

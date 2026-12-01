@@ -13,16 +13,7 @@ export function useInboxQueues({
 
   const visible = useMemo(
     () =>
-      filterVisibleConversations({
-        conversations,
-        filter,
-        stageFilter,
-        actorUserId,
-        query,
-        panelQuery,
-        nowTick,
-        crmById,
-      }),
+      filterVisibleConversations({ conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById }),
     [conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById],
   );
 

@@ -7,10 +7,7 @@ export function UsersInvitePanelForm({ inviteAction, inviting, activeRoles }: Us
     <form action={inviteAction} className="mt-3 grid gap-3 sm:grid-cols-[1fr_10rem_auto]">
       <label className="grid gap-1 text-sm sm:col-span-1">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Correo</span>
-        <input
-          name="email" type="email" required placeholder="operador@tucomercio.com"
-          className="h-10 rounded-[10px] border border-line bg-canvas px-3"
-        />
+        <input name="email" type="email" required placeholder="operador@tucomercio.com" className="h-10 rounded-[10px] border border-line bg-canvas px-3" />
       </label>
       <label className="grid gap-1 text-sm">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Rol</span>
@@ -23,10 +20,7 @@ export function UsersInvitePanelForm({ inviteAction, inviting, activeRoles }: Us
         </select>
       </label>
       <div className="flex items-end">
-        <button
-          type="submit" disabled={inviting || activeRoles.length === 0}
-          className="h-10 w-full rounded-[10px] bg-ink px-4 text-sm font-semibold text-canvas disabled:opacity-50 sm:w-auto"
-        >
+        <button type="submit" disabled={inviting || activeRoles.length === 0} className="h-10 w-full rounded-[10px] bg-ink px-4 text-sm font-semibold text-canvas disabled:opacity-50 sm:w-auto">
           {inviting ? "Enviando…" : "Invitar"}
         </button>
       </div>

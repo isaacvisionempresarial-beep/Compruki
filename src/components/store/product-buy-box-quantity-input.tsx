@@ -1,10 +1,6 @@
-export function ProductBuyBoxQuantityInput({
-  quantity,
-  onQuantityChange,
-}: {
-  quantity: number;
-  onQuantityChange: (value: number) => void;
-}) {
+type Props = { quantity: number; onQuantityChange: (value: number) => void };
+
+export function ProductBuyBoxQuantityInput({ quantity, onQuantityChange }: Props) {
   return (
     <input
       id="cantidad"

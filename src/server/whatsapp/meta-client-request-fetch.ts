@@ -4,10 +4,7 @@ import { formatMetaReject } from "@/server/whatsapp/meta-client-request-errors";
 
 export const DEFAULT_TIMEOUT_MS = 12_000;
 
-export async function metaFetchOnce(
-  env: Pick<MetaWaEnv, "accessToken" | "graphVersion">, path: string, method: "GET" | "POST",
-  payload: unknown | undefined, accessToken: string,
-): Promise<{ response: Response; data: MetaJson } | { networkError: true }> {
+export async function metaFetchOnce(env: Pick<MetaWaEnv, "accessToken" | "graphVersion">, path: string, method: "GET" | "POST", payload: unknown | undefined, accessToken: string): Promise<{ response: Response; data: MetaJson } | { networkError: true }> {
   const form = payload instanceof URLSearchParams;
   try {
     const response = await fetch(`https://graph.facebook.com/${env.graphVersion}/${path}`, {

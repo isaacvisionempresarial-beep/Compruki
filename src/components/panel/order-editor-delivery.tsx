@@ -1,16 +1,7 @@
-import {
-  BuyerNoteReview,
-  ClosedDepartmentForm,
-  DeliveryForm,
-} from "@/components/panel/order-panel-forms";
+import { BuyerNoteReview, ClosedDepartmentForm, DeliveryForm } from "@/components/panel/order-panel-forms";
 import { OrderEditorDeliveryMatches } from "@/components/panel/order-editor-delivery-matches";
 import { OrderEditorDeliverySummary } from "@/components/panel/order-editor-delivery-summary";
-import {
-  canEditDelivery,
-  needsClosedDepartment,
-  samePhoneMatches,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { canEditDelivery, needsClosedDepartment, samePhoneMatches, type StoreOrder } from "@/lib/store-order";
 
 export function OrderEditorDelivery({ order, orders }: { order: StoreOrder; orders: StoreOrder[] }) {
   const phoneMatches = samePhoneMatches(order, orders);

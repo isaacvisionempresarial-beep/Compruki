@@ -11,17 +11,8 @@ export function InboxThreadMessageBubbleAuthor({ msg }: { msg: InboxMessage }) {
 
   return (
     <p
-      className={cx(
-        "mb-0.5 text-[9px] font-bold tracking-wide uppercase",
-        failed ? "text-on-dark/70" : "text-canvas/70",
-      )}
-      title={
-        author.kind === "bot"
-          ? "Respuesta automática del bot"
-          : author.kind === "human"
-            ? `Enviado por ${msg.createdBy.trim()}`
-            : "Enviado desde el panel"
-      }
+      className={cx("mb-0.5 text-[9px] font-bold tracking-wide uppercase", failed ? "text-on-dark/70" : "text-canvas/70")}
+      title={author.kind === "bot" ? "Respuesta automática del bot" : author.kind === "human" ? `Enviado por ${msg.createdBy.trim()}` : "Enviado desde el panel"}
     >
       {author.kind === "bot"
         ? "Bot"

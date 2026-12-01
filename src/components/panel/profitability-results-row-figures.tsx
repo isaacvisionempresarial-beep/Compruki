@@ -8,11 +8,7 @@ import { ResultFigure } from "@/components/panel/profitability-results-figure";
 export function ProfitabilityResultRowFigures({ row }: { row: ProductResult }) {
   return (
     <>
-      <ResultFigure
-        label="Estimado"
-        value={figureValue(row.confirmedUnits, row.estimatedMissingUnits, row.estimatedMargin)}
-        detail={`${confirmedLabel(row.confirmedUnits)}. Total guardado ${formatCop(row.confirmedAmount)}.`}
-      />
+      <ResultFigure label="Estimado" value={figureValue(row.confirmedUnits, row.estimatedMissingUnits, row.estimatedMargin)} detail={`${confirmedLabel(row.confirmedUnits)}. Total guardado ${formatCop(row.confirmedAmount)}.`} />
       <ResultFigure
         label="Utilidad"
         value={figureValue(row.realizedUnits, row.realizedMissingUnits, row.realizedMargin)}
@@ -23,13 +19,8 @@ export function ProfitabilityResultRowFigures({ row }: { row: ProductResult }) {
         }
       />
       <ResultFigure
-        label="Devuelto"
-        value={formatCop(row.returnedAmount)}
-        detail={
-          row.returnFreight > 0
-            ? `${unitLabel(row.returnedUnits)}. Total guardado. Flete ${formatCop(row.returnFreight)} resta de la utilidad.`
-            : `${unitLabel(row.returnedUnits)}. Total guardado. No entra a la utilidad.`
-        }
+        label="Devuelto" value={formatCop(row.returnedAmount)}
+        detail={`${unitLabel(row.returnedUnits)}. Total guardado. ${row.returnFreight > 0 ? `Flete ${formatCop(row.returnFreight)} resta de la utilidad.` : "No entra a la utilidad."}`}
       />
     </>
   );

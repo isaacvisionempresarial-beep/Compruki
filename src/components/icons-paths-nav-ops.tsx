@@ -2,14 +2,7 @@ import type { ReactNode } from "react";
 import type { IconName } from "@/components/icons-types";
 
 export const NAV_OPS_PATHS: Pick<Record<IconName, ReactNode>, "chart" | "link" | "settings" | "logout"> = {
-  chart: (
-    <>
-      <path d="M4 19.2h16" />
-      <path d="M7.5 19.2v-5.2" />
-      <path d="M12 19.2V7.6" />
-      <path d="M16.5 19.2v-7.4" />
-    </>
-  ),
+  chart: <><path d="M4 19.2h16" /><path d="M7.5 19.2v-5.2" /><path d="M12 19.2V7.6" /><path d="M16.5 19.2v-7.4" /></>,
   link: (
     <>
       <path d="M10 13.2 13.8 9.4" />

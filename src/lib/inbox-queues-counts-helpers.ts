@@ -1,8 +1,6 @@
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function inboxCountRow(
-  partial: Partial<InboxConversation> & Pick<InboxConversation, "id">,
-): InboxConversation {
+export function inboxCountRow(partial: Partial<InboxConversation> & Pick<InboxConversation, "id">): InboxConversation {
   return {
     phone: "573001112233",
     contactName: "Ana",
@@ -19,16 +17,6 @@ export function inboxCountRow(
 }
 
 export const SERVER_BADGES = {
-  mine: 0,
-  unassigned: 0,
-  unread: 9,
-  awaiting: 5,
-  urgent: 0,
-  template: 0,
-  bot: 0,
-  crm: 0,
-  overdue: 0,
-  crmhigh: 0,
-  crmmine: 0,
-  crmtoday: 0,
+  mine: 0, unassigned: 0, unread: 9, awaiting: 5, urgent: 0, template: 0,
+  bot: 0, crm: 0, overdue: 0, crmhigh: 0, crmmine: 0, crmtoday: 0,
 };

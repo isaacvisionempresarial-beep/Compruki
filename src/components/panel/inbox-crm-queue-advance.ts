@@ -20,15 +20,10 @@ export function createInboxCrmQueueAdvance({ filter, actorUserId, setCrmFocusId,
     const next = filterCrmAdvanceQueue(state, prefer, actorUserId).find((row) => row.id !== state.activeId) ?? null;
     if (!next) {
       const fallback = prefer !== "crm" ? sortConversationsByCrm(state.conversations, state.crmById).find((row) => row.id !== state.activeId) : undefined;
-      if (fallback) {
-        setQueueNotice(crmQueueFallbackNotice(prefer));
-        openCrmQueue(fallback.id, "crm");
-        return;
-      }
+      if (fallback) { setQueueNotice(crmQueueFallbackNotice(prefer)); openCrmQueue(fallback.id, "crm"); return; }
       setQueueNotice(crmQueueExhaustedNotice(prefer));
       return;
     }
-    setQueueNotice(null);
-    openCrmQueue(next.id, prefer);
+    setQueueNotice(null); openCrmQueue(next.id, prefer);
   };
 }

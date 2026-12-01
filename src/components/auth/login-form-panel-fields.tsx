@@ -23,9 +23,7 @@ export function LoginFormPanelFields({ onRecover }: { onRecover: () => void }) {
         />
       </LoginField>
       <LoginFormPanelFieldsPassword visible={visible} onToggleVisible={() => setVisible((current) => !current)} hasError={Boolean(state.error)} />
-      {state.error ? (
-        <p id="login-error" role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p>
-      ) : null}
+      {state.error ? <p id="login-error" role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">{state.error}</p> : null}
       <LoginFormPanelFieldsSubmit pending={pending} />
       <LoginFormPanelFieldsFooter onRecover={onRecover} />
     </form>

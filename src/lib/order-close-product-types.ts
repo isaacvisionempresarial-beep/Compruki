@@ -1,10 +1,6 @@
 import type { OrderStatus } from "@/lib/demo-data";
 
-export type SizeCount = {
-  label: string;
-  confirmedUnits: number;
-  returnedUnits: number;
-};
+export type SizeCount = { label: string; confirmedUnits: number; returnedUnits: number };
 
 export type ProductSource = {
   number: string;

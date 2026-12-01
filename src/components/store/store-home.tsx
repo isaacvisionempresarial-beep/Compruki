@@ -10,11 +10,8 @@ import { useStoreHomeFilters } from "@/components/store/store-home-filters";
 
 export function StoreHome({ products, identity }: { products: PublicProduct[]; identity: StoreIdentity }) {
   const tagline = storePublicTagline(identity);
-  const contactHref = identity.whatsapp
-    ? whatsAppHref(identity.whatsapp, `Hola. Escribo por ${identity.name}.`)
-    : null;
-  const { query, setQuery, category, setCategory, categories, hasUncategorized, visible } =
-    useStoreHomeFilters(products);
+  const contactHref = identity.whatsapp ? whatsAppHref(identity.whatsapp, `Hola. Escribo por ${identity.name}.`) : null;
+  const { query, setQuery, category, setCategory, categories, hasUncategorized, visible } = useStoreHomeFilters(products);
   const heroProduct = products.find((product) => product.hasImage) ?? products[0] ?? null;
 
   return (

@@ -10,8 +10,7 @@ import { loadMonthSpend, loadRecentRuns } from "@/server/agent-gateway-spend";
 import { loadAgentConfigs } from "@/server/agent-gateway-view-configs";
 
 export async function getAgentCenterView(): Promise<AgentCenterView> {
-  const configs = await loadAgentConfigs();
-  const configById = new Map(configs.map((row) => [row.agentId, row]));
+  const configById = new Map((await loadAgentConfigs()).map((row) => [row.agentId, row]));
 
   const [status, products, orders, recentRuns, monthSpend, pendingApprovals, productQuestionsReady, followupsReady] =
     await Promise.all([

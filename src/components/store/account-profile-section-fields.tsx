@@ -11,23 +11,10 @@ export function AccountProfileSectionFields({
   return (
     <>
       <AccountField label="Nombre" htmlFor="prof-name">
-        <input
-          id="prof-name"
-          name="name"
-          value={nameValue}
-          onChange={(event) => setNameValue(event.target.value)}
-          className={fieldClass}
-        />
+        <input id="prof-name" name="name" value={nameValue} onChange={(event) => setNameValue(event.target.value)} className={fieldClass} />
       </AccountField>
       <AccountField label="Celular" htmlFor="prof-phone" hint="10 dígitos, opcional.">
-        <input
-          id="prof-phone"
-          name="phone"
-          inputMode="tel"
-          value={phoneValue}
-          onChange={(event) => setPhoneValue(event.target.value)}
-          className={fieldClass}
-        />
+        <input id="prof-phone" name="phone" inputMode="tel" value={phoneValue} onChange={(event) => setPhoneValue(event.target.value)} className={fieldClass} />
       </AccountField>
       <AccountProfileSectionNotify notifyMail={notifyMail} setNotifyMail={setNotifyMail} />
       <AccountProfileSectionFeedback pending={pending} error={error} message={message} />

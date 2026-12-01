@@ -5,27 +5,8 @@ import type { InboxThreadActiveProps } from "@/components/panel/inbox-thread-pro
 
 type Props = Pick<
   InboxThreadActiveProps,
-  | "active"
-  | "setMobilePane"
-  | "renameAction"
-  | "renaming"
-  | "copyActivePhone"
-  | "phoneCopied"
-  | "assignAction"
-  | "assigning"
-  | "assigneeName"
-  | "activeFollowup"
-  | "assignees"
-  | "actorUserId"
-  | "takeOverAction"
-  | "takingOver"
-  | "filter"
-  | "stageAction"
-  | "staging"
-  | "followAction"
-  | "following"
-  | "crmById"
-  | "phoneKey"
+  | "active" | "setMobilePane" | "renameAction" | "renaming" | "copyActivePhone" | "phoneCopied" | "assignAction" | "assigning" | "assigneeName" | "activeFollowup"
+  | "assignees" | "actorUserId" | "takeOverAction" | "takingOver" | "filter" | "stageAction" | "staging" | "followAction" | "following" | "crmById" | "phoneKey"
 >;
 
 export function InboxThreadActiveHeader(props: Props) {

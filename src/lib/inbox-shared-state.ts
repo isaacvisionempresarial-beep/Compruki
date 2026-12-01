@@ -1,9 +1,9 @@
 /** Tipos y estado base del Inbox (sin UI). */
-import { type PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 import { inboxEmptyState, type InboxBundle } from "@/lib/inbox-shared-state-types";
 
 export { inboxEmptyState, type InboxBundle, type InboxFilterId, type InboxStageFilter } from "@/lib/inbox-shared-state-types";
+export { contextAfterSwitch } from "@/lib/inbox-shared-state-context";
 
 export function bundleFromAction(prev: InboxBundle, state: InboxActionState, mode: "always" | "keep"): InboxBundle {
   const useThread = mode === "always" || Boolean(state.activeId);
@@ -18,19 +18,5 @@ export function bundleFromAction(prev: InboxBundle, state: InboxActionState, mod
     activeFollowups: useThread ? state.activeFollowups : prev.activeFollowups,
     crmById: useList ? state.crmById : prev.crmById,
     ordersForId: useThread ? state.activeId : prev.ordersForId,
-  };
-}
-
-export function contextAfterSwitch(prev: InboxBundle, conversationId: string) {
-  if (prev.activeId === conversationId) {
-    const { activeOrders, activeOrderExtra, activeFollowup, activeFollowups, ordersForId } = prev;
-    return { activeOrders, activeOrderExtra, activeFollowup, activeFollowups, ordersForId };
-  }
-  return {
-    activeOrders: [] as import("@/lib/crm-contacts").PhoneOrderChip[],
-    activeOrderExtra: 0,
-    activeFollowup: null as PhoneFollowupChip | null,
-    activeFollowups: [] as PhoneFollowupChip[],
-    ordersForId: null as string | null,
   };
 }

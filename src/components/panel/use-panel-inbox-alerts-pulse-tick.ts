@@ -4,9 +4,7 @@ import { claimInboxArrivalSignal } from "@/lib/inbox-arrival-chime";
 import type { PanelInboxAlertsPulseTickArgs } from "@/components/panel/use-panel-inbox-alerts-pulse-tick-args";
 import type { PanelInboxPulse } from "@/components/panel/panel-inbox-alerts-types";
 
-export async function runPanelInboxAlertsPulseTick({
-  cancelled, pathname, prevUnread, primed, setToast,
-}: PanelInboxAlertsPulseTickArgs) {
+export async function runPanelInboxAlertsPulseTick({ cancelled, pathname, prevUnread, primed, setToast }: PanelInboxAlertsPulseTickArgs) {
   if (document.visibilityState !== "visible") return;
   try {
     const res = await fetch("/api/panel/inbox-pulse", { credentials: "same-origin", cache: "no-store" });

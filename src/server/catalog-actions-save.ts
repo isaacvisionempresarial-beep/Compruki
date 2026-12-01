@@ -23,14 +23,8 @@ export async function saveProductAction(_state: SaveProductState, formData: Form
   const result = await saveProduct(draft, access.actorName, media);
   if (result.error || !result.product) return fail(result.error ?? "No se pudo guardar el producto.");
   const savedSku = result.product.sku;
-  revalidatePath("/panel/catalogo");
-  revalidatePath(`/panel/catalogo/${savedSku}`);
-  revalidatePath("/panel/rentabilidad");
-  revalidatePath("/tienda");
-  revalidatePath(`/tienda/producto/${savedSku}`);
+  for (const path of ["/panel/catalogo", `/panel/catalogo/${savedSku}`, "/panel/rentabilidad", "/tienda", `/tienda/producto/${savedSku}`]) revalidatePath(path);
   const created = !String(formData.get("id") ?? "");
-  if (created || previousSku.trim().toUpperCase() !== savedSku) {
-    redirect(`/panel/catalogo/${savedSku}`);
-  }
+  if (created || previousSku.trim().toUpperCase() !== savedSku) redirect(`/panel/catalogo/${savedSku}`);
   return { error: null, productId: result.product.id, message: savedProductMessage(before, result.product) };
 }

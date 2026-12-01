@@ -5,12 +5,7 @@ export { buildHistoryNote } from "@/server/catalog-store-mutate-save-build-histo
 
 const cashNote = "No es dinero cobrado. Los pedidos ya anotados siguen con sus cifras.";
 
-export function appendProductHistory(
-  next: CatalogProduct,
-  current: CatalogProduct | undefined,
-  note: string,
-  actorName: string,
-): CatalogProduct {
+export function appendProductHistory(next: CatalogProduct, current: CatalogProduct | undefined, note: string, actorName: string): CatalogProduct {
   if (!current || note) {
     const summary = note ? `${note} ${cashNote}` : `Alta del producto. ${cashNote}`;
     return {
@@ -20,14 +15,8 @@ export function appendProductHistory(
         {
           id: `his_${randomUUID().slice(0, 8)}`,
           changedAt: bogotaNow(),
-          actorName,
-          price: next.price,
-          cost: next.cost,
-          shipping: next.shipping,
-          commissions: next.commissions,
-          published: next.published,
-          available: next.available,
-          summary,
+          actorName, price: next.price, cost: next.cost, shipping: next.shipping,
+          commissions: next.commissions, published: next.published, available: next.available, summary,
         },
       ],
     };

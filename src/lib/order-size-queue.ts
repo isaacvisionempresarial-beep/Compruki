@@ -7,19 +7,8 @@ import { readyToConfirm } from "@/lib/order-size-gaps";
 
 export { pendingSizeHoldPhrase, pendingSizeHolds } from "@/lib/order-size-queue-holds";
 
-type SizeOrder = {
-  status: OrderStatus;
-  lines: Array<{
-    sku: string;
-    title: string;
-    variant?: string;
-    sizeKind?: SizeKind;
-    unitCost?: number;
-    unitShipping?: number;
-    unitCommissions?: number;
-  }>;
-  department?: string;
-};
+type SizeLine = { sku: string; title: string; variant?: string; sizeKind?: SizeKind; unitCost?: number; unitShipping?: number; unitCommissions?: number };
+type SizeOrder = { status: OrderStatus; lines: SizeLine[]; department?: string };
 
 export function lineName(line: { title: string; variant?: string; sizeKind?: SizeKind }) {
   const choice = sizeChoiceLabel(line.sizeKind, line.variant ?? "");

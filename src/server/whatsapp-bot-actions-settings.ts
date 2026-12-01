@@ -10,12 +10,10 @@ export async function runBotMaintenanceAction(_prev: BotPanelState, _formData: F
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   try {
     const result = await runWhatsAppBotMaintenance(access.tenantId, { reengageLimit: 20, handoffLimit: 30 });
-    revalidatePath("/panel/whatsapp");
-    revalidatePath("/panel/inbox");
+    for (const path of ["/panel/whatsapp", "/panel/inbox"]) revalidatePath(path);
     return { error: null, ok: `Retoma: ${result.reengage.sent} envío(s) · Handoff→CRM: ${result.handoffs.escalated} caso(s).` };
   } catch (error) {
-    const message = error instanceof Error ? error.message.slice(0, 160) : "No se pudo ejecutar retoma.";
-    return { error: message, ok: null };
+    return { error: error instanceof Error ? error.message.slice(0, 160) : "No se pudo ejecutar retoma.", ok: null };
   }
 }
 
@@ -24,14 +22,11 @@ export async function updateWhatsAppBotSettingsAction(_prev: BotPanelState, form
   if (!access) return { error: "Sin permiso WhatsApp.", ok: null };
   const result = await updateWhatsAppBotSettings({
     enabled: formData.getAll("enabled").map(String).includes("1"),
-    handoffRetryMinutes: Number(formData.get("handoffRetryMinutes") || 15),
-    handoffEscalateMinutes: Number(formData.get("handoffEscalateMinutes") || 45),
-    dailySendCap: Number(formData.get("dailySendCap") || 200),
-    reengageEnabled: formData.getAll("reengageEnabled").map(String).includes("1"),
+    handoffRetryMinutes: Number(formData.get("handoffRetryMinutes") || 15), handoffEscalateMinutes: Number(formData.get("handoffEscalateMinutes") || 45),
+    dailySendCap: Number(formData.get("dailySendCap") || 200), reengageEnabled: formData.getAll("reengageEnabled").map(String).includes("1"),
     reengageHoursBeforeClose: Number(formData.get("reengageHoursBeforeClose") || 2),
   });
   if (result.error) return { error: result.error, ok: null };
-  revalidatePath("/panel/whatsapp");
-  revalidatePath("/panel/agentes");
+  for (const path of ["/panel/whatsapp", "/panel/agentes"]) revalidatePath(path);
   return { error: null, ok: "Bot actualizado." };
 }

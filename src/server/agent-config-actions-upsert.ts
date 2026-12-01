@@ -2,11 +2,9 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import type { SaveAgentConfigState } from "@/server/agent-config-actions-ids";
 
-export async function upsertAgentConfig(input: {
-  agentId: string;
-  enabled: boolean; monthlyBudgetCop: number;
-  notes: string;
-}): Promise<SaveAgentConfigState | null> {
+type AgentConfigInput = { agentId: string; enabled: boolean; monthlyBudgetCop: number; notes: string };
+
+export async function upsertAgentConfig(input: AgentConfigInput): Promise<SaveAgentConfigState | null> {
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
@@ -25,8 +23,7 @@ export async function upsertAgentConfig(input: {
 
     if (error) {
       const missing = error.message.includes("schema cache") || error.message.includes("does not exist");
-      const missingMsg = "Falta la tabla agent_configs. Ejecuta supabase/migrations/004_agents.sql.";
-      return { error: missing ? missingMsg : error.message, message: null };
+      return { error: missing ? "Falta la tabla agent_configs. Ejecuta supabase/migrations/004_agents.sql." : error.message, message: null };
     }
   } catch (error) {
     return { error: error instanceof Error ? error.message : "No se pudo guardar la configuración.", message: null };

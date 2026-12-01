@@ -1,10 +1,7 @@
 import { DROPI_MCP_HOST, DROPI_OAUTH_HOST, officialDropiHost } from "@/lib/dropi-provider";
 import { authorizationHosts, fetchOfficialJson, metadataUrlFromMcp } from "@/server/dropi-read-auth-fetch";
 import type { DropiAdvertisement } from "@/server/dropi-read-types";
-import {
-  advertisementMissingDocument, advertisementNamedHost, advertisementNoAuthServer,
-  advertisementTimeout, advertisementUnusable,
-} from "@/server/dropi-read-auth-advertisement-states";
+import { advertisementMissingDocument, advertisementNamedHost, advertisementNoAuthServer, advertisementTimeout, advertisementUnusable } from "@/server/dropi-read-auth-advertisement-states";
 
 export async function readAuthorizationAdvertisement(): Promise<DropiAdvertisement> {
   const headerUrl = await metadataUrlFromMcp();

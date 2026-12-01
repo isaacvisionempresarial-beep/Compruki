@@ -11,16 +11,8 @@ export function AccountAuthRecover({ onBack }: { onBack: () => void }) {
       <AccountField label="Correo" htmlFor="rec-email">
         <input id="rec-email" name="email" type="email" required autoComplete="email" className={fieldClass} />
       </AccountField>
-      {state.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {state.error}
-        </p>
-      ) : null}
-      {state.message ? (
-        <p role="status" className="text-sm text-accent-strong">
-          {state.message}
-        </p>
-      ) : null}
+      {state.error ? <p role="alert" className="text-sm font-semibold text-danger">{state.error}</p> : null}
+      {state.message ? <p role="status" className="text-sm text-accent-strong">{state.message}</p> : null}
       <button
         type="submit"
         disabled={pending}

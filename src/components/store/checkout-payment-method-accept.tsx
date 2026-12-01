@@ -1,12 +1,8 @@
 import Link from "next/link";
 
-export function CheckoutPaymentMethodAccept({
-  accepted,
-  setAccepted,
-}: {
-  accepted: boolean;
-  setAccepted: (value: boolean) => void;
-}) {
+type Props = { accepted: boolean; setAccepted: (value: boolean) => void };
+
+export function CheckoutPaymentMethodAccept({ accepted, setAccepted }: Props) {
   return (
     <>
       <div className="mt-2 flex items-start gap-3 text-sm leading-5">

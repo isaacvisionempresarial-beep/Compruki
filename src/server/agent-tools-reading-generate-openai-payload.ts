@@ -1,11 +1,6 @@
 import type { MarginBreakdown, OrderFinancials, ProductScenarios } from "@/server/agent-tools-margin";
 
-export function buildAnalystOpenAIPayload(input: {
-  focus: string;
-  margins: MarginBreakdown[];
-  scenarios: ProductScenarios[];
-  orders: OrderFinancials;
-}) {
+export function buildAnalystOpenAIPayload(input: { focus: string; margins: MarginBreakdown[]; scenarios: ProductScenarios[]; orders: OrderFinancials }) {
   const { focus, margins, scenarios, orders } = input;
   const productPayload = (focus ? margins : margins.slice(0, 8)).map((row) => ({
     sku: row.sku, title: row.title, price: row.price, margin: row.margin, marginRate: row.marginRate, published: row.published,

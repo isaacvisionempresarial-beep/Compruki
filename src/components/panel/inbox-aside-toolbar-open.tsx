@@ -3,10 +3,7 @@
 import { cx } from "@/lib/cx";
 import { inboxBtnIconDark as btnIconDark, inboxCtrl as ctrl } from "@/lib/inbox-shared";
 
-export function InboxAsideToolbarOpen({
-  openAction,
-  opening,
-}: {
+export function InboxAsideToolbarOpen({ openAction, opening }: {
   openAction: (payload: FormData) => void;
   opening: boolean;
 }) {

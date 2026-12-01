@@ -10,11 +10,8 @@ export function isPrice(question: string) {
 }
 
 export function isBarePrice(question: string) {
-  return (
-    isPrice(question) &&
-    words(question).filter((word) => !PRODUCT_ANSWER_STOP.has(word) && word.length >= 4 && !/^(precio|cuesta|cuestan|vale|valen|cuanto)$/.test(word))
-      .length === 0
-  );
+  const rest = words(question).filter((word) => !PRODUCT_ANSWER_STOP.has(word) && word.length >= 4 && !/^(precio|cuesta|cuestan|vale|valen|cuanto)$/.test(word));
+  return isPrice(question) && rest.length === 0;
 }
 
 export function matchStoredQa(answers: string, raw: string) {

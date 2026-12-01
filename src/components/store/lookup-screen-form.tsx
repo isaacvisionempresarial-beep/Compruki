@@ -4,21 +4,12 @@ import type { LookupOrderState } from "@/server/customer-lookup";
 import { LookupScreenFormFields } from "@/components/store/lookup-screen-form-fields";
 import { LookupScreenFormSubmit } from "@/components/store/lookup-screen-form-submit";
 
-export function LookupScreenForm({
-  formAction, pending, number, setNumber, phone, setPhone, orderNumber, phoneNumber, canSearch,
-  state,
-}: {
-  formAction: (payload: FormData) => void;
-  pending: boolean;
-  number: string;
-  setNumber: (value: string) => void;
-  phone: string;
-  setPhone: (value: string) => void;
-  orderNumber: string;
-  phoneNumber: string;
-  canSearch: boolean;
-  state: LookupOrderState;
-}) {
+type Props = {
+  formAction: (payload: FormData) => void; pending: boolean; number: string; setNumber: (value: string) => void;
+  phone: string; setPhone: (value: string) => void; orderNumber: string; phoneNumber: string; canSearch: boolean; state: LookupOrderState;
+};
+
+export function LookupScreenForm({ formAction, pending, number, setNumber, phone, setPhone, orderNumber, phoneNumber, canSearch, state }: Props) {
   return (
     <form
       action={formAction}

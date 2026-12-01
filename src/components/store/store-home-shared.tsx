@@ -13,14 +13,12 @@ export function storeEmptyMessage(total: number, category: string, query: string
   return "Ningún producto publicado coincide con el filtro. Los precios no cambian.";
 }
 
-export function StoreHomeCategoryChip({ label, count, selected, onSelect }: {
-  label: string; count: number; selected: boolean; onSelect: () => void;
-}) {
+type ChipProps = { label: string; count: number; selected: boolean; onSelect: () => void };
+
+export function StoreHomeCategoryChip({ label, count, selected, onSelect }: ChipProps) {
   return (
     <button
-      type="button"
-      role="radio"
-      aria-checked={selected}
+      type="button" role="radio" aria-checked={selected}
       title="Filtrar no cambia los precios publicados ni crea un pedido."
       className={cx(
         "min-h-8 shrink-0 rounded-[10px] px-2.5 text-sm font-semibold transition-[background-color,color,border-color]",

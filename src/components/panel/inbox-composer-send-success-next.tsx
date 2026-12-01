@@ -26,9 +26,5 @@ export function InboxComposerSendSuccessNext({ active, nextReply, filter, navIsC
   navIsCrm: boolean; openNextReply: () => void;
 }) {
   if (!nextReply || nextReply.id === active.id) return null;
-  return (
-    <button type="button" className={btnDark} title={nextReplyTitle(filter, navIsCrm)} onClick={openNextReply}>
-      {nextReplyLabel(filter, navIsCrm)}
-    </button>
-  );
+  return (<button type="button" className={btnDark} title={nextReplyTitle(filter, navIsCrm)} onClick={openNextReply}> {nextReplyLabel(filter, navIsCrm)} </button>);
 }

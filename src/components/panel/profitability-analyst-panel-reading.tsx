@@ -1,9 +1,6 @@
 import type { AnalystReading } from "@/server/agent-tools";
 
-export function ProfitabilityAnalystPanelReading({
-  reading,
-  agentError,
-}: {
+export function ProfitabilityAnalystPanelReading({ reading, agentError }: {
   reading?: AnalystReading | null;
   agentError?: string | null;
 }) {

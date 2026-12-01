@@ -16,11 +16,7 @@ export function collectionFreightHint(canManageOrderMoney: boolean, withoutCost:
     : "Lo cobrado por recaudar el contraentrega. Reemplaza las comisiones estimadas en la utilidad. Vacío: siguen las estimadas. El margen estimado no cambia. El total guardado no cambia.";
 }
 
-export function returnFreightHint(
-  canManageOrderMoney: boolean,
-  canSaveReturn: boolean,
-  returnReady: boolean,
-) {
+export function returnFreightHint(canManageOrderMoney: boolean, canSaveReturn: boolean, returnReady: boolean) {
   if (!canManageOrderMoney) {
     return "Lo anota el propietario. Vacío no resta. El total guardado no cambia.";
   }

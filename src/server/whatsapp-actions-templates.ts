@@ -2,10 +2,7 @@ import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 import { readWhatsAppConnection } from "@/server/whatsapp/connection";
 import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
 import { whatsAppTemplatesPanelState } from "@/server/whatsapp-actions-templates-refresh";
-import {
-  emptyWhatsAppActionState,
-  type WhatsAppActionState,
-} from "@/server/whatsapp-actions-types";
+import { emptyWhatsAppActionState, type WhatsAppActionState } from "@/server/whatsapp-actions-types";
 
 export { submitWhatsAppTemplateAction } from "@/server/whatsapp-actions-templates-submit";
 
@@ -18,9 +15,7 @@ export async function refreshWhatsAppTemplatesAction(
   if (!hasPermission(access, "whatsapp_manage")) {
     return { ...emptyWhatsAppActionState(), error: "Tu rol no permite administrar plantillas." };
   }
-  if (!metaWaConfigured()) {
-    return { ...emptyWhatsAppActionState(), error: "Faltan META_WA_* en Railway." };
-  }
+  if (!metaWaConfigured()) return { ...emptyWhatsAppActionState(), error: "Faltan META_WA_* en Railway." };
   try {
     return await whatsAppTemplatesPanelState(access.tenantId, requireMetaWaEnv());
   } catch (error) {

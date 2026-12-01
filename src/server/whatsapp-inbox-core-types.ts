@@ -1,31 +1,21 @@
 import type { FollowupStageId } from "@/lib/crm-pipeline";
 
 export type InboxConversation = {
-  id: string;
-  phone: string;
-  contactName: string;
+  id: string; phone: string; contactName: string;
   status: "open" | "pending" | "closed";
   pipelineStage: FollowupStageId;
-  lastMessageAt: string;
-  lastMessagePreview: string;
+  lastMessageAt: string; lastMessagePreview: string;
   lastDirection: "inbound" | "outbound";
-  unreadCount: number;
-  assignedTo: string;
+  unreadCount: number; assignedTo: string;
   /** null = bot no pide atención; handoff = espera; escalated = CRM creado / bot pausado. */
   botQueue: null | "handoff" | "escalated";
 };
 
 export type InboxMessage = {
-  id: string;
-  waMessageId: string;
+  id: string; waMessageId: string;
   direction: "inbound" | "outbound";
-  body: string;
-  messageType: string;
-  deliveryStatus: string;
-  deliveryDetail: string;
-  mediaId: string;
-  createdBy: string;
-  createdAt: string;
+  body: string; messageType: string; deliveryStatus: string; deliveryDetail: string;
+  mediaId: string; createdBy: string; createdAt: string;
 };
 
 export const CUSTOMER_WINDOW_MS = 24 * 60 * 60 * 1000;

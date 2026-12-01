@@ -7,12 +7,7 @@ import { PanelShellSidebarFooter } from "@/components/panel/panel-shell-sidebar-
 import { PanelShellSidebarNav } from "@/components/panel/panel-shell-sidebar-nav";
 import type { PanelNavGroup } from "@/components/panel/panel-shell-nav-data";
 
-export function PanelShellSidebar({ storeName, groups, onCloseMenu, showClose = false }: {
-  storeName: string;
-  groups: PanelNavGroup[];
-  onCloseMenu?: () => void;
-  showClose?: boolean;
-}) {
+export function PanelShellSidebar({ storeName, groups, onCloseMenu, showClose = false }: { storeName: string; groups: PanelNavGroup[]; onCloseMenu?: () => void; showClose?: boolean }) {
   return (
     <div className="flex h-dvh flex-col bg-primary-dark text-on-dark">
       <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">

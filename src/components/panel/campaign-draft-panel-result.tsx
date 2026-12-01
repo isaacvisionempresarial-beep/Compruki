@@ -9,12 +9,7 @@ export function CampaignDraftPanelResult({ draft }: { draft: CampaignDraft }) {
   const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
 
   async function copyPack() {
-    try {
-      await navigator.clipboard.writeText(campaignDraftPackText(draft));
-      setCopied("ok");
-    } catch {
-      setCopied("fail");
-    }
+    try { await navigator.clipboard.writeText(campaignDraftPackText(draft)); setCopied("ok"); } catch { setCopied("fail"); }
   }
 
   return (
@@ -22,12 +17,7 @@ export function CampaignDraftPanelResult({ draft }: { draft: CampaignDraft }) {
       <CampaignDraftPanelResultBody draft={draft} />
       <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-        <button
-          type="button"
-          title="Copiarlo no publica ni compra anuncios."
-          onClick={copyPack}
-          className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-        >
+        <button type="button" title="Copiarlo no publica ni compra anuncios." onClick={copyPack} className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">
           {copied === "ok" ? "Copiado" : "Copiar borrador"}
         </button>
       </nav>

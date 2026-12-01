@@ -22,11 +22,6 @@ export async function updateInboxFollowupNoteAction(_state: InboxActionState, fo
     return { ...data, error: null, ok: "Nota CRM actualizada.", draft: null };
   } catch (error) {
     const data = await pack(access.tenantId, conversationId || null);
-    return {
-      ...data,
-      error: error instanceof Error ? error.message : "No se pudo actualizar la nota.",
-      ok: null,
-      draft: null,
-    };
+    return { ...data, error: error instanceof Error ? error.message : "No se pudo actualizar la nota.", ok: null, draft: null };
   }
 }

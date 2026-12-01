@@ -9,10 +9,7 @@ export function OrderEditorTools({ order, sizeGuides, canManageOrderMoney, actio
   const { actions, confirmBlocked, resolveBlocked, hasTools } = orderEditorToolsGate(order, sizeGuides);
 
   return (
-    <section
-      className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2"
-      aria-labelledby="pedido-herramientas"
-    >
+    <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="pedido-herramientas">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</p>
       <h2 id="pedido-herramientas" className="mt-0.5 scroll-mt-24 text-sm font-semibold">
         Herramientas del pedido

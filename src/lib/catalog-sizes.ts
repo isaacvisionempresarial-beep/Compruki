@@ -20,11 +20,7 @@ export function sizeChoiceLabel(kind: SizeKind | undefined, name: string) {
 
 export function sizeChoiceSentence(kind: SizeKind, name: string) {
   const value = name.trim();
-  if (!value) {
-    return kind === "tamano"
-      ? "Elige el tamaño para identificar cuál vas a pedir."
-      : "Elige la talla para identificar cuál vas a pedir.";
-  }
+  if (!value) return kind === "tamano" ? "Elige el tamaño para identificar cuál vas a pedir." : "Elige la talla para identificar cuál vas a pedir.";
   return kind === "tamano"
     ? `Vas a pedir el tamaño ${value}. El precio no cambia. Nadie cobra aquí. Todavía no es un pedido.`
     : `Vas a pedir la talla ${value}. El precio no cambia. Nadie cobra aquí. Todavía no es un pedido.`;

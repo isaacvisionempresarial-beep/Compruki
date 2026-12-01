@@ -1,7 +1,4 @@
-import {
-  type CatalogProduct,
-  type ProductDraft,
-} from "@/lib/catalog";
+import { type CatalogProduct, type ProductDraft } from "@/lib/catalog";
 
 export { readCatalogActionMedia } from "@/server/catalog-actions-shared-media";
 

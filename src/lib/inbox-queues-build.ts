@@ -9,18 +9,14 @@ export function buildAwaitingQueue(conversations: InboxConversation[]) {
     .sort((a, b) => (a.lastMessageAt || "").localeCompare(b.lastMessageAt || ""));
 }
 
+const windowLeft = (item: InboxConversation, nowTick: number) => (item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, nowTick) : null);
+
 export function buildUrgentQueue(awaitingQueue: InboxConversation[], nowTick: number) {
-  return awaitingQueue.filter((item) => {
-    const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, nowTick) : null;
-    return Boolean(left?.urgent && left.leftMs > 0);
-  });
+  return awaitingQueue.filter((item) => { const left = windowLeft(item, nowTick); return Boolean(left?.urgent && left.leftMs > 0); });
 }
 
 export function buildTemplateQueue(awaitingQueue: InboxConversation[], nowTick: number) {
-  return awaitingQueue.filter((item) => {
-    const left = item.lastMessageAt ? formatWindowLeft(item.lastMessageAt, nowTick) : null;
-    return Boolean(left && left.leftMs <= 0);
-  });
+  return awaitingQueue.filter((item) => { const left = windowLeft(item, nowTick); return Boolean(left && left.leftMs <= 0); });
 }
 
 export function buildCrmNavQueues(conversations: InboxConversation[], crmById: Record<string, PhoneFollowupChip>, actorUserId: string) {

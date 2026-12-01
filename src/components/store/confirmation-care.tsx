@@ -17,14 +17,12 @@ export function ConfirmationCare({ order, token }: { order: CustomerOrder; token
             <span className="mt-0.5 block text-sm font-semibold text-ink">Aviso para la tienda y cancelar</span>
           </summary>
           <div className="mt-2 space-y-2">
-            <CustomerBuyerNote orderId={order.id} token={token} note={order.buyerNote} />
-            <CustomerCancel order={order} token={token} />
+            <CustomerBuyerNote orderId={order.id} token={token} note={order.buyerNote} /><CustomerCancel order={order} token={token} />
           </div>
         </details>
       ) : order.buyerNote ? (
         <section className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2 text-sm leading-5">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Aviso</p>
-          <h2 className="mt-0.5 text-sm font-semibold">Aviso para la tienda</h2>
+          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Aviso</p><h2 className="mt-0.5 text-sm font-semibold">Aviso para la tienda</h2>
           <p className="mt-1">{order.buyerNote}</p>
         </section>
       ) : null}

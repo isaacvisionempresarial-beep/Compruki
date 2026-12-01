@@ -9,11 +9,7 @@ export function ProfitabilityAnalystPanelForm({ products, marginSku }: Pick<Prof
       <input type="hidden" name="returnTo" value="rentabilidad" />
       <label className="min-w-[12rem] flex-1">
         <span className="mb-0.5 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">SKU (opcional)</span>
-        <select
-          name="marginSku"
-          defaultValue={marginSku}
-          className="h-9 w-full rounded-[8px] border border-line bg-canvas px-2 text-[12px] text-ink focus:border-accent focus:outline-none"
-        >
+        <select name="marginSku" defaultValue={marginSku} className="h-9 w-full rounded-[8px] border border-line bg-canvas px-2 text-[12px] text-ink focus:border-accent focus:outline-none">
           <option value="">Todo el catálogo</option>
           {products.map((product) => (
             <option key={product.sku} value={product.sku}>

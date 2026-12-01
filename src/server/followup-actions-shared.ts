@@ -2,11 +2,7 @@ import type { FollowupPriority } from "@/server/followups";
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
 
 export function requireCrmAccess() {
-  return assertPanelAccess().then((access) => {
-    if (!access) return null;
-    if (!hasPermission(access, "whatsapp_manage")) return null;
-    return access;
-  });
+  return assertPanelAccess().then((access) => (access && hasPermission(access, "whatsapp_manage") ? access : null));
 }
 
 export function readFollowupPriority(raw: string): FollowupPriority {
@@ -24,8 +20,7 @@ export function followupLocalDayIso(offsetDays = 0) {
 
 function readBoardFilter(formData?: FormData) {
   const raw = String(formData?.get("f") ?? "").trim().toLowerCase();
-  if (raw === "mine" || raw === "overdue" || raw === "today" || raw === "high") return raw;
-  return "";
+  return raw === "mine" || raw === "overdue" || raw === "today" || raw === "high" ? raw : "";
 }
 
 export function clientesRedirect(extra: Record<string, string> = {}, formData?: FormData) {

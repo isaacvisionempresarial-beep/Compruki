@@ -10,10 +10,7 @@ export function AgentsExplorerSearchForm({ explorer, creatorSku, enabled }: Agen
       <label className="block">
         <span className="mb-1 block text-sm font-semibold">Buscar</span>
         <input
-          name="q"
-          defaultValue={explorer.query}
-          disabled={!enabled}
-          placeholder="SKU, título o variante"
+          name="q" defaultValue={explorer.query} disabled={!enabled} placeholder="SKU, título o variante"
           className="h-10 w-full rounded-[10px] border border-line bg-card px-3 text-sm focus:border-accent focus:outline-none disabled:opacity-55"
         />
       </label>
@@ -21,8 +18,7 @@ export function AgentsExplorerSearchForm({ explorer, creatorSku, enabled }: Agen
       <nav aria-label="Consulta" className="flex flex-wrap items-end gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
         <button
-          type="submit"
-          disabled={!enabled}
+          type="submit" disabled={!enabled}
           className="inline-flex h-9 w-full items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55 sm:w-auto"
         >
           Buscar

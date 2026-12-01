@@ -19,10 +19,7 @@ export function BuyerNoteReview({ order }: { order: StoreOrder }) {
         <BuyerNoteReviewCopy order={order} seen={seen} />
         {state.orderId === order.id && state.error ? <p role="alert" className="text-sm font-semibold text-danger">{state.error}</p> : null}
         <FormTools>
-          <button
-            type="submit" title="No envía mensaje ni cobra. El total guardado no cambia." disabled={pending}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold disabled:cursor-wait"
-          >
+          <button type="submit" title="No envía mensaje ni cobra. El total guardado no cambia." disabled={pending} className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold disabled:cursor-wait">
             {seen ? "Quitar lectura" : "Marqué leído"}
           </button>
         </FormTools>

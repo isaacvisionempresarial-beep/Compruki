@@ -19,19 +19,12 @@ export function IncidenceReasonForm({ order }: { order: StoreOrder }) {
       <input type="hidden" name="orderId" value={order.id} />
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Incidencia</p>
       <OrderPanelNotesReasonField
-        orderId={order.id}
-        fieldId="motivo-incidencia"
-        label="Motivo de la incidencia"
+        orderId={order.id} fieldId="motivo-incidencia" label="Motivo de la incidencia"
         help="Lo ve en su pedido y en el mensaje. Vacío o sin un cambio: el botón queda bloqueado. Sin este motivo no se resuelve. Anotarlo no la resuelve ni sale en el texto para Dropi. El total guardado no cambia."
-        reason={reason}
-        setReason={setReason}
+        reason={reason} setReason={setReason}
       />
       <MotivoMessagePreview order={order} next={next} canSave={canSave} />
-      {reasonState.orderId === order.id && reasonState.error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {reasonState.error}
-        </p>
-      ) : null}
+      {reasonState.orderId === order.id && reasonState.error ? <p role="alert" className="text-sm font-semibold text-danger">{reasonState.error}</p> : null}
       <OrderPanelNotesReasonSubmit pending={reasonPending} canSave={canSave} />
     </form>
   );

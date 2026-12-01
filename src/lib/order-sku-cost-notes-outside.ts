@@ -3,15 +3,12 @@ import { formatCop } from "@/lib/format";
 import { accountHoldNote, readyCostGuide, skuCostScope } from "@/lib/order-costs";
 import { type StoredSkuLine } from "@/lib/order-drift";
 import { nameList } from "@/lib/order-sku-cost-groups";
+import { outsideCostFields } from "@/lib/order-sku-cost-notes-outside-fields";
 
 export function outsideCostCopyNote(lines: StoredSkuLine[], current: { cost: number; shipping: number; commissions: number }) {
   if (!readyCostGuide({ sku: "", cost: current.cost, shipping: current.shipping, commissions: current.commissions })) return "";
   const outside = lines.filter((line) => skuCostScope(line.status) === "fuera");
-  const fields: Array<{ key: "unitCost" | "unitShipping" | "unitCommissions"; label: string; today: number }> = [
-    { key: "unitCost", label: "el costo", today: current.cost },
-    { key: "unitShipping", label: "el envío estimado", today: current.shipping },
-    { key: "unitCommissions", label: "las comisiones estimadas", today: current.commissions },
-  ];
+  const fields = outsideCostFields(current);
   const bits: string[] = [];
   const touched = new Set<string>();
   for (const field of fields) {
@@ -20,8 +17,7 @@ export function outsideCostCopyNote(lines: StoredSkuLine[], current: { cost: num
     for (const row of rows) touched.add(row.number);
     const storedValues = [...new Set(rows.map((row) => row[field.key] as number))];
     const who = nameList(rows.map((row) => row.number));
-    const verb = rows.length === 1 ? "guarda" : "guardan";
-    const move = rows.length === 1 ? "pasaría" : "pasarían";
+    const [verb, move] = rows.length === 1 ? ["guarda", "pasaría"] : ["guardan", "pasarían"];
     const stored = storedValues.length === 1 ? formatCop(storedValues[0]) : "cifras distintas";
     bits.push(`${who} ${verb} ${field.label} en ${stored} y ${move} a ${formatCop(field.today)}`);
   }

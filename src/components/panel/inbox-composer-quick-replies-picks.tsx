@@ -16,12 +16,7 @@ export function InboxComposerQuickRepliesPicks({
 }: InboxComposerQuickRepliesPicksProps) {
   return (
     <>
-      <InboxComposerQuickRepliesPicksCategory
-        quickCategory={quickCategory}
-        setQuickCategory={setQuickCategory}
-        setQuickReplyId={setQuickReplyId}
-        quickReplies={quickReplies}
-      />
+      <InboxComposerQuickRepliesPicksCategory quickCategory={quickCategory} setQuickCategory={setQuickCategory} setQuickReplyId={setQuickReplyId} quickReplies={quickReplies} />
       <InboxComposerQuickRepliesPicksReply
         active={active}
         maybeSignalTyping={maybeSignalTyping}

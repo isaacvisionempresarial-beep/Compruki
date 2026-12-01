@@ -2,19 +2,9 @@
 
 import type { PhotoSlide } from "@/components/photo-carousel-types";
 
-export function PhotoCarouselControlDots({
-  slides,
-  current,
-  dense,
-  moveTitle,
-  onSelect,
-}: {
-  slides: PhotoSlide[];
-  current: number;
-  dense: boolean;
-  moveTitle: string;
-  onSelect: (index: number) => void;
-}) {
+type Props = { slides: PhotoSlide[]; current: number; dense: boolean; moveTitle: string; onSelect: (index: number) => void };
+
+export function PhotoCarouselControlDots({ slides, current, dense, moveTitle, onSelect }: Props) {
   return (
     <div className={`absolute left-0 z-10 flex w-full justify-center ${dense ? "bottom-1.5 gap-1" : "bottom-3 gap-1.5"}`}>
       {slides.map((item, itemIndex) => (

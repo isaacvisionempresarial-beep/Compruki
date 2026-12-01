@@ -2,14 +2,8 @@ export const REFERENCE_DATE = "2026-11-02";
 export const REFERENCE_LABEL = "2 de noviembre de 2026";
 
 export type OrderStatus =
-  | "pendiente_confirmacion"
-  | "confirmado"
-  | "en_preparacion"
-  | "en_transporte"
-  | "entregado"
-  | "devuelto"
-  | "incidencia"
-  | "cancelado";
+  | "pendiente_confirmacion" | "confirmado" | "en_preparacion" | "en_transporte"
+  | "entregado" | "devuelto" | "incidencia" | "cancelado";
 
 export const STATUS_LABEL: Record<OrderStatus, string> = {
   pendiente_confirmacion: "Pendiente de confirmación",

@@ -19,15 +19,7 @@ export function FreightMoneyField({ id, name, label, value, onChange, canManageO
   return (
     <label className="text-sm font-semibold" htmlFor={id}>
       {label}
-      <input
-        id={id}
-        name={name}
-        inputMode="numeric"
-        value={value}
-        readOnly={!canManageOrderMoney}
-        onChange={(event) => onChange(event.target.value)}
-        className={moneyInput(canManageOrderMoney)}
-      />
+      <input id={id} name={name} inputMode="numeric" value={value} readOnly={!canManageOrderMoney} onChange={(event) => onChange(event.target.value)} className={moneyInput(canManageOrderMoney)} />
       <span className="mt-1 block font-normal leading-5 text-muted">{help}</span>
     </label>
   );

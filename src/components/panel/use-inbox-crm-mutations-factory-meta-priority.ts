@@ -3,13 +3,7 @@
 import { startTransition } from "react";
 import type { CreateInboxCrmMutationsInput } from "@/components/panel/use-inbox-crm-mutations-factory-types";
 
-export function createInboxCrmPriorityHelpers({
-  active,
-  activeFollowup,
-  savingCrmMeta,
-  crmMetaAction,
-  crmTriageAdvanceIntentRef,
-}: Pick<
+export function createInboxCrmPriorityHelpers({ active, activeFollowup, savingCrmMeta, crmMetaAction, crmTriageAdvanceIntentRef }: Pick<
   CreateInboxCrmMutationsInput,
   "active" | "activeFollowup" | "savingCrmMeta" | "crmMetaAction" | "crmTriageAdvanceIntentRef"
 >) {

@@ -18,17 +18,11 @@ export function InboxAsideToolbar({
     <div className="shrink-0 space-y-1 border-b border-line p-1.5">
       <InboxAsideToolbarOpen openAction={openAction} opening={opening} />
       <InboxAsideToolbarQuery query={query} setQuery={setQuery} panelQuery={panelQuery} />
-      <InboxAsideFilterTabs
-        filter={filter}
-        navigateInboxFilter={navigateInboxFilter}
-        filterCounts={filterCounts}
-      />
+      <InboxAsideFilterTabs filter={filter} navigateInboxFilter={navigateInboxFilter} filterCounts={filterCounts} />
       <InboxAsideToolbarStage stageFilter={stageFilter} setStageFilter={setStageFilter} />
       {unreadTotal > 0 ? (
         <form action={readAction}>
-          <button type="submit" disabled={markingRead} className={cx(btn, "w-full")}>
-            {markingRead ? "…" : `Leídos (${unreadTotal})`}
-          </button>
+          <button type="submit" disabled={markingRead} className={cx(btn, "w-full")}>{markingRead ? "…" : `Leídos (${unreadTotal})`}</button>
         </form>
       ) : null}
     </div>

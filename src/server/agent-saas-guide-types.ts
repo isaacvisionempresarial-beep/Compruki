@@ -25,15 +25,9 @@ export type SaasGuide = {
 
 let guideCache: SaasGuide | null = null;
 
-export function rememberSaasGuide(guide: SaasGuide) {
-  guideCache = guide;
-}
+export function rememberSaasGuide(guide: SaasGuide) { guideCache = guide; }
 
-export function getSaasGuidePreview(): SaasGuide | null {
-  return guideCache;
-}
+export function getSaasGuidePreview(): SaasGuide | null { return guideCache; }
 
 /** Solo tests. */
-export function clearSaasGuideCache() {
-  guideCache = null;
-}
+export function clearSaasGuideCache() { guideCache = null; }

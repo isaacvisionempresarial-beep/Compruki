@@ -7,10 +7,7 @@ import type { UseInboxScreenActiveTemplatesCrmInput } from "@/components/panel/u
 export type { UseInboxScreenActiveTemplatesCrmInput } from "@/components/panel/use-inbox-screen-active-templates-crm-props";
 
 export function useInboxScreenActiveTemplatesCrm(input: UseInboxScreenActiveTemplatesCrmInput) {
-  const templates = useInboxScreenActiveTemplates({
-    templates: input.templates,
-    activeContactName: input.active?.contactName,
-  });
+  const templates = useInboxScreenActiveTemplates({ templates: input.templates, activeContactName: input.active?.contactName });
 
   const crmActions = useInboxScreenActiveCrmActions({
     activeId: input.activeId,

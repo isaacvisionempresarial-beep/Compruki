@@ -17,15 +17,10 @@ export async function updateWhatsAppDelivery(
   const nextRank = DELIVERY_RANK[status] ?? 0;
   const currentRank = DELIVERY_RANK[current] ?? 0;
   // No degradar (ej. read → delivered). failed siempre gana.
-  if (status !== "failed" && nextRank > 0 && currentRank > nextRank) {
-    return true;
-  }
+  if (status !== "failed" && nextRank > 0 && currentRank > nextRank) return true;
   const { error } = await supabase
     .from("whatsapp_messages")
-    .update({
-      delivery_status: status,
-      delivery_detail: detail.slice(0, 400),
-    })
+    .update({ delivery_status: status, delivery_detail: detail.slice(0, 400) })
     .eq("id", existing.id);
   if (error) throw new Error(error.message);
   return true;

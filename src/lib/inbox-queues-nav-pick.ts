@@ -9,14 +9,8 @@ export function pickNavQueue(
   },
 ) {
   const navIsCrm = isCrmNavFilter(filter);
-  const replyQueue =
-    filter === "urgent"
-      ? queues.urgentQueue
-      : filter === "template"
-        ? queues.templateQueue
-        : queues.awaitingQueue;
-  const replyFilter: InboxFilterId =
-    filter === "urgent" ? "urgent" : filter === "template" ? "template" : "awaiting";
+  const replyQueue = filter === "urgent" ? queues.urgentQueue : filter === "template" ? queues.templateQueue : queues.awaitingQueue;
+  const replyFilter: InboxFilterId = filter === "urgent" ? "urgent" : filter === "template" ? "template" : "awaiting";
   const crmNavQueue =
     filter === "overdue"
       ? queues.overdueQueue

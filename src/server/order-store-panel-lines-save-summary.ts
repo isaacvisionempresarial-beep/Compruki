@@ -23,11 +23,8 @@ export function orderLinesSaveLead(current: StoreOrder, lines: StoreOrder["lines
   });
   if (removed > 0 && (changedQuantity || sizeChanges.length > 0)) return "Actualizó los productos del pedido.";
   if (removed > 0) return removed === 1 ? "Quitó un producto del pedido." : "Quitó productos del pedido.";
-  if (changedQuantity) {
-    return sizeChanges.length > 0 ? "Actualizó los productos del pedido." : "Actualizó las cantidades del pedido.";
-  }
-  if (sizeChanges.length === 1) {
-    return `Cambió ${sizeChanges[0].sizeKind === "tamano" ? "el tamaño" : "la talla"} de ${sizeChanges[0].title}: quedó ${sizeChoiceLabel(sizeChanges[0].sizeKind, sizeChanges[0].variant ?? "")}.`;
-  }
+  if (changedQuantity) return sizeChanges.length > 0 ? "Actualizó los productos del pedido." : "Actualizó las cantidades del pedido.";
+  const [only] = sizeChanges;
+  if (sizeChanges.length === 1) return `Cambió ${only.sizeKind === "tamano" ? "el tamaño" : "la talla"} de ${only.title}: quedó ${sizeChoiceLabel(only.sizeKind, only.variant ?? "")}.`;
   return "Actualizó las tallas o tamaños del pedido.";
 }

@@ -7,16 +7,9 @@ export function ProductDangerZoneTools({
   product, canDelete, canManageCommerce, confirmDelete, setConfirmDelete,
   deleteAction, deletePending, deactivateAction, deactivatePending, available,
 }: {
-  product: CatalogProduct;
-  canDelete: boolean;
-  canManageCommerce: boolean;
-  confirmDelete: boolean;
-  setConfirmDelete: (value: boolean) => void;
-  deleteAction: (payload: FormData) => void;
-  deletePending: boolean;
-  deactivateAction: (payload: FormData) => void;
-  deactivatePending: boolean;
-  available: boolean;
+  product: CatalogProduct; canDelete: boolean; canManageCommerce: boolean; confirmDelete: boolean;
+  setConfirmDelete: (value: boolean) => void; deleteAction: (payload: FormData) => void; deletePending: boolean;
+  deactivateAction: (payload: FormData) => void; deactivatePending: boolean; available: boolean;
 }) {
   return (
     <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">

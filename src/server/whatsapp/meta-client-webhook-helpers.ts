@@ -5,14 +5,9 @@ export function appAccessToken(appId: string, appSecret: string) { return `${app
 
 export async function resolveMetaAppId(env: MetaWaEnv): Promise<string | null> {
   if (env.appId) return env.appId;
-  try {
-    const result = await metaRequest(env, `debug_token?input_token=${encodeURIComponent(env.accessToken)}`, "GET");
-    const data = result.data;
-    if (data && !Array.isArray(data) && data.app_id) return String(data.app_id);
-  } catch {
-    return null;
-  }
-  return null;
+  const result = await metaRequest(env, `debug_token?input_token=${encodeURIComponent(env.accessToken)}`, "GET").catch(() => null);
+  const data = result?.data;
+  return data && !Array.isArray(data) && data.app_id ? String(data.app_id) : null;
 }
 
 export function sameCallback(left: string, right: string) {

@@ -15,19 +15,11 @@ export async function listOpenFollowupsProBuckets(
     openPro().eq("priority", "high").order("created_at", { ascending: false }).limit(capped),
     openPro().order("created_at", { ascending: false }).limit(capped),
   ]);
-  const proError =
-    overdue.error || dueToday.error || high.error || recent.error
-      ? overdue.error || dueToday.error || high.error || recent.error
-      : null;
+  const proError = overdue.error || dueToday.error || high.error || recent.error || null;
   if (proError) return { tasks: null, error: proError, today };
   const mapRows = (data: unknown[] | null) => (data ?? []).map((row) => mapRow(row as Record<string, unknown>));
   return {
-    tasks: mergeOpenFollowupBuckets(
-      [mapRows(overdue.data), mapRows(dueToday.data), mapRows(high.data), mapRows(recent.data)],
-      capped,
-      today,
-    ),
-    error: null,
-    today,
+    tasks: mergeOpenFollowupBuckets([mapRows(overdue.data), mapRows(dueToday.data), mapRows(high.data), mapRows(recent.data)], capped, today),
+    error: null, today,
   };
 }

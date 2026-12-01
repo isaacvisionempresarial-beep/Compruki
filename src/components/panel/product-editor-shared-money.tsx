@@ -1,14 +1,7 @@
 import { Field } from "@/components/panel/product-editor-shared-field";
 import { inputClass } from "@/components/panel/product-editor-shared-constants";
 
-export function MoneyField({
-  label,
-  name,
-  value,
-  onValue,
-  readOnly = false,
-  title,
-}: {
+export function MoneyField({ label, name, value, onValue, readOnly = false, title }: {
   label: string;
   name: string;
   value: string;

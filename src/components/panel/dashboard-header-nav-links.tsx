@@ -14,9 +14,7 @@ export function DashboardHeaderNavLinks({ canOpenInbox, ops, agentPendingSummary
           className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
         >
           Inbox
-          {ops && ops.unread > 0 ? (
-            <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">{ops.unread}</span>
-          ) : null}
+          {ops && ops.unread > 0 ? (<span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">{ops.unread}</span>) : null}
         </Link>
       ) : null}
       <DashboardHeaderNavLinksCrm ops={ops} agentPendingSummary={agentPendingSummary} />

@@ -7,9 +7,7 @@ export { useInboxNowTick } from "@/components/panel/use-inbox-now-tick";
 
 /** Polls de `router.refresh` tras envío y cuando la pestaña vuelve al foco. */
 export function useInboxPollRefresh({ router, sendState, busyQueue }: {
-  router: { refresh: () => void };
-  sendState: InboxActionState;
-  busyQueue: boolean;
+  router: { refresh: () => void }; sendState: InboxActionState; busyQueue: boolean;
 }) {
   // Tras enviar, refresca seguido para ver ✓✓ entregado/leído.
   useEffect(() => {
@@ -19,17 +17,13 @@ export function useInboxPollRefresh({ router, sendState, busyQueue }: {
   }, [sendState.ok, sendState.messages.length, router]);
 
   useEffect(() => {
-    const refreshIfVisible = () => {
-      if (document.visibilityState === "visible") router.refresh();
-    };
+    const refreshIfVisible = () => { if (document.visibilityState === "visible") router.refresh(); };
     const onVisibility = refreshIfVisible;
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("focus", refreshIfVisible);
     const id = window.setInterval(refreshIfVisible, busyQueue ? 6_000 : 12_000);
     return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("focus", refreshIfVisible);
-      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisibility); window.removeEventListener("focus", refreshIfVisible); window.clearInterval(id);
     };
   }, [router, busyQueue]);
 }

@@ -7,30 +7,12 @@ export function revalidateInboxCrm() {
   revalidatePath("/panel");
 }
 
-export async function packResolveFollowupResult(
-  tenantId: string,
-  conversationId: string,
-  status: "done" | "dismissed",
-): Promise<InboxActionState> {
+export async function packResolveFollowupResult(tenantId: string, conversationId: string, status: "done" | "dismissed"): Promise<InboxActionState> {
   const data = await pack(tenantId, conversationId || null);
-  return {
-    ...data,
-    error: null,
-    ok: status === "done" ? "Seguimiento marcado como hecho." : "Seguimiento descartado.",
-    draft: null,
-  };
+  return { ...data, error: null, ok: status === "done" ? "Seguimiento marcado como hecho." : "Seguimiento descartado.", draft: null };
 }
 
-export async function packResolveFollowupError(
-  tenantId: string,
-  conversationId: string,
-  error: unknown,
-): Promise<InboxActionState> {
+export async function packResolveFollowupError(tenantId: string, conversationId: string, error: unknown): Promise<InboxActionState> {
   const data = await pack(tenantId, conversationId || null);
-  return {
-    ...data,
-    error: error instanceof Error ? error.message : "No se pudo cerrar el seguimiento.",
-    ok: null,
-    draft: null,
-  };
+  return { ...data, error: error instanceof Error ? error.message : "No se pudo cerrar el seguimiento.", ok: null, draft: null };
 }

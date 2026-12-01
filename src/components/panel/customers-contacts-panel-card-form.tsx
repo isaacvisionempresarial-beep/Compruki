@@ -23,11 +23,7 @@ export function CustomersContactsPanelCardForm({
     <form action={createFollowupAction} className="mt-1.5 space-y-1">
       {boardFilter !== "all" ? <input type="hidden" name="f" value={boardFilter} /> : null}
       <CustomersContactsPanelCardFormFields contact={contact} assignees={assignees} tableReady={tableReady} crmProReady={crmProReady} />
-      <CustomersContactsPanelCardFormActions
-        contact={contact}
-        tableReady={tableReady}
-        canOpenInbox={canOpenInbox}
-      />
+      <CustomersContactsPanelCardFormActions contact={contact} tableReady={tableReady} canOpenInbox={canOpenInbox} />
     </form>
   );
 }

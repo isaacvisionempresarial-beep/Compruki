@@ -5,9 +5,7 @@ import { draftQuestionInitial, type DraftQuestionAnswerState } from "@/server/ap
 
 type Access = { user: { id: string }; actorName: string };
 
-export async function draftOwnerAnswerForOpenQuestion(input: {
-  access: Access; productSku: string; question: string;
-}): Promise<DraftQuestionAnswerState> {
+export async function draftOwnerAnswerForOpenQuestion(input: { access: Access; productSku: string; question: string }): Promise<DraftQuestionAnswerState> {
   const product = await getProductBySku(input.productSku);
   if (!product) return { ...draftQuestionInitial, error: `No se encontró la ficha ${input.productSku}.` };
 

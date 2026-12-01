@@ -14,15 +14,7 @@ export function AddProductQuantityField({ orderId, quantity, setQuantity, quanti
   return (
     <label className="text-sm font-semibold" htmlFor={`agregar-cantidad-${orderId}`}>
       Cantidad
-      <input
-        id={`agregar-cantidad-${orderId}`}
-        title="Escribirla no agrega el producto ni cobra."
-        name="quantity"
-        inputMode="numeric"
-        value={quantity}
-        onChange={(event) => setQuantity(event.target.value)}
-        className={freightInput}
-      />
+      <input id={`agregar-cantidad-${orderId}`} title="Escribirla no agrega el producto ni cobra." name="quantity" inputMode="numeric" value={quantity} onChange={(event) => setQuantity(event.target.value)} className={freightInput} />
       <span className="mt-1 block font-normal leading-5 text-muted">
         De 1 a 5. Se copia el precio de la ficha de hoy a este pedido. No cambia el catálogo. Si ya está en el pedido, cambia la cantidad, la talla o el tamaño
         de arriba. Sin producto, talla o cantidad válida el botón queda bloqueado. Guardar aquí no cambia nada en

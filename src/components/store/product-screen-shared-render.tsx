@@ -10,15 +10,11 @@ export function renderHighlightPieces(pieces: HighlightPiece[]) {
       nodes.push(piece.kind === "heading"
         ? <h3 key={index} className="pt-1 text-base font-extrabold tracking-tight">{piece.text}</h3>
         : <p key={index} className="text-sm leading-5 text-muted">{piece.text}</p>);
-      index += 1;
-      continue;
+      index += 1; continue;
     }
     const start = index;
     const rows: Extract<HighlightPiece, { kind: "benefit" }>[] = [];
-    while (index < pieces.length && pieces[index].kind === "benefit") {
-      rows.push(pieces[index] as Extract<HighlightPiece, { kind: "benefit" }>);
-      index += 1;
-    }
+    while (index < pieces.length && pieces[index].kind === "benefit") rows.push(pieces[index++] as Extract<HighlightPiece, { kind: "benefit" }>);
     nodes.push(
       <ul key={start} className="divide-y divide-line overflow-hidden rounded-[14px] border border-line bg-card">
         {rows.map((row) => (

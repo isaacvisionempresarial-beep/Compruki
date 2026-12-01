@@ -13,11 +13,7 @@ export function QuickRepliesPanelNewFormTop() {
       <label className="block">
         <span className={labelCap}>Categoría</span>
         <select name="category" defaultValue="general" className={cx(ctrl, "mt-0.5")}>
-          {QUICK_REPLY_CATEGORIES.map((cat) => (
-            <option key={cat.id} value={cat.id}>
-              {cat.label}
-            </option>
-          ))}
+          {QUICK_REPLY_CATEGORIES.map((cat) => (<option key={cat.id} value={cat.id}> {cat.label} </option>))}
         </select>
       </label>
       <label className="block">

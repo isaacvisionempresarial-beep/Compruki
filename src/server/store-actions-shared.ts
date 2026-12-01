@@ -5,16 +5,8 @@ import type { OrderAction } from "@/lib/store-order";
 export { campaignSkusFrom, lineEditsFrom } from "@/server/store-actions-shared-parse";
 
 export const ORDER_ACTIONS: OrderAction[] = [
-  "confirmar",
-  "preparar",
-  "despachar",
-  "entregar",
-  "cobrar",
-  "quitar_cobro",
-  "incidencia",
-  "cancelar",
-  "resolver",
-  "devolver",
+  "confirmar", "preparar", "despachar", "entregar", "cobrar",
+  "quitar_cobro", "incidencia", "cancelar", "resolver", "devolver",
 ];
 
 export function refreshOrderScreens() {

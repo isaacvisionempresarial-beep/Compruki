@@ -18,9 +18,7 @@ export function loadLocalCatalogOrSeed(): CatalogProduct[] {
       const parsed = JSON.parse(readFileSync(catalogFile, "utf8")) as CatalogProduct[];
       if (Array.isArray(parsed) && parsed.length > 0) return parsed;
     }
-  } catch {
-    // cae al seed
-  }
+  } catch { /* cae al seed */ }
   return seedCatalog();
 }
 
@@ -29,7 +27,5 @@ export function loadLocalOrders(): StoreOrder[] {
     if (!existsSync(ordersFile)) return [];
     const parsed = JSON.parse(readFileSync(ordersFile, "utf8")) as StoreOrder[];
     return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }

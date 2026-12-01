@@ -3,10 +3,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { AnswersBuyerPreview, Field, inputClass } from "@/components/panel/product-editor-shared";
 
-export function ProductEditorProductFieldsCopyAnswers({
-  answers,
-  setAnswers,
-}: {
+export function ProductEditorProductFieldsCopyAnswers({ answers, setAnswers }: {
   answers: string;
   setAnswers: Dispatch<SetStateAction<string>>;
 }) {

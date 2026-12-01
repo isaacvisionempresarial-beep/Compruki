@@ -19,11 +19,7 @@ export function StoreIdentityFormFields({ identity, state, pending }: StoreIdent
       </label>
       <label className="block">
         <span className="mb-1 block text-sm font-semibold">WhatsApp de contacto</span>
-        <input
-          name="whatsapp" inputMode="tel" maxLength={14} defaultValue={identity.whatsapp}
-          placeholder="3001234567"
-          className="h-10 w-full rounded-[10px] border border-line bg-canvas px-3 text-sm focus:border-accent focus:outline-none"
-        />
+        <input name="whatsapp" inputMode="tel" maxLength={14} defaultValue={identity.whatsapp} placeholder="3001234567" className="h-10 w-full rounded-[10px] border border-line bg-canvas px-3 text-sm focus:border-accent focus:outline-none" />
         <span className="mt-1 block text-xs text-muted">
           10 dígitos que empiecen en 3. Vacío: sin botón. Abrirlo es a mano; Compruki no envía.
         </span>

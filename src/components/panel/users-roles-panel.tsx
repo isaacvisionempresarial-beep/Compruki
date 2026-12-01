@@ -6,9 +6,7 @@ import { UsersRolesPanelEdit } from "@/components/panel/users-roles-panel-edit";
 import { UsersRolesPanelTabs } from "@/components/panel/users-roles-panel-tabs";
 import type { TeamRole } from "@/server/team";
 
-export function UsersRolesPanel({
-  roles, activeRoles, saveRoleAction, savingRole, createAction, creating, initialSelectedRoleId,
-}: {
+export function UsersRolesPanel({ roles, activeRoles, saveRoleAction, savingRole, createAction, creating, initialSelectedRoleId }: {
   roles: TeamRole[];
   activeRoles: TeamRole[];
   saveRoleAction: (formData: FormData) => void;
@@ -28,9 +26,7 @@ export function UsersRolesPanel({
       </h2>
       <UsersRolesPanelTabs roles={roles} selectedRole={selectedRole} onSelect={setSelectedRoleId} />
 
-      {selectedRole ? (
-        <UsersRolesPanelEdit selectedRole={selectedRole} saveRoleAction={saveRoleAction} savingRole={savingRole} />
-      ) : null}
+      {selectedRole ? (<UsersRolesPanelEdit selectedRole={selectedRole} saveRoleAction={saveRoleAction} savingRole={savingRole} />) : null}
 
       <UsersRolesPanelCreate createAction={createAction} creating={creating} />
     </section>

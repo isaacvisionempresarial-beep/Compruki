@@ -26,8 +26,5 @@ export type FreightFormBodyProps = {
 
 export function freightFormBodyFieldProps(props: FreightFormBodyProps): FreightFormFieldsProps {
   const { order, showShipping, showCollection, showReturn, canManageOrderMoney, withoutCost, canSaveReturn, returnReady, shipping, setShipping, collection, setCollection, returning, setReturning } = props;
-  return {
-    order, showShipping, showCollection, showReturn, canManageOrderMoney, withoutCost, canSaveReturn, returnReady,
-    shipping, setShipping, collection, setCollection, returning, setReturning,
-  };
+  return { order, showShipping, showCollection, showReturn, canManageOrderMoney, withoutCost, canSaveReturn, returnReady, shipping, setShipping, collection, setCollection, returning, setReturning };
 }

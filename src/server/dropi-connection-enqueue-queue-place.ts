@@ -12,13 +12,8 @@ export async function runPlaceBlockedDropiQueue(
   const existing = await readExistingDropiQueueLink(order.id);
   if (existing.error) return { alreadyQueued: false, state: existing.error };
   if (existing.reconciled) {
-    return {
-      alreadyQueued: false,
-      state: {
-        error: null,
-        message: "Ya está conciliado a mano. No se crea otro envío. El total guardado no cambió.",
-      },
-    };
+    const message = "Ya está conciliado a mano. No se crea otro envío. El total guardado no cambió.";
+    return { alreadyQueued: false, state: { error: null, message } };
   }
   let alreadyQueued = existing.alreadyQueued;
   if (!alreadyQueued) {

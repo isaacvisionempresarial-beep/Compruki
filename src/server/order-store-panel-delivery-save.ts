@@ -19,10 +19,7 @@ export async function saveDelivery(id: string, input: DeliveryDraft, actorName: 
     ...next,
     department: next.department || undefined, document: next.document || undefined,
     history: [
-      {
-        id: newHistoryEventId(), at: bogotaNow(), actorName,
-        summary: keptTotalNote("Actualizó los datos de entrega. Dropi no está conectado: no se entera desde aquí."),
-      },
+      { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote("Actualizó los datos de entrega. Dropi no está conectado: no se entera desde aquí.") },
       ...current.history,
     ],
   };

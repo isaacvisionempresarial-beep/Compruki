@@ -4,12 +4,7 @@ import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import type { InboxComposerTemplatesSelectProps } from "@/components/panel/inbox-composer-templates-select-props";
 
-export function InboxComposerTemplatesSelectList({
-  templates,
-  templateKey,
-  setTemplateKey,
-  selectedTemplate,
-}: Pick<
+export function InboxComposerTemplatesSelectList({ templates, templateKey, setTemplateKey, selectedTemplate }: Pick<
   InboxComposerTemplatesSelectProps,
   "templates" | "templateKey" | "setTemplateKey" | "selectedTemplate"
 >) {

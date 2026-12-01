@@ -19,12 +19,7 @@ export function CatalogProductRowDrift({ drift }: {
       {drift.numbers.length > 0 ? (
         <p className="mt-0.5">
           {drift.numbers.map((number) => (
-            <Link
-              key={number}
-              href={orderFocusHref(number)}
-              title={driftLinkTitle(number, drift)}
-              className="mr-2 font-semibold text-accent-strong"
-            >
+            <Link key={number} href={orderFocusHref(number)} title={driftLinkTitle(number, drift)} className="mr-2 font-semibold text-accent-strong">
               {number}
             </Link>
           ))}

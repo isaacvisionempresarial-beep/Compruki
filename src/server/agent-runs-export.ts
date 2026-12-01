@@ -9,12 +9,8 @@ export async function listAgentRunsForExport(limit = 500): Promise<AgentRunExpor
   try {
     const tenantId = await getPilotTenantId();
     const supabase = createAdminSupabase();
-    const rows = await selectRunRows(
-      supabase,
-      tenantId,
-      "id, agent_id, status, summary, cost_estimate_cop, created_at, created_by, actor_name",
-      Math.min(1000, Math.max(1, limit)),
-    );
+    const columns = "id, agent_id, status, summary, cost_estimate_cop, created_at, created_by, actor_name";
+    const rows = await selectRunRows(supabase, tenantId, columns, Math.min(1000, Math.max(1, limit)));
     if (!rows) return [];
 
     return rows.map((row) => ({

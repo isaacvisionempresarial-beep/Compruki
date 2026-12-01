@@ -25,10 +25,7 @@ export function SyncQueuePanel({ orders, jobs, tableReady, tableDetail, canEnque
           : tableDetail}
       </p>
       <SyncQueuePanelStatus queueState={queueState} noticeState={noticeState} />
-      <SyncQueueJobsList
-        jobs={jobs} blockedJobs={blockedJobs} noticeJobs={noticeJobs} reconciledJobs={reconciledJobs}
-        tableReady={tableReady} noticeAction={noticeAction} noticePending={noticePending}
-      />
+      <SyncQueueJobsList jobs={jobs} blockedJobs={blockedJobs} noticeJobs={noticeJobs} reconciledJobs={reconciledJobs} tableReady={tableReady} noticeAction={noticeAction} noticePending={noticePending} />
       <SyncQueueWaitingList waiting={waiting} tableReady={tableReady} canEnqueue={canEnqueue} queueAction={queueAction} queuePending={queuePending} />
     </section>
   );

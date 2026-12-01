@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { storePublicTagline } from "@/lib/store-identity";
 import { getStoreIdentity } from "@/server/store-identity";
 
+export { buyerLabel } from "@/app/tienda/layout-buyer-label";
+
 export async function generateMetadata(): Promise<Metadata> {
   const identity = await getStoreIdentity();
   const description = storePublicTagline(identity);
@@ -25,11 +27,4 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
     },
   };
-}
-
-export function buyerLabel(displayName: string, email: string) {
-  const first = displayName.trim().split(/\s+/).filter(Boolean)[0];
-  if (first) return first.slice(0, 18);
-  const local = email.split("@")[0]?.trim();
-  return (local || "Cuenta").slice(0, 18);
 }

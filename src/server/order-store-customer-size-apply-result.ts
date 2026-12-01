@@ -2,11 +2,7 @@ import { bogotaNow, sizeChoiceLabel } from "@/lib/catalog";
 import type { OrderLine, StoreOrder } from "@/lib/store-order";
 import { newHistoryEventId } from "@/server/order-store-io";
 
-export function buildCustomerSizeApplyResult(
-  current: StoreOrder,
-  lines: OrderLine[],
-  changes: Array<{ line: OrderLine; hadChoice: boolean }>,
-) {
+export function buildCustomerSizeApplyResult(current: StoreOrder, lines: OrderLine[], changes: Array<{ line: OrderLine; hadChoice: boolean }>) {
   if (changes.length === 0) return { error: null, order: current, saved: false as const, lines };
 
   const only = changes.length === 1 ? changes[0] : null;

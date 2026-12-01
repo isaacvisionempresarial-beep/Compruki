@@ -6,12 +6,8 @@ import type { PhotoSlide } from "@/components/photo-carousel";
 import { ProductPhotoLightboxContent } from "@/components/store/product-photo-lightbox-content";
 
 export function ProductPhotoLightboxBody({ product, slides, photo, onPhotoChange, onLightboxOpenChange, dialogRef }: {
-  product: PublicProduct;
-  slides: PhotoSlide[];
-  photo: number;
-  onPhotoChange: (index: number) => void;
-  onLightboxOpenChange: (open: boolean) => void;
-  dialogRef: RefObject<HTMLDialogElement | null>;
+  product: PublicProduct; slides: PhotoSlide[]; photo: number; onPhotoChange: (index: number) => void;
+  onLightboxOpenChange: (open: boolean) => void; dialogRef: RefObject<HTMLDialogElement | null>;
 }) {
   return (
     <dialog
@@ -25,10 +21,7 @@ export function ProductPhotoLightboxBody({ product, slides, photo, onPhotoChange
       aria-label="Foto ampliada"
     >
       <ProductPhotoLightboxContent
-        product={product}
-        slides={slides}
-        photo={photo}
-        onPhotoChange={onPhotoChange}
+        product={product} slides={slides} photo={photo} onPhotoChange={onPhotoChange}
         onClose={() => onLightboxOpenChange(false)}
       />
     </dialog>

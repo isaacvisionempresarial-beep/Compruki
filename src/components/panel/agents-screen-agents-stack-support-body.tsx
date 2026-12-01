@@ -19,11 +19,7 @@ export function AgentsScreenAgentsStackSupportBody(props: AgentsScreenAgentsStac
         enabled={ag04}
         canApproveCatalog={canApproveCatalog}
       />
-      <AgentBudgetPanel
-        roles={agentsScreenAgentsStackSupportBudgetRoles(budgetRoles)}
-        monthSpend={view.monthSpend}
-        canEdit={canApproveCatalog}
-      />
+      <AgentBudgetPanel roles={agentsScreenAgentsStackSupportBudgetRoles(budgetRoles)} monthSpend={view.monthSpend} canEdit={canApproveCatalog} />
       <AgentsLiteRoles ag05={ag05} ag06={ag06} ag07={ag07} ag08={ag08} ag09={ag09} ag10={ag10} ag11={ag11} />
       <AgentsLaterRoles later={later} />
     </>

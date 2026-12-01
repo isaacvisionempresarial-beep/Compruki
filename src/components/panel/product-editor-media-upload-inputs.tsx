@@ -2,14 +2,7 @@
 
 import type { ChangeEvent, RefObject } from "react";
 
-export function ProductEditorMediaUploadInputs({
-  imagePickerRef,
-  imagesRef,
-  videoPickerRef,
-  videoRef,
-  onPickImages,
-  onPickVideo,
-}: {
+export function ProductEditorMediaUploadInputs({ imagePickerRef, imagesRef, videoPickerRef, videoRef, onPickImages, onPickVideo }: {
   imagePickerRef: RefObject<HTMLInputElement | null>;
   imagesRef: RefObject<HTMLInputElement | null>;
   videoPickerRef: RefObject<HTMLInputElement | null>;

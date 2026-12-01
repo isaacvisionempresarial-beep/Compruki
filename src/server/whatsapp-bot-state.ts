@@ -1,6 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getInboxConversation } from "@/server/whatsapp-inbox";
 import { missingBotColumns } from "@/server/whatsapp-bot-core";
+import { basicBotState } from "@/server/whatsapp-bot-state-basic";
 
 export { patchConversationBot, markHumanTookOverWhatsApp, countBotSendsToday } from "@/server/whatsapp-bot-state-patch";
 
@@ -9,18 +10,12 @@ export async function readConversationBotState(tenantId: string, conversationId:
   const { data, error } = await supabase
     .from("whatsapp_conversations")
     .select("id, phone, contact_name, bot_mode, bot_handoff_started_at, bot_escalated_at, human_took_over_at, assigned_to")
-    .eq("tenant_id", tenantId)
-    .eq("id", conversationId)
-    .maybeSingle();
+    .eq("tenant_id", tenantId).eq("id", conversationId).maybeSingle();
   if (error) {
     if (!missingBotColumns(error.message)) return null;
     const basic = await getInboxConversation(tenantId, conversationId);
     if (!basic) return null;
-    return {
-      id: basic.id, phone: basic.phone, contactName: basic.contactName, botMode: "auto" as const,
-      botHandoffStartedAt: null as string | null, botEscalatedAt: null as string | null,
-      humanTookOverAt: null as string | null, assignedTo: basic.assignedTo,
-    };
+    return basicBotState(basic);
   }
   if (!data) return null;
   const mode = String(data.bot_mode ?? "auto");

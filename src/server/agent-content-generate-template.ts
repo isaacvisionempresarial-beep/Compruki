@@ -1,8 +1,4 @@
-import {
-  type ContentDraft,
-  type DraftPack,
-  type ProductFacts,
-} from "@/server/agent-content-types";
+import { type ContentDraft, type DraftPack, type ProductFacts } from "@/server/agent-content-types";
 import { getProductFacts } from "@/server/agent-content-facts";
 import { templatePack } from "@/server/agent-content-generate-template-pack";
 
@@ -19,9 +15,7 @@ export async function buildTemplateDrafts(sku: string): Promise<{ facts: Product
   return { facts: pack.facts, drafts: pack.drafts };
 }
 
-function previewKey(sku: string) {
-  return sku.trim().toUpperCase();
-}
+const previewKey = (sku: string) => sku.trim().toUpperCase();
 
 export function rememberContentPreview(sku: string, pack: DraftPack) {
   previewCache.set(previewKey(sku), { at: Date.now(), pack });

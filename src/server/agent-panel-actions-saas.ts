@@ -25,9 +25,7 @@ export async function generateSaasGuideAction(formData: FormData) {
   const guide = await generateSaasGuide(access.tenantName);
   const via = guide.via === "openai" ? "openai" : "plantilla";
   await recordAgentRun({
-    agentId: "AG-10",
-    status: "succeeded",
-    costEstimateCop: guide.costEstimateCop,
+    agentId: "AG-10", status: "succeeded", costEstimateCop: guide.costEstimateCop,
     summary: [`SaaS ${via}`, guide.scoreLabel, guide.nextFocus.slice(0, 120), "no abrió ticket"].join(" · "),
     ...who,
   });

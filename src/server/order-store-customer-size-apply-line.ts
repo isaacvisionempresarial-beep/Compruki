@@ -8,9 +8,7 @@ export function applyOneCustomerSizeDraft(
   | { error: string; order: StoreOrder }
   | { line: OrderLine; change?: { line: OrderLine; hadChoice: boolean } } {
   const variant = draft.variant.trim();
-  const index = current.lines.findIndex(
-    (line, position) => !used.has(position) && line.sku === draft.sku.trim() && (line.variant ?? "") === variant,
-  );
+  const index = current.lines.findIndex((line, pos) => !used.has(pos) && line.sku === draft.sku.trim() && (line.variant ?? "") === variant);
   if (index < 0) return { error: "Un producto del pedido ya no coincide.", order: current };
   used.add(index);
   const line = current.lines[index];
@@ -20,9 +18,7 @@ export function applyOneCustomerSizeDraft(
     if (next !== (line.variant ?? "")) return { error: "Ese producto no tiene tallas ni tamaños.", order: current };
     return { line };
   }
-  if (!variantFits(product.variants, next)) {
-    return { error: product.sizeKind === "tamano" ? "Elige el tamaño." : "Elige la talla.", order: current };
-  }
+  if (!variantFits(product.variants, next)) return { error: product.sizeKind === "tamano" ? "Elige el tamaño." : "Elige la talla.", order: current };
   const updated: OrderLine = { ...line, variant: next, sizeKind: product.sizeKind };
   const hadChoice = variantFits(product.variants, line.variant ?? "");
   if (!hadChoice || (line.variant ?? "") !== next || line.sizeKind !== product.sizeKind) {

@@ -25,9 +25,6 @@ export function buildInitialInboxBundle({
   };
 }
 
-export function initialInboxCrmFocusId(
-  initialActiveFollowup: PhoneFollowupChip | null,
-  initialActiveFollowups: PhoneFollowupChip[],
-) {
+export function initialInboxCrmFocusId(initialActiveFollowup: PhoneFollowupChip | null, initialActiveFollowups: PhoneFollowupChip[]) {
   return initialActiveFollowup?.id ?? initialActiveFollowups[0]?.id ?? null;
 }

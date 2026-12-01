@@ -4,9 +4,7 @@ import type { AgentBudgetConfigFormFieldsProps } from "@/components/panel/agent-
 import { AgentBudgetConfigFormFieldsInputs } from "@/components/panel/agent-budget-config-form-fields-inputs";
 import { AgentBudgetConfigFormFieldsStatus } from "@/components/panel/agent-budget-config-form-fields-status";
 
-export function AgentBudgetConfigFormFields({
-  role, enabled, budget, notes, canEdit, pending, state, action,
-}: AgentBudgetConfigFormFieldsProps) {
+export function AgentBudgetConfigFormFields({ role, enabled, budget, notes, canEdit, pending, state, action }: AgentBudgetConfigFormFieldsProps) {
   return (
     <>
       <form action={action} className="mt-3 grid gap-2">

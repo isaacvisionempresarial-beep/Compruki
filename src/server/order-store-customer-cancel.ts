@@ -6,9 +6,7 @@ export async function cancelOrderByCustomer(id: string, token: string, rawReason
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current || !token || current.viewToken !== token) return { error: "No encontré ese pedido.", order: null };
-  if (current.status !== "pendiente_confirmacion") {
-    return { error: "Este pedido ya lo está atendiendo la tienda. Para cancelarlo, escríbele.", order: null };
-  }
+  if (current.status !== "pendiente_confirmacion") return { error: "Este pedido ya lo está atendiendo la tienda. Para cancelarlo, escríbele.", order: null };
 
   const checked = validateCustomerReason(rawReason);
   if (checked.error || !checked.value) {
@@ -23,10 +21,8 @@ export async function cancelOrderByCustomer(id: string, token: string, rawReason
     ...result.order,
     customerReason: checked.value,
     history: [
-      {
-        id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName,
-        summary: "Canceló su pedido antes de la confirmación. Deja de sumar en las ventas. El total guardado no cambió. Nadie cobra en la tienda.",
-      },
+      { id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName,
+        summary: "Canceló su pedido antes de la confirmación. Deja de sumar en las ventas. El total guardado no cambió. Nadie cobra en la tienda." },
       ...current.history,
     ],
   };

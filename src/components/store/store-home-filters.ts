@@ -6,9 +6,8 @@ export function useStoreHomeFilters(products: PublicProduct[]) {
   const categories = useMemo(() => {
     const seen = new Map<string, string>();
     for (const product of products) {
-      const label = product.category.trim();
+      const label = product.category.trim(), key = label.toLocaleLowerCase("es");
       if (!label) continue;
-      const key = label.toLocaleLowerCase("es");
       if (!seen.has(key)) seen.set(key, label);
     }
     return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1], "es"));

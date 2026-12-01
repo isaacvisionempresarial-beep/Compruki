@@ -6,9 +6,7 @@ export function AgentsRunsPanelList({ recentRuns }: { recentRuns: AgentCenterVie
     return (
       <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-4 py-3">
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-        <p className="mt-0.5 text-sm text-muted">
-          Todavía no hay corridas. Usa Enrutar, Buscar, Generar borradores o Calcular para dejar el primer registro. Si OpenAI responde, la corrida puede mostrar costo estimado.
-        </p>
+        <p className="mt-0.5 text-sm text-muted">Todavía no hay corridas. Usa Enrutar, Buscar, Generar borradores o Calcular para dejar el primer registro. Si OpenAI responde, la corrida puede mostrar costo estimado.</p>
       </div>
     );
   }
@@ -21,9 +19,7 @@ export function AgentsRunsPanelList({ recentRuns }: { recentRuns: AgentCenterVie
             <span className="text-muted">· {run.status}</span>
             <span className="text-muted">· {run.costEstimateCop > 0 ? `costo est. ${formatCop(run.costEstimateCop)}` : "sin costo est."}</span>
             {run.actorName ? <span className="text-muted">· {run.actorName}</span> : null}
-            {run.createdAt ? (
-              <time className="text-xs text-muted" dateTime={run.createdAt}>{new Date(run.createdAt).toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" })}</time>
-            ) : null}
+            {run.createdAt ? <time className="text-xs text-muted" dateTime={run.createdAt}>{new Date(run.createdAt).toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" })}</time> : null}
           </div>
           <p className="mt-0.5 text-muted">{run.summary || "Sin resumen."}</p>
         </li>

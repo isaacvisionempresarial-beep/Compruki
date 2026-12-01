@@ -1,17 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { DEMO_USER } from "@/lib/demo-account";
 import { validateProduct, type ProductDraft } from "@/lib/catalog";
-import {
-  emptyMedia,
-  readProducts,
-  writeProducts,
-  type MediaUpdate,
-} from "@/server/catalog-store-io";
+import { emptyMedia, readProducts, writeProducts, type MediaUpdate } from "@/server/catalog-store-io";
 import { buildSavedProduct } from "@/server/catalog-store-mutate-save-build";
-import {
-  applyAndUploadProductMedia,
-  unlinkLocalRemovedAssets,
-} from "@/server/catalog-store-mutate-save-media";
+import { applyAndUploadProductMedia, unlinkLocalRemovedAssets } from "@/server/catalog-store-mutate-save-media";
 
 export async function saveProduct(
   draft: ProductDraft,

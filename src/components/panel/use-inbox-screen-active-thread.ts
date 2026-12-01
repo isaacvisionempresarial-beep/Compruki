@@ -22,13 +22,9 @@ export function useInboxScreenActiveThread(input: UseInboxScreenActiveThreadInpu
 
   const threadUi = useInboxScreenActiveThreadUi(
     buildInboxScreenActiveThreadUiFromParts({
-      input,
-      active: context.active,
-      activeFollowup: context.activeFollowup,
-      createCrmHoy: templatesCrm.createCrmHoy,
-      createCrmTomorrow: templatesCrm.createCrmTomorrow,
-      advanceActiveCrmStage: templatesCrm.advanceActiveCrmStage,
-      markActiveCrmHigh: templatesCrm.markActiveCrmHigh,
+      input, active: context.active, activeFollowup: context.activeFollowup,
+      createCrmHoy: templatesCrm.createCrmHoy, createCrmTomorrow: templatesCrm.createCrmTomorrow,
+      advanceActiveCrmStage: templatesCrm.advanceActiveCrmStage, markActiveCrmHigh: templatesCrm.markActiveCrmHigh,
       snoozeActiveCrm: templatesCrm.snoozeActiveCrm,
     }),
   );

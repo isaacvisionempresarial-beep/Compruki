@@ -4,12 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 
 type SavedImage = { id: string };
 
-export function ProductEditorMediaGalleryRemove({ savedImages, shownPhoto, removed, setRemoved }: {
-  savedImages: SavedImage[];
-  shownPhoto: number;
-  removed: string[];
-  setRemoved: Dispatch<SetStateAction<string[]>>;
-}) {
+export function ProductEditorMediaGalleryRemove({ savedImages, shownPhoto, removed, setRemoved }: { savedImages: SavedImage[]; shownPhoto: number; removed: string[]; setRemoved: Dispatch<SetStateAction<string[]>> }) {
   return (
     <>
       {savedImages.map((asset) => (

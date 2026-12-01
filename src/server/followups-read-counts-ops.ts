@@ -23,15 +23,10 @@ export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollow
     ]);
 
     if (!open.error && !overdue.error && !dueToday.error && !high.error && !mine.error) {
-      return {
-        open: open.count ?? 0, overdue: overdue.count ?? 0, today: dueToday.count ?? 0,
-        high: high.count ?? 0, mine: mine.count ?? 0,
-      };
+      return { open: open.count ?? 0, overdue: overdue.count ?? 0, today: dueToday.count ?? 0, high: high.count ?? 0, mine: mine.count ?? 0 };
     }
 
-    if (anyMissingCrmProColumn([open, overdue, dueToday, high, mine])) {
-      return countOpenFollowupOpsFromList(today, actorUserId);
-    }
+    if (anyMissingCrmProColumn([open, overdue, dueToday, high, mine])) return countOpenFollowupOpsFromList(today, actorUserId);
   } catch { /* empty abajo */ }
   return empty;
 }

@@ -23,12 +23,7 @@ export function InboxThreadMessageItemFailed(props: FailedProps) {
   return (
     <div className={cx("ml-auto flex max-w-[min(88%,26rem)] flex-col items-end gap-1")}>
       {bubble}
-      <InboxThreadMessageItemRetry
-        msg={props.msg}
-        withinCustomerWindow={props.withinCustomerWindow}
-        setDraft={props.setDraft}
-        composerRef={props.composerRef}
-      />
+      <InboxThreadMessageItemRetry msg={props.msg} withinCustomerWindow={props.withinCustomerWindow} setDraft={props.setDraft} composerRef={props.composerRef} />
     </div>
   );
 }

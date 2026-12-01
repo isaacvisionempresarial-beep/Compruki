@@ -3,9 +3,7 @@ import type { CampaignDraft } from "@/server/agent-campaign-draft";
 export function CampaignDraftPanelResultBody({ draft }: { draft: CampaignDraft }) {
   return (
     <>
-      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
-        Fuente: {draft.via === "openai" ? "OpenAI" : "plantilla"}{draft.costEstimateCop > 0 ? ` · costo est. ${draft.costEstimateCop} COP` : ""}{" · "}{draft.sku}
-      </p>
+      <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Fuente: {draft.via === "openai" ? "OpenAI" : "plantilla"}{draft.costEstimateCop > 0 ? ` · costo est. ${draft.costEstimateCop} COP` : ""}{" · "}{draft.sku}</p>
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Hipótesis</p>
         <p className="mt-1 text-sm leading-5 text-muted">{draft.hypothesis}</p>

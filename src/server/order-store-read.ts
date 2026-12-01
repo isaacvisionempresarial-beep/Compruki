@@ -16,9 +16,7 @@ export async function countOrdersByStatus() {
   if (fromColumns) return fromColumns;
   const map = new Map<string, number>();
   for (const order of await readOrders()) map.set(order.status, (map.get(order.status) ?? 0) + 1);
-  return [...map.entries()]
-    .map(([status, count]) => ({ status, count }))
-    .sort((a, b) => a.status.localeCompare(b.status, "es"));
+  return [...map.entries()].map(([status, count]) => ({ status, count })).sort((a, b) => a.status.localeCompare(b.status, "es"));
 }
 
 export async function countOrdersForSku(sku: string) {
@@ -27,9 +25,7 @@ export async function countOrdersForSku(sku: string) {
   return (await readOrders()).filter((order) => order.lines.some((line) => line.sku === needle)).length;
 }
 
-export async function storedLinesForSku(sku: string) {
-  return storedSkuLines(await readOrders(), sku);
-}
+export async function storedLinesForSku(sku: string) { return storedSkuLines(await readOrders(), sku); }
 
 export async function skusWithOrders() {
   const skus = new Set<string>();

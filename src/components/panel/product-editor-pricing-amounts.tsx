@@ -5,12 +5,7 @@ import { cx } from "@/lib/cx";
 import { formatCop } from "@/lib/format";
 import { ProductEditorPricingAmountsFields } from "@/components/panel/product-editor-pricing-amounts-fields";
 
-export function ProductEditorPricingAmounts({
-  amounts,
-  setAmounts,
-  margin,
-  canManageCommerce,
-}: {
+export function ProductEditorPricingAmounts({ amounts, setAmounts, margin, canManageCommerce }: {
   amounts: { price: string; cost: string; shipping: string; commissions: string };
   setAmounts: Dispatch<SetStateAction<{ price: string; cost: string; shipping: string; commissions: string }>>;
   margin: number | null;

@@ -1,6 +1,6 @@
-import type { FailureLink, FailureScope } from "@/lib/failure-copy-types";
+import type { FailureScope } from "@/lib/failure-copy-types";
+import { APP_FAILURE_COPY, type FailureCopy } from "@/lib/failure-copy-data-app";
 
-type FailureCopy = { eyebrow: string; title: string; body: string; retryTitle: string; links: FailureLink[] };
 
 export const FAILURE_COPY: Record<FailureScope, FailureCopy> = {
   tienda: {
@@ -23,14 +23,5 @@ export const FAILURE_COPY: Record<FailureScope, FailureCopy> = {
       { href: "/panel/pedidos", label: "Ver pedidos", title: "" },
     ],
   },
-  app: {
-    eyebrow: "COMPRUKI",
-    title: "No se pudo abrir",
-    body: "Esta pantalla no cargó. No se creó ni se cambió un pedido. Nadie cobra.",
-    retryTitle: "Reintentar no crea un pedido ni cobra.",
-    links: [
-      { href: "/tienda", label: "Ir a la tienda", title: "Abrirla no registra pedido ni cobra." },
-      { href: "/ingresar", label: "Entrar al panel", title: "Abrirlo no cobra ni cambia pedidos." },
-    ],
-  },
+  app: APP_FAILURE_COPY,
 };

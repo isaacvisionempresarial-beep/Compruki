@@ -22,11 +22,7 @@ export function QuestionReviewResolveSection({ id, action, pending, state, answe
           className="mt-1.5 w-full rounded-[10px] border border-line bg-canvas px-3 py-2 text-sm font-normal text-ink focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none"
         />
       </label>
-      {!canApproveCatalog ? (
-        <p role="status" className="text-sm font-medium text-coral">
-          Solo el propietario puede anotar en la ficha. Puedes descartar la pregunta.
-        </p>
-      ) : null}
+      {!canApproveCatalog ? (<p role="status" className="text-sm font-medium text-coral"> Solo el propietario puede anotar en la ficha. Puedes descartar la pregunta. </p>) : null}
       <QuestionReviewResolveTools pending={pending} answer={answer} canApproveCatalog={canApproveCatalog} />
       <QuestionReviewResolveSectionMessages state={state} />
     </form>

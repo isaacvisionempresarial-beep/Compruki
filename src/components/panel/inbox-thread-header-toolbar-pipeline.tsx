@@ -8,24 +8,10 @@ type Props = Pick<
   "active" | "stageAction" | "staging" | "activeFollowup" | "crmById" | "assigning" | "renaming"
 >;
 
-export function InboxThreadHeaderToolbarPipeline({
-  active,
-  stageAction,
-  staging,
-  activeFollowup,
-  crmById,
-  assigning,
-  renaming,
-}: Props) {
+export function InboxThreadHeaderToolbarPipeline({ active, stageAction, staging, activeFollowup, crmById, assigning, renaming }: Props) {
   return (
     <>
-      <InboxThreadHeaderToolbarPipelineForm
-        active={active}
-        stageAction={stageAction}
-        staging={staging}
-        activeFollowup={activeFollowup}
-        crmById={crmById}
-      />
+      <InboxThreadHeaderToolbarPipelineForm active={active} stageAction={stageAction} staging={staging} activeFollowup={activeFollowup} crmById={crmById} />
       {(assigning || staging || renaming) && (
         <span className="shrink-0 text-[10px] text-muted">Guardando…</span>
       )}

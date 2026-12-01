@@ -15,16 +15,13 @@ export async function syncInboxAssigneeByPhone(
     if (listed.error) return { error: listed.error.message };
     if (!listed.data?.length) return { error: null };
     const ids = listed.data
-      .filter((row) =>
-        shouldMirrorFollowupAssigneeToConversation(String(row.assigned_to ?? ""), previousFollowupAssignee),
-      )
+      .filter((row) => shouldMirrorFollowupAssigneeToConversation(String(row.assigned_to ?? ""), previousFollowupAssignee))
       .map((row) => String(row.id))
       .filter(Boolean);
     if (ids.length === 0) return { error: null };
     const updated = await supabase.from("whatsapp_conversations")
       .update({ assigned_to: assignedTo, updated_at: now }).in("id", ids);
-    if (updated.error) return { error: updated.error.message };
-    return { error: null };
+    return { error: updated.error ? updated.error.message : null };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "No se pudo espejar el responsable al Inbox." };
   }

@@ -6,11 +6,8 @@ import { attentionRowCopyText } from "@/lib/order-sheets-attention-row";
 import { attentionSheetPreambleLines } from "@/lib/order-sheets-attention-sheet-preamble";
 
 export function attentionSheetText<T extends AttentionOrder>(
-  orders: T[],
-  guides: SizeGuide[] = [],
-  canManageOrderMoney = true,
-  priceGuides: PriceGuide[] = [],
-  costGuides: CostGuide[] = [],
+  orders: T[], guides: SizeGuide[] = [], canManageOrderMoney = true,
+  priceGuides: PriceGuide[] = [], costGuides: CostGuide[] = [],
 ) {
   const queues = attentionQueues(orders, guides, canManageOrderMoney, costGuides);
   const lines = attentionSheetPreambleLines(queues, canManageOrderMoney, priceGuides, costGuides);

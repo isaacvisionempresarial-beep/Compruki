@@ -3,17 +3,15 @@
 import { StatusPage } from "@/components/status-page";
 import { failureBody, failureCopy, type FailureScope } from "@/lib/failure-copy";
 
-export function FailureScreen({
-  scope,
-  digest,
-  onRetry,
-  showBrand = false,
-}: {
-  scope: FailureScope;
-  digest?: string;
-  onRetry: () => void;
-  showBrand?: boolean;
-}) {
+type Props = { scope: FailureScope; digest?: string; onRetry: () => void; showBrand?: boolean };
+
+const aside = [
+  { label: "Pedidos", text: "Esta falla no confirma, no cancela y no cambia el total guardado." },
+  { label: "Cobro", text: "Nadie cobra en el sitio. Reintentar tampoco." },
+  { label: "Envío", text: "No se inventa guía ni fecha. El envío se acuerda aparte." },
+];
+
+export function FailureScreen({ scope, digest, onRetry, showBrand = false }: Props) {
   const copy = failureCopy(scope);
   return (
     <StatusPage
@@ -22,15 +20,8 @@ export function FailureScreen({
       eyebrow={copy.eyebrow}
       title={copy.title}
       body={failureBody(scope, digest)}
-      actions={[
-        { label: "Reintentar", title: copy.retryTitle, onClick: onRetry, primary: true },
-        ...copy.links,
-      ]}
-      asideItems={[
-        { label: "Pedidos", text: "Esta falla no confirma, no cancela y no cambia el total guardado." },
-        { label: "Cobro", text: "Nadie cobra en el sitio. Reintentar tampoco." },
-        { label: "Envío", text: "No se inventa guía ni fecha. El envío se acuerda aparte." },
-      ]}
+      actions={[{ label: "Reintentar", title: copy.retryTitle, onClick: onRetry, primary: true }, ...copy.links]}
+      asideItems={aside}
     />
   );
 }

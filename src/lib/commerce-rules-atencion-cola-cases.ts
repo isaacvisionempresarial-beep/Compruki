@@ -7,18 +7,7 @@ export function atencionColaSheets() {
     status: "pendiente_confirmacion",
     number: "P-2003",
     id: "55555555-5555-4555-8555-555555555555",
-    lines: [
-      {
-        sku: "SKU-1",
-        title: "Faja",
-        unitPrice: 80_000,
-        quantity: 1,
-        variant: "",
-        unitCost: 40_000,
-        unitShipping: 8_000,
-        unitCommissions: 2_000,
-      },
-    ],
+    lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, variant: "", unitCost: 40_000, unitShipping: 8_000, unitCommissions: 2_000 }],
   });
   const preparing = order({
     status: "en_preparacion",

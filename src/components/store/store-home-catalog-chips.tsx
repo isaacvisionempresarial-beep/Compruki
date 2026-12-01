@@ -3,10 +3,11 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import { StoreHomeCategoryChip } from "@/components/store/store-home-shared";
 
-export function StoreHomeCatalogChips({ products, category, setCategory, categories, hasUncategorized }: {
-  products: PublicProduct[]; category: string; setCategory: (value: string) => void;
-  categories: [string, string][]; hasUncategorized: boolean;
-}) {
+type Props = {
+  products: PublicProduct[]; category: string; setCategory: (value: string) => void; categories: [string, string][]; hasUncategorized: boolean;
+};
+
+export function StoreHomeCatalogChips({ products, category, setCategory, categories, hasUncategorized }: Props) {
   if (categories.length === 0) return null;
   return (
     <div
@@ -22,11 +23,8 @@ export function StoreHomeCatalogChips({ products, category, setCategory, categor
         />
       ))}
       {hasUncategorized ? (
-        <StoreHomeCategoryChip
-          label="Sin categoría"
-          count={products.filter((product) => !product.category.trim()).length}
-          selected={category === "sin"} onSelect={() => setCategory("sin")}
-        />
+        <StoreHomeCategoryChip label="Sin categoría" count={products.filter((product) => !product.category.trim()).length}
+          selected={category === "sin"} onSelect={() => setCategory("sin")} />
       ) : null}
     </div>
   );

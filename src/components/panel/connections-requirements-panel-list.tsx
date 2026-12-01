@@ -1,14 +1,6 @@
 import { DROPI_MCP_HOST, DROPI_OAUTH_HOST, type DropiConnectionState, type DropiQueuedJob } from "@/lib/dropi-provider";
 
-export function ConnectionsRequirementsPanelList({
-  plannedDomain,
-  connection,
-  jobs,
-}: {
-  plannedDomain: string;
-  connection: DropiConnectionState;
-  jobs: DropiQueuedJob[];
-}) {
+export function ConnectionsRequirementsPanelList({ plannedDomain, connection, jobs }: { plannedDomain: string; connection: DropiConnectionState; jobs: DropiQueuedJob[] }) {
   return (
     <ul className="mt-3 space-y-2 text-sm">
       <li className="rounded-[10px] border border-line px-3 py-2">

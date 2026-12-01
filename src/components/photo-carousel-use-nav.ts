@@ -5,12 +5,8 @@ import { useRef, useState, type PointerEvent } from "react";
 export function usePhotoCarouselNav({ count, index, onIndexChange }: { count: number; index?: number; onIndexChange?: (index: number) => void }) {
   const [inner, setInner] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
-
-  const raw = index ?? inner;
-  const current = ((raw % count) + count) % count;
-  const multiple = count > 1;
-
+  const swiped = useRef(false), multiple = count > 1;
+  const current = (((index ?? inner) % count) + count) % count;
   const go = (delta: number) => select((current + delta + count) % count);
 
   function select(itemIndex: number) {
@@ -19,8 +15,7 @@ export function usePhotoCarouselNav({ count, index, onIndexChange }: { count: nu
   }
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (!multiple) return;
-    if ((event.target as HTMLElement).closest("[data-carousel-control]")) return;
+    if (!multiple || (event.target as HTMLElement).closest("[data-carousel-control]")) return;
     start.current = { x: event.clientX, y: event.clientY };
   }
 
@@ -29,13 +24,11 @@ export function usePhotoCarouselNav({ count, index, onIndexChange }: { count: nu
     const dx = event.clientX - start.current.x, dy = event.clientY - start.current.y;
     start.current = null;
     if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
-    swiped.current = true;
-    go(dx < 0 ? 1 : -1);
+    swiped.current = true; go(dx < 0 ? 1 : -1);
   }
 
   function consumeSwipeOnOpen(): boolean {
-    const wasSwiped = swiped.current;
-    swiped.current = false;
+    const wasSwiped = swiped.current; swiped.current = false;
     return wasSwiped;
   }
 

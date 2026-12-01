@@ -12,24 +12,14 @@ export function appendCloseDriftLines<T extends CloseOrder>(
     if (extra) holdSeen.add(order.number);
     return `${order.number}. ${note}${extra}`;
   };
-  const drifted = orders.flatMap((order) => {
-    const note = orderPriceStayNote(order, priceGuides);
-    return note ? [driftLine(order, note)] : [];
-  });
+  const collect = (noteOf: (order: T) => string | null | undefined) =>
+    orders.flatMap((order) => { const note = noteOf(order); return note ? [driftLine(order, note)] : []; });
+  const drifted = collect((order) => orderPriceStayNote(order, priceGuides));
   if (drifted.length > 0) {
-    lines.push(
-      "En estos pedidos la ficha de hoy no es el precio guardado. No hay botón para reescribir ese precio. El cierre sigue con el total guardado. Cambiar la ficha no lo reescribe. No es dinero cobrado.",
-      ...drifted,
-    );
+    lines.push("En estos pedidos la ficha de hoy no es el precio guardado. No hay botón para reescribir ese precio. El cierre sigue con el total guardado. Cambiar la ficha no lo reescribe. No es dinero cobrado.", ...drifted);
   }
-  const costDrifted = orders.flatMap((order) => {
-    const note = costDriftNote(costDrift(order, costGuides));
-    return note ? [driftLine(order, note)] : [];
-  });
+  const costDrifted = collect((order) => costDriftNote(costDrift(order, costGuides)));
   if (costDrifted.length > 0) {
-    lines.push(
-      "En estos pedidos la ficha de hoy no es el costo guardado. El cierre sigue con el costo guardado y el total guardado. Cambiar la ficha no los reescribe. No es dinero cobrado.",
-      ...costDrifted,
-    );
+    lines.push("En estos pedidos la ficha de hoy no es el costo guardado. El cierre sigue con el costo guardado y el total guardado. Cambiar la ficha no los reescribe. No es dinero cobrado.", ...costDrifted);
   }
 }

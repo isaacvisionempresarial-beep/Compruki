@@ -7,10 +7,8 @@ export async function loadRoleFromPanelRoles(
   const admin = createAdminSupabase();
   if (roleId) {
     const { data } = await admin
-      .from("panel_roles")
-      .select("id, key, label, permissions, active")
-      .eq("id", roleId).eq("tenant_id", tenantId)
-      .maybeSingle();
+      .from("panel_roles").select("id, key, label, permissions, active")
+      .eq("id", roleId).eq("tenant_id", tenantId).maybeSingle();
     if (data?.active !== false && data?.key) {
       return {
         roleId: String(data.id), roleKey: String(data.key),
@@ -20,10 +18,8 @@ export async function loadRoleFromPanelRoles(
   }
 
   const { data: byKey } = await admin
-    .from("panel_roles")
-    .select("id, key, label, permissions, active")
-    .eq("tenant_id", tenantId).eq("key", legacyKey)
-    .maybeSingle();
+    .from("panel_roles").select("id, key, label, permissions, active")
+    .eq("tenant_id", tenantId).eq("key", legacyKey).maybeSingle();
   if (byKey?.id) {
     return {
       roleId: String(byKey.id), roleKey: String(byKey.key),

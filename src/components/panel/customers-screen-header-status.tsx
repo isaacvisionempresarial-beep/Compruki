@@ -23,9 +23,7 @@ export function CustomersScreenHeaderStatus({ tableReady, pipelineReady, crmProR
           Para responsable/vencimiento: <code className="text-ink">022_crm_pipeline_pro.sql</code>.
         </p>
       ) : null}
-      {flash ? (
-        <p className={cx("mt-2 text-[11px] font-medium", flash.includes("no se pudo") ? "text-warning" : "text-accent-strong")}>{flash}</p>
-      ) : null}
+      {flash ? (<p className={cx("mt-2 text-[11px] font-medium", flash.includes("no se pudo") ? "text-warning" : "text-accent-strong")}>{flash}</p>) : null}
       {error ? <p className="mt-2 text-[11px] font-medium text-danger">{error}</p> : null}
       {policyError ? <p className="mt-2 text-[11px] font-medium text-danger">{policyError}</p> : null}
     </>

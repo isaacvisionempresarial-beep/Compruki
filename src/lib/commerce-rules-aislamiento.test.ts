@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { catalogToBackupCsv, ordersToBackupCsv } from "@/lib/commerce-backup";
 import { foreignIds } from "@/lib/tenant-scope";
 import { order } from "@/lib/commerce-rules-fixtures";
+import { CATALOG_BACKUP_ROW } from "@/lib/commerce-rules-aislamiento-fixtures";
 
 describe("aislamiento y respaldo", () => {
   it("rechaza un id de otra tienda y acepta los de la misma", () => {
@@ -17,19 +18,7 @@ describe("aislamiento y respaldo", () => {
   });
 
   it("la copia de fichas guarda el precio publicado y el margen estimado aparte", () => {
-    const csv = catalogToBackupCsv([
-      {
-        sku: "SKU-1",
-        title: "Faja",
-        price: 80_000,
-        cost: 40_000,
-        shipping: 8_000,
-        commissions: 2_000,
-        published: true,
-        available: true,
-        externalRef: "",
-      },
-    ]);
+    const csv = catalogToBackupCsv([CATALOG_BACKUP_ROW]);
     expect(csv).toContain("precio_publicado,costo,envio_estimado,comisiones,margen_estimado");
     expect(csv).toContain("80000,40000,8000,2000,30000");
     expect(csv).toContain("Publicado");

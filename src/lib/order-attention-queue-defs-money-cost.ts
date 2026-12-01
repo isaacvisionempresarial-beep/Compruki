@@ -1,6 +1,5 @@
 import { costQueueWarning, needsCatalogCost, orderCostCopyNote, type CostGuide } from "@/lib/order-costs";
-
-import { costDrift, costDriftNote } from "@/lib/order-drift";
+import { moneyCostTodayDef } from "@/lib/order-attention-queue-defs-money-cost-today";
 import type { AttentionOrder } from "@/lib/order-attention-types";
 import type { AttentionQueueDef } from "@/lib/order-attention-queue-defs-type";
 import { moneyCostCopy } from "@/lib/order-attention-queue-defs-money-cost-copy";
@@ -20,16 +19,6 @@ export function attentionQueueDefsMoneyCost<T extends AttentionOrder>(canManageO
         return fill ? `${warning} ${fill}` : warning;
       },
     },
-    {
-      id: "cola-costo-hoy",
-      title: "La ficha de hoy tiene otro costo",
-      hint: copy.todayHint,
-      short: "costo de hoy", cta: copy.todayCta,
-      match: (order) => costDrift(order, costGuides).length > 0,
-      note: (order) => {
-        const detail = [costDriftNote(costDrift(order, costGuides)), orderCostCopyNote(order, costGuides)].filter(Boolean).join(" ");
-        return `${detail} ${copy.todayTail}`;
-      },
-    },
+    moneyCostTodayDef<T>(costGuides, copy),
   ];
 }

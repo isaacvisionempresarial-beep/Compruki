@@ -10,9 +10,7 @@ self.addEventListener("push", (event) => {
     body: typeof data.body === "string" ? data.body : "",
     icon: "/brand/compruki-logo.png", badge: "/brand/compruki-logo.png",
     tag: typeof data.tag === "string" && data.tag ? data.tag : "compruki", renotify: true,
-    data: {
-      url: typeof data.url === "string" && data.url.startsWith("/") ? data.url : "/panel", kind: typeof data.kind === "string" ? data.kind : "",
-    },
+    data: { url: typeof data.url === "string" && data.url.startsWith("/") ? data.url : "/panel", kind: typeof data.kind === "string" ? data.kind : "" },
   };
 
   event.waitUntil(self.registration.showNotification(title, options));
@@ -25,13 +23,10 @@ self.addEventListener("notificationclick", (event) => {
 
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
-      for (const client of clientList) {
-        if ("focus" in client && client.url.includes("/panel")) {
-          if ("navigate" in client) return client.navigate(target).then((c) => (c && "focus" in c ? c.focus() : client.focus()));
-          return client.focus();
-        }
-      }
-      return self.clients.openWindow ? self.clients.openWindow(target) : undefined;
+      const client = clientList.find((c) => "focus" in c && c.url.includes("/panel"));
+      if (!client) return self.clients.openWindow ? self.clients.openWindow(target) : undefined;
+      if ("navigate" in client) return client.navigate(target).then((c) => (c && "focus" in c ? c.focus() : client.focus()));
+      return client.focus();
     }),
   );
 });

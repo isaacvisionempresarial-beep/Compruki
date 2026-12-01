@@ -16,25 +16,21 @@ function needsTemplate(lastMessageAt: string | null, now: number) {
   return !lastMessageAt || lastMessageAt <= inboxWindowBounds(now).windowClosedAt;
 }
 
+const flagsAt = (offsetMs: number, now: number) => {
+  const iso = new Date(now + offsetMs).toISOString();
+  return [inUrgentRange(iso, now), needsTemplate(iso, now)];
+};
+
 describe("inboxWindowBounds", () => {
   const now = Date.parse("2026-11-29T18:00:00.000Z");
 
-  it("marca urgente cuando quedan menos de 2 h", () => {
-    const soon = new Date(now - WINDOW_MS + 90 * 60_000).toISOString();
-    expect([inUrgentRange(soon, now), needsTemplate(soon, now)]).toEqual([true, false]);
-  });
+  it("marca urgente cuando quedan menos de 2 h", () => expect(flagsAt(-WINDOW_MS + 90 * 60_000, now)).toEqual([true, false]));
 
-  it("marca plantilla cuando la ventana ya cerró", () => {
-    const closed = new Date(now - WINDOW_MS - 60_000).toISOString();
-    expect([inUrgentRange(closed, now), needsTemplate(closed, now)]).toEqual([false, true]);
-  });
+  it("marca plantilla cuando la ventana ya cerró", () => expect(flagsAt(-WINDOW_MS - 60_000, now)).toEqual([false, true]));
 
   it("marca plantilla si no hay last_message_at", () => expect(needsTemplate(null, now)).toBe(true));
 
-  it("no marca urgente con ventana holgada", () => {
-    const fresh = new Date(now - 60 * 60_000).toISOString();
-    expect([inUrgentRange(fresh, now), needsTemplate(fresh, now)]).toEqual([false, false]);
-  });
+  it("no marca urgente con ventana holgada", () => expect(flagsAt(-60 * 60_000, now)).toEqual([false, false]));
 
   it("expone bounds alineados con list/count de presión", () => {
     const { windowClosedAt, urgentBefore } = inboxWindowBounds(now);

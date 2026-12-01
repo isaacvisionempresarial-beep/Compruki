@@ -1,9 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { PushSubscriptionRecord } from "@/server/push/subscriptions-types";
 
-function missingPushTable(message: string) {
-  return /panel_push_subscriptions|schema cache|does not exist/i.test(message);
-}
+const missingPushTable = (message: string) => /panel_push_subscriptions|schema cache|does not exist/i.test(message);
 
 export async function probePushSubscriptionsTable(): Promise<boolean> {
   try {
@@ -31,6 +29,5 @@ export async function userHasPushSubscription(tenantId: string, userId: string):
   const supabase = createAdminSupabase();
   const { data, error } = await supabase.from("panel_push_subscriptions").select("id")
     .eq("tenant_id", tenantId).eq("user_id", userId).limit(1).maybeSingle();
-  if (error) return false;
-  return Boolean(data?.id);
+  return !error && Boolean(data?.id);
 }

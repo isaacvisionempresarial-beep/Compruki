@@ -1,11 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { phoneCandidates } from "@/server/followups-core";
 
-async function advanceStages(
-  input: { tenantId: string; phone: string },
-  to: string,
-  from: string[],
-) {
+async function advanceStages(input: { tenantId: string; phone: string }, to: string, from: string[]) {
   const phones = phoneCandidates(input.phone);
   if (phones.length === 0) return;
   const supabase = createAdminSupabase();
@@ -13,9 +9,7 @@ async function advanceStages(
   await supabase
     .from("whatsapp_conversations")
     .update({ pipeline_stage: to, updated_at: now })
-    .eq("tenant_id", input.tenantId)
-    .in("phone", phones)
-    .in("pipeline_stage", from);
+    .eq("tenant_id", input.tenantId).in("phone", phones).in("pipeline_stage", from);
 
   await supabase
     .from("followup_tasks")

@@ -8,10 +8,7 @@ import {
 } from "@/components/panel/catalog-campaign-link-layouts";
 import { useCampaignLinkCopy } from "@/components/panel/use-campaign-link-copy";
 
-export function CampaignLink({
-  product,
-  compact = false,
-}: {
+export function CampaignLink({ product, compact = false }: {
   product: Pick<CatalogProduct, "title" | "sku" | "published" | "available">;
   compact?: boolean;
 }) {

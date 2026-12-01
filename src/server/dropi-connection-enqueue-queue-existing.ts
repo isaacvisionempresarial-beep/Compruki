@@ -14,14 +14,10 @@ export async function readExistingDropiQueueLink(orderId: string): Promise<
     .eq("tenant_id", tenantId).eq("provider", "dropi").eq("order_id", orderId)
     .maybeSingle();
   if (existing.error) {
-    return {
-      error: {
-        error: missingTable(existing.error.message)
-          ? "Falta la tabla de la cola. Corre 011_dropi_connection.sql en Supabase. El pedido no cambió."
-          : "No se pudo leer la cola. El pedido no cambió.",
-        message: null,
-      },
-    };
+    const error = missingTable(existing.error.message)
+      ? "Falta la tabla de la cola. Corre 011_dropi_connection.sql en Supabase. El pedido no cambió."
+      : "No se pudo leer la cola. El pedido no cambió.";
+    return { error: { error, message: null } };
   }
   return {
     error: null, tenantId, supabase,

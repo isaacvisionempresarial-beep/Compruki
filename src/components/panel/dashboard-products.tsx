@@ -23,10 +23,7 @@ export function DashboardProductSection({
           priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
         />
       )}
-      <CloseSheet
-        orders={storeInPeriod} rest={rest} period={storePeriod} basis={basis} guides={sizeGuides}
-        priceGuides={priceGuides} costGuides={costGuides} fieldId="cierre-tienda"
-      />
+      <CloseSheet orders={storeInPeriod} rest={rest} period={storePeriod} basis={basis} guides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} fieldId="cierre-tienda" />
     </section>
   );
 }

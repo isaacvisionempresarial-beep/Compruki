@@ -22,14 +22,11 @@ export async function countOwners(tenantId: string) {
 }
 
 export async function isLastOwnerMembership(tenantId: string, membershipId: string) {
-  const admin = createAdminSupabase();
-  const { data: membership } = await admin
+  const { data: membership } = await createAdminSupabase()
     .from("memberships").select("id, role, role_id")
-    .eq("tenant_id", tenantId).eq("id", membershipId)
-    .maybeSingle();
+    .eq("tenant_id", tenantId).eq("id", membershipId).maybeSingle();
   if (!membership) return false;
   const ownerRoleId = await findOwnerRoleId(tenantId);
   const isOwner = membership.role === "owner" || (ownerRoleId && String(membership.role_id) === String(ownerRoleId));
-  if (!isOwner) return false;
-  return (await countOwners(tenantId)) <= 1;
+  return Boolean(isOwner) && (await countOwners(tenantId)) <= 1;
 }

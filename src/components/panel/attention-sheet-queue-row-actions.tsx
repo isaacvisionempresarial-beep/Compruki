@@ -2,11 +2,7 @@
 
 import Link from "next/link";
 
-export function AttentionSheetQueueRowActions({
-  href,
-  copied,
-  onCopy,
-}: {
+export function AttentionSheetQueueRowActions({ href, copied, onCopy }: {
   href: string;
   copied: boolean;
   onCopy: () => void;

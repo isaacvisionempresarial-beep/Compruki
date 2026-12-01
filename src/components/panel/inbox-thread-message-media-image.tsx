@@ -4,12 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { cx } from "@/lib/cx";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 
-export function InboxThreadMediaImage({ msg, mediaLabel, broken, setBrokenMediaIds }: {
-  msg: InboxMessage;
-  mediaLabel: string | null;
-  broken: boolean;
-  setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
-}) {
+export function InboxThreadMediaImage({ msg, mediaLabel, broken, setBrokenMediaIds }: { msg: InboxMessage; mediaLabel: string | null; broken: boolean; setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>> }) {
   if (!(msg.mediaId && (msg.messageType === "image" || msg.messageType === "sticker"))) return null;
   if (broken) {
     return (

@@ -11,22 +11,10 @@ export function ProductBuyBoxMain({
   return (
     <>
       <ProductBuyBoxForm
-        product={product}
-        buyFormId={buyFormId}
-        quantity={quantity}
-        onQuantityChange={onQuantityChange}
-        variant={variant}
-        onVariantChange={onVariantChange}
-        variantError={variantError}
-        added={added}
-        needsSizeChoice={needsSizeChoice}
-        canBuy={canBuy}
-        sizeLabelCap={sizeLabelCap}
-        nextQuantity={nextQuantity}
-        capped={capped}
-        already={already}
-        onAddToCart={onAddToCart}
-        onGoCheckout={onGoCheckout}
+        product={product} buyFormId={buyFormId} quantity={quantity} onQuantityChange={onQuantityChange}
+        variant={variant} onVariantChange={onVariantChange} variantError={variantError} added={added}
+        needsSizeChoice={needsSizeChoice} canBuy={canBuy} sizeLabelCap={sizeLabelCap} nextQuantity={nextQuantity}
+        capped={capped} already={already} onAddToCart={onAddToCart} onGoCheckout={onGoCheckout}
       />
       <ProductBuyBoxTrust />
     </>

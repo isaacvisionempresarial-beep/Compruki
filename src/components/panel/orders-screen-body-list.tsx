@@ -7,10 +7,7 @@ type OrdersScreenBodyGuides = Pick<
   "sizeGuides" | "priceGuides" | "costGuides" | "canManageOrderMoney"
 >;
 
-export function OrdersScreenBodyList({
-  screen,
-  guides,
-}: {
+export function OrdersScreenBodyList({ screen, guides }: {
   screen: OrdersScreenBodyProps["screen"];
   guides: OrdersScreenBodyGuides;
 }) {
@@ -20,17 +17,7 @@ export function OrdersScreenBodyList({
         orders={screen.spanOrders}
         moved={screen.span !== "todo" && screen.basis === "movidos"}
       />
-      <OrdersListSection
-        span={screen.span}
-        basis={screen.basis}
-        status={screen.status}
-        setStatus={screen.setStatus}
-        query={screen.query}
-        searched={screen.searched}
-        present={screen.present}
-        visible={screen.visible}
-        {...guides}
-      />
+      <OrdersListSection span={screen.span} basis={screen.basis} status={screen.status} setStatus={screen.setStatus} query={screen.query} searched={screen.searched} present={screen.present} visible={screen.visible} {...guides} />
     </>
   );
 }

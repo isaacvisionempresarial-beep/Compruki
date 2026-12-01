@@ -2,18 +2,7 @@ import { productEditorTextFieldsUnchanged } from "@/components/panel/use-product
 import type { ProductEditorFormUnchangedArgs } from "@/components/panel/use-product-editor-form-derived-unchanged-args";
 
 export function productEditorFormUnchanged(args: ProductEditorFormUnchangedArgs) {
-  const {
-    product,
-    media,
-    draftVariants,
-    draftSizeKind,
-    published,
-    unavailable,
-    price,
-    cost,
-    shipping,
-    commissions,
-  } = args;
+  const { product, media, draftVariants, draftSizeKind, published, unavailable, price, cost, shipping, commissions } = args;
   const { pendingPreviews, videoPreview, removed, clearVideo } = media;
   return Boolean(
     product &&

@@ -9,8 +9,7 @@ export async function probeTenantQuickRepliesTable(): Promise<boolean> {
   try {
     const supabase = createAdminSupabase();
     const { error } = await supabase.from("tenant_quick_replies").select("id").limit(1);
-    if (!error) return true;
-    return !missingTable(error.message);
+    return !error || !missingTable(error.message);
   } catch {
     return false;
   }
@@ -24,10 +23,7 @@ export async function listTenantQuickReplies(tenantId?: string): Promise<InboxQu
       .from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order")
       .eq("tenant_id", id).eq("enabled", true)
       .order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(200);
-    if (error) {
-      if (missingTable(error.message)) return INBOX_QUICK_REPLIES;
-      throw new Error(error.message);
-    }
+    if (error) throw new Error(error.message);
     const rows = (data ?? []).map((row) => mapRow(row as Record<string, unknown>));
     return rows.length > 0 ? rows : INBOX_QUICK_REPLIES;
   } catch {

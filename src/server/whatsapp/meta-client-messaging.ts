@@ -6,16 +6,11 @@ export { resolveWhatsAppBusinessAccountId } from "@/server/whatsapp/meta-client-
 export { sendWhatsAppText, sendWhatsAppTemplate } from "@/server/whatsapp/meta-client-messaging-outbound";
 
 export async function verifyMetaPhone(env: MetaWaEnv) {
-  const result = await metaRequest(
-    env,
-    `${env.phoneNumberId}?fields=id,display_phone_number,verified_name,quality_rating`,
-    "GET",
-  );
+  const fields = "id,display_phone_number,verified_name,quality_rating";
+  const result = await metaRequest(env, `${env.phoneNumberId}?fields=${fields}`, "GET");
   return {
-    phoneNumberId: result.id || env.phoneNumberId,
-    displayPhoneNumber: result.display_phone_number || "",
-    verifiedName: result.verified_name || "",
-    qualityRating: result.quality_rating || "",
+    phoneNumberId: result.id || env.phoneNumberId, displayPhoneNumber: result.display_phone_number || "",
+    verifiedName: result.verified_name || "", qualityRating: result.quality_rating || "",
   };
 }
 

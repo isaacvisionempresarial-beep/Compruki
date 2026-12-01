@@ -2,6 +2,7 @@
 
 import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
 import { listWhatsAppTemplates } from "@/server/whatsapp/meta-client";
+import { approvedTemplateOptions } from "@/server/whatsapp-inbox-pack-load-templates-map";
 import type { InboxTemplateOption } from "@/server/whatsapp-inbox-pack-types";
 
 export function templateLanguageRank(language: string) {
@@ -17,13 +18,7 @@ export async function loadApprovedTemplates(): Promise<InboxTemplateOption[]> {
     const env = requireMetaWaEnv();
     if (!env.businessAccountId) return [];
     const rows = await listWhatsAppTemplates(env);
-    return rows
-      .filter((row) => row.name && row.language)
-      .filter((row) => !String(row.status || "") || String(row.status).toUpperCase() === "APPROVED")
-      .map((row) => ({
-        name: String(row.name), language: String(row.language), status: String(row.status || "APPROVED"),
-        category: String(row.category || ""), body: String(row.body || ""),
-      }))
+    return approvedTemplateOptions(rows)
       .sort((a, b) => {
         const lang = templateLanguageRank(a.language) - templateLanguageRank(b.language);
         if (lang !== 0) return lang;

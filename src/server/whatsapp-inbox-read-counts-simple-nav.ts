@@ -19,10 +19,7 @@ export async function countInboxNavAttention(tenantId: string): Promise<number> 
         .neq("status", "closed"),
     ]);
     if (unreadRows.error && awaitingRows.error) return 0;
-    const unread = (unreadRows.data ?? []).reduce(
-      (sum, row) => sum + Number(row.unread_count || 0),
-      0,
-    );
+    const unread = (unreadRows.data ?? []).reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
     const awaiting = awaitingRows.count ?? 0;
     return Math.max(unread, awaiting);
   } catch {

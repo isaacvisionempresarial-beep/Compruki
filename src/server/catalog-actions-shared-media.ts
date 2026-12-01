@@ -1,9 +1,4 @@
-import {
-  MAX_PRODUCT_VIDEO_BYTES,
-  sniffImage,
-  sniffVideo,
-  type ProductImageType,
-} from "@/lib/catalog";
+import { MAX_PRODUCT_VIDEO_BYTES, sniffImage, sniffVideo, type ProductImageType } from "@/lib/catalog";
 import type { MediaUpdate } from "@/server/catalog-store";
 
 export async function readCatalogActionMedia(formData: FormData): Promise<MediaUpdate | { error: string }> {

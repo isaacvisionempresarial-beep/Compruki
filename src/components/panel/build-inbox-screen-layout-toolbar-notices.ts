@@ -11,12 +11,7 @@ export type {
   BuildInboxScreenToolbarNoticesOutput,
 } from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
 
-export function buildInboxScreenToolbarNotices({
-  roleLabel,
-  session,
-  navigation,
-  activeThread,
-}: BuildInboxScreenToolbarNoticesInput): BuildInboxScreenToolbarNoticesOutput {
+export function buildInboxScreenToolbarNotices({ roleLabel, session, navigation, activeThread }: BuildInboxScreenToolbarNoticesInput): BuildInboxScreenToolbarNoticesOutput {
   const { actions } = session;
 
   return {

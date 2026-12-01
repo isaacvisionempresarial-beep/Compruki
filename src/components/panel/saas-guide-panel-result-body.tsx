@@ -11,17 +11,14 @@ export function SaasGuidePanelResultBody({ guide, copied, onCopySupport }: {
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
         Fuente: {guide.via === "openai" ? "OpenAI" : "plantilla"}
         {guide.costEstimateCop > 0 ? ` · costo est. ${guide.costEstimateCop} COP` : ""}
-        {" · "}
-        {guide.scoreLabel}
+        {" · "}{guide.scoreLabel}
       </p>
       <p className="text-sm text-muted">{guide.progress.tenantLabel} · {guide.progress.planLabel}</p>
       <SaasGuidePanelResultSections guide={guide} />
       <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
         <button
-          type="button"
-          title="Copiarla no abre un ticket ni cobra."
-          onClick={onCopySupport}
+          type="button" title="Copiarla no abre un ticket ni cobra." onClick={onCopySupport}
           className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
         >
           {copied === "ok" ? "Nota copiada" : "Copiar nota"}

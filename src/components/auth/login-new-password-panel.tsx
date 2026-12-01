@@ -10,8 +10,7 @@ export function LoginNewPasswordPanel({ onBack }: { onBack: () => void }) {
   const [state, formAction, pending] = useActionState(updatePassword, { error: null, ok: false } satisfies UpdatePasswordState);
   const [email, setEmail] = useState("isaacvisionempresarial@gmail.com");
   const [currentPassword, setCurrentPassword] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
+  const [password, setPassword] = useState(""), [confirm, setConfirm] = useState("");
   const [visible, setVisible] = useState(false);
   const canSave = password.length >= 8 && password === confirm;
 

@@ -6,9 +6,7 @@ export type ExplorerProduct = {
   margin: number;
   published: boolean;
   available: boolean;
-  variants: string[];
-  sizeKind: string | null;
-  externalRef: string;
+  variants: string[]; sizeKind: string | null; externalRef: string;
   source: "catalogo_local";
 };
 

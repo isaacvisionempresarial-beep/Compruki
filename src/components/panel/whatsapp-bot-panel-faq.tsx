@@ -10,14 +10,7 @@ export function WhatsAppBotPanelFaq({
 }: WhatsAppBotPanelFaqProps) {
   return (
     <div className="mt-4 border-t border-line pt-3">
-      <WhatsAppBotPanelFaqCreate
-        faqReady={faqReady}
-        faqAction={faqAction}
-        savingFaq={savingFaq}
-        seedAction={seedAction}
-        seeding={seeding}
-        faqCount={faq.length}
-      />
+      <WhatsAppBotPanelFaqCreate faqReady={faqReady} faqAction={faqAction} savingFaq={savingFaq} seedAction={seedAction} seeding={seeding} faqCount={faq.length} />
       <WhatsAppBotPanelFaqList
         faq={faq}
         faqReady={faqReady}

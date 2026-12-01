@@ -1,10 +1,7 @@
 import { dueLabel, priorityDot } from "@/components/panel/customers-screen-shared";
 import type { FollowupTask } from "@/server/followups";
 
-export function PipelineCardSummary({
-  task,
-  assigneeLabel,
-}: {
+export function PipelineCardSummary({ task, assigneeLabel }: {
   task: FollowupTask;
   assigneeLabel: string;
 }) {
@@ -15,9 +12,7 @@ export function PipelineCardSummary({
       <div className="min-w-0 flex-1">
         <p className="truncate text-[12px] font-semibold text-ink">
           {task.customerName || "Sin nombre"}
-          {task.orderNumber ? (
-            <span className="font-normal text-muted"> · {task.orderNumber}</span>
-          ) : null}
+          {task.orderNumber ? <span className="font-normal text-muted"> · {task.orderNumber}</span> : null}
         </p>
         <p className="mt-0.5 line-clamp-2 text-[10px] leading-tight text-muted">{task.note || "—"}</p>
         <p className="mt-0.5 text-[9px] text-muted">

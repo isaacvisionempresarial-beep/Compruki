@@ -19,9 +19,7 @@ export function ConnectionsAdvertisementPanel({ advertisement, inspect, inspecti
           </button>
         </nav>
       </form>
-      {advertisement?.detail ? (
-        <p className="mt-3 text-sm leading-5 text-ink" role="status">{advertisement.detail}</p>
-      ) : (
+      {advertisement?.detail ? (<p className="mt-3 text-sm leading-5 text-ink" role="status">{advertisement.detail}</p>) : (
         <div className="mt-3">
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
           <p className="mt-0.5 text-sm leading-5 text-muted" role="status">Todavía no hay un anuncio en esta visita.</p>

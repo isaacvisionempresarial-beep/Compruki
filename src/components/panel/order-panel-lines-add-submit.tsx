@@ -1,15 +1,7 @@
 import { FormTools } from "@/components/panel/order-panel-shared";
 
-export function AddProductFormSubmit({
-  orderId,
-  error,
-  addPending,
-  canAdd,
-}: {
-  orderId: string;
-  error: string | null | undefined;
-  addPending: boolean;
-  canAdd: boolean;
+export function AddProductFormSubmit({ orderId, error, addPending, canAdd }: {
+  orderId: string; error: string | null | undefined; addPending: boolean; canAdd: boolean;
 }) {
   return (
     <>

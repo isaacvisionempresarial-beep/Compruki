@@ -1,6 +1,7 @@
-import { formatCop } from "@/lib/format";
 import { productMargin, type CatalogProduct } from "@/lib/catalog";
 import type { ExplorerProduct } from "@/server/agent-explorer-types";
+
+export { buildLocalExplorerBullets } from "@/server/agent-explorer-local-bullets";
 
 export function toExplorer(product: CatalogProduct): ExplorerProduct {
   return {
@@ -21,17 +22,4 @@ export function filterExplorerProducts(products: ExplorerProduct[], query = "", 
       return fields.join(" ").toLocaleLowerCase("es").includes(q);
     })
     .sort((a, b) => a.title.localeCompare(b.title, "es"));
-}
-
-export function buildLocalExplorerBullets(results: ExplorerProduct[], query: string, category: string): string[] {
-  const filters = [query ? `«${query}»` : null, category ? `categoría ${category}` : null].filter(Boolean).join(", ");
-  const count = `${results.length} producto${results.length === 1 ? "" : "s"}`;
-  const head = filters ? `Shortlist local con ${count} · ${filters}.` : `Shortlist local con ${count} del catálogo.`;
-  const top = results[0];
-  return [
-    `${head} No es Dropi en vivo.`,
-    top
-      ? `Primero: ${top.sku} · ${top.title} · margen estimado ${formatCop(top.margin)}. No es dinero cobrado.`
-      : "Sin coincidencias en el catálogo local. Buscar no cambia el catálogo.",
-  ];
 }

@@ -1,6 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { missingCartTable, type CustomerCartLine } from "@/server/customer-cart-types";
+import { buildCartRows } from "@/server/customer-cart-save-rows";
 
 export { mergeCartLines } from "@/server/customer-cart-save-merge";
 
@@ -20,17 +21,7 @@ export async function saveCustomerCart(userId: string, lines: CustomerCartLine[]
 
     if (lines.length === 0) return { error: null, skipped: false };
 
-    const rows = lines.map((line) => ({
-      user_id: userId,
-      tenant_id: tenantId,
-      sku: line.sku,
-      quantity: Math.min(5, Math.max(1, line.quantity)),
-      variant: line.variant ?? "",
-      size_kind: line.sizeKind ?? null,
-      updated_at: new Date().toISOString(),
-    }));
-
-    const { error } = await supabase.from("customer_cart_items").insert(rows);
+    const { error } = await supabase.from("customer_cart_items").insert(buildCartRows(userId, tenantId, lines));
     if (error) return { error: error.message, skipped: false };
     return { error: null, skipped: false };
   } catch (err) {

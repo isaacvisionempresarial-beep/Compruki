@@ -11,9 +11,7 @@ function candidates(orders: StoreOrder[]): FollowupSuggestion[] {
     let reason = "";
     if (needsBuyerNoteReview(order)) reason = "El comprador dejó un aviso sin leer en el pedido.";
     else if (order.status === "incidencia") {
-      reason = needsIncidenceReason(order)
-        ? "Incidencia sin motivo anotado: conviene contactar."
-        : "Incidencia abierta: avisar avance al cliente.";
+      reason = needsIncidenceReason(order) ? "Incidencia sin motivo anotado: conviene contactar." : "Incidencia abierta: avisar avance al cliente.";
     } else if (needsCustomerNotice(order)) {
       reason = "Falta marcar el aviso al cliente tras un cambio.";
     } else if (order.status === "pendiente_confirmacion") {

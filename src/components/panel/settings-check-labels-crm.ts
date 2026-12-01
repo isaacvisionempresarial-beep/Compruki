@@ -2,22 +2,11 @@ import { SETTINGS_CHECK_LABELS_CRM_ENV } from "@/components/panel/settings-check
 import type { SettingsCheckLabel } from "@/components/panel/settings-check-labels-types";
 
 export const SETTINGS_CHECK_LABELS_CRM: SettingsCheckLabel[] = [
-  {
-    key: "productQuestions", label: "product_questions (AG-05)",
-    hint: "Migración supabase/migrations/012_product_questions.sql. Sin ella el handoff falla y la bandeja queda vacía.",
-  },
+  { key: "productQuestions", label: "product_questions (AG-05)", hint: "Migración supabase/migrations/012_product_questions.sql. Sin ella el handoff falla y la bandeja queda vacía." },
   { key: "followupTasks", label: "followup_tasks (AG-07)", hint: "013 + 014 + 022_crm_pipeline_pro.sql (asignación/vencimiento). Sin 013 no hay CRM." },
-  {
-    key: "customerProfiles",
-    label: "customer_profiles (tienda)",
-    hint: "Migración supabase/migrations/017_customer_accounts.sql. Sin ella no hay cuentas de comprador.",
-  },
+  { key: "customerProfiles", label: "customer_profiles (tienda)", hint: "Migración supabase/migrations/017_customer_accounts.sql. Sin ella no hay cuentas de comprador." },
   { key: "whatsappTables", label: "whatsapp_* (Meta)", hint: "Migración supabase/migrations/018_whatsapp_meta.sql. Sin ella no se guarda estado ni mensajes." },
-  {
-    key: "whatsappInbox",
-    label: "whatsapp_conversations (Inbox)",
-    hint: "Migración supabase/migrations/021_whatsapp_inbox_crm.sql. Sin ella /panel/inbox y reenviar invitación quedan limitados.",
-  },
+  { key: "whatsappInbox", label: "whatsapp_conversations (Inbox)", hint: "Migración supabase/migrations/021_whatsapp_inbox_crm.sql. Sin ella /panel/inbox y reenviar invitación quedan limitados." },
   {
     key: "whatsappBotFaq",
     label: "tenant_faq_entries (Bot 024)",

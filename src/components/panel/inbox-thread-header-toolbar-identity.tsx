@@ -13,13 +13,7 @@ type Props = Pick<
 export function InboxThreadHeaderToolbarIdentity({ active, setMobilePane, renameAction, renaming, copyActivePhone, phoneCopied }: Props) {
   return (
     <>
-      <button
-        type="button"
-        className={cx(btn, "lg:hidden")}
-        title="Volver a la lista"
-        aria-label="Volver a la lista"
-        onClick={() => setMobilePane("list")}
-      >
+      <button type="button" className={cx(btn, "lg:hidden")} title="Volver a la lista" aria-label="Volver a la lista" onClick={() => setMobilePane("list")}>
         ←
       </button>
       <InboxThreadHeaderToolbarIdentityRename active={active} renameAction={renameAction} renaming={renaming} />

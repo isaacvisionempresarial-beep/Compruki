@@ -1,18 +1,8 @@
 "use client";
 
-export function CartQuantityStepperInput({
-  label,
-  quantity,
-  draft,
-  onDraftChange,
-  onQuantity,
-}: {
-  label: string;
-  quantity: number;
-  draft: string;
-  onDraftChange: (value: string) => void;
-  onQuantity: (amount: number) => void;
-}) {
+type Props = { label: string; quantity: number; draft: string; onDraftChange: (value: string) => void; onQuantity: (amount: number) => void };
+
+export function CartQuantityStepperInput({ label, quantity, draft, onDraftChange, onQuantity }: Props) {
   return (
     <input
       type="text"

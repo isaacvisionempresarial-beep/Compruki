@@ -3,10 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const listMock = vi.fn();
 
 vi.mock("openai", () => ({
-  default: class {
-    models = { list: listMock };
-    constructor(_opts: unknown) {}
-  },
+  default: class { models = { list: listMock }; constructor(_opts: unknown) {} },
 }));
 
 describe("openai-client safe error", () => {
@@ -30,8 +27,6 @@ describe("openai-client safe error", () => {
     const result = await probeOpenAI({ force: true });
     expect(result.ok).toBe(false);
     expect(result.detail).not.toContain("sk-secret-should-not-leak");
-    expect(safeOpenAIError(new Error("Incorrect API key provided: sk-secret-should-not-leak"))).not.toContain(
-      "sk-secret",
-    );
+    expect(safeOpenAIError(new Error("Incorrect API key provided: sk-secret-should-not-leak"))).not.toContain("sk-secret");
   });
 });

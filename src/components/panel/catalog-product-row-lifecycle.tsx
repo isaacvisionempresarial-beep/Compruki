@@ -31,9 +31,6 @@ export function CatalogRowLifecycle({ product, hasOrders, canManageCommerce }: C
   }
 
   return (
-    <CatalogRowLifecycleDeactivate
-      product={product} hasOrders={hasOrders} deactivateState={deactivateState}
-      deactivateAction={deactivateAction} deactivatePending={deactivatePending}
-    />
+    <CatalogRowLifecycleDeactivate product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction} deactivatePending={deactivatePending} />
   );
 }

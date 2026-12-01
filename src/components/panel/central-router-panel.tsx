@@ -2,9 +2,7 @@ import type { CentralRouteResult } from "@/server/agent-central";
 import { CentralRouterPanelForm } from "@/components/panel/central-router-panel-form";
 import { CentralRouterPanelResult } from "@/components/panel/central-router-panel-result";
 
-export function CentralRouterPanel({ route, defaultIntent = "", enabled = true, canTurnOn = false }: {
-  route: CentralRouteResult | null; defaultIntent?: string; enabled?: boolean; canTurnOn?: boolean;
-}) {
+export function CentralRouterPanel({ route, defaultIntent = "", enabled = true, canTurnOn = false }: { route: CentralRouteResult | null; defaultIntent?: string; enabled?: boolean; canTurnOn?: boolean }) {
   return (
     <section className="mt-4" aria-labelledby="central">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Enrutar</p>
@@ -26,9 +24,7 @@ export function CentralRouterPanel({ route, defaultIntent = "", enabled = true, 
           <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
           <p className="mt-0.5 text-sm text-muted">Escribe una intención para ver el paquete coordinado.</p>
         </div>
-      ) : (
-        <CentralRouterPanelResult route={route} />
-      )}
+      ) : (<CentralRouterPanelResult route={route} />)}
     </section>
   );
 }

@@ -21,11 +21,7 @@ export function AddProductVariantField({ orderId, chosen, variant, setVariant }:
         className={freightInput}
       >
         <option value="">{chosen.sizeKind === "tamano" ? "Elige el tamaño" : "Elige la talla"}</option>
-        {chosen.variants.map((name) => (
-          <option key={name} value={name}>
-            {chosen.sizeKind === "tamano" ? `Tamaño ${name}` : `Talla ${name}`}
-          </option>
-        ))}
+        {chosen.variants.map((name) => (<option key={name} value={name}> {chosen.sizeKind === "tamano" ? `Tamaño ${name}` : `Talla ${name}`} </option>))}
       </select>
       <span className="mt-1 block font-normal leading-5 text-muted">
         Sin esta elección no se agrega. El servidor también lo rechaza.

@@ -4,18 +4,8 @@ export function WhatsAppConnectionPanelMeta({ connection }: { connection: WhatsA
   const rows = [
     ["Número", connection.displayPhoneNumber || "Pendiente de verificación"],
     ["Nombre", connection.verifiedName || "—"],
-    [
-      "Webhook",
-      connection.lastCheckedAt
-        ? new Date(connection.lastCheckedAt).toLocaleString("es-CO")
-        : "Sin POST aún",
-    ],
-    [
-      "Entrante",
-      connection.lastInboundAt
-        ? new Date(connection.lastInboundAt).toLocaleString("es-CO")
-        : "Ninguno",
-    ],
+    ["Webhook", connection.lastCheckedAt ? new Date(connection.lastCheckedAt).toLocaleString("es-CO") : "Sin POST aún"],
+    ["Entrante", connection.lastInboundAt ? new Date(connection.lastInboundAt).toLocaleString("es-CO") : "Ninguno"],
     ["Phone ID", connection.phoneNumberId || "—"],
     ["Calidad", connection.qualityRating || "—"],
   ] as const;

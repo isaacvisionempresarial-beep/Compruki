@@ -23,14 +23,10 @@ export default async function ProfitabilityPage({ searchParams }: { searchParams
 
   return (
     <ProfitabilityScreen
-      products={products}
-      orders={orders}
-      today={today}
+      products={products} orders={orders} today={today}
       canManageOrderMoney={hasPermission(access, "orders_money")}
-      analystReading={reading}
-      analystMarginSku={marginSku}
-      analystError={agentError}
-      analystOrders={analyst.orders}
+      analystReading={reading} analystMarginSku={marginSku}
+      analystError={agentError} analystOrders={analyst.orders}
     />
   );
 }

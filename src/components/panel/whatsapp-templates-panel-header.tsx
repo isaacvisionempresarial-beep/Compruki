@@ -5,10 +5,8 @@ import type { computeTemplateStats } from "@/components/panel/whatsapp-templates
 import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
 export function WhatsAppTemplatesPanelHeader({ connection, templateStats, listAction, listing }: {
-  connection: WhatsAppConnectionState;
-  templateStats: ReturnType<typeof computeTemplateStats>;
-  listAction: (payload: FormData) => void;
-  listing: boolean;
+  connection: WhatsAppConnectionState; templateStats: ReturnType<typeof computeTemplateStats>;
+  listAction: (payload: FormData) => void; listing: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-2">
@@ -26,11 +24,7 @@ export function WhatsAppTemplatesPanelHeader({ connection, templateStats, listAc
             : ""}
         </p>
       </div>
-      <form action={listAction}>
-        <button type="submit" disabled={listing || !connection.env.ready} className={btn}>
-          {listing ? "…" : "Actualizar"}
-        </button>
-      </form>
+      <form action={listAction}><button type="submit" disabled={listing || !connection.env.ready} className={btn}>{listing ? "…" : "Actualizar"}</button></form>
     </div>
   );
 }

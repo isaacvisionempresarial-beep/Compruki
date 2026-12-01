@@ -19,13 +19,7 @@ export async function takeSharedPublicAttempt(
       p_limit: rule.limit,
       p_window_seconds: Math.max(1, Math.ceil(rule.windowMs / 1000)),
     });
-    if (error) {
-      const message = error.message ?? "";
-      if (message.includes("schema cache") || message.includes("does not exist") || message.includes("Could not find the function")) {
-        return null;
-      }
-      return null;
-    }
+    if (error) return null;
     return data === true;
   } catch {
     return null;

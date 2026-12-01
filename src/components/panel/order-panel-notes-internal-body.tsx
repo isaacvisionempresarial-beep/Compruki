@@ -16,13 +16,7 @@ export function InternalNoteFormBody({ orderId, value, setValue, canSave, nextNo
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Interna</p>
       <label className="text-sm font-semibold" htmlFor={`nota-${orderId}`}>
         Nota interna
-        <textarea
-          id={`nota-${orderId}`}
-          name="internalNote"
-          rows={3}
-          maxLength={280}
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
+        <textarea id={`nota-${orderId}`} name="internalNote" rows={3} maxLength={280} value={value} onChange={(event) => setValue(event.target.value)}
           className="mt-1 min-h-20 w-full rounded-[10px] border border-line bg-card px-3 py-2 text-sm leading-5 font-normal text-ink focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,199,165,0.12)] focus:outline-none"
         />
         <span className="mt-1 block font-normal leading-5 text-muted">

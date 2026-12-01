@@ -22,14 +22,8 @@ export function InboxAsideListItemBadges({
           {windowLeft ? windowLeft.label : "Resp."}
         </span>
       ) : null}
-      {item.unreadCount > 0 ? (
-        <span className="rounded-full bg-accent px-1 text-[10px] font-bold text-primary-dark">{item.unreadCount}</span>
-      ) : null}
-      {item.lastMessageAt ? (
-        <span className="text-[9px] font-semibold text-muted tabular-nums" title={item.lastMessageAt}>
-          {formatRelativeShort(item.lastMessageAt, nowTick)}
-        </span>
-      ) : null}
+      {item.unreadCount > 0 ? <span className="rounded-full bg-accent px-1 text-[10px] font-bold text-primary-dark">{item.unreadCount}</span> : null}
+      {item.lastMessageAt ? <span className="text-[9px] font-semibold text-muted tabular-nums" title={item.lastMessageAt}>{formatRelativeShort(item.lastMessageAt, nowTick)}</span> : null}
     </span>
   );
 }

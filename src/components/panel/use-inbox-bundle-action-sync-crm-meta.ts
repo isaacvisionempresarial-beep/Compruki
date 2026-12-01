@@ -4,13 +4,7 @@ import { useEffect, type Dispatch, type MutableRefObject, type SetStateAction } 
 import { bundleFromAction, type InboxBundle } from "@/lib/inbox-shared";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
 
-export function useInboxBundleActionSyncCrmMeta({
-  setBundle,
-  crmQueueAdvanceRef,
-  crmTriageAdvanceIntentRef,
-  crmMetaState,
-  crmNoteState,
-}: {
+export function useInboxBundleActionSyncCrmMeta({ setBundle, crmQueueAdvanceRef, crmTriageAdvanceIntentRef, crmMetaState, crmNoteState }: {
   setBundle: Dispatch<SetStateAction<InboxBundle>>;
   crmQueueAdvanceRef: MutableRefObject<(state: InboxActionState, mode: "resolve" | "triage") => void>;
   crmTriageAdvanceIntentRef: MutableRefObject<boolean>;

@@ -25,13 +25,7 @@ export function createInboxCrmMetaHelpers({
     crmStageAction,
     crmTriageAdvanceIntentRef,
   });
-  const { setActiveCrmPriority, markActiveCrmHigh } = createInboxCrmPriorityHelpers({
-    active,
-    activeFollowup,
-    savingCrmMeta,
-    crmMetaAction,
-    crmTriageAdvanceIntentRef,
-  });
+  const { setActiveCrmPriority, markActiveCrmHigh } = createInboxCrmPriorityHelpers({ active, activeFollowup, savingCrmMeta, crmMetaAction, crmTriageAdvanceIntentRef });
 
   return { snoozeActiveCrm, advanceActiveCrmStage, setActiveCrmPriority, markActiveCrmHigh };
 }

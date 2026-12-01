@@ -10,8 +10,7 @@ export function applyMedia(current: CatalogProduct | undefined, productId: strin
   const removeIds = new Set(media.removeIds);
   let assets = (current?.assets ?? []).filter((asset) => !removeIds.has(asset.id));
   if (media.clearVideo || media.video) assets = assets.filter((asset) => asset.kind !== "video");
-  const notes: string[] = [];
-  const writes: MediaWrite[] = [];
+  const notes: string[] = [], writes: MediaWrite[] = [];
   const removes = mediaRemovals(current, removeIds, media);
   if (removeIds.size > 0) notes.push(removeIds.size === 1 ? "Quitó un archivo del producto." : "Quitó archivos del producto.");
 
@@ -20,15 +19,13 @@ export function applyMedia(current: CatalogProduct | undefined, productId: strin
   if (!/^prd_[a-z0-9]+$/i.test(productId)) return { error: "No se pudo guardar la imagen.", assets, image: null, notes, writes, removes };
   for (const image of media.addImages) {
     const id = assets.some((asset) => asset.kind === "image") ? `ast_${randomUUID().slice(0, 8)}` : "portada";
-    assets.push({ id, kind: "image", type: image.type });
-    writes.push({ assetId: id, bytes: image.bytes, contentType: image.type });
+    assets.push({ id, kind: "image", type: image.type }); writes.push({ assetId: id, bytes: image.bytes, contentType: image.type });
   }
   if (media.addImages.length === 1) notes.push("Quedó una imagen del producto.");
   else if (media.addImages.length > 1) notes.push(`Quedaron ${media.addImages.length} imágenes del producto.`);
 
   if (media.video) {
-    assets.push({ id: "video", kind: "video", type: "video/mp4" });
-    writes.push({ assetId: "video", bytes: media.video, contentType: "video/mp4" });
+    assets.push({ id: "video", kind: "video", type: "video/mp4" }); writes.push({ assetId: "video", bytes: media.video, contentType: "video/mp4" });
     notes.push("Quedó un video del producto.");
   } else if (media.clearVideo && current?.assets.some((asset) => asset.kind === "video")) notes.push("Quitó el video del producto.");
 

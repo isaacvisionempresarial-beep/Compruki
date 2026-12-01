@@ -14,13 +14,8 @@ export async function ensureDropiFaqSeeds(
   for (const seed of DROPI_FAQ_SEEDS) {
     if (known.has(seed.question.trim().toLowerCase())) continue;
     const result = await upsertTenantFaqEntry({
-      tenantId: id,
-      category: seed.category,
-      question: seed.question,
-      answer: seed.answer,
-      keywords: seed.keywords,
-      enabled: true,
-      sortOrder: seed.sortOrder,
+      tenantId: id, category: seed.category, question: seed.question, answer: seed.answer,
+      keywords: seed.keywords, enabled: true, sortOrder: seed.sortOrder,
     });
     if (result.error) {
       lastError = result.error;

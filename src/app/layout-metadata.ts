@@ -3,10 +3,7 @@ import { siteOrigin } from "@/lib/site-url";
 
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
-  title: {
-    default: "COMPRUKI",
-    template: "%s · COMPRUKI",
-  },
+  title: { default: "COMPRUKI", template: "%s · COMPRUKI" },
   description: "Tu negocio, en modo venta. Panel para catálogo, pedidos y margen. Pagas al recibir.",
   applicationName: "COMPRUKI",
   appleWebApp: { capable: true, title: "COMPRUKI", statusBarStyle: "default" },

@@ -15,22 +15,9 @@ export function ProductEditorPricingFieldsDrift({ amounts, storedLines, product,
     <>
       <FichaDriftNotice
         lines={storedLines}
-        amounts={{
-          price: parsePesos(amounts.price),
-          cost: parsePesos(amounts.cost),
-          shipping: parsePesos(amounts.shipping),
-          commissions: parsePesos(amounts.commissions),
-        }}
+        amounts={{ price: parsePesos(amounts.price), cost: parsePesos(amounts.cost), shipping: parsePesos(amounts.shipping), commissions: parsePesos(amounts.commissions) }}
       />
-      {product ? (
-        <SkuCostApply
-          product={product}
-          lines={storedLines}
-          amounts={amounts}
-          costPreview={costPreview}
-          canManageCommerce={canManageCommerce}
-        />
-      ) : null}
+      {product ? <SkuCostApply product={product} lines={storedLines} amounts={amounts} costPreview={costPreview} canManageCommerce={canManageCommerce} /> : null}
     </>
   );
 }

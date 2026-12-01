@@ -24,13 +24,10 @@ export default async function CustomerAccountPage({ searchParams }: { searchPara
   return (
     <div className="store-rise py-2" style={{ animationDelay: "40ms" }}>
       <AccountScreen
-        nextPath={nextPath}
-        signedIn={Boolean(session)}
+        nextPath={nextPath} signedIn={Boolean(session)}
         displayName={session?.profile.displayName} email={session?.profile.email}
         phone={session?.profile.phone} emailOrderUpdates={session?.profile.emailOrderUpdates}
-        orders={orders}
-        bootError={bootErrorMessage(params.error)}
-        initialMode={initialMode}
+        orders={orders} bootError={bootErrorMessage(params.error)} initialMode={initialMode}
       />
     </div>
   );

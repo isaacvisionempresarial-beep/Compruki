@@ -2,15 +2,7 @@
 
 import { inboxBtn as btn } from "@/lib/inbox-shared";
 
-export function InboxComposerSendSuccessCrmCreate({
-  following,
-  createCrmHoy,
-  createCrmTomorrow,
-}: {
-  following: boolean;
-  createCrmHoy: () => void;
-  createCrmTomorrow: () => void;
-}) {
+export function InboxComposerSendSuccessCrmCreate({ following, createCrmHoy, createCrmTomorrow }: { following: boolean; createCrmHoy: () => void; createCrmTomorrow: () => void }) {
   return (
     <>
       <button

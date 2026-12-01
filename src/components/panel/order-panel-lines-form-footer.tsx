@@ -11,11 +11,7 @@ export function LinesFormFooter({ helpCopy, error, linesPending, canSave }: {
   return (
     <>
       <p className="text-sm leading-5 text-muted">{helpCopy}</p>
-      {error ? (
-        <p role="alert" className="text-sm font-semibold text-danger">
-          {error}
-        </p>
-      ) : null}
+      {error ? <p role="alert" className="text-sm font-semibold text-danger">{error}</p> : null}
       <FormTools>
         <button
           type="submit"
@@ -28,9 +24,7 @@ export function LinesFormFooter({ helpCopy, error, linesPending, canSave }: {
           Guardar productos
         </button>
       </FormTools>
-      <p className="text-xs leading-5 text-muted">
-        Guardar no es dinero cobrado. Si cambia la cantidad o quitas un producto, el total guardado sí puede cambiar.
-      </p>
+      <p className="text-xs leading-5 text-muted">Guardar no es dinero cobrado. Si cambia la cantidad o quitas un producto, el total guardado sí puede cambiar.</p>
     </>
   );
 }

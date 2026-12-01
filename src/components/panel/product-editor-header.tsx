@@ -3,12 +3,7 @@ import type { CatalogProduct } from "@/lib/catalog";
 import { ProductEditorHeaderMargin } from "@/components/panel/product-editor-header-margin";
 import { CampaignLink, ProductMarks } from "@/components/panel/catalog-shared";
 
-export function ProductEditorHeader({ product, published, unavailable, margin }: {
-  product: CatalogProduct | null;
-  published: boolean;
-  unavailable: boolean;
-  margin: number | null;
-}) {
+export function ProductEditorHeader({ product, published, unavailable, margin }: { product: CatalogProduct | null; published: boolean; unavailable: boolean; margin: number | null }) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
       <div className="min-w-0">

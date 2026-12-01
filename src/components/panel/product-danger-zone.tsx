@@ -18,16 +18,11 @@ export function ProductDangerZone({ product, relatedOrderCount, canManageCommerc
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="peligro-titulo">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuidado</p>
       <h2 id="peligro-titulo" className="mt-0.5 text-sm font-semibold">Eliminar o desactivar</h2>
-      <ProductDangerZoneCopy
-        product={product} relatedOrderCount={relatedOrderCount} canDelete={canDelete}
-        canManageCommerce={canManageCommerce} confirmDelete={confirmDelete}
-      />
+      <ProductDangerZoneCopy product={product} relatedOrderCount={relatedOrderCount} canDelete={canDelete} canManageCommerce={canManageCommerce} confirmDelete={confirmDelete} />
       <ProductDangerZoneStatus deleteError={deleteState.error} deactivateError={deactivateState.error} deactivateMessage={deactivateState.message} />
       <ProductDangerZoneTools
-        product={product} canDelete={canDelete} canManageCommerce={canManageCommerce}
-        confirmDelete={confirmDelete} setConfirmDelete={setConfirmDelete}
-        deleteAction={deleteAction} deletePending={deletePending}
-        deactivateAction={deactivateAction} deactivatePending={deactivatePending} available={product.available}
+        product={product} canDelete={canDelete} canManageCommerce={canManageCommerce} confirmDelete={confirmDelete} setConfirmDelete={setConfirmDelete}
+        deleteAction={deleteAction} deletePending={deletePending} deactivateAction={deactivateAction} deactivatePending={deactivatePending} available={product.available}
       />
     </section>
   );

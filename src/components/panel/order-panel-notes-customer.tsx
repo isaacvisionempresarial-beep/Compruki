@@ -25,10 +25,7 @@ export function CustomerNote({ order }: { order: StoreOrder }) {
           Sale del estado del pedido. Lo envías tú. Copiarlo o abrir WhatsApp no lo envía; el total guardado no cambia.
         </span>
       </label>
-      <CustomerNoteActions
-        orderNumber={order.number} href={href} copied={copied}
-        onCopy={() => copyCustomerNoteText(order.id, text, setCopied)}
-      />
+      <CustomerNoteActions orderNumber={order.number} href={href} copied={copied} onCopy={() => copyCustomerNoteText(order.id, text, setCopied)} />
       <CustomerNotice order={order} />
     </div>
   );

@@ -1,23 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { missingCrmPhonesNotInList, type PhoneFollowupChip } from "@/lib/crm-contacts";
+import { missingCrmPhonesNotInList } from "@/lib/crm-contacts";
+import { chip } from "@/lib/crm-contacts-build-missing-fixtures";
 
 describe("missingCrmPhonesNotInList", () => {
   it("prioriza vencidos y omite celulares ya presentes", () => {
-    const chip = (partial: Partial<PhoneFollowupChip> & Pick<PhoneFollowupChip, "id">): PhoneFollowupChip => ({
-      id: partial.id,
-      note: partial.note ?? "",
-      stage: partial.stage ?? "nuevo",
-      stageLabel: partial.stageLabel ?? "Lead",
-      dueAt: partial.dueAt ?? null,
-      dueLabel: partial.dueLabel ?? "",
-      priority: partial.priority ?? "normal",
-      assignedTo: partial.assignedTo ?? "",
-      orderNumber: partial.orderNumber ?? "",
-      overdue: Boolean(partial.overdue),
-      dueToday: Boolean(partial.dueToday),
-      high: Boolean(partial.high),
-      openCount: partial.openCount ?? 1,
-    });
     const missing = missingCrmPhonesNotInList(
       {
         "3001112233": chip({ id: "a", dueToday: true, dueAt: "2026-11-29", dueLabel: "hoy" }),

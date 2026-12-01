@@ -23,14 +23,7 @@ export function useFreightFormState(order: StoreOrder) {
 
   return {
     ...flags,
-    shipping,
-    setShipping,
-    returning,
-    setReturning,
-    collection,
-    setCollection,
-    freightState,
-    freightAction,
-    freightPending,
+    shipping, setShipping, returning, setReturning, collection, setCollection,
+    freightState, freightAction, freightPending,
   };
 }

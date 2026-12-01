@@ -4,12 +4,7 @@ import { metaRequest } from "@/server/whatsapp/meta-client-request";
 
 export async function sendWhatsAppTemplate(
   env: MetaWaEnv,
-  input: {
-    toPhoneDigits: string;
-    templateName: string;
-    language: string;
-    bodyValues?: string[];
-  },
+  input: { toPhoneDigits: string; templateName: string; language: string; bodyValues?: string[] },
 ) {
   const parameters = (input.bodyValues ?? [])
     .map((value) => value.trim())

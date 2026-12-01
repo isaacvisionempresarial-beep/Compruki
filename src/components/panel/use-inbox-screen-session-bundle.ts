@@ -26,11 +26,5 @@ export function useInboxScreenSessionBundle(input: UseInboxScreenSessionBundleIn
 
   useInboxBundleSync(inboxScreenSessionBundleSyncArgs(input, state));
 
-  return {
-    ...state,
-    conversations: state.bundle.conversations,
-    activeId: state.bundle.activeId,
-    messages: state.bundle.messages,
-    crmById: state.bundle.crmById,
-  };
+  return { ...state, conversations: state.bundle.conversations, activeId: state.bundle.activeId, messages: state.bundle.messages, crmById: state.bundle.crmById };
 }

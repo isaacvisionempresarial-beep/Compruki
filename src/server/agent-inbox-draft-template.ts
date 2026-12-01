@@ -1,16 +1,9 @@
 import type { PhoneOrderChip } from "@/lib/crm-contacts";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
 import type { InboxReplyDraft } from "@/server/agent-inbox-draft-types";
+import { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template-text";
 
-export function scrub(text: string) {
-  return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim();
-}
-
-export function firstNameFrom(contactName: string) {
-  const first = contactName.trim().split(/\s+/).filter(Boolean)[0] || "";
-  if (!first || /^\d+$/.test(first) || /^57\d+$/.test(first)) return "";
-  return first;
-}
+export { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template-text";
 
 /** Borrador local sin OpenAI (siempre disponible). */
 export function buildInboxReplyTemplate(input: {

@@ -21,13 +21,7 @@ export function WhatsAppBotPanelSettingsFieldsCaps({ settings }: { settings: Wha
         max={1440}
         defaultValue={settings.handoffEscalateMinutes}
       />
-      <WhatsAppBotPanelCapsNumber
-        label="Tope envíos / día"
-        name="dailySendCap"
-        min={0}
-        max={5000}
-        defaultValue={settings.dailySendCap}
-      />
+      <WhatsAppBotPanelCapsNumber label="Tope envíos / día" name="dailySendCap" min={0} max={5000} defaultValue={settings.dailySendCap} />
       <WhatsAppBotPanelSettingsFieldsCapsReengage settings={settings} />
     </div>
   );

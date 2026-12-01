@@ -21,15 +21,8 @@ export function ProductEditorPage({
       <ProductEditorPageAlerts canManageCommerce={canManageCommerce} message={state.message} />
       {product ? <OpenProductQuestions items={openQuestions} canApproveCatalog={canManageCommerce} /> : null}
       <ProductEditor
-        key={`${product?.id ?? "new"}-${product?.updatedAt ?? ""}`}
-        product={product}
-        formAction={formAction}
-        pending={pending}
-        error={state.error}
-        storedLines={storedLines}
-        costPreview={costPreview}
-        canManageCommerce={canManageCommerce}
-      />
+        key={`${product?.id ?? "new"}-${product?.updatedAt ?? ""}`} product={product} formAction={formAction} pending={pending} error={state.error}
+        storedLines={storedLines} costPreview={costPreview} canManageCommerce={canManageCommerce} />
       {product ? (
         <ProductDangerZone product={product} relatedOrderCount={relatedOrderCount} canManageCommerce={canManageCommerce} />
       ) : null}

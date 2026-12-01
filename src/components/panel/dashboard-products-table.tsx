@@ -17,15 +17,7 @@ export function DashboardProductsTable({ productResults, storeInPeriod, storeOrd
       <DashboardProductsTableHead />
       <ul className="divide-y divide-line">
         {productResults.map((row) => (
-          <DashboardProductRow
-            key={row.sku}
-            row={row}
-            storeInPeriod={storeInPeriod}
-            storeOrders={storeOrders}
-            priceGuides={priceGuides}
-            costGuides={costGuides}
-            canManageOrderMoney={canManageOrderMoney}
-          />
+          <DashboardProductRow key={row.sku} row={row} storeInPeriod={storeInPeriod} storeOrders={storeOrders} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />
         ))}
       </ul>
     </div>

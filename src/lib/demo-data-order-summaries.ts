@@ -1,9 +1,8 @@
-import { formatDay } from "@/lib/format";
-import { STATUS_LABEL, STATUS_SEQUENCE, type OrderStatus } from "@/lib/demo-data-constants";
+import type { OrderStatus } from "@/lib/demo-data-constants";
 import { estimatedMargin, saleTotal, type DemoOrder } from "@/lib/demo-data-order-model";
-import { relativeDay } from "@/lib/demo-data-order-period";
 
 export { salesNote } from "@/lib/demo-data-order-summaries-notes";
+export { countByStatus, orderWhen } from "@/lib/demo-data-order-summaries-status";
 
 const CONFIRMED: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte", "entregado"];
 
@@ -26,16 +25,4 @@ export function summarize(orders: DemoOrder[]) {
     realized: collected.reduce((sum, order) => sum + estimatedMargin(order), 0),
     attention: active.filter((order) => order.attention),
   };
-}
-
-export function countByStatus(orders: DemoOrder[]) {
-  return STATUS_SEQUENCE.map((status) => ({
-    status,
-    label: STATUS_LABEL[status],
-    count: orders.filter((order) => order.status === status).length,
-  }));
-}
-
-export function orderWhen(order: DemoOrder) {
-  return `${relativeDay(order.placedAt)} · ${formatDay(order.placedAt)}`;
 }

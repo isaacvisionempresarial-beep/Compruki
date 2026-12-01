@@ -7,13 +7,9 @@ export async function saveProducts(products: CatalogProduct[]): Promise<void> {
   const tenantId = await getPilotTenantId();
   const supabase = createAdminSupabase();
   const rows = products.map((product) => ({
-    id: product.id,
-    tenant_id: tenantId,
-    sku: product.sku,
-    published: product.published,
-    available: product.available,
-    updated_at: product.updatedAt,
-    document: product,
+    id: product.id, tenant_id: tenantId, sku: product.sku,
+    published: product.published, available: product.available,
+    updated_at: product.updatedAt, document: product,
   }));
   if (rows.length > 0) {
     await refuseForeignIds(supabase, "products", tenantId, rows.map((row) => row.id));

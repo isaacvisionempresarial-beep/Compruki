@@ -24,13 +24,8 @@ export function useCartAccountSync(
 
   useEffect(() => {
     if (!ready) return;
-    if (skipPersist.current) {
-      skipPersist.current = false;
-      return;
-    }
+    if (skipPersist.current) { skipPersist.current = false; return; }
     writeStoredLines(lines);
-    if (accountLinked) {
-      void persistCustomerCartAction(JSON.stringify(lines));
-    }
+    if (accountLinked) void persistCustomerCartAction(JSON.stringify(lines));
   }, [lines, ready, accountLinked, skipPersist]);
 }

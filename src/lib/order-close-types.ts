@@ -1,11 +1,7 @@
 import type { OrderStatus, Period } from "@/lib/demo-data";
 import type { SizeKind } from "@/lib/catalog";
 
-export type {
-  ProductResult,
-  ProductSource,
-  SizeCount,
-} from "@/lib/order-close-product-types";
+export type { ProductResult, ProductSource, SizeCount } from "@/lib/order-close-product-types";
 
 export type CloseOrder = {
   number: string;

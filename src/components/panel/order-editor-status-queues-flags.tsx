@@ -1,17 +1,6 @@
-import {
-  needsIncidenceReason,
-  needsReturnFreight,
-  needsReturnReason,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { needsIncidenceReason, needsReturnFreight, needsReturnReason, type StoreOrder } from "@/lib/store-order";
 
-export function OrderEditorStatusQueuesFlags({
-  order,
-  canManageOrderMoney,
-}: {
-  order: StoreOrder;
-  canManageOrderMoney: boolean;
-}) {
+export function OrderEditorStatusQueuesFlags({ order, canManageOrderMoney }: { order: StoreOrder; canManageOrderMoney: boolean }) {
   return (
     <>
       {needsIncidenceReason(order) ? (

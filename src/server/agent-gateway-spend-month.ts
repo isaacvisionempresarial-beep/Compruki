@@ -1,6 +1,7 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import type { AgentCenterView, AgentMonthSpend } from "@/server/agent-gateway-types";
+import { foldMonthSpend } from "@/server/agent-gateway-spend-month-fold";
 
 function monthStartIso() {
   const now = new Date();
@@ -16,20 +17,7 @@ export async function loadMonthSpend(): Promise<AgentCenterView["monthSpend"]> {
     const { data, error } = await supabase.from("agent_runs").select("agent_id, cost_estimate_cop")
       .eq("tenant_id", tenantId).gte("created_at", monthStartIso());
     if (error || !data) return empty;
-    const map = new Map<string, AgentMonthSpend>();
-    for (const row of data) {
-      const agentId = String(row.agent_id);
-      const current = map.get(agentId) ?? { agentId, runCount: 0, costEstimateCop: 0 };
-      current.runCount += 1;
-      current.costEstimateCop += Math.max(0, Number(row.cost_estimate_cop) || 0);
-      map.set(agentId, current);
-    }
-    const byAgent = [...map.values()].sort((a, b) => a.agentId.localeCompare(b.agentId));
-    return {
-      periodLabel, byAgent,
-      totalCostEstimateCop: byAgent.reduce((sum, row) => sum + row.costEstimateCop, 0),
-      totalRuns: byAgent.reduce((sum, row) => sum + row.runCount, 0),
-    };
+    return foldMonthSpend(periodLabel, data);
   } catch {
     return empty;
   }

@@ -4,13 +4,7 @@ import { OrderListPhrase } from "@/components/panel/dashboard-shared";
 import { formatCop } from "@/lib/format";
 import type { DashboardStoreSummary } from "@/components/panel/dashboard-store-panel-shared";
 
-export function DashboardStorePanelAccountRealizedExtras({
-  storeSummary,
-  canManageOrderMoney,
-}: {
-  storeSummary: DashboardStoreSummary;
-  canManageOrderMoney: boolean;
-}) {
+export function DashboardStorePanelAccountRealizedExtras({ storeSummary, canManageOrderMoney }: { storeSummary: DashboardStoreSummary; canManageOrderMoney: boolean }) {
   return (
     <dd className="mt-0.5 space-y-0.5 text-[11px] leading-4 text-muted">
       {storeSummary.realized.missingNumbers.length > 0 ? (

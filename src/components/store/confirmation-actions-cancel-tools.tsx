@@ -1,21 +1,11 @@
 "use client";
 
-export function CustomerCancelTools({
-  pending,
-  canSave,
-  error,
-}: {
-  pending: boolean;
-  canSave: boolean;
-  error: string | null;
-}) {
+type Props = { pending: boolean; canSave: boolean; error: string | null };
+
+export function CustomerCancelTools({ pending, canSave, error }: Props) {
   return (
     <>
-      {error ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          {error}
-        </p>
-      ) : null}
+      {error ? <p role="alert" className="mt-2 text-sm font-semibold text-danger">{error}</p> : null}
       <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
         <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
         <button

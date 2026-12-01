@@ -6,10 +6,8 @@ import { loadMonthSpend } from "@/server/agent-gateway-spend";
 export async function getAgentHomeBrief(): Promise<AgentHomeBrief> {
   const [status, monthSpend] = await Promise.all([getAgentGatewayStatus(), loadMonthSpend()]);
   return {
-    openaiConnected: status.openaiConnected,
-    periodLabel: monthSpend.periodLabel,
-    monthRuns: monthSpend.totalRuns,
-    monthCostEstimateCop: monthSpend.totalCostEstimateCop,
+    openaiConnected: status.openaiConnected, periodLabel: monthSpend.periodLabel,
+    monthRuns: monthSpend.totalRuns, monthCostEstimateCop: monthSpend.totalCostEstimateCop,
   };
 }
 
@@ -24,9 +22,7 @@ export async function getAgentGatewayStatus(): Promise<AgentGatewayStatus> {
       : "OpenAI no está conectado (falta OPENAI_API_KEY).";
 
   return {
-    openaiConnected,
-    dropiConnected: false,
-    checkoutIndependent: true,
+    openaiConnected, dropiConnected: false, checkoutIndependent: true,
     message: openaiConnected
       ? `Piloto P0-IA: Central, Explorador, Creador, Analista y borradores AG-05 usan OpenAI cuando responde; si no, reglas o plantilla con datos locales. Dropi no está conectado. Pedidos y checkout siguen por su cuenta.`
       : `Piloto P0-IA: Central, Explorador, Creador, Analista y AG-05 operan con datos locales (reglas/plantilla). ${openaiBit} Dropi no está conectado. Pedidos y checkout siguen por su cuenta.`,

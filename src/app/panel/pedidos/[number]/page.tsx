@@ -4,6 +4,7 @@ import { OrderEditor } from "@/components/panel/orders-screen";
 import { resolveOrderPageAgentPreviews } from "@/app/panel/pedidos/[number]/order-page-agent-previews";
 import { buildOrderPageEditorProps } from "@/app/panel/pedidos/[number]/order-page-editor-props";
 import { loadOrderPageData } from "@/app/panel/pedidos/[number]/order-page-load";
+import type { OrderPageQuery } from "@/app/panel/pedidos/[number]/order-page-query";
 import { listOrders } from "@/server/order-store";
 
 export const dynamic = "force-dynamic";
@@ -14,15 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ number: s
   return { title: order ? `Pedido ${order.number}` : "No encontrado" };
 }
 
-export default async function OrderPage({
-  params,
-  searchParams,
-}: {
+export default async function OrderPage({ params, searchParams }: {
   params: Promise<{ number: string }>;
-  searchParams: Promise<{
-    lecturaPedido?: string; prepararPedido?: string; borradorMensaje?: string; borradorPosventa?: string;
-    seguimiento?: string; seguimientoError?: string; agente?: string; agenteError?: string;
-  }>;
+  searchParams: Promise<OrderPageQuery>;
 }) {
   const { number } = await params;
   const query = await searchParams;

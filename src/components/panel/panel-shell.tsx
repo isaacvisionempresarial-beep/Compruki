@@ -8,19 +8,7 @@ import { PanelQueryProvider, usePanelQuery } from "@/components/panel/use-panel-
 
 export { usePanelQuery };
 
-export function PanelShell({
-  children,
-  storeName,
-  actorName,
-  roleLabel,
-  initials,
-  canManageUsers = false,
-  canOpenInbox = true,
-  inboxBadge,
-  inboxHref,
-  inboxUnread = 0,
-  crmOverdue = 0,
-}: PanelShellProps) {
+export function PanelShell({ children, storeName, actorName, roleLabel, initials, canManageUsers = false, canOpenInbox = true, inboxBadge, inboxHref, inboxUnread = 0, crmOverdue = 0 }: PanelShellProps) {
   const shell = usePanelShellState({ canManageUsers, canOpenInbox, inboxBadge, inboxHref, inboxUnread, crmOverdue });
 
   return (

@@ -1,9 +1,5 @@
 import { bogotaNow } from "@/lib/catalog";
-import {
-  needsClosedDepartment,
-  validateDepartment,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { needsClosedDepartment, validateDepartment, type StoreOrder } from "@/lib/store-order";
 import { keptTotalNote, newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
 
 export async function saveClosedDepartment(id: string, raw: string, actorName: string) {
@@ -11,9 +7,7 @@ export async function saveClosedDepartment(id: string, raw: string, actorName: s
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
   if (current.department?.trim()) return { error: "Este pedido ya tiene departamento.", order: null };
-  if (!needsClosedDepartment(current)) {
-    return { error: "Este pedido todavía se corrige en la entrega.", order: null };
-  }
+  if (!needsClosedDepartment(current)) return { error: "Este pedido todavía se corrige en la entrega.", order: null };
 
   const departmentError = validateDepartment(raw, true);
   if (departmentError) return { error: departmentError, order: null };

@@ -8,11 +8,7 @@ import {
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { inboxBtn as btn } from "@/lib/inbox-shared";
 
-export function InboxCrmStripActiveToolbarStageNext({
-  activeFollowup,
-  movingCrmStage,
-  advanceActiveCrmStage,
-}: {
+export function InboxCrmStripActiveToolbarStageNext({ activeFollowup, movingCrmStage, advanceActiveCrmStage }: {
   activeFollowup: PhoneFollowupChip;
   movingCrmStage: boolean;
   advanceActiveCrmStage: (stage?: FollowupStageId | null) => void;

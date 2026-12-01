@@ -5,10 +5,8 @@ export function mapConnectionRow(row: ConnectionRow | null): WhatsAppConnectionS
   const env = metaWaEnvSummary();
   if (!row) {
     return {
-      id: null,
-      status: env.ready ? "configurada" : "sin_configurar",
-      phoneNumberId: readMetaWaEnv().phoneNumberId || "",
-      businessAccountId: readMetaWaEnv().businessAccountId || "",
+      id: null, status: env.ready ? "configurada" : "sin_configurar",
+      phoneNumberId: readMetaWaEnv().phoneNumberId || "", businessAccountId: readMetaWaEnv().businessAccountId || "",
       displayPhoneNumber: "", verifiedName: "", qualityRating: "",
       lastCheckedAt: null, lastInboundAt: null, lastError: "",
       detail: env.ready

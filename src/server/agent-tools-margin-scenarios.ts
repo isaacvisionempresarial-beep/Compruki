@@ -18,16 +18,13 @@ export async function comparePriceScenarios(sku?: string): Promise<ProductScenar
 
   return selected.map((product) => {
     const base = breakdown(product);
-    const down = Math.max(0, Math.round(product.price * 0.9));
-    const up = Math.round(product.price * 1.1);
+    const down = Math.max(0, Math.round(product.price * 0.9)), up = Math.round(product.price * 1.1);
     const at = (price: number, label: string): PriceScenario => {
       const margin = price - product.cost - product.shipping - product.commissions;
       return { label, price, margin, marginRate: rate(margin, price) };
     };
     return {
-      sku: product.sku,
-      title: product.title,
-      base,
+      sku: product.sku, title: product.title, base,
       scenarios: [at(down, "Precio −10 %"), at(product.price, "Precio actual"), at(up, "Precio +10 %")],
     };
   });

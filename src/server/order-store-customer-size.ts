@@ -14,11 +14,7 @@ export async function chooseSizeByCustomer(
     return { error: "No encontré ese pedido.", order: null, saved: false };
   }
   if (!canEditLines(current)) {
-    return {
-      error: "La tienda ya está atendiendo este pedido. Para cambiar la talla o el tamaño, escríbele.",
-      order: null,
-      saved: false,
-    };
+    return { error: "La tienda ya está atendiendo este pedido. Para cambiar la talla o el tamaño, escríbele.", order: null, saved: false };
   }
   if (drafts.length !== current.lines.length) {
     return { error: "Un producto del pedido ya no coincide.", order: null, saved: false };

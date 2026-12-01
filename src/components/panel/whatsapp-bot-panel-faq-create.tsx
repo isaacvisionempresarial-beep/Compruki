@@ -17,9 +17,7 @@ export function WhatsAppBotPanelFaqCreate({ faqReady, faqAction, savingFaq, seed
         <div className="min-w-0">
           <p className={botPanelLabelCap}>FAQ de operación</p>
           <h3 className="text-sm font-bold text-ink">Preguntas generales (Dropi / logística) · {faqCount}</h3>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Edita, pausa o elimina. Si faltan las sugeridas Dropi, pulsa sincronizar. Producto = ficha.
-          </p>
+          <p className="mt-0.5 text-[11px] text-muted">Edita, pausa o elimina. Si faltan las sugeridas Dropi, pulsa sincronizar. Producto = ficha.</p>
         </div>
         <form action={seedAction}>
           <button type="submit" disabled={seeding || !faqReady} className={botPanelBtn}>

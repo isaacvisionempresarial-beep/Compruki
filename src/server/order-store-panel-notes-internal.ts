@@ -21,9 +21,7 @@ export async function saveInternalNote(id: string, raw: string, actorName: strin
     ...stored,
     history: [
       {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
+        id: newHistoryEventId(), at: bogotaNow(), actorName,
         summary: keptTotalNote(nextNote ? (previous ? "Actualizó la nota interna." : "Anotó una nota interna.") : "Quitó la nota interna."),
       },
       ...current.history,

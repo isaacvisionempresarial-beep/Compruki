@@ -9,16 +9,11 @@ import { saveProviderRefAction, type UpdateOrderState } from "@/server/store-act
 const initialState: UpdateOrderState = { error: null, orderId: null };
 
 export function DropiRefForm({ order }: { order: StoreOrder }) {
-  const [value, setValue] = useState(order.providerRef ?? "");
-  const [syncedRef, setSyncedRef] = useState(order.providerRef);
-  if (order.providerRef !== syncedRef) {
-    setSyncedRef(order.providerRef); setValue(order.providerRef ?? "");
-  }
+  const [value, setValue] = useState(order.providerRef ?? ""); const [syncedRef, setSyncedRef] = useState(order.providerRef);
+  if (order.providerRef !== syncedRef) { setSyncedRef(order.providerRef); setValue(order.providerRef ?? ""); }
   const [refState, refAction, refPending] = useActionState(saveProviderRefAction, initialState);
-  const nextRef = normalizeProviderRef(value);
-  const currentRef = normalizeProviderRef(order.providerRef ?? "");
-  const canSave = Boolean(nextRef) && nextRef !== currentRef;
-  const previewText = canSave ? dropiHandoffText({ ...order, providerRef: nextRef }) : null;
+  const nextRef = normalizeProviderRef(value); const currentRef = normalizeProviderRef(order.providerRef ?? "");
+  const canSave = Boolean(nextRef) && nextRef !== currentRef; const previewText = canSave ? dropiHandoffText({ ...order, providerRef: nextRef }) : null;
   const wouldUnlockPrepare = canSave && order.status === "confirmado" && !currentRef;
   return (
     <form action={refAction} className="mt-3 grid gap-3">

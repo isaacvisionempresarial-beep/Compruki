@@ -21,11 +21,8 @@ export async function applyResolvedDraftToCatalog(
       : channel === "anuncio"
         ? "Aplicado a destacados."
         : "Aplicado a respuestas / WhatsApp.";
-  const fullNote = `${applyNote} El precio y la publicación no cambiaron.`;
   if (applied.applied) {
-    revalidatePath("/panel/catalogo");
-    revalidatePath(`/panel/catalogo/${encodeURIComponent(String(draft.product_sku))}`);
-    revalidatePath("/tienda");
+    for (const path of ["/panel/catalogo", `/panel/catalogo/${encodeURIComponent(sku)}`, "/tienda"]) revalidatePath(path);
   }
-  return { error: null, applyNote: fullNote };
+  return { error: null, applyNote: `${applyNote} El precio y la publicación no cambiaron.` };
 }

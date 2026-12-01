@@ -4,13 +4,8 @@ import { type CustomerOrder } from "@/lib/store-order";
 import { type CustomerSizeChoice } from "@/components/store/confirmation-shared";
 
 export function customerSizeFormPreview(
-  order: CustomerOrder,
-  choices: Array<CustomerSizeChoice | null>,
-  picked: string[],
-  canSave: boolean,
-  onlySize: boolean,
-  onlyFit: boolean,
-  wasMissing: boolean,
+  order: CustomerOrder, choices: Array<CustomerSizeChoice | null>, picked: string[],
+  canSave: boolean, onlySize: boolean, onlyFit: boolean, wasMissing: boolean,
 ) {
   const selectionPreview = canSave
     ? order.lines

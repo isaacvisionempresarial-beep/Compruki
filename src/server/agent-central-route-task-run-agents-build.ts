@@ -9,13 +9,7 @@ export async function assembleCentralRouteResult(
   uniqueAgents: RoutedAgent[],
 ): Promise<CentralRouteResult> {
   const { summary, suggestedLinks } = initCentralRouteSummary(plan, uniqueAgents);
-  const { explorerCount, marginNote, draftChannels } = await enrichCatalogAgents(
-    intent,
-    plan.sku,
-    uniqueAgents,
-    summary,
-    suggestedLinks,
-  );
+  const { explorerCount, marginNote, draftChannels } = await enrichCatalogAgents(intent, plan.sku, uniqueAgents, summary, suggestedLinks);
 
   enrichPanelRoutes(plan, plan.sku, plan.orderNumber, summary, suggestedLinks);
   await enrichProductQuestions(plan.sku, plan.wantsQuestions, summary, suggestedLinks);

@@ -13,22 +13,9 @@ export function useInboxHotkeys(input: UseInboxHotkeysInput) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [
-    input.arrivalNotice,
-    input.threadQuery,
-    input.setThreadQuery,
-    input.setArrivalNotice,
-    input.nextReply,
-    input.prevReply,
-    input.openNextReply,
-    input.openPrevReply,
-    input.active,
-    input.activeFollowup,
-    input.resolvingFollow,
-    input.resolveFollowAction,
-    input.createCrmHoy,
-    input.createCrmTomorrow,
-    input.advanceActiveCrmStage,
-    input.markActiveCrmHigh,
-    input.snoozeActiveCrm,
+    input.arrivalNotice, input.threadQuery, input.setThreadQuery, input.setArrivalNotice, input.nextReply,
+    input.prevReply, input.openNextReply, input.openPrevReply, input.active, input.activeFollowup,
+    input.resolvingFollow, input.resolveFollowAction, input.createCrmHoy, input.createCrmTomorrow, input.advanceActiveCrmStage,
+    input.markActiveCrmHigh, input.snoozeActiveCrm,
   ]);
 }

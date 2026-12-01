@@ -1,7 +1,6 @@
 import { skuCostScope, type CostLine, type CostOrder } from "@/lib/order-costs-types";
-import { orderMargin, orderRealizedMargin } from "@/lib/order-costs-margin";
+import { countedSummaryParts } from "@/lib/order-costs-adopt-summary-counted";
 import { catalogCostMix } from "@/lib/order-costs-adopt-summary-mix";
-import { costShiftSaved } from "@/lib/order-costs-adopt-summary-shift";
 
 export { catalogCostMix } from "@/lib/order-costs-adopt-summary-mix";
 
@@ -21,15 +20,7 @@ export function catalogCostSummary(mode: "anotar" | "reemplazar", order?: CostOr
   if (scope === "fuera") {
     parts.push("El pedido sigue fuera de la cuenta. El margen estimado y la utilidad no se movieron.");
   } else if (scope === "cuentan") {
-    const after = orderMargin(next);
-    parts.push(
-      after === null ? "El pedido ya contaba. El margen estimado no cierra: otra línea sigue sin costo, envío o comisiones."
-        : `El pedido ya contaba. El margen estimado ${costShiftSaved(orderMargin(order), after)}.`,
-    );
-    if (order.status === "entregado" && order.collected) {
-      const profit = orderRealizedMargin(next);
-      if (profit !== null) parts.push(`La utilidad realizada ${costShiftSaved(orderRealizedMargin(order), profit)}, con el flete y el recaudo ya anotados. No es un cobro nuevo.`);
-    }
+    parts.push(...countedSummaryParts(order, next));
   }
   parts.push(kept);
   return parts.join(" ");

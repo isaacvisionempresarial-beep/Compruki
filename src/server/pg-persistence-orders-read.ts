@@ -5,10 +5,7 @@ import { allowLocalJsonBootstrap, loadLocalOrders } from "@/server/pg-persistenc
 import { saveOrders } from "@/server/pg-persistence-orders-write";
 
 export type { OrderStatusCount } from "@/server/pg-persistence-orders-read-counts";
-export {
-  countOrdersByStatusColumn,
-  probeOrdersIndexedColumns,
-} from "@/server/pg-persistence-orders-read-counts";
+export { countOrdersByStatusColumn, probeOrdersIndexedColumns } from "@/server/pg-persistence-orders-read-counts";
 
 export async function loadOrders(): Promise<StoreOrder[]> {
   const tenantId = await getPilotTenantId();

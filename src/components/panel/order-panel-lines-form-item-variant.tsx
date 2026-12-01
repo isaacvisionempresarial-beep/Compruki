@@ -13,15 +13,9 @@ export function LinesFormItemVariant({ line, index, orderId, product, choiceEpoc
         id={`talla-${orderId}-${index}`} value={line.variant ?? ""}
         title={sizeKind === "tamano" ? "Elegirlo no cambia el precio guardado de la línea." : "Elegirla no cambia el precio guardado de la línea."}
         key={`${choiceEpoch}:${line.sourceVariant}:${line.variant ?? ""}`}
-        onChange={(event) =>
-          setLines((current) =>
-            current.map((item, position) =>
-              position === index
-                ? { ...item, variant: event.target.value, sizeKind: event.target.value ? product.sizeKind ?? undefined : undefined }
-                : item,
-            ),
-          )
-        }
+        onChange={(event) => setLines((current) => current.map((item, position) => (
+          position === index ? { ...item, variant: event.target.value, sizeKind: event.target.value ? product.sizeKind ?? undefined : undefined } : item
+        )))}
         className={freightInput}
       >
         {line.sourceVariant === "" || !product.variants.includes(line.variant ?? "") ? (

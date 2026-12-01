@@ -9,9 +9,7 @@ import { SYNC_SECTION_IDS, type StoreOrder } from "@/lib/store-order";
 import type { DropiQueuedJob } from "@/lib/dropi-provider";
 import { usePanelSectionHash } from "@/lib/use-panel-section-hash";
 
-export function SyncScreen({ orders, jobs, tableReady, tableDetail, canEnqueue }: {
-  orders: StoreOrder[]; jobs: DropiQueuedJob[]; tableReady: boolean; tableDetail: string; canEnqueue: boolean;
-}) {
+export function SyncScreen({ orders, jobs, tableReady, tableDetail, canEnqueue }: { orders: StoreOrder[]; jobs: DropiQueuedJob[]; tableReady: boolean; tableDetail: string; canEnqueue: boolean }) {
   const query = usePanelQuery().trim().toLocaleLowerCase("es");
 
   usePanelSectionHash(SYNC_SECTION_IDS);

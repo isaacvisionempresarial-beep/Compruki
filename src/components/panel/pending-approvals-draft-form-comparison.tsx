@@ -20,18 +20,12 @@ export function PendingApprovalsDraftComparison({ preview, canApproveCatalog, di
         </div>
         <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle"
-          >
+          <button type="button" onClick={() => setOpen((value) => !value)} className="inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle">
             {open ? "Ocultar" : "Ver comparación"}
           </button>
         </nav>
       </div>
-      {open ? (
-        <PendingApprovalsDraftComparisonBody preview={preview} canApproveCatalog={canApproveCatalog} diffs={diffs} />
-      ) : null}
+      {open ? <PendingApprovalsDraftComparisonBody preview={preview} canApproveCatalog={canApproveCatalog} diffs={diffs} /> : null}
     </div>
   );
 }

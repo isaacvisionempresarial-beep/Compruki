@@ -1,12 +1,8 @@
 import { lookupInputClass } from "@/components/store/lookup-screen-shared";
 
-export function LookupScreenFormPhone({
-  phone,
-  setPhone,
-}: {
-  phone: string;
-  setPhone: (value: string) => void;
-}) {
+type Props = { phone: string; setPhone: (value: string) => void };
+
+export function LookupScreenFormPhone({ phone, setPhone }: Props) {
   return (
     <div>
       <label htmlFor="phone" className="mb-1 block text-sm font-semibold">

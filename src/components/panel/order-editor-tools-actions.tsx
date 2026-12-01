@@ -16,13 +16,7 @@ export function OrderEditorToolsActions({
 
   return (
     <>
-      <OrderEditorToolsActionsReason
-        order={order}
-        actions={actions}
-        action={action}
-        pending={pending}
-        error={error}
-      />
+      <OrderEditorToolsActionsReason order={order} actions={actions} action={action} pending={pending} error={error} />
       <OrderEditorToolsActionsSimple
         order={order}
         actions={actions}

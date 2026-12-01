@@ -25,15 +25,7 @@ export function QuestionReviewForm({ id, preview, canApproveCatalog }: QuestionR
     <div className="mt-2 space-y-2">
       <QuestionReviewPreviewBox preview={preview} seed={seed} />
       <QuestionReviewDraftSection id={id} draftAction={draftAction} drafting={drafting} draftState={draftState} />
-      <QuestionReviewResolveSection
-        id={id}
-        action={action}
-        pending={pending}
-        state={state}
-        answer={answer}
-        setAnswer={setAnswer}
-        canApproveCatalog={canApproveCatalog}
-      />
+      <QuestionReviewResolveSection id={id} action={action} pending={pending} state={state} answer={answer} setAnswer={setAnswer} canApproveCatalog={canApproveCatalog} />
     </div>
   );
 }

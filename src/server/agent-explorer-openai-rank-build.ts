@@ -2,11 +2,7 @@ import { buildLocalExplorerBullets } from "@/server/agent-explorer-local";
 import type { ExplorerProduct, ExplorerShortlist } from "@/server/agent-explorer-types";
 import { rememberExplorerShortlist } from "@/server/agent-explorer-types";
 
-export function buildRankedExplorerShortlist(
-  local: ExplorerShortlist,
-  parsed: { skus: string[]; bullets: string[] },
-  costEstimateCop: number,
-): ExplorerShortlist {
+export function buildRankedExplorerShortlist(local: ExplorerShortlist, parsed: { skus: string[]; bullets: string[] }, costEstimateCop: number): ExplorerShortlist {
   const bySku = new Map(local.results.map((row) => [row.sku, row]));
   const ranked: ExplorerProduct[] = [];
   for (const sku of parsed.skus) {
@@ -25,10 +21,7 @@ export function buildRankedExplorerShortlist(
     results: ranked,
     via: "openai",
     costEstimateCop,
-    bullets:
-      parsed.bullets.length > 0
-        ? parsed.bullets
-        : buildLocalExplorerBullets(ranked, local.query, local.category),
+    bullets: parsed.bullets.length > 0 ? parsed.bullets : buildLocalExplorerBullets(ranked, local.query, local.category),
   };
   rememberExplorerShortlist(shortlist);
   return shortlist;

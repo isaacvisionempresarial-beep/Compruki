@@ -5,8 +5,7 @@ export function WhatsAppSendTestFormFields({ templates }: { templates: WhatsAppT
   return (
     <>
       <label className="grid gap-0.5">
-        <span className={labelCap}>Texto</span>
-        <textarea name="body" rows={2} placeholder="Hola, te escribimos desde Compruki…" className={area} />
+        <span className={labelCap}>Texto</span><textarea name="body" rows={2} placeholder="Hola, te escribimos desde Compruki…" className={area} />
       </label>
 
       <div className="grid gap-1.5 sm:grid-cols-3">
@@ -14,16 +13,11 @@ export function WhatsAppSendTestFormFields({ templates }: { templates: WhatsAppT
           <span className={labelCap}>Plantilla</span>
           <input name="templateName" placeholder="hello_world" className={ctrl} list="wa-templates" />
           <datalist id="wa-templates">
-            {templates.map((t) => (
-              <option key={`${t.name}-${t.language}`} value={t.name}>
-                {t.language} · {t.status}
-              </option>
-            ))}
+            {templates.map((t) => <option key={`${t.name}-${t.language}`} value={t.name}>{t.language} · {t.status}</option>)}
           </datalist>
         </label>
         <label className="grid gap-0.5">
-          <span className={labelCap}>Idioma</span>
-          <input name="language" defaultValue="es" placeholder="es" className={ctrl} />
+          <span className={labelCap}>Idioma</span><input name="language" defaultValue="es" placeholder="es" className={ctrl} />
         </label>
         <label className="grid gap-0.5">
           <span className={labelCap}>Vars |</span>

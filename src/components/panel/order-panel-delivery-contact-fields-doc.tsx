@@ -2,11 +2,7 @@
 
 import { freightInput } from "@/components/panel/order-panel-shared";
 
-export function DeliveryContactDocumentField({
-  orderId,
-  documentId,
-  setDocumentId,
-}: {
+export function DeliveryContactDocumentField({ orderId, documentId, setDocumentId }: {
   orderId: string;
   documentId: string;
   setDocumentId: (value: string) => void;

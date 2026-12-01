@@ -7,9 +7,8 @@ export type { CostPreviewOrder } from "@/lib/order-sku-cost-notes-preview-parts-
 
 export function costPreviewParts(orders: CostPreviewOrder[], sku: string, guide: CostGuide, place: string) {
   const margins: Array<{ number: string; before: number | null; after: number }> = [];
-  const open: string[] = [];
   const realized: Array<{ number: string; before: number | null; after: number }> = [];
-  const realizedOpen: string[] = [];
+  const open: string[] = [], realizedOpen: string[] = [];
   for (const order of orders) {
     if (skuCostScope(order.status) !== "cuentan") continue;
     if (order.lines.some((line) => typeof line.quantity !== "number")) continue;
@@ -21,12 +20,9 @@ export function costPreviewParts(orders: CostPreviewOrder[], sku: string, guide:
     if (after === null) open.push(order.number);
     else margins.push({ number: order.number, before: orderMargin(current), after });
     if (order.status === "entregado" && order.collected) {
-      if (typeof order.total !== "number") realizedOpen.push(order.number);
-      else {
-        const profit = orderRealizedMargin(next);
-        if (profit === null) realizedOpen.push(order.number);
-        else realized.push({ number: order.number, before: orderRealizedMargin(current), after: profit });
-      }
+      const profit = typeof order.total === "number" ? orderRealizedMargin(next) : null;
+      if (profit === null) realizedOpen.push(order.number);
+      else realized.push({ number: order.number, before: orderRealizedMargin(current), after: profit });
     }
   }
   return buildCostPreviewParts({ margins, open, realized, realizedOpen, countedWhere: place ? ` de ${place}` : "" });

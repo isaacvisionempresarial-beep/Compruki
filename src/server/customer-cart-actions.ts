@@ -27,12 +27,8 @@ export async function persistCustomerCartAction(linesJson: string): Promise<Sync
   const session = await assertCustomerSession();
   if (!session) return { error: null, lines: null };
 
-  let lines: CustomerCartLine[] = [];
-  try {
-    lines = parseCustomerCartLines(JSON.parse(linesJson));
-  } catch {
-    return { error: "Carrito inválido.", lines: null };
-  }
+  let lines: CustomerCartLine[];
+  try { lines = parseCustomerCartLines(JSON.parse(linesJson)); } catch { return { error: "Carrito inválido.", lines: null }; }
 
   const saved = await saveCustomerCart(session.user.id, lines);
   if (saved.error && !saved.skipped) return { error: "No se pudo guardar el carrito.", lines };

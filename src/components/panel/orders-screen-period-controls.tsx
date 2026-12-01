@@ -12,13 +12,7 @@ export function OrdersScreenPeriodControls({
 }: OrdersScreenPeriodControlsProps) {
   return (
     <div className="elevate-1 mt-3 grid items-stretch gap-4 rounded-[14px] border border-line bg-card px-3 py-3 sm:grid-cols-2 sm:gap-x-6">
-      <OrdersScreenPeriodControlsSpan
-        orders={orders}
-        today={today}
-        span={span}
-        setSpan={setSpan}
-        basis={basis}
-      />
+      <OrdersScreenPeriodControlsSpan orders={orders} today={today} span={span} setSpan={setSpan} basis={basis} />
       <OrdersScreenPeriodControlsDate
         orders={orders}
         today={today}

@@ -3,27 +3,14 @@ import { fichaDrift, outsideCostCopyNote, skuCostGroupNote, skuCostGroups } from
 import type { DeriveSkuCostApplyViewInput } from "@/components/panel/catalog-sku-cost-apply-derived-types";
 
 export function deriveSkuCostApplyView({ product, lines, amounts, state }: DeriveSkuCostApplyViewInput) {
-  const saved = fichaDrift(lines, {
-    price: product.price,
-    cost: product.cost,
-    shipping: product.shipping,
-    commissions: product.commissions,
-  });
+  const saved = fichaDrift(lines, { price: product.price, cost: product.cost, shipping: product.shipping, commissions: product.commissions });
   const dirty =
     parsePesos(amounts.cost) !== product.cost ||
     parsePesos(amounts.shipping) !== product.shipping ||
     parsePesos(amounts.commissions) !== product.commissions;
-  const groups = skuCostGroups(lines, {
-    cost: product.cost,
-    shipping: product.shipping,
-    commissions: product.commissions,
-  });
+  const groups = skuCostGroups(lines, { cost: product.cost, shipping: product.shipping, commissions: product.commissions });
   const plan = skuCostGroupNote(groups);
-  const outsideCopy = outsideCostCopyNote(lines, {
-    cost: product.cost,
-    shipping: product.shipping,
-    commissions: product.commissions,
-  });
+  const outsideCopy = outsideCostCopyNote(lines, { cost: product.cost, shipping: product.shipping, commissions: product.commissions });
   const countedLabel =
     groups.counted.length === 1 ? "1 pedido que ya cuenta" : `${groups.counted.length} pedidos que ya cuentan`;
   const outsideLabel =

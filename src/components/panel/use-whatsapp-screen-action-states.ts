@@ -11,10 +11,7 @@ export function useWhatsAppScreenActionStates() {
   );
   const [sendState, sendAction, sending] = useActionState(sendWhatsAppTestAction, verifyInitial);
   const [tplState, tplAction, tplBusy] = useActionState(submitWhatsAppTemplateAction, verifyInitial);
-  const [listState, listAction, listing] = useActionState(
-    refreshWhatsAppTemplatesAction,
-    verifyInitial,
-  );
+  const [listState, listAction, listing] = useActionState(refreshWhatsAppTemplatesAction, verifyInitial);
   return {
     verifyState,
     verifyAction,

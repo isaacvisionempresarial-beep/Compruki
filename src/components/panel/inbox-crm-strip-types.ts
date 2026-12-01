@@ -7,10 +7,8 @@ import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
 type ActionFn = (payload: FormData) => void;
 
 export type InboxCrmStripProps = {
-  active: InboxConversation | null;
-  contextReady: boolean;
-  activeFollowup: PhoneFollowupChip | null;
-  openFollowups: PhoneFollowupChip[];
+  active: InboxConversation | null; contextReady: boolean;
+  activeFollowup: PhoneFollowupChip | null; openFollowups: PhoneFollowupChip[];
   cycleCrmFollowup: () => void;
   crmById: Record<string, PhoneFollowupChip>;
   crmStageAction: ActionFn; movingCrmStage: boolean;
@@ -21,13 +19,8 @@ export type InboxCrmStripProps = {
   advanceActiveCrmStage: (stage?: FollowupStageId | null) => void;
   snoozeActiveCrm: (due: "today" | "tomorrow" | "plus2" | "plus7" | "clear") => void;
   markActiveCrmHigh: () => void;
-  assignees: InboxAssignee[];
-  actorUserId: string;
+  assignees: InboxAssignee[]; actorUserId: string;
   assigneeName: (userId: string) => string;
-  shownOrders: PhoneOrderChip[];
-  extraOrders: number;
-  phoneKey: string;
-  following: boolean;
-  createCrmHoy: () => void;
-  createCrmTomorrow: () => void;
+  shownOrders: PhoneOrderChip[]; extraOrders: number; phoneKey: string; following: boolean;
+  createCrmHoy: () => void; createCrmTomorrow: () => void;
 };

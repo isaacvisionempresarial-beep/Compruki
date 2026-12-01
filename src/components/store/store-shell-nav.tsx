@@ -3,21 +3,9 @@
 import { cx } from "@/lib/cx";
 import { StoreShellNavLink } from "@/components/store/store-shell-nav-link";
 
-export function StoreShellNav({
-  shellWidth,
-  home,
-  order,
-  cart,
-  ready,
-  count,
-}: {
-  shellWidth: string;
-  home: boolean;
-  order: boolean;
-  cart: boolean;
-  ready: boolean;
-  count: number;
-}) {
+type Props = { shellWidth: string; home: boolean; order: boolean; cart: boolean; ready: boolean; count: number };
+
+export function StoreShellNav({ shellWidth, home, order, cart, ready, count }: Props) {
   const cartLabel = ready ? (count === 1 ? "Carrito, 1 producto" : `Carrito, ${count} productos`) : "Carrito";
   return (
     <nav

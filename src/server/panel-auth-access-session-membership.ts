@@ -25,14 +25,8 @@ export async function loadMembershipForUser(user: User): Promise<MembershipRow |
       .order("created_at", { ascending: true })
       .limit(1)
       .maybeSingle();
-    if (!legacy.error && legacy.data) {
-      data = { ...(legacy.data as Omit<MembershipRow, "role_id">), role_id: null };
-    }
+    if (!legacy.error && legacy.data) data = { ...(legacy.data as Omit<MembershipRow, "role_id">), role_id: null };
   }
 
-  if (!data) {
-    data = await loadMembershipViaAdmin(user);
-  }
-
-  return data;
+  return data ?? (await loadMembershipViaAdmin(user));
 }

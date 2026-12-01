@@ -14,10 +14,7 @@ export function PendingApprovalRow({ item, canApproveCatalog }: PendingApprovalR
       </div>
       <p className="mt-0.5 text-muted">{item.detail}</p>
       {item.kind === "borrador" && item.preview ? (
-        <PendingApprovalsDraftForm
-          id={item.id} preview={item.preview} approveDisabled={Boolean(item.preview.catalogError)}
-          canApproveCatalog={canApproveCatalog}
-        />
+        <PendingApprovalsDraftForm id={item.id} preview={item.preview} approveDisabled={Boolean(item.preview.catalogError)} canApproveCatalog={canApproveCatalog} />
       ) : item.kind === "pregunta" && item.questionPreview ? (
         <QuestionReviewForm id={item.id} preview={item.questionPreview} canApproveCatalog={canApproveCatalog} />
       ) : item.kind === "seguimiento" ? (

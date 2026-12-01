@@ -21,17 +21,11 @@ export function sizeCountPhrase(size: SizeCount) {
   return parts.join(" · ");
 }
 
-export function unitLabel(count: number) {
-  return count === 1 ? "1 unidad" : `${count} unidades`;
-}
+export function unitLabel(count: number) { return count === 1 ? "1 unidad" : `${count} unidades`; }
 
-export function confirmedLabel(count: number) {
-  return count === 1 ? "1 unidad confirmada" : `${count} unidades confirmadas`;
-}
+export function confirmedLabel(count: number) { return count === 1 ? "1 unidad confirmada" : `${count} unidades confirmadas`; }
 
-export function realizedLabel(count: number) {
-  return count === 1 ? "1 unidad entregada y cobrada" : `${count} unidades entregadas y cobradas`;
-}
+export function realizedLabel(count: number) { return count === 1 ? "1 unidad entregada y cobrada" : `${count} unidades entregadas y cobradas`; }
 
 export function figureValue(units: number, missing: number, amount: number) {
   if (units > 0 && missing === units) return "Sin costo guardado";

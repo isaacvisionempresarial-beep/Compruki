@@ -1,11 +1,6 @@
 const MEDIA_LABEL: Record<string, string> = {
-  image: "Imagen",
-  audio: "Audio",
-  voice: "Audio",
-  document: "Documento",
-  video: "Video",
-  sticker: "Sticker",
-  reaction: "Reacción",
+  image: "Imagen", audio: "Audio", voice: "Audio", document: "Documento",
+  video: "Video", sticker: "Sticker", reaction: "Reacción",
 };
 
 /** `{nombre}` → " María" o "" si no hay nombre útil. */

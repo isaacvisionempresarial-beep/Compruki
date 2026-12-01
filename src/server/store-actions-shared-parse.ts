@@ -4,10 +4,7 @@ export function campaignSkusFrom(value: FormDataEntryValue | null) {
   try {
     const parsed = JSON.parse(String(value ?? "[]")) as unknown;
     if (!Array.isArray(parsed)) return [];
-    return campaignSkusInOrder(
-      parsed.map((sku) => ({ sku: String(sku ?? "") })),
-      parsed.map((sku) => String(sku ?? "")),
-    );
+    return campaignSkusInOrder(parsed.map((sku) => ({ sku: String(sku ?? "") })), parsed.map((sku) => String(sku ?? "")));
   } catch {
     return [];
   }

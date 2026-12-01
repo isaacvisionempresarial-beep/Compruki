@@ -9,10 +9,8 @@ export async function persistContentDraft(input: {
   source: ContentDraftSource; createdBy?: string | null; authorName?: string | null;
 }): Promise<{ error: string | null; draft: SavedContentDraft | null }> {
   try {
-    const tenantId = await getPilotTenantId();
-    const supabase = createAdminSupabase();
-    const inserted = await insertContentDraftRow(supabase, {
-      tenant_id: tenantId,
+    const inserted = await insertContentDraftRow(createAdminSupabase(), {
+      tenant_id: await getPilotTenantId(),
       product_sku: input.facts.sku,
       channel: input.channel,
       title: input.title.trim().slice(0, 200),
@@ -24,12 +22,8 @@ export async function persistContentDraft(input: {
       author_name: input.authorName?.trim().slice(0, 120) || undefined,
     });
     if (inserted.error || !inserted.data) return { error: inserted.error ?? "No se pudo guardar el borrador.", draft: null };
-    return {
-      error: null,
-      draft: mapInsertedContentDraft(inserted.data as Record<string, unknown>, inserted.storedAuthor),
-    };
+    return { error: null, draft: mapInsertedContentDraft(inserted.data as Record<string, unknown>, inserted.storedAuthor) };
   } catch (error) {
-    const message = error instanceof Error ? error.message : "No se pudo guardar el borrador.";
-    return { error: message, draft: null };
+    return { error: error instanceof Error ? error.message : "No se pudo guardar el borrador.", draft: null };
   }
 }

@@ -1,21 +1,7 @@
 import { readMetaWaEnv } from "@/server/whatsapp/env";
-import type { WhatsAppConnectionStatus } from "@/server/whatsapp/connection-types";
+import type { WhatsAppConnectionPatch } from "@/server/whatsapp/connection-write-patch";
 
-export function buildWhatsAppConnectionPayload(
-  tenantId: string,
-  patch: {
-    status: WhatsAppConnectionStatus;
-    phoneNumberId?: string;
-    businessAccountId?: string;
-    displayPhoneNumber?: string;
-    verifiedName?: string;
-    qualityRating?: string;
-    lastError?: string;
-    detail?: string;
-    touchChecked?: boolean;
-    touchInbound?: boolean;
-  },
-) {
+export function buildWhatsAppConnectionPayload(tenantId: string, patch: WhatsAppConnectionPatch) {
   const env = readMetaWaEnv();
   return {
     tenant_id: tenantId,

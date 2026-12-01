@@ -20,17 +20,9 @@ export function DashboardHeaderNav({ orderWorkYours, canOpenInbox, ops, agentPen
         className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3.5 text-sm font-semibold whitespace-nowrap text-on-dark hover:bg-primary-soft"
       >
         Atender
-        {orderWorkYours > 0 ? (
-          <span className="ml-2 rounded-[8px] bg-on-dark/15 px-1.5 py-0.5 text-xs font-bold tabular-nums">{orderWorkYours}</span>
-        ) : null}
+        {orderWorkYours > 0 ? <span className="ml-2 rounded-[8px] bg-on-dark/15 px-1.5 py-0.5 text-xs font-bold tabular-nums">{orderWorkYours}</span> : null}
       </Link>
-      <DashboardHeaderNavLinks
-        canOpenInbox={canOpenInbox}
-        ops={ops}
-        agentPendingSummary={agentPendingSummary}
-        agentPendingCount={agentPendingCount}
-        syncWorkCount={syncWorkCount}
-      />
+      <DashboardHeaderNavLinks canOpenInbox={canOpenInbox} ops={ops} agentPendingSummary={agentPendingSummary} agentPendingCount={agentPendingCount} syncWorkCount={syncWorkCount} />
     </nav>
   );
 }

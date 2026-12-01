@@ -2,9 +2,7 @@ import { inboxToolbarNextLabel, inboxToolbarNextTitle, inboxToolbarPrevTitle } f
 import { inboxBtn as btn, inboxBtnDark as btnDark, type InboxFilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
-export function InboxScreenToolbarQueueReply({
-  filter, replyFilter, navIsCrm, replyQueueForUi, prevReply, openPrevReply, openNextReply,
-}: {
+export function InboxScreenToolbarQueueReply({ filter, replyFilter, navIsCrm, replyQueueForUi, prevReply, openPrevReply, openNextReply }: {
   filter: InboxFilterId;
   replyFilter: InboxFilterId;
   navIsCrm: boolean;
@@ -16,13 +14,7 @@ export function InboxScreenToolbarQueueReply({
   if (replyQueueForUi.length === 0) return null;
   return (
     <div className="flex items-center gap-1">
-      <button
-        type="button"
-        className={btn}
-        title={inboxToolbarPrevTitle(filter, replyFilter, navIsCrm)}
-        disabled={!prevReply || replyQueueForUi.length < 2}
-        onClick={openPrevReply}
-      >
+      <button type="button" className={btn} title={inboxToolbarPrevTitle(filter, replyFilter, navIsCrm)} disabled={!prevReply || replyQueueForUi.length < 2} onClick={openPrevReply}>
         Ant.
       </button>
       <button type="button" className={btnDark} title={inboxToolbarNextTitle(filter, replyFilter, navIsCrm)} onClick={openNextReply}>

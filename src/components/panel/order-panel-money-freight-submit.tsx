@@ -2,12 +2,7 @@
 
 import { FormTools } from "@/components/panel/order-panel-shared";
 
-export function FreightFormSubmit({
-  canManageOrderMoney,
-  freightPending,
-  canSave,
-  showCollection,
-}: {
+export function FreightFormSubmit({ canManageOrderMoney, freightPending, canSave, showCollection }: {
   canManageOrderMoney: boolean;
   freightPending: boolean;
   canSave: boolean;

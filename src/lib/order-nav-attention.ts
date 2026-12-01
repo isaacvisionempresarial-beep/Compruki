@@ -1,8 +1,5 @@
-import {
-  orderDetailSectionHref,
-  syncFocusHref,
-  type OrderDetailSectionId,
-} from "@/lib/order-nav-sections";
+import { orderDetailSectionHref, syncFocusHref } from "@/lib/order-nav-sections";
+import { SECTION_BY_QUEUE } from "@/lib/order-nav-attention-sections";
 
 /** Colas de «Por atender» cuyo siguiente paso es anotar el número en Sincronización. */
 export function attentionQueueOpensSync(queueId: string) {
@@ -13,25 +10,6 @@ export function attentionQueueOpensSync(queueId: string) {
 export function attentionQueueOrderHref(queueId: string, orderNumber: string) {
   if (attentionQueueOpensSync(queueId)) return syncFocusHref(orderNumber);
 
-  const sectionByQueue: Record<string, OrderDetailSectionId> = {
-    "cola-preparacion": "pedido-preparar",
-    "cola-motivo": "pedido-avisos",
-    "cola-devolucion": "pedido-avisos",
-    "cola-aviso": "pedido-avisos",
-    "cola-aviso-comprador": "pedido-entrega",
-    "cola-resolver": "pedido-posventa",
-    "cola-talla": "pedido-productos",
-    "cola-departamento": "pedido-entrega",
-    "cola-departamento-cerrado": "pedido-entrega",
-    "cola-despacho": "pedido-herramientas",
-    "cola-entrega": "pedido-herramientas",
-    "cola-cobro": "pedido-herramientas",
-    "cola-flete-devolucion": "pedido-herramientas",
-    "cola-costo": "pedido-herramientas",
-    "cola-costo-hoy": "pedido-herramientas",
-    "cola-confirmar": "pedido-herramientas",
-  };
-
-  const section = sectionByQueue[queueId] ?? "pedido-herramientas";
+  const section = SECTION_BY_QUEUE[queueId] ?? "pedido-herramientas";
   return orderDetailSectionHref(orderNumber, section);
 }

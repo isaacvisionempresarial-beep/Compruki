@@ -9,11 +9,7 @@ import { formatDay } from "@/lib/format";
 import { orderFocusHref, type CostGuide, type PriceGuide, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export function OrdersListRow({ order, sizeGuides, priceGuides, costGuides, canManageOrderMoney }: {
-  order: StoreOrder;
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
+  order: StoreOrder; sizeGuides: SizeGuide[]; priceGuides: PriceGuide[]; costGuides: CostGuide[]; canManageOrderMoney: boolean;
 }) {
   const view = ordersListRowDerived(order, sizeGuides, priceGuides, costGuides, canManageOrderMoney);
   return (
@@ -21,10 +17,7 @@ export function OrdersListRow({ order, sizeGuides, priceGuides, costGuides, canM
       <a href={orderFocusHref(order.number)} className={cx("grid items-start gap-3 px-3 py-2 hover:bg-canvas md:gap-4", orderGrid)}>
         <span>
           <span className="text-sm font-bold">{order.number}</span><span className="mt-1 block text-xs text-muted">{formatDay(order.createdAt.slice(0, 10))}</span></span>
-        <OrdersListRowNotes
-          customerName={order.customerName} city={order.city} department={order.department ?? ""} notes={view.notes}
-          drift={view.drift} costNote={view.costNote} copyNote={view.copyNote} hold={view.hold}
-        />
+        <OrdersListRowNotes customerName={order.customerName} city={order.city} department={order.department ?? ""} notes={view.notes} drift={view.drift} costNote={view.costNote} copyNote={view.copyNote} hold={view.hold} />
         <OrdersListRowMeta order={order} />
       </a>
     </li>

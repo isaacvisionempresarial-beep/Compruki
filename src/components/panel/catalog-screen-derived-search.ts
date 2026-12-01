@@ -26,8 +26,6 @@ export function catalogProductMatchesQuery({ product, query, holds, rowDrift, op
 
 export function skusFromOrders(orders: StoreOrder[]) {
   const skus = new Set<string>();
-  for (const order of orders) {
-    for (const line of order.lines) skus.add(line.sku);
-  }
+  for (const order of orders) for (const line of order.lines) skus.add(line.sku);
   return skus;
 }

@@ -2,14 +2,8 @@
 
 import type { TeamRole } from "@/server/team";
 
-export function UsersRolesPanelTabs({
-  roles,
-  selectedRole,
-  onSelect,
-}: {
-  roles: TeamRole[];
-  selectedRole: TeamRole | null;
-  onSelect: (roleId: string) => void;
+export function UsersRolesPanelTabs({ roles, selectedRole, onSelect }: {
+  roles: TeamRole[]; selectedRole: TeamRole | null; onSelect: (roleId: string) => void;
 }) {
   return (
     <div className="mt-3 flex flex-wrap gap-2">

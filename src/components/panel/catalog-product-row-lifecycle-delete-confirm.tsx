@@ -4,10 +4,7 @@ import type { CatalogProduct } from "@/lib/catalog";
 import type { ProductLifecycleState } from "@/server/catalog-actions";
 
 export function CatalogRowLifecycleDeleteConfirm({ product, deleteState, deleteAction, deletePending, setConfirmDelete }: {
-  product: CatalogProduct;
-  deleteState: ProductLifecycleState;
-  deleteAction: (payload: FormData) => void;
-  deletePending: boolean;
+  product: CatalogProduct; deleteState: ProductLifecycleState; deleteAction: (payload: FormData) => void; deletePending: boolean;
   setConfirmDelete: (value: boolean) => void;
 }) {
   return (
@@ -23,14 +20,7 @@ export function CatalogRowLifecycleDeleteConfirm({ product, deleteState, deleteA
       >
         {deletePending ? "…" : "Confirmar"}
       </button>
-      <button
-        type="button"
-        title="No lo quita ni cobra."
-        className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold"
-        onClick={() => setConfirmDelete(false)}
-      >
-        No
-      </button>
+      <button type="button" title="No lo quita ni cobra." className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold" onClick={() => setConfirmDelete(false)}>No</button>
     </form>
   );
 }

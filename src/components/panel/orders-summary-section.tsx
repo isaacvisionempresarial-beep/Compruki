@@ -2,9 +2,7 @@ import { CloseSheet } from "@/components/panel/close-sheet";
 import { OrdersSummaryCards } from "@/components/panel/orders-summary-cards";
 import type { OrdersSummarySectionProps } from "@/components/panel/orders-summary-section-props";
 
-export function OrdersSummarySection({
-  spanOrders, orders, span, basis, sizeGuides, priceGuides, costGuides, periodShift,
-}: OrdersSummarySectionProps) {
+export function OrdersSummarySection({ spanOrders, orders, span, basis, sizeGuides, priceGuides, costGuides, periodShift }: OrdersSummarySectionProps) {
   return (
     <section className="mt-5" aria-labelledby="cifras-periodo">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuenta</p>

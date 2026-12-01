@@ -19,17 +19,10 @@ export function ProductEditorFormBodyFields({ product, form, canManageCommerce, 
       />
 
       <ProductEditorPricingFields
-        amounts={form.amounts}
-        setAmounts={form.setAmounts}
-        margin={form.margin}
-        published={form.published}
-        setPublished={form.setPublished}
-        unavailable={form.unavailable}
-        setUnavailable={form.setUnavailable}
-        canManageCommerce={canManageCommerce}
-        storedLines={storedLines ?? []}
-        product={product}
-        costPreview={costPreview}
+        amounts={form.amounts} setAmounts={form.setAmounts} margin={form.margin}
+        published={form.published} setPublished={form.setPublished}
+        unavailable={form.unavailable} setUnavailable={form.setUnavailable}
+        canManageCommerce={canManageCommerce} storedLines={storedLines ?? []} product={product} costPreview={costPreview}
       />
     </>
   );

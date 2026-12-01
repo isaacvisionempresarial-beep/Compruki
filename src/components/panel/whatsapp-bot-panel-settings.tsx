@@ -20,11 +20,7 @@ export function WhatsAppBotPanelSettings({
         <button type="submit" disabled={savingSettings || !faqReady} className={botPanelBtnDark}>
           {savingSettings ? "Guardando…" : "Guardar bot"}
         </button>
-        <button
-          type="submit" formAction={maintAction} className={botPanelBtn}
-          disabled={runningMaint || !faqReady || !settings.enabled}
-          title="Retoma ventanas <N h y escala handoffs vencidos a CRM"
-        >
+        <button type="submit" formAction={maintAction} className={botPanelBtn} disabled={runningMaint || !faqReady || !settings.enabled} title="Retoma ventanas <N h y escala handoffs vencidos a CRM">
           {runningMaint ? "Ejecutando…" : "Ejecutar retoma / handoff"}
         </button>
       </div>

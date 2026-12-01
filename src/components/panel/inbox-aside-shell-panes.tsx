@@ -8,20 +8,9 @@ export function InboxAsideShellPanes(props: InboxConversationAsideProps) {
   return (
     <>
       <InboxAsideToolbar
-        openAction={props.openAction}
-        opening={props.opening}
-        query={props.query}
-        setQuery={props.setQuery}
-        panelQuery={props.panelQuery}
-        filter={props.filter}
-        navigateInboxFilter={props.navigateInboxFilter}
-        filterCounts={props.filterCounts}
-        stageFilter={props.stageFilter}
-        setStageFilter={props.setStageFilter}
-        unreadTotal={props.unreadTotal}
-        readAction={props.readAction}
-        markingRead={props.markingRead}
-      />
+        openAction={props.openAction} opening={props.opening} query={props.query} setQuery={props.setQuery} panelQuery={props.panelQuery}
+        filter={props.filter} navigateInboxFilter={props.navigateInboxFilter} filterCounts={props.filterCounts} stageFilter={props.stageFilter}
+        setStageFilter={props.setStageFilter} unreadTotal={props.unreadTotal} readAction={props.readAction} markingRead={props.markingRead} />
       <InboxAsideConversationList
         visible={props.visible}
         conversations={props.conversations}

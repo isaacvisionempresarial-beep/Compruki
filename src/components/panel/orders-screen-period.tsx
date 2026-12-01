@@ -12,14 +12,7 @@ export function OrdersScreenPeriod({ orders, today, span, setSpan, basis, setBas
   setBasis: (basis: CloseBasis) => void;
 }) {
   return (
-    <OrdersScreenPeriodControls
-      orders={orders}
-      today={today}
-      span={span}
-      setSpan={setSpan}
-      basis={basis}
-      setBasis={setBasis}
-    />
+    <OrdersScreenPeriodControls orders={orders} today={today} span={span} setSpan={setSpan} basis={basis} setBasis={setBasis} />
   );
 }
 

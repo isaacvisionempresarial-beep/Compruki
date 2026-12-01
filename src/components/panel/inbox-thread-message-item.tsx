@@ -8,14 +8,7 @@ import type { InboxThreadMessageItemProps } from "@/components/panel/inbox-threa
 export function InboxThreadMessageItem(props: InboxThreadMessageItemProps) {
   const failed = props.msg.direction === "outbound" && props.msg.deliveryStatus === "failed";
   const bubble = (
-    <InboxThreadMessageBubble
-      msg={props.msg}
-      brokenMediaIds={props.brokenMediaIds}
-      setBrokenMediaIds={props.setBrokenMediaIds}
-      copyMessageBody={props.copyMessageBody}
-      copiedMsgId={props.copiedMsgId}
-      deliveryMark={props.deliveryMark}
-    />
+    <InboxThreadMessageBubble msg={props.msg} brokenMediaIds={props.brokenMediaIds} setBrokenMediaIds={props.setBrokenMediaIds} copyMessageBody={props.copyMessageBody} copiedMsgId={props.copiedMsgId} deliveryMark={props.deliveryMark} />
   );
   if (!failed) {
     return (

@@ -16,18 +16,10 @@ export function chipFromFollowupTask(task: FollowupChipSource, openCount: number
   const note = task.note.trim().replace(/\s+/g, " ").slice(0, 400);
   const priority = task.priority === "high" ? "high" : task.priority === "low" ? "low" : "normal";
   return {
-    id: task.id,
-    note,
-    stage,
-    stageLabel: followupStageLabel(stage),
-    dueAt: dueDay || null,
-    dueLabel: followupDueLabel(task.dueAt, today, overdue),
-    priority,
+    id: task.id, note, stage, stageLabel: followupStageLabel(stage),
+    dueAt: dueDay || null, dueLabel: followupDueLabel(task.dueAt, today, overdue), priority,
     assignedTo: typeof task.assignedTo === "string" ? task.assignedTo.trim() : "",
     orderNumber: typeof task.orderNumber === "string" ? task.orderNumber.trim() : "",
-    overdue,
-    dueToday: Boolean(dueDay && dueDay === today),
-    high: priority === "high",
-    openCount,
+    overdue, dueToday: Boolean(dueDay && dueDay === today), high: priority === "high", openCount,
   };
 }

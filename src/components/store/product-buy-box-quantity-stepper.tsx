@@ -1,12 +1,8 @@
 import { ProductBuyBoxQuantityInput } from "@/components/store/product-buy-box-quantity-input";
 
-export function ProductBuyBoxQuantityStepper({
-  quantity,
-  onQuantityChange,
-}: {
-  quantity: number;
-  onQuantityChange: (value: number) => void;
-}) {
+type Props = { quantity: number; onQuantityChange: (value: number) => void };
+
+export function ProductBuyBoxQuantityStepper({ quantity, onQuantityChange }: Props) {
   return (
     <div className="inline-flex h-9 items-stretch overflow-hidden rounded-[10px] border border-line bg-card focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgba(37,199,165,0.12)]">
       <button

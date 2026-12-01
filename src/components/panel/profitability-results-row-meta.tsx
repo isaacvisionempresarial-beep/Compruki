@@ -5,12 +5,8 @@ import { ProfitabilityResultRowMetaSources } from "@/components/panel/profitabil
 import { profitabilityResultRowMetaDerived } from "@/components/panel/profitability-results-row-meta-derived";
 import type { ProfitabilityResultRowMetaProps } from "@/components/panel/profitability-results-row-meta-props";
 
-export function ProfitabilityResultRowMeta({
-  row, spanOrders, orders, priceGuides, costGuides, holds,
-}: ProfitabilityResultRowMetaProps) {
-  const { drift, periodCost, outsideCopy, holdPhrase } = profitabilityResultRowMetaDerived(
-    row, spanOrders, orders, priceGuides, costGuides, holds,
-  );
+export function ProfitabilityResultRowMeta({ row, spanOrders, orders, priceGuides, costGuides, holds }: ProfitabilityResultRowMetaProps) {
+  const { drift, periodCost, outsideCopy, holdPhrase } = profitabilityResultRowMetaDerived(row, spanOrders, orders, priceGuides, costGuides, holds);
 
   return (
     <div className="min-w-0">

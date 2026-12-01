@@ -8,16 +8,8 @@ export type { InboxHotkeyContext } from "@/components/panel/inbox-hotkey-dispatc
 export function dispatchInboxHotkey(event: KeyboardEvent, ctx: InboxHotkeyContext) {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.key === "Escape") {
-    if (ctx.threadQuery.trim()) {
-      event.preventDefault();
-      ctx.setThreadQuery("");
-      return;
-    }
-    if (ctx.arrivalNotice) {
-      event.preventDefault();
-      ctx.setArrivalNotice(null);
-      return;
-    }
+    if (ctx.threadQuery.trim()) { event.preventDefault(); ctx.setThreadQuery(""); return; }
+    if (ctx.arrivalNotice) { event.preventDefault(); ctx.setArrivalNotice(null); return; }
   }
   if (hotkeyTargetIsField(event.target as HTMLElement | null)) return;
 

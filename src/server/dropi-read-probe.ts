@@ -9,9 +9,7 @@ const OFFICIAL_MCP = `https://${DROPI_MCP_HOST}/mcp`;
 
 export async function probeOfficialDropi(_previous: DropiProbe | null = null): Promise<DropiProbe> {
   void _previous;
-  if (!(await assertPanelSignedIn())) {
-    return { state: "sin_respuesta", detail: "Entra al panel para consultar el servidor oficial." };
-  }
+  if (!(await assertPanelSignedIn())) return { state: "sin_respuesta", detail: "Entra al panel para consultar el servidor oficial." };
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);

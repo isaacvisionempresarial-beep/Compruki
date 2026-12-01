@@ -4,9 +4,7 @@ import { highlightPieces } from "@/components/store/product-screen-shared";
 
 export function productScreenDerived(product: PublicProduct, variant: string, cartQty: number, quantity: number) {
   const slides: PhotoSlide[] = product.images.map((image, index) => ({
-    key: image.id,
-    src: `/tienda/imagen/${product.sku}?m=${image.id}`,
-    alt: index === 0 ? product.title : "",
+    key: image.id, src: `/tienda/imagen/${product.sku}?m=${image.id}`, alt: index === 0 ? product.title : "",
   }));
   const descriptionParagraphs = product.description
     .split(/\r?\n\s*\r?\n/)
@@ -19,15 +17,5 @@ export function productScreenDerived(product: PublicProduct, variant: string, ca
   const canBuy = !needsSizeChoice;
   const nextQuantity = Math.min(5, cartQty + quantity);
   const capped = cartQty + quantity > 5;
-  return {
-    slides,
-    descriptionParagraphs,
-    descriptionIsLong,
-    pieces,
-    sizeLabelCap,
-    needsSizeChoice,
-    canBuy,
-    nextQuantity,
-    capped,
-  };
+  return { slides, descriptionParagraphs, descriptionIsLong, pieces, sizeLabelCap, needsSizeChoice, canBuy, nextQuantity, capped };
 }

@@ -22,13 +22,8 @@ export function usePanelPushEnable() {
       return;
     }
     const result = await subscribePanelPush();
-    if (result.ok) {
-      setStatus("on");
-      setHint("Avisos push activos: WhatsApp, pedidos e incidencias.");
-    } else {
-      setStatus("off");
-      setHint(result.error);
-    }
+    setStatus(result.ok ? "on" : "off");
+    setHint(result.ok ? "Avisos push activos: WhatsApp, pedidos e incidencias." : result.error);
   }
 
   return { status, hint, toggle };

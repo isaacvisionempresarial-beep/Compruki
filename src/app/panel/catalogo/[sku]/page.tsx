@@ -10,8 +10,7 @@ import { listOpenProductQuestionsForSku } from "@/server/product-questions";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ sku: string }> }): Promise<Metadata> {
-  const { sku } = await params;
-  const product = await getCatalogProduct(sku);
+  const product = await getCatalogProduct((await params).sku);
   return { title: product ? product.title : "No encontrado" };
 }
 
@@ -23,8 +22,7 @@ export default async function CatalogProductPage({ params }: { params: Promise<{
     countOrdersForSku(product.sku), storedLinesForSku(product.sku), listOrders(), listOpenProductQuestionsForSku(product.sku),
   ]);
   const guide = { sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions };
-  const mine = orders.filter((order) => order.lines.some((line) => line.sku === product.sku));
-  const costPreview = skuCostPreviewNote(mine, product.sku, guide);
+  const costPreview = skuCostPreviewNote(orders.filter((order) => order.lines.some((line) => line.sku === product.sku)), product.sku, guide);
   return (
     <ProductEditorPage
       product={product} relatedOrderCount={relatedOrderCount} storedLines={storedLines} costPreview={costPreview}

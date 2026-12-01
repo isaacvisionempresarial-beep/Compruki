@@ -26,9 +26,7 @@ export function clientesFlash(params: ClientesSearchParams): string | null {
   return null;
 }
 
-export function clientesBoardBadges(
-  boardBadges: { open: number; mine: number; overdue: number; today: number; high: number } | null,
-) {
+export function clientesBoardBadges(boardBadges: { open: number; mine: number; overdue: number; today: number; high: number } | null) {
   if (!boardBadges) return null;
   return { all: boardBadges.open, mine: boardBadges.mine, overdue: boardBadges.overdue, today: boardBadges.today, high: boardBadges.high };
 }

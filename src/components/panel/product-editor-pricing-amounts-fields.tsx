@@ -10,21 +10,12 @@ const AMOUNT_FIELDS = [
   { key: "commissions", label: "Comisiones", title: "Comisiones estimadas" },
 ] as const;
 
-export function ProductEditorPricingAmountsFields({
-  amounts,
-  setAmounts,
-  canManageCommerce,
-}: ProductEditorPricingAmountsFieldsProps) {
+export function ProductEditorPricingAmountsFields({ amounts, setAmounts, canManageCommerce }: ProductEditorPricingAmountsFieldsProps) {
   return (
     <div className="mt-1.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
       {AMOUNT_FIELDS.map(({ key, label, title }) => (
         <MoneyField
-          key={key}
-          label={label}
-          name={key}
-          title={title}
-          value={amounts[key]}
-          readOnly={!canManageCommerce}
+          key={key} label={label} name={key} title={title} value={amounts[key]} readOnly={!canManageCommerce}
           onValue={(value) => setAmounts((current) => ({ ...current, [key]: value }))}
         />
       ))}

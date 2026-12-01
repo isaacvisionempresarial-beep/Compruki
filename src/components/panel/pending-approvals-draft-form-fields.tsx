@@ -5,15 +5,7 @@ import { pendingApprovalsDraftFormFieldClasses } from "@/components/panel/pendin
 import type { PendingApprovalsDraftFormFieldsProps } from "@/components/panel/pending-approvals-draft-form-fields-props";
 import { PendingApprovalsDraftFormFieldsText } from "@/components/panel/pending-approvals-draft-form-fields-text";
 
-export function PendingApprovalsDraftFormFields({
-  title,
-  setTitle,
-  body,
-  setBody,
-  cta,
-  setCta,
-  canApproveCatalog,
-}: PendingApprovalsDraftFormFieldsProps) {
+export function PendingApprovalsDraftFormFields({ title, setTitle, body, setBody, cta, setCta, canApproveCatalog }: PendingApprovalsDraftFormFieldsProps) {
   const { input: inputClass, area: areaClass } = pendingApprovalsDraftFormFieldClasses(canApproveCatalog);
 
   return (

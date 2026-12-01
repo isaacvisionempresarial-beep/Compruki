@@ -3,12 +3,8 @@ import type { SizeKind } from "@/lib/catalog";
 import type { OrderStatus } from "@/lib/demo-data";
 
 export type CustomerOrderLine = {
-  sku: string;
-  title: string;
-  unitPrice: number;
-  quantity: number;
-  variant?: string;
-  sizeKind?: SizeKind;
+  sku: string; title: string; unitPrice: number; quantity: number;
+  variant?: string; sizeKind?: SizeKind;
 };
 
 export type CustomerOrder = {

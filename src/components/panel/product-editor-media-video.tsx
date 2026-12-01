@@ -10,11 +10,7 @@ export function ProductEditorMediaVideo({ productSku, videoPreview, savedVideo, 
   return (
     <>
       {videoPreview || (savedVideo && !clearVideo) ? (
-        <video
-          src={videoPreview ?? `/panel/video/${productSku}`}
-          controls
-          className="mt-2 max-h-48 w-full max-w-md rounded-[10px] bg-canvas"
-        />
+        <video src={videoPreview ?? `/panel/video/${productSku}`} controls className="mt-2 max-h-48 w-full max-w-md rounded-[10px] bg-canvas" />
       ) : null}
       {savedVideo ? (
         <label className="mt-1.5 flex items-center gap-2 text-[11px]">

@@ -1,6 +1,5 @@
 import type { CostLine } from "@/lib/order-costs-types";
-import { formatCop } from "@/lib/format";
-import { joinSpanish, sentenceCase } from "@/lib/order-costs-adopt-summary-text";
+import { gapNote, swapNote } from "@/lib/order-costs-adopt-summary-mix-notes";
 import { costFieldDiff } from "@/lib/order-costs-adopt-summary-mix-fields";
 
 export function catalogCostMix(before: CostLine[], after: CostLine[]) {
@@ -10,22 +9,10 @@ export function catalogCostMix(before: CostLine[], after: CostLine[]) {
   for (let index = 0; index < count; index += 1) {
     const was = before[index];
     const { missing, changed } = costFieldDiff(was, after[index]);
-    if (missing.length === 1) gaps.push(`Falta ${missing[0].label} de ${was.title}, hoy en ${formatCop(missing[0].amount)}.`);
-    else if (missing.length > 1) {
-      gaps.push(
-        `Faltan ${joinSpanish(missing.map((item) => item.label))} de ${was.title}, hoy en ${joinSpanish(missing.map((item) => formatCop(item.amount)))}.`,
-      );
-    }
-    if (changed.length === 1) {
-      swaps.push(
-        `${sentenceCase(changed[0].label)} de ${was.title} pasaría de ${formatCop(changed[0].stored)} a ${formatCop(changed[0].current)}.`,
-      );
-    } else if (changed.length > 1) {
-      const [first, ...rest] = changed;
-      swaps.push(
-        `${sentenceCase(first.label)} de ${was.title} pasaría de ${formatCop(first.stored)} a ${formatCop(first.current)} y ${joinSpanish(rest.map((item) => `${item.label} de ${formatCop(item.stored)} a ${formatCop(item.current)}`))}.`,
-      );
-    }
+    const gap = gapNote(was.title, missing);
+    const swap = swapNote(was.title, changed);
+    if (gap) gaps.push(gap);
+    if (swap) swaps.push(swap);
   }
   return { filled: gaps.length > 0, replaced: swaps.length > 0, detail: [...gaps, ...swaps].join(" ") };
 }

@@ -13,22 +13,14 @@ export async function generateMetadata({ params }: { params: Promise<{ sku: stri
     "Pagas al recibir. El pedido queda pendiente de confirmación.";
   const availability = product.available ? "Disponible" : "No disponible";
   const description = `${product.title}. Precio publicado ${formatCop(product.price)}. Pagas al recibir. ${availability}. ${blurb} El envío se confirma aparte. Nadie cobra aquí.`.slice(0, 300);
+  const image = product.hasImage ? { images: [`/tienda/imagen/${encodeURIComponent(product.sku)}`] } : {};
+  const title = `${product.title} · COMPRUKI`;
 
   return {
     title: product.title,
     description,
     robots: { index: false, follow: false },
-    openGraph: {
-      title: `${product.title} · COMPRUKI`,
-      description,
-      url: `/tienda/producto/${encodeURIComponent(product.sku)}`,
-      ...(product.hasImage ? { images: [`/tienda/imagen/${encodeURIComponent(product.sku)}`] } : {}),
-    },
-    twitter: {
-      card: product.hasImage ? "summary_large_image" : "summary",
-      title: `${product.title} · COMPRUKI`,
-      description,
-      ...(product.hasImage ? { images: [`/tienda/imagen/${encodeURIComponent(product.sku)}`] } : {}),
-    },
+    openGraph: { title, description, url: `/tienda/producto/${encodeURIComponent(product.sku)}`, ...image },
+    twitter: { card: product.hasImage ? "summary_large_image" : "summary", title, description, ...image },
   };
 }

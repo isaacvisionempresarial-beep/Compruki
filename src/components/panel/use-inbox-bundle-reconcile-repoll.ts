@@ -5,9 +5,7 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 type SelectAction = (payload: FormData) => void;
 
-export function useInboxBundleReconcileRepoll({
-  initialConversations, activeId, selectAction, activeStampRef, prevActiveForStampRef,
-}: {
+export function useInboxBundleReconcileRepoll({ initialConversations, activeId, selectAction, activeStampRef, prevActiveForStampRef }: {
   initialConversations: InboxConversation[]; activeId: string | null; selectAction: SelectAction;
   activeStampRef: MutableRefObject<string>; prevActiveForStampRef: MutableRefObject<string | null>;
 }) {

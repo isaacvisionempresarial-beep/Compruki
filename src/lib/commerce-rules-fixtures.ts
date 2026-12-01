@@ -16,17 +16,7 @@ export function order(partial: Partial<StoreOrder> & Pick<StoreOrder, "status">)
     department: "Valle del Cauca",
     address: "Calle 10 # 20-30",
     reference: "",
-    lines: [
-      {
-        sku: "SKU-1",
-        title: "Faja",
-        unitPrice: 80_000,
-        quantity: 1,
-        unitCost: 40_000,
-        unitShipping: 8_000,
-        unitCommissions: 2_000,
-      },
-    ],
+    lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, unitCost: 40_000, unitShipping: 8_000, unitCommissions: 2_000 }],
     total: 80_000,
     payment: "contra_entrega",
     history: [],

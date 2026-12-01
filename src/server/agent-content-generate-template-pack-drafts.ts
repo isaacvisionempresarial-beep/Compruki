@@ -6,30 +6,26 @@ export function buildTemplateDrafts(facts: ProductFacts): ContentDraft[] {
 
   return [
     {
-      channel: "ficha", title: facts.title,
+      channel: "ficha", title: facts.title, cta: "Ver producto", source: "plantilla",
       body: [
         facts.description.trim() || `${facts.title} en ${facts.category || "el catálogo"}.`,
         highlightLine, variantLine,
         `Precio: ${facts.priceLabel}. Pagas al recibir. El envío se acuerda aparte.`,
       ].join("\n\n"),
-      cta: "Ver producto", source: "plantilla",
     },
     {
-      channel: "anuncio", title: `${facts.title} · ${facts.priceLabel}`,
+      channel: "anuncio", title: `${facts.title} · ${facts.priceLabel}`, cta: "Pedir ahora", source: "plantilla",
       body: [
         highlightLine, variantLine, `Precio ${facts.priceLabel}. Contra entrega. Envío por confirmar.`,
         "Información del catálogo local de COMPRUKI.",
       ].join(" "),
-      cta: "Pedir ahora", source: "plantilla",
     },
     {
-      channel: "whatsapp", title: `Consulta ${facts.sku}`,
+      channel: "whatsapp", title: `Consulta ${facts.sku}`, cta: "Quiero pedirlo", source: "plantilla",
       body: [
-        `Hola, te escribo por ${facts.title} (${facts.sku}).`,
-        `Va en ${facts.priceLabel}, pago contra entrega.`,
+        `Hola, te escribo por ${facts.title} (${facts.sku}).`, `Va en ${facts.priceLabel}, pago contra entrega.`,
         variantLine, "¿Te confirmo disponibilidad y datos de envío?",
       ].join(" "),
-      cta: "Quiero pedirlo", source: "plantilla",
     },
   ];
 }

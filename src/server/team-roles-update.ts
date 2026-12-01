@@ -6,20 +6,12 @@ import { buildTeamRolePatch } from "@/server/team-roles-update-patch";
 export async function updateTeamRole(
   tenantId: string,
   roleId: string,
-  input: {
-    label?: string;
-    description?: string;
-    permissions?: Partial<PanelPermissions>;
-    active?: boolean;
-  },
+  input: { label?: string; description?: string; permissions?: Partial<PanelPermissions>; active?: boolean },
 ) {
   const admin = createAdminSupabase();
   const { data: current, error: readError } = await admin
-    .from("panel_roles")
-    .select("id, key, label, description, permissions, is_system, active")
-    .eq("tenant_id", tenantId)
-    .eq("id", roleId)
-    .maybeSingle();
+    .from("panel_roles").select("id, key, label, description, permissions, is_system, active")
+    .eq("tenant_id", tenantId).eq("id", roleId).maybeSingle();
   if (readError || !current) throw new Error("Rol no encontrado.");
 
   const patch = buildTeamRolePatch(current, input);

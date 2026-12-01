@@ -12,10 +12,7 @@ export function catalogScreenDerivedRowDriftProduct(
   orders: StoreOrder[],
   product: CatalogProduct,
 ): CatalogRowDriftEntry | undefined {
-  const { drift, numbers, pending, cancel, incidence, returned } = catalogScreenDerivedRowDriftProductNumbers(
-    orders,
-    product,
-  );
+  const { drift, numbers, pending, cancel, incidence, returned } = catalogScreenDerivedRowDriftProductNumbers(orders, product);
   const note = fichaDriftNote(drift, product.price);
   if (!note) return undefined;
   const skuLines = storedSkuLines(orders, product.sku);

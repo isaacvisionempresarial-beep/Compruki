@@ -1,7 +1,4 @@
-import {
-  sendTestOutboundTemplate,
-  sendTestOutboundText,
-} from "@/server/whatsapp-actions-send-dispatch-outbound-text";
+import { sendTestOutboundTemplate, sendTestOutboundText } from "@/server/whatsapp-actions-send-dispatch-outbound-text";
 import type { WhatsAppActionState } from "@/server/whatsapp-actions-types";
 
 export { persistTestOutbound } from "@/server/whatsapp-actions-send-dispatch-outbound-persist";

@@ -3,8 +3,7 @@ import { CollectedPill, StatusPill } from "@/components/panel/status-pill";
 import { formatDay } from "@/lib/format";
 import { canNoteDropiNumber, syncFocusHref, type StoreOrder } from "@/lib/store-order";
 
-const navLink =
-  "inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle";
+const navLink = "inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold hover:bg-subtle";
 
 export function OrderEditorHeaderBar({ order }: { order: StoreOrder }) {
   return (
@@ -16,18 +15,13 @@ export function OrderEditorHeaderBar({ order }: { order: StoreOrder }) {
           {formatDay(order.createdAt.slice(0, 10))} · {order.customerName} · {order.city}
           {order.department ? ` · ${order.department}` : ""}. El total guardado no cambia.
         </p>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <StatusPill status={order.status} />
-          {order.collected ? <CollectedPill /> : null}
-        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2"><StatusPill status={order.status} />{order.collected ? <CollectedPill /> : null}</div>
       </div>
       <div className="shrink-0">
         <nav aria-label="Vista" className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
           <Link href="/panel/pedidos" className={navLink}>Volver a pedidos</Link>
-          {canNoteDropiNumber(order) ? (
-            <Link href={syncFocusHref(order.number)} className={navLink}>Sincronización</Link>
-          ) : null}
+          {canNoteDropiNumber(order) ? <Link href={syncFocusHref(order.number)} className={navLink}>Sincronización</Link> : null}
         </nav>
       </div>
     </div>

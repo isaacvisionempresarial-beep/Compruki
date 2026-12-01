@@ -26,7 +26,5 @@ export function costDriftParts(entries: Entry[], lines: DriftLine[], sku: string
       (typeof line.unitCommissions === "number" && line.unitCommissions !== cost.commissions),
   );
   const who = `${orderPhrase(numbers)} ${numbers.length === 1 ? "guardó" : "guardaron"}`;
-  return [
-    `La ficha hoy tiene ${today}. ${who} ${stored}. El margen estimado y la utilidad siguen con lo guardado. Cambiar la ficha no los reescribe. No es dinero cobrado. El total guardado no cambia.`,
-  ];
+  return [`La ficha hoy tiene ${today}. ${who} ${stored}. El margen estimado y la utilidad siguen con lo guardado. Cambiar la ficha no los reescribe. No es dinero cobrado. El total guardado no cambia.`];
 }

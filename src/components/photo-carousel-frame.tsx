@@ -18,17 +18,13 @@ export function PhotoCarouselFrame(p: PhotoCarouselFrameProps) {
       onKeyDown={(event) => handlePhotoCarouselKeyDown(event, multiple, p.onGo)}
     >
       {p.onOpen ? (
-        <PhotoCarouselFrameOpen
-          multiple={multiple} openLabel={p.openLabel} openTitle={p.openTitle}
-          onOpen={p.onOpen} consumeSwipeOnOpen={p.consumeSwipeOnOpen} photo={p.photo}
-        />
+        <PhotoCarouselFrameOpen multiple={multiple} openLabel={p.openLabel} openTitle={p.openTitle}
+          onOpen={p.onOpen} consumeSwipeOnOpen={p.consumeSwipeOnOpen} photo={p.photo} />
       ) : p.photo}
       {p.corner}
       {multiple ? (
-        <PhotoCarouselControls
-          slides={p.slides} current={p.current} count={p.count} dense={p.dense} compact={p.compact}
-          moveTitle={p.moveTitle} onGo={p.onGo} onSelect={p.onSelect}
-        />
+        <PhotoCarouselControls slides={p.slides} current={p.current} count={p.count} dense={p.dense} compact={p.compact}
+          moveTitle={p.moveTitle} onGo={p.onGo} onSelect={p.onSelect} />
       ) : null}
     </div>
   );

@@ -14,19 +14,16 @@ export function applyPressurePredicates<T extends PressureQuery<T>>(
   if (filter === "unread") return query.gt("unread_count", 0);
   if (filter === "awaiting") return query.eq("last_direction", "inbound").neq("status", "closed");
   if (filter === "urgent") {
-    return query
-      .eq("last_direction", "inbound").neq("status", "closed")
+    return query.eq("last_direction", "inbound").neq("status", "closed")
       .gt("last_message_at", windowClosedAt).lt("last_message_at", urgentBefore);
   }
   if (filter === "template") {
-    return query
-      .eq("last_direction", "inbound").neq("status", "closed")
+    return query.eq("last_direction", "inbound").neq("status", "closed")
       .or(`last_message_at.is.null,last_message_at.lte."${windowClosedAt}"`);
   }
   if (filter === "bot") {
     if (!includeBotCols) return null;
-    return query
-      .neq("status", "closed").neq("bot_mode", "human")
+    return query.neq("status", "closed").neq("bot_mode", "human")
       .or("bot_mode.eq.paused,bot_handoff_started_at.not.is.null");
   }
   return query;

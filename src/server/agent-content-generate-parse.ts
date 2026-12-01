@@ -23,9 +23,7 @@ export function parseOpenAIDrafts(raw: string, facts: ProductFacts): ContentDraf
     const ordered: ContentChannel[] = ["ficha", "anuncio", "whatsapp"];
     const drafts = ordered.map((channel) => byChannel.get(channel)).filter(Boolean) as ContentDraft[];
     if (drafts.length !== 3) return null;
-    if (!drafts.some((draft) => draft.body.includes(facts.priceLabel) || draft.title.includes(facts.title.slice(0, 12)))) {
-      return null;
-    }
+    if (!drafts.some((draft) => draft.body.includes(facts.priceLabel) || draft.title.includes(facts.title.slice(0, 12)))) return null;
     return drafts;
   } catch {
     return null;

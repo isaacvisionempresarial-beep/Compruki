@@ -2,12 +2,7 @@ import type { CostGuide, PriceGuide, SizeGuide, StoreOrder } from "@/lib/store-o
 import { orderMatchHaystackFlags } from "@/components/panel/orders-screen-matches-order-haystack-flags";
 import { orderMatchHaystackNotes } from "@/components/panel/orders-screen-matches-order-haystack-notes";
 
-export function orderMatchHaystack(
-  order: StoreOrder,
-  guides: SizeGuide[],
-  priceGuides: PriceGuide[],
-  costGuides: CostGuide[],
-) {
+export function orderMatchHaystack(order: StoreOrder, guides: SizeGuide[], priceGuides: PriceGuide[], costGuides: CostGuide[]) {
   return [
     ...orderMatchHaystackNotes(order, priceGuides, costGuides),
     order.number,

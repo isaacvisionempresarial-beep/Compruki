@@ -5,10 +5,7 @@ import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
 import { inboxCrmStripActiveMetaFormDuePresetTitle } from "@/components/panel/inbox-crm-strip-active-meta-form-due-preset-title";
 
-export function InboxCrmStripActiveMetaFormDuePreset({ activeFollowup, savingCrmMeta }: {
-  activeFollowup: PhoneFollowupChip;
-  savingCrmMeta: boolean;
-}) {
+export function InboxCrmStripActiveMetaFormDuePreset({ activeFollowup, savingCrmMeta }: { activeFollowup: PhoneFollowupChip; savingCrmMeta: boolean }) {
   return (
     <select
       name="duePreset" defaultValue="" aria-label="Vencimiento" disabled={savingCrmMeta}
@@ -18,11 +15,7 @@ export function InboxCrmStripActiveMetaFormDuePreset({ activeFollowup, savingCrm
       onChange={(event) => { if (event.currentTarget.value) event.currentTarget.form?.requestSubmit(); }}
     >
       <option value="">
-        {activeFollowup.dueLabel
-          ? activeFollowup.overdue
-            ? `Venc. ${activeFollowup.dueLabel}`
-            : activeFollowup.dueLabel
-          : "Vence…"}
+        {activeFollowup.dueLabel ? (activeFollowup.overdue ? `Venc. ${activeFollowup.dueLabel}` : activeFollowup.dueLabel) : "Vence…"}
       </option>
       <option value="today">Hoy</option>
       <option value="tomorrow">Mañana</option>

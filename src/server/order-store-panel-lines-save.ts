@@ -1,8 +1,8 @@
 import { bogotaNow } from "@/lib/catalog";
-import { orderTotal, validateLineEdits, type LineEdit, type StoreOrder } from "@/lib/store-order";
-import { listProducts } from "@/server/catalog-store";
+import { orderTotal, type LineEdit, type StoreOrder } from "@/lib/store-order";
 import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
-import { lineMoneyTouched, orderLinesSaveLead } from "@/server/order-store-panel-lines-save-summary";
+import { orderLinesSaveLead } from "@/server/order-store-panel-lines-save-summary";
+import { checkOrderLineEdits } from "@/server/order-store-panel-lines-save-check";
 import { orderLinesSaveNote } from "@/server/order-store-panel-lines-save-note";
 import { orderLinesUnchanged } from "@/server/order-store-panel-lines-save-same";
 
@@ -11,14 +11,9 @@ export async function saveOrderLines(id: string, drafts: LineEdit[], actorName: 
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
 
-  const products = await listProducts();
-  const checked = validateLineEdits(current, drafts, (sku) => {
-    const product = products.find((item) => item.sku === sku);
-    return product ? { variants: product.variants, sizeKind: product.sizeKind } : null;
-  });
+  const checked = await checkOrderLineEdits(current, drafts, options?.restrictMoney);
   if (checked.error || !checked.lines) return { error: checked.error ?? "Revisa las cantidades.", order: null };
   const lines = checked.lines;
-  if (options?.restrictMoney && lineMoneyTouched(current.lines, drafts)) return { error: "Solo el propietario puede cambiar la cantidad o quitar productos.", order: null };
   if (orderLinesUnchanged(current.lines, lines)) return { error: null, order: current };
 
   const total = orderTotal(lines);

@@ -11,25 +11,12 @@ export function useInboxBundleReconcileSync({
   useEffect(() => {
     setBundle((prev) =>
       mergeInboxBundleReconcile(prev, {
-        initialConversations,
-        initialMessages,
-        initialActiveId,
-        initialActiveOrders,
-        initialActiveOrderExtra,
-        initialActiveFollowup,
-        initialActiveFollowups,
-        initialCrmById,
+        initialConversations, initialMessages, initialActiveId, initialActiveOrders,
+        initialActiveOrderExtra, initialActiveFollowup, initialActiveFollowups, initialCrmById,
       }),
     );
   }, [
-    initialConversations,
-    initialMessages,
-    initialActiveId,
-    initialActiveOrders,
-    initialActiveOrderExtra,
-    initialActiveFollowup,
-    initialActiveFollowups,
-    initialCrmById,
-    setBundle,
+    initialConversations, initialMessages, initialActiveId, initialActiveOrders,
+    initialActiveOrderExtra, initialActiveFollowup, initialActiveFollowups, initialCrmById, setBundle,
   ]);
 }

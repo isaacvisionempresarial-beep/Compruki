@@ -11,14 +11,8 @@ export function StoreShellBody({
   return (
     <div className="store-surface min-h-dvh">
       <StoreShellHeader
-        identity={identity}
-        accountLabel={accountLabel}
-        contactHref={contactHref}
-        productPage={productPage}
-        showBenefits={showBenefits}
-        shellWidth={shellWidth}
-        ready={ready}
-        count={count}
+        identity={identity} accountLabel={accountLabel} contactHref={contactHref} productPage={productPage}
+        showBenefits={showBenefits} shellWidth={shellWidth} ready={ready} count={count}
       />
       <main
         key={pathname}

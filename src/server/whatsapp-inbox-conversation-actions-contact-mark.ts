@@ -2,12 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { markAllInboxRead } from "@/server/whatsapp-inbox";
-import {
-  emptyInboxAction,
-  pack,
-  requireWhatsAppAccess,
-  type InboxActionState,
-} from "@/server/whatsapp-inbox-pack";
+import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 
 export async function markAllInboxReadAction(
   _state: InboxActionState,
@@ -29,8 +24,7 @@ export async function markAllInboxReadAction(
     const data = await pack(access.tenantId, null);
     return {
       error: error instanceof Error ? error.message : "No se pudo marcar leídos.",
-      ok: null,
-      ...data,
+      ok: null, ...data,
     };
   }
 }

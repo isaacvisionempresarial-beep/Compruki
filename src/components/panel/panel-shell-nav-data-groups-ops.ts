@@ -1,22 +1,13 @@
 import type { PanelNavGroup } from "@/components/panel/panel-shell-nav-data-groups-ops-types";
 
-export function panelShellNavOpsGroups(
-  inboxBadge: number,
-  inboxHref: string,
-): PanelNavGroup[] {
+export function panelShellNavOpsGroups(inboxBadge: number, inboxHref: string): PanelNavGroup[] {
   return [
     {
       id: "operacion",
       label: "Operación",
       items: [
         { id: "sincronizacion", label: "Sincronización", icon: "sync", href: "/panel/sincronizacion" },
-        {
-          id: "inbox",
-          label: "Inbox",
-          icon: "chat",
-          href: inboxHref,
-          badge: inboxBadge > 0 ? inboxBadge : undefined,
-        },
+        { id: "inbox", label: "Inbox", icon: "chat", href: inboxHref, badge: inboxBadge > 0 ? inboxBadge : undefined },
         { id: "whatsapp", label: "WhatsApp", icon: "link", href: "/panel/whatsapp" },
         { id: "conexiones", label: "Conexiones", icon: "link", href: "/panel/conexiones" },
       ],

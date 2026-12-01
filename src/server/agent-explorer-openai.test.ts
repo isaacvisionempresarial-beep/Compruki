@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  clearExplorerPreviewCache, getExplorerShortlistPreview, parseOpenAIExplorerPlan, rememberExplorerShortlist,
-} from "@/server/agent-explorer";
+import { clearExplorerPreviewCache, getExplorerShortlistPreview, parseOpenAIExplorerPlan, rememberExplorerShortlist } from "@/server/agent-explorer";
 import { openaiFajaShortlist } from "@/server/agent-explorer-test-shortlist";
 import { products } from "@/server/agent-explorer-test-products";
 

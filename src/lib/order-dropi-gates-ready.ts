@@ -2,6 +2,8 @@
 import type { OrderStatus } from "@/lib/demo-data";
 import { awaitsDropiNumber, needsClosedDropiNumber, needsIncidenceDropiNumber, normalizeProviderRef } from "@/lib/order-dropi-gates-status";
 
+export { resolveIncidenceError, readyToResolve } from "@/lib/order-dropi-gates-resolve";
+
 export function prepareDropiError(order: { status: OrderStatus; providerRef?: string }) {
   if (order.status !== "confirmado" || normalizeProviderRef(order.providerRef ?? "")) return null;
   return "Anota el número de Dropi antes de pasarlo a preparación. Dropi está en pausa: anotarlo no lo envía.";
@@ -25,15 +27,6 @@ export function prepareQueueNote(order: { status: OrderStatus; providerRef?: str
 export function dispatchQueueNote(order: { status: OrderStatus }) {
   if (!readyToDispatch(order)) return "";
   return "Está en preparación. Anota el despacho a mano. Dropi está en pausa: sin guía automática. El total guardado no cambia.";
-}
-
-export function resolveIncidenceError(order: { status: OrderStatus; customerReason?: string }) {
-  if (order.status !== "incidencia" || order.customerReason?.trim()) return null;
-  return "Anota el motivo de la incidencia antes de resolverla. Anotarlo no la resuelve.";
-}
-
-export function readyToResolve(order: { status: OrderStatus; customerReason?: string }) {
-  return order.status === "incidencia" && !resolveIncidenceError(order);
 }
 
 export function needsLateDropiNumber(order: { status: OrderStatus; providerRef?: string }) {

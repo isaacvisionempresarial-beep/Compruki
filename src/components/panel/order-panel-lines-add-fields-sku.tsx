@@ -4,13 +4,7 @@ import { formatCop } from "@/lib/format";
 import type { OrderableProduct } from "@/server/catalog-store";
 import { freightInput } from "@/components/panel/order-panel-shared";
 
-export function AddProductSkuField({ orderId, products, sku, setSku, setVariant }: {
-  orderId: string;
-  products: OrderableProduct[];
-  sku: string;
-  setSku: (value: string) => void;
-  setVariant: (value: string) => void;
-}) {
+export function AddProductSkuField({ orderId, products, sku, setSku, setVariant }: { orderId: string; products: OrderableProduct[]; sku: string; setSku: (value: string) => void; setVariant: (value: string) => void }) {
   return (
     <label className="text-sm font-semibold" htmlFor={`agregar-${orderId}`}>
       Agregar producto

@@ -21,8 +21,7 @@ export async function createFollowup(input: {
     const tenantId = await getPilotTenantId();
     return insertFollowupWithFallback({
       tenantId, phone, note, stage, assignedTo, dueAt, priority,
-      customerName: input.customerName.trim().slice(0, 120),
-      orderNumber: (input.orderNumber ?? "").trim().slice(0, 40),
+      customerName: input.customerName.trim().slice(0, 120), orderNumber: (input.orderNumber ?? "").trim().slice(0, 40),
       createdBy: input.createdBy.trim().slice(0, 80),
     });
   } catch (error) {

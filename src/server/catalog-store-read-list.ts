@@ -12,20 +12,11 @@ export async function getProductBySku(sku: string) {
 }
 
 export async function listSizeGuides() {
-  return (await listProducts()).map((product) => ({
-    sku: product.sku,
-    variants: product.variants,
-    sizeKind: product.sizeKind ?? null,
-  }));
+  return (await listProducts()).map((product) => ({ sku: product.sku, variants: product.variants, sizeKind: product.sizeKind ?? null }));
 }
 
 export async function listCostGuides() {
-  return (await listProducts()).map((product) => ({
-    sku: product.sku,
-    cost: product.cost,
-    shipping: product.shipping,
-    commissions: product.commissions,
-  }));
+  return (await listProducts()).map((product) => ({ sku: product.sku, cost: product.cost, shipping: product.shipping, commissions: product.commissions }));
 }
 
 export async function listPriceGuides() {

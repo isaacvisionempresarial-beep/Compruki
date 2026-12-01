@@ -17,17 +17,11 @@ export function ProfitabilityResultsPanelTable(props: ProfitabilityResultsPanelT
         <ProfitabilityResultsPanelTableHeader />
         <ul className="divide-y divide-line">
           {visible.map((row) => (
-            <ProfitabilityResultRow
-              key={row.sku} row={row} spanOrders={spanOrders} orders={orders} priceGuides={priceGuides}
-              costGuides={costGuides} holds={holds}
-            />
+            <ProfitabilityResultRow key={row.sku} row={row} spanOrders={spanOrders} orders={orders} priceGuides={priceGuides} costGuides={costGuides} holds={holds} />
           ))}
         </ul>
       </div>
-      <ProfitabilityResultsPanelTableSheet
-        spanOrders={spanOrders} orders={orders} storePeriod={storePeriod} basis={basis}
-        guides={guides} priceGuides={priceGuides} costGuides={costGuides}
-      />
+      <ProfitabilityResultsPanelTableSheet spanOrders={spanOrders} orders={orders} storePeriod={storePeriod} basis={basis} guides={guides} priceGuides={priceGuides} costGuides={costGuides} />
     </>
   );
 }

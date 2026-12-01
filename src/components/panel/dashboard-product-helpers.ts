@@ -19,10 +19,7 @@ export function periodCostPreview(shown: StoreOrder[], all: StoreOrder[], sku: s
   return skuCostPreviewNote(shown, sku, guide, "este período", all.filter((order) => !seen.has(order.number)));
 }
 
-export function productSearchHaystack(
-  row: ProductResult, storeInPeriod: StoreOrder[], storeOrders: StoreOrder[],
-  priceGuides: PriceGuide[], costGuides: CostGuide[],
-) {
+export function productSearchHaystack(row: ProductResult, storeInPeriod: StoreOrder[], storeOrders: StoreOrder[], priceGuides: PriceGuide[], costGuides: CostGuide[]) {
   return [
     row.title,
     row.sku,

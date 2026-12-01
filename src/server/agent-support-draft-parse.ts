@@ -1,9 +1,5 @@
 function scrub(text: string) {
-  return text
-    .replace(/\bDropi\b/gi, "")
-    .replace(/\bOpenAI\b/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim();
 }
 
 /** Interpreta JSON de borrador AG-09. */
@@ -13,8 +9,7 @@ export function parseOpenAISupportDraft(raw: string): { bullets: string[]; custo
     const bullets = Array.isArray(data.bullets)
       ? data.bullets
           .map((item) => (typeof item === "string" ? scrub(item).slice(0, 220) : ""))
-          .filter(Boolean)
-          .slice(0, 4)
+          .filter(Boolean).slice(0, 4)
       : [];
     const customerNote =
       typeof data.customerNote === "string" ? scrub(data.customerNote).slice(0, 400) : "";

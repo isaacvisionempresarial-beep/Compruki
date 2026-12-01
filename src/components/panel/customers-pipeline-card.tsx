@@ -22,12 +22,7 @@ export function PipelineCard({ task, pipelineReady, crmProReady, assignees, assi
       <PipelineCardSummary task={task} assigneeLabel={assigneeLabel} />
       <PipelineCardStageControls task={task} pipelineReady={pipelineReady} boardFilterField={boardFilterField} />
       <PipelineCardMetaForm task={task} crmProReady={crmProReady} assignees={assignees} boardFilterField={boardFilterField} />
-      <PipelineCardActions
-        task={task}
-        crmProReady={crmProReady}
-        canOpenInbox={canOpenInbox}
-        boardFilterField={boardFilterField}
-      />
+      <PipelineCardActions task={task} crmProReady={crmProReady} canOpenInbox={canOpenInbox} boardFilterField={boardFilterField} />
     </li>
   );
 }

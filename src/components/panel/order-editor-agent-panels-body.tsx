@@ -21,12 +21,7 @@ export function OrderEditorAgentPanelsBody(props: OrderEditorAgentPanelsProps) {
         enabled={orderReadingEnabled}
         policyError={orderReadingError}
       />
-      <OrderPreparePanel
-        orderNumber={order.number}
-        pack={orderPrepare}
-        enabled={orderPrepareEnabled}
-        policyError={orderPrepareError}
-      />
+      <OrderPreparePanel orderNumber={order.number} pack={orderPrepare} enabled={orderPrepareEnabled} policyError={orderPrepareError} />
       <OrderEditorAgentPanelsDrafts {...props} />
     </>
   );

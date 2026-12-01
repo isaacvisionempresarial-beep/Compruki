@@ -8,22 +8,14 @@ export function InboxCrmStripOrderLinks({ shownOrders, extraOrders, phoneKey, tr
   const links = (
     <>
       {shownOrders.map((order) => (
-        <Link
-          key={order.number} href={orderFocusHref(order.number)}
-          className="inline-flex min-w-0 items-baseline gap-1 truncate text-ink hover:underline"
-          title={`${order.number} · ${order.statusLabel} · ${order.totalLabel}`}
-        >
+        <Link key={order.number} href={orderFocusHref(order.number)} className="inline-flex min-w-0 items-baseline gap-1 truncate text-ink hover:underline" title={`${order.number} · ${order.statusLabel} · ${order.totalLabel}`}>
           <span className="font-semibold">{order.number}</span>
           <span className="truncate text-muted">{order.statusLabel}</span>
           <span className="shrink-0 tabular-nums text-muted">{order.totalLabel}</span>
         </Link>
       ))}
       {extraOrders > 0 ? (
-        <Link
-          href={`/panel/pedidos?q=${encodeURIComponent(phoneKey)}`}
-          className="shrink-0 font-semibold text-muted hover:text-ink hover:underline"
-          title={trailing ? "Ver más pedidos" : undefined}
-        >+{extraOrders}</Link>
+        <Link href={`/panel/pedidos?q=${encodeURIComponent(phoneKey)}`} className="shrink-0 font-semibold text-muted hover:text-ink hover:underline" title={trailing ? "Ver más pedidos" : undefined}>+{extraOrders}</Link>
       ) : null}
     </>
   );

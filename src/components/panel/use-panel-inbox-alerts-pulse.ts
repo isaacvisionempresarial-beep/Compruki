@@ -9,8 +9,7 @@ import { usePanelInboxAlertsPulseChime } from "@/components/panel/use-panel-inbo
 export function usePanelInboxAlertsPulse(enabled: boolean) {
   const pathname = usePathname();
   const [toast, setToast] = useState<PanelInboxPulseLatest | null>(null);
-  const prevUnread = useRef<number | null>(null);
-  const primed = useRef(false);
+  const prevUnread = useRef<number | null>(null), primed = useRef(false);
 
   usePanelInboxAlertsPulseChime(enabled);
 
@@ -22,11 +21,7 @@ export function usePanelInboxAlertsPulse(enabled: boolean) {
     const id = window.setInterval(tick, 4_000);
     const onVis = () => { if (document.visibilityState === "visible") tick(); };
     document.addEventListener("visibilitychange", onVis);
-    return () => {
-      cancelled = true;
-      window.clearInterval(id);
-      document.removeEventListener("visibilitychange", onVis);
-    };
+    return () => { cancelled = true; window.clearInterval(id); document.removeEventListener("visibilitychange", onVis); };
   }, [enabled, pathname]);
 
   useEffect(() => {

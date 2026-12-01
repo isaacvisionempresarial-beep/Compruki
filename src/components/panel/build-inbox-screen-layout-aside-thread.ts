@@ -28,9 +28,6 @@ export function buildInboxScreenAsideThread(input: BuildInboxScreenAsideThreadIn
   const { session, navigation, activeThread } = input;
   return {
     ...buildInboxScreenLayoutAside({ session, navigation }),
-    ...buildInboxScreenLayoutThread({
-      actorUserId: input.actorUserId, assignees: input.assignees, businessPhoneLabel: input.businessPhoneLabel,
-      templates: input.templates, quickReplies: input.quickReplies, session, navigation, activeThread,
-    }),
+    ...buildInboxScreenLayoutThread({ actorUserId: input.actorUserId, assignees: input.assignees, businessPhoneLabel: input.businessPhoneLabel, templates: input.templates, quickReplies: input.quickReplies, session, navigation, activeThread }),
   };
 }

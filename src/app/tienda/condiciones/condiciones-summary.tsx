@@ -11,9 +11,7 @@ export function ConditionsSummary() {
       <ul className="mt-3 grid gap-3 sm:grid-cols-3">
         <li>
           <span className="font-semibold text-sm">Nadie cobra aquí</span>
-          <span className="mt-0.5 block text-xs leading-5 text-muted">
-            Pagas al recibir el precio publicado, en efectivo. Confirmar no cobra.
-          </span>
+          <span className="mt-0.5 block text-xs leading-5 text-muted">Pagas al recibir el precio publicado, en efectivo. Confirmar no cobra.</span>
         </li>
         <li>
           <span className="font-semibold text-sm">Envío aparte</span>
@@ -21,9 +19,7 @@ export function ConditionsSummary() {
         </li>
         <li>
           <span className="font-semibold text-sm">Consulta</span>
-          <span className="mt-0.5 block text-xs leading-5 text-muted">
-            Sigue el estado con el número del pedido y el celular de la entrega.
-          </span>
+          <span className="mt-0.5 block text-xs leading-5 text-muted">Sigue el estado con el número del pedido y el celular de la entrega.</span>
         </li>
       </ul>
       <ConditionsSummaryNav />

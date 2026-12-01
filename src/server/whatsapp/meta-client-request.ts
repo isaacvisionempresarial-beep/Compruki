@@ -6,10 +6,7 @@ export { DEFAULT_TIMEOUT_MS };
 
 const sleepMs = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function metaRequest(
-  env: Pick<MetaWaEnv, "accessToken" | "graphVersion">, path: string, method: "GET" | "POST",
-  payload?: unknown, accessToken = env.accessToken,
-): Promise<MetaJson> {
+export async function metaRequest(env: Pick<MetaWaEnv, "accessToken" | "graphVersion">, path: string, method: "GET" | "POST", payload?: unknown, accessToken = env.accessToken): Promise<MetaJson> {
   let lastNetworkError = false;
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const result = await metaFetchOnce(env, path, method, payload, accessToken);

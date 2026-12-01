@@ -7,11 +7,7 @@ export function InboxThreadMediaPlayers({ msg }: { msg: InboxMessage }) {
   if (!msg.mediaId) return null;
   return (
     <>
-      {msg.messageType === "audio" ? (
-        <audio controls preload="none" className="mb-1 w-full" src={`/panel/inbox/media/${msg.id}`} onClick={(event) => event.stopPropagation()}>
-          Audio
-        </audio>
-      ) : null}
+      {msg.messageType === "audio" ? (<audio controls preload="none" className="mb-1 w-full" src={`/panel/inbox/media/${msg.id}`} onClick={(event) => event.stopPropagation()}> Audio </audio>) : null}
       {msg.messageType === "video" ? (
         <video controls preload="none" className="mb-1 max-h-56 w-full rounded-[8px] bg-black/10" src={`/panel/inbox/media/${msg.id}`} onClick={(event) => event.stopPropagation()}>
           Video

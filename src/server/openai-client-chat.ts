@@ -17,17 +17,13 @@ export async function chatJsonCompletion(input: {
       temperature: 0.4,
       max_tokens: Math.min(1200, Math.max(200, input.maxTokens ?? 900)),
       response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: input.system },
-        { role: "user", content: input.user },
-      ],
+      messages: [{ role: "system", content: input.system }, { role: "user", content: input.user }],
     });
     const text = completion.choices[0]?.message?.content?.trim() ?? "";
     if (!text) return { ok: false, detail: "OpenAI devolvió una respuesta vacía." };
     const promptTokens = completion.usage?.prompt_tokens ?? 0;
     const completionTokens = completion.usage?.completion_tokens ?? 0;
-    const total = promptTokens + completionTokens;
-    const costEstimateCop = Math.max(1, Math.ceil((total / 1000) * copPerThousandTokens()));
+    const costEstimateCop = Math.max(1, Math.ceil(((promptTokens + completionTokens) / 1000) * copPerThousandTokens()));
     return { ok: true, text, model, promptTokens, completionTokens, costEstimateCop };
   } catch (error) {
     return { ok: false, detail: safeOpenAIError(error) };

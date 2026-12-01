@@ -21,17 +21,13 @@ export async function runCustomerDraftAction(formData: FormData) {
   }
 
   const draft = await generateCustomerMessageDraft(number);
-  const via = draft?.via === "openai" ? "openai" : "plantilla";
 
   await recordAgentRun({
-    agentId: "AG-07",
-    status: draft ? "succeeded" : "failed",
-    costEstimateCop: draft?.costEstimateCop ?? 0,
+    agentId: "AG-07", status: draft ? "succeeded" : "failed", costEstimateCop: draft?.costEstimateCop ?? 0,
     summary: draft
-      ? [`Clientes ${via}`, draft.orderNumber, draft.text.slice(0, 120), "no se envió"].join(" · ")
+      ? [`Clientes ${draft.via === "openai" ? "openai" : "plantilla"}`, draft.orderNumber, draft.text.slice(0, 120), "no se envió"].join(" · ")
       : `Clientes · pedido ${number} no encontrado`,
-    createdBy: access.user.id,
-    actorName: access.actorName,
+    createdBy: access.user.id, actorName: access.actorName,
   });
 
   redirect(orderSectionHref(number, "pedido-mensaje", { borradorMensaje: "1" }));

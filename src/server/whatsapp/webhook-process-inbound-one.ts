@@ -15,13 +15,8 @@ export async function processOneWebhookInboundMessage(
   if (!extracted) return false;
   const contactName = inboundValue.contacts?.find((c) => c.wa_id === fromPhone)?.profile?.name?.trim() || "";
   const rowId = await insertWhatsAppMessage(tenantId, {
-    waMessageId: message.id,
-    direction: "inbound",
-    phone: fromPhone,
-    contactName,
-    body: extracted.body,
-    messageType: extracted.messageType,
-    deliveryStatus: "received",
+    waMessageId: message.id, direction: "inbound", phone: fromPhone, contactName,
+    body: extracted.body, messageType: extracted.messageType, deliveryStatus: "received",
     deliveryDetail: extracted.mediaId ? `media:${extracted.mediaId}` : "",
   });
   await afterInboundMessageStored({

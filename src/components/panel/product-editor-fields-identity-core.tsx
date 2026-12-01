@@ -11,15 +11,7 @@ export function ProductEditorFieldsIdentityCore({
     <>
       <div className="sm:col-span-2">
         <Field label="Nombre" htmlFor="title">
-          <input
-            id="title"
-            name="title"
-            required
-            value={title}
-            maxLength={120}
-            className={inputClass}
-            onChange={(event) => setTitle(event.target.value)}
-          />
+          <input id="title" name="title" required value={title} maxLength={120} className={inputClass} onChange={(event) => setTitle(event.target.value)} />
         </Field>
       </div>
       <ProductEditorFieldsIdentityCoreSku

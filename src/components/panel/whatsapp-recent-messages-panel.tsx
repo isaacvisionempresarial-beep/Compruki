@@ -13,9 +13,7 @@ export function WhatsAppRecentMessagesPanel({ recent }: { recent: RecentWaMessag
             Últimos mensajes
           </h2>
         </div>
-        <Link href="/panel/inbox" className={btn}>
-          Inbox
-        </Link>
+        <Link href="/panel/inbox" className={btn}>Inbox</Link>
       </div>
       {recent.length === 0 ? (
         <p className="mt-1 text-[11px] text-muted">Aún no hay mensajes.</p>

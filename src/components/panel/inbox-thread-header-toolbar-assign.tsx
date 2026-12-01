@@ -9,15 +9,7 @@ export function InboxThreadHeaderToolbarAssign({
 }: InboxThreadHeaderToolbarAssignProps) {
   return (
     <>
-      <InboxThreadHeaderToolbarAssignSelect
-        active={active}
-        assignAction={assignAction}
-        assigning={assigning}
-        assigneeName={assigneeName}
-        activeFollowup={activeFollowup}
-        assignees={assignees}
-        actorUserId={actorUserId}
-      />
+      <InboxThreadHeaderToolbarAssignSelect active={active} assignAction={assignAction} assigning={assigning} assigneeName={assigneeName} activeFollowup={activeFollowup} assignees={assignees} actorUserId={actorUserId} />
       {active.botQueue ? (
         <form action={takeOverAction} className="shrink-0">
           <input type="hidden" name="conversationId" value={active.id} />

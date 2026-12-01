@@ -7,13 +7,12 @@ import { CatalogPhoto } from "@/components/store/product-thumb";
 import { CartItemRowBodyDetails } from "@/components/store/cart-item-row-body-details";
 import { cartItemPayable } from "@/components/store/cart-item-row-info";
 
-export function CartItemRowBody({ line, product, onRemove, onSetVariant, onSetQuantity }: {
-  line: CartLine;
-  product: PublicProduct | null;
-  onRemove: (sku: string, variant: string) => void;
-  onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void;
-  onSetQuantity: (sku: string, variant: string, amount: number) => void;
-}) {
+type Props = {
+  line: CartLine; product: PublicProduct | null; onRemove: (sku: string, variant: string) => void;
+  onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void; onSetQuantity: (sku: string, variant: string, amount: number) => void;
+};
+
+export function CartItemRowBody({ line, product, onRemove, onSetVariant, onSetQuantity }: Props) {
   const { payableLine, unit, lineTotal } = cartItemPayable(product, line);
   const primaryImage = product?.images[0];
 

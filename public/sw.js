@@ -26,10 +26,5 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (event.request.mode !== "navigate") return;
-  event.respondWith(
-    fetch(event.request).catch(async () => {
-      const cached = await caches.match(OFFLINE_URL);
-      return cached || Response.error();
-    }),
-  );
+  event.respondWith(fetch(event.request).catch(async () => (await caches.match(OFFLINE_URL)) || Response.error()));
 });

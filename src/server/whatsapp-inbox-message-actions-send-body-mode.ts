@@ -1,16 +1,8 @@
 import { sendInboxTemplate, sendInboxText } from "@/server/whatsapp-inbox";
 
-type Access = {
-  tenantId: string;
-  user: { id: string };
-  actorName: string;
-};
+type Access = { tenantId: string; user: { id: string }; actorName: string };
 
-export async function sendInboxOutboundByMode(
-  access: Access,
-  conversationId: string,
-  formData: FormData,
-) {
+export async function sendInboxOutboundByMode(access: Access, conversationId: string, formData: FormData) {
   const modeParts = formData.getAll("mode").map((part) => String(part));
   const mode = modeParts[modeParts.length - 1] || "text";
   if (mode === "template") {

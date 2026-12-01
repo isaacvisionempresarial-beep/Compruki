@@ -7,6 +7,8 @@ import { contentDraftSaveError } from "@/server/agent-content-store-save-insert-
 
 export { contentDraftSaveError } from "@/server/agent-content-store-save-insert-error";
 
+const DRAFT_COLUMNS = "id, product_sku, channel, title, body, cta, source, review_status, created_at";
+
 export async function insertContentDraftRow(
   supabase: ReturnType<typeof createAdminSupabase>,
   row: ContentDraftInsertRow,
@@ -14,19 +16,13 @@ export async function insertContentDraftRow(
   const authorName = row.author_name?.trim().slice(0, 120) || null;
   const baseRow = { ...row, ...(authorName ? { author_name: authorName } : {}) };
   let storedAuthor = authorName;
-  let { data, error } = await supabase
-    .from("content_drafts")
-    .insert(baseRow)
-    .select("id, product_sku, channel, title, body, cta, source, review_status, created_at")
-    .single();
+  const insert = (values: ContentDraftInsertRow) =>
+    supabase.from("content_drafts").insert(values).select(DRAFT_COLUMNS).single();
+  let { data, error } = await insert(baseRow);
   if (error && authorName && error.message.includes("author_name")) {
     storedAuthor = null;
     const { author_name: _drop, ...withoutAuthor } = baseRow;
-    ({ data, error } = await supabase
-      .from("content_drafts")
-      .insert(withoutAuthor)
-      .select("id, product_sku, channel, title, body, cta, source, review_status, created_at")
-      .single());
+    ({ data, error } = await insert(withoutAuthor));
   }
   if (error || !data) {
     const message = error?.message ?? "No se pudo guardar el borrador.";

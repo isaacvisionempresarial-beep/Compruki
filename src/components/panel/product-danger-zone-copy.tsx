@@ -23,12 +23,7 @@ export function ProductDangerZoneCopy({
         </p>
       )}
 
-      <ProductDangerZoneCopyStatus
-        product={product}
-        canDelete={canDelete}
-        canManageCommerce={canManageCommerce}
-        confirmDelete={confirmDelete}
-      />
+      <ProductDangerZoneCopyStatus product={product} canDelete={canDelete} canManageCommerce={canManageCommerce} confirmDelete={confirmDelete} />
     </>
   );
 }

@@ -16,14 +16,10 @@ export function ContentCreatorDraftCardFields({ sku, draft, enabled }: ContentCr
         <input type="hidden" name="channel" value={draft.channel} />
         <input type="hidden" name="title" value={draft.title} />
         <input type="hidden" name="body" value={draft.body} />
-        <input type="hidden" name="cta" value={draft.cta} />
-        <input type="hidden" name="source" value={draft.source} />
+        <input type="hidden" name="cta" value={draft.cta} /><input type="hidden" name="source" value={draft.source} />
         <nav aria-label="Herramientas" className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Herramientas</span>
-          <button
-            type="submit" title="Guardarlo no publica ni cobra." disabled={pending || !enabled}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-55"
-          >
+          <button type="submit" title="Guardarlo no publica ni cobra." disabled={pending || !enabled} className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-55">
             {pending ? "Guardando…" : "Guardar borrador"}
           </button>
         </nav>

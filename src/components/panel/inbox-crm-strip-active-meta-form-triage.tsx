@@ -10,10 +10,7 @@ export function InboxCrmStripActiveMetaFormTriage({
 }: InboxCrmStripActiveMetaFormTriageProps) {
   return (
     <>
-      <InboxCrmStripActiveMetaFormTriageAssign
-        activeFollowupId={activeFollowupId} assignedTo={assignedTo}
-        assignees={assignees} savingCrmMeta={savingCrmMeta}
-      />
+      <InboxCrmStripActiveMetaFormTriageAssign activeFollowupId={activeFollowupId} assignedTo={assignedTo} assignees={assignees} savingCrmMeta={savingCrmMeta} />
       <select
         name="priority"
         defaultValue={priority}

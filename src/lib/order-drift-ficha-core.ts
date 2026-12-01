@@ -5,24 +5,9 @@ export function fichaDrift(
   lines: StoredSkuLine[],
   current: { price: number | null; cost: number | null; shipping: number | null; commissions: number | null },
 ) {
-  const {
-    priceNumbers,
-    storedPrices,
-    costNumbers,
-    pendingNumbers,
-    cancelNumbers,
-    incidenceNumbers,
-    returnedNumbers,
-    costBuckets,
-  } = accumulateFichaDrift(lines, current);
+  const { costBuckets, ...rest } = accumulateFichaDrift(lines, current);
   return {
-    priceNumbers,
-    storedPrices,
-    costNumbers,
-    pendingNumbers,
-    cancelNumbers,
-    incidenceNumbers,
-    returnedNumbers,
+    ...rest,
     costFields: ["cost", "shipping", "commissions"].flatMap((key) => {
       const field = costBuckets.get(key);
       return field ? [field] : [];

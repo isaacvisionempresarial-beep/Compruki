@@ -8,8 +8,7 @@ export async function probeTenantFaqTable(): Promise<boolean> {
   try {
     const supabase = createAdminSupabase();
     const { error } = await supabase.from("tenant_faq_entries").select("id").limit(1);
-    if (!error) return true;
-    return !missingFaqTable(error.message);
+    return !error || !missingFaqTable(error.message);
   } catch {
     return false;
   }

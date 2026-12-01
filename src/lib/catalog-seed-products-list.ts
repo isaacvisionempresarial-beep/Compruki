@@ -18,9 +18,7 @@ export function buildSeedCatalogProducts(): CatalogProduct[] {
       history: [seedHistoryEntry("his_taza", base.createdAt, withSkuFields(taza), "Alta del producto.")],
     },
     {
-      id: "prd_vasos",
-      ...base,
-      ...vasos,
+      id: "prd_vasos", ...base, ...vasos,
       updatedAt: "2026-11-02T16:10:00-05:00",
       history: [
         seedHistoryEntry("his_vasos_alta", base.createdAt, withSkuFields(vasos, true), "Alta del producto."),

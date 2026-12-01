@@ -7,9 +7,7 @@ export async function saveProviderRef(id: string, raw: string | null, actorName:
   const orders = await readOrders();
   const current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
-  if (!canNoteDropiNumber(current)) {
-    return { error: "Confirma el pedido antes de anotar un número de Dropi.", order: null };
-  }
+  if (!canNoteDropiNumber(current)) return { error: "Confirma el pedido antes de anotar un número de Dropi.", order: null };
   if (raw === null) return clearProviderRefOrder(orders, current, id, actorName);
   const checked = validateProviderRef(raw);
   if (checked.error || !checked.value) return { error: checked.error ?? "Escribe el número que te dio Dropi.", order: null };
@@ -19,10 +17,7 @@ export async function saveProviderRef(id: string, raw: string | null, actorName:
     providerRef: checked.value,
     history: [
       {
-        id: newHistoryEventId(),
-        at: bogotaNow(),
-        actorName,
-        summary: keptTotalNote(`Anotó el número de Dropi cargado a mano: ${checked.value}. Desde aquí no se envió el pedido y la cola no lo reintentará.`),
+        id: newHistoryEventId(), at: bogotaNow(), actorName, summary: keptTotalNote(`Anotó el número de Dropi cargado a mano: ${checked.value}. Desde aquí no se envió el pedido y la cola no lo reintentará.`),
       },
       ...current.history,
     ],

@@ -5,9 +5,7 @@ import { generateOrderReading } from "@/server/agent-order-reading";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import { recordAgentPolicyDenied } from "@/server/order-agent-actions-denied";
-import {
-  orderReadingHref, redirectMissingOrder, redirectWithoutAgentsAccess, requireAgentsAccess,
-} from "@/server/order-agent-actions-shared";
+import { orderReadingHref, redirectMissingOrder, redirectWithoutAgentsAccess, requireAgentsAccess } from "@/server/order-agent-actions-shared";
 
 export async function runOrderReadingAction(formData: FormData) {
   const access = await requireAgentsAccess();
@@ -26,14 +24,11 @@ export async function runOrderReadingAction(formData: FormData) {
   const via = reading?.via === "openai" ? "openai" : "cifras";
 
   await recordAgentRun({
-    agentId: "AG-06",
-    status: reading ? "succeeded" : "failed",
-    costEstimateCop: reading?.costEstimateCop ?? 0,
+    agentId: "AG-06", status: reading ? "succeeded" : "failed", costEstimateCop: reading?.costEstimateCop ?? 0,
     summary: reading
       ? [`Gestor ${via}`, reading.orderNumber, ...reading.bullets.slice(0, 2)].join(" · ")
       : `Gestor · pedido ${number} no encontrado`,
-    createdBy: access.user.id,
-    actorName: access.actorName,
+    createdBy: access.user.id, actorName: access.actorName,
   });
 
   redirect(orderReadingHref(number, { lecturaPedido: "1" }));

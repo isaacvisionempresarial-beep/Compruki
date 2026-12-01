@@ -5,9 +5,7 @@ import type { InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 import { useInboxTemplateStateDerived } from "@/components/panel/use-inbox-template-state-derived";
 
 /** Plantilla Meta seleccionada, variables {{n}} y valores del composer. */
-export function useInboxTemplateState({ templates, activeContactName }: {
-  templates: InboxTemplateOption[]; activeContactName: string | undefined;
-}) {
+export function useInboxTemplateState({ templates, activeContactName }: { templates: InboxTemplateOption[]; activeContactName: string | undefined }) {
   const defaultTemplateKey = templates[0] ? `${templates[0].name}::${templates[0].language}` : "";
   const [templateKey, setTemplateKey] = useState(defaultTemplateKey);
   const [templateVarValues, setTemplateVarValues] = useState<Record<string, string>>({});
@@ -25,9 +23,7 @@ export function useInboxTemplateState({ templates, activeContactName }: {
       const next: Record<string, string> = {};
       for (const position of templatePositions) {
         const key = String(position);
-        if (prev[key]?.trim()) next[key] = prev[key];
-        else if (position === 1 && firstName && !/^\d+$/.test(firstName)) next[key] = firstName;
-        else next[key] = "";
+        next[key] = prev[key]?.trim() ? prev[key] : position === 1 && firstName && !/^\d+$/.test(firstName) ? firstName : "";
       }
       return next;
     });

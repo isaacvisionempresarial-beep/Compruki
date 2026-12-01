@@ -8,9 +8,7 @@ export function enrichPanelRoutes(
 ): void {
   if (plan.wantsInbox) {
     summary.push("Inbox/WhatsApp: abre el chat o el bot; Central no envía mensajes solo.");
-    suggestedLinks.push({ label: "Abrir Inbox", href: "/panel/inbox" });
-    suggestedLinks.push({ label: "Cola Bot", href: "/panel/inbox?f=bot" });
-    suggestedLinks.push({ label: "WhatsApp / bot", href: "/panel/whatsapp" });
+    suggestedLinks.push({ label: "Abrir Inbox", href: "/panel/inbox" }, { label: "Cola Bot", href: "/panel/inbox?f=bot" }, { label: "WhatsApp / bot", href: "/panel/whatsapp" });
   }
   if (plan.wantsCrm) {
     summary.push("CRM: seguimientos en Clientes. Central no crea tareas solo.");

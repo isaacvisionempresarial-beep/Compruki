@@ -5,13 +5,7 @@ import {
 } from "@/components/panel/customers-screen-shared";
 import { resolveFollowupAction } from "@/server/followup-actions";
 
-export function PipelineCardResolveForms({
-  id,
-  boardFilterField,
-}: {
-  id: string;
-  boardFilterField: ReactNode;
-}) {
+export function PipelineCardResolveForms({ id, boardFilterField }: { id: string; boardFilterField: ReactNode }) {
   return (
     <>
       <form action={resolveFollowupAction}>

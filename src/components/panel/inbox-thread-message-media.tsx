@@ -17,16 +17,7 @@ export function InboxThreadMessageMedia({ msg, brokenMediaIds, setBrokenMediaIds
   return (
     <>
       {mediaLabel ? (
-        <p
-          className={cx(
-            "mb-0.5 text-[10px] font-bold tracking-wide uppercase",
-            msg.direction === "outbound"
-              ? author?.kind === "bot"
-                ? "text-canvas/65"
-                : "text-on-dark/70"
-              : "text-muted",
-          )}
-        >
+        <p className={cx("mb-0.5 text-[10px] font-bold tracking-wide uppercase", msg.direction === "outbound" ? (author?.kind === "bot" ? "text-canvas/65" : "text-on-dark/70") : "text-muted")}>
           {mediaLabel}
         </p>
       ) : null}

@@ -15,10 +15,8 @@ export async function ensureCustomerProfile(user: User): Promise<CustomerProfile
     "Cliente";
 
   const { data: existing } = await supabase
-    .from("customer_profiles")
-    .select("user_id, tenant_id, display_name, phone, email_order_updates")
-    .eq("user_id", user.id)
-    .maybeSingle();
+    .from("customer_profiles").select("user_id, tenant_id, display_name, phone, email_order_updates")
+    .eq("user_id", user.id).maybeSingle();
 
   if (existing?.user_id) {
     return {

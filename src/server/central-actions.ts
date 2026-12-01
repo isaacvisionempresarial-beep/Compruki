@@ -24,12 +24,8 @@ export async function routeCentralAction(formData: FormData) {
 
   const result = await routeTask(intent);
   const via = result.via === "openai" ? "openai" : "reglas";
-  const summary = [
-    `Central ${via}`,
-    `Intención: ${result.intent}`,
-    `Agentes: ${result.agents.join(", ")}`,
-    ...result.summary.slice(0, 6),
-  ].join(" · ");
+  const head = [`Central ${via}`, `Intención: ${result.intent}`, `Agentes: ${result.agents.join(", ")}`];
+  const summary = [...head, ...result.summary.slice(0, 6)].join(" · ");
 
   await recordAgentRun({
     agentId: "AG-01", status: "succeeded", summary, costEstimateCop: result.costEstimateCop,

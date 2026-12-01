@@ -3,9 +3,7 @@
 import { cx } from "@/lib/cx";
 import type { Dispatch, SetStateAction } from "react";
 
-export function InboxScreenNoticesFeedback({
-  feedbackError, feedbackOk, feedbackOkIsWarn, sendHasError, sendHasOk, queueNotice, setQueueNotice,
-}: {
+export function InboxScreenNoticesFeedback({ feedbackError, feedbackOk, feedbackOkIsWarn, sendHasError, sendHasOk, queueNotice, setQueueNotice }: {
   feedbackError: string | null; feedbackOk: string | null; feedbackOkIsWarn: boolean; sendHasError: boolean;
   sendHasOk: boolean; queueNotice: string | null; setQueueNotice: Dispatch<SetStateAction<string | null>>;
 }) {
