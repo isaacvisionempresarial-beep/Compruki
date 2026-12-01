@@ -1,0 +1,1 @@
+export type SuggestedLink = { label: string; href: string };

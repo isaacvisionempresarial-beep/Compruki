@@ -2,7 +2,7 @@ import { AgentBudgetPanel } from "@/components/panel/agent-budget-panel";
 import { AgentsAnalystPanel } from "@/components/panel/agents-analyst-panel";
 import { AgentsExplorerPanel } from "@/components/panel/agents-explorer-panel";
 import { AgentsLaterRoles, AgentsLiteRoles } from "@/components/panel/agents-lite-roles";
-import { agentIsOn } from "@/components/panel/agents-screen-shared";
+import { resolveAgentsStackRoles } from "@/components/panel/agents-screen-agents-stack-roles";
 import { CampaignDraftPanel } from "@/components/panel/campaign-draft-panel";
 import { ContentCreatorPanel } from "@/components/panel/content-creator-panel";
 import { SaasGuidePanel } from "@/components/panel/saas-guide-panel";
@@ -44,40 +44,22 @@ export function AgentsScreenAgentsStack({
   saasGuide?: SaasGuide | null;
   canApproveCatalog?: boolean;
 }) {
-  const p0 = view.roles.filter((role) => role.priority === "P0-IA");
-  const ag05 = view.roles.find((role) => role.id === "AG-05");
-  const ag06 = view.roles.find((role) => role.id === "AG-06");
-  const ag07 = view.roles.find((role) => role.id === "AG-07");
-  const ag08 = view.roles.find((role) => role.id === "AG-08");
-  const ag09 = view.roles.find((role) => role.id === "AG-09");
-  const ag10 = view.roles.find((role) => role.id === "AG-10");
-  const ag11 = view.roles.find((role) => role.id === "AG-11");
-  const budgetRoles = [
-    ...p0,
-    ...(ag05 ? [ag05] : []),
-    ...(ag06 ? [ag06] : []),
-    ...(ag07 ? [ag07] : []),
-    ...(ag08 ? [ag08] : []),
-    ...(ag09 ? [ag09] : []),
-    ...(ag10 ? [ag10] : []),
-    ...(ag11 ? [ag11] : []),
-  ];
-  const later = view.roles.filter(
-    (role) =>
-      role.priority !== "P0-IA" &&
-      role.id !== "AG-05" &&
-      role.id !== "AG-06" &&
-      role.id !== "AG-07" &&
-      role.id !== "AG-08" &&
-      role.id !== "AG-09" &&
-      role.id !== "AG-10" &&
-      role.id !== "AG-11",
-  );
-  const ag02 = agentIsOn(view, "AG-02");
-  const ag03 = agentIsOn(view, "AG-03");
-  const ag04 = agentIsOn(view, "AG-04");
-  const ag08On = agentIsOn(view, "AG-08");
-  const ag10On = agentIsOn(view, "AG-10");
+  const {
+    budgetRoles,
+    later,
+    ag05,
+    ag06,
+    ag07,
+    ag08,
+    ag09,
+    ag10,
+    ag11,
+    ag02,
+    ag03,
+    ag04,
+    ag08On,
+    ag10On,
+  } = resolveAgentsStackRoles(view);
 
   return (
     <>
