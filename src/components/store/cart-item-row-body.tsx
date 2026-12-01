@@ -4,8 +4,8 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { CartLine } from "@/components/store/cart-state";
 import { type SizeKind } from "@/lib/catalog";
 import { CatalogPhoto } from "@/components/store/product-thumb";
-import { CartItemRowFooter } from "@/components/store/cart-item-row-footer";
-import { CartItemRowInfo, cartItemPayable } from "@/components/store/cart-item-row-info";
+import { CartItemRowBodyDetails } from "@/components/store/cart-item-row-body-details";
+import { cartItemPayable } from "@/components/store/cart-item-row-info";
 
 export function CartItemRowBody({
   line,
@@ -33,24 +33,16 @@ export function CartItemRowBody({
         frameClassName="h-36 w-full shrink-0 bg-subtle sm:h-auto sm:w-36 lg:w-40"
         imgClassName="h-full w-full object-cover sm:min-h-[9.5rem]"
       />
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3">
-        <CartItemRowInfo
-          line={line}
-          product={product}
-          payableLine={payableLine}
-          unit={unit}
-          onRemove={onRemove}
-          onSetVariant={onSetVariant}
-        />
-        <CartItemRowFooter
-          line={line}
-          product={product}
-          payableLine={payableLine}
-          unit={unit}
-          lineTotal={lineTotal}
-          onSetQuantity={onSetQuantity}
-        />
-      </div>
+      <CartItemRowBodyDetails
+        line={line}
+        product={product}
+        payableLine={payableLine}
+        unit={unit}
+        lineTotal={lineTotal}
+        onRemove={onRemove}
+        onSetVariant={onSetVariant}
+        onSetQuantity={onSetQuantity}
+      />
     </div>
   );
 }

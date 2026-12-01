@@ -1,5 +1,7 @@
 import { AttentionSheet } from "@/components/panel/attention-sheet";
 import { OrdersAttentionQueueSection } from "@/components/panel/orders-attention-queue";
+import { OrdersAttentionSectionEmpty } from "@/components/panel/orders-attention-section-empty";
+import { OrdersAttentionSectionIntro } from "@/components/panel/orders-attention-section-intro";
 import { workQueues } from "@/components/panel/orders-screen-shared";
 import type { OrdersAttentionSectionProps } from "@/components/panel/orders-attention-section-props";
 
@@ -18,17 +20,9 @@ export function OrdersAttentionSection({
       <h2 id="por-atender" className="mt-0.5 scroll-mt-24 text-base font-bold">
         Por atender
       </h2>
-      <p className="mt-0.5 text-xs leading-5 text-muted">
-        Cada pedido sale una sola vez, en su siguiente paso. Ábrelo para completar el dato o la herramienta.
-        {canManageOrderMoney
-          ? " Ahí se confirma, se anota la entrega, el despacho y el cobro."
-          : " Si puedes hacer algo, ese es el paso. El flete, el costo y el cobro quedan después y los guarda el propietario."}
-      </p>
+      <OrdersAttentionSectionIntro canManageOrderMoney={canManageOrderMoney} />
       {work.length === 0 ? (
-        <div className="elevate-1 mt-2 rounded-[14px] border border-line bg-card px-3 py-2">
-          <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
-          <p className="mt-0.5 text-sm text-muted">No hay pedidos esperando un dato o una herramienta.</p>
-        </div>
+        <OrdersAttentionSectionEmpty />
       ) : (
         <div className="mt-2">
           {work.map((queue) => (

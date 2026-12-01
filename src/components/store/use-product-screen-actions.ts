@@ -1,8 +1,8 @@
 "use client";
 
-import { flushSync } from "react-dom";
 import type { PublicProduct } from "@/server/catalog-store";
 import type { useCart } from "@/components/store/cart-state";
+import { runProductCartNav } from "@/components/store/use-product-screen-actions-cart";
 
 type CartApi = ReturnType<typeof useCart>;
 
@@ -25,28 +25,14 @@ export function useProductScreenActions({
   setVariantError: (value: boolean) => void;
   setAdded: (value: boolean) => void;
 }) {
+  const shared = { needsSizeChoice, setVariantError, cart, product, quantity, variant, setAdded, router };
+
   function addToCart() {
-    if (needsSizeChoice) {
-      setVariantError(true);
-      return;
-    }
-    flushSync(() => {
-      cart.add(product.sku, quantity, variant, product.sizeKind ?? undefined);
-      setAdded(true);
-    });
-    router.push("/tienda/carrito");
+    runProductCartNav({ ...shared, href: "/tienda/carrito" });
   }
 
   function goCheckout() {
-    if (needsSizeChoice) {
-      setVariantError(true);
-      return;
-    }
-    flushSync(() => {
-      cart.add(product.sku, quantity, variant, product.sizeKind ?? undefined);
-      setAdded(true);
-    });
-    router.push("/tienda/pagar");
+    runProductCartNav({ ...shared, href: "/tienda/pagar" });
   }
 
   function selectVariant(name: string, setVariant: (value: string) => void) {

@@ -2,9 +2,12 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import type { FollowupStageId } from "@/lib/crm-pipeline";
 import {
   missingStageColumn,
-  missingTable,
   syncInboxStageByPhone,
 } from "@/server/followups-core";
+import {
+  followupTableMissingMessage,
+  insertFollowupLegacyWithoutStage,
+} from "@/server/followups-mutate-create-insert-fallback-legacy";
 
 export async function insertFollowupWithoutProColumns(input: {
   tenantId: string;
@@ -31,22 +34,10 @@ export async function insertFollowupWithoutProColumns(input: {
     };
   }
   if (missingStageColumn(stageInsert.error.message)) {
-    const { stage: _stage, ...legacyPayload } = input.base;
-    const legacy = await supabase.from("followup_tasks").insert(legacyPayload).select("id").single();
-    if (legacy.error) {
-      return {
-        error: missingTable(legacy.error.message)
-          ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-          : legacy.error.message,
-        id: null,
-      };
-    }
-    return { error: null, id: legacy.data?.id ? String(legacy.data.id) : null };
+    return insertFollowupLegacyWithoutStage(input.base);
   }
   return {
-    error: missingTable(stageInsert.error.message)
-      ? "Falta followup_tasks. Ejecuta supabase/migrations/013_followup_tasks.sql."
-      : stageInsert.error.message,
+    error: followupTableMissingMessage(stageInsert.error.message),
     id: null,
   };
 }

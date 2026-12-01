@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { unlockInboxArrivalChime } from "@/lib/inbox-arrival-chime";
 import type { PanelInboxPulseLatest } from "@/components/panel/panel-inbox-alerts-types";
 import { runPanelInboxAlertsPulseTick } from "@/components/panel/use-panel-inbox-alerts-pulse-tick";
+import { usePanelInboxAlertsPulseChime } from "@/components/panel/use-panel-inbox-alerts-pulse-chime";
 
 export function usePanelInboxAlertsPulse(enabled: boolean) {
   const pathname = usePathname();
@@ -12,16 +12,7 @@ export function usePanelInboxAlertsPulse(enabled: boolean) {
   const prevUnread = useRef<number | null>(null);
   const primed = useRef(false);
 
-  useEffect(() => {
-    if (!enabled) return;
-    const unlock = () => unlockInboxArrivalChime();
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, [enabled]);
+  usePanelInboxAlertsPulseChime(enabled);
 
   useEffect(() => {
     if (!enabled) return;

@@ -1,8 +1,8 @@
 "use client";
 
-import type { SupportResolutionDraft } from "@/server/agent-support-draft";
-import { runSupportDraftAction } from "@/server/order-agent-actions";
 import { OrderSupportDraftBody } from "@/components/panel/order-support-draft-body";
+import { OrderSupportDraftPanelForm } from "@/components/panel/order-support-draft-panel-form";
+import type { OrderSupportDraftPanelProps } from "@/components/panel/order-support-draft-panel-props";
 
 export function OrderSupportDraftPanel({
   orderNumber,
@@ -10,13 +10,7 @@ export function OrderSupportDraftPanel({
   draft = null,
   policyError = null,
   enabled = true,
-}: {
-  orderNumber: string;
-  phone?: string;
-  draft?: SupportResolutionDraft | null;
-  policyError?: string | null;
-  enabled?: boolean;
-}) {
+}: OrderSupportDraftPanelProps) {
   return (
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="pedido-posventa">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Posventa</p>
@@ -36,22 +30,7 @@ export function OrderSupportDraftPanel({
           {policyError}
         </p>
       ) : null}
-
-      <form action={runSupportDraftAction} className="mt-2">
-        <input type="hidden" name="orderNumber" value={orderNumber} />
-        <nav aria-label="Consulta" className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
-          <button
-            type="submit"
-            title="Generarlo no resuelve."
-            disabled={!enabled}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55"
-          >
-            Generar resolución
-          </button>
-        </nav>
-      </form>
-
+      <OrderSupportDraftPanelForm orderNumber={orderNumber} enabled={enabled} />
       {draft ? <OrderSupportDraftBody draft={draft} phone={phone} /> : null}
     </section>
   );

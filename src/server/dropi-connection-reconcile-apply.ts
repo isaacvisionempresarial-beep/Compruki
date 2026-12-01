@@ -1,9 +1,10 @@
-import { dropiAdapter } from "@/lib/dropi-provider";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { type LinkRow, RECONCILED_DETAIL } from "@/server/dropi-connection-core";
 import { writeBlockedJob } from "@/server/dropi-connection-reconcile-job";
 
 type Supabase = ReturnType<typeof createAdminSupabase>;
+
+export { clearNotedDropiNumber } from "@/server/dropi-connection-reconcile-apply-clear";
 
 export async function applyNotedDropiNumber(
   supabase: Supabase,
@@ -40,18 +41,4 @@ export async function applyNotedDropiNumber(
       .eq("id", link.id);
   }
   await writeBlockedJob(supabase, tenantId, order.id, order.number, idempotencyKey, RECONCILED_DETAIL);
-}
-
-export async function clearNotedDropiNumber(
-  supabase: Supabase,
-  tenantId: string,
-  order: { id: string; number: string },
-  link: LinkRow,
-  idempotencyKey: string,
-) {
-  await supabase
-    .from("provider_order_links")
-    .update({ external_order_id: null, sync_status: "bloqueado" })
-    .eq("id", link.id);
-  await writeBlockedJob(supabase, tenantId, order.id, order.number, idempotencyKey, dropiAdapter.createOrder().detail);
 }

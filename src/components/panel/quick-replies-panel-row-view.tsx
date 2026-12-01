@@ -1,8 +1,8 @@
 "use client";
 
 import { QUICK_REPLY_CATEGORIES } from "@/lib/inbox-quick-replies";
-import { type QuickReplyRow } from "@/components/panel/quick-replies-panel-shared";
 import { QuickRepliesPanelRowViewActions } from "@/components/panel/quick-replies-panel-row-view-actions";
+import type { QuickRepliesPanelRowViewProps } from "@/components/panel/quick-replies-panel-row-view-props";
 
 export function QuickRepliesPanelRowView({
   entry,
@@ -12,15 +12,7 @@ export function QuickRepliesPanelRowView({
   saving,
   deleting,
   ready,
-}: {
-  entry: QuickReplyRow;
-  setEditingId: (id: string | null) => void;
-  saveAction: (payload: FormData) => void;
-  deleteAction: (payload: FormData) => void;
-  saving: boolean;
-  deleting: boolean;
-  ready: boolean;
-}) {
+}: QuickRepliesPanelRowViewProps) {
   const catLabel =
     QUICK_REPLY_CATEGORIES.find((c) => c.id === entry.category)?.label || entry.category;
 

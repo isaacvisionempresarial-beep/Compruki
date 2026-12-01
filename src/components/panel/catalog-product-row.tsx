@@ -4,6 +4,7 @@ import { CatalogProductRowDrift } from "@/components/panel/catalog-product-row-d
 import { CatalogProductRowEconomics } from "@/components/panel/catalog-product-row-economics";
 import { CatalogProductRowFigure } from "@/components/panel/catalog-product-row-figure";
 import { CatalogProductRowIdentity } from "@/components/panel/catalog-product-row-identity";
+import { catalogProductRowMeta } from "@/components/panel/catalog-product-row-derived";
 import type { CatalogProductRowProps } from "@/components/panel/catalog-product-row-props";
 
 export function CatalogProductRow({
@@ -14,22 +15,7 @@ export function CatalogProductRow({
   openQuestionCount,
   canManageCommerce,
 }: CatalogProductRowProps) {
-  const sizeCount = product.variants.length;
-  const sizeWord =
-    product.sizeKind === "tamano"
-      ? sizeCount === 1
-        ? "tamaño"
-        : "tamaños"
-      : sizeCount === 1
-        ? "talla"
-        : "tallas";
-  const meta = [
-    `SKU ${product.sku}`,
-    product.category || "",
-    sizeCount > 0 ? `${sizeCount} ${sizeWord}` : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const meta = catalogProductRowMeta(product);
 
   return (
     <li className="px-3 py-2">

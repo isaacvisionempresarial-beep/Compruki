@@ -8,6 +8,7 @@ import { saveCustomerCart } from "@/server/customer-cart";
 import { placeOrder } from "@/server/order-store";
 import { campaignSkusFrom, refreshOrderScreens } from "@/server/store-actions-shared";
 import type { PlaceOrderState } from "@/server/store-actions-types";
+import { parsePlaceOrderLines } from "@/server/store-actions-place-order-parse";
 
 export async function placeOrderAction(_state: PlaceOrderState, formData: FormData): Promise<PlaceOrderState> {
   const session = await assertCustomerSession();
@@ -15,17 +16,8 @@ export async function placeOrderAction(_state: PlaceOrderState, formData: FormDa
     return { error: "Entra con tu cuenta para dejar el pedido. No se creó. Nadie cobra en la tienda." };
   }
 
-  let lines: Array<{ sku: string; quantity: number; variant?: string }> = [];
-  try {
-    const parsed = JSON.parse(String(formData.get("lines") ?? "[]")) as unknown;
-    if (!Array.isArray(parsed)) throw new Error("invalid");
-    lines = parsed.map((line) => {
-      const item = line as { sku?: unknown; quantity?: unknown; variant?: unknown };
-      return { sku: String(item.sku ?? ""), quantity: Number(item.quantity), variant: String(item.variant ?? "") };
-    });
-  } catch {
-    return { error: "No se pudo leer el carrito. Vuelve a abrirlo." };
-  }
+  const parsed = parsePlaceOrderLines(formData);
+  if ("error" in parsed) return { error: parsed.error };
 
   const result = await placeOrder(
     {
@@ -38,7 +30,7 @@ export async function placeOrderAction(_state: PlaceOrderState, formData: FormDa
       address: String(formData.get("address") ?? ""),
       reference: String(formData.get("reference") ?? ""),
       accepted: formData.get("accepted") === "on",
-      lines,
+      lines: parsed.lines,
       campaignSkus: campaignSkusFrom(formData.get("campaignSkus")),
     },
     { userId: session.user.id, email: session.profile.email || session.user.email || "" },

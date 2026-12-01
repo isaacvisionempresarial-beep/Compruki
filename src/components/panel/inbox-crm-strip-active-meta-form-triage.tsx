@@ -2,7 +2,8 @@
 
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
-import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
+import { InboxCrmStripActiveMetaFormTriageAssign } from "@/components/panel/inbox-crm-strip-active-meta-form-triage-assign";
+import type { InboxCrmStripActiveMetaFormTriageProps } from "@/components/panel/inbox-crm-strip-active-meta-form-triage-props";
 
 export function InboxCrmStripActiveMetaFormTriage({
   activeFollowupId,
@@ -10,32 +11,15 @@ export function InboxCrmStripActiveMetaFormTriage({
   priority,
   assignees,
   savingCrmMeta,
-}: {
-  activeFollowupId: string;
-  assignedTo: string;
-  priority: string;
-  assignees: InboxAssignee[];
-  savingCrmMeta: boolean;
-}) {
+}: InboxCrmStripActiveMetaFormTriageProps) {
   return (
     <>
-      <select
-        name="assignedTo"
-        defaultValue={assignedTo}
-        key={`${activeFollowupId}-asg-${assignedTo || "none"}`}
-        aria-label="Responsable CRM"
-        title="Responsable del seguimiento"
-        disabled={savingCrmMeta}
-        className={cx(ctrl, "max-w-[7.5rem]")}
-        onChange={(event) => event.currentTarget.form?.requestSubmit()}
-      >
-        <option value="">Libre</option>
-        {assignees.map((person) => (
-          <option key={person.userId} value={person.userId}>
-            {person.name || person.email}
-          </option>
-        ))}
-      </select>
+      <InboxCrmStripActiveMetaFormTriageAssign
+        activeFollowupId={activeFollowupId}
+        assignedTo={assignedTo}
+        assignees={assignees}
+        savingCrmMeta={savingCrmMeta}
+      />
       <select
         name="priority"
         defaultValue={priority}

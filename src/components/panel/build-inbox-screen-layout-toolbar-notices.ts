@@ -1,27 +1,21 @@
 "use client";
 
-import type { InboxScreenLayoutProps } from "@/components/panel/inbox-screen-layout";
-import type { useInboxScreenActiveThread } from "@/components/panel/use-inbox-screen-active-thread";
-import type { useInboxScreenNavigation } from "@/components/panel/use-inbox-screen-navigation";
-import type { useInboxScreenSession } from "@/components/panel/use-inbox-screen-session";
+import type {
+  BuildInboxScreenToolbarNoticesInput,
+  BuildInboxScreenToolbarNoticesOutput,
+} from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
 
-type Session = ReturnType<typeof useInboxScreenSession>;
-type Navigation = ReturnType<typeof useInboxScreenNavigation>;
-type ActiveThread = ReturnType<typeof useInboxScreenActiveThread>;
-
-export type BuildInboxScreenToolbarNoticesInput = {
-  roleLabel: string;
-  session: Session;
-  navigation: Navigation;
-  activeThread: ActiveThread;
-};
+export type {
+  BuildInboxScreenToolbarNoticesInput,
+  BuildInboxScreenToolbarNoticesOutput,
+} from "@/components/panel/build-inbox-screen-layout-toolbar-notices-types";
 
 export function buildInboxScreenToolbarNotices({
   roleLabel,
   session,
   navigation,
   activeThread,
-}: BuildInboxScreenToolbarNoticesInput): Pick<InboxScreenLayoutProps, "toolbar" | "notices"> {
+}: BuildInboxScreenToolbarNoticesInput): BuildInboxScreenToolbarNoticesOutput {
   const { actions } = session;
 
   return {

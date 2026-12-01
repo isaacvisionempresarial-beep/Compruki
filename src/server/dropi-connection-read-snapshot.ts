@@ -1,7 +1,8 @@
 import { emptyDropiQueue, type DropiQueueSnapshot } from "@/lib/dropi-provider";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import { type LinkRow, missingTable, presentJob } from "@/server/dropi-connection-core";
+import { type LinkRow, missingTable } from "@/server/dropi-connection-core";
+import { buildDropiQueueSnapshot } from "@/server/dropi-connection-read-snapshot-build";
 
 export async function loadDropiQueueSnapshot(): Promise<DropiQueueSnapshot> {
   const tenantId = await getPilotTenantId();
@@ -37,20 +38,9 @@ export async function loadDropiQueueSnapshot(): Promise<DropiQueueSnapshot> {
     return emptyDropiQueue("No se pudo leer la cola. Dropi sigue sin estar conectado.");
   }
 
-  const detail = connection.data?.detail?.trim()
-    ? connection.data.detail.trim()
-    : "Sin autorización. No hay token ni contraseña guardados.";
-  return {
-    connection: {
-      tableReady: true,
-      status: "sin_autorizacion",
-      passwordStored: false,
-      tokenStored: false,
-      appRegistered: false,
-      detail: connection.data?.credential_ref
-        ? `${detail} La referencia guardada no es un token usable. Sigue sin estar conectado.`
-        : detail,
-    },
-    jobs: ((links.data ?? []) as LinkRow[]).map(presentJob),
-  };
+  return buildDropiQueueSnapshot({
+    detail: connection.data?.detail,
+    credentialRef: connection.data?.credential_ref,
+    links: (links.data ?? []) as LinkRow[],
+  });
 }

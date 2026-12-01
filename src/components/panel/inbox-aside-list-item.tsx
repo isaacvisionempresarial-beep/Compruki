@@ -1,9 +1,11 @@
 "use client";
 
-import { cx } from "@/lib/cx";
 import { InboxAsideListItemBadges } from "@/components/panel/inbox-aside-list-item-badges";
 import { InboxAsideListItemMeta } from "@/components/panel/inbox-aside-list-item-meta";
-import { inboxAsideListItemDerived } from "@/components/panel/inbox-aside-list-item-derived";
+import {
+  inboxAsideListItemButtonClassName,
+  inboxAsideListItemDerived,
+} from "@/components/panel/inbox-aside-list-item-derived";
 import type { InboxAsideListItemProps } from "@/components/panel/inbox-aside-list-item-props";
 
 export function InboxAsideListItem({
@@ -22,16 +24,7 @@ export function InboxAsideListItem({
         type="button"
         title={!item.assignedTo ? "Abrir y asignarme si está libre" : "Abrir conversación"}
         onClick={() => openConversation(item.id, { claimIfFree: true })}
-        className={cx(
-          "w-full border-l-2 px-2.5 py-1.5 text-left hover:bg-subtle",
-          item.id === activeId
-            ? "border-l-accent bg-accent-tint/45"
-            : awaiting
-              ? windowLeft?.urgent
-                ? "border-l-danger bg-danger-tint/30"
-                : "border-l-warning bg-warning-tint/40"
-              : "border-l-transparent",
-        )}
+        className={inboxAsideListItemButtonClassName(item.id, activeId, awaiting, windowLeft)}
       >
         <div className="flex items-center justify-between gap-1">
           <span className="truncate text-[13px] font-semibold text-ink">

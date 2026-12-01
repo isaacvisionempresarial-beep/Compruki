@@ -1,11 +1,12 @@
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
-import { normalizeWaPhone, readWhatsAppConnection } from "@/server/whatsapp/connection";
+import { readWhatsAppConnection } from "@/server/whatsapp/connection";
 import { metaWaConfigured } from "@/server/whatsapp/env";
 import {
   emptyWhatsAppActionState,
   type WhatsAppActionState,
 } from "@/server/whatsapp-actions-types";
 import { dispatchWhatsAppTestSend } from "@/server/whatsapp-actions-send-dispatch";
+import { readWhatsAppTestSendForm } from "@/server/whatsapp-actions-send-form";
 
 export async function sendWhatsAppTestAction(
   _state: WhatsAppActionState,
@@ -25,15 +26,8 @@ export async function sendWhatsAppTestAction(
     };
   }
 
-  const phone = normalizeWaPhone(String(formData.get("phone") || ""));
-  const mode = String(formData.get("mode") || "text");
-  const body = String(formData.get("body") || "").trim();
-  const templateName = String(formData.get("templateName") || "").trim();
-  const language = String(formData.get("language") || "es").trim() || "es";
-  const templateValues = String(formData.get("templateValues") || "")
-    .split("|")
-    .map((part) => part.trim())
-    .filter(Boolean);
+  const { phone, mode, body, templateName, language, templateValues } =
+    readWhatsAppTestSendForm(formData);
 
   if (!phone) {
     return {

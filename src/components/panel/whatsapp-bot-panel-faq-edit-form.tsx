@@ -3,10 +3,9 @@
 import {
   BOT_FAQ_CATEGORIES,
   botPanelArea,
-  botPanelBtn,
-  botPanelBtnDark,
   botPanelCtrl,
 } from "@/components/panel/whatsapp-bot-panel-styles";
+import { WhatsAppBotPanelFaqEditFormActions } from "@/components/panel/whatsapp-bot-panel-faq-edit-form-actions";
 import type { WhatsAppBotPanelFaqEditFormProps } from "@/components/panel/whatsapp-bot-panel-faq-edit-form-props";
 
 export function WhatsAppBotPanelFaqEditForm({
@@ -39,14 +38,7 @@ export function WhatsAppBotPanelFaqEditForm({
       />
       <input name="keywords" maxLength={400} defaultValue={entry.keywords} className={botPanelCtrl} />
       <input type="hidden" name="enabled" value={entry.enabled ? "1" : "0"} />
-      <div className="flex flex-wrap gap-1">
-        <button type="submit" disabled={savingFaq} className={botPanelBtnDark}>
-          Guardar
-        </button>
-        <button type="button" className={botPanelBtn} onClick={onDone}>
-          Cancelar
-        </button>
-      </div>
+      <WhatsAppBotPanelFaqEditFormActions savingFaq={savingFaq} onDone={onDone} />
     </form>
   );
 }

@@ -1,17 +1,13 @@
 "use server";
 
+import { listTenantFaq, probeTenantFaqTable } from "@/server/tenant-faq";
 import {
-  ensureDropiFaqSeeds,
-  listTenantFaq,
-  probeTenantFaqTable,
-} from "@/server/tenant-faq";
-import {
-  ensureQuickReplySeeds,
   listTenantQuickRepliesAll,
   probeTenantQuickRepliesTable,
 } from "@/server/tenant-quick-replies";
 import { readWhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import { requireWaManage } from "@/server/whatsapp-bot-actions-shared";
+import { seedWhatsAppBotPanelTables } from "@/server/whatsapp-bot-actions-load-seeds";
 
 export async function loadWhatsAppBotPanelData() {
   const access = await requireWaManage();
@@ -30,22 +26,11 @@ export async function loadWhatsAppBotPanelData() {
     probeTenantFaqTable(),
     probeTenantQuickRepliesTable(),
   ]);
-  let seedNote: string | null = null;
-  if (faqReady) {
-    const seeded = await ensureDropiFaqSeeds(access.tenantId).catch((err: unknown) => ({
-      added: 0,
-      total: 0,
-      error: err instanceof Error ? err.message : "No se pudieron cargar FAQ Dropi.",
-    }));
-    if (seeded.added > 0) {
-      seedNote = `Se agregaron ${seeded.added} FAQ Dropi (total ${seeded.total}).`;
-    } else if (seeded.error) {
-      seedNote = seeded.error;
-    }
-  }
-  if (quickReady) {
-    await ensureQuickReplySeeds(access.tenantId).catch(() => 0);
-  }
+  const seedNote = await seedWhatsAppBotPanelTables({
+    tenantId: access.tenantId,
+    faqReady,
+    quickReady,
+  });
   const [settings, faq, quickReplies] = await Promise.all([
     readWhatsAppBotSettings(access.tenantId),
     listTenantFaq(access.tenantId),

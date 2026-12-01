@@ -1,16 +1,11 @@
-import type { ResolveApprovalState } from "@/server/approval-actions";
+import type { PendingApprovalsDraftFormActionsToolsProps } from "@/components/panel/pending-approvals-draft-form-actions-tools-props";
 
 export function PendingApprovalsDraftFormActionsTools({
   pending,
   approveDisabled,
   canApproveCatalog,
   state,
-}: {
-  pending: boolean;
-  approveDisabled: boolean;
-  canApproveCatalog: boolean;
-  state: ResolveApprovalState;
-}) {
+}: PendingApprovalsDraftFormActionsToolsProps) {
   return (
     <>
       <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">

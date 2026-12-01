@@ -1,7 +1,7 @@
 "use client";
 
-import type { PhoneOrderChip } from "@/lib/crm-contacts";
 import { InboxCrmStripOrderLinks } from "@/components/panel/inbox-crm-strip-order-links";
+import type { InboxCrmStripEmptyProps } from "@/components/panel/inbox-crm-strip-empty-props";
 
 export function InboxCrmStripEmpty({
   shownOrders,
@@ -10,14 +10,7 @@ export function InboxCrmStripEmpty({
   following,
   createCrmHoy,
   createCrmTomorrow,
-}: {
-  shownOrders: PhoneOrderChip[];
-  extraOrders: number;
-  phoneKey: string;
-  following: boolean;
-  createCrmHoy: () => void;
-  createCrmTomorrow: () => void;
-}) {
+}: InboxCrmStripEmptyProps) {
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
       {shownOrders.length === 0 ? (

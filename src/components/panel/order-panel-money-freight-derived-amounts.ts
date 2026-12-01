@@ -1,8 +1,6 @@
 import { parsePesos } from "@/lib/catalog";
-import {
-  collectedWithoutCost,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { collectedWithoutCost } from "@/lib/store-order";
+import type { FreightFormDerivedInput } from "@/components/panel/order-panel-money-freight-derived-props";
 
 export function freightFormAmounts({
   order,
@@ -12,15 +10,7 @@ export function freightFormAmounts({
   shipping,
   returning,
   collection,
-}: {
-  order: StoreOrder;
-  showShipping: boolean;
-  showCollection: boolean;
-  showReturn: boolean;
-  shipping: string;
-  returning: string;
-  collection: string;
-}) {
+}: FreightFormDerivedInput) {
   const withoutCost = collectedWithoutCost(order);
   const returnAmount = parsePesos(returning);
   const currentReturn = typeof order.returnFreight === "number" ? order.returnFreight : null;

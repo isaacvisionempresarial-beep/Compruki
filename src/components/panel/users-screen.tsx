@@ -5,19 +5,11 @@ import { UsersInvitePanel } from "@/components/panel/users-invite-panel";
 import { UsersMembersPanel } from "@/components/panel/users-members-panel";
 import { UsersRolesPanel } from "@/components/panel/users-roles-panel";
 import { UsersScreenHeader } from "@/components/panel/users-screen-header";
+import type { UsersScreenProps } from "@/components/panel/users-screen-props";
 import { mergeTeamFromActions, teamFeedback } from "@/components/panel/users-screen-shared";
 import { useUsersScreenActions } from "@/components/panel/use-users-screen-actions";
-import type { TeamMember, TeamRole } from "@/server/team";
 
-export function UsersScreen({
-  initialMembers,
-  initialRoles,
-  actorUserId,
-}: {
-  initialMembers: TeamMember[];
-  initialRoles: TeamRole[];
-  actorUserId: string;
-}) {
+export function UsersScreen({ initialMembers, initialRoles, actorUserId }: UsersScreenProps) {
   const actions = useUsersScreenActions();
   const { members, roles } = mergeTeamFromActions(actions.actionStates, initialMembers, initialRoles);
   const { error: feedbackError, ok: feedbackOk } = teamFeedback(actions.actionStates);
@@ -38,11 +30,7 @@ export function UsersScreen({
         removeAction={actions.removeAction}
         removing={actions.removing}
       />
-      <UsersInvitePanel
-        inviteAction={actions.inviteAction}
-        inviting={actions.inviting}
-        activeRoles={activeRoles}
-      />
+      <UsersInvitePanel inviteAction={actions.inviteAction} inviting={actions.inviting} activeRoles={activeRoles} />
       <UsersRolesPanel
         roles={roles}
         activeRoles={activeRoles}

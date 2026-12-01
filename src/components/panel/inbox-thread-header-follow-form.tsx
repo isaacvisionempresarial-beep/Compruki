@@ -1,19 +1,10 @@
 "use client";
 
-import type { InboxThreadActionFn } from "@/components/panel/inbox-thread-shared";
 import { cx } from "@/lib/cx";
 import { inboxBtnDark as btnDark, inboxCtrl as ctrl } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
+import type { InboxThreadHeaderFollowProps } from "@/components/panel/inbox-thread-header-follow-props";
 
-export function InboxThreadHeaderFollowForm({
-  active,
-  followAction,
-  following,
-}: {
-  active: InboxConversation;
-  followAction: InboxThreadActionFn;
-  following: boolean;
-}) {
+export function InboxThreadHeaderFollowForm({ active, followAction, following }: InboxThreadHeaderFollowProps) {
   return (
     <form action={followAction} className="mt-1 flex min-w-0 flex-wrap items-center gap-1">
       <input type="hidden" name="conversationId" value={active.id} />

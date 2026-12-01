@@ -5,18 +5,7 @@ import {
 } from "@/lib/panel-permissions";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { mapRole, type RoleRow } from "@/server/team-types";
-
-function slugifyRoleKey(label: string) {
-  const base = label
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 40);
-  if (base.length >= 2 && /^[a-z]/.test(base)) return base;
-  return `rol_${Date.now().toString(36)}`;
-}
+import { slugifyRoleKey } from "@/server/team-roles-create-slug";
 
 export async function createTeamRole(
   tenantId: string,
@@ -25,9 +14,6 @@ export async function createTeamRole(
   const label = input.label.trim();
   if (label.length < 2) throw new Error("El nombre del rol es muy corto.");
   const permissions = { ...emptyPermissions(false), ...normalizePermissions(input.permissions ?? {}) };
-  if (permissions.users_manage && !permissions.store_settings) {
-    /* permitido: se puede dar users_manage sin store_settings */
-  }
   const admin = createAdminSupabase();
   let key = slugifyRoleKey(label);
   for (let i = 0; i < 5; i += 1) {

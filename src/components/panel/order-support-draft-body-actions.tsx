@@ -1,14 +1,13 @@
 "use client";
 
+import { OrderSupportDraftBodyActionsFeedback } from "@/components/panel/order-support-draft-body-actions-feedback";
+import type { OrderSupportDraftBodyActionsProps } from "@/components/panel/order-support-draft-body-actions-props";
+
 export function OrderSupportDraftBodyActions({
   copied,
   waHref,
   onCopyNote,
-}: {
-  copied: "ok" | "fail" | null;
-  waHref: string | null;
-  onCopyNote: () => void;
-}) {
+}: OrderSupportDraftBodyActionsProps) {
   return (
     <>
       <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
@@ -33,21 +32,7 @@ export function OrderSupportDraftBodyActions({
           </a>
         ) : null}
       </nav>
-      {!waHref ? (
-        <p className="text-xs text-muted">
-          Sin celular válido (10 dígitos que empiecen en 3) no se arma el enlace de WhatsApp.
-        </p>
-      ) : null}
-      {copied === "ok" ? (
-        <p role="status" className="text-xs text-accent-strong">
-          Listo para pegarlo. Desde aquí no se envía ni se resuelve.
-        </p>
-      ) : null}
-      {copied === "fail" ? (
-        <p role="alert" className="text-xs text-danger">
-          No se pudo copiar.
-        </p>
-      ) : null}
+      <OrderSupportDraftBodyActionsFeedback copied={copied} waHref={waHref} />
     </>
   );
 }

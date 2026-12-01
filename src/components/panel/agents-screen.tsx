@@ -24,7 +24,6 @@ export function AgentsScreen({
   roleLabel = "Operador",
 }: AgentsScreenProps) {
   usePanelSectionHash(["pendientes-humanos", "publicidad", "saas", "corridas"]);
-  const ag01 = agentIsOn(view, "AG-01");
 
   return (
     <div className="mx-auto max-w-[1600px] pb-8">
@@ -35,7 +34,7 @@ export function AgentsScreen({
         policyError={policyError}
       />
       <AgentsScreenStoreSummary storeSummary={view.storeSummary} />
-      <AgentsScreenAttention view={view} central={central} ag01={ag01} canApproveCatalog={canApproveCatalog} />
+      <AgentsScreenAttention view={view} central={central} ag01={agentIsOn(view, "AG-01")} canApproveCatalog={canApproveCatalog} />
       <AgentsScreenAgentsStack
         view={view}
         analyst={analyst}

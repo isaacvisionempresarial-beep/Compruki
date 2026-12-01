@@ -3,7 +3,7 @@
 import { cx } from "@/lib/cx";
 import { QuickRepliesPanelRowEdit } from "@/components/panel/quick-replies-panel-row-edit";
 import { QuickRepliesPanelRowView } from "@/components/panel/quick-replies-panel-row-view";
-import { type QuickReplyRow } from "@/components/panel/quick-replies-panel-shared";
+import type { QuickRepliesPanelRowProps } from "@/components/panel/quick-replies-panel-row-props";
 
 export function QuickRepliesPanelRow({
   entry,
@@ -14,16 +14,7 @@ export function QuickRepliesPanelRow({
   saving,
   deleting,
   ready,
-}: {
-  entry: QuickReplyRow;
-  editing: boolean;
-  setEditingId: (id: string | null) => void;
-  saveAction: (payload: FormData) => void;
-  deleteAction: (payload: FormData) => void;
-  saving: boolean;
-  deleting: boolean;
-  ready: boolean;
-}) {
+}: QuickRepliesPanelRowProps) {
   return (
     <li
       className={cx(

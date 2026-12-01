@@ -1,19 +1,13 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
 import { MoneyField } from "@/components/panel/product-editor-shared";
-
-type Amounts = { price: string; cost: string; shipping: string; commissions: string };
+import type { ProductEditorPricingAmountsFieldsProps } from "@/components/panel/product-editor-pricing-amounts-fields-props";
 
 export function ProductEditorPricingAmountsFields({
   amounts,
   setAmounts,
   canManageCommerce,
-}: {
-  amounts: Amounts;
-  setAmounts: Dispatch<SetStateAction<Amounts>>;
-  canManageCommerce: boolean;
-}) {
+}: ProductEditorPricingAmountsFieldsProps) {
   return (
     <div className="mt-1.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
       <MoneyField

@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { CatalogRowLifecycleDeactivate } from "@/components/panel/catalog-product-row-lifecycle-deactivate";
 import { CatalogRowLifecycleDelete } from "@/components/panel/catalog-product-row-lifecycle-delete";
-import type { CatalogProduct } from "@/lib/catalog";
+import { CatalogRowLifecycleInactive } from "@/components/panel/catalog-product-row-lifecycle-inactive";
+import type { CatalogRowLifecycleProps } from "@/components/panel/catalog-product-row-lifecycle-props";
 import {
   deactivateProductAction,
   type ProductLifecycleState,
@@ -11,15 +12,7 @@ import {
 
 const lifecycleInitial: ProductLifecycleState = { error: null, message: null };
 
-export function CatalogRowLifecycle({
-  product,
-  hasOrders,
-  canManageCommerce,
-}: {
-  product: CatalogProduct;
-  hasOrders: boolean;
-  canManageCommerce: boolean;
-}) {
+export function CatalogRowLifecycle({ product, hasOrders, canManageCommerce }: CatalogRowLifecycleProps) {
   const [deactivateState, deactivateAction, deactivatePending] = useActionState(
     deactivateProductAction,
     lifecycleInitial,
@@ -27,7 +20,7 @@ export function CatalogRowLifecycle({
 
   if (!canManageCommerce) {
     if (!product.available) {
-      return <span className="text-xs font-semibold text-muted">{deactivateState.message ?? "Inactivo"}</span>;
+      return <CatalogRowLifecycleInactive message={deactivateState.message} />;
     }
     return (
       <CatalogRowLifecycleDeactivate
@@ -45,7 +38,7 @@ export function CatalogRowLifecycle({
   }
 
   if (!product.available) {
-    return <span className="text-xs font-semibold text-muted">{deactivateState.message ?? "Inactivo"}</span>;
+    return <CatalogRowLifecycleInactive message={deactivateState.message} />;
   }
 
   return (

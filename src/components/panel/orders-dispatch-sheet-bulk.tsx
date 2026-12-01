@@ -1,18 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { DispatchSheetBulkProps } from "@/components/panel/orders-dispatch-sheet-bulk-props";
 
-export function DispatchSheetBulk({
-  text,
-  copiedId,
-  failedId,
-  onCopy,
-}: {
-  text: string;
-  copiedId: string | null;
-  failedId: string | null;
-  onCopy: (id: string, value: string) => void;
-}) {
+export function DispatchSheetBulk({ text, copiedId, failedId, onCopy }: DispatchSheetBulkProps) {
   const [showAll, setShowAll] = useState(false);
 
   return (

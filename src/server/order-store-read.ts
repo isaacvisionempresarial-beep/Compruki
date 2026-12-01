@@ -1,13 +1,10 @@
-import {
-  normalizeOrderNumber,
-  normalizePhone,
-  storedSkuLines,
-} from "@/lib/store-order";
+import { storedSkuLines } from "@/lib/store-order";
 import { countOrdersByStatusColumn } from "@/server/pg-persistence";
 import { readOrders } from "@/server/order-store-io";
 
 export { allocateOrderId } from "@/server/order-store-io";
 export { appendOrderHistory } from "@/server/order-store-read-history";
+export { getOrder, findOrderForCustomer } from "@/server/order-store-read-lookup";
 
 export async function listOrders() {
   return (await readOrders()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -42,19 +39,4 @@ export async function skusWithOrders() {
     for (const line of order.lines) skus.add(line.sku);
   }
   return skus;
-}
-
-export async function getOrder(id: string) {
-  return (await readOrders()).find((order) => order.id === id) ?? null;
-}
-
-export async function findOrderForCustomer(number: string, phone: string) {
-  const normalizedNumber = normalizeOrderNumber(number);
-  const normalizedPhone = normalizePhone(phone);
-  if (!/^P-\d{4,6}$/.test(normalizedNumber) || !/^3\d{9}$/.test(normalizedPhone)) return null;
-  return (
-    (await readOrders()).find(
-      (order) => order.number === normalizedNumber && order.phone === normalizedPhone,
-    ) ?? null
-  );
 }

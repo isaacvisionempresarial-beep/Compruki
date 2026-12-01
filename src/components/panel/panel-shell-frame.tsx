@@ -3,6 +3,7 @@
 import { PanelShellHeader } from "@/components/panel/panel-shell-header";
 import { PanelShellSidebar } from "@/components/panel/panel-shell-nav";
 import { PanelShellMobileOverlay } from "@/components/panel/panel-shell-mobile-overlay";
+import { PanelShellFrameContent } from "@/components/panel/panel-shell-frame-content";
 import type { PanelShellFrameProps } from "@/components/panel/panel-shell-frame-props";
 
 export function PanelShellFrame({
@@ -45,9 +46,7 @@ export function PanelShellFrame({
           actorName={actorName}
           roleLabel={roleLabel}
         />
-        <main id="contenido" tabIndex={-1} className="px-4 py-3 outline-none sm:px-6 lg:px-8">
-          {children}
-        </main>
+        <PanelShellFrameContent>{children}</PanelShellFrameContent>
       </div>
     </div>
   );

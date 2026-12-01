@@ -1,8 +1,8 @@
 "use client";
 
+import { InboxScreenToolbarQueueCrmNext } from "@/components/panel/inbox-screen-toolbar-queue-crm-next";
 import { InboxScreenToolbarQueueReply } from "@/components/panel/inbox-screen-toolbar-queue-reply";
-import { inboxBtn as btn, type InboxFilterId } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
+import type { InboxScreenToolbarQueueProps } from "@/components/panel/inbox-screen-toolbar-queue-props";
 
 export function InboxScreenToolbarQueue({
   navIsCrm,
@@ -14,29 +14,11 @@ export function InboxScreenToolbarQueue({
   openPrevReply,
   openNextReply,
   openNextCrm,
-}: {
-  navIsCrm: boolean;
-  crmQueue: InboxConversation[];
-  replyQueueForUi: InboxConversation[];
-  filter: InboxFilterId;
-  replyFilter: InboxFilterId;
-  prevReply: InboxConversation | null;
-  openPrevReply: () => void;
-  openNextReply: () => void;
-  openNextCrm: () => void;
-}) {
+}: InboxScreenToolbarQueueProps) {
   return (
     <div className="flex items-center gap-1">
       {!navIsCrm && crmQueue.length > 0 ? (
-        <button
-          type="button"
-          className={btn}
-          title="Cola de seguimientos CRM abiertos (vence → alta); te asigna si está libre"
-          onClick={openNextCrm}
-        >
-          Sig. CRM
-          {crmQueue.length > 1 ? ` (${crmQueue.length})` : ""}
-        </button>
+        <InboxScreenToolbarQueueCrmNext crmQueue={crmQueue} openNextCrm={openNextCrm} />
       ) : null}
       <InboxScreenToolbarQueueReply
         filter={filter}

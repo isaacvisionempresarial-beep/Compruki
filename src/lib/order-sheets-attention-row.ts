@@ -4,15 +4,13 @@ import {
   type AttentionOrder,
 } from "@/lib/order-attention";
 import { accountHoldNote, type CostGuide } from "@/lib/order-costs";
-import { dropiHandoffText } from "@/lib/order-copy";
-import { customerMessage } from "@/lib/order-customer";
 import {
   costDrift,
   costDriftNote,
   orderPriceStayNote,
-  priceDrift,
   type PriceGuide,
 } from "@/lib/order-drift";
+import { appendAttentionRowCtaLines } from "@/lib/order-sheets-attention-row-cta";
 
 export function attentionRowCopyText<T extends AttentionOrder>(
   queueTitle: string,
@@ -31,18 +29,7 @@ export function attentionRowCopyText<T extends AttentionOrder>(
   const costAside = attentionCostAside(row.note, row.order, costGuides, canManageOrderMoney);
   if (costAside) lines.push(costAside);
   lines.push(`Siguiente paso: ${row.cta}.`);
-  if (row.cta === "Marqué leído" && row.order.buyerNote?.trim()) {
-    lines.push("Aviso del comprador:");
-    lines.push(row.order.buyerNote.trim());
-  }
-  if (row.cta === "Marcar aviso") {
-    lines.push("Mensaje para copiar. Copiarlo no lo envía:");
-    lines.push(customerMessage(row.order));
-  }
-  if (row.cta === "Anotar número" || row.cta === "Anotar despacho") {
-    lines.push("Texto para Dropi. Copiarlo no crea el pedido:");
-    lines.push(dropiHandoffText(row.order));
-  }
+  appendAttentionRowCtaLines(lines, row);
   const drift = orderPriceStayNote(row.order, priceGuides);
   if (drift) lines.push(drift);
   const costNote = costDriftNote(costDrift(row.order, costGuides));

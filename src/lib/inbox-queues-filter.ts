@@ -1,12 +1,9 @@
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import {
   isCrmNavFilter,
   sortConversationsByCrm,
-  type InboxFilterId,
-  type InboxStageFilter,
 } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
 import { conversationPassesFilters } from "@/lib/inbox-queues-filter-match";
+import type { FilterVisibleConversationsArgs } from "@/lib/inbox-queues-filter-args";
 
 export function filterVisibleConversations({
   conversations,
@@ -17,16 +14,7 @@ export function filterVisibleConversations({
   panelQuery,
   nowTick,
   crmById,
-}: {
-  conversations: InboxConversation[];
-  filter: InboxFilterId;
-  stageFilter: InboxStageFilter;
-  actorUserId: string;
-  query: string;
-  panelQuery: string;
-  nowTick: number;
-  crmById: Record<string, PhoneFollowupChip>;
-}) {
+}: FilterVisibleConversationsArgs) {
   const qRaw = (query.trim() || panelQuery.trim()).toLowerCase();
   const q = qRaw.replace(/\s+/g, "");
   const qDigits = qRaw.replace(/\D/g, "");

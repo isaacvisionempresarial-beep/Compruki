@@ -2,10 +2,10 @@ import { formatDay } from "@/lib/format";
 import { STATUS_LABEL, STATUS_SEQUENCE, type OrderStatus } from "@/lib/demo-data-constants";
 import {
   estimatedMargin,
-  relativeDay,
   saleTotal,
   type DemoOrder,
 } from "@/lib/demo-data-order-model";
+import { relativeDay } from "@/lib/demo-data-order-period";
 
 export { salesNote } from "@/lib/demo-data-order-summaries-notes";
 

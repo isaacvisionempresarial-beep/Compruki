@@ -4,6 +4,7 @@ import {
   normalizePhone,
 } from "@/lib/store-order";
 import type { CartLine } from "@/components/store/cart-state";
+import { checkoutHandoffLines } from "@/components/store/use-checkout-screen-derived-handoff-lines";
 
 export function buildCheckoutHandoff({
   canConfirm,
@@ -38,14 +39,7 @@ export function buildCheckoutHandoff({
     city: city.trim(),
     address: address.trim(),
     reference: reference.trim(),
-    lines: payable.map(({ line, product }) => ({
-      sku: line.sku,
-      title: product?.title ?? line.sku,
-      variant: line.variant,
-      sizeKind: line.sizeKind ?? product?.sizeKind ?? undefined,
-      unitPrice: product?.price ?? 0,
-      quantity: line.quantity,
-    })),
+    lines: checkoutHandoffLines(payable),
     total,
   });
 }

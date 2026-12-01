@@ -7,23 +7,17 @@ import {
   readyToConfirm,
   readyToDispatch,
   readyToPrepare,
-  type SizeGuide,
-  type StoreOrder,
 } from "@/lib/store-order";
 import { OrderEditorStatusQueuesDropi } from "@/components/panel/order-editor-status-queues-dropi";
 import { OrderEditorStatusQueuesFlags } from "@/components/panel/order-editor-status-queues-flags";
+import type { OrderEditorStatusQueuesProps } from "@/components/panel/order-editor-status-queues-props";
 
 export function OrderEditorStatusQueues({
   order,
   sizeGuides,
   canManageOrderMoney,
   actionError,
-}: {
-  order: StoreOrder;
-  sizeGuides: SizeGuide[];
-  canManageOrderMoney: boolean;
-  actionError: string | null;
-}) {
+}: OrderEditorStatusQueuesProps) {
   const departmentNote = missingDepartmentNote(order);
   const sizeNote = missingSizeNote(order, sizeGuides);
 

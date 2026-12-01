@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { attentionSheetCopyText } from "@/components/panel/attention-sheet-shared";
+import { AttentionSheetFullCopyPreview } from "@/components/panel/attention-sheet-full-copy-preview";
+import type { AttentionSheetFullCopyProps } from "@/components/panel/attention-sheet-full-copy-props";
 
-export function AttentionSheetFullCopy({ fullText }: { fullText: string }) {
+export function AttentionSheetFullCopy({ fullText }: AttentionSheetFullCopyProps) {
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -36,20 +38,7 @@ export function AttentionSheetFullCopy({ fullText }: { fullText: string }) {
           {showAll ? "Ocultar texto" : "Ver texto completo"}
         </button>
       </nav>
-      {showAll ? (
-        <textarea
-          readOnly
-          rows={8}
-          value={fullText}
-          title="Leerlo no envía el mensaje ni cambia el total guardado."
-          className="mt-2 min-h-32 w-full rounded-[10px] border border-line bg-canvas px-3 py-2 text-sm leading-5 text-ink focus:border-accent focus:outline-none"
-        />
-      ) : null}
-      {failed ? (
-        <p role="alert" className="mt-2 text-sm font-semibold text-danger">
-          No se pudo copiar. Intenta de nuevo.
-        </p>
-      ) : null}
+      <AttentionSheetFullCopyPreview showAll={showAll} fullText={fullText} failed={failed} />
     </div>
   );
 }

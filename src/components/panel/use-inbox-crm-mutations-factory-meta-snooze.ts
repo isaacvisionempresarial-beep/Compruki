@@ -2,7 +2,7 @@
 
 import { startTransition } from "react";
 import { forwardFollowupStage, type FollowupStageId } from "@/lib/crm-pipeline";
-import type { CreateInboxCrmMutationsInput } from "@/components/panel/use-inbox-crm-mutations-factory-types";
+import type { CreateInboxCrmSnoozeAdvanceHelpersInput } from "@/components/panel/use-inbox-crm-mutations-factory-meta-snooze-props";
 
 export function createInboxCrmSnoozeAdvanceHelpers({
   active,
@@ -12,16 +12,7 @@ export function createInboxCrmSnoozeAdvanceHelpers({
   crmMetaAction,
   crmStageAction,
   crmTriageAdvanceIntentRef,
-}: Pick<
-  CreateInboxCrmMutationsInput,
-  | "active"
-  | "activeFollowup"
-  | "savingCrmMeta"
-  | "movingCrmStage"
-  | "crmMetaAction"
-  | "crmStageAction"
-  | "crmTriageAdvanceIntentRef"
->) {
+}: CreateInboxCrmSnoozeAdvanceHelpersInput) {
   function snoozeActiveCrm(duePreset: "today" | "tomorrow" | "plus2" | "plus7" | "clear") {
     if (!active?.id || !activeFollowup || savingCrmMeta) return;
     const fd = new FormData();

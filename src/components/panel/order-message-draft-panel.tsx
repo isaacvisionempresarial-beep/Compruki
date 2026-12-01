@@ -1,8 +1,8 @@
 "use client";
 
 import { OrderMessageDraftPanelBody } from "@/components/panel/order-message-draft-panel-body";
-import type { CustomerMessageDraft } from "@/server/agent-customer-draft";
-import { runCustomerDraftAction } from "@/server/order-agent-actions";
+import { OrderMessageDraftPanelForm } from "@/components/panel/order-message-draft-panel-form";
+import type { OrderMessageDraftPanelProps } from "@/components/panel/order-message-draft-panel-props";
 
 export function OrderMessageDraftPanel({
   orderNumber,
@@ -10,13 +10,7 @@ export function OrderMessageDraftPanel({
   draft = null,
   policyError = null,
   enabled = true,
-}: {
-  orderNumber: string;
-  phone?: string;
-  draft?: CustomerMessageDraft | null;
-  policyError?: string | null;
-  enabled?: boolean;
-}) {
+}: OrderMessageDraftPanelProps) {
   return (
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="pedido-mensaje">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Mensaje</p>
@@ -36,22 +30,7 @@ export function OrderMessageDraftPanel({
           {policyError}
         </p>
       ) : null}
-
-      <form action={runCustomerDraftAction} className="mt-2">
-        <input type="hidden" name="orderNumber" value={orderNumber} />
-        <nav aria-label="Consulta" className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
-          <button
-            type="submit"
-            title="Generarlo no envía el mensaje."
-            disabled={!enabled}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55"
-          >
-            Generar borrador
-          </button>
-        </nav>
-      </form>
-
+      <OrderMessageDraftPanelForm orderNumber={orderNumber} enabled={enabled} />
       {draft ? <OrderMessageDraftPanelBody draft={draft} phone={phone} /> : null}
     </section>
   );

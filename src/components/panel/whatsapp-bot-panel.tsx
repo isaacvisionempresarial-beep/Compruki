@@ -1,23 +1,12 @@
 "use client";
 
-import type { TenantFaqEntry } from "@/server/tenant-faq";
-import type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
 import { WhatsAppBotPanelFaq } from "@/components/panel/whatsapp-bot-panel-faq";
 import { WhatsAppBotPanelSettings } from "@/components/panel/whatsapp-bot-panel-settings";
 import { WhatsAppBotPanelChrome, botPanelCard } from "@/components/panel/whatsapp-bot-panel-chrome";
 import { useWhatsAppBotPanelState } from "@/components/panel/use-whatsapp-bot-panel-state";
+import type { WhatsAppBotPanelProps } from "@/components/panel/whatsapp-bot-panel-props";
 
-export function WhatsAppBotPanel({
-  settings,
-  faq,
-  faqReady,
-  seedNote = null,
-}: {
-  settings: WhatsAppBotSettings;
-  faq: TenantFaqEntry[];
-  faqReady: boolean;
-  seedNote?: string | null;
-}) {
+export function WhatsAppBotPanel({ settings, faq, faqReady, seedNote = null }: WhatsAppBotPanelProps) {
   const state = useWhatsAppBotPanelState(seedNote);
 
   return (

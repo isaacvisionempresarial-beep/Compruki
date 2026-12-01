@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
-import { useCart } from "@/components/store/cart-state";
 import { ConfirmationHero } from "@/components/store/confirmation-hero";
 import { ConfirmationNextStep } from "@/components/store/confirmation-next-step";
 import { ConfirmationScreenDetails } from "@/components/store/confirmation-screen-details";
 import type { CustomerImages, CustomerSizeChoice } from "@/components/store/confirmation-shared";
 import { confirmationHeroCopy } from "@/components/store/confirmation-screen-copy";
+import { useConfirmationScreenClear } from "@/components/store/confirmation-screen-clear";
 import {
   orderWhatsAppText,
   whatsAppHref,
@@ -34,15 +33,10 @@ export function ConfirmationScreen({
   storeName?: string;
   storeWhatsapp?: string;
 }) {
-  const { clear } = useCart();
+  useConfirmationScreenClear(justPlaced, repeated);
   const contactHref = storeWhatsapp
     ? whatsAppHref(storeWhatsapp, orderWhatsAppText(order.number, storeName))
     : null;
-
-  useEffect(() => {
-    if (justPlaced || repeated) clear();
-  }, [clear, justPlaced, repeated]);
-
   const { heroEyebrow, heroNote } = confirmationHeroCopy(order, justPlaced, repeated);
   const editable = order.status === "pendiente_confirmacion" && token;
 

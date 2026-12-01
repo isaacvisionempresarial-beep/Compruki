@@ -2,10 +2,10 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import {
   dayAfter,
-  missingCrmProColumn,
   type OpenFollowupOpsCounts,
 } from "@/server/followups-core";
 import { countOpenFollowupOpsFromList } from "@/server/followups-read-counts-ops-fallback";
+import { anyMissingCrmProColumn } from "@/server/followups-read-counts-ops-pro-check";
 
 export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollowupOpsCounts> {
   const empty: OpenFollowupOpsCounts = { open: 0, overdue: 0, today: 0, high: 0, mine: 0 };
@@ -39,13 +39,7 @@ export async function countOpenFollowupOps(actorUserId = ""): Promise<OpenFollow
       };
     }
 
-    if (
-      (open.error && missingCrmProColumn(open.error.message)) ||
-      (overdue.error && missingCrmProColumn(overdue.error.message)) ||
-      (dueToday.error && missingCrmProColumn(dueToday.error.message)) ||
-      (high.error && missingCrmProColumn(high.error.message)) ||
-      (mine.error && missingCrmProColumn(mine.error.message))
-    ) {
+    if (anyMissingCrmProColumn([open, overdue, dueToday, high, mine])) {
       return countOpenFollowupOpsFromList(today, actorUserId);
     }
   } catch {

@@ -1,12 +1,5 @@
 import type { InboxPressureFilter } from "@/server/whatsapp-inbox-read-counts";
-
-type PressureQuery<T> = {
-  eq: (col: string, val: unknown) => T;
-  neq: (col: string, val: unknown) => T;
-  gt: (col: string, val: unknown) => T;
-  lt: (col: string, val: unknown) => T;
-  or: (expr: string) => T;
-};
+import type { PressureQuery } from "@/server/whatsapp-inbox-read-conversations-pressure-apply-types";
 
 /** Aplica predicados de presión. Devuelve `null` si el filtro no aplica (p. ej. mine sin actor). */
 export function applyPressurePredicates<T extends PressureQuery<T>>(

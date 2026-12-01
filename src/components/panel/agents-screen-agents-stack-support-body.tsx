@@ -1,6 +1,7 @@
 import { AgentBudgetPanel } from "@/components/panel/agent-budget-panel";
 import { AgentsAnalystPanel } from "@/components/panel/agents-analyst-panel";
 import { AgentsLaterRoles, AgentsLiteRoles } from "@/components/panel/agents-lite-roles";
+import { agentsScreenAgentsStackSupportBudgetRoles } from "@/components/panel/agents-screen-agents-stack-support-budget-roles";
 import type { AgentsScreenAgentsStackSupportProps } from "@/components/panel/agents-screen-agents-stack-support-props";
 
 export function AgentsScreenAgentsStackSupportBody(props: AgentsScreenAgentsStackSupportProps) {
@@ -36,12 +37,7 @@ export function AgentsScreenAgentsStackSupportBody(props: AgentsScreenAgentsStac
         canApproveCatalog={canApproveCatalog}
       />
       <AgentBudgetPanel
-        roles={budgetRoles.map((role) => ({
-          id: role.id,
-          name: role.name,
-          job: role.job,
-          config: role.config,
-        }))}
+        roles={agentsScreenAgentsStackSupportBudgetRoles(budgetRoles)}
         monthSpend={view.monthSpend}
         canEdit={canApproveCatalog}
       />

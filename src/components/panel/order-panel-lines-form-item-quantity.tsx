@@ -1,8 +1,7 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
-import type { DraftLine } from "@/components/panel/order-panel-lines-form-item-types";
 import { moneyInput } from "@/components/panel/order-panel-shared";
+import type { LinesFormItemQuantityProps } from "@/components/panel/order-panel-lines-form-item-quantity-props";
 
 export function LinesFormItemQuantity({
   line,
@@ -11,14 +10,7 @@ export function LinesFormItemQuantity({
   lines,
   setLines,
   canManageOrderMoney,
-}: {
-  line: DraftLine;
-  index: number;
-  orderId: string;
-  lines: DraftLine[];
-  setLines: Dispatch<SetStateAction<DraftLine[]>>;
-  canManageOrderMoney: boolean;
-}) {
+}: LinesFormItemQuantityProps) {
   return (
     <div className="flex items-end gap-2">
       <label className="w-28 shrink-0 text-sm font-semibold" htmlFor={`cantidad-${orderId}-${index}`}>

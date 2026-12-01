@@ -2,6 +2,7 @@
 
 import { DeliveryLocationAddressFields } from "@/components/panel/order-panel-delivery-location-address-fields";
 import { DeliveryLocationRegionFields } from "@/components/panel/order-panel-delivery-location-region-fields";
+import type { DeliveryLocationFieldsProps } from "@/components/panel/order-panel-delivery-location-fields-props";
 
 export function DeliveryLocationFields({
   orderId,
@@ -16,20 +17,7 @@ export function DeliveryLocationFields({
   setAddress,
   setReference,
   providerRef,
-}: {
-  orderId: string;
-  department: string;
-  city: string;
-  address: string;
-  reference: string;
-  departments: string[];
-  cities: string[];
-  setDepartment: (value: string) => void;
-  setCity: (value: string) => void;
-  setAddress: (value: string) => void;
-  setReference: (value: string) => void;
-  providerRef?: string;
-}) {
+}: DeliveryLocationFieldsProps) {
   return (
     <>
       <DeliveryLocationRegionFields

@@ -1,42 +1,15 @@
 import { isInboxArrivalChimeMuted } from "@/lib/inbox-arrival-chime-mute";
+import { ensureSharedAudioContext, unlockInboxArrivalChime } from "@/lib/inbox-arrival-chime-play-ctx";
 
-let sharedCtx: AudioContext | null = null;
-
-type AudioContextCtor = typeof AudioContext;
-
-function getAudioContextCtor(): AudioContextCtor | null {
-  if (typeof window === "undefined") return null;
-  return (
-    window.AudioContext ||
-    (window as unknown as { webkitAudioContext?: AudioContextCtor }).webkitAudioContext ||
-    null
-  );
-}
-
-/** Desbloquea audio tras un gesto del usuario (requerido por el navegador). */
-export function unlockInboxArrivalChime() {
-  if (typeof window === "undefined") return;
-  const AudioCtx = getAudioContextCtor();
-  if (!AudioCtx) return;
-  try {
-    if (!sharedCtx) sharedCtx = new AudioCtx();
-    if (sharedCtx.state === "suspended") {
-      void sharedCtx.resume().catch(() => undefined);
-    }
-  } catch {
-    // ignore
-  }
-}
+export { unlockInboxArrivalChime };
 
 /** Pitido suave al llegar un mensaje (sin archivo de audio). */
 export function playInboxArrivalChime() {
   if (typeof window === "undefined") return;
   if (isInboxArrivalChimeMuted()) return;
-  const AudioCtx = getAudioContextCtor();
-  if (!AudioCtx) return;
   try {
-    if (!sharedCtx) sharedCtx = new AudioCtx();
-    const ctx = sharedCtx;
+    const ctx = ensureSharedAudioContext();
+    if (!ctx) return;
     if (ctx.state === "suspended") {
       void ctx.resume().catch(() => undefined);
     }

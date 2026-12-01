@@ -1,16 +1,8 @@
 "use client";
 
-import type { TeamRole } from "@/server/team";
+import type { UsersInvitePanelFormProps } from "@/components/panel/users-invite-panel-form-props";
 
-export function UsersInvitePanelForm({
-  inviteAction,
-  inviting,
-  activeRoles,
-}: {
-  inviteAction: (formData: FormData) => void;
-  inviting: boolean;
-  activeRoles: TeamRole[];
-}) {
+export function UsersInvitePanelForm({ inviteAction, inviting, activeRoles }: UsersInvitePanelFormProps) {
   return (
     <form action={inviteAction} className="mt-3 grid gap-3 sm:grid-cols-[1fr_10rem_auto]">
       <label className="grid gap-1 text-sm sm:col-span-1">

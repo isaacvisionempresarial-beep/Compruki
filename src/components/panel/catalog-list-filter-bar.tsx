@@ -1,10 +1,9 @@
-import type { CatalogProduct } from "@/lib/catalog";
 import { cx } from "@/lib/cx";
 import {
   CATALOG_FILTERS,
   matchesCatalogProduct,
-  type CatalogFilterId,
 } from "@/components/panel/catalog-screen-shared";
+import type { CatalogListFilterBarProps } from "@/components/panel/catalog-list-filter-bar-props";
 
 export function CatalogListFilterBar({
   searched,
@@ -12,13 +11,7 @@ export function CatalogListFilterBar({
   setFilter,
   rowDrift,
   openQuestionCounts,
-}: {
-  searched: CatalogProduct[];
-  filter: CatalogFilterId;
-  setFilter: (next: CatalogFilterId) => void;
-  rowDrift: Map<string, unknown>;
-  openQuestionCounts: Record<string, number>;
-}) {
+}: CatalogListFilterBarProps) {
   return (
     <div className="elevate-1 mt-3 rounded-[12px] border border-line bg-card px-3 py-2.5">
       <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Filtrar productos">

@@ -1,7 +1,7 @@
 "use client";
 
 import { UsersMembersPanelRow } from "@/components/panel/users-members-panel-row";
-import type { TeamMember, TeamRole } from "@/server/team";
+import type { UsersMembersPanelProps } from "@/components/panel/users-members-panel-props";
 
 export function UsersMembersPanel({
   members,
@@ -13,17 +13,7 @@ export function UsersMembersPanel({
   resending,
   removeAction,
   removing,
-}: {
-  members: TeamMember[];
-  activeRoles: TeamRole[];
-  actorUserId: string;
-  roleUpdateAction: (formData: FormData) => void;
-  updatingRole: boolean;
-  resendAction: (formData: FormData) => void;
-  resending: boolean;
-  removeAction: (formData: FormData) => void;
-  removing: boolean;
-}) {
+}: UsersMembersPanelProps) {
   return (
     <section className="elevate-1 mt-5 rounded-[14px] border border-line bg-card px-3 py-3" aria-labelledby="equipo">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Equipo</p>

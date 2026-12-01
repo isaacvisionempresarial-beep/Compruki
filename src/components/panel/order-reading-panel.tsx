@@ -1,18 +1,13 @@
-import type { OrderReading } from "@/server/agent-order-reading";
-import { runOrderReadingAction } from "@/server/order-agent-actions";
+import { OrderReadingPanelForm } from "@/components/panel/order-reading-panel-form";
 import { OrderReadingPanelResult } from "@/components/panel/order-reading-panel-result";
+import type { OrderReadingPanelProps } from "@/components/panel/order-reading-panel-props";
 
 export function OrderReadingPanel({
   orderNumber,
   reading = null,
   policyError = null,
   enabled = true,
-}: {
-  orderNumber: string;
-  reading?: OrderReading | null;
-  policyError?: string | null;
-  enabled?: boolean;
-}) {
+}: OrderReadingPanelProps) {
   return (
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="pedido-lectura">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Lectura</p>
@@ -32,19 +27,7 @@ export function OrderReadingPanel({
           {policyError}
         </p>
       ) : null}
-      <form action={runOrderReadingAction} className="mt-2">
-        <input type="hidden" name="orderNumber" value={orderNumber} />
-        <nav aria-label="Consulta" className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Consulta</span>
-          <button
-            type="submit"
-            disabled={!enabled}
-            className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55"
-          >
-            Leer pedido
-          </button>
-        </nav>
-      </form>
+      <OrderReadingPanelForm orderNumber={orderNumber} enabled={enabled} />
       {reading ? <OrderReadingPanelResult reading={reading} /> : null}
     </section>
   );

@@ -5,10 +5,8 @@ import { ProductEditor, ProductDangerZone } from "@/components/panel/catalog-scr
 import { OpenProductQuestions } from "@/components/panel/open-product-questions";
 import { ProductEditorPageAlerts } from "@/components/panel/product-editor-page-alerts";
 import { ProductEditorPageBlocked } from "@/components/panel/product-editor-page-blocked";
-import type { CatalogProduct } from "@/lib/catalog";
-import type { StoredSkuLine } from "@/lib/store-order";
 import { saveProductAction, type SaveProductState } from "@/server/catalog-actions";
-import type { ProductQuestionRow } from "@/server/product-questions";
+import type { ProductEditorPageProps } from "@/components/panel/product-editor-page-props";
 
 const initialState: SaveProductState = { error: null, productId: null, message: null };
 
@@ -19,14 +17,7 @@ export function ProductEditorPage({
   costPreview = "",
   canManageCommerce = false,
   openQuestions = [],
-}: {
-  product: CatalogProduct | null;
-  relatedOrderCount?: number;
-  storedLines?: StoredSkuLine[];
-  costPreview?: string;
-  canManageCommerce?: boolean;
-  openQuestions?: ProductQuestionRow[];
-}) {
+}: ProductEditorPageProps) {
   const [state, formAction, pending] = useActionState(saveProductAction, initialState);
   if (!product && !canManageCommerce) return <ProductEditorPageBlocked />;
 

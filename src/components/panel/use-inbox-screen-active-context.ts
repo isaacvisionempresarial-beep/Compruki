@@ -3,17 +3,9 @@
 import { useMemo } from "react";
 import { useInboxCrmFocus } from "@/components/panel/use-inbox-crm-focus";
 import { normalizeCrmPhone } from "@/lib/crm-contacts";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-import { type InboxBundle } from "@/lib/inbox-shared";
-import type { Dispatch, SetStateAction } from "react";
+import type { UseInboxScreenActiveContextInput } from "@/components/panel/use-inbox-screen-active-context-props";
 
-export type UseInboxScreenActiveContextInput = {
-  conversations: InboxConversation[];
-  activeId: string | null;
-  bundle: InboxBundle;
-  crmFocusId: string | null;
-  setCrmFocusId: Dispatch<SetStateAction<string | null>>;
-};
+export type { UseInboxScreenActiveContextInput } from "@/components/panel/use-inbox-screen-active-context-props";
 
 export function useInboxScreenActiveContext({
   conversations,

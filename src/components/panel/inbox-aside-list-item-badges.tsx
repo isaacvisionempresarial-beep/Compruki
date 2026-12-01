@@ -1,6 +1,7 @@
 import { cx } from "@/lib/cx";
 import { formatRelativeShort } from "@/lib/format";
 import { InboxAsideListItemCrmBadge } from "@/components/panel/inbox-aside-list-item-badges-crm";
+import { InboxAsideListItemBadgesBotQueue } from "@/components/panel/inbox-aside-list-item-badges-bot-queue";
 import type { InboxAsideListItemBadgesProps } from "@/components/panel/inbox-aside-list-item-badges-props";
 
 export function InboxAsideListItemBadges({
@@ -13,18 +14,7 @@ export function InboxAsideListItemBadges({
 }: InboxAsideListItemBadgesProps) {
   return (
     <span className="flex shrink-0 items-center gap-1">
-      {item.botQueue ? (
-        <span
-          className="rounded-[4px] bg-warning-tint px-1 text-[9px] font-bold text-warning"
-          title={
-            item.botQueue === "escalated"
-              ? "Bot escaló a CRM — tomar chat"
-              : "Bot en handoff — tomar chat"
-          }
-        >
-          {item.botQueue === "escalated" ? "Escalado" : "Handoff"}
-        </span>
-      ) : null}
+      <InboxAsideListItemBadgesBotQueue item={item} />
       {crmChip ? <InboxAsideListItemCrmBadge crmChip={crmChip} /> : null}
       {awaiting && item.id !== activeId ? (
         <span

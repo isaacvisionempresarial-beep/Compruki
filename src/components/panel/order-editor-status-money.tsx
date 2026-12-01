@@ -1,6 +1,7 @@
 import { moneyNote } from "@/components/panel/order-panel-forms";
 import { cx } from "@/lib/cx";
 import { formatCop } from "@/lib/format";
+import type { OrderEditorStatusMoneyProps } from "@/components/panel/order-editor-status-money-props";
 import {
   accountHoldNote,
   collectedWithoutCost,
@@ -10,20 +11,9 @@ import {
   orderMargin,
   orderPriceStayNote,
   priceDrift,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
 } from "@/lib/store-order";
 
-export function OrderEditorStatusMoney({
-  order,
-  priceGuides,
-  costGuides,
-}: {
-  order: StoreOrder;
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-}) {
+export function OrderEditorStatusMoney({ order, priceGuides, costGuides }: OrderEditorStatusMoneyProps) {
   const margin = orderMargin(order);
   const costNote = costDriftNote(costDrift(order, costGuides));
   const copyNote = orderCostCopyNote(order, costGuides);

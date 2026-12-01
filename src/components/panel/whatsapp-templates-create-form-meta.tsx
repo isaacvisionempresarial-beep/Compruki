@@ -1,6 +1,7 @@
 "use client";
 
 import { ctrl, labelCap } from "@/components/panel/whatsapp-screen-shared";
+export { WhatsAppTemplatesCreateExamples } from "@/components/panel/whatsapp-templates-create-form-meta-examples";
 
 export function WhatsAppTemplatesCreateMetaFields() {
   return (
@@ -31,25 +32,6 @@ export function WhatsAppTemplatesCreateMetaFields() {
           <option value="en_US">en_US</option>
         </select>
       </label>
-    </div>
-  );
-}
-
-export function WhatsAppTemplatesCreateExamples({ draftPositions }: { draftPositions: number[] }) {
-  if (draftPositions.length === 0) return null;
-  return (
-    <div className="grid gap-1.5 sm:grid-cols-2">
-      {draftPositions.map((position) => (
-        <label key={position} className="grid gap-0.5">
-          <span className={labelCap}>Ejemplo {`{{${position}}}`}</span>
-          <input
-            name={`example_${position}`}
-            required
-            defaultValue={position === 1 ? "Leidy" : `Ejemplo ${position}`}
-            className={ctrl}
-          />
-        </label>
-      ))}
     </div>
   );
 }

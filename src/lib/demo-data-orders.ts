@@ -1,14 +1,17 @@
 /** Pedidos de muestra: modelo + resúmenes. */
 export {
   ORDERS,
-  daysBeforeReference,
   estimatedMargin,
-  ordersInPeriod,
   productCost,
-  relativeDay,
   saleTotal,
   type DemoOrder,
 } from "@/lib/demo-data-order-model";
+
+export {
+  daysBeforeReference,
+  ordersInPeriod,
+  relativeDay,
+} from "@/lib/demo-data-order-period";
 
 export {
   countByStatus,

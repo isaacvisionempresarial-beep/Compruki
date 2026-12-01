@@ -2,27 +2,10 @@
 
 import { buildInboxScreenLayoutThreadComposer } from "@/components/panel/build-inbox-screen-layout-thread-composer";
 import { buildInboxScreenLayoutThreadCrm } from "@/components/panel/build-inbox-screen-layout-thread-crm";
+import type { BuildInboxScreenLayoutThreadInput } from "@/components/panel/build-inbox-screen-layout-thread-types";
 import type { InboxScreenLayoutProps } from "@/components/panel/inbox-screen-layout";
-import type { useInboxScreenActiveThread } from "@/components/panel/use-inbox-screen-active-thread";
-import type { useInboxScreenNavigation } from "@/components/panel/use-inbox-screen-navigation";
-import type { useInboxScreenSession } from "@/components/panel/use-inbox-screen-session";
-import { type InboxQuickReply } from "@/lib/inbox-quick-replies";
-import { type InboxAssignee, type InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 
-type Session = ReturnType<typeof useInboxScreenSession>;
-type Navigation = ReturnType<typeof useInboxScreenNavigation>;
-type ActiveThread = ReturnType<typeof useInboxScreenActiveThread>;
-
-export type BuildInboxScreenLayoutThreadInput = {
-  actorUserId: string;
-  assignees: InboxAssignee[];
-  businessPhoneLabel?: string;
-  templates?: InboxTemplateOption[];
-  quickReplies?: InboxQuickReply[];
-  session: Session;
-  navigation: Navigation;
-  activeThread: ActiveThread;
-};
+export type { BuildInboxScreenLayoutThreadInput } from "@/components/panel/build-inbox-screen-layout-thread-types";
 
 export function buildInboxScreenLayoutThread({
   actorUserId,

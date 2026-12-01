@@ -1,28 +1,18 @@
 import {
-  accountHoldNote,
   attentionCostAside,
   costDrift,
   costDriftNote,
   orderCostCopyNote,
   orderPriceStayNote,
   priceDrift,
+  accountHoldNote,
   type CostGuide,
   type PriceGuide,
-  type StoreOrder,
 } from "@/lib/store-order";
-
-type AttentionQueue = {
-  title: string;
-  rows: Array<{
-    note: string;
-    cta: string;
-    also: string[];
-    order: StoreOrder;
-  }>;
-};
+import type { AttentionWaitingQueue } from "@/components/panel/use-dashboard-data-attention-waiting-types";
 
 export function filterDashboardAttentionWaiting(
-  attention: AttentionQueue[],
+  attention: AttentionWaitingQueue[],
   query: string,
   priceGuides: PriceGuide[],
   costGuides: CostGuide[],

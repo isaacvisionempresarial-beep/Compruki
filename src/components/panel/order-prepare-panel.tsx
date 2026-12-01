@@ -1,32 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import type { OrderPreparePack } from "@/server/agent-order-prepare";
 import { OrderPreparePanelForm } from "@/components/panel/order-prepare-panel-form";
 import { OrderPreparePanelPack } from "@/components/panel/order-prepare-panel-pack";
+import type { OrderPreparePanelProps } from "@/components/panel/order-prepare-panel-props";
+import { useOrderPreparePanelCopy } from "@/components/panel/use-order-prepare-panel-copy";
 
 export function OrderPreparePanel({
   orderNumber,
   pack = null,
   policyError = null,
   enabled = true,
-}: {
-  orderNumber: string;
-  pack?: OrderPreparePack | null;
-  policyError?: string | null;
-  enabled?: boolean;
-}) {
-  const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
-
-  async function copyHandoff() {
-    if (!pack?.handoffText) return;
-    try {
-      await navigator.clipboard.writeText(pack.handoffText);
-      setCopied("ok");
-    } catch {
-      setCopied("fail");
-    }
-  }
+}: OrderPreparePanelProps) {
+  const { copied, copyHandoff } = useOrderPreparePanelCopy(pack);
 
   return (
     <section className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="pedido-preparar">

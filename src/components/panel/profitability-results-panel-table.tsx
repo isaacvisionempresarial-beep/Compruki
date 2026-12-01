@@ -1,25 +1,14 @@
 "use client";
 
-import { CloseSheet } from "@/components/panel/close-sheet";
 import { ProfitabilityResultRow } from "@/components/panel/profitability-results-row";
 import { ProfitabilityResultsPanelEmpty } from "@/components/panel/profitability-results-panel-empty";
 import { ProfitabilityResultsPanelTableHeader } from "@/components/panel/profitability-results-panel-table-header";
+import { ProfitabilityResultsPanelTableSheet } from "@/components/panel/profitability-results-panel-table-sheet";
 import type { ProfitabilityResultsPanelTableProps } from "@/components/panel/profitability-results-panel-table-props";
 
 export function ProfitabilityResultsPanelTable(props: ProfitabilityResultsPanelTableProps) {
-  const {
-    results,
-    visible,
-    wider,
-    storePeriod,
-    basis,
-    spanOrders,
-    orders,
-    guides,
-    priceGuides,
-    costGuides,
-    holds,
-  } = props;
+  const { results, visible, wider, storePeriod, basis, spanOrders, orders, guides, priceGuides, costGuides, holds } =
+    props;
   if (results.length === 0) return <ProfitabilityResultsPanelEmpty wider={wider} basis={basis} />;
   if (visible.length === 0) return <ProfitabilityResultsPanelEmpty wider={wider} basis={basis} noMatch />;
 
@@ -41,15 +30,14 @@ export function ProfitabilityResultsPanelTable(props: ProfitabilityResultsPanelT
           ))}
         </ul>
       </div>
-      <CloseSheet
-        orders={spanOrders}
-        rest={orders.filter((order) => !spanOrders.some((shown) => shown.number === order.number))}
-        period={storePeriod}
+      <ProfitabilityResultsPanelTableSheet
+        spanOrders={spanOrders}
+        orders={orders}
+        storePeriod={storePeriod}
         basis={basis}
         guides={guides}
         priceGuides={priceGuides}
         costGuides={costGuides}
-        fieldId="cierre-resultados"
       />
     </>
   );

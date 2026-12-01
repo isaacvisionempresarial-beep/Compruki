@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { CustomerBuyerNote, CustomerCancel } from "@/components/store/confirmation-actions";
+import { ConfirmationCareNav } from "@/components/store/confirmation-care-nav";
 import { customerPayLine, type CustomerOrder } from "@/lib/store-order";
 
 export function ConfirmationCare({
@@ -18,7 +18,6 @@ export function ConfirmationCare({
       <p className="px-0.5 text-xs leading-5 text-muted">
         {customerPayLine(order.status, order.collected)} Sin guía ni fecha exacta.
       </p>
-
       {editable ? (
         <details className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2">
           <summary className="cursor-pointer">
@@ -37,23 +36,7 @@ export function ConfirmationCare({
           <p className="mt-1">{order.buyerNote}</p>
         </section>
       ) : null}
-
-      <nav aria-label="Vista" className="flex flex-wrap items-center gap-2 pt-0.5">
-        <Link
-          href="/tienda"
-          title="Volver no cobra. El total guardado no cambia."
-          className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark"
-        >
-          Volver a la tienda
-        </Link>
-        <Link
-          href="/tienda/condiciones"
-          title="Leerlas no cobra. El total guardado no cambia."
-          className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle"
-        >
-          Condiciones
-        </Link>
-      </nav>
+      <ConfirmationCareNav />
     </>
   );
 }

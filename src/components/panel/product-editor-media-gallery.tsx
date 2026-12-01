@@ -1,13 +1,10 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
-import type { CatalogProduct } from "@/lib/catalog";
 import { PhotoCarousel } from "@/components/photo-carousel";
 import { ProductEditorMediaGalleryRemove } from "@/components/panel/product-editor-media-gallery-remove";
 import { ProductEditorMediaGalleryEmpty } from "@/components/panel/product-editor-media-gallery-empty";
 import { productEditorMediaGallerySlides } from "@/components/panel/product-editor-media-gallery-slides";
-
-type SavedImage = { id: string };
+import type { ProductEditorMediaGalleryProps } from "@/components/panel/product-editor-media-gallery-props";
 
 export function ProductEditorMediaGallery({
   product,
@@ -17,15 +14,7 @@ export function ProductEditorMediaGallery({
   setPhotoIndex,
   removed,
   setRemoved,
-}: {
-  product: CatalogProduct | null;
-  savedImages: SavedImage[];
-  pendingPreviews: string[];
-  shownPhoto: number;
-  setPhotoIndex: (index: number) => void;
-  removed: string[];
-  setRemoved: Dispatch<SetStateAction<string[]>>;
-}) {
+}: ProductEditorMediaGalleryProps) {
   if (savedImages.length === 0 && pendingPreviews.length === 0) {
     return <ProductEditorMediaGalleryEmpty />;
   }

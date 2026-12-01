@@ -1,17 +1,9 @@
 "use client";
 
-import {
-  attentionQueueOrderHref,
-  attentionQueues,
-  attentionRowCopyText,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { attentionQueueOrderHref, attentionRowCopyText } from "@/lib/store-order";
 import { AttentionSheetQueueRowActions } from "@/components/panel/attention-sheet-queue-row-actions";
 import { AttentionSheetQueueRowBody } from "@/components/panel/attention-sheet-queue-row-body";
-
-type AttentionSheetQueueRow = ReturnType<typeof attentionQueues<StoreOrder>>[number]["rows"][number];
+import type { AttentionSheetQueueRowProps } from "@/components/panel/attention-sheet-queue-row-props";
 
 export function AttentionSheetQueueRow({
   queueId,
@@ -23,17 +15,7 @@ export function AttentionSheetQueueRow({
   copiedId,
   failedId,
   onCopy,
-}: {
-  queueId: string;
-  queueTitle: string;
-  row: AttentionSheetQueueRow;
-  canManageOrderMoney: boolean;
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  copiedId: string | null;
-  failedId: string | null;
-  onCopy: (id: string, text: string) => void;
-}) {
+}: AttentionSheetQueueRowProps) {
   const id = `${queueId}:${row.order.id}`;
   const text = attentionRowCopyText(queueTitle, row, canManageOrderMoney, priceGuides, costGuides);
   return (

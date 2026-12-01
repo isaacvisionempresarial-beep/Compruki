@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AgentsAnalystPanelDisabledNotice } from "@/components/panel/agents-analyst-panel-disabled-notice";
 import { AgentsAnalystPanelForm } from "@/components/panel/agents-analyst-panel-form";
 import { AgentsAnalystPanelOrders } from "@/components/panel/agents-analyst-panel-orders";
 import { AgentsAnalystPanelReading } from "@/components/panel/agents-analyst-panel-reading";
@@ -29,13 +30,7 @@ export function AgentsAnalystPanel({
         . «Calcular» solo lee y deja corrida auditable: no cambia el precio
         {canApproveCatalog ? "" : " (lo guarda el propietario)"} ni el costo del pedido. No es utilidad realizada.
       </p>
-      {!enabled ? (
-        <p role="status" className="mt-2 text-sm font-medium text-coral">
-          {canApproveCatalog
-            ? "AG-04 está apagado. Actívalo en Presupuesto y activación."
-            : "AG-04 está apagado. Lo enciende el propietario en Presupuesto y activación."}
-        </p>
-      ) : null}
+      {!enabled ? <AgentsAnalystPanelDisabledNotice canApproveCatalog={canApproveCatalog} /> : null}
       <AgentsAnalystPanelForm
         marginSku={marginSku}
         explorerQuery={explorerQuery}

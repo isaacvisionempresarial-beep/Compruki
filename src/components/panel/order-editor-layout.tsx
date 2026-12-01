@@ -1,11 +1,9 @@
 "use client";
 
-import { OrderEditorAgentPanels } from "@/components/panel/order-editor-agent-panels";
 import { OrderEditorHeaderBar, OrderEditorScopeBanner } from "@/components/panel/order-editor-header";
-import { OrderEditorLayoutBody } from "@/components/panel/order-editor-layout-body";
+import { OrderEditorLayoutBodyShell } from "@/components/panel/order-editor-layout-body-shell";
 import type { OrderEditorLayoutProps } from "@/components/panel/order-editor-layout-props";
 import { OrderEditorStatus } from "@/components/panel/order-editor-status";
-import { OrderEditorTools } from "@/components/panel/order-editor-tools";
 
 export function OrderEditorLayout({
   order,
@@ -32,22 +30,18 @@ export function OrderEditorLayout({
         canManageOrderMoney={canManageOrderMoney}
         actionError={actionError}
       />
-      <OrderEditorAgentPanels order={order} {...agent} />
-      <OrderEditorTools
-        order={order}
-        sizeGuides={sizeGuides}
-        canManageOrderMoney={canManageOrderMoney}
-        action={action}
-        pending={pending}
-        error={actionError}
-      />
-      <OrderEditorLayoutBody
+      <OrderEditorLayoutBodyShell
         order={order}
         orders={orders}
         products={products}
+        sizeGuides={sizeGuides}
         priceGuides={priceGuides}
         costGuides={costGuides}
         canManageOrderMoney={canManageOrderMoney}
+        action={action}
+        pending={pending}
+        actionError={actionError}
+        {...agent}
       />
     </div>
   );

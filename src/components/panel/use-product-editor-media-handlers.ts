@@ -1,25 +1,19 @@
 "use client";
 
-import type { ChangeEvent, Dispatch, MutableRefObject, RefObject, SetStateAction } from "react";
+import type { ChangeEvent } from "react";
 import { MAX_PRODUCT_IMAGES } from "@/lib/catalog";
 import { prepareProductImage } from "@/lib/prepare-image";
+import type { ProductEditorImageHandlerContext } from "@/components/panel/use-product-editor-media-handlers-image-types";
 import { savedMediaNote } from "@/components/panel/use-product-editor-media-handlers-note";
 
 export { savedMediaNote } from "@/components/panel/use-product-editor-media-handlers-note";
 export { pickProductVideo } from "@/components/panel/use-product-editor-media-handlers-video";
+export type { ProductEditorImageHandlerContext } from "@/components/panel/use-product-editor-media-handlers-image-types";
 
-type ImageHandlerContext = {
-  imagesRef: RefObject<HTMLInputElement | null>;
-  previewsRef: MutableRefObject<string[]>;
-  savedImageCount: number;
-  pendingCount: number;
-  setPhotoIndex: (value: number) => void;
-  setPendingPreviews: Dispatch<SetStateAction<string[]>>;
-  setImageError: (value: string | null) => void;
-  setImageNote: (value: string | null) => void;
-};
-
-export async function pickProductImages(event: ChangeEvent<HTMLInputElement>, ctx: ImageHandlerContext) {
+export async function pickProductImages(
+  event: ChangeEvent<HTMLInputElement>,
+  ctx: ProductEditorImageHandlerContext,
+) {
   const picked = [...(event.target.files ?? [])];
   event.target.value = "";
   if (picked.length === 0) return;

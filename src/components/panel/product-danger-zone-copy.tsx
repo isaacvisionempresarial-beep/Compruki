@@ -1,4 +1,4 @@
-import type { CatalogProduct } from "@/lib/catalog";
+import type { ProductDangerZoneCopyProps } from "@/components/panel/product-danger-zone-copy-props";
 
 export function ProductDangerZoneCopy({
   product,
@@ -6,13 +6,7 @@ export function ProductDangerZoneCopy({
   canDelete,
   canManageCommerce,
   confirmDelete,
-}: {
-  product: CatalogProduct;
-  relatedOrderCount: number;
-  canDelete: boolean;
-  canManageCommerce: boolean;
-  confirmDelete: boolean;
-}) {
+}: ProductDangerZoneCopyProps) {
   return (
     <>
       {canDelete && canManageCommerce ? (

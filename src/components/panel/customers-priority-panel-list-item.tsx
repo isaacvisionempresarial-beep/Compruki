@@ -1,26 +1,15 @@
 import Link from "next/link";
 import { orderFocusHref } from "@/lib/store-order";
-import { crmBtn as btn, type BoardFilter } from "@/components/panel/customers-screen-shared";
+import { crmBtn as btn } from "@/components/panel/customers-screen-shared";
 import { createSuggestedFollowupAction } from "@/server/followup-actions";
-
-type Suggestion = {
-  orderNumber: string;
-  reason: string;
-  customerName: string;
-  phone: string;
-};
+import type { CustomersPriorityPanelListItemProps } from "@/components/panel/customers-priority-panel-list-item-props";
 
 export function CustomersPriorityPanelListItem({
   item,
   tableReady,
   boardFilter,
   canOpenInbox,
-}: {
-  item: Suggestion;
-  tableReady: boolean;
-  boardFilter: BoardFilter;
-  canOpenInbox: boolean;
-}) {
+}: CustomersPriorityPanelListItemProps) {
   return (
     <li className="rounded-[10px] border border-line bg-canvas px-3 py-2">
       <p className="text-sm font-semibold">

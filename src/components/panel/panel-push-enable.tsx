@@ -2,25 +2,22 @@
 
 import { PanelPushEnableUnsupported } from "@/components/panel/panel-push-enable-unsupported";
 import { usePanelPushEnable } from "@/components/panel/panel-push-enable-state";
+import {
+  panelPushEnableButtonClassName,
+  panelPushEnableButtonTitle,
+  panelPushEnableLabel,
+} from "@/components/panel/panel-push-enable-derived";
+import type { PanelPushEnableProps } from "@/components/panel/panel-push-enable-props";
 
 /** Activa/desactiva Web Push para el miembro del panel (este dispositivo). */
-export function PanelPushEnable({ compact = false }: { compact?: boolean }) {
+export function PanelPushEnable({ compact = false }: PanelPushEnableProps) {
   const { status, hint, toggle } = usePanelPushEnable();
 
   if (status === "unsupported") {
     return <PanelPushEnableUnsupported compact={compact} />;
   }
 
-  const label =
-    status === "loading" || status === "busy"
-      ? "Avisos…"
-      : status === "on"
-        ? compact
-          ? "Avisos on"
-          : "Desactivar avisos push"
-        : compact
-          ? "Avisos"
-          : "Activar avisos push";
+  const label = panelPushEnableLabel(status, compact);
 
   return (
     <div className={compact ? "contents" : "space-y-2"}>
@@ -29,18 +26,8 @@ export function PanelPushEnable({ compact = false }: { compact?: boolean }) {
         disabled={status === "loading" || status === "busy"}
         onClick={() => void toggle()}
         aria-pressed={status === "on"}
-        title={
-          status === "on"
-            ? "Desactivar avisos push en este dispositivo"
-            : "Recibir avisos aunque el panel esté cerrado (WhatsApp, pedidos, incidencias)"
-        }
-        className={
-          compact
-            ? status === "on"
-              ? "inline-flex h-9 items-center rounded-[10px] border border-accent bg-card px-2.5 text-sm font-semibold text-accent-strong hover:bg-subtle disabled:opacity-50"
-              : "inline-flex h-9 items-center rounded-[10px] border border-line bg-card px-2.5 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-50"
-            : "inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-50"
-        }
+        title={panelPushEnableButtonTitle(status)}
+        className={panelPushEnableButtonClassName(compact, status)}
       >
         {label}
       </button>

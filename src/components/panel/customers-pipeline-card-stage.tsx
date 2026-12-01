@@ -3,20 +3,15 @@ import {
   followupStageLabel,
   forwardFollowupStage,
 } from "@/lib/crm-pipeline";
-import type { ReactNode } from "react";
 import { crmBtn as btn, crmCtrl as ctrl } from "@/components/panel/customers-screen-shared";
-import type { FollowupTask } from "@/server/followups";
 import { moveFollowupStageAction } from "@/server/followup-actions";
+import type { PipelineCardStageControlsProps } from "@/components/panel/customers-pipeline-card-stage-props";
 
 export function PipelineCardStageControls({
   task,
   pipelineReady,
   boardFilterField,
-}: {
-  task: FollowupTask;
-  pipelineReady: boolean;
-  boardFilterField: ReactNode;
-}) {
+}: PipelineCardStageControlsProps) {
   if (!pipelineReady) return null;
 
   const nextStage = forwardFollowupStage(task.stage);

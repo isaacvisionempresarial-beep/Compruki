@@ -1,8 +1,7 @@
-import { revalidatePath } from "next/cache";
 import { appendProductAnswerLine } from "@/server/catalog-store";
-import { recordAgentRun } from "@/server/agent-runs";
 import { resolveProductQuestion } from "@/server/product-questions";
 import type { ResolveApprovalState } from "@/server/approval-actions-types";
+import { finishApprovedQuestion } from "@/server/approval-actions-resolve-question-approve-finish";
 
 export async function approveQuestion(
   id: string,
@@ -39,21 +38,5 @@ export async function approveQuestion(
     };
   }
 
-  await recordAgentRun({
-    agentId: "AG-05",
-    status: "succeeded",
-    summary: `Pregunta respondida en ficha · ${productSku} · ${question.slice(0, 100)}`,
-    createdBy: userId,
-    actorName,
-  });
-
-  revalidatePath("/panel/agentes");
-  revalidatePath("/panel");
-  revalidatePath("/panel/catalogo");
-  revalidatePath(`/panel/catalogo/${encodeURIComponent(productSku)}`);
-  revalidatePath(`/tienda/producto/${encodeURIComponent(productSku)}`);
-  return {
-    error: null,
-    message: `Respuesta anotada en ${productSku}. El precio y la publicación no cambiaron.`,
-  };
+  return finishApprovedQuestion({ userId, actorName, productSku, question });
 }

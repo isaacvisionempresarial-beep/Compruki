@@ -1,6 +1,7 @@
 import { ORDER_SPANS, StatusFilter } from "@/components/panel/orders-screen-shared";
 import { OrdersScreenPeriodControlsDate } from "@/components/panel/orders-screen-period-controls-date";
-import { ordersInSpan, type CloseBasis, type OrderSpan, type StoreOrder } from "@/lib/store-order";
+import type { OrdersScreenPeriodControlsProps } from "@/components/panel/orders-screen-period-controls-props";
+import { ordersInSpan } from "@/lib/store-order";
 
 export function OrdersScreenPeriodControls({
   orders,
@@ -9,14 +10,7 @@ export function OrdersScreenPeriodControls({
   setSpan,
   basis,
   setBasis,
-}: {
-  orders: StoreOrder[];
-  today: string;
-  span: OrderSpan;
-  setSpan: (span: OrderSpan) => void;
-  basis: CloseBasis;
-  setBasis: (basis: CloseBasis) => void;
-}) {
+}: OrdersScreenPeriodControlsProps) {
   return (
     <div className="elevate-1 mt-3 grid items-stretch gap-4 rounded-[14px] border border-line bg-card px-3 py-3 sm:grid-cols-2 sm:gap-x-6">
       <div className="flex min-w-0 flex-col">

@@ -1,10 +1,6 @@
 import { CustomersContactsPanelCard } from "@/components/panel/customers-contacts-panel-card";
-import type { CrmContact } from "@/lib/crm-contacts";
+import type { CustomersContactsPanelProps } from "@/components/panel/customers-contacts-panel-props";
 export { CustomersAccountsPanel } from "@/components/panel/customers-accounts-panel";
-import {
-  type BoardFilter,
-  type CrmAssignee,
-} from "@/components/panel/customers-screen-shared";
 
 export function CustomersContactsPanel({
   contacts,
@@ -14,16 +10,7 @@ export function CustomersContactsPanel({
   crmProReady,
   boardFilter,
   canOpenInbox,
-}: {
-  contacts: CrmContact[];
-  /** true cuando no hay contactos en absoluto (vs. filtro vacío). */
-  allContactsEmpty: boolean;
-  assignees: CrmAssignee[];
-  tableReady: boolean;
-  crmProReady: boolean;
-  boardFilter: BoardFilter;
-  canOpenInbox: boolean;
-}) {
+}: CustomersContactsPanelProps) {
   return (
     <section className="mt-4" aria-labelledby="contactos">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Agenda</p>

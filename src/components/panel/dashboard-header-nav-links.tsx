@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { DashboardHeaderNavLinksMore } from "@/components/panel/dashboard-header-nav-links-more";
+import { DashboardHeaderNavLinksCrm } from "@/components/panel/dashboard-header-nav-links-crm";
 import type { DashboardHeaderNavLinksProps } from "@/components/panel/dashboard-header-nav-links-props";
 
 export function DashboardHeaderNavLinks({
@@ -26,21 +27,7 @@ export function DashboardHeaderNavLinks({
           ) : null}
         </Link>
       ) : null}
-      <Link
-        href="/panel/clientes"
-        className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"
-      >
-        CRM
-        {ops && ops.overdueFollowups > 0 ? (
-          <span className="ml-2 rounded-[8px] bg-coral/15 px-1.5 py-0.5 text-xs font-bold text-coral tabular-nums">
-            {ops.overdueFollowups}
-          </span>
-        ) : agentPendingSummary && agentPendingSummary.seguimientos > 0 ? (
-          <span className="ml-2 rounded-[8px] bg-accent-tint px-1.5 py-0.5 text-xs font-bold text-accent-strong tabular-nums">
-            {agentPendingSummary.seguimientos}
-          </span>
-        ) : null}
-      </Link>
+      <DashboardHeaderNavLinksCrm ops={ops} agentPendingSummary={agentPendingSummary} />
       <Link
         href="/panel/catalogo"
         className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold whitespace-nowrap text-ink hover:bg-subtle"

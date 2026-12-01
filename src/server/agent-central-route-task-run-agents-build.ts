@@ -1,5 +1,4 @@
 import {
-  AGENT_LABEL,
   type CentralRouteResult,
   type RoutePlan,
   type RoutedAgent,
@@ -9,24 +8,16 @@ import {
   enrichCatalogAgents,
   enrichPanelRoutes,
   enrichProductQuestions,
-  type SuggestedLink,
 } from "@/server/agent-central-route-task-enrich";
 import { listPendingApprovals } from "@/server/agent-central-pending";
+import { initCentralRouteSummary } from "@/server/agent-central-route-task-run-agents-build-summary";
 
 export async function assembleCentralRouteResult(
   intent: string,
   plan: RoutePlan,
   uniqueAgents: RoutedAgent[],
 ): Promise<CentralRouteResult> {
-  const summary: string[] = [
-    plan.via === "openai"
-      ? "OpenAI interpretó la intención; datos y tools son locales (sin Dropi en vivo)."
-      : "Recorrido con reglas y datos locales (OpenAI no respondió o no hay clave).",
-    `Agentes señalados: ${uniqueAgents.map((id) => AGENT_LABEL[id]).join(", ")}.`,
-  ];
-  if (plan.focus) summary.push(`Lectura Central: ${plan.focus}`);
-
-  const suggestedLinks: SuggestedLink[] = [{ label: "Centro de agentes", href: "/panel/agentes" }];
+  const { summary, suggestedLinks } = initCentralRouteSummary(plan, uniqueAgents);
   const { explorerCount, marginNote, draftChannels } = await enrichCatalogAgents(
     intent,
     plan.sku,

@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { isFollowupStageId } from "@/lib/crm-pipeline";
 import { moveFollowupStage } from "@/server/followups";
 import {
@@ -9,12 +8,7 @@ import {
   requireWhatsAppAccess,
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
-
-function revalidateInboxCrm() {
-  revalidatePath("/panel/inbox");
-  revalidatePath("/panel/clientes");
-  revalidatePath("/panel");
-}
+import { revalidateInboxCrm } from "@/server/whatsapp-inbox-crm-actions-resolve-stage-revalidate";
 
 export async function moveInboxFollowupStageAction(
   _state: InboxActionState,

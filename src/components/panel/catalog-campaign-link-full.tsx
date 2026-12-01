@@ -1,5 +1,6 @@
 "use client";
 
+import { CampaignLinkFullCopyStatus } from "@/components/panel/catalog-campaign-link-full-copy-status";
 import type { CampaignLinkFullLayoutProps } from "@/components/panel/catalog-campaign-link-full-props";
 
 export function CampaignLinkFullLayout({
@@ -37,16 +38,7 @@ export function CampaignLinkFullLayout({
           {copied === "ok" ? "Enlace copiado" : "Copiar enlace"}
         </button>
       </nav>
-      {copied === "ok" ? (
-        <p role="status" className="mt-1 text-xs leading-5 text-accent-strong">
-          Pégalo en el anuncio. No crea la campaña, no cambia el precio publicado y no es gasto.
-        </p>
-      ) : null}
-      {copied === "fail" ? (
-        <p role="alert" className="mt-1 text-xs leading-5 text-danger">
-          No se pudo copiar. Selecciona el enlace y cópialo a mano. No cobra.
-        </p>
-      ) : null}
+      <CampaignLinkFullCopyStatus copied={copied} />
     </div>
   );
 }

@@ -3,8 +3,7 @@
 import { OrdersListRow } from "@/components/panel/orders-list-row";
 import { emptyListMessage } from "@/components/panel/orders-screen-shared";
 import { OrdersListSectionTableHeader } from "@/components/panel/orders-list-section-table-header";
-import type { OrderStatus } from "@/lib/demo-data";
-import type { CostGuide, OrderSpan, PriceGuide, SizeGuide, StoreOrder } from "@/lib/store-order";
+import type { OrdersListSectionTableProps } from "@/components/panel/orders-list-section-table-props";
 
 export function OrdersListSectionTable({
   query,
@@ -15,16 +14,7 @@ export function OrdersListSectionTable({
   priceGuides,
   costGuides,
   canManageOrderMoney,
-}: {
-  query: string;
-  status: OrderStatus | "todos";
-  span: OrderSpan;
-  visible: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  canManageOrderMoney: boolean;
-}) {
+}: OrdersListSectionTableProps) {
   if (visible.length === 0) {
     return (
       <div className="elevate-1 mt-3 rounded-[14px] border border-line bg-card px-3 py-2">

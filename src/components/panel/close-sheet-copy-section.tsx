@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { closeSheetCopyText } from "@/components/panel/close-sheet-shared";
 import { CloseSheetCopySectionFeedback } from "@/components/panel/close-sheet-copy-section-feedback";
+import { CloseSheetCopySectionTextarea } from "@/components/panel/close-sheet-copy-section-textarea";
 import type { CloseSheetCopySectionProps } from "@/components/panel/close-sheet-copy-section-props";
 
 export function CloseSheetCopySection({ fieldId, text }: CloseSheetCopySectionProps) {
@@ -37,17 +38,7 @@ export function CloseSheetCopySection({ fieldId, text }: CloseSheetCopySectionPr
           {showAll ? "Ocultar texto" : "Ver texto completo"}
         </button>
       </nav>
-      {showAll ? (
-        <textarea
-          id={fieldId}
-          readOnly
-          rows={8}
-          value={text}
-          className="mt-2 min-h-32 w-full rounded-[10px] border border-line bg-canvas px-3 py-2 text-sm leading-5 text-ink focus:border-accent focus:outline-none"
-        />
-      ) : (
-        <textarea id={fieldId} readOnly hidden value={text} aria-hidden="true" tabIndex={-1} />
-      )}
+      <CloseSheetCopySectionTextarea fieldId={fieldId} text={text} showAll={showAll} />
       <CloseSheetCopySectionFeedback copied={copied} />
     </div>
   );

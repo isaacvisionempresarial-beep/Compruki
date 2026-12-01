@@ -2,6 +2,7 @@
 
 import { cx } from "@/lib/cx";
 import { inboxBtnDark as btnDark } from "@/lib/inbox-shared";
+import { InboxComposerDraftBodyTextarea } from "@/components/panel/inbox-composer-draft-body-textarea";
 import type { InboxComposerDraftProps } from "@/components/panel/inbox-composer-draft-props";
 
 export function InboxComposerDraftBody({
@@ -16,30 +17,14 @@ export function InboxComposerDraftBody({
 }: InboxComposerDraftProps) {
   return (
     <div className="flex items-stretch gap-1.5">
-      <textarea
-        key={`body-${activeId}-${composerKey}`}
-        ref={composerRef}
-        name="body"
-        rows={4}
-        value={draft}
-        onChange={(event) => {
-          setDraft(event.target.value);
-          maybeSignalTyping();
-        }}
-        onFocus={() => maybeSignalTyping()}
-        placeholder={
-          withinCustomerWindow
-            ? "Escribe el mensaje… (Enter envía, Shift+Enter salto de línea)"
-            : "Texto libre bloqueado — usa plantilla Meta"
-        }
-        disabled={!withinCustomerWindow}
-        onKeyDown={(event) => {
-          if (!withinCustomerWindow) return;
-          if (event.key !== "Enter" || event.shiftKey) return;
-          event.preventDefault();
-          event.currentTarget.form?.requestSubmit();
-        }}
-        className="min-h-[5.5rem] max-h-48 flex-1 resize-y rounded-[8px] border border-line bg-canvas px-2.5 py-2 text-sm leading-snug outline-none focus:border-ink disabled:opacity-60"
+      <InboxComposerDraftBodyTextarea
+        activeId={activeId}
+        composerKey={composerKey}
+        composerRef={composerRef}
+        draft={draft}
+        setDraft={setDraft}
+        withinCustomerWindow={withinCustomerWindow}
+        maybeSignalTyping={maybeSignalTyping}
       />
       <button
         type="submit"

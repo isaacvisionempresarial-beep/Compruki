@@ -1,6 +1,6 @@
 import { ProductEditorPricingFields } from "@/components/panel/product-editor-pricing-fields";
 import { ProductEditorProductFields } from "@/components/panel/product-editor-product-fields";
-import type { ProductEditorFormBodyProps } from "@/components/panel/product-editor-form-body-props";
+import type { ProductEditorFormBodyFieldsProps } from "@/components/panel/product-editor-form-body-fields-props";
 
 export function ProductEditorFormBodyFields({
   product,
@@ -8,10 +8,7 @@ export function ProductEditorFormBodyFields({
   canManageCommerce,
   storedLines,
   costPreview,
-}: Pick<
-  ProductEditorFormBodyProps,
-  "product" | "form" | "canManageCommerce" | "storedLines" | "costPreview"
->) {
+}: ProductEditorFormBodyFieldsProps) {
   return (
     <>
       <ProductEditorProductFields

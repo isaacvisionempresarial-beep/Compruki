@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { QuestionReviewForm } from "@/components/panel/question-review-form";
 import { PendingApprovalsDraftForm } from "@/components/panel/pending-approvals-draft-form";
-import type { PendingApproval } from "@/server/agent-central";
+import type { PendingApprovalRowProps } from "@/components/panel/pending-approvals-row-props";
 
 export { PendingApprovalsReadinessBanners } from "@/components/panel/pending-approvals-readiness-banners";
 
-export function PendingApprovalRow({
-  item,
-  canApproveCatalog,
-}: {
-  item: PendingApproval;
-  canApproveCatalog: boolean;
-}) {
+export function PendingApprovalRow({ item, canApproveCatalog }: PendingApprovalRowProps) {
   return (
     <li className="elevate-1 rounded-[14px] border border-line bg-card px-4 py-2.5 text-sm">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">

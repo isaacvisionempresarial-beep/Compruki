@@ -1,7 +1,6 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { generateOrderPrepare } from "@/server/agent-order-prepare";
 import { evaluateAgentPolicy } from "@/server/agent-policy";
 import { recordAgentRun } from "@/server/agent-runs";
 import {
@@ -10,6 +9,7 @@ import {
   redirectWithoutAgentsAccess,
   requireAgentsAccess,
 } from "@/server/order-agent-actions-shared";
+import { recordOrderPrepareRun } from "@/server/order-agent-actions-prepare-run";
 
 export async function runOrderPrepareAction(formData: FormData) {
   const access = await requireAgentsAccess();
@@ -35,24 +35,6 @@ export async function runOrderPrepareAction(formData: FormData) {
     );
   }
 
-  const pack = await generateOrderPrepare(number);
-  const via = pack?.via === "openai" ? "openai" : "plantilla";
-
-  await recordAgentRun({
-    agentId: "AG-06",
-    status: pack ? "succeeded" : "failed",
-    costEstimateCop: pack?.costEstimateCop ?? 0,
-    summary: pack
-      ? [
-          `Pedidos preparar ${via}`,
-          pack.orderNumber,
-          pack.ready ? "sin bloqueos" : `${pack.blockers.length} bloqueo(s)`,
-          "no cambió estado ni envió",
-        ].join(" · ")
-      : `Pedidos preparar · pedido ${number} no encontrado`,
-    createdBy: access.user.id,
-    actorName: access.actorName,
-  });
-
+  await recordOrderPrepareRun(access, number);
   redirect(orderSectionHref(number, "pedido-preparar", { prepararPedido: "1" }));
 }

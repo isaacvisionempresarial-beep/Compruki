@@ -3,8 +3,7 @@ import {
   finalizeContentDraftReview,
   loadPendingContentDraft,
 } from "@/server/approval-actions-resolve-draft-persist";
-import { applyResolvedDraftToCatalog } from "@/server/approval-actions-resolve-draft-catalog";
-import { recordResolvedDraftRun } from "@/server/approval-actions-resolve-draft-run-record";
+import { finishResolvedDraft } from "@/server/approval-actions-resolve-draft-run-core-approve";
 import { readResolvedDraftFields } from "@/server/approval-actions-resolve-draft-run-fields";
 import { getPilotTenantId } from "@/server/tenant";
 
@@ -38,22 +37,17 @@ export async function resolveDraftCore(
   if (finalized.error || !finalized.draft) {
     return { error: finalized.error ?? "Ese borrador ya no está pendiente.", message: null };
   }
-  const data = finalized.draft;
 
-  let applyNote = "";
-  if (decision === "approve") {
-    const applied = await applyResolvedDraftToCatalog(data, title, body, cta, actorName, tenantId, id);
-    if (applied.error) return { error: applied.error, message: null };
-    applyNote = applied.applyNote;
-  }
-
-  return recordResolvedDraftRun({
+  return finishResolvedDraft({
     decision,
     userId,
     actorName,
-    productSku: data.product_sku,
-    channel: data.channel,
-    applyNote,
+    data: finalized.draft,
+    title,
+    body,
+    cta,
     edited,
+    tenantId,
+    id,
   });
 }

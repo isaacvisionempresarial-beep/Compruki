@@ -3,21 +3,9 @@
 import { useInboxScreenSessionActions } from "@/components/panel/use-inbox-screen-session-actions";
 import { useInboxScreenSessionBundle } from "@/components/panel/use-inbox-screen-session-bundle";
 import { useInboxScreenSessionUiState } from "@/components/panel/use-inbox-screen-session-ui-state";
-import { type PhoneFollowupChip, type PhoneOrderChip } from "@/lib/crm-contacts";
-import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
-import { type InboxFilterId as FilterId } from "@/lib/inbox-shared";
+import type { UseInboxScreenSessionInput } from "@/components/panel/use-inbox-screen-session-props";
 
-export type UseInboxScreenSessionInput = {
-  initialConversations: InboxConversation[];
-  initialActiveId: string | null;
-  initialMessages: InboxMessage[];
-  initialActiveOrders?: PhoneOrderChip[];
-  initialActiveOrderExtra?: number;
-  initialActiveFollowup?: PhoneFollowupChip | null;
-  initialActiveFollowups?: PhoneFollowupChip[];
-  initialCrmById?: Record<string, PhoneFollowupChip>;
-  initialFilter?: FilterId;
-};
+export type { UseInboxScreenSessionInput } from "@/components/panel/use-inbox-screen-session-props";
 
 export function useInboxScreenSession({
   initialConversations,

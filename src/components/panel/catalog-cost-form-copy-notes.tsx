@@ -1,10 +1,6 @@
-import type { CatalogCostPreview } from "@/components/panel/catalog-cost-form-copy-preview";
-import {
-  costShiftPhrase,
-  orderCostCopyNote,
-  type CostGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { costShiftPhrase, orderCostCopyNote } from "@/lib/store-order";
+import { CatalogCostFormCopyNotesDelivered } from "@/components/panel/catalog-cost-form-copy-notes-delivered";
+import type { CatalogCostFormCopyNotesProps } from "@/components/panel/catalog-cost-form-copy-notes-props";
 
 export function CatalogCostFormCopyNotes({
   order,
@@ -13,14 +9,7 @@ export function CatalogCostFormCopyNotes({
   replacing,
   mixed,
   preview,
-}: {
-  order: StoreOrder;
-  guides: CostGuide[];
-  ready: boolean;
-  replacing: boolean;
-  mixed: boolean;
-  preview: CatalogCostPreview | null;
-}) {
+}: CatalogCostFormCopyNotesProps) {
   const copyNote = orderCostCopyNote(order, guides);
 
   return (
@@ -40,14 +29,7 @@ export function CatalogCostFormCopyNotes({
           total guardado no cambia.
         </p>
       ) : null}
-      {copyNote ? null : order.status === "entregado" && order.collected && ready ? (
-        <p className="text-sm leading-5 text-muted">
-          Este pedido ya está cobrado.
-          {preview && preview.realized !== null
-            ? ` Si las usas, la utilidad realizada de este pedido ${costShiftPhrase(preview.beforeRealized, preview.realized)}, con el flete y el recaudo que ya están anotados. El total guardado no cambia.`
-            : " Si las usas, la utilidad realizada pasa a contarlas, con el flete y el recaudo que ya están anotados. El total guardado no cambia."}
-        </p>
-      ) : null}
+      {copyNote ? null : <CatalogCostFormCopyNotesDelivered order={order} ready={ready} preview={preview} />}
     </>
   );
 }

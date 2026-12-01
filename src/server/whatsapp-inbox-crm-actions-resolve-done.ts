@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { resolveFollowup } from "@/server/followups";
 import {
   emptyInboxAction,
@@ -8,12 +7,11 @@ import {
   requireWhatsAppAccess,
   type InboxActionState,
 } from "@/server/whatsapp-inbox-pack";
-
-function revalidateInboxCrm() {
-  revalidatePath("/panel/inbox");
-  revalidatePath("/panel/clientes");
-  revalidatePath("/panel");
-}
+import {
+  packResolveFollowupError,
+  packResolveFollowupResult,
+  revalidateInboxCrm,
+} from "@/server/whatsapp-inbox-crm-actions-resolve-done-helpers";
 
 export async function resolveInboxFollowupAction(
   _state: InboxActionState,
@@ -37,20 +35,8 @@ export async function resolveInboxFollowupAction(
       return { ...data, error: result.error, ok: null, draft: null };
     }
     revalidateInboxCrm();
-    const data = await pack(access.tenantId, conversationId || null);
-    return {
-      ...data,
-      error: null,
-      ok: status === "done" ? "Seguimiento marcado como hecho." : "Seguimiento descartado.",
-      draft: null,
-    };
+    return packResolveFollowupResult(access.tenantId, conversationId, status);
   } catch (error) {
-    const data = await pack(access.tenantId, conversationId || null);
-    return {
-      ...data,
-      error: error instanceof Error ? error.message : "No se pudo cerrar el seguimiento.",
-      ok: null,
-      draft: null,
-    };
+    return packResolveFollowupError(access.tenantId, conversationId, error);
   }
 }

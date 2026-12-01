@@ -5,7 +5,7 @@ import {
   ProductBuyBoxFormFootnotes,
   ProductBuyBoxFormPreview,
 } from "@/components/store/product-buy-box-form-status";
-import type { ProductBuyBoxFormProps } from "@/components/store/product-buy-box-form-types";
+import type { ProductBuyBoxFormBodyFootProps } from "@/components/store/product-buy-box-form-body-foot-props";
 
 export function ProductBuyBoxFormBodyFoot({
   product,
@@ -18,18 +18,7 @@ export function ProductBuyBoxFormBodyFoot({
   onGoCheckout,
   onAddToCart,
   added,
-}: Pick<
-  ProductBuyBoxFormProps,
-  | "product"
-  | "canBuy"
-  | "nextQuantity"
-  | "already"
-  | "capped"
-  | "needsSizeChoice"
-  | "onGoCheckout"
-  | "onAddToCart"
-  | "added"
-> & { cartReady: boolean }) {
+}: ProductBuyBoxFormBodyFootProps) {
   return (
     <>
       <ProductBuyBoxFormPreview

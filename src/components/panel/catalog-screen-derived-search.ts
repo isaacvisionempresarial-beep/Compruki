@@ -1,9 +1,8 @@
-import type { SizeKind } from "@/lib/catalog";
 import { pendingSizeHoldPhrase, type StoreOrder } from "@/lib/store-order";
-import { type CatalogProduct } from "@/lib/catalog";
-import type { CatalogRowDrift } from "@/components/panel/catalog-screen-derived-types";
+import { catalogOpenQuestionSearchPhrase } from "@/components/panel/catalog-screen-derived-search-phrases";
+import type { CatalogProductMatchesQueryArgs } from "@/components/panel/catalog-screen-derived-search-types";
 
-type CatalogSizeHolds = Map<string, { orders: number; kind: SizeKind }>;
+export type { CatalogSizeHolds, CatalogProductMatchesQueryArgs } from "@/components/panel/catalog-screen-derived-search-types";
 
 export function catalogProductMatchesQuery({
   product,
@@ -11,17 +10,9 @@ export function catalogProductMatchesQuery({
   holds,
   rowDrift,
   openQuestionCounts,
-}: {
-  product: CatalogProduct;
-  query: string;
-  holds: CatalogSizeHolds;
-  rowDrift: CatalogRowDrift;
-  openQuestionCounts: Record<string, number>;
-}) {
+}: CatalogProductMatchesQueryArgs) {
   if (!query) return true;
-  const openCount = openQuestionCounts[product.sku] ?? 0;
-  const openPhrase =
-    openCount > 0 ? (openCount === 1 ? "1 pregunta abierta" : `${openCount} preguntas abiertas`) : "";
+  const openPhrase = catalogOpenQuestionSearchPhrase(openQuestionCounts[product.sku] ?? 0);
   return (
     product.title.toLocaleLowerCase("es").includes(query) ||
     product.sku.toLocaleLowerCase("es").includes(query) ||

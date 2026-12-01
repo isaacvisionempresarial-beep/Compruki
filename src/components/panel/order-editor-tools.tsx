@@ -3,9 +3,7 @@ import { OrderEditorToolsBlocked } from "@/components/panel/order-editor-tools-b
 import { OrderEditorToolsEmpty } from "@/components/panel/order-editor-tools-empty";
 import { OrderEditorToolsPreviews } from "@/components/panel/order-editor-tools-previews";
 import { orderEditorToolsGate } from "@/components/panel/order-editor-tools-gate";
-import { type SizeGuide, type StoreOrder } from "@/lib/store-order";
-
-type ActionFn = (payload: FormData) => void;
+import type { OrderEditorToolsProps } from "@/components/panel/order-editor-tools-props";
 
 export function OrderEditorTools({
   order,
@@ -14,14 +12,7 @@ export function OrderEditorTools({
   action,
   pending,
   error,
-}: {
-  order: StoreOrder;
-  sizeGuides: SizeGuide[];
-  canManageOrderMoney: boolean;
-  action: ActionFn;
-  pending: boolean;
-  error: string | null;
-}) {
+}: OrderEditorToolsProps) {
   const { actions, confirmBlocked, resolveBlocked, hasTools } = orderEditorToolsGate(order, sizeGuides);
 
   return (

@@ -1,17 +1,9 @@
-import {
-  insertWhatsAppMessage,
-  normalizeWaPhone,
-} from "@/server/whatsapp/connection";
+import { normalizeWaPhone } from "@/server/whatsapp/connection";
 import { requireMetaWaEnv, metaWaConfigured } from "@/server/whatsapp/env";
-import {
-  sendWhatsAppText,
-  MetaApiError,
-} from "@/server/whatsapp/meta-client";
+import { sendWhatsAppText, MetaApiError } from "@/server/whatsapp/meta-client";
 import { getInboxConversation } from "@/server/whatsapp-inbox-read";
-import {
-  assertCustomerServiceWindow,
-  markConversationRead,
-} from "@/server/whatsapp-inbox-mutate-read";
+import { assertCustomerServiceWindow } from "@/server/whatsapp-inbox-mutate-read";
+import { persistOutboundInboxText } from "@/server/whatsapp-inbox-mutate-send-text-persist";
 
 export async function sendInboxText(input: {
   tenantId: string;
@@ -38,21 +30,13 @@ export async function sendInboxText(input: {
     throw new Error(error instanceof Error ? error.message : "No se pudo enviar.");
   }
 
-  if (input.actorName.trim() && input.actorName.trim() !== "Bot Compruki") {
-    const { markHumanTookOverWhatsApp } = await import("@/server/whatsapp-bot");
-    await markHumanTookOverWhatsApp(input.tenantId, input.conversationId).catch(() => undefined);
-  }
-
-  await insertWhatsAppMessage(input.tenantId, {
-    waMessageId: messageId,
-    direction: "outbound",
+  return persistOutboundInboxText({
+    tenantId: input.tenantId,
+    conversationId: input.conversationId,
+    messageId,
     phone,
     contactName: conversation.contactName,
     body,
-    messageType: "text",
-    deliveryStatus: "sent",
-    createdBy: input.actorName,
+    actorName: input.actorName,
   });
-  await markConversationRead(input.tenantId, input.conversationId);
-  return messageId;
 }

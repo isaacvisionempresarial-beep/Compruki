@@ -1,0 +1,27 @@
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-primary-soft: var(--brand-primary-soft);
+  --color-accent: var(--brand-accent);
+  --color-accent-strong: var(--brand-accent-strong);
+  --color-accent-tint: var(--brand-accent-tint);
+  --color-coral: var(--brand-coral);
+  --color-coral-strong: var(--brand-coral-strong);
+  --color-coral-tint: var(--brand-coral-tint);
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-subtle: var(--surface-subtle);
+  --color-line: var(--border-default);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-on-dark: var(--text-on-dark);
+  --color-on-dark-muted: var(--text-on-dark-muted);
+  --color-warning: var(--status-warning);
+  --color-warning-tint: var(--status-warning-tint);
+  --color-danger: var(--status-danger);
+  --color-danger-tint: var(--status-danger-tint);
+  --color-success: var(--status-success);
+  --color-success-tint: var(--status-success-tint);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}

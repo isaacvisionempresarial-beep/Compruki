@@ -1,8 +1,8 @@
 "use client";
 
-import { cx } from "@/lib/cx";
 import type { BoardFilter } from "@/components/panel/customers-screen-shared";
 import type { CustomersScreenHeaderFiltersProps } from "@/components/panel/customers-screen-header-filters-props";
+import { customersScreenHeaderFilterTabClass } from "@/components/panel/customers-screen-header-filters-tab-class";
 
 const FILTER_TABS = [
   ["all", "Todos"],
@@ -28,20 +28,7 @@ export function CustomersScreenHeaderFilters({
             role="tab"
             aria-selected={boardFilter === id}
             onClick={() => setBoardFilter(id)}
-            className={cx(
-              "inline-flex h-7 items-center gap-1 rounded-[6px] px-2 text-[11px] font-semibold",
-              boardFilter === id
-                ? id === "overdue"
-                  ? "bg-danger text-canvas"
-                  : id === "today" || id === "high"
-                    ? "bg-warning text-canvas"
-                    : "bg-ink text-canvas"
-                : id === "overdue" && count > 0
-                  ? "bg-danger-tint text-danger"
-                  : (id === "today" || id === "high") && count > 0
-                    ? "bg-warning-tint text-warning"
-                    : "bg-subtle text-muted hover:text-ink",
-            )}
+            className={customersScreenHeaderFilterTabClass(id, boardFilter, count)}
           >
             {label}
             <span className="tabular-nums opacity-80">{count}</span>

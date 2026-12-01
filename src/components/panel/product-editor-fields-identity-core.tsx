@@ -1,8 +1,8 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
 import { Field, inputClass } from "@/components/panel/product-editor-shared";
 import { ProductEditorFieldsIdentityCoreSku } from "@/components/panel/product-editor-fields-identity-core-sku";
+import type { ProductEditorFieldsIdentityCoreProps } from "@/components/panel/product-editor-fields-identity-core-props";
 
 export function ProductEditorFieldsIdentityCore({
   title,
@@ -14,17 +14,7 @@ export function ProductEditorFieldsIdentityCore({
   category,
   setCategory,
   canManageCommerce,
-}: {
-  title: string;
-  setTitle: Dispatch<SetStateAction<string>>;
-  sku: string;
-  setSku: Dispatch<SetStateAction<string>>;
-  externalRef: string;
-  setExternalRef: Dispatch<SetStateAction<string>>;
-  category: string;
-  setCategory: Dispatch<SetStateAction<string>>;
-  canManageCommerce: boolean;
-}) {
+}: ProductEditorFieldsIdentityCoreProps) {
   return (
     <>
       <div className="sm:col-span-2">

@@ -3,8 +3,7 @@
 import Link from "next/link";
 import type { PublicProduct } from "@/server/catalog-store";
 import type { CartLine } from "@/components/store/cart-state";
-import { sizeChoiceLabel } from "@/lib/catalog";
-import { formatCop } from "@/lib/format";
+import { CartItemRowInfoTitleMeta } from "@/components/store/cart-item-row-info-title-meta";
 
 export function CartItemRowInfoTitle({
   line,
@@ -31,16 +30,7 @@ export function CartItemRowInfoTitle({
         ) : (
           <p className="text-sm font-bold">Ya no está en la tienda</p>
         )}
-        <p className="mt-0.5 text-[11px] text-muted">
-          SKU {line.sku}
-          {line.variant ? ` · ${sizeChoiceLabel(line.sizeKind ?? product?.sizeKind ?? undefined, line.variant)}` : ""}
-        </p>
-        {unit !== null ? (
-          <p className="mt-1 text-xs font-semibold tabular-nums text-ink">
-            Precio publicado: {formatCop(unit)}
-            <span className="font-normal text-muted"> c/u</span>
-          </p>
-        ) : null}
+        <CartItemRowInfoTitleMeta line={line} product={product} unit={unit} />
       </div>
       <button
         type="button"

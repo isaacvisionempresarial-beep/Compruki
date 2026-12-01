@@ -1,23 +1,14 @@
 import { AgentsScreenAgentsStackDiscovery } from "@/components/panel/agents-screen-agents-stack-discovery";
 import { AgentsScreenAgentsStackSupport } from "@/components/panel/agents-screen-agents-stack-support";
 import { resolveAgentsStackRoles } from "@/components/panel/agents-screen-agents-stack-roles";
+import { agentsStackSupportArgs } from "@/components/panel/agents-screen-agents-stack-support-args";
 import type { AgentsScreenAgentsStackProps } from "@/components/panel/agents-screen-agents-stack-types";
 
 export type { AgentsScreenAgentsStackProps } from "@/components/panel/agents-screen-agents-stack-types";
 
 export function AgentsScreenAgentsStack(props: AgentsScreenAgentsStackProps) {
-  const {
-    view,
-    analyst,
-    analystReading = null,
-    marginSku = "",
-    explorer,
-    creator,
-    campaign,
-    saasGuide = null,
-    canApproveCatalog = false,
-  } = props;
-  const roles = resolveAgentsStackRoles(view);
+  const roles = resolveAgentsStackRoles(props.view);
+  const { explorer, creator, campaign, saasGuide = null, canApproveCatalog = false } = props;
 
   return (
     <>
@@ -33,25 +24,7 @@ export function AgentsScreenAgentsStack(props: AgentsScreenAgentsStackProps) {
         ag10On={roles.ag10On}
         canApproveCatalog={canApproveCatalog}
       />
-      <AgentsScreenAgentsStackSupport
-        view={view}
-        analyst={analyst}
-        analystReading={analystReading}
-        marginSku={marginSku}
-        explorer={explorer}
-        creatorSku={creator.selectedSku}
-        budgetRoles={roles.budgetRoles}
-        later={roles.later}
-        ag04={roles.ag04}
-        ag05={roles.ag05}
-        ag06={roles.ag06}
-        ag07={roles.ag07}
-        ag08={roles.ag08}
-        ag09={roles.ag09}
-        ag10={roles.ag10}
-        ag11={roles.ag11}
-        canApproveCatalog={canApproveCatalog}
-      />
+      <AgentsScreenAgentsStackSupport {...agentsStackSupportArgs(props, roles)} />
     </>
   );
 }

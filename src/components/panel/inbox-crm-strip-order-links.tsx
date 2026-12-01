@@ -1,20 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import type { PhoneOrderChip } from "@/lib/crm-contacts";
 import { orderFocusHref } from "@/lib/store-order";
+import type { InboxCrmStripOrderLinksProps } from "@/components/panel/inbox-crm-strip-order-links-props";
 
 export function InboxCrmStripOrderLinks({
   shownOrders,
   extraOrders,
   phoneKey,
   trailing = false,
-}: {
-  shownOrders: PhoneOrderChip[];
-  extraOrders: number;
-  phoneKey: string;
-  trailing?: boolean;
-}) {
+}: InboxCrmStripOrderLinksProps) {
   const links = (
     <>
       {shownOrders.map((order) => (

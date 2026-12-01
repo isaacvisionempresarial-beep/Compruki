@@ -1,12 +1,8 @@
 import { formatCop } from "@/lib/format";
 import { pct } from "@/components/panel/agents-screen-shared";
-import type { AnalystToolkit } from "@/server/agent-tools";
+import type { AgentsAnalystPanelScenariosBodyProps } from "@/components/panel/agents-analyst-panel-scenarios-body-props";
 
-export function AgentsAnalystPanelScenariosBody({
-  scenarios,
-}: {
-  scenarios: AnalystToolkit["scenarios"];
-}) {
+export function AgentsAnalystPanelScenariosBody({ scenarios }: AgentsAnalystPanelScenariosBodyProps) {
   return (
     <div className="mt-2 overflow-x-auto rounded-[14px] border border-line bg-card">
       <table className="min-w-full text-left text-sm">

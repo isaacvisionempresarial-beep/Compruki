@@ -2,6 +2,7 @@
 
 import type { PublicProduct } from "@/server/catalog-store";
 import type { SendProductQuestionState } from "@/server/product-question-actions";
+import { ProductQuestionHandoffStatus } from "@/components/store/product-question-handoff-status";
 
 export function ProductQuestionHandoff({
   product,
@@ -37,16 +38,7 @@ export function ProductQuestionHandoff({
           </nav>
         </form>
       ) : null}
-      {handoffState.error ? (
-        <p role="alert" className="mt-2 text-xs font-medium text-danger">
-          {handoffState.error}
-        </p>
-      ) : null}
-      {handoffState.message ? (
-        <p role="status" className="mt-2 text-xs font-medium text-accent-strong">
-          {handoffState.message}
-        </p>
-      ) : null}
+      <ProductQuestionHandoffStatus handoffState={handoffState} />
     </>
   );
 }

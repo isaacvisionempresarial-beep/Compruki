@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, type Dispatch, type MutableRefObject, type SetStateAction } from "react";
-import { bundleFromAction, type InboxBundle } from "@/lib/inbox-shared";
-import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
+import { useEffect } from "react";
+import { bundleFromAction } from "@/lib/inbox-shared";
 import { useInboxBundleActionSyncCrmMeta } from "@/components/panel/use-inbox-bundle-action-sync-crm-meta";
+import type { UseInboxBundleActionSyncCrmProps } from "@/components/panel/use-inbox-bundle-action-sync-crm-props";
 
 export function useInboxBundleActionSyncCrm({
   setBundle,
@@ -14,16 +14,7 @@ export function useInboxBundleActionSyncCrm({
   crmStageState,
   crmMetaState,
   crmNoteState,
-}: {
-  setBundle: Dispatch<SetStateAction<InboxBundle>>;
-  crmQueueAdvanceRef: MutableRefObject<(state: InboxActionState, mode: "resolve" | "triage") => void>;
-  crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
-  followState: InboxActionState;
-  resolveFollowState: InboxActionState;
-  crmStageState: InboxActionState;
-  crmMetaState: InboxActionState;
-  crmNoteState: InboxActionState;
-}) {
+}: UseInboxBundleActionSyncCrmProps) {
   useEffect(() => {
     if (!followState.activeId && !followState.ok && !followState.error) return;
     setBundle((prev) => bundleFromAction(prev, followState, "keep"));

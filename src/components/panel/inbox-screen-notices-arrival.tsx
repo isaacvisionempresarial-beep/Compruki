@@ -1,21 +1,14 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
-import { inboxBtn as btn, inboxBtnDark as btnDark, type InboxFilterId } from "@/lib/inbox-shared";
+import { inboxBtn as btn, inboxBtnDark as btnDark } from "@/lib/inbox-shared";
+import type { InboxScreenArrivalNoticeProps } from "@/components/panel/inbox-screen-notices-arrival-props";
 
 export function InboxScreenArrivalNotice({
   arrivalNotice,
   setArrivalNotice,
   setFilter,
   openConversation,
-}: {
-  arrivalNotice: { id: string; name: string; preview: string };
-  setArrivalNotice: Dispatch<
-    SetStateAction<{ id: string; name: string; preview: string } | null>
-  >;
-  setFilter: Dispatch<SetStateAction<InboxFilterId>>;
-  openConversation: (conversationId: string, opts?: { claimIfFree?: boolean }) => void;
-}) {
+}: InboxScreenArrivalNoticeProps) {
   return (
     <div
       role="status"

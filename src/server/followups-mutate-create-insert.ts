@@ -6,6 +6,7 @@ import {
 import { insertFollowupWithoutProColumns } from "@/server/followups-mutate-create-insert-fallback";
 import { followupInsertErrorMessage } from "@/server/followups-mutate-create-insert-error";
 import { insertFollowupWithProColumns } from "@/server/followups-mutate-create-insert-pro";
+import { buildFollowupInsertBase } from "@/server/followups-mutate-create-insert-base";
 
 export async function insertFollowupWithFallback(input: {
   tenantId: string;
@@ -19,16 +20,7 @@ export async function insertFollowupWithFallback(input: {
   dueAt: string | null;
   priority: FollowupPriority;
 }): Promise<{ error: string | null; id: string | null; syncWarning?: string | null }> {
-  const base = {
-    tenant_id: input.tenantId,
-    phone: input.phone,
-    customer_name: input.customerName,
-    order_number: input.orderNumber,
-    note: input.note,
-    stage: input.stage,
-    status: "open",
-    created_by: input.createdBy,
-  };
+  const base = buildFollowupInsertBase(input);
 
   const pro = await insertFollowupWithProColumns({
     tenantId: input.tenantId,

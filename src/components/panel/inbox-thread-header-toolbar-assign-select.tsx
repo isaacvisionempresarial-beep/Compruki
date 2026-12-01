@@ -1,7 +1,6 @@
 "use client";
 
-import { confirmInboxAssignChange } from "@/components/panel/inbox-thread-header-toolbar-assign-confirm";
-import { InboxThreadHeaderToolbarAssignOptions } from "@/components/panel/inbox-thread-header-toolbar-assign-options";
+import { InboxThreadHeaderToolbarAssignSelectForm } from "@/components/panel/inbox-thread-header-toolbar-assign-select-form";
 import { InboxThreadHeaderToolbarAssignTake } from "@/components/panel/inbox-thread-header-toolbar-assign-take";
 import type { InboxThreadHeaderToolbarAssignSelectProps } from "@/components/panel/inbox-thread-header-toolbar-assign-select-props";
 
@@ -16,32 +15,15 @@ export function InboxThreadHeaderToolbarAssignSelect({
 }: InboxThreadHeaderToolbarAssignSelectProps) {
   return (
     <>
-      <form
-        action={assignAction}
-        className="flex shrink-0 items-center gap-1"
-        onSubmit={(event) => {
-          const next = String(new FormData(event.currentTarget).get("assignedTo") || "");
-          if (!active.assignedTo || active.assignedTo === next) return;
-          if (
-            !confirmInboxAssignChange({
-              mode: "change",
-              previousAssigneeId: active.assignedTo,
-              assigneeName,
-              activeFollowup,
-            })
-          ) {
-            event.preventDefault();
-          }
-        }}
-      >
-        <input type="hidden" name="conversationId" value={active.id} />
-        <InboxThreadHeaderToolbarAssignOptions
-          active={active}
-          assigning={assigning}
-          assignees={assignees}
-          actorUserId={actorUserId}
-        />
-      </form>
+      <InboxThreadHeaderToolbarAssignSelectForm
+        active={active}
+        assignAction={assignAction}
+        assigning={assigning}
+        assigneeName={assigneeName}
+        activeFollowup={activeFollowup}
+        assignees={assignees}
+        actorUserId={actorUserId}
+      />
       <InboxThreadHeaderToolbarAssignTake
         active={active}
         assignAction={assignAction}

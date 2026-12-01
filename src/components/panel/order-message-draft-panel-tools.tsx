@@ -1,14 +1,8 @@
 "use client";
 
-export function OrderMessageDraftPanelTools({
-  copied,
-  waHref,
-  onCopy,
-}: {
-  copied: "ok" | "fail" | null;
-  waHref: string | null;
-  onCopy: () => void;
-}) {
+import type { OrderMessageDraftPanelToolsProps } from "@/components/panel/order-message-draft-panel-tools-props";
+
+export function OrderMessageDraftPanelTools({ copied, waHref, onCopy }: OrderMessageDraftPanelToolsProps) {
   return (
     <>
       <nav aria-label="Herramientas" className="mt-2 flex flex-wrap items-center gap-2">

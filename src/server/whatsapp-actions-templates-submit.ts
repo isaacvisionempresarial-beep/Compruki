@@ -1,16 +1,15 @@
 import { assertPanelAccess, hasPermission } from "@/server/panel-auth";
-import {
-  listRecentWhatsAppMessages,
-  readWhatsAppConnection,
-} from "@/server/whatsapp/connection";
 import { metaWaConfigured, requireMetaWaEnv } from "@/server/whatsapp/env";
-import { createWhatsAppTemplate, listWhatsAppTemplates } from "@/server/whatsapp/meta-client";
-import { loadManagedTemplates } from "@/server/whatsapp-actions-load";
+import { createWhatsAppTemplate } from "@/server/whatsapp/meta-client";
 import { parseWhatsAppTemplateForm } from "@/server/whatsapp-actions-templates-parse";
 import {
   emptyWhatsAppActionState,
   type WhatsAppActionState,
 } from "@/server/whatsapp-actions-types";
+import {
+  buildTemplateSubmitError,
+  buildTemplateSubmitSuccess,
+} from "@/server/whatsapp-actions-templates-submit-result";
 
 export async function submitWhatsAppTemplateAction(
   _state: WhatsAppActionState,
@@ -30,26 +29,12 @@ export async function submitWhatsAppTemplateAction(
   try {
     const env = requireMetaWaEnv();
     const created = await createWhatsAppTemplate(env, parsed);
-    const templates = await listWhatsAppTemplates(env).catch(() => []);
-    const [connection, recent] = await Promise.all([
-      readWhatsAppConnection(access.tenantId),
-      listRecentWhatsAppMessages(access.tenantId, 25),
-    ]);
-    return {
-      error: null,
-      ok: `Plantilla «${created.name}» enviada a Meta (pendiente de aprobación).`,
-      connection,
-      templates,
-      recent,
-    };
+    return buildTemplateSubmitSuccess({
+      tenantId: access.tenantId,
+      env,
+      createdName: created.name,
+    });
   } catch (error) {
-    const templates = await loadManagedTemplates();
-    return {
-      error: error instanceof Error ? error.message : "No se pudo enviar la plantilla a Meta.",
-      ok: null,
-      connection: await readWhatsAppConnection(access.tenantId),
-      templates,
-      recent: await listRecentWhatsAppMessages(access.tenantId, 25),
-    };
+    return buildTemplateSubmitError(access.tenantId, error);
   }
 }

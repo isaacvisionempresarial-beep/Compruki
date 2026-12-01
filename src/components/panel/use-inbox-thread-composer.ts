@@ -1,13 +1,9 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { type QuickReplyCategory } from "@/lib/inbox-quick-replies";
 import type { UseInboxThreadComposerInput } from "@/components/panel/use-inbox-thread-composer-types";
-import { buildCustomerWindow } from "@/components/panel/use-inbox-thread-composer-window";
-import { useInboxThreadComposerEffects } from "@/components/panel/use-inbox-thread-composer-effects";
-import { useInboxThreadComposerTyping } from "@/components/panel/use-inbox-thread-composer-typing";
+import { useInboxThreadComposerRuntime } from "@/components/panel/use-inbox-thread-composer-runtime";
+import { useInboxThreadComposerState } from "@/components/panel/use-inbox-thread-composer-state";
 
-/** Composer, ventana 24h del cliente e indicador de escritura. */
 export function useInboxThreadComposer({
   activeId,
   messages,
@@ -16,42 +12,17 @@ export function useInboxThreadComposer({
   draftState,
   typingAction,
 }: UseInboxThreadComposerInput) {
-  const composerRef = useRef<HTMLTextAreaElement>(null);
-  const [composerKey, setComposerKey] = useState(0);
-  const [draft, setDraft] = useState("");
-  const [quickCategory, setQuickCategory] = useState<QuickReplyCategory | "">("");
-  const [quickReplyId, setQuickReplyId] = useState("");
-
-  const customerWindow = useMemo(
-    () => buildCustomerWindow(messages, nowTick),
-    [messages, nowTick],
-  );
-  const withinCustomerWindow = customerWindow.open;
-
-  useInboxThreadComposerEffects({
+  const { setComposerKey, ...state } = useInboxThreadComposerState(messages, nowTick);
+  const maybeSignalTyping = useInboxThreadComposerRuntime({
+    activeId,
     sendState,
     draftState,
-    activeId,
-    composerKey,
+    typingAction,
     setComposerKey,
-    setDraft,
-    composerRef,
-    withinCustomerWindow,
+    composerKey: state.composerKey,
+    setDraft: state.setDraft,
+    composerRef: state.composerRef,
+    withinCustomerWindow: state.withinCustomerWindow,
   });
-
-  const maybeSignalTyping = useInboxThreadComposerTyping(activeId, withinCustomerWindow, typingAction);
-
-  return {
-    composerRef,
-    composerKey,
-    draft,
-    setDraft,
-    quickCategory,
-    setQuickCategory,
-    quickReplyId,
-    setQuickReplyId,
-    customerWindow,
-    withinCustomerWindow,
-    maybeSignalTyping,
-  };
+  return { ...state, maybeSignalTyping };
 }

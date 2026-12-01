@@ -2,8 +2,8 @@ import { formatCop } from "@/lib/format";
 import {
   orderRealizedMargin,
   previewMarginsWithFreight,
-  type StoreOrder,
 } from "@/lib/store-order";
+import type { FreightFormPreviewsInput } from "@/components/panel/order-panel-money-freight-derived-preview-props";
 
 export function freightFormPreviews({
   order,
@@ -16,18 +16,7 @@ export function freightFormPreviews({
   shipAmount,
   collectionAmount,
   showCollection,
-}: {
-  order: StoreOrder;
-  showShipping: boolean;
-  showReturn: boolean;
-  withoutCost: boolean;
-  canSaveReturn: boolean;
-  canSaveDelivered: boolean;
-  returnAmount: number | null;
-  shipAmount: number | null;
-  collectionAmount: number | null;
-  showCollection: boolean;
-}) {
+}: FreightFormPreviewsInput) {
   const currentRealized = orderRealizedMargin(order);
   const draftFreight =
     showReturn && canSaveReturn

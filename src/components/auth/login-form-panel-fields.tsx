@@ -3,6 +3,7 @@
 import { initialState, inputClass, LoginField } from "@/components/auth/login-screen-shared";
 import { LoginFormPanelFieldsFooter } from "@/components/auth/login-form-panel-fields-footer";
 import { LoginFormPanelFieldsPassword } from "@/components/auth/login-form-panel-fields-password";
+import { LoginFormPanelFieldsSubmit } from "@/components/auth/login-form-panel-fields-submit";
 import { signIn } from "@/server/auth";
 import { useActionState, useState } from "react";
 
@@ -28,30 +29,17 @@ export function LoginFormPanelFields({ onRecover }: { onRecover: () => void }) {
           className={inputClass}
         />
       </LoginField>
-
       <LoginFormPanelFieldsPassword
         visible={visible}
         onToggleVisible={() => setVisible((current) => !current)}
         hasError={Boolean(state.error)}
       />
-
       {state.error ? (
         <p id="login-error" role="alert" className="rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">
           {state.error}
         </p>
       ) : null}
-
-      <button
-        type="submit"
-        title="Entrar no cobra ni cambia pedidos."
-        className={`mt-2 inline-flex h-11 w-full items-center justify-center rounded-[12px] bg-primary text-sm font-semibold text-on-dark transition-colors hover:bg-primary-soft active:bg-primary-dark ${
-          pending ? "disabled:cursor-wait" : "disabled:cursor-not-allowed disabled:opacity-55"
-        }`}
-        disabled={pending}
-      >
-        {pending ? "Entrando…" : "Entrar al panel"}
-      </button>
-
+      <LoginFormPanelFieldsSubmit pending={pending} />
       <LoginFormPanelFieldsFooter onRecover={onRecover} />
     </form>
   );

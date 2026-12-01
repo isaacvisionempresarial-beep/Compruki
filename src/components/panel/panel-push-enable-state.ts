@@ -1,38 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  panelPushIsSubscribed,
-  panelPushSupported,
-  subscribePanelPush,
-  unsubscribePanelPush,
-} from "@/lib/panel-push";
+import { useState } from "react";
+import { subscribePanelPush, unsubscribePanelPush } from "@/lib/panel-push";
+import { usePanelPushEnableInit } from "@/components/panel/panel-push-enable-state-init";
 
 export type PanelPushStatus = "loading" | "unsupported" | "off" | "on" | "busy";
 
 export function usePanelPushEnable() {
   const [status, setStatus] = useState<PanelPushStatus>("loading");
   const [hint, setHint] = useState("");
-
-  useEffect(() => {
-    if (!panelPushSupported()) {
-      setStatus("unsupported");
-      return;
-    }
-    let cancelled = false;
-    void panelPushIsSubscribed()
-      .then((on) => {
-        if (cancelled) return;
-        setStatus(on ? "on" : "off");
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setStatus("off");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  usePanelPushEnableInit(setStatus);
 
   async function toggle() {
     if (status === "busy" || status === "loading" || status === "unsupported") return;

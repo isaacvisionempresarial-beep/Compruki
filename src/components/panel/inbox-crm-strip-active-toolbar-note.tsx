@@ -1,23 +1,16 @@
 "use client";
 
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import { cx } from "@/lib/cx";
 import { inboxCtrl as ctrl } from "@/lib/inbox-shared";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-
-type ActionFn = (payload: FormData) => void;
+import { inboxCrmStripActiveToolbarNoteDefault } from "@/components/panel/inbox-crm-strip-active-toolbar-note-derived";
+import type { InboxCrmStripActiveToolbarNoteProps } from "@/components/panel/inbox-crm-strip-active-toolbar-note-props";
 
 export function InboxCrmStripActiveToolbarNote({
   active,
   activeFollowup,
   crmNoteAction,
   savingCrmNote,
-}: {
-  active: InboxConversation | null;
-  activeFollowup: PhoneFollowupChip;
-  crmNoteAction: ActionFn;
-  savingCrmNote: boolean;
-}) {
+}: InboxCrmStripActiveToolbarNoteProps) {
   return (
     <form
       action={crmNoteAction}
@@ -32,13 +25,7 @@ export function InboxCrmStripActiveToolbarNote({
       <input type="hidden" name="followupId" value={activeFollowup.id} />
       <input
         name="note"
-        defaultValue={
-          /^(seguimiento whatsapp|mensaje entrante por whatsapp|hola|hols)[\s!.?]*$/i.test(
-            activeFollowup.note.trim(),
-          )
-            ? ""
-            : activeFollowup.note
-        }
+        defaultValue={inboxCrmStripActiveToolbarNoteDefault(activeFollowup.note)}
         key={`${activeFollowup.id}-note-${activeFollowup.note}`}
         maxLength={400}
         placeholder="Nota…"

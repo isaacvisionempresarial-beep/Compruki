@@ -1,15 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
-import { verifyInitial } from "@/components/panel/whatsapp-screen-shared";
 import { whatsappScreenDerived } from "@/components/panel/whatsapp-screen-derived";
-import {
-  refreshWhatsAppTemplatesAction,
-  sendWhatsAppTestAction,
-  submitWhatsAppTemplateAction,
-  verifyWhatsAppConnectionAction,
-  type WhatsAppTemplateRow,
-} from "@/server/whatsapp-actions";
+import { useWhatsAppScreenActionStates } from "@/components/panel/use-whatsapp-screen-action-states";
+import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 import type { RecentWaMessage, WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
 export function useWhatsAppScreenActions(
@@ -17,38 +10,28 @@ export function useWhatsAppScreenActions(
   initialRecent: RecentWaMessage[],
   initialTemplates: WhatsAppTemplateRow[],
 ) {
-  const [verifyState, verifyAction, verifying] = useActionState(
-    verifyWhatsAppConnectionAction,
-    verifyInitial,
-  );
-  const [sendState, sendAction, sending] = useActionState(sendWhatsAppTestAction, verifyInitial);
-  const [tplState, tplAction, tplBusy] = useActionState(submitWhatsAppTemplateAction, verifyInitial);
-  const [listState, listAction, listing] = useActionState(
-    refreshWhatsAppTemplatesAction,
-    verifyInitial,
-  );
-
+  const states = useWhatsAppScreenActionStates();
   const derived = whatsappScreenDerived(
     initialConnection,
     initialRecent,
     initialTemplates,
-    verifyState,
-    sendState,
-    tplState,
-    listState,
+    states.verifyState,
+    states.sendState,
+    states.tplState,
+    states.listState,
   );
 
   return {
     ...derived,
-    verifyAction,
-    verifying,
-    sendAction,
-    sending,
-    tplAction,
-    tplBusy,
-    tplState,
-    listAction,
-    listing,
-    listState,
+    verifyAction: states.verifyAction,
+    verifying: states.verifying,
+    sendAction: states.sendAction,
+    sending: states.sending,
+    tplAction: states.tplAction,
+    tplBusy: states.tplBusy,
+    tplState: states.tplState,
+    listAction: states.listAction,
+    listing: states.listing,
+    listState: states.listState,
   };
 }

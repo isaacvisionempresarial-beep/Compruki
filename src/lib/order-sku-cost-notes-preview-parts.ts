@@ -1,4 +1,3 @@
-import type { OrderStatus } from "@/lib/demo-data";
 import {
   adoptSkuCosts,
   orderMargin,
@@ -8,16 +7,9 @@ import {
 } from "@/lib/order-costs";
 import type { SkuCostLine, SkuCostOrder } from "@/lib/order-sku-cost-types";
 import { buildCostPreviewParts } from "@/lib/order-sku-cost-notes-preview-parts-build";
+import type { CostPreviewOrder } from "@/lib/order-sku-cost-notes-preview-parts-type";
 
-export type CostPreviewOrder = {
-  number: string;
-  status?: OrderStatus;
-  collected?: boolean;
-  total?: number;
-  actualShipping?: number;
-  collectionCost?: number;
-  lines: Array<Pick<SkuCostLine, "sku" | "unitPrice" | "unitCost" | "unitShipping" | "unitCommissions"> & Partial<Pick<SkuCostLine, "quantity" | "title">>>;
-};
+export type { CostPreviewOrder } from "@/lib/order-sku-cost-notes-preview-parts-type";
 
 export function costPreviewParts(orders: CostPreviewOrder[], sku: string, guide: CostGuide, place: string) {
   const margins: Array<{ number: string; before: number | null; after: number }> = [];

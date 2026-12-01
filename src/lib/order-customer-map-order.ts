@@ -1,27 +1,8 @@
-import type { OrderStatus } from "@/lib/demo-data";
 import { cancelledByCustomer } from "@/lib/order-flags";
-import type { CustomerOrder, CustomerOrderLine } from "@/lib/order-customer-types";
+import type { CustomerOrder } from "@/lib/order-customer-types";
+import type { CustomerOrderInput } from "@/lib/order-customer-map-order-input";
 
-export function toCustomerOrder(order: {
-  id: string;
-  number: string;
-  status: OrderStatus;
-  createdAt: string;
-  customerName: string;
-  phone: string;
-  document?: string;
-  city: string;
-  department?: string;
-  address: string;
-  reference: string;
-  customerReason?: string;
-  buyerNote?: string;
-  collected: boolean;
-  history?: Array<{ summary: string }>;
-  lines: CustomerOrderLine[];
-  total: number;
-  payment: "contra_entrega";
-}): CustomerOrder {
+export function toCustomerOrder(order: CustomerOrderInput): CustomerOrder {
   return {
     id: order.id,
     number: order.number,

@@ -1,9 +1,9 @@
 "use client";
 
-import type { CatalogProduct } from "@/lib/catalog";
 import { pendingSizeHoldPhrase } from "@/lib/store-order";
 import { ProductMarks } from "@/components/panel/catalog-shared";
 import { CatalogProductRowIdentityNav } from "@/components/panel/catalog-product-row-identity-nav";
+import type { CatalogProductRowIdentityProps } from "@/components/panel/catalog-product-row-identity-props";
 
 export function CatalogProductRowIdentity({
   product,
@@ -12,14 +12,7 @@ export function CatalogProductRowIdentity({
   openQuestionCount,
   hasOrders,
   canManageCommerce,
-}: {
-  product: CatalogProduct;
-  meta: string;
-  hold: { orders: number; kind: "talla" | "tamano" } | null;
-  openQuestionCount: number;
-  hasOrders: boolean;
-  canManageCommerce: boolean;
-}) {
+}: CatalogProductRowIdentityProps) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
       <div className="min-w-0">

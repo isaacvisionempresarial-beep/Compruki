@@ -1,7 +1,7 @@
 "use client";
 
 import { cx } from "@/lib/cx";
-import { isCrmNavFilter } from "@/lib/inbox-shared";
+import { inboxAsideFilterTabButtonClassName } from "@/components/panel/inbox-aside-filter-tabs-button-derived";
 import type { InboxAsideFilterTabButtonProps } from "@/components/panel/inbox-aside-filter-tabs-button-props";
 
 export function InboxAsideFilterTabButton({
@@ -19,22 +19,7 @@ export function InboxAsideFilterTabButton({
       aria-selected={filter === id}
       onClick={() => navigateInboxFilter(id)}
       title={count > 0 ? `${title} (${count})` : title}
-      className={cx(
-        "flex h-7 min-w-0 flex-col items-center justify-center rounded-[5px] px-0.5 leading-none",
-        filter === id
-          ? id === "urgent" || id === "overdue"
-            ? "bg-danger text-canvas"
-            : id === "template" || id === "bot" || isCrmNavFilter(id)
-              ? "bg-warning text-canvas"
-              : "bg-ink text-canvas"
-          : id === "urgent" && count > 0
-            ? "bg-danger-tint text-danger"
-            : id === "overdue" && count > 0
-              ? "bg-danger-tint text-danger"
-              : (id === "template" || id === "bot" || isCrmNavFilter(id)) && count > 0
-                ? "bg-warning-tint text-warning"
-                : "bg-subtle text-muted hover:text-ink",
-      )}
+      className={inboxAsideFilterTabButtonClassName(id, filter, count)}
     >
       <span className="max-w-full truncate text-[9px] font-semibold">{label}</span>
       {count > 0 ? (

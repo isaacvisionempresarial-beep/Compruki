@@ -2,6 +2,7 @@
 
 import { useInboxScreenActiveThreadFeedbackHotkeys } from "@/components/panel/use-inbox-screen-active-thread-feedback-hotkeys";
 import { useInboxScreenActiveThreadState } from "@/components/panel/use-inbox-screen-active-thread-state";
+import { buildInboxScreenActiveThreadUiFeedbackArgs } from "@/components/panel/use-inbox-screen-active-thread-ui-feedback-args";
 import type { UseInboxScreenActiveThreadUiInput } from "@/components/panel/use-inbox-screen-active-thread-ui-types";
 
 export type { UseInboxScreenActiveThreadUiInput } from "@/components/panel/use-inbox-screen-active-thread-ui-types";
@@ -20,40 +21,9 @@ export function useInboxScreenActiveThreadUi(input: UseInboxScreenActiveThreadUi
     setBrokenMediaIds: input.setBrokenMediaIds,
   });
 
-  const feedback = useInboxScreenActiveThreadFeedbackHotkeys({
-    bootError: input.bootError,
-    sendState: input.sendState,
-    draftState: input.draftState,
-    resolveFollowState: input.resolveFollowState,
-    crmStageState: input.crmStageState,
-    crmMetaState: input.crmMetaState,
-    crmNoteState: input.crmNoteState,
-    openState: input.openState,
-    stageState: input.stageState,
-    assignState: input.assignState,
-    takeOverState: input.takeOverState,
-    renameState: input.renameState,
-    followState: input.followState,
-    readState: input.readState,
-    selectState: input.selectState,
-    threadQuery: threadState.threadQuery,
-    setThreadQuery: threadState.setThreadQuery,
-    arrivalNotice: input.arrivalNotice,
-    setArrivalNotice: input.setArrivalNotice,
-    active: input.active,
-    activeFollowup: input.activeFollowup,
-    resolvingFollow: input.resolvingFollow,
-    resolveFollowAction: input.resolveFollowAction,
-    createCrmHoy: input.createCrmHoy,
-    createCrmTomorrow: input.createCrmTomorrow,
-    advanceActiveCrmStage: input.advanceActiveCrmStage,
-    markActiveCrmHigh: input.markActiveCrmHigh,
-    snoozeActiveCrm: input.snoozeActiveCrm,
-    nextReply: input.nextReply,
-    prevReply: input.prevReply,
-    openNextReply: input.openNextReply,
-    openPrevReply: input.openPrevReply,
-  });
+  const feedback = useInboxScreenActiveThreadFeedbackHotkeys(
+    buildInboxScreenActiveThreadUiFeedbackArgs(input, threadState),
+  );
 
   return { ...threadState, ...feedback };
 }

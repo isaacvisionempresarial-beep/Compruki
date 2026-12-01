@@ -1,8 +1,8 @@
 import { isFollowupStageId, type FollowupStageId } from "@/lib/crm-pipeline";
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { missingCrmProColumn, type SyncResult } from "@/server/followups-core";
+import type { SyncResult } from "@/server/followups-core";
 import { filterSoftSyncIds } from "@/server/followups-pipeline-sync-soft-filter";
 import { updateFollowupIdsWithStageFallback } from "@/server/followups-pipeline-sync-soft-update";
+import { listOpenFollowupsForSoftSync } from "@/server/followups-pipeline-sync-soft-list";
 
 export async function syncOpenFollowupsSoft(input: {
   tenantId: string;
@@ -21,27 +21,15 @@ export async function syncOpenFollowupsSoft(input: {
     Boolean(input.stage && isFollowupStageId(input.stage)) &&
     (input.stageScope ?? "all") === "soft";
 
-  const supabase = createAdminSupabase();
-  const listed = await supabase
-    .from("followup_tasks")
-    .select("id, assigned_to, stage")
-    .eq("tenant_id", input.tenantId)
-    .eq("status", "open")
-    .in("phone", input.phones);
-  if (listed.error) {
-    if (missingCrmProColumn(listed.error.message) && input.patch.stage && !softStage) {
-      const fallback = await supabase
-        .from("followup_tasks")
-        .update({ stage: input.patch.stage })
-        .eq("tenant_id", input.tenantId)
-        .eq("status", "open")
-        .in("phone", input.phones);
-      if (fallback.error) return { error: fallback.error.message };
-      return { error: null };
-    }
-    return { error: listed.error.message };
-  }
-  const ids = filterSoftSyncIds(listed.data ?? [], {
+  const listed = await listOpenFollowupsForSoftSync({
+    tenantId: input.tenantId,
+    phones: input.phones,
+    patch: input.patch,
+    softStage,
+  });
+  if ("error" in listed) return listed;
+
+  const ids = filterSoftSyncIds(listed.rows, {
     softAssign,
     softStage,
     previousAssignedTo: input.previousAssignedTo,

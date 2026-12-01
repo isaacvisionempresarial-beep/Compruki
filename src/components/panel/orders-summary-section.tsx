@@ -1,13 +1,6 @@
 import { CloseSheet } from "@/components/panel/close-sheet";
 import { OrdersSummaryCards } from "@/components/panel/orders-summary-cards";
-import {
-  type CloseBasis,
-  type CostGuide,
-  type OrderSpan,
-  type PriceGuide,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import type { OrdersSummarySectionProps } from "@/components/panel/orders-summary-section-props";
 
 export function OrdersSummarySection({
   spanOrders,
@@ -18,16 +11,7 @@ export function OrdersSummarySection({
   priceGuides,
   costGuides,
   periodShift,
-}: {
-  spanOrders: StoreOrder[];
-  orders: StoreOrder[];
-  span: OrderSpan;
-  basis: CloseBasis;
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
-  costGuides: CostGuide[];
-  periodShift: string | null;
-}) {
+}: OrdersSummarySectionProps) {
   return (
     <section className="mt-5" aria-labelledby="cifras-periodo">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cuenta</p>

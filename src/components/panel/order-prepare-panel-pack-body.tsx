@@ -1,27 +1,15 @@
-import type { OrderPreparePack } from "@/server/agent-order-prepare";
+import { OrderPreparePanelPackBodyBlockers } from "@/components/panel/order-prepare-panel-pack-body-blockers";
 import { OrderPreparePanelPackBodyCopyStatus } from "@/components/panel/order-prepare-panel-pack-body-copy-status";
+import type { OrderPreparePanelPackBodyProps } from "@/components/panel/order-prepare-panel-pack-body-props";
 
 export function OrderPreparePanelPackBody({
   pack,
   copied,
   onCopyHandoff,
-}: {
-  pack: OrderPreparePack;
-  copied: "ok" | "fail" | null;
-  onCopyHandoff: () => void;
-}) {
+}: OrderPreparePanelPackBodyProps) {
   return (
     <>
-      {pack.blockers.length > 0 ? (
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.08em] text-warning uppercase">Bloqueos</p>
-          <ul className="mt-1 space-y-1 text-sm text-warning">
-            {pack.blockers.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <OrderPreparePanelPackBodyBlockers pack={pack} />
       <div>
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Checklist</p>
         <ul className="mt-1 space-y-1.5 text-sm text-muted">
