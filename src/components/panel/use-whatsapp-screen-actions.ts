@@ -8,11 +8,9 @@ import type { RecentWaMessage, WhatsAppConnectionState } from "@/server/whatsapp
 export function useWhatsAppScreenActions( initialConnection: WhatsAppConnectionState, initialRecent: RecentWaMessage[], initialTemplates: WhatsAppTemplateRow[] ) {
   const states = useWhatsAppScreenActionStates();
   const derived = whatsappScreenDerived(initialConnection, initialRecent, initialTemplates, states.verifyState, states.sendState, states.tplState, states.listState);
-
   return {
     ...derived,
     verifyAction: states.verifyAction, verifying: states.verifying, sendAction: states.sendAction, sending: states.sending,
-    tplAction: states.tplAction, tplBusy: states.tplBusy, tplState: states.tplState,
-    listAction: states.listAction, listing: states.listing, listState: states.listState,
+    tplAction: states.tplAction, tplBusy: states.tplBusy, tplState: states.tplState, listAction: states.listAction, listing: states.listing, listState: states.listState,
   };
 }

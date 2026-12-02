@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import type { StoreOrder } from "@/lib/store-order";
+import { useState } from "react"; import type { StoreOrder } from "@/lib/store-order";
 import type { LinesFormLine } from "@/components/panel/order-panel-lines-form-derived";
 
 const toLines = (order: StoreOrder): LinesFormLine[] => order.lines.map((line) => ({ ...line, sourceVariant: line.variant ?? "", quantity: String(line.quantity) }));
@@ -15,5 +14,4 @@ export function useOrderPanelLinesFormSync(order: StoreOrder, linesState: { orde
   const errorToken = linesState.orderId === order.id && linesState.error ? String(linesState.error) : "";
   const [syncedError, setSyncedError] = useState(errorToken);
   if (errorToken !== syncedError) { setSyncedError(errorToken); if (errorToken) setChoiceEpoch((value) => value + 1); }
-  return { lines, setLines, choiceEpoch, signature };
-}
+  return { lines, setLines, choiceEpoch, signature }; }

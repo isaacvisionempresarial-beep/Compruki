@@ -1,20 +1,12 @@
 import type { PublicProduct } from "@/server/catalog-store";
 import { ProductBuyBoxIntroPrice } from "@/components/store/product-buy-box-intro-price";
-
+import { ProductBuyBoxIntroDescription } from "@/components/store/product-buy-box-intro-description";
 type Props = { product: PublicProduct; descriptionParagraphs: string[]; descriptionIsLong: boolean };
-
 export function ProductBuyBoxIntro({ product, descriptionParagraphs, descriptionIsLong }: Props) {
   return (
     <>
       <p className="text-[10px] font-bold tracking-[0.1em] text-accent-strong uppercase">{product.category ? product.category : "Ficha"}</p><h1 className="store-display mt-2 text-[1.75rem] leading-[1.15] font-extrabold tracking-[-0.03em] sm:text-[2rem]">{product.title}</h1><p className="mt-1 text-xs text-muted">SKU {product.sku}</p>
-      {descriptionParagraphs.length > 0 ? (
-        <>
-          <p className="mt-2 text-sm leading-5 text-muted">{descriptionIsLong ? descriptionParagraphs[0] : product.description.trim()}</p>
-          {descriptionIsLong ? <nav aria-label="Vista" className="mt-2 flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span><a href="#descripcion" title="Leerla no cambia el precio publicado ni crea un pedido." className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Leer la descripción completa</a></nav> : null}
-          <p className="mt-1 text-xs leading-5 text-muted">Leerla no cambia el precio publicado ni crea un pedido.</p>
-        </>
-      ) : null}
-
+      <ProductBuyBoxIntroDescription product={product} descriptionParagraphs={descriptionParagraphs} descriptionIsLong={descriptionIsLong} />
       <ProductBuyBoxIntroPrice price={product.price} />
     </>
   );

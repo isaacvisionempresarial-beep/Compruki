@@ -11,10 +11,6 @@ export function mapFaqRow(row: Record<string, unknown>): TenantFaqEntry {
   };
 }
 
-export function missingFaqTable(message: string) {
-  return /tenant_faq_entries|schema cache|does not exist/i.test(message);
-}
+export function missingFaqTable(message: string) { return /tenant_faq_entries|schema cache|does not exist/i.test(message); }
 
-export function foldFaqText(raw: string) {
-  return raw.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-}
+export function foldFaqText(raw: string) { return raw.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase(); }

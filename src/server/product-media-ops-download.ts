@@ -5,8 +5,7 @@ import { PRODUCT_MEDIA_BUCKET, localAssetPath, mediaObjectKey, type MediaContent
 import { downloadAlternateMediaType } from "@/server/product-media-ops-download-alt";
 
 export async function downloadProductMedia(productId: string, assetId: string, contentType: MediaContentType): Promise<{ type: MediaContentType; bytes: Buffer } | null> {
-  const tenantId = await getPilotTenantId();
-  const key = mediaObjectKey(tenantId, productId, assetId, contentType);
+  const tenantId = await getPilotTenantId(); const key = mediaObjectKey(tenantId, productId, assetId, contentType);
   const { data, error } = await createAdminSupabase().storage.from(PRODUCT_MEDIA_BUCKET).download(key);
   if (!error && data) return { type: contentType, bytes: Buffer.from(await data.arrayBuffer()) };
   // Fallback: archivos locales del piloto mientras se migra.

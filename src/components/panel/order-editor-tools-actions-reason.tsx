@@ -4,9 +4,7 @@ import { needsCustomerReason, type StoreOrder } from "@/lib/store-order";
 type ActionFn = (payload: FormData) => void;
 type ActionItem = ReturnType<typeof import("@/lib/store-order").actionsFor>[number];
 
-export function OrderEditorToolsActionsReason({ order, actions, action, pending, error }: {
-  order: StoreOrder; actions: ActionItem[]; action: ActionFn; pending: boolean; error: string | null;
-}) {
+export function OrderEditorToolsActionsReason({ order, actions, action, pending, error }: { order: StoreOrder; actions: ActionItem[]; action: ActionFn; pending: boolean; error: string | null }) {
   const reasonActions = actions.filter((item) => needsCustomerReason(item.id));
   if (reasonActions.length === 0) return null;
   return (

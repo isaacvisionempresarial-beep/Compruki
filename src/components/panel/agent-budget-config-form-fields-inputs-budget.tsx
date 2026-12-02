@@ -2,10 +2,7 @@ export function AgentBudgetConfigFormFieldsInputsBudget({ budget, canEdit }: { b
   return (
     <label className="block">
       <span className="mb-1 block text-sm font-semibold">Tope mensual (COP)</span>
-      <input
-        name="monthlyBudgetCop"
-        type="number"
-        min={0}
+      <input name="monthlyBudgetCop" type="number" min={0}
         step={1000}
         defaultValue={budget}
         disabled={!canEdit}

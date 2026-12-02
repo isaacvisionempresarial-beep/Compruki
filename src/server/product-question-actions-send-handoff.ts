@@ -7,11 +7,8 @@ export async function createProductQuestionHandoff(sku: string, question: string
   const created = await createProductQuestion({ productSku: sku, question, autoReply });
   if (created.error) return { error: created.error, message: null };
   if (!created.duplicate) {
-    await recordAgentRun({ agentId: "AG-05", status: "succeeded", costEstimateCop: 0, summary: `Handoff humano · sin modelo público · ${sku} · ${question.slice(0, 100)}` });
-    const encoded = encodeURIComponent(sku);
+    await recordAgentRun({ agentId: "AG-05", status: "succeeded", costEstimateCop: 0, summary: `Handoff humano · sin modelo público · ${sku} · ${question.slice(0, 100)}` }); const encoded = encodeURIComponent(sku);
     for (const path of ["/panel", "/panel/agentes", "/panel/catalogo", `/panel/catalogo/${encoded}`, `/tienda/producto/${encoded}`]) revalidatePath(path);
   }
-  return {
-    error: null, message: created.duplicate ? "Esa pregunta ya está en la bandeja de la tienda. La revisan cuando puedan. No crea pedido ni cobra." : "Quedó en la bandeja de la tienda. La revisan cuando puedan. No crea pedido ni cobra.",
-  };
+  return { error: null, message: created.duplicate ? "Esa pregunta ya está en la bandeja de la tienda. La revisan cuando puedan. No crea pedido ni cobra." : "Quedó en la bandeja de la tienda. La revisan cuando puedan. No crea pedido ni cobra." };
 }

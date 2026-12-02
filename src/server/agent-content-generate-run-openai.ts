@@ -11,6 +11,5 @@ export async function generateContentDraftsOpenAI(facts: ProductFacts): Promise<
     const parsed = completion.ok ? parseOpenAIDrafts(completion.text, facts) : null;
     pack = completion.ok && parsed ? { facts, drafts: parsed, costEstimateCop: completion.costEstimateCop, via: "openai" } : templatePack(facts);
   } catch { pack = templatePack(facts); }
-  rememberContentPreview(facts.sku, pack);
-  return pack;
+  rememberContentPreview(facts.sku, pack); return pack;
 }

@@ -11,11 +11,7 @@ export function monthStartIso() {
 
 export function agentDeniedRedirect(agentId: string, reason: string, extra: Record<string, string | undefined> = {}) {
   const sp = new URLSearchParams();
-  for (const [key, value] of Object.entries(extra)) {
-    const trimmed = value?.trim();
-    if (trimmed) sp.set(key, trimmed);
-  }
-  sp.set("agente", agentId);
-  sp.set("agenteError", reason.slice(0, 280));
+  for (const [key, value] of Object.entries(extra)) if (value?.trim()) sp.set(key, value.trim());
+  sp.set("agente", agentId); sp.set("agenteError", reason.slice(0, 280));
   return `/panel/agentes?${sp.toString()}`;
 }

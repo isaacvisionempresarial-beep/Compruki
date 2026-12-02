@@ -9,13 +9,7 @@ export function CheckoutScreenFormHidden({ checkout }: { checkout: Checkout }) {
     <>
       <input type="hidden" name="idempotencyKey" value={checkout.idempotencyKey} />
       <input type="hidden" name="lines" value={JSON.stringify(checkout.payload)} />
-      <input
-        type="hidden"
-        name="campaignSkus"
-        value={JSON.stringify(
-          checkout.payload.filter((line) => checkout.campaignSkus.includes(line.sku)).map((line) => line.sku),
-        )}
-      />
+      <input type="hidden" name="campaignSkus" value={JSON.stringify(checkout.payload.filter((line) => checkout.campaignSkus.includes(line.sku)).map((line) => line.sku))} />
     </>
   );
 }

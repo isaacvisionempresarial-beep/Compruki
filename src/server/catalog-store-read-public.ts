@@ -6,9 +6,7 @@ export async function listPublicProducts(): Promise<PublicProduct[]> {
   return (await listProducts()).filter((product) => product.published).map(toPublicProduct).sort((a, b) => a.title.localeCompare(b.title, "es"));
 }
 export async function listOrderableProducts(): Promise<OrderableProduct[]> {
-  return (await listProducts()).filter((product) => product.published && product.available)
-    .map((product) => ({ sku: product.sku, title: product.title, price: product.price, variants: product.variants, sizeKind: product.sizeKind ?? null }))
-    .sort((a, b) => a.title.localeCompare(b.title, "es"));
+  return (await listProducts()).filter((product) => product.published && product.available).map((product) => ({ sku: product.sku, title: product.title, price: product.price, variants: product.variants, sizeKind: product.sizeKind ?? null })).sort((a, b) => a.title.localeCompare(b.title, "es"));
 }
 export async function getPublicProduct(sku: string) {
   const product = (await readProducts()).find((item) => item.published && item.sku === sku.toUpperCase());

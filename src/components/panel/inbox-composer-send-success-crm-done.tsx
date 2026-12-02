@@ -14,7 +14,4 @@ export function InboxComposerSendSuccessCrmDone({ active, activeFollowup, resolv
         if (!active?.id || !activeFollowup || resolvingFollow) return;
         const fd = new FormData(); fd.set("conversationId", active.id); fd.set("followupId", activeFollowup.id); fd.set("status", "done");
         startTransition(() => resolveFollowAction(fd));
-      }}
-    >{resolvingFollow ? "…" : "Hecho"}</button>
-  );
-}
+      }} >{resolvingFollow ? "…" : "Hecho"}</button> ); }

@@ -1,14 +1,7 @@
 import type { OrderEditorProps } from "@/components/panel/order-editor-screen-props";
 import { hasPermission } from "@/server/panel-auth";
-import type { loadOrderPageData } from "@/app/panel/pedidos/[number]/order-page-load";
-import type { resolveOrderPageAgentPreviews } from "@/app/panel/pedidos/[number]/order-page-agent-previews";
-
-type OrderPageData = Awaited<ReturnType<typeof loadOrderPageData>>;
-type OrderPagePreviews = ReturnType<typeof resolveOrderPageAgentPreviews>;
-
-export function buildOrderPageEditorProps(
-  order: OrderPageData["orders"][number], data: OrderPageData, previews: OrderPagePreviews, query: { seguimiento?: string; seguimientoError?: string },
-): OrderEditorProps {
+import type { OrderPageData, OrderPagePreviews } from "@/app/panel/pedidos/[number]/order-page-editor-types";
+export function buildOrderPageEditorProps(order: OrderPageData["orders"][number], data: OrderPageData, previews: OrderPagePreviews, query: { seguimiento?: string; seguimientoError?: string }): OrderEditorProps {
   return {
     order, orders: data.orders, products: data.products, sizeGuides: data.sizeGuides, priceGuides: data.priceGuides, costGuides: data.costGuides,
     canManageOrderMoney: hasPermission(data.access, "orders_money"),

@@ -8,12 +8,7 @@ export function SyncQueueWaitingList({ waiting, tableReady, canEnqueue, queueAct
 
   return (
     <ul className="mt-2 space-y-2">
-      {waiting.map((order) => (
-        <li key={order.id} className="flex items-center justify-between gap-3 text-sm">
-          <span className="font-semibold">{order.number}</span>
-          {canEnqueue ? <SyncQueueWaitingEnqueue orderId={order.id} queueAction={queueAction} queuePending={queuePending} /> : <span className="text-xs text-muted">Lo deja el propietario.</span>}
-        </li>
-      ))}
-    </ul>
+      {waiting.map((order) => (<li key={order.id} className="flex items-center justify-between gap-3 text-sm"><span className="font-semibold">{order.number}</span>
+          {canEnqueue ? <SyncQueueWaitingEnqueue orderId={order.id} queueAction={queueAction} queuePending={queuePending} /> : <span className="text-xs text-muted">Lo deja el propietario.</span>}</li>))}</ul>
   );
 }

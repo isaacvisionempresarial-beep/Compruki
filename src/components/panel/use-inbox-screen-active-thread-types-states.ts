@@ -12,5 +12,4 @@ export type UseInboxScreenActiveThreadStateFields = {
   followState: InboxActionState;
   readState: InboxActionState;
   typingAction: (formData: FormData) => void;
-  followAction: (formData: FormData) => void;
-};
+  followAction: (formData: FormData) => void; };

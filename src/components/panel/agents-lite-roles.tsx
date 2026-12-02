@@ -1,13 +1,10 @@
-import type { AgentsLiteRolesProps } from "@/components/panel/agents-lite-roles-props";
-import { AgentsLiteRoleAg05, AgentsLiteRoleAg06, AgentsLiteRoleAg07, AgentsLiteRoleAg08, AgentsLiteRoleAg09, AgentsLiteRoleAg10, AgentsLiteRoleAg11 } from "@/components/panel/agents-lite-role-block";
+import type { AgentsLiteRolesProps } from "@/components/panel/agents-lite-roles-props"; import { AgentsLiteRoleAg05, AgentsLiteRoleAg06, AgentsLiteRoleAg07, AgentsLiteRoleAg08, AgentsLiteRoleAg09, AgentsLiteRoleAg10, AgentsLiteRoleAg11 } from "@/components/panel/agents-lite-role-block";
 
 export { AgentsLaterRoles } from "@/components/panel/agents-later-roles";
 
-export function AgentsLiteRoles({ ag05, ag06, ag07, ag08, ag09, ag10, ag11 }: AgentsLiteRolesProps) {
-  if (!ag05 && !ag06 && !ag07 && !ag08 && !ag09 && !ag10 && !ag11) return null;
+export function AgentsLiteRoles({ ag05, ag06, ag07, ag08, ag09, ag10, ag11 }: AgentsLiteRolesProps) { if (!ag05 && !ag06 && !ag07 && !ag08 && !ag09 && !ag10 && !ag11) return null;
 
-  return (
-    <section className="elevate-1 mt-4 space-y-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="en-uso-lite">
+  return ( <section className="elevate-1 mt-4 space-y-3 rounded-[14px] border border-line bg-card px-4 py-3" aria-labelledby="en-uso-lite">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">En uso</p>
       <h2 id="en-uso-lite" className="sr-only">Roles lite activos</h2>
       {ag05 ? <AgentsLiteRoleAg05 role={ag05} /> : null}
@@ -17,6 +14,4 @@ export function AgentsLiteRoles({ ag05, ag06, ag07, ag08, ag09, ag10, ag11 }: Ag
       {ag09 ? <AgentsLiteRoleAg09 role={ag09} /> : null}
       {ag10 ? <AgentsLiteRoleAg10 role={ag10} /> : null}
       {ag11 ? <AgentsLiteRoleAg11 role={ag11} /> : null}
-    </section>
-  );
-}
+    </section> ); }

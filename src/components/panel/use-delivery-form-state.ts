@@ -11,8 +11,7 @@ const withCurrent = (list: readonly string[], current: string) => (current && !l
 
 export function useDeliveryFormState(order: StoreOrder) {
   const fields = useDeliveryFormSyncedFields(order);
-  const departments = useMemo(() => withCurrent(colombiaDepartments, fields.department), [fields.department]);
-  const cities = useMemo(() => withCurrent(citiesForDepartment(fields.department), fields.city), [fields.department, fields.city]);
+  const departments = useMemo(() => withCurrent(colombiaDepartments, fields.department), [fields.department]); const cities = useMemo(() => withCurrent(citiesForDepartment(fields.department), fields.city), [fields.department, fields.city]);
   const { canSave, previewText } = buildDeliveryFormDraft(order, { name: fields.name, phone: fields.phone, documentId: fields.documentId, city: fields.city, department: fields.department, address: fields.address, reference: fields.reference });
   return { ...fields, departments, cities, canSave, previewText };
 }

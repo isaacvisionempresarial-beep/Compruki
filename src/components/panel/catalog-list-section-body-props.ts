@@ -8,13 +8,9 @@ export type CatalogListRowDrift = {
 
 export type CatalogListSectionBodyProps = {
   products: CatalogProduct[];
-  searched: CatalogProduct[];
-  visible: CatalogProduct[];
-  filter: CatalogFilterId;
-  query: string;
-  canManageCommerce: boolean;
-  skusInOrders: Set<string>;
+  searched: CatalogProduct[]; visible: CatalogProduct[];
+  filter: CatalogFilterId; query: string;
+  canManageCommerce: boolean; skusInOrders: Set<string>;
   holds: Map<string, { orders: number; kind: "talla" | "tamano" }>;
   rowDrift: Map<string, CatalogListRowDrift>;
-  openQuestionCounts: Record<string, number>;
-};
+  openQuestionCounts: Record<string, number>; };

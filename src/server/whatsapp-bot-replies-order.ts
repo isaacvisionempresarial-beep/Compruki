@@ -9,8 +9,6 @@ export async function buildOrderReply(input: { phone: string; intent: BotIntent 
     const lines = phoneOrders.shown.slice(0, 3).map((order) => `· ${order.number} · ${order.statusLabel}`).join("\n");
     return { intent: "order", handoff: false, reply: `Encontré estos pedidos ligados a tu celular:\n${lines}\nSi necesitas detalle de uno, indícanos el número. Un asesor confirma incidencias.` };
   }
-  if (input.intent === "order") {
-    return { intent: "order", handoff: true, reply: "No veo pedidos abiertos con este celular. Compártenos el número de pedido o el celular con el que compraste y un asesor lo revisa." };
-  }
+  if (input.intent === "order") return { intent: "order", handoff: true, reply: "No veo pedidos abiertos con este celular. Compártenos el número de pedido o el celular con el que compraste y un asesor lo revisa." };
   return null;
 }

@@ -11,11 +11,6 @@ export function DeliveryFieldsView(props: DeliveryFieldsProps) {
     reference: props.reference, departments: props.departments, cities: props.cities,
     setDepartment: props.setDepartment, setCity: props.setCity, setAddress: props.setAddress,
     setReference: props.setReference, providerRef: props.providerRef,
-  };
-  return (
-    <>
-      <DeliveryContactFields {...contact} />
+  }; return ( <><DeliveryContactFields {...contact} />
       <DeliveryLocationFields {...location} />
-    </>
-  );
-}
+    </> ); }

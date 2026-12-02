@@ -13,9 +13,4 @@ export const ROUTE_PLAN_CONTENT_EXPECTED = {
   focus: "Quiere copy y shortlist con",
 };
 
-export const ROUTE_PLAN_SKU_FALLBACK = {
-  explore: true, margin: true, content: false, inbox: false, crm: false, orders: false, questions: false,
-  sku: "",
-  order: "",
-  focus: "Revisa precio",
-};
+export const ROUTE_PLAN_SKU_FALLBACK = { explore: true, margin: true, content: false, inbox: false, crm: false, orders: false, questions: false, sku: "", order: "", focus: "Revisa precio" };

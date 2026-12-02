@@ -7,8 +7,7 @@ export function skuCostGroups(lines: StoredSkuLine[], current: { cost: number; s
   const drift = fichaDrift(lines, { price: null, ...current });
   const [counted, outside, collected]: string[][] = [[], [], []];
   for (const number of drift.costNumbers) {
-    const line = lines.find((item) => item.number === number);
-    const scope = skuCostScope(line?.status);
+    const line = lines.find((item) => item.number === number), scope = skuCostScope(line?.status);
     if (scope === "fuera") outside.push(number);
     else if (scope === "cuentan") counted.push(number);
     if (line?.status === "entregado" && line.collected) collected.push(number);

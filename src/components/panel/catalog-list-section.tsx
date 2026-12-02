@@ -1,14 +1,9 @@
 "use client";
 
-import { CatalogDriftSheet } from "@/components/panel/catalog-drift-sheet";
-import { CatalogListFilterBar } from "@/components/panel/catalog-list-filter-bar";
-import { CatalogListSectionBody } from "@/components/panel/catalog-list-section-body";
-import type { CatalogListSectionProps } from "@/components/panel/catalog-list-section-props";
+import { CatalogDriftSheet } from "@/components/panel/catalog-drift-sheet"; import { CatalogListFilterBar } from "@/components/panel/catalog-list-filter-bar";
+import { CatalogListSectionBody } from "@/components/panel/catalog-list-section-body"; import type { CatalogListSectionProps } from "@/components/panel/catalog-list-section-props";
 
-export function CatalogListSection({
-  products, searched, visible, filter, setFilter, rowDrift,
-  openQuestionCounts, query, canManageCommerce, driftText, skusInOrders, holds,
-}: CatalogListSectionProps) {
+export function CatalogListSection({ products, searched, visible, filter, setFilter, rowDrift, openQuestionCounts, query, canManageCommerce, driftText, skusInOrders, holds, }: CatalogListSectionProps) {
   return (
     <><CatalogListFilterBar searched={searched} filter={filter} setFilter={setFilter} rowDrift={rowDrift} openQuestionCounts={openQuestionCounts} />
 

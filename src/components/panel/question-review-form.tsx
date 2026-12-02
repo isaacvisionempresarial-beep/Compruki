@@ -12,10 +12,7 @@ export function QuestionReviewForm({ id, preview, canApproveCatalog }: QuestionR
   const { state, action, pending, draftState, draftAction, drafting, seed, answer, setAnswer } = useQuestionReviewFormState(preview);
 
   return (
-    <div className="mt-2 space-y-2">
-      <QuestionReviewPreviewBox preview={preview} seed={seed} />
-      <QuestionReviewDraftSection id={id} draftAction={draftAction} drafting={drafting} draftState={draftState} />
-      <QuestionReviewResolveSection id={id} action={action} pending={pending} state={state} answer={answer} setAnswer={setAnswer} canApproveCatalog={canApproveCatalog} />
-    </div>
+    <div className="mt-2 space-y-2"><QuestionReviewPreviewBox preview={preview} seed={seed} /><QuestionReviewDraftSection id={id} draftAction={draftAction} drafting={drafting} draftState={draftState} />
+      <QuestionReviewResolveSection id={id} action={action} pending={pending} state={state} answer={answer} setAnswer={setAnswer} canApproveCatalog={canApproveCatalog} /></div>
   );
 }

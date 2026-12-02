@@ -8,15 +8,11 @@ export type { BuildInboxScreenToolbarNoticesInput, BuildInboxScreenToolbarNotice
 export function buildInboxScreenToolbarNotices({ roleLabel, session, navigation, activeThread }: BuildInboxScreenToolbarNoticesInput): BuildInboxScreenToolbarNoticesOutput {
   const { actions } = session;
 
-  return {
-    toolbar: buildInboxScreenToolbar({ roleLabel, session, navigation }),
+  return { toolbar: buildInboxScreenToolbar({ roleLabel, session, navigation }),
     notices: {
       feedbackError: activeThread.feedbackError, feedbackOk: activeThread.feedbackOk, feedbackOkIsWarn: activeThread.feedbackOkIsWarn,
       sendHasError: Boolean(actions.sendState.error), sendHasOk: Boolean(actions.sendState.ok),
       queueNotice: session.queueNotice, setQueueNotice: session.setQueueNotice,
       arrivalNotice: navigation.arrivalNotice, setArrivalNotice: navigation.setArrivalNotice,
       setFilter: session.setFilter,
-      openConversation: navigation.openConversation,
-    },
-  };
-}
+      openConversation: navigation.openConversation, }, }; }

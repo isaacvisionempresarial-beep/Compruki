@@ -1,7 +1,6 @@
 import {
   pendingSizeHoldPhrase, resultDriftNote, type CostGuide, type PriceGuide, type ProductResult, type StoreOrder,
-} from "@/lib/store-order";
-import type { SizeKind } from "@/lib/catalog";
+} from "@/lib/store-order"; import type { SizeKind } from "@/lib/catalog";
 import { outsideCopyNote, periodCostPreview } from "@/components/panel/profitability-screen-shared";
 
 export function profitabilityResultRowMetaDerived(
@@ -13,5 +12,4 @@ export function profitabilityResultRowMetaDerived(
   const outsideCopy = outsideCopyNote(orders, row.sku, costGuides);
   const hold = holds.get(row.sku);
   const holdPhrase = hold ? pendingSizeHoldPhrase(hold.orders, hold.kind) : null;
-  return { drift, periodCost, outsideCopy, holdPhrase };
-}
+  return { drift, periodCost, outsideCopy, holdPhrase }; }

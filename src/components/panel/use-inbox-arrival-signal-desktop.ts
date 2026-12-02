@@ -7,13 +7,9 @@ export function tryInboxDesktopArrivalNotification(notice: InboxArrivalNotice, o
     const desktop = new Notification(`Compruki · ${notice.name}`, {
       body: notice.preview.slice(0, 120),
       tag: `inbox-${notice.id}`,
-    });
-    desktop.onclick = () => {
-      window.focus();
-      desktop.close();
+    }); desktop.onclick = () => {
+      window.focus(); desktop.close();
       openFromNoticeRef.current(notice.id);
-    };
-  } catch {
+    }; } catch {
     // Algunos navegadores bloquean Notification sin gesto previo.
-  }
-}
+  } }

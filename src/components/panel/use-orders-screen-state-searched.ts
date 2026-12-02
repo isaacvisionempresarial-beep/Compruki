@@ -9,10 +9,8 @@ export function useOrdersScreenSearched(
   spanOrders: StoreOrder[],
   query: string,
   { sizeGuides, priceGuides, costGuides }: Pick<UseOrdersScreenStateProps, "sizeGuides" | "priceGuides" | "costGuides">,
-) {
-  return useMemo(
+) { return useMemo(
     () =>
       spanOrders.filter((order) => matchesOrder(order, query, sizeGuides, priceGuides, costGuides)),
     [spanOrders, query, sizeGuides, priceGuides, costGuides],
-  );
-}
+  ); }

@@ -13,5 +13,4 @@ export function SkuCostApplyActions({ canManageCommerce, pending, dirty, counted
       <CatalogSkuCostApplyActionsStatus savedCostNumbers={savedCostNumbers} state={state} />
       <CatalogSkuCostApplyButtons canManageCommerce={canManageCommerce} pending={pending} dirty={dirty} countedLabel={countedLabel} outsideLabel={outsideLabel} countedCount={countedCount} outsideCount={outsideCount} onApply={onApply} />
     </>
-  );
-}
+  ); }

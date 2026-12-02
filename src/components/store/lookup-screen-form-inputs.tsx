@@ -1,9 +1,6 @@
 import { lookupInputClass } from "@/components/store/lookup-screen-shared";
 import { LookupScreenFormPhone } from "@/components/store/lookup-screen-form-phone";
-
-export function LookupScreenFormInputs({ number, setNumber, phone, setPhone }: {
-  number: string; setNumber: (value: string) => void; phone: string; setPhone: (value: string) => void;
-}) {
+export function LookupScreenFormInputs({ number, setNumber, phone, setPhone }: { number: string; setNumber: (value: string) => void; phone: string; setPhone: (value: string) => void }) {
   return (
     <>
       <div>

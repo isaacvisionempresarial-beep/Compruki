@@ -1,19 +1,10 @@
-import { shouldMirrorFollowupStageToConversation } from "@/lib/crm-contacts";
 import type { FollowupStageId } from "@/lib/crm-pipeline";
-import { createAdminSupabase } from "@/lib/supabase/admin";
 import { phoneCandidates, type SyncResult } from "@/server/followups-core-inbox-sync-phones";
-
+import { mirrorStageForPhones } from "@/server/followups-core-inbox-sync-stage-mirror";
 export async function syncInboxStageByPhone(tenantId: string, phoneRaw: string, stage: FollowupStageId, previousFollowupStage: FollowupStageId = "nuevo"): Promise<SyncResult> {
   try {
     const phones = phoneCandidates(phoneRaw);
     if (phones.length === 0) return { error: null };
-    const supabase = createAdminSupabase(), now = new Date().toISOString();
-    const listed = await supabase.from("whatsapp_conversations").select("id, pipeline_stage").eq("tenant_id", tenantId).in("phone", phones);
-    if (listed.error || !listed.data?.length) return { error: listed.error ? listed.error.message : null };
-    const ids = listed.data.filter((row) => shouldMirrorFollowupStageToConversation(String(row.pipeline_stage ?? ""), previousFollowupStage))
-      .map((row) => String(row.id)).filter(Boolean);
-    if (ids.length === 0) return { error: null };
-    const updated = await supabase.from("whatsapp_conversations").update({ pipeline_stage: stage, updated_at: now }).in("id", ids);
-    return { error: updated.error ? updated.error.message : null };
+    return await mirrorStageForPhones(tenantId, phones, stage, previousFollowupStage);
   } catch (error) { return { error: error instanceof Error ? error.message : "No se pudo espejar la etapa al Inbox." }; }
 }

@@ -1,7 +1,8 @@
 import { type PhoneFollowupChip } from "@/lib/crm-contacts";
-import type { FollowupStageId } from "@/lib/crm-pipeline";
 import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
+
+export type { InboxFilterId, InboxStageFilter } from "@/lib/inbox-shared-filter-types";
 
 export const inboxEmptyState: InboxActionState = {
   error: null, ok: null, draft: null, conversations: [], activeId: null, messages: [],
@@ -14,9 +15,3 @@ export type InboxBundle = {
   activeFollowup: PhoneFollowupChip | null; activeFollowups: PhoneFollowupChip[];
   crmById: Record<string, PhoneFollowupChip>; ordersForId: string | null;
 };
-
-export type InboxFilterId =
-  | "all" | "mine" | "unassigned" | "unread" | "awaiting" | "urgent" | "template"
-  | "bot" | "crm" | "overdue" | "crmhigh" | "crmmine" | "crmtoday";
-
-export type InboxStageFilter = "all" | FollowupStageId;

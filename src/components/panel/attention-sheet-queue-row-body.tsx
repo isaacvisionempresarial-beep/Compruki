@@ -14,6 +14,4 @@ export function AttentionSheetQueueRowBody({ row }: { row: AttentionSheetQueueRo
       </p>
       <p className="mt-1.5 text-xs leading-5 text-warning">{row.note}</p>
       <p className="mt-1 text-xs font-semibold text-primary">Siguiente: {row.cta}</p>
-    </div>
-  );
-}
+    </div> ); }

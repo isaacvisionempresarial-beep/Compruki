@@ -5,17 +5,13 @@ const routePreviewByIntent = new Map<string, CentralRouteResult>();
 /** Evita volver a llamar al modelo al recargar `?intent=` tras Enrutar. */
 export function rememberCentralRoute(result: CentralRouteResult) {
   const key = result.intent.trim().toLocaleLowerCase("es");
-  if (!key || key === "(resumen general)") return;
-  routePreviewByIntent.set(key, result);
+  if (key && key !== "(resumen general)") routePreviewByIntent.set(key, result);
 }
 
 export function getRememberedCentralRoute(rawIntent: string): CentralRouteResult | null {
   const key = rawIntent.trim().toLocaleLowerCase("es");
-  if (!key) return null;
-  return routePreviewByIntent.get(key) ?? null;
+  return key ? (routePreviewByIntent.get(key) ?? null) : null;
 }
 
 /** Solo tests. */
-export function clearCentralRoutePreviewCache() {
-  routePreviewByIntent.clear();
-}
+export function clearCentralRoutePreviewCache() { routePreviewByIntent.clear(); }

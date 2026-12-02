@@ -8,11 +8,9 @@ import type { InboxThreadActiveProps } from "@/components/panel/inbox-thread-pro
 
 export function InboxThreadActive(props: InboxThreadActiveProps) {
   return (
-    <>
-      <InboxThreadActiveHeader {...props} />
+    <><InboxThreadActiveHeader {...props} />
       <InboxThreadActiveCrm {...props} />
       <InboxThreadActiveMessages {...props} />
-      <InboxThreadActiveComposer {...props} />
-    </>
+      <InboxThreadActiveComposer {...props} /></>
   );
 }

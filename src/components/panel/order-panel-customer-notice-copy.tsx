@@ -9,9 +9,5 @@ export function CustomerNoticeCopy({ order, marked }: { order: StoreOrder; marke
 }
 
 export function CustomerNoticeTools({ marked, pending }: { marked: boolean; pending: boolean }) {
-  return (
-    <FormTools>
-      <button type="submit" title="No envía el mensaje ni cobra. El total guardado no cambia." disabled={pending} className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold disabled:cursor-wait">{marked ? "Quitar aviso" : "Ya avisé al cliente"}</button>
-    </FormTools>
-  );
+  return <FormTools><button type="submit" title="No envía el mensaje ni cobra. El total guardado no cambia." disabled={pending} className="inline-flex h-9 items-center justify-center rounded-[10px] border border-line bg-card px-3 text-sm font-semibold disabled:cursor-wait">{marked ? "Quitar aviso" : "Ya avisé al cliente"}</button></FormTools>;
 }

@@ -1,5 +1,4 @@
-import { followupStageLabel, forwardFollowupStage } from "@/lib/crm-pipeline";
-import { crmBtn as btn } from "@/components/panel/customers-screen-shared";
+import { followupStageLabel, forwardFollowupStage } from "@/lib/crm-pipeline"; import { crmBtn as btn } from "@/components/panel/customers-screen-shared";
 import { moveFollowupStageAction } from "@/server/followup-actions";
 import type { PipelineCardStageControlsProps } from "@/components/panel/customers-pipeline-card-stage-props";
 

@@ -11,7 +11,6 @@ export function syncInboxThreadScroll(
   if (!el) return;
   if (threadQuery.trim()) {
     el.scrollTop = 0;
-    return;
-  }
+    return; }
   el.scrollTop = el.scrollHeight;
 }

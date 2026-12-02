@@ -12,10 +12,6 @@ export function useUsersScreenActions() {
   const [createState, createAction, creating] = useActionState(createRoleAction, USERS_EMPTY_STATE);
   const [saveRoleState, saveRoleAction, savingRole] = useActionState(updateRoleAction, USERS_EMPTY_STATE);
 
-  return {
-    inviteState, inviteAction, inviting, roleUpdateState, roleUpdateAction, updatingRole,
-    removeState, removeAction, removing, resendState, resendAction, resending,
-    createState, createAction, creating, saveRoleState, saveRoleAction, savingRole,
-    actionStates: [inviteState, roleUpdateState, removeState, resendState, createState, saveRoleState],
-  };
+  return { inviteState, inviteAction, inviting, roleUpdateState, roleUpdateAction, updatingRole, removeState, removeAction, removing, resendState, resendAction, resending,
+    createState, createAction, creating, saveRoleState, saveRoleAction, savingRole, actionStates: [inviteState, roleUpdateState, removeState, resendState, createState, saveRoleState] };
 }

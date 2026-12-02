@@ -11,7 +11,5 @@ export async function listOpenProductQuestions(limit = 8): Promise<ProductQuesti
       .order("created_at", { ascending: false }).limit(Math.min(20, Math.max(1, limit)));
     if (error) return [];
     return (data ?? []).map((row) => mapProductQuestionRow(row as Record<string, unknown>));
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }

@@ -1,5 +1,4 @@
-import { DashboardAttentionSection } from "@/components/panel/dashboard-attention";
-import { DashboardProductSection } from "@/components/panel/dashboard-products";
+import { DashboardAttentionSection } from "@/components/panel/dashboard-attention"; import { DashboardProductSection } from "@/components/panel/dashboard-products";
 import type { DashboardMainSectionsTailProps } from "@/components/panel/dashboard-main-sections-tail-props";
 
 export function DashboardMainSectionsTail({ storeOrders, sizeGuides, priceGuides, costGuides, canManageOrderMoney, storePeriod, basis, data }: DashboardMainSectionsTailProps) {

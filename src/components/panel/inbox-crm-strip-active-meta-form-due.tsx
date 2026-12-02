@@ -13,5 +13,4 @@ export function InboxCrmStripActiveMetaFormDue({
       <InboxCrmStripActiveMetaFormDuePreset activeFollowup={activeFollowup} savingCrmMeta={savingCrmMeta} />
       <InboxCrmStripActiveMetaFormDueDate activeFollowup={activeFollowup} savingCrmMeta={savingCrmMeta} />
     </>
-  );
-}
+  ); }

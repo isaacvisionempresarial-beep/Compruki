@@ -11,7 +11,4 @@ export function agentRunsToCsv(rows: AgentRunExportRow[]): string {
   return `\uFEFF${lines.join("\r\n")}\r\n`;
 }
 
-function csvCell(value: string) {
-  const escaped = value.replace(/"/g, '""');
-  return `"${escaped}"`;
-}
+function csvCell(value: string) { return `"${value.replace(/"/g, '""')}"`; }

@@ -10,9 +10,7 @@ export function OrdersListSectionTable({ query, status, span, visible, sizeGuide
   return (
     <div className="elevate-1 mt-3 overflow-hidden rounded-[14px] border border-line bg-card">
       <OrdersListSectionTableHeader />
-      <ul className="divide-y divide-line">
-        {visible.map((order) => <OrdersListRow key={order.id} order={order} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />)}
-      </ul>
+      <ul className="divide-y divide-line">{visible.map((order) => <OrdersListRow key={order.id} order={order} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney} />)}</ul>
     </div>
   );
 }

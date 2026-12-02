@@ -11,8 +11,7 @@ export function PanelMenuLink({ href, title, className, children, onCloseMenu, "
   const router = useRouter();
 
   function go(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.defaultPrevented || event.button !== 0) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); onCloseMenu?.(); router.push(href);
   }
 

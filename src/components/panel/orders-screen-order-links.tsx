@@ -3,8 +3,7 @@ import { orderFocusHref } from "@/lib/store-order";
 
 export function OrderLinks({ numbers, lead }: { numbers: string[]; lead: "de" | ":" }) {
   if (numbers.length === 0) return null;
-  return (
-    <>
+  return ( <>
       {lead === "de" ? " de " : ": "}
       {numbers.map((number, index) => (
         <span key={number}>
@@ -13,7 +12,4 @@ export function OrderLinks({ numbers, lead }: { numbers: string[]; lead: "de" | 
             {number}
           </Link>
         </span>
-      ))}
-    </>
-  );
-}
+      ))}</> ); }

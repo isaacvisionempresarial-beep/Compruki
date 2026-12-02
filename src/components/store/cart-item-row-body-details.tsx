@@ -1,18 +1,13 @@
 "use client";
-import type { PublicProduct } from "@/server/catalog-store";
-import type { CartLine } from "@/components/store/cart-state";
-import { type SizeKind } from "@/lib/catalog";
+import type { ComponentProps } from "react";
 import { CartItemRowFooter } from "@/components/store/cart-item-row-footer";
 import { CartItemRowInfo } from "@/components/store/cart-item-row-info";
-export function CartItemRowBodyDetails({ line, product, payableLine, unit, lineTotal, onRemove, onSetVariant, onSetQuantity }: {
-  line: CartLine; product: PublicProduct | null; payableLine: boolean; unit: number | null; lineTotal: number | null;
-  onRemove: (sku: string, variant: string) => void; onSetQuantity: (sku: string, variant: string, amount: number) => void;
-  onSetVariant: (sku: string, fromVariant: string, toVariant: string, sizeKind?: SizeKind) => void;
-}) {
+type Props = ComponentProps<typeof CartItemRowInfo> & ComponentProps<typeof CartItemRowFooter>;
+export function CartItemRowBodyDetails(props: Props) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3">
-      <CartItemRowInfo line={line} product={product} payableLine={payableLine} unit={unit} onRemove={onRemove} onSetVariant={onSetVariant} />
-      <CartItemRowFooter line={line} product={product} payableLine={payableLine} unit={unit} lineTotal={lineTotal} onSetQuantity={onSetQuantity} />
+      <CartItemRowInfo {...props} />
+      <CartItemRowFooter {...props} />
     </div>
   );
 }

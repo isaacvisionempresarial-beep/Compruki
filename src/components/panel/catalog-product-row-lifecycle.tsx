@@ -11,15 +11,7 @@ const lifecycleInitial: ProductLifecycleState = { error: null, message: null };
 
 export function CatalogRowLifecycle({ product, hasOrders, canManageCommerce }: CatalogRowLifecycleProps) {
   const [deactivateState, deactivateAction, deactivatePending] = useActionState(deactivateProductAction, lifecycleInitial);
-
-  if (!canManageCommerce) {
-    if (!product.available) return <CatalogRowLifecycleInactive message={deactivateState.message} />;
-    return (<CatalogRowLifecycleDeactivate product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction} deactivatePending={deactivatePending} />);
-  }
-
-  if (!hasOrders) { return <CatalogRowLifecycleDelete product={product} />; }
-
-  if (!product.available) { return <CatalogRowLifecycleInactive message={deactivateState.message} />; }
-
-  return (<CatalogRowLifecycleDeactivate product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction} deactivatePending={deactivatePending} />);
+  const deactivate = <CatalogRowLifecycleDeactivate product={product} hasOrders={hasOrders} deactivateState={deactivateState} deactivateAction={deactivateAction} deactivatePending={deactivatePending} />;
+  if (canManageCommerce && !hasOrders) return <CatalogRowLifecycleDelete product={product} />;
+  return product.available ? deactivate : <CatalogRowLifecycleInactive message={deactivateState.message} />;
 }

@@ -4,10 +4,8 @@ import { analystTestMargins as margins, analystTestOrders as orders, analystTest
 describe("buildCifrasReading", () => {
   it("arma bullets de un SKU", () => {
     const reading = buildCifrasReading(margins, scenarios, orders, "LAM-MES-01");
-    expect(reading.via).toBe("cifras");
-    expect(reading.costEstimateCop).toBe(0);
-    expect(reading.bullets[0]).toContain("LAM-MES-01");
-    expect(reading.bullets.some((line) => line.includes("Pedidos"))).toBe(true);
+    expect(reading.via).toBe("cifras"); expect(reading.costEstimateCop).toBe(0);
+    expect(reading.bullets[0]).toContain("LAM-MES-01"); expect(reading.bullets.some((line) => line.includes("Pedidos"))).toBe(true);
   });
   it("avisa si el SKU no existe", () => {
     const reading = buildCifrasReading([], [], orders, "NO-EXISTE");

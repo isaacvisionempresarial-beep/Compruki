@@ -1,21 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { attentionQueueOrderHref } from "@/lib/order-nav";
-
+import { attentionQueueOrderHref as hrefOf } from "@/lib/order-nav";
 describe("attentionQueueOrderHref", () => {
   it("manda Dropi a Sincronización", () => {
-    expect(attentionQueueOrderHref("cola-numero-dropi", "PED-1")).toContain("/panel/sincronizacion/");
-    expect(attentionQueueOrderHref("cola-numero-cerrado", "PED-1")).toContain("/panel/sincronizacion/");
+    for (const queue of ["cola-numero-dropi", "cola-numero-cerrado"]) expect(hrefOf(queue, "PED-1")).toContain("/panel/sincronizacion/");
   });
-
   it("ancla preparar, posventa y avisos", () => {
-    expect(attentionQueueOrderHref("cola-preparacion", "PED-2")).toContain("#pedido-preparar");
-    expect(attentionQueueOrderHref("cola-resolver", "PED-2")).toContain("#pedido-posventa");
-    expect(attentionQueueOrderHref("cola-motivo", "PED-2")).toContain("#pedido-avisos");
-    expect(attentionQueueOrderHref("cola-aviso-comprador", "PED-2")).toContain("#pedido-entrega");
+    for (const [queue, anchor] of [["cola-preparacion", "#pedido-preparar"], ["cola-resolver", "#pedido-posventa"], ["cola-motivo", "#pedido-avisos"], ["cola-aviso-comprador", "#pedido-entrega"]]) expect(hrefOf(queue, "PED-2")).toContain(anchor);
   });
-
   it("cae en herramientas para despacho y cobro", () => {
-    expect(attentionQueueOrderHref("cola-despacho", "PED-3")).toContain("#pedido-herramientas");
-    expect(attentionQueueOrderHref("cola-cobro", "PED-3")).toContain("#pedido-herramientas");
+    for (const queue of ["cola-despacho", "cola-cobro"]) expect(hrefOf(queue, "PED-3")).toContain("#pedido-herramientas");
   });
 });

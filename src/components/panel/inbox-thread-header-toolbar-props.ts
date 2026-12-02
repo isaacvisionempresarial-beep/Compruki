@@ -6,11 +6,7 @@ import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
 
 export type InboxThreadHeaderToolbarProps = {
   active: InboxConversation; setMobilePane: (pane: "list" | "thread") => void;
-  renameAction: InboxThreadActionFn; renaming: boolean;
-  copyActivePhone: () => void | Promise<void>; phoneCopied: boolean;
-  assignAction: InboxThreadActionFn; assigning: boolean; assigneeName: (userId: string) => string;
-  activeFollowup: PhoneFollowupChip | null; assignees: InboxAssignee[]; actorUserId: string;
-  takeOverAction: InboxThreadActionFn; takingOver: boolean; filter: InboxFilterId;
-  stageAction: InboxThreadActionFn; staging: boolean;
-  crmById: Record<string, PhoneFollowupChip>; phoneKey: string;
+  renameAction: InboxThreadActionFn; renaming: boolean; copyActivePhone: () => void | Promise<void>; phoneCopied: boolean;
+  assignAction: InboxThreadActionFn; assigning: boolean; assigneeName: (userId: string) => string; activeFollowup: PhoneFollowupChip | null; assignees: InboxAssignee[]; actorUserId: string;
+  takeOverAction: InboxThreadActionFn; takingOver: boolean; filter: InboxFilterId; stageAction: InboxThreadActionFn; staging: boolean; crmById: Record<string, PhoneFollowupChip>; phoneKey: string;
 };

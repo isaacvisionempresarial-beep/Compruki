@@ -9,9 +9,7 @@ export function formatTemplateStatusNote(change: Change): string | null {
   const name = String(value.message_template_name);
   const language = String(value.message_template_language || "");
   const reason = String(value.reason || "").trim();
-  return `Plantilla ${name}${language ? ` (${language})` : ""} → ${event}${
-    reason && reason !== "NONE" ? `: ${reason}` : ""
-  }`;
+  return `Plantilla ${name}${language ? ` (${language})` : ""} → ${event}${ reason && reason !== "NONE" ? `: ${reason}` : "" }`;
 }
 
 export function isTemplateStatusChange(change: Change): boolean {

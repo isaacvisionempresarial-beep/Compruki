@@ -3,12 +3,8 @@
 import { useRef, useState } from "react";
 
 export function useProductScreenState() {
-  const [quantity, setQuantity] = useState(1);
-  const [variant, setVariant] = useState("");
-  const [variantError, setVariantError] = useState(false);
-  const [added, setAdded] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [photo, setPhoto] = useState(0);
+  const [quantity, setQuantity] = useState(1), [variant, setVariant] = useState(""), [variantError, setVariantError] = useState(false);
+  const [added, setAdded] = useState(false), [lightboxOpen, setLightboxOpen] = useState(false), [photo, setPhoto] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   return {

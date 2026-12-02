@@ -12,6 +12,4 @@ export function ContentCreatorFactsDrafts({ facts, drafts, enabled }: { facts: P
           <li key={draft.channel}><ContentCreatorDraftCard sku={facts.sku} draft={draft} enabled={enabled} /></li>
         ))}
       </ul>
-    </>
-  );
-}
+    </> ); }

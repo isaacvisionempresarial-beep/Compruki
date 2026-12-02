@@ -6,14 +6,10 @@ import type { ConnectionsScreenStackBodyProps } from "@/components/panel/connect
 
 export function ConnectionsScreenStackBody({ plannedDomain, siteUrl, oauthCallback, storeHome, connection, jobs, healthOk, tenantPilotOk, openaiConnected, openaiKeyConfigured, canProbeOpenAI, openaiProbe, openaiAction, openaiPending }: ConnectionsScreenStackBodyProps) {
   return (
-    <div className="mt-3 space-y-3">
-      <ConnectionsDomainPanel plannedDomain={plannedDomain} siteUrl={siteUrl} oauthCallback={oauthCallback} storeHome={storeHome} />
+    <div className="mt-3 space-y-3"><ConnectionsDomainPanel plannedDomain={plannedDomain} siteUrl={siteUrl} oauthCallback={oauthCallback} storeHome={storeHome} />
       <ConnectionsRequirementsPanel plannedDomain={plannedDomain} connection={connection} jobs={jobs} />
-      <ConnectionsPlatformPanel
-        healthOk={healthOk} tenantPilotOk={tenantPilotOk} openaiConnected={openaiConnected} openaiKeyConfigured={openaiKeyConfigured}
-        canProbeOpenAI={canProbeOpenAI} openaiProbe={openaiProbe} openaiAction={openaiAction} openaiPending={openaiPending}
-      />
-      <ConnectionsBlockedPanel />
+      <ConnectionsPlatformPanel healthOk={healthOk} tenantPilotOk={tenantPilotOk} openaiConnected={openaiConnected} openaiKeyConfigured={openaiKeyConfigured}
+        canProbeOpenAI={canProbeOpenAI} openaiProbe={openaiProbe} openaiAction={openaiAction} openaiPending={openaiPending} /><ConnectionsBlockedPanel />
     </div>
   );
 }

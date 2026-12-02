@@ -9,10 +9,7 @@ describe("cache de ruta Central", () => {
       agents: ["AG-01", "AG-04"], summary: ["ok"], pending: [], explorerCount: 0,
       marginNote: null, draftChannels: [], suggestedLinks: [],
     };
-    rememberCentralRoute(result);
-    expect(getRememberedCentralRoute("margen LAM-MES-01")?.via).toBe("openai");
-    expect(getRememberedCentralRoute("margen LAM-MES-01")?.costEstimateCop).toBe(8);
-    clearCentralRoutePreviewCache();
-    expect(getRememberedCentralRoute("margen LAM-MES-01")).toBeNull();
+    rememberCentralRoute(result); expect(getRememberedCentralRoute("margen LAM-MES-01")?.via).toBe("openai"); expect(getRememberedCentralRoute("margen LAM-MES-01")?.costEstimateCop).toBe(8);
+    clearCentralRoutePreviewCache(); expect(getRememberedCentralRoute("margen LAM-MES-01")).toBeNull();
   });
 });

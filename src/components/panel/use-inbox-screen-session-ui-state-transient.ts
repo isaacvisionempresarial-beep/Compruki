@@ -11,8 +11,7 @@ export function useInboxScreenSessionTransientState(initialActiveId: UseInboxScr
   const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
 
   return {
-    phoneCopied, setPhoneCopied, copiedMsgId, setCopiedMsgId, mobilePane, setMobilePane,
-    queueNotice, setQueueNotice, brokenMediaIds, setBrokenMediaIds,
-    activeStampRef, prevActiveForStampRef, openFromNoticeRef,
+    phoneCopied, setPhoneCopied, copiedMsgId, setCopiedMsgId, mobilePane, setMobilePane, queueNotice, setQueueNotice,
+    brokenMediaIds, setBrokenMediaIds, activeStampRef, prevActiveForStampRef, openFromNoticeRef,
   };
 }

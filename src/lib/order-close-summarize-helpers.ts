@@ -1,5 +1,7 @@
 import type { CloseOrder } from "@/lib/order-close-types";
 
+export { marginOf } from "@/lib/order-close-summarize-margin";
+
 export function orderNumbers(orders: CloseOrder[]) {
   return orders.map((order) => order.number).sort((left, right) => right.localeCompare(left, "es"));
 }
@@ -10,13 +12,4 @@ export function marginGroups(orders: CloseOrder[], marginFor: (order: CloseOrder
   const [counted, missing]: CloseOrder[][] = [[], []];
   for (const order of orders) (marginFor(order) === null ? missing : counted).push(order);
   return { counted: orderNumbers(counted), missing: orderNumbers(missing) };
-}
-
-export function marginOf(orders: CloseOrder[], marginFor: (order: CloseOrder) => number | null) {
-  let amount = 0, missing = 0;
-  for (const order of orders) {
-    const margin = marginFor(order);
-    if (margin === null) missing += 1; else amount += margin;
-  }
-  return { amount, missing };
 }

@@ -1,5 +1,4 @@
-import { useState } from "react";
-import type { CatalogProduct } from "@/lib/catalog";
+import { useState } from "react"; import type { CatalogProduct } from "@/lib/catalog";
 
 export function useProductEditorFormFields(product: CatalogProduct | null) {
   const [title, setTitle] = useState(product?.title ?? ""); const [description, setDescription] = useState(product?.description ?? "");
@@ -11,10 +10,6 @@ export function useProductEditorFormFields(product: CatalogProduct | null) {
   const [amounts, setAmounts] = useState({
     price: product?.price.toString() ?? "", cost: product?.cost.toString() ?? "",
     shipping: product?.shipping.toString() ?? "", commissions: product?.commissions.toString() ?? "",
-  });
-  return {
-    title, setTitle, description, setDescription, highlights, setHighlights, answers, setAnswers,
+  }); return { title, setTitle, description, setDescription, highlights, setHighlights, answers, setAnswers,
     sku, setSku, externalRef, setExternalRef, category, setCategory, variantsText, setVariantsText,
-    sizeKind, setSizeKind, published, setPublished, unavailable, setUnavailable, amounts, setAmounts,
-  };
-}
+    sizeKind, setSizeKind, published, setPublished, unavailable, setUnavailable, amounts, setAmounts, }; }

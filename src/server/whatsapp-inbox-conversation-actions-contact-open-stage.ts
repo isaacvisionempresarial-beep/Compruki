@@ -12,7 +12,5 @@ export async function updateInboxStageAction(_state: InboxActionState, formData:
     const pipeline = await updateInboxPipeline(access.tenantId, conversationId, stage, statusRaw);
     const data = await pack(access.tenantId, conversationId);
     return { error: null, ok: pipeline.syncWarning || "Pipeline actualizado. En CRM solo se mueven seguimientos que estaban en la misma etapa del chat.", ...data };
-  } catch (error) {
-    return { error: error instanceof Error ? error.message : "No se pudo actualizar.", ok: null, ...(await pack(access.tenantId, conversationId || null)) };
-  }
+  } catch (error) { return { error: error instanceof Error ? error.message : "No se pudo actualizar.", ok: null, ...(await pack(access.tenantId, conversationId || null)) }; }
 }

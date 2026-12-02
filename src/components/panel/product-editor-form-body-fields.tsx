@@ -3,8 +3,7 @@ import { ProductEditorProductFields } from "@/components/panel/product-editor-pr
 import type { ProductEditorFormBodyFieldsProps } from "@/components/panel/product-editor-form-body-fields-props";
 
 export function ProductEditorFormBodyFields({ product, form, canManageCommerce, storedLines, costPreview }: ProductEditorFormBodyFieldsProps) {
-  return (
-    <>
+  return ( <>
       <ProductEditorProductFields
         title={form.title} setTitle={form.setTitle} description={form.description} setDescription={form.setDescription}
         highlights={form.highlights} setHighlights={form.setHighlights} answers={form.answers} setAnswers={form.setAnswers}
@@ -14,6 +13,4 @@ export function ProductEditorFormBodyFields({ product, form, canManageCommerce, 
       />
 
       <ProductEditorPricingFields amounts={form.amounts} setAmounts={form.setAmounts} margin={form.margin} published={form.published} setPublished={form.setPublished} unavailable={form.unavailable} setUnavailable={form.setUnavailable} canManageCommerce={canManageCommerce} storedLines={storedLines ?? []} product={product} costPreview={costPreview} />
-    </>
-  );
-}
+    </> ); }

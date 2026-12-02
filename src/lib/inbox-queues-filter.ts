@@ -6,12 +6,8 @@ export function filterVisibleConversations({
   conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById,
 }: FilterVisibleConversationsArgs) {
   const qRaw = (query.trim() || panelQuery.trim()).toLowerCase();
-  const q = qRaw.replace(/\s+/g, "");
-  const qDigits = qRaw.replace(/\D/g, "");
-  const now = nowTick;
-  const list = conversations.filter((item) =>
-    conversationPassesFilters(item, { filter, stageFilter, actorUserId, q, qRaw, qDigits, now, crmById }),
-  );
+  const q = qRaw.replace(/\s+/g, ""), qDigits = qRaw.replace(/\D/g, "");
+  const list = conversations.filter((item) => conversationPassesFilters(item, { filter, stageFilter, actorUserId, q, qRaw, qDigits, now: nowTick, crmById }));
   if (isCrmNavFilter(filter)) return sortConversationsByCrm(list, crmById);
   if (filter !== "awaiting" && filter !== "urgent" && filter !== "template" && filter !== "bot") return list;
   return [...list].sort((a, b) => (a.lastMessageAt || "").localeCompare(b.lastMessageAt || ""));

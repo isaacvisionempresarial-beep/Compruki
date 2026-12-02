@@ -10,14 +10,6 @@ import { type InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 type Session = ReturnType<typeof useInboxScreenSession>;
 type ActiveThread = ReturnType<typeof useInboxScreenActiveThread>;
 
-export type BuildInboxScreenLayoutThreadComposerInput = {
-  businessPhoneLabel?: string;
-  templates?: InboxTemplateOption[];
-  quickReplies?: InboxQuickReply[];
-  session: Session;
-  activeThread: ActiveThread;
-};
+export type BuildInboxScreenLayoutThreadComposerInput = { businessPhoneLabel?: string; templates?: InboxTemplateOption[]; quickReplies?: InboxQuickReply[]; session: Session; activeThread: ActiveThread };
 
-export function buildInboxScreenLayoutThreadComposer( input: BuildInboxScreenLayoutThreadComposerInput ): InboxThreadComposerProps {
-  return buildInboxScreenLayoutThreadComposerFields(input);
-}
+export function buildInboxScreenLayoutThreadComposer(input: BuildInboxScreenLayoutThreadComposerInput): InboxThreadComposerProps { return buildInboxScreenLayoutThreadComposerFields(input); }

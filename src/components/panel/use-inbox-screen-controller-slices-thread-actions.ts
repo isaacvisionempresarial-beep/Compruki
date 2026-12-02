@@ -3,15 +3,11 @@ import type { InboxScreenControllerThreadActionsSlice } from "@/components/panel
 
 type Session = ReturnType<typeof useInboxScreenSession>;
 
-export function buildInboxScreenControllerSlicesThreadActions(session: Session): InboxScreenControllerThreadActionsSlice {
+export function buildInboxScreenControllerSlicesThreadActions({ actions: a }: Session): InboxScreenControllerThreadActionsSlice {
   return {
-    selectState: session.actions.selectState, sendState: session.actions.sendState, draftState: session.actions.draftState,
-    resolveFollowState: session.actions.resolveFollowState, crmStageState: session.actions.crmStageState, crmMetaState: session.actions.crmMetaState,
-    crmNoteState: session.actions.crmNoteState, openState: session.actions.openState, stageState: session.actions.stageState,
-    assignState: session.actions.assignState, takeOverState: session.actions.takeOverState, renameState: session.actions.renameState,
-    followState: session.actions.followState, readState: session.actions.readState, typingAction: session.actions.typingAction,
-    followAction: session.actions.followAction, crmMetaAction: session.actions.crmMetaAction, crmStageAction: session.actions.crmStageAction,
-    resolveFollowAction: session.actions.resolveFollowAction, following: session.actions.following, savingCrmMeta: session.actions.savingCrmMeta,
-    movingCrmStage: session.actions.movingCrmStage, resolvingFollow: session.actions.resolvingFollow
+    selectState: a.selectState, sendState: a.sendState, draftState: a.draftState, resolveFollowState: a.resolveFollowState, crmStageState: a.crmStageState, crmMetaState: a.crmMetaState,
+    crmNoteState: a.crmNoteState, openState: a.openState, stageState: a.stageState, assignState: a.assignState, takeOverState: a.takeOverState, renameState: a.renameState,
+    followState: a.followState, readState: a.readState, typingAction: a.typingAction, followAction: a.followAction, crmMetaAction: a.crmMetaAction, crmStageAction: a.crmStageAction,
+    resolveFollowAction: a.resolveFollowAction, following: a.following, savingCrmMeta: a.savingCrmMeta, movingCrmStage: a.movingCrmStage, resolvingFollow: a.resolvingFollow
   };
 }

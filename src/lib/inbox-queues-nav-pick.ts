@@ -1,13 +1,8 @@
 import { isCrmNavFilter, type InboxFilterId } from "@/lib/inbox-shared";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
+import type { NavQueues } from "@/lib/inbox-queues-nav-types";
 
-export function pickNavQueue(
-  filter: InboxFilterId,
-  queues: {
-    awaitingQueue: InboxConversation[]; urgentQueue: InboxConversation[]; templateQueue: InboxConversation[]; crmQueue: InboxConversation[];
-    overdueQueue: InboxConversation[]; crmHighQueue: InboxConversation[]; crmMineQueue: InboxConversation[]; crmTodayQueue: InboxConversation[];
-  },
-) {
+export function pickNavQueue(filter: InboxFilterId, queues: NavQueues) {
   const navIsCrm = isCrmNavFilter(filter);
   const replyQueue = filter === "urgent" ? queues.urgentQueue : filter === "template" ? queues.templateQueue : queues.awaitingQueue;
   const replyFilter: InboxFilterId = filter === "urgent" ? "urgent" : filter === "template" ? "template" : "awaiting";

@@ -1,13 +1,11 @@
-import { type PhoneFollowupChip } from "@/lib/crm-contacts";
-import { type InboxBundle } from "@/lib/inbox-shared";
+import { type PhoneFollowupChip } from "@/lib/crm-contacts"; import { type InboxBundle } from "@/lib/inbox-shared";
 import type { UseInboxScreenSessionBundleStateInput } from "@/components/panel/use-inbox-screen-session-bundle-state-props";
 
 export function buildInitialInboxBundle({
   initialConversations, initialActiveId, initialMessages, initialActiveOrders = [], initialActiveOrderExtra = 0,
   initialActiveFollowup = null, initialActiveFollowups = [], initialCrmById = {},
 }: UseInboxScreenSessionBundleStateInput): InboxBundle {
-  const followupsFallback =
-    initialActiveFollowups.length > 0
+  const followupsFallback = initialActiveFollowups.length > 0
       ? initialActiveFollowups
       : initialActiveFollowup
         ? [initialActiveFollowup]

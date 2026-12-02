@@ -6,14 +6,10 @@ export function catalogScreenDerivedRowDriftProductNumbers(orders: StoreOrder[],
     price: product.price,
     cost: product.cost,
     shipping: product.shipping,
-    commissions: product.commissions,
-  });
-  return {
+    commissions: product.commissions, }); return {
     drift,
     numbers: [...new Set([...drift.priceNumbers, ...drift.costNumbers])],
     pending: drift.pendingNumbers,
     cancel: drift.cancelNumbers,
     incidence: drift.incidenceNumbers,
-    returned: drift.returnedNumbers,
-  };
-}
+    returned: drift.returnedNumbers, }; }

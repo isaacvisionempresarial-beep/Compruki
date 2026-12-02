@@ -7,8 +7,7 @@ export function catalogCostFormDerived(order: StoreOrder, guides: CostGuide[]) {
   const mixed = mix.filled && mix.replaced;
   const replacing = adopted.mode === "reemplazar";
   if (adopted.mode === "igual" && !adopted.error && catalogCostLines(order, guides).length === 0) {
-    return null;
-  }
+    return null; }
   const ready = !adopted.error && adopted.mode !== "igual";
   const canSave = ready;
   const preview = ready ? catalogCostPreview(order, adopted.lines) : null;

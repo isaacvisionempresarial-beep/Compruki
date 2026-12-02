@@ -1,11 +1,8 @@
 "use client";
-import type { PlaceOrderState } from "@/server/store-actions";
+import type { CheckoutScreenFormProps } from "@/components/store/checkout-screen-form-types";
 import { CheckoutScreenHeader } from "@/components/store/checkout-screen-header";
 import { CheckoutScreenFormFields } from "@/components/store/checkout-screen-form-fields";
-import type { useCheckoutScreen } from "@/components/store/use-checkout-screen";
-type Checkout = ReturnType<typeof useCheckoutScreen>;
-type Props = { checkout: Checkout; formAction: (payload: FormData) => void; state: PlaceOrderState; pending: boolean };
-export function CheckoutScreenForm({ checkout, formAction, state, pending }: Props) {
+export function CheckoutScreenForm({ checkout, formAction, state, pending }: CheckoutScreenFormProps) {
   return (
     <div className="space-y-3">
       <CheckoutScreenHeader total={checkout.total} />

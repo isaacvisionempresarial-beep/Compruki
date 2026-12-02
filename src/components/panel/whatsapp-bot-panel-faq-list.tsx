@@ -13,8 +13,5 @@ export function WhatsAppBotPanelFaqList({ faq, faqReady, faqAction, savingFaq, d
           key={entry.id} entry={entry} editing={editingId === entry.id} faqReady={faqReady}
           faqAction={faqAction} savingFaq={savingFaq} deleteAction={deleteAction} deleting={deleting}
           toggleAction={toggleAction} toggling={toggling} setEditingId={setEditingId}
-        />
-      ))}
-    </ul>
-  );
-}
+        /> ))}
+    </ul> ); }

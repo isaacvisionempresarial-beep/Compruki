@@ -11,9 +11,7 @@ export function usePanelSectionHash(ids: readonly string[]) {
 
   useEffect(() => {
     const scrollToHash = () => scrollToSectionHash(allowed);
-
-    scrollToHash();
-    window.addEventListener("hashchange", scrollToHash);
+    scrollToHash(); window.addEventListener("hashchange", scrollToHash);
     return () => window.removeEventListener("hashchange", scrollToHash);
   }, [pathname, allowed]);
 }

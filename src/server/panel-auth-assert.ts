@@ -10,9 +10,7 @@ export async function assertPanelAccess(): Promise<PanelAccess | null> {
   return access && (await isPilotPanelMember(access)) ? access : null;
 }
 
-export function hasPermission(access: PanelAccess, permission: PanelPermission): boolean {
-  return access.roleKey === "owner" || Boolean(access.permissions[permission]);
-}
+export function hasPermission(access: PanelAccess, permission: PanelPermission): boolean { return access.roleKey === "owner" || Boolean(access.permissions[permission]); }
 
 export async function assertPermission(permission: PanelPermission): Promise<PanelAccess | null> {
   const access = await assertPanelAccess();

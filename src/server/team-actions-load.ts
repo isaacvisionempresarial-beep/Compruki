@@ -10,9 +10,7 @@ export async function loadTeamPanelData(): Promise<{
   canManage: boolean;
 }> {
   const access = await assertPermission("users_manage");
-  if (!access) {
-    return { members: [], roles: [], canManage: false };
-  }
+  if (!access) { return { members: [], roles: [], canManage: false }; }
   const data = await teamActionsSnapshot(access.tenantId);
   return { ...data, canManage: true };
 }

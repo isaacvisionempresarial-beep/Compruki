@@ -1,11 +1,7 @@
 import type { DropiQueueSnapshot } from "@/lib/dropi-provider";
 import { type LinkRow, presentJob } from "@/server/dropi-connection-core";
 
-export function buildDropiQueueSnapshot(input: {
-  detail: string | null | undefined;
-  credentialRef: string | null | undefined;
-  links: LinkRow[];
-}): DropiQueueSnapshot {
+export function buildDropiQueueSnapshot(input: { detail: string | null | undefined; credentialRef: string | null | undefined; links: LinkRow[]; }): DropiQueueSnapshot {
   const detail = input.detail?.trim() || "Sin autorización. No hay token ni contraseña guardados.";
   return {
     connection: {

@@ -4,8 +4,7 @@ import type { FollowupPriority as AgentPriority } from "@/server/agent-followup-
 import { prioritizeFollowupsAction } from "@/server/followup-actions";
 
 export function CustomersPriorityPanel({ priority, ag07Enabled, tableReady, boardFilter, canOpenInbox }: { priority: AgentPriority | null; ag07Enabled: boolean; tableReady: boolean; boardFilter: BoardFilter; canOpenInbox: boolean; }) {
-  return (
-    <section className="mt-4" aria-labelledby="prioridad">
+  return ( <section className="mt-4" aria-labelledby="prioridad">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">AG-07</p><h2 id="prioridad" className="mt-0.5 text-sm font-bold">Priorizar</h2></div>
         <form action={prioritizeFollowupsAction}>
@@ -13,6 +12,4 @@ export function CustomersPriorityPanel({ priority, ag07Enabled, tableReady, boar
         </form>
       </div>
       {priority ? (<CustomersPriorityPanelList priority={priority} tableReady={tableReady} boardFilter={boardFilter} canOpenInbox={canOpenInbox} />) : null}
-    </section>
-  );
-}
+    </section> ); }

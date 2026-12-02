@@ -8,8 +8,5 @@ export function agentPolicyFromConfig(input: { agentId: string; enabled: boolean
   return { ok: true, enabled: input.enabled, monthlyBudgetCop: input.monthlyBudgetCop, monthSpendCop: input.monthSpendCop };
 }
 export function agentPolicyVerifyError(agentId: string, kind: "config" | "spend"): AgentPolicy {
-  return {
-    ok: false, code: "disabled",
-    reason: kind === "config" ? `${agentId} no pudo verificar la política. Intenta de nuevo en unos minutos.` : `${agentId} no pudo verificar el gasto del mes. Intenta de nuevo en unos minutos.`,
-  };
+  return { ok: false, code: "disabled", reason: kind === "config" ? `${agentId} no pudo verificar la política. Intenta de nuevo en unos minutos.` : `${agentId} no pudo verificar el gasto del mes. Intenta de nuevo en unos minutos.` };
 }

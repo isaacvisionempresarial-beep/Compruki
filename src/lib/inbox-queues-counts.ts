@@ -6,11 +6,7 @@ import { computeLocalInboxFilterCounts } from "@/lib/inbox-queues-counts-local";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 export function computeInboxFilterCounts(
-  conversations: InboxConversation[],
-  actorUserId: string,
-  crmById: Record<string, PhoneFollowupChip>,
-  filterBadges: InboxFilterBadgeCountsLike | null,
-  now = Date.now(),
+  conversations: InboxConversation[], actorUserId: string, crmById: Record<string, PhoneFollowupChip>, filterBadges: InboxFilterBadgeCountsLike | null, now = Date.now(),
 ): Record<InboxFilterId, number> {
   const local = computeLocalInboxFilterCounts(conversations, actorUserId, crmById, now);
   if (!filterBadges) return local;

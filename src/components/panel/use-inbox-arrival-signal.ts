@@ -9,12 +9,9 @@ export function useInboxArrivalSignal({ unreadTotal, conversations, openFromNoti
   const prevUnreadRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const previous = prevUnreadRef.current;
-    prevUnreadRef.current = unreadTotal;
-    if (previous === null || unreadTotal <= previous) return;
-    const notice = claimInboxArrivalNotice(conversations, unreadTotal);
-    if (!notice) return;
-    setArrivalNotice(notice);
+    const previous = prevUnreadRef.current; prevUnreadRef.current = unreadTotal;
+    if (previous === null || unreadTotal <= previous) return; const notice = claimInboxArrivalNotice(conversations, unreadTotal);
+    if (!notice) return; setArrivalNotice(notice);
     tryInboxDesktopArrivalNotification(notice, openFromNoticeRef);
   }, [unreadTotal, conversations, openFromNoticeRef, setArrivalNotice]);
 }

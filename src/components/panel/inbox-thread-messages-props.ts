@@ -1,7 +1,8 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import type { InboxMessage } from "@/server/whatsapp-inbox";
+import type { InboxThreadMessagesPropsActions } from "@/components/panel/inbox-thread-messages-props-actions";
 
-export type InboxThreadMessagesProps = {
+export type InboxThreadMessagesProps = InboxThreadMessagesPropsActions & {
   threadRef: RefObject<HTMLDivElement | null>;
   threadQuery: string;
   messages: InboxMessage[];
@@ -9,12 +10,4 @@ export type InboxThreadMessagesProps = {
   failedCount: number;
   showFailed: boolean;
   setShowFailed: Dispatch<SetStateAction<boolean>>;
-  brokenMediaIds: Record<string, true>;
-  setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
-  copyMessageBody: (messageId: string, body: string) => void | Promise<void>;
-  copiedMsgId: string | null;
-  deliveryMark: (status: string, outbound: boolean, detail?: string) => { text: string; title: string; className: string } | null;
-  withinCustomerWindow: boolean;
-  setDraft: Dispatch<SetStateAction<string>>;
-  composerRef: RefObject<HTMLTextAreaElement | null>;
 };

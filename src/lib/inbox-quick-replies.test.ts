@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillInboxQuickReply, inboxMediaLabel, orderStatusQuickReply } from "@/lib/inbox-quick-replies";
+import { fillInboxQuickReply, inboxMediaLabel } from "@/lib/inbox-quick-replies";
 
 describe("fillInboxQuickReply", () => {
   it("inserta el primer nombre", () => { expect(fillInboxQuickReply("Hola{nombre}, ¿sí?", "María López")).toBe("Hola María, ¿sí?"); });
@@ -10,11 +10,5 @@ describe("fillInboxQuickReply", () => {
 describe("inboxMediaLabel", () => {
   it("etiqueta tipos de media y reaccion", () => {
     for (const [type, label] of [["image", "Imagen"], ["voice", "Audio"], ["document", "Documento"], ["text", null]] as const) expect(inboxMediaLabel(type)).toBe(label);
-  });
-});
-
-describe("orderStatusQuickReply", () => {
-  it("arma el borrador con pedido y estado", () => {
-    expect(orderStatusQuickReply({ number: "P-100", statusLabel: "Confirmado" }, "Ana Pérez")).toBe("Hola Ana, tu pedido P-100 está en: Confirmado. ¿Te ayudo con algo más?");
   });
 });

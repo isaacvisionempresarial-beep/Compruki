@@ -4,16 +4,12 @@ import { ROUTE_PLAN_CONTENT, ROUTE_PLAN_CONTENT_EXPECTED, ROUTE_PLAN_SKU_FALLBAC
 
 describe("parseOpenAIRoutePlan", () => {
   it("lee banderas y focus sin Dropi/OpenAI", () => {
-    const parsed = parseOpenAIRoutePlan(JSON.stringify(ROUTE_PLAN_CONTENT), "");
-    expect(parsed).toEqual(ROUTE_PLAN_CONTENT_EXPECTED);
+    expect(parseOpenAIRoutePlan(JSON.stringify(ROUTE_PLAN_CONTENT), "")).toEqual(ROUTE_PLAN_CONTENT_EXPECTED);
   });
 
   it("usa SKU de respaldo si el modelo no manda uno válido", () => {
-    const parsed = parseOpenAIRoutePlan(JSON.stringify(ROUTE_PLAN_SKU_FALLBACK), "FAJ-MOL-02");
-    expect(parsed?.sku).toBe("FAJ-MOL-02");
+    expect(parseOpenAIRoutePlan(JSON.stringify(ROUTE_PLAN_SKU_FALLBACK), "FAJ-MOL-02")?.sku).toBe("FAJ-MOL-02");
   });
 
-  it("devuelve null si el JSON es inválido", () => {
-    expect(parseOpenAIRoutePlan("{no-json", "")).toBeNull();
-  });
+  it("devuelve null si el JSON es inválido", () => { expect(parseOpenAIRoutePlan("{no-json", "")).toBeNull(); });
 });

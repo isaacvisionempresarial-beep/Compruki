@@ -1,7 +1,7 @@
 "use client";
 
-import { startTransition } from "react";
 import { switchConversationBundle } from "@/components/panel/use-inbox-open-conversation-core-switch";
+import { submitOpenConversation } from "@/components/panel/use-inbox-open-conversation-core-submit";
 import type { BuildOpenConversationProps } from "@/components/panel/use-inbox-open-conversation-core-props";
 
 export function buildOpenConversation({ conversations, actorUserId, setBundle, setMobilePane, setQueueNotice, selectAction, assignAction }: BuildOpenConversationProps) {
@@ -10,12 +10,6 @@ export function buildOpenConversation({ conversations, actorUserId, setBundle, s
     setMobilePane("thread");
     setQueueNotice(null);
     setBundle((prev) => switchConversationBundle(prev, conversationId, claim, actorUserId));
-    startTransition(() => {
-      const selectFd = new FormData(); selectFd.set("conversationId", conversationId);
-      selectAction(selectFd);
-      if (!claim) return;
-      const assignFd = new FormData(); assignFd.set("conversationId", conversationId); assignFd.set("assignedTo", actorUserId);
-      assignAction(assignFd);
-    });
+    submitOpenConversation(conversationId, claim, actorUserId, selectAction, assignAction);
   };
 }

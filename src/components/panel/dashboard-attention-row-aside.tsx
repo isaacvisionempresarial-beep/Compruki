@@ -8,12 +8,8 @@ export function DashboardAttentionRowAside({ order, cta }: { order: StoreOrder; 
       <span className="text-right">
         <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Total guardado</span>
         <span className="text-sm font-semibold tabular-nums whitespace-nowrap">{formatCop(order.total)}</span>
-      </span>
-      <span className="inline-flex flex-wrap items-center gap-1.5">
+      </span><span className="inline-flex flex-wrap items-center gap-1.5">
         <StatusPill status={order.status} />
-        {order.collected ? <CollectedPill /> : null}
-      </span>
+        {order.collected ? <CollectedPill /> : null}</span>
       <span className="text-sm font-semibold whitespace-nowrap text-primary">{cta}</span>
-    </span>
-  );
-}
+    </span> ); }

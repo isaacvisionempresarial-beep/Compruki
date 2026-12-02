@@ -7,12 +7,9 @@ import { WhatsAppBotPanelSettingsFields } from "@/components/panel/whatsapp-bot-
 
 export function WhatsAppBotPanelSettings({ settings, faqReady, settingsAction, savingSettings, maintAction, runningMaint }: { settings: WhatsAppBotSettings; faqReady: boolean; settingsAction: (payload: FormData) => void; savingSettings: boolean; maintAction: (payload: FormData) => void; runningMaint: boolean }) {
   return (
-    <form action={settingsAction} className="mt-2 space-y-2">
-      <WhatsAppBotPanelSettingsFields settings={settings} />
-      <div className="flex flex-wrap gap-1.5">
-        <button type="submit" disabled={savingSettings || !faqReady} className={botPanelBtnDark}>{savingSettings ? "Guardando…" : "Guardar bot"}</button>
-        <button type="submit" formAction={maintAction} className={botPanelBtn} disabled={runningMaint || !faqReady || !settings.enabled} title="Retoma ventanas <N h y escala handoffs vencidos a CRM">{runningMaint ? "Ejecutando…" : "Ejecutar retoma / handoff"}</button>
-      </div>
+    <form action={settingsAction} className="mt-2 space-y-2"><WhatsAppBotPanelSettingsFields settings={settings} />
+      <div className="flex flex-wrap gap-1.5"><button type="submit" disabled={savingSettings || !faqReady} className={botPanelBtnDark}>{savingSettings ? "Guardando…" : "Guardar bot"}</button>
+        <button type="submit" formAction={maintAction} className={botPanelBtn} disabled={runningMaint || !faqReady || !settings.enabled} title="Retoma ventanas <N h y escala handoffs vencidos a CRM">{runningMaint ? "Ejecutando…" : "Ejecutar retoma / handoff"}</button></div>
       <WhatsAppBotPanelSettingsCronHelp />
     </form>
   );

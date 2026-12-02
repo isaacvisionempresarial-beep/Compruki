@@ -5,8 +5,7 @@ export async function loadInviteRole(
   tenantId: string,
   roleId: string,
 ) {
-  const { data: role, error } = await admin
-    .from("panel_roles")
+  const { data: role, error } = await admin.from("panel_roles")
     .select("id, key, active")
     .eq("tenant_id", tenantId)
     .eq("id", roleId)

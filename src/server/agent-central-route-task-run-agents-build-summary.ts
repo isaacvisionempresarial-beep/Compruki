@@ -1,8 +1,4 @@
-import {
-  AGENT_LABEL,
-  type RoutePlan,
-  type RoutedAgent,
-} from "@/server/agent-central-types";
+import { AGENT_LABEL, type RoutePlan, type RoutedAgent } from "@/server/agent-central-types";
 import type { SuggestedLink } from "@/server/agent-central-route-task-enrich-types";
 
 export function initCentralRouteSummary(plan: RoutePlan, uniqueAgents: RoutedAgent[]) {

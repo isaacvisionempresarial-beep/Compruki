@@ -11,8 +11,5 @@ export function previewMarginsWithFreight(order: CostOrder, draft: FreightDraft)
     if (typeof value === "number") next[key] = value;
     else delete next[key];
   }
-  return {
-    realized: orderRealizedMargin(next),
-    returnFreight: recordedReturnFreight(next),
-  };
+  return { realized: orderRealizedMargin(next), returnFreight: recordedReturnFreight(next) };
 }

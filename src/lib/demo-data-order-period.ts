@@ -1,16 +1,8 @@
-import { REFERENCE_DATE, type Period } from "@/lib/demo-data-constants";
+import type { Period } from "@/lib/demo-data-constants";
 import { ORDERS, type DemoOrder } from "@/lib/demo-data-order-model";
+import { daysBeforeReference } from "@/lib/demo-data-order-days";
 
-export function daysBeforeReference(iso: string) {
-  const reference = Date.parse(`${REFERENCE_DATE}T00:00:00-05:00`);
-  const current = Date.parse(`${iso}T00:00:00-05:00`);
-  return Math.round((reference - current) / 86_400_000);
-}
-
-export function relativeDay(iso: string) {
-  const days = daysBeforeReference(iso);
-  return days === 0 ? "Hoy" : days === 1 ? "Ayer" : `Hace ${days} días`;
-}
+export { daysBeforeReference, relativeDay } from "@/lib/demo-data-order-days";
 
 export function ordersInPeriod(period: Period) {
   const maxDays = period === "hoy" ? 0 : period === "7d" ? 6 : 29;

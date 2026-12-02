@@ -1,13 +1,5 @@
-export type FollowupStageId =
-  | "nuevo"
-  | "contactar"
-  | "espera"
-  | "negociacion"
-  | "pedido"
-  | "postventa";
-
+export type FollowupStageId = "nuevo" | "contactar" | "espera" | "negociacion" | "pedido" | "postventa";
 export type FollowupStageDef = { id: FollowupStageId; label: string; hint: string; };
-
 /** Etapas abiertas del pipeline CRM (seguimientos + inbox WhatsApp). */
 export const FOLLOWUP_OPEN_STAGES: readonly FollowupStageDef[] = [
   { id: "nuevo", label: "Lead", hint: "Entró; aún no se contactó." },

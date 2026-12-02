@@ -2,9 +2,7 @@ import type { StoreOrder } from "@/lib/store-order";
 import { BuyerNoteReviewCopy } from "@/components/panel/order-panel-notes-buyer-copy";
 import { FormTools, type initialState } from "@/components/panel/order-panel-shared";
 
-export function BuyerNoteReviewForm({ order, seen, state, action, pending }: {
-  order: StoreOrder; seen: boolean; state: typeof initialState; action: (payload: FormData) => void; pending: boolean;
-}) {
+export function BuyerNoteReviewForm({ order, seen, state, action, pending }: { order: StoreOrder; seen: boolean; state: typeof initialState; action: (payload: FormData) => void; pending: boolean }) {
   return (
     <form action={action} className="grid gap-2">
       <input type="hidden" name="orderId" value={order.id} /><input type="hidden" name="intent" value={seen ? "quitar" : "leer"} />

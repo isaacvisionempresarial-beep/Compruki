@@ -13,5 +13,4 @@ export function InboxThreadMessagesFailedToggle({ failedCount, showFailed, setSh
     >
       {showFailed ? "Ocultar mensajes fallidos" : `Mostrar ${failedCount} fallido(s)`}
     </button>
-  );
-}
+  ); }

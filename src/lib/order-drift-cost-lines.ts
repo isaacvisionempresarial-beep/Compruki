@@ -1,21 +1,13 @@
 import { readyCostGuide, type CostGuide } from "@/lib/order-costs";
 import type { DriftLine } from "@/lib/order-drift-types";
-
 export { costDriftNote } from "@/lib/order-drift-cost-note";
-
 type DriftField = { label: string; stored: number; current: number };
-
+const diff = (label: string, stored: number | undefined, current: number): DriftField[] => (typeof stored === "number" && stored !== current ? [{ label, stored, current }] : []);
 export function costDrift(order: { lines: DriftLine[] }, guides: CostGuide[]) {
-  const drifts: Array<{ sku: string; title: string; fields: DriftField[] }> = [];
-  for (const line of order.lines) {
+  return order.lines.flatMap((line) => {
     const guide = guides.find((item) => item.sku === line.sku);
-    if (!readyCostGuide(guide)) continue;
-    const fields: DriftField[] = [];
-    if (typeof line.unitCost === "number" && line.unitCost !== guide.cost) fields.push({ label: "el costo", stored: line.unitCost, current: guide.cost });
-    if (typeof line.unitShipping === "number" && line.unitShipping !== guide.shipping) fields.push({ label: "el envío estimado", stored: line.unitShipping, current: guide.shipping });
-    if (typeof line.unitCommissions === "number" && line.unitCommissions !== guide.commissions) fields.push({ label: "las comisiones estimadas", stored: line.unitCommissions, current: guide.commissions });
-    if (fields.length === 0) continue;
-    drifts.push({ sku: line.sku, title: line.title, fields });
-  }
-  return drifts;
+    if (!readyCostGuide(guide)) return [];
+    const fields = [...diff("el costo", line.unitCost, guide.cost), ...diff("el envío estimado", line.unitShipping, guide.shipping), ...diff("las comisiones estimadas", line.unitCommissions, guide.commissions)];
+    return fields.length > 0 ? [{ sku: line.sku, title: line.title, fields }] : [];
+  });
 }

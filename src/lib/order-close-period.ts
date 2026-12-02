@@ -15,7 +15,4 @@ export function closePhrase(period: Period, basis: CloseBasis = "creados") {
   return when === "hoy" ? "pedidos creados hoy" : `pedidos creados en ${when}`;
 }
 
-export function closeSpanPhrase(span: OrderSpan, basis: CloseBasis = "creados") {
-  if (span === "todo") return "todos los pedidos";
-  return closePhrase(span, basis);
-}
+export function closeSpanPhrase(span: OrderSpan, basis: CloseBasis = "creados") { return span === "todo" ? "todos los pedidos" : closePhrase(span, basis); }

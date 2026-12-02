@@ -1,12 +1,9 @@
 "use client";
 
-import { btn, labelCap } from "@/components/panel/whatsapp-screen-shared";
-import type { computeTemplateStats } from "@/components/panel/whatsapp-templates-derived";
-import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
+import { btn, labelCap } from "@/components/panel/whatsapp-screen-shared"; import type { computeTemplateStats } from "@/components/panel/whatsapp-templates-derived"; import type { WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
 export function WhatsAppTemplatesPanelHeader({ connection, templateStats, listAction, listing }: { connection: WhatsAppConnectionState; templateStats: ReturnType<typeof computeTemplateStats>; listAction: (payload: FormData) => void; listing: boolean }) {
-  return (
-    <div className="flex flex-wrap items-start justify-between gap-2">
+  return ( <div className="flex flex-wrap items-start justify-between gap-2">
       <div className="min-w-0">
         <p className={labelCap}>Plantillas</p>
         <h2 id="wa-plantillas" className="mt-0.5 text-sm font-semibold">Enviar a aprobación</h2>
@@ -16,6 +13,4 @@ export function WhatsAppTemplatesPanelHeader({ connection, templateStats, listAc
         </p>
       </div>
       <form action={listAction}><button type="submit" disabled={listing || !connection.env.ready} className={btn}>{listing ? "…" : "Actualizar"}</button></form>
-    </div>
-  );
-}
+    </div> ); }

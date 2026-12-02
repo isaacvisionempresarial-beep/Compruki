@@ -3,11 +3,7 @@ import { parseOpenAIAnalystReading } from "@/server/agent-tools";
 
 describe("parseOpenAIAnalystReading", () => {
   it("limpia Dropi/OpenAI y limita bullets", () => {
-    const bullets = parseOpenAIAnalystReading(
-      JSON.stringify({
-        bullets: ["Margen Dropi alto", "Pedidos con OpenAI ok", "", 12],
-      }),
-    );
+    const bullets = parseOpenAIAnalystReading(JSON.stringify({ bullets: ["Margen Dropi alto", "Pedidos con OpenAI ok", "", 12] }));
     expect(bullets).toEqual(["Margen alto", "Pedidos con ok"]);
   });
 

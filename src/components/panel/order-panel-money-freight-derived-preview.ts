@@ -1,18 +1,13 @@
 import { formatCop } from "@/lib/format";
-import { orderRealizedMargin, previewMarginsWithFreight } from "@/lib/store-order";
+import { orderRealizedMargin } from "@/lib/store-order";
+import { freightDraftFreight, freightReturnPreview } from "@/components/panel/order-panel-money-freight-derived-preview-draft";
 import type { FreightFormPreviewsInput } from "@/components/panel/order-panel-money-freight-derived-preview-props";
 
-export function freightFormPreviews({ order, showShipping, showReturn, withoutCost, canSaveReturn, canSaveDelivered, returnAmount, shipAmount, collectionAmount, showCollection }: FreightFormPreviewsInput) {
+export function freightFormPreviews(input: FreightFormPreviewsInput) {
+  const { order, showShipping, withoutCost, canSaveDelivered } = input;
   const currentRealized = orderRealizedMargin(order);
-  const draftFreight =
-    showReturn && canSaveReturn
-      ? previewMarginsWithFreight(order, { returnFreight: returnAmount })
-      : showShipping && canSaveDelivered
-        ? previewMarginsWithFreight(order, { actualShipping: shipAmount, ...(showCollection ? { collectionCost: collectionAmount } : {}) })
-        : null;
-  const returnPreview = showReturn && canSaveReturn && returnAmount !== null
-    ? `Si anotas, el flete de la devolución resta ${formatCop(returnAmount)} de la utilidad realizada. El total guardado no cambia.`
-    : null;
+  const draftFreight = freightDraftFreight(input);
+  const returnPreview = freightReturnPreview(input);
   const realizedPreview = showShipping && canSaveDelivered && !withoutCost && draftFreight && draftFreight.realized !== null && draftFreight.realized !== currentRealized
     ? `Si anotas, la utilidad realizada de este pedido queda en ${formatCop(draftFreight.realized)}. El margen estimado no cambia. El total guardado no cambia.`
       : null;

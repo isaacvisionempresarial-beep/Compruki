@@ -3,10 +3,7 @@
 import { ProductEditorProductFieldsCopy } from "@/components/panel/product-editor-product-fields-copy";
 import { ProductEditorProductFieldsIdentity } from "@/components/panel/product-editor-product-fields-identity";
 import type { ProductEditorProductFieldsProps } from "@/components/panel/product-editor-product-fields-props";
-import {
-  productEditorProductFieldsCopy,
-  productEditorProductFieldsIdentity,
-} from "@/components/panel/product-editor-product-fields-split";
+import { productEditorProductFieldsCopy, productEditorProductFieldsIdentity } from "@/components/panel/product-editor-product-fields-split";
 
 export function ProductEditorProductFields(props: ProductEditorProductFieldsProps) {
   return (

@@ -2,9 +2,7 @@ import { inboxConversationPhoneVariants } from "@/server/whatsapp-inbox-read-con
 import { queryInboxConversationList, queryInboxConversationOne, queryInboxConversationsByPhones } from "@/server/whatsapp-inbox-read-conversations-query";
 import type { InboxConversation } from "@/server/whatsapp-inbox-core";
 
-export async function listInboxConversations(tenantId: string, limit = 80): Promise<InboxConversation[]> {
-  return queryInboxConversationList(tenantId, limit);
-}
+export async function listInboxConversations(tenantId: string, limit = 80): Promise<InboxConversation[]> { return queryInboxConversationList(tenantId, limit); }
 
 /** Chats por celular (10 dígitos o 57…); sirve para anclar CRM frío fuera del top reciente. */
 export async function listInboxConversationsByPhones(
@@ -16,6 +14,4 @@ export async function listInboxConversationsByPhones(
   return queryInboxConversationsByPhones(tenantId, list);
 }
 
-export async function getInboxConversation(tenantId: string, conversationId: string): Promise<InboxConversation | null> {
-  return queryInboxConversationOne(tenantId, conversationId);
-}
+export async function getInboxConversation(tenantId: string, conversationId: string): Promise<InboxConversation | null> { return queryInboxConversationOne(tenantId, conversationId); }

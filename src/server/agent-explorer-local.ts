@@ -1,16 +1,9 @@
 import { listProducts } from "@/server/catalog-store";
-import type { ExplorerProduct, ExplorerShortlist } from "@/server/agent-explorer-types";
+import type { ExplorerShortlist } from "@/server/agent-explorer-types";
 import { buildLocalExplorerBullets, filterExplorerProducts, toExplorer } from "@/server/agent-explorer-local-map";
+import { getCatalogCategories } from "@/server/agent-explorer-local-catalog";
 export { filterExplorerProducts, buildLocalExplorerBullets } from "@/server/agent-explorer-local-map";
-/** AG-02 · get_catalog_categories — solo catálogo propio. */
-export async function getCatalogCategories(): Promise<string[]> {
-  return [...new Set((await listProducts()).map((product) => product.category.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
-}
-/** AG-02 · get_product_details — ficha local por SKU. */
-export async function getProductDetails(sku: string): Promise<ExplorerProduct | null> {
-  const product = (await listProducts()).find((item) => item.sku === sku.trim().toUpperCase());
-  return product ? toExplorer(product) : null;
-}
+export { getCatalogCategories, getProductDetails } from "@/server/agent-explorer-local-catalog";
 /** AG-02 · search_provider_products (modo local). No consulta Dropi. Deja trazado source=catalogo_local. */
 export async function searchLocalCatalog(query = "", category = ""): Promise<ExplorerShortlist> {
   const categories = await getCatalogCategories(), [q, cat] = [query.trim(), category.trim()];

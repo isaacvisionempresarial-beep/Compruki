@@ -2,12 +2,7 @@ import type { InboxThreadMessagesProps } from "@/components/panel/inbox-thread-m
 
 export type InboxThreadMessagesListProps = Pick<
   InboxThreadMessagesProps,
-  | "threadQuery"
-  | "messages"
-  | "threadMessages"
-  | "brokenMediaIds"
-  | "setBrokenMediaIds"
-  | "copyMessageBody"
+  | "threadQuery" | "messages" | "threadMessages" | "brokenMediaIds" | "setBrokenMediaIds" | "copyMessageBody"
   | "copiedMsgId"
   | "deliveryMark"
   | "withinCustomerWindow"

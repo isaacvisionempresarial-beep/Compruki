@@ -1,22 +1,9 @@
-import { STATUS_LABEL } from "@/lib/demo-data";
-import { formatCop } from "@/lib/format";
 import type { StoreOrder } from "@/lib/store-order";
 import type { OrderReading } from "@/server/agent-order-reading-types";
-
+import { orderReadingBullets } from "@/server/agent-order-reading-local-bullets";
 export const scrubOrderReadingText = (text: string) => text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim();
-
 export { orderReadingLineSummary } from "@/server/agent-order-reading-local-lines";
-
 /** Lectura determinista del pedido. Sin OpenAI. */
 export function buildOrderCifrasReading(order: StoreOrder): OrderReading {
-  const status = STATUS_LABEL[order.status] ?? order.status, n = order.lines.length;
-  const bullets = [
-    `${order.number}: estado ${status}${order.collected ? " · cobro marcado" : ""}. Lectura: no cambia el pedido ni cobra.`,
-    `Total guardado ${formatCop(order.total)} · ${n} línea${n === 1 ? "" : "s"} · ${order.city}${order.department ? ` (${order.department})` : ""}.`,
-  ];
-  if (order.providerRef?.trim()) bullets.push(`Hay número de sincronización anotado. Anotarlo no crea el pedido en el proveedor.`);
-  else if (order.status !== "pendiente_confirmacion" && order.status !== "cancelado") bullets.push(`Sin número de sincronización anotado. La sync manual no cambia el total guardado.`);
-  const missingCost = order.lines.filter((line) => typeof line.unitCost !== "number").length;
-  if (missingCost > 0) bullets.push(`${missingCost} línea${missingCost === 1 ? "" : "s"} sin costo de ficha. El margen estimado no es utilidad realizada.`);
-  return { orderNumber: order.number, bullets, via: "cifras", costEstimateCop: 0 };
+  return { orderNumber: order.number, bullets: orderReadingBullets(order), via: "cifras", costEstimateCop: 0 };
 }

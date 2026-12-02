@@ -4,8 +4,7 @@ import type { useInboxScreenSessionBundleState } from "@/components/panel/use-in
 type BundleState = ReturnType<typeof useInboxScreenSessionBundleState>;
 
 export function inboxScreenSessionBundleSyncArgs(input: UseInboxScreenSessionBundleInput, state: BundleState) {
-  const a = input.actions;
-  return {
+  const a = input.actions; return {
     setBundle: state.setBundle, setMobilePane: input.setMobilePane,
     crmQueueAdvanceRef: state.crmQueueAdvanceRef, crmTriageAdvanceIntentRef: state.crmTriageAdvanceIntentRef,
     selectState: a.selectState, sendState: a.sendState, stageState: a.stageState, assignState: a.assignState, takeOverState: a.takeOverState, followState: a.followState,
@@ -14,6 +13,4 @@ export function inboxScreenSessionBundleSyncArgs(input: UseInboxScreenSessionBun
     initialActiveOrders: input.initialActiveOrders ?? [], initialActiveOrderExtra: input.initialActiveOrderExtra ?? 0,
     initialActiveFollowup: input.initialActiveFollowup ?? null, initialActiveFollowups: input.initialActiveFollowups ?? [],
     initialCrmById: input.initialCrmById ?? {}, activeId: state.bundle.activeId, selectAction: a.selectAction,
-    activeStampRef: input.activeStampRef, prevActiveForStampRef: input.prevActiveForStampRef,
-  };
-}
+    activeStampRef: input.activeStampRef, prevActiveForStampRef: input.prevActiveForStampRef, }; }

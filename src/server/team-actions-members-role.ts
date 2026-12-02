@@ -9,10 +9,6 @@ export async function updateMemberRoleAction(_state: TeamActionState, formData: 
   if (!access) return { error: "No tienes permiso para cambiar roles.", ok: null, members: [], roles: [] };
   try {
     await updateMemberRole(access.tenantId, String(formData.get("membershipId") || ""), String(formData.get("roleId") || ""));
-    revalidatePath("/panel/usuarios"); const data = await teamActionsSnapshot(access.tenantId);
-    return { error: null, ok: "Rol actualizado.", ...data };
-  } catch (error) {
-    const data = await teamActionsSnapshot(access.tenantId);
-    return { error: error instanceof Error ? error.message : "No se pudo actualizar el rol.", ok: null, ...data };
-  }
+    revalidatePath("/panel/usuarios"); return { error: null, ok: "Rol actualizado.", ...(await teamActionsSnapshot(access.tenantId)) };
+  } catch (error) { return { error: error instanceof Error ? error.message : "No se pudo actualizar el rol.", ok: null, ...(await teamActionsSnapshot(access.tenantId)) }; }
 }

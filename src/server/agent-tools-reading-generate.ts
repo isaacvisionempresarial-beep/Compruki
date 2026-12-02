@@ -9,10 +9,6 @@ export async function generateAnalystReading(sku?: string): Promise<AnalystReadi
   const focus = sku?.trim().toUpperCase() ?? "";
   const [margins, scenarios, orders] = await Promise.all([calculateMargin(focus || undefined), comparePriceScenarios(focus || undefined), getOrderFinancials()]);
   const cifras = buildCifrasReading(margins, scenarios, orders, focus);
-  if (focus && margins.length === 0) {
-    rememberAnalystReading(cifras);
-    return cifras;
-  }
-
+  if (focus && margins.length === 0) { rememberAnalystReading(cifras); return cifras; }
   return generateAnalystReadingWithOpenAI({ focus, margins, scenarios, orders, cifras });
 }

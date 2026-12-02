@@ -8,11 +8,8 @@ import type { CatalogProductRowProps } from "@/components/panel/catalog-product-
 export function CatalogProductRow({ product, hasOrders, hold, drift, openQuestionCount, canManageCommerce }: CatalogProductRowProps) {
   const meta = catalogProductRowMeta(product);
   return (
-    <li className="px-3 py-2">
-      <div className="flex items-start gap-3">
+    <li className="px-3 py-2"><div className="flex items-start gap-3">
         <CatalogProductRowFigure product={product} />
-        <CatalogProductRowBody product={product} meta={meta} hold={hold} drift={drift} openQuestionCount={openQuestionCount} hasOrders={hasOrders} canManageCommerce={canManageCommerce} />
-      </div>
-    </li>
+        <CatalogProductRowBody product={product} meta={meta} hold={hold} drift={drift} openQuestionCount={openQuestionCount} hasOrders={hasOrders} canManageCommerce={canManageCommerce} /></div></li>
   );
 }

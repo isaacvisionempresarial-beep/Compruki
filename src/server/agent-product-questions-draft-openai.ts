@@ -4,12 +4,9 @@ import { parseOpenAIOwnerAnswerDraft } from "@/server/agent-product-questions-te
 import { OWNER_ANSWER_SYSTEM } from "@/server/agent-product-questions-draft-openai-system";
 import { ownerAnswerUserJson } from "@/server/agent-product-questions-draft-openai-user";
 
-export async function tryOpenAIOwnerAnswer(
-  product: AnswerableProduct & { sku: string; title: string }, question: string, template: OwnerAnswerDraft,
-): Promise<OwnerAnswerDraft> {
+export async function tryOpenAIOwnerAnswer(product: AnswerableProduct & { sku: string; title: string }, question: string, template: OwnerAnswerDraft): Promise<OwnerAnswerDraft> {
   try {
-    const { chatJsonCompletion } = await import("@/server/openai-client");
-    const completion = await chatJsonCompletion({ system: OWNER_ANSWER_SYSTEM, user: ownerAnswerUserJson(product, question), maxTokens: 320 });
+    const { chatJsonCompletion } = await import("@/server/openai-client"); const completion = await chatJsonCompletion({ system: OWNER_ANSWER_SYSTEM, user: ownerAnswerUserJson(product, question), maxTokens: 320 });
     if (!completion.ok) return template;
     const draft = parseOpenAIOwnerAnswerDraft(completion.text);
     if (!draft) return template;

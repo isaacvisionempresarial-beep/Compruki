@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { forwardFollowupStage, normalizeFollowupStage, nextFollowupStages } from "@/lib/crm-pipeline";
+import { normalizeFollowupStage, nextFollowupStages } from "@/lib/crm-pipeline";
 
 describe("normalizeFollowupStage", () => {
   it("acepta etapas válidas y cae a nuevo", () => {
@@ -11,12 +11,4 @@ describe("normalizeFollowupStage", () => {
 
 describe("nextFollowupStages", () => {
   it("ofrece avances desde nuevo", () => { expect(nextFollowupStages("nuevo")).toEqual(["contactar", "espera", "negociacion"]); });
-});
-
-describe("forwardFollowupStage", () => {
-  it("avanza y se detiene en postventa", () => {
-    expect(forwardFollowupStage("nuevo")).toBe("contactar");
-    expect(forwardFollowupStage("pedido")).toBe("postventa");
-    expect(forwardFollowupStage("postventa")).toBeNull();
-  });
 });

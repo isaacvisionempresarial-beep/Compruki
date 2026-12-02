@@ -12,5 +12,4 @@ export function linesFormDraftLines(lines: LinesFormLine[], previewFinite: boole
     ...(typeof line.unitCost === "number" ? { unitCost: line.unitCost } : {}),
     ...(typeof line.unitShipping === "number" ? { unitShipping: line.unitShipping } : {}),
     ...(typeof line.unitCommissions === "number" ? { unitCommissions: line.unitCommissions } : {}),
-  }));
-}
+  })); }

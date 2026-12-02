@@ -1,6 +1,5 @@
 export function AttentionSheetFullCopyPreview({ showAll, fullText, failed }: { showAll: boolean; fullText: string; failed: boolean }) {
-  return (
-    <>
+  return ( <>
       {showAll ? (
         <textarea readOnly rows={8} value={fullText}
           title="Leerlo no envía el mensaje ni cambia el total guardado."
@@ -12,6 +11,4 @@ export function AttentionSheetFullCopyPreview({ showAll, fullText, failed }: { s
           No se pudo copiar. Intenta de nuevo.
         </p>
       ) : null}
-    </>
-  );
-}
+    </> ); }

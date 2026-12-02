@@ -7,8 +7,7 @@ export function StoreHomeCatalogSectionEmpty({ productsLength, category, query, 
       <p className="mt-1 text-sm leading-5 text-muted">{storeEmptyMessage(productsLength, category, query)}</p>
       {productsLength > 0 && (category !== "todas" || query.trim()) ? (
         <button type="button" title="Verlos no cambia los precios publicados ni crea un pedido." onClick={() => { setCategory("todas"); setQuery(""); }}
-          className="mt-4 inline-flex h-10 items-center justify-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft"
-        >Ver todos los productos</button>
+          className="mt-4 inline-flex h-10 items-center justify-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft">Ver todos los productos</button>
       ) : null}
     </div>
   );

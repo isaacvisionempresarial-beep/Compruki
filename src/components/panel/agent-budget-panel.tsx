@@ -6,18 +6,11 @@ import { AgentBudgetPanelUsage } from "@/components/panel/agent-budget-panel-usa
 import type { AgentConfigRow, AgentMonthSpend } from "@/server/agent-gateway";
 
 type RoleCard = { id: string; name: string; job: string; config: AgentConfigRow | null };
-
-export function AgentBudgetPanel({ roles, monthSpend, canEdit = false }: {
-  roles: RoleCard[]; canEdit?: boolean; monthSpend: { periodLabel: string; totalCostEstimateCop: number; totalRuns: number; byAgent: AgentMonthSpend[] };
-}) {
+export function AgentBudgetPanel({ roles, monthSpend, canEdit = false }: { roles: RoleCard[]; canEdit?: boolean; monthSpend: { periodLabel: string; totalCostEstimateCop: number; totalRuns: number; byAgent: AgentMonthSpend[] }; }) {
   const spendById = new Map(monthSpend.byAgent.map((row) => [row.agentId, row]));
-
   return (
     <section className="mt-6" aria-labelledby="presupuesto-ia"><AgentBudgetPanelIntro /><AgentBudgetPanelUsage periodLabel={monthSpend.periodLabel} totalRuns={monthSpend.totalRuns} totalCostEstimateCop={monthSpend.totalCostEstimateCop} /><ul className="mt-3 grid gap-3 md:grid-cols-2">
-        {roles.map((role) => (
-          <li key={role.id}><AgentBudgetConfigForm role={role} spend={spendById.get(role.id) ?? { agentId: role.id, runCount: 0, costEstimateCop: 0 }} canEdit={canEdit} /></li>
-        ))}
-      </ul>
+        {roles.map((role) => (<li key={role.id}><AgentBudgetConfigForm role={role} spend={spendById.get(role.id) ?? { agentId: role.id, runCount: 0, costEstimateCop: 0 }} canEdit={canEdit} /></li>))}</ul>
     </section>
   );
 }

@@ -1,11 +1,4 @@
-import type {
-  CloseBasis,
-  CostGuide,
-  OrderSpan,
-  PriceGuide,
-  SizeGuide,
-  StoreOrder,
-} from "@/lib/store-order";
+import type { CloseBasis, CostGuide, OrderSpan, PriceGuide, SizeGuide, StoreOrder } from "@/lib/store-order";
 
 export type CloseSheetProps = {
   orders: StoreOrder[];

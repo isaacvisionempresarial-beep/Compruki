@@ -1,20 +1,10 @@
 import type { PhoneFollowupChip } from "@/lib/crm-contacts";
 import type { InboxFilterId } from "@/lib/inbox-shared";
-import { tallyCrmChipCounts } from "@/lib/inbox-queues-counts-local-crm";
+import { tallyBasicInboxCounts } from "@/lib/inbox-queues-counts-local-basic";
 import { tallyWindowFilterCounts } from "@/lib/inbox-queues-counts-local-window";
 import type { InboxConversation } from "@/server/whatsapp-inbox";
-
 export function computeLocalInboxFilterCounts(conversations: InboxConversation[], actorUserId: string, crmById: Record<string, PhoneFollowupChip>, now = Date.now()): Record<InboxFilterId, number> {
-  let mine = 0, unassigned = 0, unread = 0, bot = 0, crm = 0, overdue = 0, crmhigh = 0, crmmine = 0, crmtoday = 0;
-  for (const item of conversations) {
-    if (item.assignedTo === actorUserId) mine += 1;
-    if (!item.assignedTo && item.status !== "closed") unassigned += 1;
-    if (item.unreadCount > 0) unread += 1;
-    const tallies = tallyCrmChipCounts(crmById[item.id], actorUserId);
-    crm += tallies.crm; overdue += tallies.overdue; crmhigh += tallies.crmhigh;
-    crmmine += tallies.crmmine; crmtoday += tallies.crmtoday;
-    if (item.botQueue && item.status !== "closed") bot += 1;
-  }
-  const windowCounts = tallyWindowFilterCounts(conversations, now);
-  return { all: conversations.length, mine, unassigned, unread, awaiting: windowCounts.awaiting, urgent: windowCounts.urgent, template: windowCounts.template, bot, crm, overdue, crmhigh, crmmine, crmtoday };
+  const basic = tallyBasicInboxCounts(conversations, actorUserId, crmById);
+  const { awaiting, urgent, template } = tallyWindowFilterCounts(conversations, now);
+  return { all: conversations.length, ...basic, awaiting, urgent, template };
 }

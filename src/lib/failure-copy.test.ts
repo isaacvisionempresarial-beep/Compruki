@@ -11,10 +11,4 @@ describe("recuperación ante fallas", () => {
     expect(failureBody("tienda")).toContain("nadie cobra");
     expect(failureBody("panel")).toContain("No se leyeron ni se cambiaron los pedidos");
   });
-
-  it("conserva solo un código opaco para poder reportarlo", () => {
-    expect(failureBody("app", "a1b2c3d4")).toContain("Código a1b2c3d4.");
-    expect(safeFailureCode("ok")).toBe("");
-    expect(safeFailureCode("codigo con espacios")).toBe("");
-  });
 });

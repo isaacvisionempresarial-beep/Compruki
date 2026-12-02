@@ -7,10 +7,7 @@ export function enrichPanelRoutes(plan: RoutePlan, sku: string, orderNumber: str
     summary.push("Inbox/WhatsApp: abre el chat o el bot; Central no envía mensajes solo.");
     suggestedLinks.push({ label: "Abrir Inbox", href: "/panel/inbox" }, { label: "Cola Bot", href: "/panel/inbox?f=bot" }, { label: "WhatsApp / bot", href: "/panel/whatsapp" });
   }
-  if (plan.wantsCrm) {
-    summary.push("CRM: seguimientos en Clientes. Central no crea tareas solo.");
-    suggestedLinks.push({ label: "Abrir Clientes", href: "/panel/clientes" });
-  }
+  if (plan.wantsCrm) { summary.push("CRM: seguimientos en Clientes. Central no crea tareas solo."); suggestedLinks.push({ label: "Abrir Clientes", href: "/panel/clientes" }); }
   if (plan.wantsOrders) {
     summary.push(orderNumber ? `Pedidos: revisa ${orderNumber} (preparar/lectura). Central no cambia el estado solo.` : "Pedidos: abre la lista o un pedido concreto. Central no despacha solo.");
     suggestedLinks.push(orderNumber ? { label: `Pedido ${orderNumber}`, href: orderDetailSectionHref(orderNumber, "pedido-preparar") } : { label: "Abrir Pedidos", href: "/panel/pedidos" });

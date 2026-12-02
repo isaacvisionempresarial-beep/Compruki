@@ -1,10 +1,7 @@
 import type { FollowupTask, OpenFollowupOpsCounts } from "@/server/followups-core";
 import { listOpenFollowups } from "@/server/followups-read-list";
 
-export async function countOpenFollowupOpsFromList(
-  today: string,
-  actorUserId: string,
-): Promise<OpenFollowupOpsCounts> {
+export async function countOpenFollowupOpsFromList(today: string, actorUserId: string): Promise<OpenFollowupOpsCounts> {
   const rows = await listOpenFollowups(400).catch(() => [] as FollowupTask[]);
   return {
     open: rows.length,

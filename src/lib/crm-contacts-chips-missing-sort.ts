@@ -4,8 +4,7 @@ function pinRankForCrmChip(chip: PhoneFollowupChip) {
   if (chip.overdue) return 0;
   if (chip.dueToday) return 1;
   if (chip.high) return 2;
-  if (chip.dueAt) return 3;
-  return 4;
+  return chip.dueAt ? 3 : 4;
 }
 
 export function compareMissingChips([phoneA, a]: [string, PhoneFollowupChip], [phoneB, b]: [string, PhoneFollowupChip]) {

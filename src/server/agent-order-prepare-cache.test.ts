@@ -7,8 +7,7 @@ describe("cache prepare", () => {
       orderNumber: "PED-2001", ready: true, blockers: [], checklist: ["a", "b"],
       handoffText: "Pedido PED-2001", via: "openai", costEstimateCop: 5,
     };
-    rememberOrderPrepare(pack);
-    expect(getOrderPreparePreview("ped-2001")?.via).toBe("openai");
+    rememberOrderPrepare(pack); expect(getOrderPreparePreview("ped-2001")?.via).toBe("openai");
     clearOrderPrepareCache();
     expect(getOrderPreparePreview("PED-2001")).toBeNull();
   });

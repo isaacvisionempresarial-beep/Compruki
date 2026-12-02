@@ -3,8 +3,7 @@ import { validVariantName } from "@/lib/order-checkout-validate-fields";
 
 /** Últimas validaciones del checkout: dirección, referencia, condiciones y líneas del carrito. */
 export function checkoutTailError(input: CheckoutInput) {
-  const address = input.address.trim();
-  const reference = input.reference.trim();
+  const address = input.address.trim(), reference = input.reference.trim();
   if (address.length < 8 || address.length > 160) return "Escribe la dirección donde se entrega el pedido.";
   if (reference.length > 120) return "La referencia es demasiado larga.";
   if (!input.accepted) return "Acepta las condiciones para dejar el pedido pendiente de confirmación.";

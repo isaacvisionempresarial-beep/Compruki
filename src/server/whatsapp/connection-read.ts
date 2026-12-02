@@ -2,18 +2,12 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
 import { mapConnectionRow, type ConnectionRow, type WhatsAppConnectionState } from "@/server/whatsapp/connection-types";
 
-export async function probeWhatsAppTables(): Promise<boolean> {
-  try {
-    const { error } = await createAdminSupabase().from("whatsapp_connections").select("id").limit(1);
-    return !error;
-  } catch { return false; }
-}
+export { probeWhatsAppTables } from "@/server/whatsapp/connection-probe";
 
 export async function readWhatsAppConnection(tenantId?: string): Promise<WhatsAppConnectionState> {
   const id = tenantId ?? (await getPilotTenantId());
   try {
-    const supabase = createAdminSupabase();
-    const { data, error } = await supabase.from("whatsapp_connections")
+    const { data, error } = await createAdminSupabase().from("whatsapp_connections")
       .select("id, status, phone_number_id, business_account_id, display_phone_number, verified_name, quality_rating, last_checked_at, last_inbound_at, last_error, detail")
       .eq("tenant_id", id).eq("provider", "meta_cloud").maybeSingle();
     return mapConnectionRow(error ? null : ((data as ConnectionRow | null) ?? null));

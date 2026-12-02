@@ -5,10 +5,7 @@ import { attentionQueueDefsMoneyCollect } from "@/lib/order-attention-queue-defs
 import { attentionQueueDefsMoneyCost } from "@/lib/order-attention-queue-defs-money-cost";
 import { attentionQueueDefsMoneyNotice } from "@/lib/order-attention-queue-defs-money-notice";
 
-export function attentionQueueDefsMoney<T extends AttentionOrder>(
-  canManageOrderMoney: boolean,
-  costGuides: CostGuide[] = [],
-): AttentionQueueDef<T>[] {
+export function attentionQueueDefsMoney<T extends AttentionOrder>(canManageOrderMoney: boolean, costGuides: CostGuide[] = []): AttentionQueueDef<T>[] {
   return [
     ...attentionQueueDefsMoneyCollect<T>(canManageOrderMoney),
     ...attentionQueueDefsMoneyCost<T>(canManageOrderMoney, costGuides),

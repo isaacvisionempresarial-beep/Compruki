@@ -4,8 +4,7 @@ import type { CatalogProduct } from "@/lib/catalog";
 
 export function ProductDangerZoneDeactivate({ product, deactivateAction, deactivatePending }: {
   product: CatalogProduct; deactivateAction: (payload: FormData) => void; deactivatePending: boolean;
-}) {
-  return (
+}) { return (
     <form action={deactivateAction} className="contents">
       <input type="hidden" name="id" value={product.id} />
       <button
@@ -14,6 +13,4 @@ export function ProductDangerZoneDeactivate({ product, deactivateAction, deactiv
       >
         {deactivatePending ? "Guardando…" : "Marcar como no disponible"}
       </button>
-    </form>
-  );
-}
+    </form> ); }

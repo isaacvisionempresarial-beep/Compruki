@@ -2,10 +2,8 @@
 
 import { useActionState } from "react";
 import { inboxEmptyState as empty } from "@/lib/inbox-shared";
-import {
-  createFollowupFromInboxAction,
-  markAllInboxReadAction,
-  openInboxByPhoneAction,
+import { createFollowupFromInboxAction,
+  markAllInboxReadAction, openInboxByPhoneAction,
   takeOverInboxBotAction,
 } from "@/server/whatsapp-inbox-actions";
 

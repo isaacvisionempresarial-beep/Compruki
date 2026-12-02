@@ -11,10 +11,4 @@ export type InboxOpsPressure = {
 };
 
 export type InboxPressureFilter =
-  | "mine"
-  | "unassigned"
-  | "unread"
-  | "awaiting"
-  | "urgent"
-  | "template"
-  | "bot";
+  | "mine" | "unassigned" | "unread" | "awaiting" | "urgent" | "template" | "bot";

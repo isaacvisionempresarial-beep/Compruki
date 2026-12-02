@@ -9,11 +9,9 @@ export type UseInboxScreenActiveTemplatesInput = {
 };
 
 export function useInboxScreenActiveTemplates({
-  templates = [],
-  activeContactName,
+  templates = [], activeContactName,
 }: UseInboxScreenActiveTemplatesInput) {
   return useInboxTemplateState({
     templates,
     activeContactName: activeContactName ?? undefined,
-  });
-}
+  }); }

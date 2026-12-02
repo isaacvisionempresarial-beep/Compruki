@@ -12,6 +12,4 @@ export function SettingsHealthSectionChecksIntegrations({ health }: { health: He
         <dt className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Dropi</dt>
         <dd className="mt-0.5 text-sm font-semibold text-muted">En pausa</dd>
       </div>
-    </>
-  );
-}
+    </> ); }

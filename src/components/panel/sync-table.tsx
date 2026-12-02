@@ -1,9 +1,6 @@
-import Link from "next/link";
-import { StatusPill } from "@/components/panel/status-pill";
-import { syncGrid } from "@/components/panel/sync-screen-shared";
-import { cx } from "@/lib/cx";
-import { formatDay } from "@/lib/format";
-import { syncFocusHref, type StoreOrder } from "@/lib/store-order";
+import Link from "next/link"; import { StatusPill } from "@/components/panel/status-pill";
+import { syncGrid } from "@/components/panel/sync-screen-shared"; import { cx } from "@/lib/cx";
+import { formatDay } from "@/lib/format"; import { syncFocusHref, type StoreOrder } from "@/lib/store-order";
 
 export { SyncHead } from "@/components/panel/sync-table-head";
 
@@ -14,8 +11,6 @@ export function SyncRow({ order, note, number, cta = "Anotar número" }: { order
           {note ? <span className="mt-1.5 block text-xs font-semibold leading-5 text-warning">{note}</span> : null}
         </span><span className="md:pt-0.5"><span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Estado</span><StatusPill status={order.status} /></span>
         <span className="md:pt-0.5"><span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Número</span>{written ? <span className="font-semibold">{written}</span> : <span className="font-semibold text-warning">Sin anotar</span>}</span>
-        <span className="font-semibold text-primary md:pt-0.5">{cta}</span>
-      </Link>
-    </li>
+        <span className="font-semibold text-primary md:pt-0.5">{cta}</span></Link></li>
   );
 }

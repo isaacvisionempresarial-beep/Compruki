@@ -1,0 +1,10 @@
+import { createAdminSupabase } from "@/lib/supabase/admin";
+import { getPilotTenantId } from "@/server/tenant";
+import { mapProductQuestionRow, PRODUCT_QUESTION_SELECT, type ProductQuestionRow } from "@/server/product-questions-types";
+export async function queryOpenProductQuestionRows(normalizedSku: string, limit: number): Promise<ProductQuestionRow[]> {
+  const tenantId = await getPilotTenantId();
+  const { data, error } = await createAdminSupabase().from("product_questions").select(PRODUCT_QUESTION_SELECT).eq("tenant_id", tenantId).eq("product_sku", normalizedSku).eq("status", "open")
+    .order("created_at", { ascending: false }).limit(Math.min(20, Math.max(1, limit)));
+  if (error) return [];
+  return (data ?? []).map((row) => mapProductQuestionRow(row as Record<string, unknown>));
+}

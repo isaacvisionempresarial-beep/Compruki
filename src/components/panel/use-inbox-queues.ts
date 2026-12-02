@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
-import { filterVisibleConversations } from "@/lib/inbox-queues";
+import { useMemo } from "react"; import { filterVisibleConversations } from "@/lib/inbox-queues";
 import { useInboxQueuesBuild } from "@/components/panel/use-inbox-queues-build";
 import type { UseInboxQueuesInput } from "@/components/panel/use-inbox-queues-props";
 

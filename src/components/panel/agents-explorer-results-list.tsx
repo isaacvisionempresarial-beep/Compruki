@@ -13,5 +13,4 @@ export function AgentsExplorerResultsList({ explorer }: { explorer: ExplorerShor
         <AgentsExplorerResultsCard key={product.sku} product={product} />
       ))}
     </ul>
-  );
-}
+  ); }

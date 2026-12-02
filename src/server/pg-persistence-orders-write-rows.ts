@@ -11,7 +11,5 @@ export function orderRowsForUpsert(orders: StoreOrder[], tenantId: string, now: 
 }
 
 export function legacyOrderRows(rows: ReturnType<typeof orderRowsForUpsert>) {
-  return rows.map(({
-    customer_user_id: _c, status: _s, customer_name: _n, total: _t, collected: _col, updated_at: _u, ...rest
-  }) => rest);
+  return rows.map(({ customer_user_id: _c, status: _s, customer_name: _n, total: _t, collected: _col, updated_at: _u, ...rest }) => rest);
 }

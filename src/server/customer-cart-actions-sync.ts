@@ -3,18 +3,15 @@ import { parseCustomerCartLines } from "@/server/customer-cart-actions-parse";
 
 export type CartSyncState = { error: string | null; lines: CustomerCartLine[] | null };
 
+const parseLines = (json: string): CustomerCartLine[] | null => { try { return parseCustomerCartLines(JSON.parse(json)); } catch { return null; } };
+
 export async function mergeAndSaveCart(userId: string, localLinesJson: string): Promise<CartSyncState> {
-  let local: CustomerCartLine[] = [];
-  try { local = parseCustomerCartLines(JSON.parse(localLinesJson)); } catch { local = []; }
-  const merged = mergeCartLines(await loadCustomerCart(userId), local);
-  const saved = await saveCustomerCart(userId, merged);
-  if (saved.error && !saved.skipped) return { error: "No se pudo sincronizar el carrito.", lines: merged };
-  return { error: null, lines: merged };
+  const merged = mergeCartLines(await loadCustomerCart(userId), parseLines(localLinesJson) ?? []), saved = await saveCustomerCart(userId, merged);
+  return saved.error && !saved.skipped ? { error: "No se pudo sincronizar el carrito.", lines: merged } : { error: null, lines: merged };
 }
 
 export async function persistCart(userId: string, linesJson: string): Promise<CartSyncState> {
-  let lines: CustomerCartLine[];
-  try { lines = parseCustomerCartLines(JSON.parse(linesJson)); } catch { return { error: "Carrito inválido.", lines: null }; }
+  const lines = parseLines(linesJson); if (!lines) return { error: "Carrito inválido.", lines: null };
   const saved = await saveCustomerCart(userId, lines);
   return saved.error && !saved.skipped ? { error: "No se pudo guardar el carrito.", lines } : { error: null, lines };
 }

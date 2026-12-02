@@ -8,11 +8,8 @@ export function AgentsRunsPanelList({ recentRuns }: { recentRuns: AgentCenterVie
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
         <p className="mt-0.5 text-sm text-muted">Todavía no hay corridas. Usa Enrutar, Buscar, Generar borradores o Calcular para dejar el primer registro. Si OpenAI responde, la corrida puede mostrar costo estimado.</p>
       </div>
-    );
-  }
+    ); }
   return (
     <ul className="mt-3 space-y-2">
       {recentRuns.map((run) => <AgentsRunsPanelListItem key={run.id} run={run} />)}
-    </ul>
-  );
-}
+    </ul> ); }

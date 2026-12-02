@@ -10,10 +10,7 @@ export function InboxComposerFormComposeBody(props: InboxComposerFormComposeProp
   return (
     <>
       {withinCustomerWindow ? <InboxComposerFormComposeQuick {...props} /> : null}
-      <InboxComposerDraft
-        activeId={active.id} composerKey={composerKey} composerRef={composerRef} draft={draft} setDraft={setDraft}
-        withinCustomerWindow={withinCustomerWindow} maybeSignalTyping={maybeSignalTyping} sending={sending}
-      />
+      <InboxComposerDraft activeId={active.id} composerKey={composerKey} composerRef={composerRef} draft={draft} setDraft={setDraft} withinCustomerWindow={withinCustomerWindow} maybeSignalTyping={maybeSignalTyping} sending={sending} />
     </>
   );
 }

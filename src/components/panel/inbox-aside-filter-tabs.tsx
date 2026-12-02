@@ -13,5 +13,4 @@ export function InboxAsideFilterTabs({ filter, navigateInboxFilter, filterCounts
         <InboxAsideFilterTabsGroup key={group.label} group={group} filter={filter} navigateInboxFilter={navigateInboxFilter} filterCounts={filterCounts} />
       ))}
     </>
-  );
-}
+  ); }

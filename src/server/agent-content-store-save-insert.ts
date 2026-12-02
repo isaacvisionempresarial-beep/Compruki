@@ -8,15 +8,10 @@ const DRAFT_COLUMNS = "id, product_sku, channel, title, body, cta, source, revie
 
 export async function insertContentDraftRow(supabase: ReturnType<typeof createAdminSupabase>, row: ContentDraftInsertRow): Promise<ContentDraftInsertResult> {
   const authorName = row.author_name?.trim().slice(0, 120) || null;
-  const baseRow = { ...row, ...(authorName ? { author_name: authorName } : {}) };
-  let storedAuthor = authorName;
+  const baseRow = { ...row, ...(authorName ? { author_name: authorName } : {}) }; let storedAuthor = authorName;
   const insert = (values: ContentDraftInsertRow) => supabase.from("content_drafts").insert(values).select(DRAFT_COLUMNS).single();
   let { data, error } = await insert(baseRow);
-  if (error && authorName && error.message.includes("author_name")) {
-    storedAuthor = null;
-    const { author_name: _drop, ...withoutAuthor } = baseRow;
-    ({ data, error } = await insert(withoutAuthor));
-  }
+  if (error && authorName && error.message.includes("author_name")) { storedAuthor = null; const { author_name: _drop, ...withoutAuthor } = baseRow; ({ data, error } = await insert(withoutAuthor)); }
   if (error || !data) return { data: null, error: contentDraftSaveError(error?.message ?? "No se pudo guardar el borrador."), storedAuthor };
   return { data: data as Record<string, unknown>, error: null, storedAuthor };
 }

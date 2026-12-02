@@ -7,11 +7,9 @@ export type FormAction = (payload: FormData) => void;
 export type UseInboxThreadStateInput = {
   activeId: string | null;
   active: InboxConversation | null;
-  messages: InboxMessage[];
-  nowTick: number;
+  messages: InboxMessage[]; nowTick: number;
   sendState: InboxActionState;
-  draftState: InboxActionState;
-  typingAction: FormAction;
+  draftState: InboxActionState; typingAction: FormAction;
   setPhoneCopied: (value: boolean) => void;
   setCopiedMsgId: Dispatch<SetStateAction<string | null>>;
   setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;

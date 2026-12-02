@@ -8,12 +8,9 @@ export type { DashboardMainSectionsProps } from "@/components/panel/dashboard-ma
 
 export function DashboardMainSections(props: DashboardMainSectionsProps) {
   const { agentPendingSummary, canApproveCatalog, agentHome, opsCards } = props;
-  return (
-    <>
+  return ( <>
       <DashboardOpsPanel cards={opsCards} />
       {agentHome ? <DashboardAgentHomePanel agentHome={agentHome} /> : null}
       {agentPendingSummary ? <DashboardMainSectionsAgentPending agentPendingSummary={agentPendingSummary} canApproveCatalog={canApproveCatalog} /> : null}
       <DashboardMainSectionsLower {...props} />
-    </>
-  );
-}
+    </> ); }

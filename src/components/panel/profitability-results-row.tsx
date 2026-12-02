@@ -7,14 +7,9 @@ import type { CostGuide, PriceGuide, ProductResult, StoreOrder } from "@/lib/sto
 import type { SizeKind } from "@/lib/catalog";
 import { profitabilityResultGrid } from "@/components/panel/profitability-results-copy";
 
-export function ProfitabilityResultRow({ row, spanOrders, orders, priceGuides, costGuides, holds }: {
-  row: ProductResult; spanOrders: StoreOrder[]; orders: StoreOrder[]; priceGuides: PriceGuide[]; costGuides: CostGuide[];
-  holds: Map<string, { orders: number; kind: SizeKind }>;
-}) {
+export function ProfitabilityResultRow({ row, spanOrders, orders, priceGuides, costGuides, holds }: { row: ProductResult; spanOrders: StoreOrder[]; orders: StoreOrder[]; priceGuides: PriceGuide[]; costGuides: CostGuide[]; holds: Map<string, { orders: number; kind: SizeKind }>; }) {
   return (
-    <li className={cx("grid items-start gap-3 px-3 py-2 md:gap-4", profitabilityResultGrid)}>
-      <ProfitabilityResultRowMeta row={row} spanOrders={spanOrders} orders={orders} priceGuides={priceGuides} costGuides={costGuides} holds={holds} />
-      <ProfitabilityResultRowFigures row={row} />
-    </li>
+    <li className={cx("grid items-start gap-3 px-3 py-2 md:gap-4", profitabilityResultGrid)}><ProfitabilityResultRowMeta row={row} spanOrders={spanOrders} orders={orders} priceGuides={priceGuides} costGuides={costGuides} holds={holds} />
+      <ProfitabilityResultRowFigures row={row} /></li>
   );
 }

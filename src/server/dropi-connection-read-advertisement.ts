@@ -11,8 +11,6 @@ export async function recordDropiAdvertisement(detail: string) {
     const access = await assertPanelAccess();
     if (!access) return;
     const tenantId = await getPilotTenantId();
-    await createAdminSupabase().from("provider_connections")
-      .update({ status: "sin_autorizacion", credential_ref: null, scopes: "", last_checked_at: new Date().toISOString(), detail: text })
-      .eq("tenant_id", tenantId).eq("provider", "dropi");
+    await createAdminSupabase().from("provider_connections").update({ status: "sin_autorizacion", credential_ref: null, scopes: "", last_checked_at: new Date().toISOString(), detail: text }).eq("tenant_id", tenantId).eq("provider", "dropi");
   } catch { return; }
 }

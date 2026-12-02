@@ -6,12 +6,8 @@ import type { DeliveryLocationCityFieldProps } from "@/components/panel/order-pa
 
 export function DeliveryLocationCityField({ orderId, department, city, cities, setCity }: DeliveryLocationCityFieldProps) {
   return (
-    <label className="text-sm font-semibold" htmlFor={`entrega-ciudad-${orderId}`}>
-      Ciudad
-      {department && cities.length > 0 ? <DeliveryLocationCitySelect orderId={orderId} city={city} cities={cities} setCity={setCity} /> : (
-        <input id={`entrega-ciudad-${orderId}`} name="city" autoComplete="address-level2" value={city} onChange={(event) => setCity(event.target.value)} className={freightInput} />
-      )}
-      <span className="mt-1 block font-normal leading-5 text-muted">{department ? "Municipios del departamento. El total guardado no cambia." : "Con departamento, la lista se filtra."}</span>
-    </label>
+    <label className="text-sm font-semibold" htmlFor={`entrega-ciudad-${orderId}`}>Ciudad
+      {department && cities.length > 0 ? <DeliveryLocationCitySelect orderId={orderId} city={city} cities={cities} setCity={setCity} /> : (<input id={`entrega-ciudad-${orderId}`} name="city" autoComplete="address-level2" value={city} onChange={(event) => setCity(event.target.value)} className={freightInput} />)}
+      <span className="mt-1 block font-normal leading-5 text-muted">{department ? "Municipios del departamento. El total guardado no cambia." : "Con departamento, la lista se filtra."}</span></label>
   );
 }

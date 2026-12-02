@@ -5,16 +5,11 @@ import { CAMPAIGN_DRAFT_SYSTEM, campaignDraftUserPayload } from "@/server/agent-
 
 export async function generateCampaignDraftOpenAI(facts: ProductFacts, template: CampaignDraft): Promise<CampaignDraft> {
   const fallback = () => { rememberCampaignDraft(template); return template; };
-  try {
-    const { chatJsonCompletion } = await import("@/server/openai-client");
+  try { const { chatJsonCompletion } = await import("@/server/openai-client");
     const completion = await chatJsonCompletion({ system: CAMPAIGN_DRAFT_SYSTEM, user: JSON.stringify(campaignDraftUserPayload(facts)), maxTokens: 700 });
     if (!completion.ok) return fallback();
-    const parsed = parseOpenAICampaignDraft(completion.text, facts);
-    if (!parsed) return fallback();
-    const draft: CampaignDraft = {
-      sku: facts.sku, productTitle: facts.title, ...parsed, via: "openai", costEstimateCop: completion.costEstimateCop,
-    };
-    rememberCampaignDraft(draft);
-    return draft;
+    const parsed = parseOpenAICampaignDraft(completion.text, facts); if (!parsed) return fallback();
+    const draft: CampaignDraft = { sku: facts.sku, productTitle: facts.title, ...parsed, via: "openai", costEstimateCop: completion.costEstimateCop };
+    rememberCampaignDraft(draft); return draft;
   } catch { return fallback(); }
 }

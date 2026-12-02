@@ -8,10 +8,8 @@ import type { FollowupTask } from "@/server/followups";
 export function PipelineCardActions({ task, crmProReady, canOpenInbox, boardFilterField }: { task: FollowupTask; crmProReady: boolean; canOpenInbox: boolean; boardFilterField: ReactNode }) {
   const inboxHref = `/panel/inbox?phone=${encodeURIComponent(task.phone ?? "")}${task.customerName ? `&name=${encodeURIComponent(task.customerName)}` : ""}`;
   return (
-    <div className="mt-1 flex flex-wrap gap-1">
-      <PipelineCardActionForms task={task} crmProReady={crmProReady} boardFilterField={boardFilterField} />
-      {task.phone && canOpenInbox ? <Link href={inboxHref} className={btn}>Inbox</Link> : null}
-      {task.orderNumber ? <Link href={orderFocusHref(task.orderNumber)} className={btn}>Pedido</Link> : null}
+    <div className="mt-1 flex flex-wrap gap-1"><PipelineCardActionForms task={task} crmProReady={crmProReady} boardFilterField={boardFilterField} />
+      {task.phone && canOpenInbox ? <Link href={inboxHref} className={btn}>Inbox</Link> : null}{task.orderNumber ? <Link href={orderFocusHref(task.orderNumber)} className={btn}>Pedido</Link> : null}
     </div>
   );
 }

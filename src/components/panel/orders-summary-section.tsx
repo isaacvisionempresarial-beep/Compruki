@@ -12,6 +12,4 @@ export function OrdersSummarySection({ spanOrders, orders, span, basis, sizeGuid
       {periodShift ? <p className="mt-3 text-sm leading-5">{periodShift}</p> : null}
       <CloseSheet orders={spanOrders} rest={orders.filter((order) => !spanOrders.some((shown) => shown.number === order.number))}
         period={span} basis={basis} guides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} fieldId="cierre-pedidos" />
-    </section>
-  );
-}
+    </section> ); }

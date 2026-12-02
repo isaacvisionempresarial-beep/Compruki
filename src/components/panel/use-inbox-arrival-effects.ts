@@ -8,18 +8,12 @@ export function useInboxArrivalEffects({ unreadTotal, arrivalNotice, setArrivalN
   useEffect(() => { if (typeof window !== "undefined" && "Notification" in window) setNotifyOffer(Notification.permission === "default"); }, [setNotifyOffer]);
 
   useEffect(() => { setChimeMuted(isInboxArrivalChimeMuted()); }, [setChimeMuted]);
-
   useEffect(() => { unlockInboxArrivalChime(); }, []);
 
-  useEffect(() => {
-    if (!arrivalNotice) return;
-    const id = window.setTimeout(() => setArrivalNotice(null), 8_000);
-    return () => window.clearTimeout(id);
-  }, [arrivalNotice, setArrivalNotice]);
+  useEffect(() => { if (!arrivalNotice) return; const id = window.setTimeout(() => setArrivalNotice(null), 8_000); return () => window.clearTimeout(id); }, [arrivalNotice, setArrivalNotice]);
 
   useEffect(() => {
-    const base = "Inbox WhatsApp";
-    document.title = unreadTotal > 0 ? `(${unreadTotal}) ${base}` : base;
+    const base = "Inbox WhatsApp"; document.title = unreadTotal > 0 ? `(${unreadTotal}) ${base}` : base;
     return () => { document.title = base; };
   }, [unreadTotal]);
 }

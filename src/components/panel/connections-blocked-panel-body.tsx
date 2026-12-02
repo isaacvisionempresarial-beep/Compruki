@@ -9,9 +9,7 @@ export function ConnectionsBlockedPanelBody() {
   return (
     <div className="mt-3 overflow-hidden rounded-[10px] border border-line">
       <div className={cx(headCls, capabilityGrid)}><span>Consulta</span><span>Estado</span><span>Detalle</span></div>
-      <ul className="divide-y divide-line">
-        {DROPI_CAPABILITIES.map((item) => <ConnectionsBlockedPanelRow key={item.id} label={item.label} detail={blockedDropiAnswer(item.id).detail} />)}
-      </ul>
+      <ul className="divide-y divide-line">{DROPI_CAPABILITIES.map((item) => <ConnectionsBlockedPanelRow key={item.id} label={item.label} detail={blockedDropiAnswer(item.id).detail} />)}</ul>
     </div>
   );
 }

@@ -10,14 +10,8 @@ export type { DraftLine } from "@/components/panel/order-panel-lines-form-item-t
 export { linesFormSizeHold } from "@/components/panel/order-panel-lines-form-item-helpers";
 
 export function LinesFormItem({ line, index, orderId, products, lines, setLines, canManageOrderMoney, choiceEpoch }: LinesFormItemProps) {
-  const product = products.find((item) => item.sku === line.sku);
-  const sized = Boolean(product?.sizeKind && product.variants.length > 0);
-
-  return (
-    <li className="grid gap-2">
-      <p className="text-sm">{lineName(line)}<span className="mt-1 block text-muted">Precio guardado {formatCop(line.unitPrice)} cada uno. No es dinero cobrado.</span></p>
-      {sized && product?.sizeKind ? <LinesFormItemVariant line={line} index={index} orderId={orderId} product={product} choiceEpoch={choiceEpoch} setLines={setLines} /> : null}
-      <LinesFormItemQuantity line={line} index={index} orderId={orderId} lines={lines} setLines={setLines} canManageOrderMoney={canManageOrderMoney} />
-    </li>
+  const product = products.find((item) => item.sku === line.sku), sized = Boolean(product?.sizeKind && product.variants.length > 0);
+  return (<li className="grid gap-2"><p className="text-sm">{lineName(line)}<span className="mt-1 block text-muted">Precio guardado {formatCop(line.unitPrice)} cada uno. No es dinero cobrado.</span></p>
+      {sized && product?.sizeKind ? <LinesFormItemVariant line={line} index={index} orderId={orderId} product={product} choiceEpoch={choiceEpoch} setLines={setLines} /> : null}<LinesFormItemQuantity line={line} index={index} orderId={orderId} lines={lines} setLines={setLines} canManageOrderMoney={canManageOrderMoney} /></li>
   );
 }

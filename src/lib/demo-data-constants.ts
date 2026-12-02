@@ -6,16 +6,11 @@ export type OrderStatus =
   | "entregado" | "devuelto" | "incidencia" | "cancelado";
 
 export const STATUS_LABEL: Record<OrderStatus, string> = {
-  pendiente_confirmacion: "Pendiente de confirmación", confirmado: "Confirmado",
-  en_preparacion: "En preparación", en_transporte: "En transporte",
-  entregado: "Entregado", devuelto: "Devuelto",
-  incidencia: "Incidencia", cancelado: "Cancelado",
+  pendiente_confirmacion: "Pendiente de confirmación", confirmado: "Confirmado", en_preparacion: "En preparación", en_transporte: "En transporte",
+  entregado: "Entregado", devuelto: "Devuelto", incidencia: "Incidencia", cancelado: "Cancelado",
 };
 
-export const STATUS_SEQUENCE: OrderStatus[] = [
-  "pendiente_confirmacion", "confirmado", "en_preparacion", "en_transporte",
-  "entregado", "devuelto", "incidencia", "cancelado",
-];
+export const STATUS_SEQUENCE = Object.keys(STATUS_LABEL) as OrderStatus[];
 
 export type Period = "hoy" | "7d" | "30d";
 

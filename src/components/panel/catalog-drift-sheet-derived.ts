@@ -7,10 +7,8 @@ export function catalogDriftSheetCopy(text: string, setCopied: (value: "ok" | "f
   try { copiedByCommand = document.execCommand("copy"); } catch { copiedByCommand = false; }
   if (copiedByCommand) {
     setCopied("ok");
-    return;
-  }
+    return; }
   void navigator.clipboard.writeText(text).then(
     () => setCopied("ok"),
     () => setCopied("fail"),
-  );
-}
+  ); }

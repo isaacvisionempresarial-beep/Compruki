@@ -9,11 +9,7 @@ export type InboxThreadComposerDraftProps = {
   composerKey: number; composerRef: RefObject<HTMLTextAreaElement | null>; maybeSignalTyping: () => void;
   quickCategory: QuickReplyCategory | ""; setQuickCategory: Dispatch<SetStateAction<QuickReplyCategory | "">>;
   quickReplyId: string; setQuickReplyId: Dispatch<SetStateAction<string>>;
-  quickReplies: InboxQuickReply[]; templates: InboxTemplateOption[];
-  templateKey: string; setTemplateKey: Dispatch<SetStateAction<string>>;
+  quickReplies: InboxQuickReply[]; templates: InboxTemplateOption[]; templateKey: string; setTemplateKey: Dispatch<SetStateAction<string>>;
   selectedTemplate: InboxTemplateOption | null; templatePositions: number[];
-  templateVarValues: Record<string, string>;
-  setTemplateVarValues: Dispatch<SetStateAction<Record<string, string>>>;
-  templateValuesJoined: string; businessPhoneLabel: string;
-  draftAction: InboxThreadActionFn; drafting: boolean;
-};
+  templateVarValues: Record<string, string>; setTemplateVarValues: Dispatch<SetStateAction<Record<string, string>>>;
+  templateValuesJoined: string; businessPhoneLabel: string; draftAction: InboxThreadActionFn; drafting: boolean; };

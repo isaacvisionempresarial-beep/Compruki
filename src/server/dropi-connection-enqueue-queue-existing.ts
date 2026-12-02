@@ -10,9 +10,6 @@ export async function readExistingDropiQueueLink(orderId: string): Promise<
   const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
   const existing = await supabase.from("provider_order_links").select("id, external_order_id")
     .eq("tenant_id", tenantId).eq("provider", "dropi").eq("order_id", orderId).maybeSingle();
-  if (existing.error) {
-    const missing = missingTable(existing.error.message);
-    return { error: { error: missing ? "Falta la tabla de la cola. Corre 011_dropi_connection.sql en Supabase. El pedido no cambió." : "No se pudo leer la cola. El pedido no cambió.", message: null } };
-  }
+  if (existing.error) return { error: { error: missingTable(existing.error.message) ? "Falta la tabla de la cola. Corre 011_dropi_connection.sql en Supabase. El pedido no cambió." : "No se pudo leer la cola. El pedido no cambió.", message: null } };
   return { error: null, tenantId, supabase, alreadyQueued: Boolean(existing.data), reconciled: Boolean(existing.data?.external_order_id) };
 }

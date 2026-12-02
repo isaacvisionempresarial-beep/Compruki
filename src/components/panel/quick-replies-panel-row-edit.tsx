@@ -5,8 +5,7 @@ import { QuickRepliesPanelRowEditFields } from "@/components/panel/quick-replies
 import type { QuickRepliesPanelRowEditProps } from "@/components/panel/quick-replies-panel-row-edit-props";
 
 export function QuickRepliesPanelRowEdit({ entry, saveAction, saving, setEditingId }: QuickRepliesPanelRowEditProps) {
-  return (
-    <form action={saveAction} className="space-y-1.5" onSubmit={() => setEditingId(null)}>
+  return ( <form action={saveAction} className="space-y-1.5" onSubmit={() => setEditingId(null)}>
       <input type="hidden" name="id" value={entry.id} />
       <QuickRepliesPanelRowEditFields entry={entry} />
       <input type="hidden" name="enabled" value={entry.enabled ? "1" : "0"} />
@@ -14,6 +13,4 @@ export function QuickRepliesPanelRowEdit({ entry, saveAction, saving, setEditing
         <button type="submit" disabled={saving} className={btnDark}>Guardar</button>
         <button type="button" className={btn} onClick={() => setEditingId(null)}>Cancelar</button>
       </div>
-    </form>
-  );
-}
+    </form> ); }

@@ -11,11 +11,6 @@ export async function lookupNoticeOrder(
   if (!isStoreOrderId(orderId)) return { order: null, early: { error: NOT_FOUND, message: null } };
   const order = await getOrder(orderId);
   if (!order) return { order: null, early: { error: NOT_FOUND, message: null } };
-  if (validateProviderRef(order.providerRef ?? "").value) {
-    return {
-      order: null,
-      early: { error: null, message: "Ya tiene número anotado. No hace falta un aviso de envío. El total guardado no cambió." },
-    };
-  }
+  if (validateProviderRef(order.providerRef ?? "").value) { return { order: null, early: { error: null, message: "Ya tiene número anotado. No hace falta un aviso de envío. El total guardado no cambió." } }; }
   return { order, early: null };
 }

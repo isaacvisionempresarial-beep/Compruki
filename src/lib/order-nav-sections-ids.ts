@@ -1,16 +1,6 @@
 const SECTION_IDS = [
-  "pedido-resumen",
-  "pedido-lectura",
-  "pedido-preparar",
-  "pedido-mensaje",
-  "pedido-posventa",
-  "pedido-crm",
-  "pedido-herramientas",
-  "pedido-productos",
-  "pedido-entrega",
-  "pedido-dropi",
-  "pedido-avisos",
-  "pedido-historial",
+  "pedido-resumen", "pedido-lectura", "pedido-preparar", "pedido-mensaje", "pedido-posventa", "pedido-crm",
+  "pedido-herramientas", "pedido-productos", "pedido-entrega", "pedido-dropi", "pedido-avisos", "pedido-historial",
 ] as const;
 
 export type OrderDetailSectionId = (typeof SECTION_IDS)[number];

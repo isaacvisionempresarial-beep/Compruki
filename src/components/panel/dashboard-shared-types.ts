@@ -9,9 +9,7 @@ export type AgentPendingSummary = {
     kind: "pedido" | "borrador" | "pregunta" | "seguimiento";
     label: string;
     detail: string;
-    href: string;
-  }>;
-};
+    href: string; }>; };
 
 export type AgentHomeBriefView = { openaiConnected: boolean; periodLabel: string; monthRuns: number; monthCostEstimateCop: number; };
 

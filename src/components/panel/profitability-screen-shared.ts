@@ -1,10 +1,6 @@
-import {
-  outsideCostCopyNote,
-  skuCostPreviewNote,
-  storedSkuLines,
-  type CostGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { outsideCostCopyNote, skuCostPreviewNote,
+  storedSkuLines, type CostGuide,
+  type StoreOrder, } from "@/lib/store-order";
 
 export function outsideCopyNote(all: StoreOrder[], sku: string, guides: CostGuide[]) {
   const guide = guides.find((item) => item.sku === sku);

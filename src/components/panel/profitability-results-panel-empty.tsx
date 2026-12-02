@@ -13,5 +13,4 @@ export function ProfitabilityResultsPanelEmpty({ wider, basis, noMatch }: { wide
           : `En este período no hay pedidos confirmados ni devueltos.${wider ? ` En ${closePhrase(wider, basis)} sí hay.` : ""}`}
       </p>
     </div>
-  );
-}
+  ); }

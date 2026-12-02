@@ -4,8 +4,7 @@ export type PanelShellProps = {
   children: ReactNode;
   storeName: string;
   actorName: string;
-  roleLabel: string;
-  initials: string;
+  roleLabel: string; initials: string;
   canManageUsers?: boolean;
   canOpenInbox?: boolean;
   /** Badge + deep-link del Inbox (misma prioridad que el home). */
@@ -13,5 +12,4 @@ export type PanelShellProps = {
   inboxHref?: string;
   /** @deprecated usar inboxBadge */
   inboxUnread?: number;
-  crmOverdue?: number;
-};
+  crmOverdue?: number; };

@@ -6,14 +6,9 @@ import type { moneyCostCopy } from "@/lib/order-attention-queue-defs-money-cost-
 
 export function moneyCostTodayDef<T extends AttentionOrder>(costGuides: CostGuide[], copy: ReturnType<typeof moneyCostCopy>): AttentionQueueDef<T> {
   return {
-    id: "cola-costo-hoy",
-    title: "La ficha de hoy tiene otro costo",
-    hint: copy.todayHint,
+    id: "cola-costo-hoy", title: "La ficha de hoy tiene otro costo", hint: copy.todayHint,
     short: "costo de hoy", cta: copy.todayCta,
     match: (order) => costDrift(order, costGuides).length > 0,
-    note: (order) => {
-      const detail = [costDriftNote(costDrift(order, costGuides)), orderCostCopyNote(order, costGuides)].filter(Boolean).join(" ");
-      return `${detail} ${copy.todayTail}`;
-    },
+    note: (order) => `${[costDriftNote(costDrift(order, costGuides)), orderCostCopyNote(order, costGuides)].filter(Boolean).join(" ")} ${copy.todayTail}`,
   };
 }

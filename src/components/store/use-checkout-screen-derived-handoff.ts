@@ -3,11 +3,8 @@ import { customerDeliveryPreviewText, normalizePhone } from "@/lib/store-order";
 import type { CartLine } from "@/components/store/cart-state";
 import { checkoutHandoffLines } from "@/components/store/use-checkout-screen-derived-handoff-lines";
 
-type Props = {
-  canConfirm: boolean; customerName: string; phone: string; documentId: string; city: string;
-  department: string; address: string; reference: string;
-  payable: Array<{ line: CartLine; product: PublicProduct | null }>; total: number;
-};
+type Props = { canConfirm: boolean; customerName: string; phone: string; documentId: string; city: string; department: string; address: string; reference: string;
+  payable: Array<{ line: CartLine; product: PublicProduct | null }>; total: number };
 
 export function buildCheckoutHandoff({ canConfirm, customerName, phone, documentId, city, department, address, reference, payable, total }: Props) {
   if (!canConfirm) return null;

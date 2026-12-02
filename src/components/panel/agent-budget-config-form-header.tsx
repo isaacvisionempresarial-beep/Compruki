@@ -6,12 +6,9 @@ import type { AgentBudgetRoleCard } from "@/components/panel/agent-budget-config
 export function AgentBudgetConfigFormHeader({ role, spend, enabled, budget }: { role: AgentBudgetRoleCard; spend: AgentMonthSpend; enabled: boolean; budget: number }) {
   return (
     <>
-      <div className="flex items-start justify-between gap-3">
-        <div><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{role.id}</p><h3 className="mt-0.5 text-sm font-semibold">{role.name}</h3></div>
-        <span className="shrink-0 rounded-[10px] border border-line px-2 py-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{enabled ? "Activo" : "Apagado"}</span>
-      </div>
-      <p className="mt-2 text-sm leading-5 text-muted">{role.job}</p>
-      <p className="mt-2 text-xs text-muted">Este mes: {spend.runCount} corrida{spend.runCount === 1 ? "" : "s"} · costo {formatCop(spend.costEstimateCop)}{budget > 0 ? ` · tope ${formatCop(budget)}` : ""}</p>
+      <div className="flex items-start justify-between gap-3"><div><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{role.id}</p><h3 className="mt-0.5 text-sm font-semibold">{role.name}</h3></div>
+        <span className="shrink-0 rounded-[10px] border border-line px-2 py-1 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{enabled ? "Activo" : "Apagado"}</span></div>
+      <p className="mt-2 text-sm leading-5 text-muted">{role.job}</p><p className="mt-2 text-xs text-muted">Este mes: {spend.runCount} corrida{spend.runCount === 1 ? "" : "s"} · costo {formatCop(spend.costEstimateCop)}{budget > 0 ? ` · tope ${formatCop(budget)}` : ""}</p>
       <AgentBudgetConfigFormHeaderBar cost={spend.costEstimateCop} budget={budget} />
     </>
   );

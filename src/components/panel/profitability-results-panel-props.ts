@@ -4,16 +4,12 @@ import { type CloseBasis, type CostGuide, type PriceGuide, type ProductResult, t
 
 export type ProfitabilityResultsPanelProps = {
   results: ProductResult[];
-  visible: ProductResult[];
-  wider: Period | null;
-  storePeriod: Period;
-  basis: CloseBasis;
+  visible: ProductResult[]; wider: Period | null;
+  storePeriod: Period; basis: CloseBasis;
   spanOrders: StoreOrder[];
-  orders: StoreOrder[];
-  guides: SizeGuide[];
+  orders: StoreOrder[]; guides: SizeGuide[];
   priceGuides: PriceGuide[];
   costGuides: CostGuide[];
   holds: Map<string, { orders: number; kind: SizeKind }>;
   periodShift: string;
-  canManageOrderMoney: boolean;
-};
+  canManageOrderMoney: boolean; };

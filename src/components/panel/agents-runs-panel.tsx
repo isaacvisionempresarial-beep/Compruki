@@ -7,10 +7,7 @@ export function AgentsRunsPanel({ recentRuns }: { recentRuns: AgentCenterView["r
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Registro</p>
       <h2 id="corridas" className="mt-0.5 scroll-mt-24 text-base font-bold">Corridas recientes</h2>
       <p className="mt-1 text-sm text-muted">Últimas 8 en pantalla, con costo estimado cuando hubo OpenAI. El CSV trae hasta 500 del tenant. El costo estimado no es dinero cobrado.</p>
-      <nav aria-label="Vista" className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span>
-        <a href="/panel/agentes/export" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Descargar CSV</a>
-      </nav>
+      <nav aria-label="Vista" className="mt-3 flex flex-wrap items-center gap-2"><span className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vista</span><a href="/panel/agentes/export" className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Descargar CSV</a></nav>
       <AgentsRunsPanelList recentRuns={recentRuns} />
     </section>
   );

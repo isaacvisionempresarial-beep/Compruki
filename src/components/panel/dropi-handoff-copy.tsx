@@ -13,6 +13,4 @@ export function DropiCopy({ order }: { order: StoreOrder }) {
       <DropiCopyText order={order} />
       <DropiCopyNav order={order} copied={copied} setCopied={setCopied} />
       <DropiCopyStatus copied={copied} />
-    </div>
-  );
-}
+    </div> ); }

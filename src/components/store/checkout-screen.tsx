@@ -12,10 +12,6 @@ const initialState: PlaceOrderState = { error: null };
 export function CheckoutScreen({ products, defaults }: { products: PublicProduct[]; defaults?: { customerName?: string; phone?: string } }) {
   const [state, formAction, pending] = useActionState(placeOrderAction, initialState);
   const checkout = useCheckoutScreen(products, defaults);
-
   if (!checkout.cart.ready) return <CheckoutLoadingState />;
-
-  if (checkout.blocked || checkout.payload.length === 0) return <CheckoutBlockedState />;
-
-  return <CheckoutScreenForm checkout={checkout} formAction={formAction} state={state} pending={pending} />;
+  return checkout.blocked || checkout.payload.length === 0 ? <CheckoutBlockedState /> : <CheckoutScreenForm checkout={checkout} formAction={formAction} state={state} pending={pending} />;
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import { InboxAsideConversationList } from "@/components/panel/inbox-aside-conversation-list";
-import type { InboxConversationAsideProps } from "@/components/panel/inbox-aside-props";
+import { InboxAsideConversationList } from "@/components/panel/inbox-aside-conversation-list"; import type { InboxConversationAsideProps } from "@/components/panel/inbox-aside-props";
 import { InboxAsideToolbar } from "@/components/panel/inbox-aside-toolbar";
 
 export function InboxAsideShellPanes(props: InboxConversationAsideProps) {

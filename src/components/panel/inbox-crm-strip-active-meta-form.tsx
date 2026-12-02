@@ -1,14 +1,10 @@
 "use client";
 
-import type { MutableRefObject } from "react";
-import type { PhoneFollowupChip } from "@/lib/crm-contacts";
-import { InboxCrmStripActiveMetaFormDue } from "@/components/panel/inbox-crm-strip-active-meta-form-due";
-import { InboxCrmStripActiveMetaFormTriage } from "@/components/panel/inbox-crm-strip-active-meta-form-triage";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
-import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
+import type { MutableRefObject } from "react"; import type { PhoneFollowupChip } from "@/lib/crm-contacts";
+import { InboxCrmStripActiveMetaFormDue } from "@/components/panel/inbox-crm-strip-active-meta-form-due"; import { InboxCrmStripActiveMetaFormTriage } from "@/components/panel/inbox-crm-strip-active-meta-form-triage";
+import type { InboxConversation } from "@/server/whatsapp-inbox"; import type { InboxAssignee } from "@/server/whatsapp-inbox-actions";
 
-type ActionFn = (payload: FormData) => void;
-type Props = { active: InboxConversation | null; activeFollowup: PhoneFollowupChip; crmTriageAdvanceIntentRef: MutableRefObject<boolean>; crmMetaAction: ActionFn; savingCrmMeta: boolean; assignees: InboxAssignee[] };
+type ActionFn = (payload: FormData) => void; type Props = { active: InboxConversation | null; activeFollowup: PhoneFollowupChip; crmTriageAdvanceIntentRef: MutableRefObject<boolean>; crmMetaAction: ActionFn; savingCrmMeta: boolean; assignees: InboxAssignee[] };
 
 export function InboxCrmStripActiveMetaForm({ active, activeFollowup, crmTriageAdvanceIntentRef, crmMetaAction, savingCrmMeta, assignees }: Props) {
   return (

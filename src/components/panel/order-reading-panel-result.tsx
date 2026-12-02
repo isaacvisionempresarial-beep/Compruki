@@ -12,6 +12,4 @@ export function OrderReadingPanelResult({ reading }: { reading: OrderReading }) 
           <li key={line}>{line}</li>
         ))}
       </ul>
-    </div>
-  );
-}
+    </div> ); }

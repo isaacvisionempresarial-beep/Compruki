@@ -6,12 +6,8 @@ type WebhookValue = NonNullable<NonNullable<NonNullable<WebhookPayload["entry"]>
 export async function processWebhookDeliveryStatuses(tenantId: string, statuses: WebhookValue["statuses"]): Promise<number> {
   let count = 0;
   for (const status of statuses || []) {
-    if (!status.id || !status.status || !["sent", "delivered", "read", "failed"].includes(status.status)) continue;
-    const detail = deliveryStatusDetail(status.errors?.[0]), updated = await updateWhatsAppDelivery(tenantId, status.id, status.status, detail);
-    if (!updated) {
-      // Envío fuera del panel (p. ej. Meta): rastro en Actividad, no ensucia el Inbox.
-      await insertWhatsAppMessage(tenantId, { waMessageId: status.id, direction: "outbound", phone: status.recipient_id || "", body: `Estado Meta: ${status.status}${detail ? ` · ${detail}` : ""}`, messageType: "status", deliveryStatus: status.status, deliveryDetail: detail, createdBy: "meta-webhook" });
-    }
+    if (!status.id || !status.status || !["sent", "delivered", "read", "failed"].includes(status.status)) continue; const detail = deliveryStatusDetail(status.errors?.[0]), updated = await updateWhatsAppDelivery(tenantId, status.id, status.status, detail);
+    if (!updated) await insertWhatsAppMessage(tenantId, { waMessageId: status.id, direction: "outbound", phone: status.recipient_id || "", body: `Estado Meta: ${status.status}${detail ? ` · ${detail}` : ""}`, messageType: "status", deliveryStatus: status.status, deliveryDetail: detail, createdBy: "meta-webhook" }); // Envío fuera del panel (p. ej. Meta): rastro en Actividad, no ensucia el Inbox.
     count += 1;
   }
   return count;

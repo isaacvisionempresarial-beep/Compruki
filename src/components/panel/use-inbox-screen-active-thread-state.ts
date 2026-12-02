@@ -1,17 +1,9 @@
 "use client";
 
 import { useInboxThreadState } from "@/components/panel/use-inbox-thread-state";
-import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
-import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
-import type { Dispatch, SetStateAction } from "react";
+import type { UseInboxScreenActiveThreadStateInput } from "@/components/panel/use-inbox-screen-active-thread-state-input";
 
-export type UseInboxScreenActiveThreadStateInput = {
-  activeId: string | null; active: InboxConversation | null;
-  messages: InboxMessage[]; nowTick: number;
-  sendState: InboxActionState; draftState: InboxActionState;
-  typingAction: (formData: FormData) => void; setPhoneCopied: Dispatch<SetStateAction<boolean>>;
-  setCopiedMsgId: Dispatch<SetStateAction<string | null>>; setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
-};
+export type { UseInboxScreenActiveThreadStateInput } from "@/components/panel/use-inbox-screen-active-thread-state-input";
 
 export function useInboxScreenActiveThreadState(input: UseInboxScreenActiveThreadStateInput) {
   return useInboxThreadState({

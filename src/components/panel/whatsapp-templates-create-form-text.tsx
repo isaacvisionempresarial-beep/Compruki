@@ -6,14 +6,7 @@ export function WhatsAppTemplatesCreateText({ draftBody, setDraftBody }: { draft
   return (
     <label className="grid gap-0.5">
       <span className={labelCap}>Texto</span>
-      <textarea
-        name="body"
-        required
-        rows={2}
-        value={draftBody}
-        onChange={(event) => setDraftBody(event.target.value)}
-        className={area}
-      />
+      <textarea name="body" required rows={2} value={draftBody} onChange={(event) => setDraftBody(event.target.value)} className={area} />
       <span className="text-[10px] text-muted">Variables {"{{1}}"}… no al inicio ni al final.</span>
     </label>
   );

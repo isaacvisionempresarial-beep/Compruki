@@ -12,5 +12,4 @@ export function OrderEditorToolsBlockedResolve({ order, resolveBlocked }: { orde
       El mensaje para el cliente deja de hablar de la incidencia y queda así.
       <span className="mt-1 block font-normal text-muted">{customerMessage({ ...order, status: "confirmado" })}</span>
     </p>
-  );
-}
+  ); }

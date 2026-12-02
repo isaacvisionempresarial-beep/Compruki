@@ -10,9 +10,7 @@ export async function getOpsSnapshot(tenantId: string, actorUserId: string): Pro
   const inboxReady = await probeInboxTables();
 
   const [wa, crm] = await Promise.all([
-    inboxReady
-      ? countInboxOpsPressure(tenantId, actorUserId).catch(() => emptyInboxPressure)
-      : Promise.resolve(emptyInboxPressure),
+    inboxReady ? countInboxOpsPressure(tenantId, actorUserId).catch(() => emptyInboxPressure) : Promise.resolve(emptyInboxPressure),
     countOpenFollowupOps(actorUserId).catch(() => emptyCrmPressure),
   ]);
 

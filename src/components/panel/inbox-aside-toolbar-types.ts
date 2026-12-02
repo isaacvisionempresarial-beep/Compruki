@@ -1,15 +1,9 @@
-import {
-  type InboxFilterId,
-  type InboxStageFilter,
-} from "@/lib/inbox-shared";
+import { type InboxFilterId, type InboxStageFilter } from "@/lib/inbox-shared";
 
 export type InboxAsideToolbarProps = {
-  openAction: (payload: FormData) => void;
-  opening: boolean;
-  query: string;
-  setQuery: (value: string) => void;
-  panelQuery: string;
-  filter: InboxFilterId;
+  openAction: (payload: FormData) => void; opening: boolean;
+  query: string; setQuery: (value: string) => void;
+  panelQuery: string; filter: InboxFilterId;
   navigateInboxFilter: (next: InboxFilterId) => void;
   filterCounts: Record<InboxFilterId, number>;
   stageFilter: InboxStageFilter;

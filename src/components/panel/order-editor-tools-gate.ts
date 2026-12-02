@@ -1,11 +1,4 @@
-import {
-  actionsFor,
-  confirmSizeError,
-  prepareDropiError,
-  resolveIncidenceError,
-  type SizeGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { actionsFor, confirmSizeError, prepareDropiError, resolveIncidenceError, type SizeGuide, type StoreOrder } from "@/lib/store-order";
 
 export function orderEditorToolsGate(order: StoreOrder, sizeGuides: SizeGuide[]) {
   const actions = actionsFor(order, sizeGuides);

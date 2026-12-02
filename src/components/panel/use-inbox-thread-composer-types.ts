@@ -12,8 +12,4 @@ export type UseInboxThreadComposerInput = {
   typingAction: FormAction;
 };
 
-export type CustomerWindow = {
-  open: boolean;
-  leftLabel: string;
-  urgent: boolean;
-};
+export type CustomerWindow = { open: boolean; leftLabel: string; urgent: boolean };

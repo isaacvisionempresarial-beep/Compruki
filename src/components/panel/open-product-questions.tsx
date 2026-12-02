@@ -14,8 +14,4 @@ export function OpenProductQuestions({ items, canApproveCatalog }: { items: Prod
       <ul className="mt-2 space-y-3">
         {items.map((item) => (
           <li key={item.id} className="rounded-[10px] border border-line bg-canvas px-3 py-2"><QuestionReviewForm id={item.id} canApproveCatalog={canApproveCatalog} preview={{ question: item.question, autoReply: item.autoReply, sku: item.productSku }} /></li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+        ))}</ul></section> ); }

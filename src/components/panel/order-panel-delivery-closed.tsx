@@ -13,6 +13,4 @@ export function ClosedDepartmentForm({ order }: { order: StoreOrder }) {
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Cerrado</p>
       <ClosedDepartmentFormFields orderId={order.id} department={department} setDepartment={setDepartment} colombiaDepartments={colombiaDepartments} previewText={previewText} />
       <ClosedDepartmentFormSubmit orderId={order.id} error={departmentState} pending={departmentPending} canSave={canSave} />
-    </form>
-  );
-}
+    </form> ); }

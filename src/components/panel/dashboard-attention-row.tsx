@@ -9,10 +9,7 @@ import type { DashboardAttentionRowProps } from "@/components/panel/dashboard-at
 export function DashboardAttentionRow({ row, storeOrders, priceGuides, costGuides, canManageOrderMoney }: DashboardAttentionRowProps) {
   const derived = dashboardAttentionRowMeta(row, storeOrders, priceGuides, costGuides, canManageOrderMoney);
   return (
-    <li>
-      <Link href={orderFocusHref(derived.order.number)} className="flex flex-col gap-2 px-3 py-2 hover:bg-canvas sm:flex-row sm:items-center sm:gap-3">
-        <DashboardAttentionRowContent row={row} derived={derived} />
-      </Link>
-    </li>
+    <li><Link href={orderFocusHref(derived.order.number)} className="flex flex-col gap-2 px-3 py-2 hover:bg-canvas sm:flex-row sm:items-center sm:gap-3">
+        <DashboardAttentionRowContent row={row} derived={derived} /></Link></li>
   );
 }

@@ -14,5 +14,4 @@ export function OrderEditor(props: OrderEditorProps) {
 
   return (
     <OrderEditorLayout {...props} action={action} pending={pending} actionError={state.orderId === props.order.id ? state.error : null} />
-  );
-}
+  ); }

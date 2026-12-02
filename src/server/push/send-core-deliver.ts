@@ -1,14 +1,7 @@
-import { setVapidDetails } from "web-push";
-import { pushVapidConfigured, pushVapidPrivateKey, pushVapidPublicKey, pushVapidSubject } from "@/server/push/env";
+import { ensureVapid } from "@/server/push/send-core-vapid";
 import { listTenantPushSubscriptions } from "@/server/push/subscriptions";
 import type { PanelPushPayload } from "@/server/push/send-types";
 import { deliverPushToSubscription } from "@/server/push/send-core-deliver-one";
-
-function ensureVapid() {
-  if (!pushVapidConfigured()) return false;
-  setVapidDetails(pushVapidSubject(), pushVapidPublicKey(), pushVapidPrivateKey());
-  return true;
-}
 
 export async function deliverToTenant(tenantId: string, payload: PanelPushPayload, opts?: { excludeUserId?: string }) {
   if (!ensureVapid()) return { sent: 0, skipped: true as const };

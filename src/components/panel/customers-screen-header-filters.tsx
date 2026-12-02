@@ -9,14 +9,9 @@ const FILTER_TABS = [["all", "Todos"], ["mine", "Míos"], ["overdue", "Venc."], 
 export function CustomersScreenHeaderFilters({ filterCounts, boardFilter, setBoardFilter }: CustomersScreenHeaderFiltersProps) {
   return (
     <div className="flex flex-wrap gap-1" role="tablist" aria-label="Filtro del tablero">
-      {FILTER_TABS.map(([id, label]) => {
-        const count = filterCounts[id];
-        return (
-          <button key={id} type="button" role="tab" aria-selected={boardFilter === id} onClick={() => setBoardFilter(id)} className={customersScreenHeaderFilterTabClass(id, boardFilter, count)} >
-            {label}<span className="tabular-nums opacity-80">{count}</span>
-          </button>
-        );
-      })}
+      {FILTER_TABS.map(([id, label]) => (
+        <button key={id} type="button" role="tab" aria-selected={boardFilter === id} onClick={() => setBoardFilter(id)} className={customersScreenHeaderFilterTabClass(id, boardFilter, filterCounts[id])}>{label}<span className="tabular-nums opacity-80">{filterCounts[id]}</span></button>
+      ))}
     </div>
   );
 }

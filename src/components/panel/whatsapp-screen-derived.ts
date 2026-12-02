@@ -1,15 +1,10 @@
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
 import type { RecentWaMessage, WhatsAppConnectionState } from "@/server/whatsapp/connection";
 
-type WaActionSlice = {
-  connection: WhatsAppConnectionState | null; recent: RecentWaMessage[]; templates: WhatsAppTemplateRow[];
-  error: string | null; ok: string | null;
-};
+type WaActionSlice = { connection: WhatsAppConnectionState | null; recent: RecentWaMessage[]; templates: WhatsAppTemplateRow[];
+  error: string | null; ok: string | null; };
 
-export function whatsappScreenDerived(
-  initialConnection: WhatsAppConnectionState, initialRecent: RecentWaMessage[], initialTemplates: WhatsAppTemplateRow[],
-  verifyState: WaActionSlice, sendState: WaActionSlice, tplState: WaActionSlice, listState: WaActionSlice,
-) {
+export function whatsappScreenDerived(initialConnection: WhatsAppConnectionState, initialRecent: RecentWaMessage[], initialTemplates: WhatsAppTemplateRow[], verifyState: WaActionSlice, sendState: WaActionSlice, tplState: WaActionSlice, listState: WaActionSlice) {
   const connection = tplState.connection ?? listState.connection ?? sendState.connection ?? verifyState.connection ?? initialConnection;
   const recent = sendState.recent.length ? sendState.recent : verifyState.recent.length ? verifyState.recent : initialRecent;
   const templates = [tplState, listState, verifyState].find((state) => state.templates.length)?.templates ?? initialTemplates;

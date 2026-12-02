@@ -1,6 +1,4 @@
-function scrub(text: string) {
-  return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim();
-}
+function scrub(text: string) { return text.replace(/\bDropi\b/gi, "").replace(/\bOpenAI\b/gi, "").replace(/\s+/g, " ").trim(); }
 
 /** Interpreta JSON de borrador AG-09. */
 export function parseOpenAISupportDraft(raw: string): { bullets: string[]; customerNote: string } | null {
@@ -11,10 +9,7 @@ export function parseOpenAISupportDraft(raw: string): { bullets: string[]; custo
     if (bullets.length === 0 && customerNote.length < 12) return null;
     return {
       bullets: bullets.length > 0 ? bullets : ["Revisar el caso con los datos del pedido antes de cerrarlo."],
-      customerNote:
-        customerNote.length >= 12
-          ? customerNote
-          : "Estamos revisando tu pedido. Te avisamos cuando quede resuelto. Nadie cobra en la tienda web.",
+      customerNote: customerNote.length >= 12 ? customerNote : "Estamos revisando tu pedido. Te avisamos cuando quede resuelto. Nadie cobra en la tienda web.",
     };
   } catch { return null; }
 }

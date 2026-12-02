@@ -6,12 +6,9 @@ import type { OrderPreparePack } from "@/server/agent-order-prepare-types";
 /** AG-06 · preparar paquete de envío / sync (borrador). No cambia el estado del pedido ni envía al proveedor. */
 export async function generateOrderPrepare(orderNumber: string): Promise<OrderPreparePack | null> {
   const needle = orderNumber.trim();
-  if (!needle) return null;
-  const order = (await listOrders()).find((item) => item.number === needle || item.number === decodeURIComponent(needle));
+  const order = needle ? (await listOrders()).find((item) => item.number === needle || item.number === decodeURIComponent(needle)) : undefined;
   if (!order) return null;
-  const sizeGuides = await (await import("@/server/catalog-store")).listSizeGuides();
-  const template = buildOrderPrepareTemplate(order, sizeGuides);
-  const { openAIKeyConfigured } = await import("@/server/openai-client");
-  if (!openAIKeyConfigured()) { rememberOrderPrepare(template); return template; }
+  const template = buildOrderPrepareTemplate(order, await (await import("@/server/catalog-store")).listSizeGuides());
+  if (!(await import("@/server/openai-client")).openAIKeyConfigured()) { rememberOrderPrepare(template); return template; }
   return generateOrderPrepareViaOpenAI(order, template);
 }

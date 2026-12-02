@@ -10,10 +10,5 @@ export type ProfitabilityScreenProps = {
   analystReading?: AnalystReading | null;
   analystMarginSku?: string;
   analystError?: string | null;
-  analystOrders?: {
-    revenue: number;
-    estimatedMargin: number;
-    orderCount: number;
-    missingCostLines: number;
-  } | null;
+  analystOrders?: { revenue: number; estimatedMargin: number; orderCount: number; missingCostLines: number } | null;
 };

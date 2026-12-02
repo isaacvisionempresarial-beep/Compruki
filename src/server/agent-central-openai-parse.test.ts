@@ -11,7 +11,5 @@ describe("parseOpenAIRoutePlan", () => {
     const parsed = parseOpenAIRoutePlan(JSON.stringify(routePlanMissingSku), "FAJ-MOL-02");
     expect(parsed?.sku).toBe("FAJ-MOL-02");
   });
-  it("devuelve null si el JSON es inválido", () => {
-    expect(parseOpenAIRoutePlan("{no-json", "")).toBeNull();
-  });
+  it("devuelve null si el JSON es inválido", () => { expect(parseOpenAIRoutePlan("{no-json", "")).toBeNull(); });
 });

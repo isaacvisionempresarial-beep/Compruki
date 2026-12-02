@@ -13,5 +13,4 @@ export type UseInboxHotkeysInput = {
   createCrmHoy: () => void; createCrmTomorrow: () => void; advanceActiveCrmStage: () => void; markActiveCrmHigh: () => void;
   snoozeActiveCrm: (duePreset: "today" | "tomorrow" | "plus2" | "plus7" | "clear") => void;
   nextReply: InboxConversation | null | undefined; prevReply: InboxConversation | null | undefined;
-  openNextReply: () => void; openPrevReply: () => void;
-};
+  openNextReply: () => void; openPrevReply: () => void; };

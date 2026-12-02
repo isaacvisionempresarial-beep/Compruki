@@ -1,19 +1,8 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { getPilotTenantId } from "@/server/tenant";
-import { mapProductQuestionRow, PRODUCT_QUESTION_SELECT, type ProductQuestionRow } from "@/server/product-questions-types";
-
+import type { ProductQuestionRow } from "@/server/product-questions-types";
+import { queryOpenProductQuestionRows } from "@/server/product-questions-read-list-sku-query";
 export { listOpenProductQuestionCountBySku } from "@/server/product-questions-read-list-sku-count";
-
 export async function listOpenProductQuestionsForSku(sku: string, limit = 12): Promise<ProductQuestionRow[]> {
   const normalized = sku.trim().toUpperCase();
   if (!normalized) return [];
-  try {
-    const tenantId = await getPilotTenantId();
-    const { data, error } = await createAdminSupabase().from("product_questions").select(PRODUCT_QUESTION_SELECT)
-      .eq("tenant_id", tenantId).eq("product_sku", normalized).eq("status", "open")
-      .order("created_at", { ascending: false }).limit(Math.min(20, Math.max(1, limit)));
-
-    if (error) return [];
-    return (data ?? []).map((row) => mapProductQuestionRow(row as Record<string, unknown>));
-  } catch { return []; }
+  try { return await queryOpenProductQuestionRows(normalized, limit); } catch { return []; }
 }

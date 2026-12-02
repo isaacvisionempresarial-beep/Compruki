@@ -1,13 +1,6 @@
 import { headers } from "next/headers";
-
-/** IPv4 o IPv6 simple; rechaza basura inyectada en cabeceras. */
-export function isPlausibleIp(value: string) {
-  const text = value.trim();
-  if (!text || text.length > 45 || text.includes(" ")) return false;
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(text)) return text.split(".").every((part) => Number.isInteger(Number(part)) && Number(part) >= 0 && Number(part) <= 255);
-  return text.includes(":") && /^[0-9a-fA-F:]+$/.test(text);
-}
-
+import { isPlausibleIp } from "@/server/public-guard-ip-valid";
+export { isPlausibleIp };
 /** IP del cliente para rate limit: prefiere x-real-ip (lo fija el edge) y, si no, el último hop de x-forwarded-for; el primer valor es spoofable. */
 export function resolveClientAddress(forwardedFor: string | null, realIp: string | null) {
   const real = realIp?.trim() ?? ""; if (real && isPlausibleIp(real)) return real;
@@ -15,8 +8,4 @@ export function resolveClientAddress(forwardedFor: string | null, realIp: string
   for (let i = parts.length - 1; i >= 0; i -= 1) if (isPlausibleIp(parts[i]!)) return parts[i]!;
   return "sin-ip";
 }
-
-export async function clientAddress() {
-  const headerList = await headers();
-  return resolveClientAddress(headerList.get("x-forwarded-for"), headerList.get("x-real-ip"));
-}
+export async function clientAddress() { const headerList = await headers(); return resolveClientAddress(headerList.get("x-forwarded-for"), headerList.get("x-real-ip")); }

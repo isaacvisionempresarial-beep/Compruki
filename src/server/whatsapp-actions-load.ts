@@ -6,14 +6,11 @@ import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions-types";
 
 export { loadManagedTemplates };
 
-export async function loadWhatsAppPanelData(): Promise<{
-  connection: WhatsAppConnectionState; recent: RecentWaMessage[]; templates: WhatsAppTemplateRow[]; webhookUrl: string;
-}> {
+export async function loadWhatsAppPanelData(): Promise<{ connection: WhatsAppConnectionState; recent: RecentWaMessage[];
+  templates: WhatsAppTemplateRow[]; webhookUrl: string }> {
   const access = await assertPanelAccess();
   const webhookUrl = siteUrl("/api/whatsapp/webhook");
   if (!access) return { connection: await readWhatsAppConnection(), recent: [], templates: [], webhookUrl };
-  const [connection, recent, templates] = await Promise.all([
-    readWhatsAppConnection(access.tenantId), listRecentWhatsAppMessages(access.tenantId, 25), loadManagedTemplates(),
-  ]);
+  const [connection, recent, templates] = await Promise.all([readWhatsAppConnection(access.tenantId), listRecentWhatsAppMessages(access.tenantId, 25), loadManagedTemplates()]);
   return { connection, recent, templates, webhookUrl };
 }

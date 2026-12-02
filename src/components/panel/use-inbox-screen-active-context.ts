@@ -1,9 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { useInboxCrmFocus } from "@/components/panel/use-inbox-crm-focus";
-import { normalizeCrmPhone } from "@/lib/crm-contacts";
-import type { UseInboxScreenActiveContextInput } from "@/components/panel/use-inbox-screen-active-context-props";
+import { useMemo } from "react"; import { useInboxCrmFocus } from "@/components/panel/use-inbox-crm-focus";
+import { normalizeCrmPhone } from "@/lib/crm-contacts"; import type { UseInboxScreenActiveContextInput } from "@/components/panel/use-inbox-screen-active-context-props";
 
 export type { UseInboxScreenActiveContextInput } from "@/components/panel/use-inbox-screen-active-context-props";
 

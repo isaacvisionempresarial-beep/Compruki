@@ -9,11 +9,8 @@ import { ProductEditorMediaNotes } from "@/components/panel/product-editor-media
 
 export function ProductEditorMediaSection({ product, media }: { product: CatalogProduct | null; media: ProductEditorMediaBindings }) {
   return (
-    <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5">
-      <ProductEditorMediaUpload {...media} savedVideo={Boolean(media.savedVideo)} />
-      <ProductEditorMediaGallery {...media} product={product} />
-      <ProductEditorMediaVideo {...media} productSku={product?.sku} savedVideo={Boolean(media.savedVideo)} />
-      <ProductEditorMediaNotes imageNote={media.imageNote} imageError={media.imageError} />
-    </div>
+    <div className="elevate-1 rounded-[12px] border border-line bg-card px-3 py-2.5"><ProductEditorMediaUpload {...media} savedVideo={Boolean(media.savedVideo)} />
+      <ProductEditorMediaGallery {...media} product={product} /><ProductEditorMediaVideo {...media} productSku={product?.sku} savedVideo={Boolean(media.savedVideo)} />
+      <ProductEditorMediaNotes imageNote={media.imageNote} imageError={media.imageError} /></div>
   );
 }

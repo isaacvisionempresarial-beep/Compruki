@@ -10,10 +10,7 @@ export function CloseSheetMetric({ label, amount, count, numbers, hint }: { labe
         <p className="mt-1 break-words text-xs leading-4 text-muted">{numbers.join(", ")}</p>
       ) : null}
       <p className="mt-1.5 text-[11px] leading-4 text-muted">{hint}</p>
-    </li>
-  );
-}
+    </li> ); }
 
 export function closeSheetOrderCountLabel(count: number) {
-  return count === 1 ? "1 pedido" : `${count} pedidos`;
-}
+  return count === 1 ? "1 pedido" : `${count} pedidos`; }

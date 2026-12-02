@@ -8,9 +8,7 @@ export async function resolveWhatsAppBusinessAccountId(env: MetaWaEnv): Promise<
     if (result.whatsapp_business_account?.id) return String(result.whatsapp_business_account.id);
   } catch { /* token sin ese field */ }
   try {
-    const listed = await metaRequest(env, "me/whatsapp_business_accounts?fields=id,name&limit=25", "GET");
-    const rows = Array.isArray(listed.data) ? listed.data : [];
-    const match = rows.find((row) => row.id);
+    const listed = await metaRequest(env, "me/whatsapp_business_accounts?fields=id,name&limit=25", "GET"); const rows = Array.isArray(listed.data) ? listed.data : []; const match = rows.find((row) => row.id);
     if (match?.id) return String(match.id);
   } catch { /* sin acceso a /me/WABA */ }
   return env.businessAccountId || null;

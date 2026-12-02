@@ -8,11 +8,9 @@ export function useInboxScreenSessionUiStateQueryEffects(
   setQuery: (value: string) => void,
   initialFilter: FilterId,
   setFilter: (value: FilterId) => void,
-) {
-  useEffect(() => {
+) { useEffect(() => {
     setQuery(panelQuery);
   }, [panelQuery, setQuery]);
   useEffect(() => {
     setFilter(initialFilter);
-  }, [initialFilter, setFilter]);
-}
+  }, [initialFilter, setFilter]); }

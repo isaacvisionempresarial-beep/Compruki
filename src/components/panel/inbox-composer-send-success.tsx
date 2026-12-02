@@ -9,13 +9,8 @@ export function InboxComposerSendSuccess(props: InboxComposerSendSuccessProps) {
     <div className="flex flex-wrap items-center gap-1.5">
       <p className="text-[11px] leading-4 text-success">{props.okMessage}</p>
       <InboxComposerSendSuccessBody {...props} />
-      <InboxComposerSendSuccessNext
-        active={props.active}
+      <InboxComposerSendSuccessNext active={props.active}
         nextReply={props.nextReply}
-        filter={props.filter}
-        navIsCrm={props.navIsCrm}
-        openNextReply={props.openNextReply}
-      />
-    </div>
-  );
-}
+        filter={props.filter} navIsCrm={props.navIsCrm}
+        openNextReply={props.openNextReply} />
+    </div> ); }

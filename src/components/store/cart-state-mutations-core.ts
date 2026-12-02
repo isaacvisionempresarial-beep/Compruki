@@ -1,21 +1,13 @@
 "use client";
 
 import { useCallback, type Dispatch, type SetStateAction } from "react";
-import { isSizeKind, type SizeKind } from "@/lib/catalog";
-import { sameLine, writeStoredLines, type CartLine } from "@/components/store/cart-state-storage";
+import type { SizeKind } from "@/lib/catalog";
+import { writeStoredLines, type CartLine } from "@/components/store/cart-state-storage";
+import { addCartLine } from "@/components/store/cart-state-mutations-add";
 
 export function useCartAddMutation(setLines: Dispatch<SetStateAction<CartLine[]>>) {
   return useCallback((sku: string, quantity = 1, variant = "", sizeKind?: SizeKind) => {
-    setLines((current) => {
-      const found = current.find((line) => sameLine(line, sku, variant));
-      const kind = isSizeKind(sizeKind) ? sizeKind : undefined;
-      const grow = (line: CartLine) => ({ ...line, quantity: Math.min(5, line.quantity + quantity), ...(kind ? { sizeKind: kind } : {}) });
-      const next = !found
-        ? [...current, { sku, variant, quantity: Math.min(5, quantity), ...(kind ? { sizeKind: kind } : {}) }]
-        : current.map((line) => (sameLine(line, sku, variant) ? grow(line) : line));
-      writeStoredLines(next);
-      return next;
-    });
+    setLines((current) => { const next = addCartLine(current, sku, quantity, variant, sizeKind); writeStoredLines(next); return next; });
   }, [setLines]);
 }
 

@@ -2,10 +2,7 @@ import type { MetaWaEnv } from "@/server/whatsapp/env";
 import { MetaApiError } from "@/server/whatsapp/meta-client-types";
 import { metaRequest } from "@/server/whatsapp/meta-client-request";
 
-export async function sendWhatsAppTemplate(
-  env: MetaWaEnv,
-  input: { toPhoneDigits: string; templateName: string; language: string; bodyValues?: string[] },
-) {
+export async function sendWhatsAppTemplate(env: MetaWaEnv, input: { toPhoneDigits: string; templateName: string; language: string; bodyValues?: string[] }) {
   const values = (input.bodyValues ?? []).map((value) => value.trim()).filter(Boolean);
   const parameters = values.map((text) => ({ type: "text" as const, text }));
   const template = { name: input.templateName, language: { code: input.language }, ...(parameters.length ? { components: [{ type: "body", parameters }] } : {}) };

@@ -6,15 +6,10 @@ import type { User } from "@supabase/supabase-js";
 /** Busca la membresía del usuario (cliente Auth, luego admin/legacy). */
 export async function loadMembershipForUser(user: User): Promise<MembershipRow | null> {
   const supabase = await createServerSupabase();
-  let data: MembershipRow | null = null;
-  const withRoleId = await supabase.from("memberships").select("role, role_id, tenant_id, tenants(id, name, slug)").eq("user_id", user.id)
-    .order("created_at", { ascending: true }).limit(1).maybeSingle();
-  if (!withRoleId.error && withRoleId.data) {
-    data = withRoleId.data as MembershipRow;
-  } else {
-    const legacy = await supabase.from("memberships").select("role, tenant_id, tenants(id, name, slug)").eq("user_id", user.id)
-      .order("created_at", { ascending: true }).limit(1).maybeSingle();
-    if (!legacy.error && legacy.data) data = { ...(legacy.data as Omit<MembershipRow, "role_id">), role_id: null };
-  }
-  return data ?? (await loadMembershipViaAdmin(user));
+  const load = (select: string) => supabase.from("memberships").select(select).eq("user_id", user.id).order("created_at", { ascending: true }).limit(1).maybeSingle();
+  const withRoleId = await load("role, role_id, tenant_id, tenants(id, name, slug)");
+  if (!withRoleId.error && withRoleId.data) return withRoleId.data as unknown as MembershipRow;
+  const legacy = await load("role, tenant_id, tenants(id, name, slug)");
+  if (!legacy.error && legacy.data) return { ...(legacy.data as unknown as Omit<MembershipRow, "role_id">), role_id: null };
+  return loadMembershipViaAdmin(user);
 }

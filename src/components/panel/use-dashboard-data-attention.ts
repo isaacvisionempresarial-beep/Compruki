@@ -10,9 +10,7 @@ export function useDashboardDataAttention({ storeOrders, sizeGuides, priceGuides
   const attention = useMemo(() => attentionQueues(storeOrders, sizeGuides, canManageOrderMoney, costGuides), [storeOrders, sizeGuides, canManageOrderMoney, costGuides]);
   const waiting = useMemo(
     () => filterDashboardAttentionWaiting(attention, query, priceGuides, costGuides, canManageOrderMoney),
-    [attention, canManageOrderMoney, costGuides, priceGuides, query],
-  );
+    [attention, canManageOrderMoney, costGuides, priceGuides, query], );
   const orderWork = useMemo(() => dashboardAttentionOrderWork(attention, canManageOrderMoney), [attention, canManageOrderMoney]);
   const syncWorkCount = useMemo(() => dashboardAttentionSyncWorkCount(storeOrders), [storeOrders]);
-  return { attention, waiting, orderWork, syncWorkCount };
-}
+  return { attention, waiting, orderWork, syncWorkCount }; }

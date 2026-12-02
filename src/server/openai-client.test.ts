@@ -9,14 +9,11 @@ vi.mock("openai", () => ({ default: class { models = { list: listMock }; constru
 describe("openai-client AG-0", () => {
   const [originalKey, originalModel] = [process.env.OPENAI_API_KEY, process.env.OPENAI_MODEL];
 
-  beforeEach(() => {
-    listMock.mockReset(); delete process.env.OPENAI_API_KEY; delete process.env.OPENAI_MODEL; vi.resetModules();
-  });
+  beforeEach(() => { listMock.mockReset(); delete process.env.OPENAI_API_KEY; delete process.env.OPENAI_MODEL; vi.resetModules(); });
   afterEach(() => { restoreEnv("OPENAI_API_KEY", originalKey); restoreEnv("OPENAI_MODEL", originalModel); });
 
   it("reporta falta de clave sin llamar a la red", async () => {
-    const { probeOpenAI, openAIKeyConfigured, openAIModel } = await import("@/server/openai-client");
-    expect([openAIKeyConfigured(), openAIModel()]).toEqual([false, "gpt-4.1-mini"]);
+    const { probeOpenAI, openAIKeyConfigured, openAIModel } = await import("@/server/openai-client"); expect([openAIKeyConfigured(), openAIModel()]).toEqual([false, "gpt-4.1-mini"]);
     expect(await probeOpenAI({ force: true })).toMatchObject({ ok: false, keyConfigured: false, detail: expect.stringContaining("OPENAI_API_KEY") });
     expect(listMock).not.toHaveBeenCalled();
   });

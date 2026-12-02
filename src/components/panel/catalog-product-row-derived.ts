@@ -5,16 +5,11 @@ export function catalogProductRowMeta(product: CatalogProduct): string {
   const sizeWord =
     product.sizeKind === "tamano"
       ? sizeCount === 1
-        ? "tamaño"
-        : "tamaños"
-      : sizeCount === 1
-        ? "talla"
-        : "tallas";
-  return [
+        ? "tamaño" : "tamaños"
+      : sizeCount === 1 ? "talla"
+        : "tallas"; return [
     `SKU ${product.sku}`,
     product.category || "",
     sizeCount > 0 ? `${sizeCount} ${sizeWord}` : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
-}
+  ] .filter(Boolean)
+    .join(" · "); }

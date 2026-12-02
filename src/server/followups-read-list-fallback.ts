@@ -1,20 +1,13 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
-import {
-  mapRow, missingStageColumn, SELECT_LEGACY, SELECT_STAGE, sortOpenFollowups, type FollowupTask,
-} from "@/server/followups-core";
+import { mapRow, missingStageColumn, SELECT_LEGACY, SELECT_STAGE, sortOpenFollowups, type FollowupTask } from "@/server/followups-core";
 
 export async function listOpenFollowupsFallback(tenantId: string, capped: number): Promise<FollowupTask[]> {
   const supabase = createAdminSupabase();
-  const withStage = await supabase.from("followup_tasks").select(SELECT_STAGE).eq("tenant_id", tenantId)
-    .eq("status", "open").order("created_at", { ascending: false }).limit(capped);
-  if (!withStage.error && withStage.data) {
-    return sortOpenFollowups(withStage.data.map((row) => mapRow(row as Record<string, unknown>)));
-  }
-  if (withStage.error && missingStageColumn(withStage.error.message)) {
-    const legacy = await supabase.from("followup_tasks").select(SELECT_LEGACY).eq("tenant_id", tenantId)
-      .eq("status", "open").order("created_at", { ascending: false }).limit(capped);
-    if (legacy.error || !legacy.data) return [];
-    return sortOpenFollowups(legacy.data.map((row) => mapRow(row as Record<string, unknown>)));
-  }
-  return [];
+  const load = (select: string) => supabase.from("followup_tasks").select(select).eq("tenant_id", tenantId).eq("status", "open").order("created_at", { ascending: false }).limit(capped);
+  const sorted = (rows: unknown[]) => sortOpenFollowups(rows.map((row) => mapRow(row as Record<string, unknown>)));
+  const withStage = await load(SELECT_STAGE);
+  if (!withStage.error && withStage.data) return sorted(withStage.data);
+  if (!withStage.error || !missingStageColumn(withStage.error.message)) return [];
+  const legacy = await load(SELECT_LEGACY);
+  return legacy.error || !legacy.data ? [] : sorted(legacy.data);
 }

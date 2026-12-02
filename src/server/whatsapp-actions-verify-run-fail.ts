@@ -1,7 +1,4 @@
-import {
-  readWhatsAppConnection,
-  upsertWhatsAppConnection,
-} from "@/server/whatsapp/connection";
+import { readWhatsAppConnection, upsertWhatsAppConnection } from "@/server/whatsapp/connection";
 import type { WhatsAppActionState } from "@/server/whatsapp-actions-types";
 
 export async function failWhatsAppVerifyGraph(
@@ -14,6 +11,5 @@ export async function failWhatsAppVerifyGraph(
     lastError: message,
     detail: "Falló la verificación con Graph API.",
   }).catch(() => undefined);
-  const connection = await readWhatsAppConnection(tenantId);
-  return { error: message, ok: null, connection, templates: [], recent: [] };
+  const connection = await readWhatsAppConnection(tenantId); return { error: message, ok: null, connection, templates: [], recent: [] };
 }

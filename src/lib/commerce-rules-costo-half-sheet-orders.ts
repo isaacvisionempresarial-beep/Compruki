@@ -1,0 +1,13 @@
+import { order } from "@/lib/commerce-rules-fixtures";
+
+export function costoHalfSheetOrders() {
+  const bare = order({ status: "confirmado", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }] });
+  const todayCost = [{ sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 }];
+  const halfGuide = [{ sku: "SKU-1", cost: 50_000, shipping: 9_000, commissions: 2_000 }];
+  const notified = "2026-11-20T16:00:00.000Z";
+  const lines = [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, unitShipping: 8_000, unitCommissions: 2_000 }];
+  const half = order({ status: "entregado", collected: true, number: "P-2108", providerRef: "DP-2108", customerNotifiedAt: notified, id: "88888888-8888-4888-8888-888888888888", lines });
+  const halfOutside = order({ status: "pendiente_confirmacion", number: "P-2109", lines });
+  const quiet = order({ status: "entregado", collected: true, number: "P-2035", providerRef: "DP-35", customerNotifiedAt: notified });
+  return { bare, todayCost, halfGuide, half, halfOutside, quiet };
+}

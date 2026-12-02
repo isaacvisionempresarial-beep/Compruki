@@ -8,8 +8,7 @@ import { initialState } from "@/components/panel/order-panel-shared";
 
 export const colombiaDepartments = listColombiaDepartments();
 
-export function useClosedDepartmentForm(order: StoreOrder) {
-  const [department, setDepartment] = useState("");
+export function useClosedDepartmentForm(order: StoreOrder) { const [department, setDepartment] = useState("");
   const [departmentState, departmentAction, departmentPending] = useActionState(saveClosedDepartmentAction, initialState);
   const canSave = validateDepartment(department, true) === null;
   const nextDepartment = canSave ? department.trim().replace(/\s+/g, " ") : "";

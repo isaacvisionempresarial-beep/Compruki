@@ -7,15 +7,11 @@ export function useInboxThreadComposerTyping(activeId: string | null, withinCust
 
   function maybeSignalTyping() {
     if (!activeId || !withinCustomerWindow) return;
-    const now = Date.now();
-    const prev = typingSentAtRef.current;
+    const now = Date.now(); const prev = typingSentAtRef.current;
     if (prev?.id === activeId && now - prev.at < 20_000) return;
     typingSentAtRef.current = { id: activeId, at: now };
-    const fd = new FormData();
-    fd.set("conversationId", activeId);
-    startTransition(() => {
-      typingAction(fd);
-    });
+    const fd = new FormData(); fd.set("conversationId", activeId);
+    startTransition(() => { typingAction(fd); });
   }
 
   return maybeSignalTyping;

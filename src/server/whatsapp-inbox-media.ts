@@ -6,10 +6,8 @@ export { WHATSAPP_INBOX_MEDIA_BUCKET, loadCachedInboxMedia, saveCachedInboxMedia
 
 /** Baja de Meta y guarda en cache (webhook / primer acceso). No lanza. */
 export async function prefetchInboxMediaFromMeta(tenantId: string, messageId: string, mediaId: string) {
-  if (!tenantId || !messageId || !mediaId.trim()) return;
-  if (!metaWaConfigured()) return;
-  const hit = await loadCachedInboxMedia(tenantId, messageId);
-  if (hit) return;
+  if (!tenantId || !messageId || !mediaId.trim() || !metaWaConfigured()) return;
+  if (await loadCachedInboxMedia(tenantId, messageId)) return;
   try {
     const file = await downloadWhatsAppMedia(requireMetaWaEnv(), mediaId);
     await saveCachedInboxMedia(tenantId, messageId, file.bytes, file.mimeType);

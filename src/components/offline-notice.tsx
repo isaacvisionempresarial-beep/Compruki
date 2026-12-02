@@ -1,16 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-
-function subscribe(onStoreChange: () => void) {
-  const events = ["offline", "online"] as const;
-  events.forEach((name) => window.addEventListener(name, onStoreChange));
-  return () => events.forEach((name) => window.removeEventListener(name, onStoreChange));
-}
-
-function getSnapshot() { return !navigator.onLine; }
-
-function getServerSnapshot() { return false; }
+import { getServerSnapshot, getSnapshot, subscribe } from "@/components/offline-notice-store";
 
 /** Aviso corto cuando el navegador pierde red. */
 export function OfflineNotice() {

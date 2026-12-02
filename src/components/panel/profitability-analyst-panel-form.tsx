@@ -1,11 +1,9 @@
 "use client";
 
-import { runAnalystAction } from "@/server/agent-panel-actions";
-import type { ProfitabilityAnalystPanelProps } from "@/components/panel/profitability-analyst-panel-props";
+import { runAnalystAction } from "@/server/agent-panel-actions"; import type { ProfitabilityAnalystPanelProps } from "@/components/panel/profitability-analyst-panel-props";
 
 export function ProfitabilityAnalystPanelForm({ products, marginSku }: Pick<ProfitabilityAnalystPanelProps, "products"> & { marginSku: string }) {
-  return (
-    <form action={runAnalystAction} className="mt-2 flex flex-wrap items-end gap-2">
+  return ( <form action={runAnalystAction} className="mt-2 flex flex-wrap items-end gap-2">
       <input type="hidden" name="returnTo" value="rentabilidad" />
       <label className="min-w-[12rem] flex-1">
         <span className="mb-0.5 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">SKU (opcional)</span>
@@ -15,6 +13,4 @@ export function ProfitabilityAnalystPanelForm({ products, marginSku }: Pick<Prof
         </select>
       </label>
       <button type="submit" className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-3 text-sm font-semibold text-on-dark hover:bg-primary-soft">Calcular lectura</button>
-    </form>
-  );
-}
+    </form> ); }

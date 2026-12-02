@@ -9,10 +9,7 @@ export async function requirePanelUser(): Promise<User> { return (await requireP
 
 export async function requirePanelAccess(): Promise<PanelAccess> {
   const access = await getPanelAccess();
-  if (!access) {
-    const user = await getPanelUser();
-    redirect(user ? "/ingresar?error=sin-acceso" : "/ingresar");
-  }
+  if (!access) { const user = await getPanelUser(); redirect(user ? "/ingresar?error=sin-acceso" : "/ingresar"); }
   if (!(await isPilotPanelMember(access))) redirect("/ingresar?error=otra-tienda");
   return access;
 }

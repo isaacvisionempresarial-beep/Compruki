@@ -13,9 +13,5 @@ export async function draftInboxReplyAfterPolicy(access: Access, conversationId:
   const { generateInboxReplyDraft } = await import("@/server/agent-inbox-draft");
   const draft = await generateInboxReplyDraft({ contactName: conversation.contactName, messages, orders: phoneOrders.shown, botQueue: conversation.botQueue });
   await recordInboxDraftRun(access, conversation.phone, draft);
-  const data = await pack(access.tenantId, conversationId);
-  return {
-    ...data, error: null, draft: draft.text,
-    ok: draft.via === "openai" ? "Borrador AG-07 listo (revisa antes de enviar)." : "Borrador AG-07 (plantilla). Revisa antes de enviar.",
-  };
+  return { ...(await pack(access.tenantId, conversationId)), error: null, draft: draft.text, ok: draft.via === "openai" ? "Borrador AG-07 listo (revisa antes de enviar)." : "Borrador AG-07 (plantilla). Revisa antes de enviar." };
 }

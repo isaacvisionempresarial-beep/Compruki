@@ -1,8 +1,6 @@
 import { variantFits } from "@/lib/catalog";
 import type { CheckoutInput, OrderLine } from "@/lib/store-order";
-import type { listProducts } from "@/server/catalog-store";
-
-type CatalogProduct = Awaited<ReturnType<typeof listProducts>>[number];
+import { checkoutOrderLine, type CatalogProduct } from "@/server/order-store-customer-place-lines-build";
 
 export function buildCheckoutLines(input: CheckoutInput, catalog: CatalogProduct[]): { error: string | null; lines: OrderLine[] } {
   const lines: OrderLine[] = [];
@@ -11,11 +9,7 @@ export function buildCheckoutLines(input: CheckoutInput, catalog: CatalogProduct
     if (!product || !product.published || !product.available || !variantFits(product.variants, variant)) {
       return { error: "Un producto del carrito ya no se puede pedir. Vuelve a la tienda y revísalo.", lines: [] };
     }
-    lines.push({
-      sku: product.sku, title: product.title, unitPrice: product.price, unitCost: product.cost,
-      unitShipping: product.shipping, unitCommissions: product.commissions, quantity: line.quantity,
-      ...(variant ? { variant, ...(product.sizeKind ? { sizeKind: product.sizeKind } : {}) } : {}),
-    });
+    lines.push(checkoutOrderLine(product, line.quantity, variant));
   }
   return { error: null, lines };
 }

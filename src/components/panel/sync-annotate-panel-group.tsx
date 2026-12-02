@@ -1,5 +1,4 @@
-import type { StoreOrder } from "@/lib/store-order";
-import { matchesSync } from "@/components/panel/sync-screen-shared";
+import type { StoreOrder } from "@/lib/store-order"; import { matchesSync } from "@/components/panel/sync-screen-shared";
 import { SyncAnnotatePanelGroupBody } from "@/components/panel/sync-annotate-panel-group-body";
 import type { syncAnnotateGroups } from "@/components/panel/sync-annotate-panel-groups";
 

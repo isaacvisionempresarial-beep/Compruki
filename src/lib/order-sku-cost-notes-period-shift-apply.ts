@@ -1,16 +1,12 @@
-import { adoptSkuCosts, skuCostScope, type CostGuide } from "@/lib/order-costs";
+import { skuCostScope, type CostGuide } from "@/lib/order-costs";
 import type { SkuCostOrder } from "@/lib/order-sku-cost-types";
+import { shiftedOrderLines } from "@/lib/order-sku-cost-notes-period-shift-lines";
 
 export function shiftedCostOrders(orders: SkuCostOrder[], ready: CostGuide[]) {
   let touchedCollected = false, touched = 0;
   const nextOrders = orders.map((order) => {
-    if (skuCostScope(order.status) !== "cuentan") return order;
-    let lines = order.lines, changed = false;
-    for (const guide of ready) {
-      const adopted = adoptSkuCosts({ lines, total: order.total }, guide.sku, guide);
-      if (adopted.mode === "reemplazar") { lines = adopted.lines; changed = true; }
-    }
-    if (!changed) return order;
+    const lines = skuCostScope(order.status) === "cuentan" ? shiftedOrderLines(order, ready) : null;
+    if (!lines) return order;
     touched += 1;
     if (order.status === "entregado" && order.collected) touchedCollected = true;
     return { ...order, lines, total: order.total };

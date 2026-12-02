@@ -11,9 +11,7 @@ export function ProductEditorMediaGallery({ product, savedImages, pendingPreview
 
   return (
     <div className="mt-2">
-      <PhotoCarousel slides={productEditorMediaGallerySlides(product?.sku, savedImages, pendingPreviews)} label="Fotos del producto" photoTitle="Foto del producto" moveTitle="Pasar foto" brokenNote="No se pudo cargar"
-        frameClassName="h-[min(16rem,40vh)] w-full max-w-md" singleClassName="max-h-[16rem] w-full object-contain" roundedClassName="rounded-[10px]" index={shownPhoto} onIndexChange={setPhotoIndex} />
-      <ProductEditorMediaGalleryRemove savedImages={savedImages} shownPhoto={shownPhoto} removed={removed} setRemoved={setRemoved} />
-    </div>
+      <PhotoCarousel slides={productEditorMediaGallerySlides(product?.sku, savedImages, pendingPreviews)} label="Fotos del producto" photoTitle="Foto del producto" moveTitle="Pasar foto" brokenNote="No se pudo cargar" frameClassName="h-[min(16rem,40vh)] w-full max-w-md" singleClassName="max-h-[16rem] w-full object-contain" roundedClassName="rounded-[10px]" index={shownPhoto} onIndexChange={setPhotoIndex} />
+      <ProductEditorMediaGalleryRemove savedImages={savedImages} shownPhoto={shownPhoto} removed={removed} setRemoved={setRemoved} /></div>
   );
 }

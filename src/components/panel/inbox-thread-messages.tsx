@@ -13,5 +13,4 @@ export function InboxThreadMessages({ threadRef, failedCount, showFailed, setSho
       <InboxThreadMessagesFailedToggle failedCount={failedCount} showFailed={showFailed} setShowFailed={setShowFailed} />
       <InboxThreadMessagesList {...listProps} />
     </div>
-  );
-}
+  ); }

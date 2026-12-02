@@ -11,8 +11,6 @@ export async function gateWhatsAppBotInbound(input: { tenantId: string; conversa
   if (!input.conversationId || !input.body.trim()) return { ok: false, reason: "sin-conversacion" };
   if (!metaWaConfigured()) return { ok: false, reason: "meta-off" };
   const settings = await readWhatsAppBotSettings(input.tenantId);
-  if (!settings.tableReady) return { ok: false, reason: "falta-024" };
-  if (!settings.enabled) return { ok: false, reason: "bot-off" };
-  const rest = await gateConversationState(input.tenantId, input.conversationId, settings);
-  return rest.ok ? { ok: true, conversationId: input.conversationId, settings, state: rest.state } : rest;
+  if (!settings.tableReady) return { ok: false, reason: "falta-024" }; if (!settings.enabled) return { ok: false, reason: "bot-off" };
+  const rest = await gateConversationState(input.tenantId, input.conversationId, settings); return rest.ok ? { ok: true, conversationId: input.conversationId, settings, state: rest.state } : rest;
 }

@@ -1,18 +1,8 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { dayAfter, mapRow, mergeOpenFollowupBuckets, SELECT_PRO, type FollowupTask } from "@/server/followups-core";
-
-export async function listOpenFollowupsProBuckets(
-  tenantId: string, capped: number,
-): Promise<{ tasks: FollowupTask[] | null; error: { message: string } | null; today: string }> {
-  const supabase = createAdminSupabase();
-  const today = new Date().toISOString().slice(0, 10), tomorrow = dayAfter(today);
-  const openPro = () => supabase.from("followup_tasks").select(SELECT_PRO).eq("tenant_id", tenantId).eq("status", "open");
-  const [overdue, dueToday, high, recent] = await Promise.all([
-    openPro().not("due_at", "is", null).lt("due_at", today).order("due_at", { ascending: true }).limit(capped),
-    openPro().gte("due_at", today).lt("due_at", tomorrow).order("due_at", { ascending: true }).limit(capped),
-    openPro().eq("priority", "high").order("created_at", { ascending: false }).limit(capped),
-    openPro().order("created_at", { ascending: false }).limit(capped),
-  ]);
+import { dayAfter, mapRow, mergeOpenFollowupBuckets, type FollowupTask } from "@/server/followups-core";
+import { queryOpenFollowupBuckets } from "@/server/followups-read-list-query-buckets";
+export async function listOpenFollowupsProBuckets(tenantId: string, capped: number): Promise<{ tasks: FollowupTask[] | null; error: { message: string } | null; today: string }> {
+  const today = new Date().toISOString().slice(0, 10);
+  const [overdue, dueToday, high, recent] = await queryOpenFollowupBuckets(tenantId, capped, today, dayAfter(today));
   const proError = overdue.error || dueToday.error || high.error || recent.error || null;
   if (proError) return { tasks: null, error: proError, today };
   const mapRows = (data: unknown[] | null) => (data ?? []).map((row) => mapRow(row as Record<string, unknown>));

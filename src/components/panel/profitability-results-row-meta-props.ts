@@ -1,9 +1,4 @@
-import {
-  type CostGuide,
-  type PriceGuide,
-  type ProductResult,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { type CostGuide, type PriceGuide, type ProductResult, type StoreOrder } from "@/lib/store-order";
 import type { SizeKind } from "@/lib/catalog";
 
 export type ProfitabilityResultRowMetaProps = {

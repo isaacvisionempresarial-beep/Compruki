@@ -6,15 +6,9 @@ export { sendWhatsAppTemplate } from "@/server/whatsapp/meta-client-messaging-ou
 
 export async function sendWhatsAppText(env: MetaWaEnv, toPhoneDigits: string, body: string) {
   const sent = await metaRequest(env, `${env.phoneNumberId}/messages`, "POST", {
-    messaging_product: "whatsapp",
-    recipient_type: "individual",
-    to: toPhoneDigits,
-    type: "text",
-    text: { preview_url: false, body },
+    messaging_product: "whatsapp", recipient_type: "individual", to: toPhoneDigits, type: "text", text: { preview_url: false, body },
   });
   const messageId = sent.messages?.[0]?.id;
-  if (!messageId) {
-    throw new MetaApiError(502, "Meta aceptó el mensaje sin devolver el identificador.");
-  }
+  if (!messageId) throw new MetaApiError(502, "Meta aceptó el mensaje sin devolver el identificador.");
   return messageId;
 }

@@ -1,13 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { CartQuantityStepper } from "@/components/store/cart-quantity-stepper";
+import { useCartQuantityDraft } from "@/components/store/cart-quantity-draft";
 
 export function CartQuantityControl({ title, variantLabel, quantity, onQuantity }: { title: string; variantLabel: string; quantity: number; onQuantity: (amount: number) => void }) {
-  const [draft, setDraft] = useState(String(quantity)), [syncedQuantity, setSyncedQuantity] = useState(quantity);
-  if (quantity !== syncedQuantity) { setSyncedQuantity(quantity); setDraft(String(quantity)); }
-  const parsed = Number(draft);
-  const valid = draft.trim() !== "" && Number.isInteger(parsed) && parsed >= 1 && parsed <= 5;
+  const { draft, setDraft, valid } = useCartQuantityDraft(quantity);
 
   return (
     <div className="inline-flex items-center gap-2">

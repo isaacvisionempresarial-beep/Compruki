@@ -1,21 +1,10 @@
-import type { PhoneOrderChip } from "@/lib/crm-contacts";
-import type { InboxMessage } from "@/server/whatsapp-inbox";
 import type { InboxReplyDraft } from "@/server/agent-inbox-draft-types";
-import { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template-text";
-import { handoffReplyText } from "@/server/agent-inbox-draft-template-handoff";
+import { scrub } from "@/server/agent-inbox-draft-template-text";
+import { inboxReplyText, type InboxReplyInput } from "@/server/agent-inbox-draft-template-reply";
 
 export { firstNameFrom, scrub } from "@/server/agent-inbox-draft-template-text";
 
 /** Borrador local sin OpenAI (siempre disponible). */
-export function buildInboxReplyTemplate(input: {
-  contactName: string; messages: InboxMessage[]; orders: PhoneOrderChip[]; botQueue?: null | "handoff" | "escalated";
-}): InboxReplyDraft {
-  const hello = firstNameFrom(input.contactName);
-  const greet = hello ? `Hola ${hello}.` : "Hola.";
-  const [lastInbound, order] = [[...input.messages].reverse().find((msg) => msg.direction === "inbound"), input.orders[0]];
-  const text = input.botQueue === "handoff" || input.botQueue === "escalated" ? handoffReplyText(greet, lastInbound?.body?.trim().slice(0, 80))
-    : order ? `${greet} Sobre tu pedido ${order.number} (${order.statusLabel}, ${order.totalLabel}): ¿en qué te ayudo?`
-    : lastInbound?.body?.trim() ? `${greet} Gracias por escribirnos. Recibí tu mensaje («${lastInbound.body.trim().slice(0, 80)}»). ¿Me confirmas ciudad y qué necesitas?`
-    : `${greet} Gracias por escribirnos a Compruki. ¿En qué te ayudamos?`;
-  return { text: scrub(text).slice(0, 500), via: "plantilla", costEstimateCop: 0 };
+export function buildInboxReplyTemplate(input: InboxReplyInput): InboxReplyDraft {
+  return { text: scrub(inboxReplyText(input)).slice(0, 500), via: "plantilla", costEstimateCop: 0 };
 }

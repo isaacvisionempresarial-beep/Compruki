@@ -11,10 +11,8 @@ export type { UseInboxScreenSessionUiStateInput } from "@/components/panel/use-i
 
 export function useInboxScreenSessionUiState({ initialActiveId, initialFilter = "all" }: UseInboxScreenSessionUiStateInput) {
   const [filter, setFilter] = useState<FilterId>(initialFilter); const [stageFilter, setStageFilter] = useState<StageFilter>("all");
-  const panelQuery = usePanelQuery();
-  const [query, setQuery] = useState("");
-  useInboxScreenSessionUiStateQueryEffects(panelQuery, setQuery, initialFilter, setFilter);
-  const transient = useInboxScreenSessionTransientState(initialActiveId);
+  const panelQuery = usePanelQuery(); const [query, setQuery] = useState("");
+  useInboxScreenSessionUiStateQueryEffects(panelQuery, setQuery, initialFilter, setFilter); const transient = useInboxScreenSessionTransientState(initialActiveId);
 
   return { filter, setFilter, stageFilter, setStageFilter, panelQuery, query, setQuery, ...transient };
 }

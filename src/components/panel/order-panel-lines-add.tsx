@@ -1,23 +1,18 @@
 "use client";
 
-import type { StoreOrder } from "@/lib/store-order";
-import type { OrderableProduct } from "@/server/catalog-store";
+import type { StoreOrder } from "@/lib/store-order"; import type { OrderableProduct } from "@/server/catalog-store";
 import { AddProductFormEmpty } from "@/components/panel/order-panel-lines-add-empty";
 import { AddProductFormFields } from "@/components/panel/order-panel-lines-add-fields";
 import { AddProductFormSubmit } from "@/components/panel/order-panel-lines-add-submit";
 import { useOrderPanelLinesAddForm } from "@/components/panel/use-order-panel-lines-add-form";
 
-export function AddProductForm({ order, products }: { order: StoreOrder; products: OrderableProduct[] }) {
-  const state = useOrderPanelLinesAddForm(order, products);
+export function AddProductForm({ order, products }: { order: StoreOrder; products: OrderableProduct[] }) { const state = useOrderPanelLinesAddForm(order, products);
 
   if (products.length === 0) return <AddProductFormEmpty />;
 
-  return (
-    <form action={state.addAction} className="mt-3 grid gap-3 rounded-[10px] border border-line bg-canvas px-3 py-2">
+  return ( <form action={state.addAction} className="mt-3 grid gap-3 rounded-[10px] border border-line bg-canvas px-3 py-2">
       <input type="hidden" name="orderId" value={order.id} /><input type="hidden" name="variant" value={state.nextVariant} /><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Alta</p>
       <AddProductFormFields orderId={order.id} products={products} sku={state.sku} setSku={state.setSku} variant={state.variant}
         setVariant={state.setVariant} quantity={state.quantity} setQuantity={state.setQuantity} chosen={state.chosen} quantityReady={state.quantityReady} alreadyOnOrder={state.alreadyOnOrder} preview={state.preview} />
       <AddProductFormSubmit orderId={order.id} error={state.addState.orderId === order.id ? state.addState.error : null} addPending={state.addPending} canAdd={state.canAdd} />
-    </form>
-  );
-}
+    </form> ); }

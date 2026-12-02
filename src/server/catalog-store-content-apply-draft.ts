@@ -11,7 +11,4 @@ export function productToContentDraft(product: CatalogProduct, overrides: Partia
     sizeKind: product.sizeKind ?? "",
   };
 }
-export function contentDraftLead(channel: string) {
-  if (channel === "ficha") return "Borrador de ficha aprobado.";
-  return channel === "anuncio" ? "Borrador de anuncio aprobado." : "Borrador de WhatsApp aprobado.";
-}
+export function contentDraftLead(channel: string) { if (channel === "ficha") return "Borrador de ficha aprobado."; return channel === "anuncio" ? "Borrador de anuncio aprobado." : "Borrador de WhatsApp aprobado."; }

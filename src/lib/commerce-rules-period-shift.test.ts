@@ -1,19 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { catalogDriftText, periodCostShiftNote } from "@/lib/store-order";
-import { order } from "@/lib/commerce-rules-fixtures";
-import { plannedOrders, plannedProducts, previewGuide } from "@/lib/commerce-rules-period-shift-fixtures";
-
+import { expectText } from "@/lib/commerce-rules-expect-text";
+import { COSTED_ONLY, PENDING_ONLY, SHIFT_ORDERS, plannedOrders, plannedProducts, previewGuide } from "@/lib/commerce-rules-period-shift-fixtures";
 describe("precio de la ficha", () => {
   it("periodCostShiftNote y catalogDriftText", () => {
-    const planned = catalogDriftText(plannedProducts, plannedOrders);
-    const periodShift = periodCostShiftNote([order({ number: "P-2090", status: "confirmado" }), order({ number: "P-2091", status: "entregado", collected: true, actualShipping: 10_000, collectionCost: 3_000 }), order({ number: "P-2092", status: "pendiente_confirmacion" })], [previewGuide], "este período");
-    expect(periodShift).toContain("el margen estimado pasa de $60.000 a $40.000");
-    expect(periodShift).toContain("La utilidad realizada pasa de $27.000 a $17.000");
-    expect(periodShift).toContain("No suma pendientes, cancelados, en incidencia ni devueltos.");
-    for (const text of ["Fuera de este período", "3001234567", "Calle 10"]) expect(periodShift).not.toContain(text);
-    expect(periodCostShiftNote([order({ number: "P-2092", status: "pendiente_confirmacion" })], [previewGuide], "este período")).toBe("");
-    expect(periodCostShiftNote([order({ number: "P-2090", status: "confirmado", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, unitCost: 50_000, unitShipping: 8_000, unitCommissions: 2_000 }] })], [previewGuide])).toBe("");
-    expect(planned).toContain("Si aparece un margen, es el que quedaría en los que ya cuentan");
-    expect(planned).not.toContain("3001234567");
+    expectText(periodCostShiftNote(SHIFT_ORDERS, [previewGuide], "este período"), ["el margen estimado pasa de $60.000 a $40.000", "La utilidad realizada pasa de $27.000 a $17.000", "No suma pendientes, cancelados, en incidencia ni devueltos."], ["Fuera de este período", "3001234567", "Calle 10"]);
+    expect([periodCostShiftNote(PENDING_ONLY, [previewGuide], "este período"), periodCostShiftNote(COSTED_ONLY, [previewGuide])]).toEqual(["", ""]);
+    expectText(catalogDriftText(plannedProducts, plannedOrders), ["Si aparece un margen, es el que quedaría en los que ya cuentan"], ["3001234567"]);
   });
 });

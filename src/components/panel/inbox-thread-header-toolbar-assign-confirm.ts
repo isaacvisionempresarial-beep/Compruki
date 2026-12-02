@@ -9,10 +9,7 @@ export function confirmInboxAssignChange({ mode, previousAssigneeId, assigneeNam
   const openCount = activeFollowup?.openCount ?? 0;
   if (mode === "take") {
     return window.confirm(openCount > 1 ? `¿Tomar este chat de ${owner}? Hay ${openCount} seguimientos abiertos: solo se mueven los libres o de ${owner}.` : `¿Tomar este chat de ${owner}? En CRM solo se mueven seguimientos libres o de ${owner}.`);
-  }
-  return window.confirm(
-    openCount > 1
+  } return window.confirm( openCount > 1
       ? `¿Cambiar responsable de ${owner}? Hay ${openCount} seguimientos abiertos: solo se mueven los libres o de ${owner}.`
       : `¿Cambiar responsable de ${owner}? En CRM solo se mueven seguimientos libres o de ${owner}.`,
-  );
-}
+  ); }

@@ -1,18 +1,13 @@
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { countOwners, isLastOwnerMembership } from "@/server/team-members-mutate-owners";
-
 export { removeMember } from "@/server/team-members-mutate-remove";
-
 export async function updateMemberRole(tenantId: string, membershipId: string, roleId: string) {
   const admin = createAdminSupabase();
   const { data: membership, error } = await admin.from("memberships").select("id, role, role_id, user_id").eq("tenant_id", tenantId).eq("id", membershipId).maybeSingle();
   if (error || !membership) throw new Error("Miembro no encontrado.");
   const { data: role, error: roleError } = await admin.from("panel_roles").select("id, key, active").eq("tenant_id", tenantId).eq("id", roleId).maybeSingle();
   if (roleError || !role || role.active === false) throw new Error("Rol no válido o inactivo.");
-  if (role.key !== "owner" && (membership.role === "owner" || (await isLastOwnerMembership(tenantId, String(membership.id)))) && (await countOwners(tenantId)) <= 1) {
-    throw new Error("Debe quedar al menos un propietario.");
-  }
-  const mirrorRole = role.key === "owner" ? "owner" : "operator";
-  const { error: updateError } = await admin.from("memberships").update({ role: mirrorRole, role_id: role.id }).eq("tenant_id", tenantId).eq("id", membershipId);
+  if (role.key !== "owner" && (membership.role === "owner" || (await isLastOwnerMembership(tenantId, String(membership.id)))) && (await countOwners(tenantId)) <= 1) throw new Error("Debe quedar al menos un propietario.");
+  const { error: updateError } = await admin.from("memberships").update({ role: role.key === "owner" ? "owner" : "operator", role_id: role.id }).eq("tenant_id", tenantId).eq("id", membershipId);
   if (updateError) throw new Error(updateError.message);
 }

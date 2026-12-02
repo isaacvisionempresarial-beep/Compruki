@@ -7,13 +7,10 @@ import { InboxCrmStripActiveToolbarStage } from "@/components/panel/inbox-crm-st
 import type { InboxCrmStripActiveToolbarProps } from "@/components/panel/inbox-crm-strip-active-toolbar-props";
 
 export function InboxCrmStripActiveToolbar(props: InboxCrmStripActiveToolbarProps) {
-  const { activeFollowup, openFollowups } = props;
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-      <InboxCrmStripActiveToolbarBadge activeFollowup={activeFollowup} openFollowups={openFollowups} />
-      <InboxCrmStripActiveToolbarStage {...props} />
-      <InboxCrmStripActiveToolbarNote {...props} />
-      <InboxCrmStripActiveToolbarResolve {...props} />
+      <InboxCrmStripActiveToolbarBadge activeFollowup={props.activeFollowup} openFollowups={props.openFollowups} />
+      <InboxCrmStripActiveToolbarStage {...props} /><InboxCrmStripActiveToolbarNote {...props} /><InboxCrmStripActiveToolbarResolve {...props} />
     </div>
   );
 }

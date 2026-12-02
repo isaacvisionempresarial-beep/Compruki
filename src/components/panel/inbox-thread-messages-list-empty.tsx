@@ -1,10 +1,4 @@
-export function InboxThreadMessagesListEmpty({
-  threadQuery,
-  messageCount,
-}: {
-  threadQuery: string;
-  messageCount: number;
-}) {
+export function InboxThreadMessagesListEmpty({ threadQuery, messageCount }: { threadQuery: string; messageCount: number }) {
   return (
     <p className="text-xs text-muted">
       {threadQuery.trim()

@@ -11,11 +11,8 @@ export async function draftOwnerQuestionAnswerAction(_state: DraftQuestionAnswer
   if (!access) return { ...draftQuestionInitial, error: "Tu sesión no permite generar borradores." };
   if (!hasPermission(access, "agents_manage")) return { ...draftQuestionInitial, error: "Tu rol no permite generar borradores de agentes." };
 
-  const id = String(formData.get("id") ?? "").trim();
-  if (!id) return { ...draftQuestionInitial, error: "Falta la pregunta." };
-
-  const policy = await evaluateAgentPolicy("AG-05");
-  if (!policy.ok) return { ...draftQuestionInitial, error: policy.reason };
+  const id = String(formData.get("id") ?? "").trim(); if (!id) return { ...draftQuestionInitial, error: "Falta la pregunta." };
+  const policy = await evaluateAgentPolicy("AG-05"); if (!policy.ok) return { ...draftQuestionInitial, error: policy.reason };
 
   return runDraftOwnerQuestionAnswer(access, id);
 }

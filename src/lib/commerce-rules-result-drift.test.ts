@@ -1,20 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { resultDriftNote } from "@/lib/store-order";
-import { order } from "@/lib/commerce-rules-fixtures";
-
+import { expectText } from "@/lib/commerce-rules-expect-text";
+import { BARE, CONFIRMED, COST, COST_HAS, PENDING, PRICE_HAS } from "@/lib/commerce-rules-result-drift-fixtures";
 describe("precio de la ficha", () => {
   it("resultDriftNote de precio y costo", () => {
-    const pending = order({ status: "pendiente_confirmacion", number: "P-2033" });
-    const bare = order({ status: "confirmado", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }] });
-    const confirmed = order({ status: "confirmado", number: "P-2034" });
-    const priceNote = resultDriftNote([confirmed], "SKU-1", [{ sku: "SKU-1", price: 90_000 }]);
-    for (const text of ["hoy está en $90.000", "P-2034 guardó $80.000", "siguen con el precio guardado", "No es dinero cobrado."]) expect(priceNote).toContain(text);
-    expect(priceNote).not.toContain("3001234567");
-    expect(resultDriftNote([confirmed], "SKU-1", [{ sku: "SKU-1", price: 80_000 }])).toBe("");
-    expect(resultDriftNote([pending], "SKU-1", [{ sku: "SKU-1", price: 90_000 }])).toBe("");
-    expect(resultDriftNote([confirmed], "SKU-1", [])).toBe("");
-    const costNote = resultDriftNote([confirmed], "SKU-1", [], [{ sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 }]);
-    for (const text of ["hoy tiene el costo en $50.000", "P-2034 guardó el costo en $40.000", "El total guardado no cambia."]) expect(costNote).toContain(text);
-    expect(resultDriftNote([bare], "SKU-1", [], [{ sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 }])).toBe("");
+    expectText(resultDriftNote([CONFIRMED], "SKU-1", [{ sku: "SKU-1", price: 90_000 }]), PRICE_HAS, ["3001234567"]);
+    expectText(resultDriftNote([CONFIRMED], "SKU-1", [], COST), COST_HAS);
+    expect([resultDriftNote([CONFIRMED], "SKU-1", [{ sku: "SKU-1", price: 80_000 }]), resultDriftNote([PENDING], "SKU-1", [{ sku: "SKU-1", price: 90_000 }]), resultDriftNote([CONFIRMED], "SKU-1", []), resultDriftNote([BARE], "SKU-1", [], COST)]).toEqual(["", "", "", ""]);
   });
 });

@@ -7,14 +7,11 @@ const BOT_COL_ERROR = /bot_mode|bot_handoff|bot_escalat|human_took_over|schema c
 type BaseQuery = (cols?: string) => any;
 
 export async function runInboxPressureConversationQueryResult(input: {
-  base: BaseQuery; filter: InboxPressureFilter; actorUserId: string; windowClosedAt: string;
-  urgentBefore: string; ascending: boolean; capped: number;
-  first: { data: unknown; error: { message: string } | null };
+  base: BaseQuery; filter: InboxPressureFilter; actorUserId: string; windowClosedAt: string; urgentBefore: string; ascending: boolean; capped: number; first: { data: unknown; error: { message: string } | null };
 }): Promise<InboxConversation[]> {
   const { first } = input;
   if (first.error && !BOT_COL_ERROR.test(first.error.message)) {
-    if (pressureQueryHardError(first.error.message)) return [];
-    throw new Error(first.error.message);
+    if (pressureQueryHardError(first.error.message)) return []; throw new Error(first.error.message);
   }
   return runPressureQueryWithBotFallback(input);
 }

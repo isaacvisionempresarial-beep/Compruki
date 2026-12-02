@@ -3,9 +3,7 @@
 import type { ReactNode } from "react";
 import type { SaasGuide } from "@/server/agent-saas-guide";
 
-function Block({ title, children }: { title: string; children: ReactNode }) {
-  return <div><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{title}</p>{children}</div>;
-}
+function Block({ title, children }: { title: string; children: ReactNode }) { return <div><p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">{title}</p>{children}</div>; }
 
 export function SaasGuidePanelResultSections({ guide }: { guide: SaasGuide }) {
   return (

@@ -11,9 +11,5 @@ export function switchConversationBundle( prev: InboxBundle, conversationId: str
         ? {
             ...row,
             unreadCount: 0,
-            ...(claim ? { assignedTo: actorUserId } : {}),
-          }
-        : row,
-    ),
-  };
-}
+            ...(claim ? { assignedTo: actorUserId } : {}), }
+        : row, ), }; }

@@ -10,10 +10,7 @@ export function usePhotoCarouselNav({ count, index, onIndexChange }: { count: nu
   const go = (delta: number) => select((current + delta + count) % count);
   const { onPointerDown, onPointerUp, consumeSwipeOnOpen } = usePhotoCarouselSwipe(multiple, go);
 
-  function select(itemIndex: number) {
-    onIndexChange?.(itemIndex);
-    if (index === undefined) setInner(itemIndex);
-  }
+  function select(itemIndex: number) { onIndexChange?.(itemIndex); if (index === undefined) setInner(itemIndex); }
 
   return { current, multiple, go, select, onPointerDown, onPointerUp, consumeSwipeOnOpen };
 }

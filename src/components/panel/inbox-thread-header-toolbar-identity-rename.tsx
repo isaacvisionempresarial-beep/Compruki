@@ -14,6 +14,4 @@ export function InboxThreadHeaderToolbarIdentityRename({ active, renameAction, r
         name="contactName" defaultValue={active.contactName} key={`${active.id}-name-${active.contactName}`}
         placeholder="Nombre" aria-label="Nombre del contacto" maxLength={80} disabled={renaming} className={cx(ctrl, "w-[9rem] font-semibold")}
       />
-    </form>
-  );
-}
+    </form> ); }

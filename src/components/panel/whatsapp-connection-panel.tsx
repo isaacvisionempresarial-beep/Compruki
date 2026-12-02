@@ -1,11 +1,8 @@
-import { cx } from "@/lib/cx";
-import { isSoftWaWarning, statusClass, statusLabel } from "@/components/panel/whatsapp-screen-shared";
-import { WhatsAppConnectionPanelEnv } from "@/components/panel/whatsapp-connection-panel-env";
-import { WhatsAppConnectionPanelMeta } from "@/components/panel/whatsapp-connection-panel-meta";
+import { cx } from "@/lib/cx"; import { isSoftWaWarning, statusClass, statusLabel } from "@/components/panel/whatsapp-screen-shared";
+import { WhatsAppConnectionPanelEnv } from "@/components/panel/whatsapp-connection-panel-env"; import { WhatsAppConnectionPanelMeta } from "@/components/panel/whatsapp-connection-panel-meta";
 import type { WhatsAppConnectionPanelProps } from "@/components/panel/whatsapp-connection-panel-props";
 
-export function WhatsAppConnectionPanel({ connection, verifyAction, verifying }: WhatsAppConnectionPanelProps) {
-  return (
+export function WhatsAppConnectionPanel({ connection, verifyAction, verifying }: WhatsAppConnectionPanelProps) { return (
     <section className="elevate-1 mt-4 rounded-[12px] border border-line bg-card px-2.5 py-2" aria-labelledby="wa-estado">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -15,6 +12,4 @@ export function WhatsAppConnectionPanel({ connection, verifyAction, verifying }:
         <form action={verifyAction}><button type="submit" disabled={verifying || !connection.env.ready} className="inline-flex h-7 items-center rounded-[6px] bg-ink px-2.5 text-[11px] font-semibold text-canvas disabled:opacity-50">{verifying ? "Verificando…" : "Verificar"}</button></form>
       </div>
       <WhatsAppConnectionPanelMeta connection={connection} /><WhatsAppConnectionPanelEnv connection={connection} />
-    </section>
-  );
-}
+    </section> ); }

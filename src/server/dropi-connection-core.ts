@@ -10,8 +10,5 @@ export function presentJob(row: LinkRow): DropiQueuedJob {
   const noted = row.external_order_id?.trim();
   if (noted) return { ...base, status: "conciliado", detail: `${RECONCILED_DETAIL} Número ${noted}. El total guardado no cambió.` };
   if (row.sync_status === "incidencia") return { ...base, status: "aviso", detail: `${NOTICE_DETAIL} El total guardado no cambió.` };
-  return {
-    ...base, status: "bloqueado",
-    detail: row.sync_status === "bloqueado" ? "Bloqueado: no hay autorización. No se creó una orden en Dropi." : "La fila no puede darse por enviada: no hay autorización. No se creó una orden en Dropi.",
-  };
+  return { ...base, status: "bloqueado", detail: row.sync_status === "bloqueado" ? "Bloqueado: no hay autorización. No se creó una orden en Dropi." : "La fila no puede darse por enviada: no hay autorización. No se creó una orden en Dropi." };
 }

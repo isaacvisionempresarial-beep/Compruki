@@ -8,11 +8,7 @@ export function CustomersContactsPanelCardFormFields({ contact, assignees, table
       <input type="hidden" name="phone" value={contact.phone} />
       <input type="hidden" name="customerName" value={contact.customerName} />
       <input type="hidden" name="orderNumber" value={contact.latestOrderNumber} />
-      <CustomersContactsPanelCardFormSelects
-        assignees={assignees}
-        tableReady={tableReady}
-        crmProReady={crmProReady}
-      />
+      <CustomersContactsPanelCardFormSelects assignees={assignees} tableReady={tableReady} crmProReady={crmProReady} />
       <input name="note" required maxLength={400} placeholder="Nota del seguimiento" disabled={!tableReady} className={ctrl} />
     </>
   );

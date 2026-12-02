@@ -13,12 +13,9 @@ export function createInboxOpenConversationNav(input: UseInboxOpenConversationIn
   const openCrmQueue = createOpenCrmQueue(setFilter, openConversation);
 
   openFromNoticeRef.current = (conversationId: string) => {
-    setArrivalNotice(null);
-    setFilter("awaiting");
-    openConversation(conversationId, { claimIfFree: true });
-  };
+    setArrivalNotice(null); setFilter("awaiting");
+    openConversation(conversationId, { claimIfFree: true }); };
 
   const openNextCrm = createOpenNextCrm({ navIsCrm, navQueue, crmQueue, activeId, filter, openCrmQueue });
 
-  return { openReply, openCrmQueue, openNextReply, openPrevReply, openNextCrm };
-}
+  return { openReply, openCrmQueue, openNextReply, openPrevReply, openNextCrm }; }

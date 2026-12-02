@@ -11,8 +11,7 @@ export function ProductScreen({ product, fromCampaign = false }: { product: Publ
 
   return (
     <article>
-      <ProductScreenHeader product={product} />
-      <ProductScreenBody product={product} buyFormId={buyFormId} screen={screen} />
+      <ProductScreenHeader product={product} /><ProductScreenBody product={product} buyFormId={buyFormId} screen={screen} />
     </article>
   );
 }

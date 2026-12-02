@@ -7,14 +7,9 @@ import type { OrderReading } from "@/server/agent-order-reading-types";
 /** AG-06 lite · lectura del pedido: OpenAI si responde; si no, cifras locales. No cambia estado, sync ni totales. */
 export async function generateOrderReading(orderNumber: string): Promise<OrderReading | null> {
   const needle = orderNumber.trim();
-  if (!needle) return null;
-  const order = (await listOrders()).find((item) => item.number === needle || item.number === decodeURIComponent(needle));
+  const order = needle ? (await listOrders()).find((item) => item.number === needle || item.number === decodeURIComponent(needle)) : undefined;
   if (!order) return null;
   const cifras = buildOrderCifrasReading(order);
-  const { openAIKeyConfigured } = await import("@/server/openai-client");
-  if (!openAIKeyConfigured()) {
-    rememberOrderReading(cifras);
-    return cifras;
-  }
-  return tryOpenAIOrderReading(order, cifras);
+  if ((await import("@/server/openai-client")).openAIKeyConfigured()) return tryOpenAIOrderReading(order, cifras);
+  rememberOrderReading(cifras); return cifras;
 }

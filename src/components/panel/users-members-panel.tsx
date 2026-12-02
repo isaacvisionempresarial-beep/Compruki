@@ -11,8 +11,6 @@ export function UsersMembersPanel({ members, activeRoles, actorUserId, roleUpdat
       {members.length === 0 ? <p className="mt-3 text-sm text-muted">Aún no hay miembros. Invita el primero abajo.</p> : (
         <ul className="mt-3 space-y-2">
           {members.map((member) => <UsersMembersPanelRow key={member.membershipId} member={member} activeRoles={activeRoles} actorUserId={actorUserId} roleUpdateAction={roleUpdateAction} updatingRole={updatingRole} resendAction={resendAction} resending={resending} removeAction={removeAction} removing={removing} />)}
-        </ul>
-      )}
+        </ul> )}
     </section>
-  );
-}
+  ); }

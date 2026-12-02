@@ -1,9 +1,7 @@
-import { ConnectionsProbePanelResult } from "@/components/panel/connections-probe-panel-result";
-import type { DropiProbe } from "@/server/dropi-read";
+import { ConnectionsProbePanelResult } from "@/components/panel/connections-probe-panel-result"; import type { DropiProbe } from "@/server/dropi-read";
 
 export function ConnectionsProbePanel({ probe, action, pending }: { probe: DropiProbe | null; action: (payload: FormData) => void; pending: boolean }) {
-  return (
-    <section className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="conexion-consulta">
+  return ( <section className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2" aria-labelledby="conexion-consulta">
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Prueba</p>
       <h2 id="conexion-consulta" className="mt-0.5 text-sm font-semibold">Saludo al servidor</h2>
       <p className="mt-1 text-xs leading-5 text-muted">Opcional. Solo prueba el saludo; no autoriza la cuenta. El total guardado no cambia.</p>
@@ -14,6 +12,4 @@ export function ConnectionsProbePanel({ probe, action, pending }: { probe: Dropi
         </nav>
       </form>
       <ConnectionsProbePanelResult probe={probe} />
-    </section>
-  );
-}
+    </section> ); }

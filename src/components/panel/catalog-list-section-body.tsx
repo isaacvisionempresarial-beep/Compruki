@@ -9,14 +9,9 @@ export function CatalogListSectionBody({ products, searched, visible, filter, qu
     return <CatalogListSectionBodyEmpty products={products} searched={searched} filter={filter} query={query} canManageCommerce={canManageCommerce} />;
   }
 
-  return (
-    <ul className="elevate-1 mt-2 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-card">
-      {visible.map((product) => (
-        <CatalogProductRow
+  return ( <ul className="elevate-1 mt-2 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-card">
+      {visible.map((product) => ( <CatalogProductRow
           key={product.id} product={product} hasOrders={skusInOrders.has(product.sku)} hold={holds.get(product.sku) ?? null}
           drift={rowDrift.get(product.sku) ?? null} openQuestionCount={openQuestionCounts[product.sku] ?? 0} canManageCommerce={canManageCommerce}
-        />
-      ))}
-    </ul>
-  );
-}
+        /> ))}
+    </ul> ); }

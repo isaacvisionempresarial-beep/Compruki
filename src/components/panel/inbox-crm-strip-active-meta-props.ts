@@ -11,10 +11,6 @@ export type InboxCrmStripActiveMetaProps = {
   openFollowups: PhoneFollowupChip[];
   cycleCrmFollowup: () => void;
   crmTriageAdvanceIntentRef: MutableRefObject<boolean>;
-  crmMetaAction: ActionFn;
-  savingCrmMeta: boolean;
-  assignees: InboxAssignee[];
-  shownOrders: PhoneOrderChip[];
-  extraOrders: number;
-  phoneKey: string;
-};
+  crmMetaAction: ActionFn; savingCrmMeta: boolean;
+  assignees: InboxAssignee[]; shownOrders: PhoneOrderChip[];
+  extraOrders: number; phoneKey: string; };

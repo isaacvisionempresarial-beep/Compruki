@@ -2,9 +2,7 @@
 
 import { FormTools } from "@/components/panel/order-panel-shared";
 
-export function CatalogCostFormTools({ canManageOrderMoney, canSave, costPending, mixed, replacing }: {
-  canManageOrderMoney: boolean; canSave: boolean; costPending: boolean; mixed: boolean; replacing: boolean;
-}) {
+export function CatalogCostFormTools({ canManageOrderMoney, canSave, costPending, mixed, replacing }: { canManageOrderMoney: boolean; canSave: boolean; costPending: boolean; mixed: boolean; replacing: boolean }) {
   if (!canManageOrderMoney) return null;
 
   return (

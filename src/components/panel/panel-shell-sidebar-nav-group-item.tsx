@@ -6,15 +6,10 @@ import type { PanelNavGroup } from "@/components/panel/panel-shell-nav-data";
 import { cx } from "@/lib/cx";
 
 export function PanelShellSidebarNavGroupItem({ item, pathname, onCloseMenu }: { item: PanelNavGroup["items"][number]; pathname: string; onCloseMenu?: () => void }) {
-  const itemPath = item.href.split("?")[0] || item.href;
-  const active = itemPath === "/panel" ? pathname === "/panel" : pathname.startsWith(itemPath);
+  const itemPath = item.href.split("?")[0] || item.href, active = itemPath === "/panel" ? pathname === "/panel" : pathname.startsWith(itemPath);
   return (
-    <li key={item.id}>
-      <PanelMenuLink href={item.href} aria-current={active ? "page" : undefined} onCloseMenu={onCloseMenu} className={active ? "flex h-9 items-center gap-2.5 rounded-[10px] bg-[#EEF2FA] px-3 text-sm font-semibold text-primary" : "flex h-9 items-center gap-2.5 rounded-[10px] px-3 text-sm font-medium text-on-dark-muted hover:bg-white/10 hover:text-white"}>
-        <Icon name={item.icon} className={cx("h-4 w-4", active ? "text-accent-strong" : undefined)} />
-        <span className="min-w-0 flex-1 truncate">{item.label}</span>
-        {item.badge ? (<span className={cx("rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums", active ? "bg-accent text-primary-dark" : "bg-coral text-on-dark")}>{item.badge > 99 ? "99+" : item.badge}</span>) : null}
-      </PanelMenuLink>
-    </li>
+    <li key={item.id}><PanelMenuLink href={item.href} aria-current={active ? "page" : undefined} onCloseMenu={onCloseMenu} className={active ? "flex h-9 items-center gap-2.5 rounded-[10px] bg-[#EEF2FA] px-3 text-sm font-semibold text-primary" : "flex h-9 items-center gap-2.5 rounded-[10px] px-3 text-sm font-medium text-on-dark-muted hover:bg-white/10 hover:text-white"}>
+        <Icon name={item.icon} className={cx("h-4 w-4", active ? "text-accent-strong" : undefined)} /><span className="min-w-0 flex-1 truncate">{item.label}</span>
+        {item.badge ? (<span className={cx("rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums", active ? "bg-accent text-primary-dark" : "bg-coral text-on-dark")}>{item.badge > 99 ? "99+" : item.badge}</span>) : null}</PanelMenuLink></li>
   );
 }

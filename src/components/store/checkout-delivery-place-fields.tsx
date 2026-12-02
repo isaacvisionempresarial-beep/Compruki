@@ -1,11 +1,8 @@
 import { CheckoutDeliveryPlaceAddressFields } from "@/components/store/checkout-delivery-place-address-fields";
 import { CheckoutDeliveryPlaceRegionFields } from "@/components/store/checkout-delivery-place-region-fields";
+import type { CheckoutDeliverySectionProps } from "@/components/store/checkout-delivery-section-props";
 
-type Props = {
-  department: string; setDepartment: (value: string) => void; city: string; setCity: (value: string) => void;
-  address: string; setAddress: (value: string) => void; reference: string; setReference: (value: string) => void;
-  cities: readonly string[];
-};
+type Props = Pick<CheckoutDeliverySectionProps, "department" | "setDepartment" | "city" | "setCity" | "address" | "setAddress" | "reference" | "setReference" | "cities">;
 
 export function CheckoutDeliveryPlaceFields({ department, setDepartment, city, setCity, address, setAddress, reference, setReference, cities }: Props) {
   return (

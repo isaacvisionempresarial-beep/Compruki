@@ -7,15 +7,10 @@ import type { OrdersListSectionProps } from "@/components/panel/orders-list-sect
 
 export function OrdersListSection({
   span, basis, status, setStatus, query, searched, present, visible, sizeGuides, priceGuides, costGuides, canManageOrderMoney,
-}: OrdersListSectionProps) {
-  return (
-    <section className="mt-5" aria-labelledby="lista-pedidos">
+}: OrdersListSectionProps) { return ( <section className="mt-5" aria-labelledby="lista-pedidos">
       <OrdersListSectionHeading span={span} basis={basis} />
       <OrdersListSectionFilters status={status} setStatus={setStatus} searched={searched} present={present} />
       <OrdersListSectionTable
         query={query} status={status} span={span} visible={visible} sizeGuides={sizeGuides}
         priceGuides={priceGuides} costGuides={costGuides} canManageOrderMoney={canManageOrderMoney}
-      />
-    </section>
-  );
-}
+      /></section> ); }

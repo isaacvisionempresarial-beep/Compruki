@@ -1,10 +1,7 @@
 import type { AgentsAnalystPanelScenariosProps } from "@/components/panel/agents-analyst-panel-scenarios-props";
 import { AgentsAnalystPanelScenariosBody } from "@/components/panel/agents-analyst-panel-scenarios-body";
 
-export function AgentsAnalystPanelScenarios({
-  scenarios,
-  canApproveCatalog,
-}: AgentsAnalystPanelScenariosProps) {
+export function AgentsAnalystPanelScenarios({ scenarios, canApproveCatalog }: AgentsAnalystPanelScenariosProps) {
   return (
     <>
       <p className="mt-3 text-xs leading-5 text-muted">

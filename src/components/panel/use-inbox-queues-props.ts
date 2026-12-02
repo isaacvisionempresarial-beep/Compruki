@@ -10,8 +10,6 @@ export type UseInboxQueuesInput = {
   filterBadges: InboxFilterBadgeCounts | null;
   filter: FilterId;
   stageFilter: StageFilter;
-  query: string;
-  panelQuery: string;
+  query: string; panelQuery: string;
   nowTick: number;
-  activeId: string | null;
-};
+  activeId: string | null; };

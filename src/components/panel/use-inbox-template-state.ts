@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
+import { useEffect, useState } from "react"; import type { InboxTemplateOption } from "@/server/whatsapp-inbox-actions";
 import { useInboxTemplateStateDerived } from "@/components/panel/use-inbox-template-state-derived";
 
 /** Plantilla Meta seleccionada, variables {{n}} y valores del composer. */
@@ -12,14 +11,10 @@ export function useInboxTemplateState({ templates, activeContactName }: { templa
 
   const { selectedTemplate, templatePositions, templateValuesJoined } = useInboxTemplateStateDerived({ templates, templateKey, templateVarValues });
 
-  useEffect(() => {
-    const firstName = (activeContactName || "").trim().split(/\s+/).filter(Boolean)[0] || "";
-    setTemplateVarValues((prev) => {
-      const next: Record<string, string> = {};
+  useEffect(() => { const firstName = (activeContactName || "").trim().split(/\s+/).filter(Boolean)[0] || "";
+    setTemplateVarValues((prev) => { const next: Record<string, string> = {};
       for (const position of templatePositions) { const key = String(position); next[key] = prev[key]?.trim() ? prev[key] : position === 1 && firstName && !/^\d+$/.test(firstName) ? firstName : ""; }
-      return next;
-    });
-  }, [templateKey, selectedTemplate?.body, activeContactName, templatePositions]);
+      return next; }); }, [templateKey, selectedTemplate?.body, activeContactName, templatePositions]);
 
   return { templateKey, setTemplateKey, templateVarValues, setTemplateVarValues, selectedTemplate, templatePositions, templateValuesJoined };
 }

@@ -10,8 +10,7 @@ export function liveDiffs(preview: NonNullable<PendingApproval["preview"]>, titl
   const rows = before.has("Título") ? [row("Título", resolvedTitle), row("Descripción", join([resolvedBody, ctaLine], "\n\n"))]
     : before.has("Destacados") ? [row("Destacados", join([resolvedTitle, resolvedBody, ctaLine], "\n"))]
     : before.has("Respuestas / WhatsApp") ? [row("Respuestas / WhatsApp", join([resolvedTitle, resolvedBody, ctaLine], "\n\n"))] : [];
-  return rows.map((entry) => ({ ...entry, changed: entry.before !== entry.after }));
-}
+  return rows.map((entry) => ({ ...entry, changed: entry.before !== entry.after })); }
 
 function show(value: string) { return value.trim() || "(vacío)"; }
 

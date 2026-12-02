@@ -1,20 +1,12 @@
-import { bogotaNow } from "@/lib/catalog";
-import { orderTotal, type LineEdit, type StoreOrder } from "@/lib/store-order";
-import { newHistoryEventId, readOrders, writeOrders } from "@/server/order-store-io";
-import { orderLinesSaveLead } from "@/server/order-store-panel-lines-save-summary";
+import type { LineEdit } from "@/lib/store-order";
+import { readOrders } from "@/server/order-store-io";
 import { checkOrderLineEdits } from "@/server/order-store-panel-lines-save-check";
-import { orderLinesSaveNote } from "@/server/order-store-panel-lines-save-note";
-import { orderLinesUnchanged } from "@/server/order-store-panel-lines-save-same";
+import { commitOrderLines } from "@/server/order-store-panel-lines-save-commit";
 
 export async function saveOrderLines(id: string, drafts: LineEdit[], actorName: string, options?: { restrictMoney?: boolean }) {
   const orders = await readOrders(), current = orders.find((order) => order.id === id);
   if (!current) return { error: "No encontré ese pedido.", order: null };
   const checked = await checkOrderLineEdits(current, drafts, options?.restrictMoney);
   if (checked.error || !checked.lines) return { error: checked.error ?? "Revisa las cantidades.", order: null };
-  const lines = checked.lines, [total, lead] = [orderTotal(checked.lines), orderLinesSaveLead(current, checked.lines, drafts)];
-  if (orderLinesUnchanged(current.lines, lines)) return { error: null, order: current };
-  const event = { id: newHistoryEventId(), at: bogotaNow(), actorName, summary: orderLinesSaveNote(lead, total, current.total) };
-  const order: StoreOrder = { ...current, lines, total, history: [event, ...current.history] };
-  await writeOrders(orders.map((item) => (item.id === id ? order : item)));
-  return { error: null, order };
+  return commitOrderLines(orders, current, checked.lines, drafts, actorName);
 }

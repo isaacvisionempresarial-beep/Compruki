@@ -3,17 +3,12 @@ import type { StoreIdentity } from "@/lib/store-identity";
 import { getPilotTenantId } from "@/server/tenant";
 import { missingIdentityColumns } from "@/server/store-identity-read-missing";
 import { mapBasicStoreIdentity, mapStoreIdentityRow } from "@/server/store-identity-read-map";
-
 export { missingIdentityColumns };
 export { probeStoreIdentityColumns } from "@/server/store-identity-read-probe";
-
 export async function getStoreIdentity(): Promise<StoreIdentity> {
   const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
   const withIdentity = await supabase.from("tenants").select("name, slug, public_tagline, public_whatsapp").eq("id", tenantId).maybeSingle();
   if (!withIdentity.error && withIdentity.data) return mapStoreIdentityRow(withIdentity.data, true);
-  if (withIdentity.error && missingIdentityColumns(withIdentity.error.message)) {
-    const basic = await supabase.from("tenants").select("name, slug").eq("id", tenantId).maybeSingle();
-    return mapBasicStoreIdentity(basic.data);
-  }
+  if (withIdentity.error && missingIdentityColumns(withIdentity.error.message)) { const basic = await supabase.from("tenants").select("name, slug").eq("id", tenantId).maybeSingle(); return mapBasicStoreIdentity(basic.data); }
   throw new Error(withIdentity.error?.message || "No se pudo leer la identidad de la tienda.");
 }

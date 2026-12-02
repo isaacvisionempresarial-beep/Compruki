@@ -1,23 +1,7 @@
 /** Variables públicas del proyecto Supabase (cliente y servidor). */
-export function supabaseUrl() {
-  const value = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  if (!value) throw new Error("Falta NEXT_PUBLIC_SUPABASE_URL en .env.local");
-  return value;
-}
-
+function readEnv(names: string[], label: string) { const value = names.map((n) => process.env[n]?.trim()).find(Boolean); if (!value) throw new Error(`Falta ${label} en .env.local`); return value; }
+export function supabaseUrl() { return readEnv(["NEXT_PUBLIC_SUPABASE_URL"], "NEXT_PUBLIC_SUPABASE_URL"); }
 /** Clave anon / publishable (sb_publishable_… o JWT eyJ…). */
-export function supabaseAnonKey() {
-  const value =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
-  if (!value) throw new Error("Falta NEXT_PUBLIC_SUPABASE_ANON_KEY en .env.local");
-  return value;
-}
-
+export function supabaseAnonKey() { return readEnv(["NEXT_PUBLIC_SUPABASE_ANON_KEY", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"], "NEXT_PUBLIC_SUPABASE_ANON_KEY"); }
 /** Solo servidor. Nunca exponer al navegador. */
-export function supabaseServiceRoleKey() {
-  const value =
-    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim();
-  if (!value) throw new Error("Falta SUPABASE_SERVICE_ROLE_KEY en .env.local");
-  return value;
-}
+export function supabaseServiceRoleKey() { return readEnv(["SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY"], "SUPABASE_SERVICE_ROLE_KEY"); }

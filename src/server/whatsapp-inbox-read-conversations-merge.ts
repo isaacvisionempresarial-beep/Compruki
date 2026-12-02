@@ -4,11 +4,9 @@ import { bestConversationsByPhone } from "@/server/whatsapp-inbox-read-conversat
 
 /** Une listas sin duplicar id ni el mismo celular normalizado (gana el de más actividad). */
 export function mergeInboxConversationLists(primary: InboxConversation[], extra: InboxConversation[]): InboxConversation[] {
-  const all = [...primary, ...extra], { bestByPhone, noPhone } = bestConversationsByPhone(all);
-  const [seen, out] = [new Set<string>(), [] as InboxConversation[]];
+  const all = [...primary, ...extra], { bestByPhone, noPhone } = bestConversationsByPhone(all), seen = new Set<string>(), out: InboxConversation[] = [];
   for (const item of all) {
-    const key = normalizeCrmPhone(item.phone);
-    const chosen = key.length === 10 ? bestByPhone.get(key) : item;
+    const key = normalizeCrmPhone(item.phone), chosen = key.length === 10 ? bestByPhone.get(key) : item;
     if (!chosen || seen.has(chosen.id)) continue;
     seen.add(chosen.id); out.push(chosen);
   }

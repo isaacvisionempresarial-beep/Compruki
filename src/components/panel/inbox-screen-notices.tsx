@@ -5,17 +5,12 @@ import { InboxScreenNoticesFeedback } from "@/components/panel/inbox-screen-noti
 import type { InboxScreenNoticesProps } from "@/components/panel/inbox-screen-notices-props";
 
 export function InboxScreenNotices({ arrivalNotice, setArrivalNotice, setFilter, openConversation, ...feedback }: InboxScreenNoticesProps) {
-  return (
-    <>
+  return ( <>
       <InboxScreenNoticesFeedback {...feedback} />
-      {arrivalNotice ? (
-        <InboxScreenArrivalNotice
+      {arrivalNotice ? ( <InboxScreenArrivalNotice
           arrivalNotice={arrivalNotice}
           setArrivalNotice={setArrivalNotice}
           setFilter={setFilter}
           openConversation={openConversation}
-        />
-      ) : null}
-    </>
-  );
-}
+        /> ) : null}
+    </> ); }

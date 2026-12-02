@@ -4,9 +4,7 @@ import type { CustomerProfile } from "@/server/customer-auth-types";
 import { getPilotTenantId } from "@/server/tenant";
 
 export async function createCustomerProfile(user: User, displayName: string): Promise<CustomerProfile> {
-  const tenantId = await getPilotTenantId();
-  const supabase = createAdminSupabase();
-  const name = displayName.replace(/\s+/g, " ").slice(0, 80);
+  const tenantId = await getPilotTenantId(); const supabase = createAdminSupabase(); const name = displayName.replace(/\s+/g, " ").slice(0, 80);
   const { error } = await supabase.from("customer_profiles").upsert(
     { user_id: user.id, tenant_id: tenantId, display_name: name, phone: "", email_order_updates: true, updated_at: new Date().toISOString() },
     { onConflict: "user_id" },

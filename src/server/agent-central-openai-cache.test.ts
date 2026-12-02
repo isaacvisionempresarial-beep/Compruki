@@ -4,13 +4,10 @@ import { clearCentralRoutePreviewCache, getRememberedCentralRoute, rememberCentr
 describe("cache de ruta Central", () => {
   it("recuerda el resultado para no re-enrutar al recargar", () => {
     clearCentralRoutePreviewCache();
-    const result: CentralRouteResult = {
-      intent: "margen LAM-MES-01", openaiUsed: true, via: "openai", costEstimateCop: 8, agents: ["AG-01", "AG-04"],
-      summary: ["ok"], pending: [], explorerCount: 0, marginNote: null, draftChannels: [], suggestedLinks: [],
-    };
+    const result: CentralRouteResult = { intent: "margen LAM-MES-01", openaiUsed: true, via: "openai", costEstimateCop: 8, agents: ["AG-01", "AG-04"],
+      summary: ["ok"], pending: [], explorerCount: 0, marginNote: null, draftChannels: [], suggestedLinks: [] };
     rememberCentralRoute(result);
-    expect(getRememberedCentralRoute("margen LAM-MES-01")?.via).toBe("openai");
-    expect(getRememberedCentralRoute("margen LAM-MES-01")?.costEstimateCop).toBe(8);
+    expect(getRememberedCentralRoute("margen LAM-MES-01")).toMatchObject({ via: "openai", costEstimateCop: 8 });
     clearCentralRoutePreviewCache();
     expect(getRememberedCentralRoute("margen LAM-MES-01")).toBeNull();
   });

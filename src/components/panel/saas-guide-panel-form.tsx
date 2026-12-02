@@ -13,7 +13,4 @@ export function SaasGuidePanelForm({ preserveQuery, preserveCategory, preserveCo
       <nav aria-label="Consulta" className="mt-2 flex flex-wrap items-center gap-2">
         <button type="submit" title="Generarla no cambia pedidos." disabled={!enabled}
           className="inline-flex h-9 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-on-dark hover:bg-primary-soft disabled:opacity-55">Generar guía</button>
-      </nav>
-    </form>
-  );
-}
+      </nav></form> ); }

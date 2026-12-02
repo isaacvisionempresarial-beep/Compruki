@@ -6,15 +6,11 @@ import { FOLLOWUP_OPEN_STAGES, type FollowupStageId } from "@/lib/crm-pipeline-s
 
 const STAGE_IDS = new Set<string>(FOLLOWUP_OPEN_STAGES.map((stage) => stage.id));
 
-export function isFollowupStageId(value: string): value is FollowupStageId {
-  return STAGE_IDS.has(value);
-}
+export function isFollowupStageId(value: string): value is FollowupStageId { return STAGE_IDS.has(value); }
 
 export function normalizeFollowupStage(value: string | null | undefined): FollowupStageId {
   const raw = (value ?? "").trim().toLowerCase();
   return isFollowupStageId(raw) ? raw : "nuevo";
 }
 
-export function followupStageLabel(stage: FollowupStageId) {
-  return FOLLOWUP_OPEN_STAGES.find((item) => item.id === stage)?.label ?? "Lead";
-}
+export function followupStageLabel(stage: FollowupStageId) { return FOLLOWUP_OPEN_STAGES.find((item) => item.id === stage)?.label ?? "Lead"; }

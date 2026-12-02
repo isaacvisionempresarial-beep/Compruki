@@ -1,9 +1,6 @@
-import { CollectedPill, StatusPill } from "@/components/panel/status-pill";
-import { formatCop } from "@/lib/format";
-import type { StoreOrder } from "@/lib/store-order";
+import { CollectedPill, StatusPill } from "@/components/panel/status-pill"; import { formatCop } from "@/lib/format"; import type { StoreOrder } from "@/lib/store-order";
 
-export function OrdersListRowMeta({ order }: { order: StoreOrder }) {
-  return (
+export function OrdersListRowMeta({ order }: { order: StoreOrder }) { return (
     <><span className="text-sm font-semibold tabular-nums md:pt-0.5 md:text-right"><span className="mb-1 block text-[10px] font-bold tracking-[0.08em] text-muted uppercase md:hidden">Total guardado</span>
         {formatCop(order.total)}
       </span>
@@ -15,6 +12,4 @@ export function OrdersListRowMeta({ order }: { order: StoreOrder }) {
         </span>
       </span>
       <span className="text-sm font-semibold text-primary md:pt-0.5">Abrir</span>
-    </>
-  );
-}
+    </> ); }

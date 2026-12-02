@@ -9,13 +9,8 @@ export function InboxCrmStripActiveToolbarStageSelect({ activeFollowup, movingCr
   return (
     <select name="stage" defaultValue={activeFollowup.stage} key={`${activeFollowup.id}-stage-${activeFollowup.stage}`} aria-label="Etapa CRM"
       title="Etapa del seguimiento (sincroniza chat)"
-      disabled={movingCrmStage}
-      className={cx(ctrl, "w-[6.8rem]")}
-      onChange={(event) => event.currentTarget.form?.requestSubmit()}
-    >
+      disabled={movingCrmStage} className={cx(ctrl, "w-[6.8rem]")}
+      onChange={(event) => event.currentTarget.form?.requestSubmit()} >
       {FOLLOWUP_OPEN_STAGES.map((stage) => (
-        <option key={stage.id} value={stage.id}>{stage.label}</option>
-      ))}
-    </select>
-  );
-}
+        <option key={stage.id} value={stage.id}>{stage.label}</option> ))}
+    </select> ); }

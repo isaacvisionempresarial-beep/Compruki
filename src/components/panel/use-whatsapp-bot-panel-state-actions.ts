@@ -1,20 +1,14 @@
 "use client";
 
 import { useActionState } from "react";
-import { deleteTenantFaqAction, runBotMaintenanceAction, seedDropiFaqAction, toggleTenantFaqAction, updateWhatsAppBotSettingsAction, upsertTenantFaqAction, type BotPanelState } from "@/server/whatsapp-bot-actions";
+import { runBotMaintenanceAction, updateWhatsAppBotSettingsAction, type BotPanelState } from "@/server/whatsapp-bot-actions";
+import { useWhatsAppBotPanelFaqActionStates } from "@/components/panel/use-whatsapp-bot-panel-state-actions-faq";
 
 const empty: BotPanelState = { error: null, ok: null };
 
 export function useWhatsAppBotPanelActionStates() {
   const [settingsState, settingsAction, savingSettings] = useActionState(updateWhatsAppBotSettingsAction, empty);
-  const [faqState, faqAction, savingFaq] = useActionState(upsertTenantFaqAction, empty);
-  const [deleteState, deleteAction, deleting] = useActionState(deleteTenantFaqAction, empty);
-  const [toggleState, toggleAction, toggling] = useActionState(toggleTenantFaqAction, empty);
-  const [seedState, seedAction, seeding] = useActionState(seedDropiFaqAction, empty);
+  const faq = useWhatsAppBotPanelFaqActionStates();
   const [maintState, maintAction, runningMaint] = useActionState(runBotMaintenanceAction, empty);
-  return {
-    settingsState, settingsAction, savingSettings, faqState, faqAction, savingFaq,
-    deleteState, deleteAction, deleting, toggleState, toggleAction, toggling,
-    seedState, seedAction, seeding, maintState, maintAction, runningMaint,
-  };
+  return { settingsState, settingsAction, savingSettings, ...faq, maintState, maintAction, runningMaint };
 }

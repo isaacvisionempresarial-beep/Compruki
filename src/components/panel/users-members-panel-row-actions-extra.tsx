@@ -12,5 +12,4 @@ export function UsersMembersPanelRowActionsExtra({ member, actorUserId, resendAc
         </form>
       ) : null}
     </>
-  );
-}
+  ); }

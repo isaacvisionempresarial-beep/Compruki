@@ -2,10 +2,8 @@
 
 import { useMemo } from "react";
 import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
-import {
-  computeTemplateStats,
-  draftBodyPositions,
-  pickSaludoTemplate,
+import { computeTemplateStats,
+  draftBodyPositions, pickSaludoTemplate,
   sortWhatsAppTemplates,
 } from "@/components/panel/whatsapp-templates-derived";
 

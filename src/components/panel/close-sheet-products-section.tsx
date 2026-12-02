@@ -10,11 +10,7 @@ export function CloseSheetProductsSection({ period, products, orders, priceGuide
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Por producto</p>
       {products.length === 0 ? (
         <CloseSheetProductsEmpty period={period} />
-      ) : (
-        <ul className="mt-2 space-y-2">
+      ) : ( <ul className="mt-2 space-y-2">
           {products.map((row) => (<CloseSheetProductsRow key={row.sku} row={row} orders={orders} priceGuides={priceGuides} costGuides={costGuides} />))}
-        </ul>
-      )}
-    </div>
-  );
-}
+        </ul> )}
+    </div> ); }

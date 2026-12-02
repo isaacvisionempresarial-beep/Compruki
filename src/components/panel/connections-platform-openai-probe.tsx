@@ -1,8 +1,7 @@
 import type { ProbeOpenAIState } from "@/server/openai-actions";
 
 export function ConnectionsPlatformOpenAIProbe({ canProbeOpenAI, openaiAction, openaiPending, openaiProbe }: { canProbeOpenAI: boolean; openaiAction: (payload: FormData) => void; openaiPending: boolean; openaiProbe: ProbeOpenAIState }) {
-  return (
-    <>
+  return ( <>
       {canProbeOpenAI ? (
         <form action={openaiAction} className="mt-2">
           <nav aria-label="Herramientas" className="flex flex-wrap items-center gap-2">
@@ -13,6 +12,4 @@ export function ConnectionsPlatformOpenAIProbe({ canProbeOpenAI, openaiAction, o
       ) : null}
       {openaiProbe.error ? <p role="alert" className="mt-2 text-sm font-medium text-danger">{openaiProbe.error}</p> : null}
       {openaiProbe.result?.ok ? <p role="status" className="mt-2 text-sm font-medium text-accent-strong">{openaiProbe.result.detail}</p> : null}
-    </>
-  );
-}
+    </> ); }

@@ -12,7 +12,5 @@ export function StoreIdentityFormFieldsName({ identity }: Pick<StoreIdentityForm
         maxLength={80}
         defaultValue={identity.name}
         className="h-10 w-full rounded-[10px] border border-line bg-canvas px-3 text-sm focus:border-accent focus:outline-none"
-      />
-    </label>
-  );
-}
+      /></label>
+  ); }

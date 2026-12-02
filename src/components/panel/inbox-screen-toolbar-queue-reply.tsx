@@ -7,13 +7,8 @@ export function InboxScreenToolbarQueueReply({ filter, replyFilter, navIsCrm, re
   if (replyQueueForUi.length === 0) return null;
   return (
     <div className="flex items-center gap-1">
-      <button type="button" className={btn} title={inboxToolbarPrevTitle(filter, replyFilter, navIsCrm)} disabled={!prevReply || replyQueueForUi.length < 2} onClick={openPrevReply}>
-        Ant.
-      </button>
-      <button type="button" className={btnDark} title={inboxToolbarNextTitle(filter, replyFilter, navIsCrm)} onClick={openNextReply}>
-        {inboxToolbarNextLabel(filter, navIsCrm, replyFilter)}
-        {replyQueueForUi.length > 1 ? ` (${replyQueueForUi.length})` : ""}
-      </button>
+      <button type="button" className={btn} title={inboxToolbarPrevTitle(filter, replyFilter, navIsCrm)} disabled={!prevReply || replyQueueForUi.length < 2} onClick={openPrevReply}>Ant.</button>
+      <button type="button" className={btnDark} title={inboxToolbarNextTitle(filter, replyFilter, navIsCrm)} onClick={openNextReply}>{inboxToolbarNextLabel(filter, navIsCrm, replyFilter)}{replyQueueForUi.length > 1 ? ` (${replyQueueForUi.length})` : ""}</button>
     </div>
   );
 }

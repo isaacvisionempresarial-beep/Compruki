@@ -9,8 +9,6 @@ export async function checkOrderLineEdits(current: StoreOrder, drafts: LineEdit[
     return product ? { variants: product.variants, sizeKind: product.sizeKind } : null;
   });
   if (checked.error || !checked.lines) return { error: checked.error ?? "Revisa las cantidades.", lines: null };
-  if (restrictMoney && lineMoneyTouched(current.lines, drafts)) {
-    return { error: "Solo el propietario puede cambiar la cantidad o quitar productos.", lines: null };
-  }
+  if (restrictMoney && lineMoneyTouched(current.lines, drafts)) return { error: "Solo el propietario puede cambiar la cantidad o quitar productos.", lines: null };
   return { error: null, lines: checked.lines };
 }

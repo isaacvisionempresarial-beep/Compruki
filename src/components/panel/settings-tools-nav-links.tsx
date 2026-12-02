@@ -13,5 +13,4 @@ export function SettingsToolsNavLinks() {
       <Link href="/panel/whatsapp" target="_self" className={linkClass}>WhatsApp Meta</Link>
       <a href="/api/health" target="_self" className={linkClass}>Ver /api/health</a>
     </>
-  );
-}
+  ); }

@@ -12,5 +12,4 @@ export function CloseSheetCopySectionNav({ copied, showAll, onCopy, onToggle }: 
         {showAll ? "Ocultar texto" : "Ver texto completo"}
       </button>
     </nav>
-  );
-}
+  ); }

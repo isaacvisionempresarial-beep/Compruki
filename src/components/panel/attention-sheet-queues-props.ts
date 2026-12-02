@@ -1,9 +1,4 @@
-import {
-  attentionQueues,
-  type CostGuide,
-  type PriceGuide,
-  type StoreOrder,
-} from "@/lib/store-order";
+import { attentionQueues, type CostGuide, type PriceGuide, type StoreOrder } from "@/lib/store-order";
 
 export type AttentionSheetQueue = ReturnType<typeof attentionQueues<StoreOrder>>[number];
 

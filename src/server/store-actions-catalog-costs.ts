@@ -11,12 +11,8 @@ export async function applyCatalogCostAction(_state: UpdateOrderState, formData:
   if (!access) return { error: "Tu sesión no permite anotar el costo.", orderId };
   if (!hasPermission(access, "orders_money")) return { error: "Tu rol no permite copiar el costo de la ficha a este pedido.", orderId };
 
-  const result = await applyCatalogCosts(orderId, access.actorName);
-  if (result.error || !result.order) return { error: result.error ?? "No se pudo anotar el costo de la ficha.", orderId };
-  if (result.saved) revalidateCatalogCostPaths();
-  return { error: null, orderId };
+  const result = await applyCatalogCosts(orderId, access.actorName); if (result.error || !result.order) return { error: result.error ?? "No se pudo anotar el costo de la ficha.", orderId };
+  if (result.saved) revalidateCatalogCostPaths(); return { error: null, orderId };
 }
 
-export async function applySkuCatalogCostAction(_state: SkuCostState, formData: FormData): Promise<SkuCostState> {
-  return runApplySkuCatalogCost(formData);
-}
+export async function applySkuCatalogCostAction(_state: SkuCostState, formData: FormData): Promise<SkuCostState> { return runApplySkuCatalogCost(formData); }

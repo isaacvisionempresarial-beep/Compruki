@@ -4,16 +4,9 @@ import { outsideCopyNote, periodCostPreview } from "@/components/panel/profitabi
 type ResultRow = ReturnType<typeof resultsByProduct>[number];
 
 export function filterProfitabilityVisible(results: ResultRow[], query: string, spanOrders: StoreOrder[], orders: StoreOrder[], priceGuides: PriceGuide[], costGuides: CostGuide[]) {
-  return results.filter(
-    (row) =>
-      !query ||
-      row.title.toLocaleLowerCase("es").includes(query) ||
-      row.sku.toLocaleLowerCase("es").includes(query) ||
-      row.sources.some((source) => source.number.toLocaleLowerCase("es").includes(query)) ||
-      resultDriftNote(spanOrders, row.sku, priceGuides, costGuides).toLocaleLowerCase("es").includes(query) ||
-      periodCostPreview(spanOrders, orders, row.sku, costGuides).toLocaleLowerCase("es").includes(query) ||
-      outsideCopyNote(orders, row.sku, costGuides).toLocaleLowerCase("es").includes(query),
-  );
+  const has = (value: string) => value.toLocaleLowerCase("es").includes(query);
+  return results.filter((row) => !query || has(row.title) || has(row.sku) || row.sources.some((source) => has(source.number)) ||
+    has(resultDriftNote(spanOrders, row.sku, priceGuides, costGuides)) || has(periodCostPreview(spanOrders, orders, row.sku, costGuides)) || has(outsideCopyNote(orders, row.sku, costGuides)));
 }
 
 export { profitabilityGuidesFromProducts } from "@/components/panel/use-profitability-screen-data-guides";

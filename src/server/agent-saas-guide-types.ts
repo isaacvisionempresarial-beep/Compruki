@@ -6,19 +6,11 @@ export type OnboardingProgress = {
 };
 
 export type SaasGuide = {
-  progress: OnboardingProgress;
-  scoreLabel: string;
-  steps: string[];
-  nextFocus: string;
-  supportNote: string;
-  via: SaasGuideSource;
-  costEstimateCop: number;
+  progress: OnboardingProgress; scoreLabel: string; steps: string[]; nextFocus: string; supportNote: string; via: SaasGuideSource; costEstimateCop: number;
 };
 
 let guideCache: SaasGuide | null = null;
-
 export function rememberSaasGuide(guide: SaasGuide) { guideCache = guide; }
-
 export function getSaasGuidePreview(): SaasGuide | null { return guideCache; }
 
 /** Solo tests. */

@@ -1,18 +1,9 @@
 import { useMemo } from "react";
 import { citiesForDepartment, listColombiaDepartments } from "@/lib/colombia-places";
-
 const colombiaDepartments = listColombiaDepartments();
-
+const withSelected = (list: readonly string[], value: string) => (value && !list.includes(value) ? [value, ...list] : [...list]);
 export function useConfirmationDeliveryAddressLists(department: string, city: string) {
-  const departments = useMemo(() => {
-    const listed = [...colombiaDepartments];
-    if (department && !listed.includes(department)) listed.unshift(department);
-    return listed;
-  }, [department]);
-  const cities = useMemo(() => {
-    const listed = [...citiesForDepartment(department)];
-    if (city && !listed.includes(city)) listed.unshift(city);
-    return listed;
-  }, [department, city]);
+  const departments = useMemo(() => withSelected(colombiaDepartments, department), [department]);
+  const cities = useMemo(() => withSelected(citiesForDepartment(department), city), [department, city]);
   return { departments, cities };
 }

@@ -7,10 +7,7 @@ export function contextAfterSwitch(prev: InboxBundle, conversationId: string) {
     return { activeOrders, activeOrderExtra, activeFollowup, activeFollowups, ordersForId };
   }
   return {
-    activeOrders: [] as import("@/lib/crm-contacts").PhoneOrderChip[],
-    activeOrderExtra: 0,
-    activeFollowup: null as PhoneFollowupChip | null,
-    activeFollowups: [] as PhoneFollowupChip[],
-    ordersForId: null as string | null,
+    activeOrders: [] as import("@/lib/crm-contacts").PhoneOrderChip[], activeOrderExtra: 0,
+    activeFollowup: null as PhoneFollowupChip | null, activeFollowups: [] as PhoneFollowupChip[], ordersForId: null as string | null,
   };
 }

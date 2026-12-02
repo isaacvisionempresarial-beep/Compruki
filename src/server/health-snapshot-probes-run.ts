@@ -1,19 +1,11 @@
-import { probeCustomerProfilesTable } from "@/server/customer-auth";
-import { probeFollowupsTable } from "@/server/followups";
 import type { HealthChecks } from "@/server/health-types";
-import { probeProductQuestionsTable } from "@/server/product-questions";
 import { probeTenantFaqTable } from "@/server/tenant-faq";
 import { probeTenantQuickRepliesTable } from "@/server/tenant-quick-replies";
-import { probeWhatsAppTables } from "@/server/whatsapp/connection";
 import { probeOrdersIndexedColumns } from "@/server/pg-persistence";
 import { probePushSubscriptionsTable } from "@/server/push/subscriptions";
-import { probeInboxTables } from "@/server/whatsapp-inbox";
+import { probeCoreTables } from "@/server/health-snapshot-probes-run-core";
 
 export async function assignTableHealthProbes(checks: HealthChecks): Promise<void> {
-  const [productQuestions, followupTasks, customerProfiles, whatsappTables, whatsappInbox, whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed] = await Promise.all([
-    probeProductQuestionsTable(), probeFollowupsTable(), probeCustomerProfilesTable(),
-    probeWhatsAppTables(), probeInboxTables(), probeTenantFaqTable(),
-    probeTenantQuickRepliesTable(), probePushSubscriptionsTable(), probeOrdersIndexedColumns(),
-  ]);
-  Object.assign(checks, { productQuestions, followupTasks, customerProfiles, whatsappTables, whatsappInbox, whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed });
+  const [core, whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed] = await Promise.all([probeCoreTables(), probeTenantFaqTable(), probeTenantQuickRepliesTable(), probePushSubscriptionsTable(), probeOrdersIndexedColumns()]);
+  Object.assign(checks, core, { whatsappBotFaq, quickReplies, pushSubscriptions, ordersIndexed });
 }

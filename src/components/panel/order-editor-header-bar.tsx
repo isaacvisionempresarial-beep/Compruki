@@ -3,8 +3,7 @@ import { OrderEditorHeaderNav } from "@/components/panel/order-editor-header-nav
 import { formatDay } from "@/lib/format";
 import type { StoreOrder } from "@/lib/store-order";
 
-export function OrderEditorHeaderBar({ order }: { order: StoreOrder }) {
-  return (
+export function OrderEditorHeaderBar({ order }: { order: StoreOrder }) { return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
       <div className="min-w-0">
         <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Tienda</p>
@@ -13,6 +12,4 @@ export function OrderEditorHeaderBar({ order }: { order: StoreOrder }) {
         <div className="mt-2 flex flex-wrap items-center gap-2"><StatusPill status={order.status} />{order.collected ? <CollectedPill /> : null}</div>
       </div>
       <OrderEditorHeaderNav order={order} />
-    </div>
-  );
-}
+    </div> ); }

@@ -4,22 +4,17 @@ type OpenConversation = (conversationId: string, opts?: { claimIfFree?: boolean 
 
 export function createInboxOpenReplyHelpers(
   input: Pick<UseInboxOpenConversationInput, "filter" | "setFilter" | "navIsCrm" | "replyFilter" | "nextReply" | "prevReply">,
-  openConversation: OpenConversation,
-) {
+  openConversation: OpenConversation, ) {
   const { filter, setFilter, navIsCrm, replyFilter, nextReply, prevReply } = input;
 
   function openReply(conversationId: string) {
     setFilter(navIsCrm ? filter : replyFilter);
-    openConversation(conversationId, { claimIfFree: true });
-  }
+    openConversation(conversationId, { claimIfFree: true }); }
 
   function openNextReply() {
-    if (nextReply) openReply(nextReply.id);
-  }
+    if (nextReply) openReply(nextReply.id); }
 
   function openPrevReply() {
-    if (prevReply) openReply(prevReply.id);
-  }
+    if (prevReply) openReply(prevReply.id); }
 
-  return { openReply, openNextReply, openPrevReply };
-}
+  return { openReply, openNextReply, openPrevReply }; }

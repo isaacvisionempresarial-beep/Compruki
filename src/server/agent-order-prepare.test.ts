@@ -4,10 +4,8 @@ import { orderPrepareTestOrder as order } from "@/server/agent-order-prepare-tes
 
 describe("buildOrderPrepareTemplate", () => {
   it("arma checklist y texto de handoff", () => {
-    const pack = buildOrderPrepareTemplate(order);
-    expect(pack.via).toBe("plantilla");
-    expect(pack.checklist[0]).toContain("PED-2001");
-    expect(pack.handoffText).toContain("Ana Ríos");
+    const pack = buildOrderPrepareTemplate(order); expect(pack.via).toBe("plantilla");
+    expect(pack.checklist[0]).toContain("PED-2001"); expect(pack.handoffText).toContain("Ana Ríos");
     expect(pack.blockers).toHaveLength(0);
   });
 

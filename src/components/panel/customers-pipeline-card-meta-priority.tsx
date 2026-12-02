@@ -5,14 +5,9 @@ export function PipelineCardMetaPriority({ task }: Pick<PipelineCardMetaFormProp
   return (
     <div className="grid grid-cols-2 gap-1">
       <select name="priority" defaultValue={task.priority} className={ctrl} title="Prioridad" onChange={(event) => event.currentTarget.form?.requestSubmit()} >
-        <option value="low">Baja</option>
-        <option value="normal">Normal</option>
-        <option value="high">Alta</option>
+        <option value="low">Baja</option><option value="normal">Normal</option><option value="high">Alta</option>
       </select>
-      <input type="date" name="dueAt" defaultValue={task.dueAt ? task.dueAt.slice(0, 10) : ""}
-        className={ctrl}
-        onChange={(event) => event.currentTarget.form?.requestSubmit()}
-      />
+      <input type="date" name="dueAt" defaultValue={task.dueAt ? task.dueAt.slice(0, 10) : ""} className={ctrl} onChange={(event) => event.currentTarget.form?.requestSubmit()} />
     </div>
   );
 }

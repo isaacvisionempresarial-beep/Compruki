@@ -9,10 +9,7 @@ describe("cierre de pedidos", () => {
     expect(ordersInSpan([pending, moving], "todo", "2026-11-20")).toHaveLength(2);
     expect(dispatchSheetOrders([pending, moving]).map((item) => item.number)).toEqual(["P-2002"]);
     const sheet = dispatchSheetText([pending, moving]);
-    expect(sheet).toContain("Pedido P-2002");
-    expect(sheet).toContain("Total guardado");
-    expect(sheet).not.toContain("P-2001");
-    expect(sheet).not.toContain("secreto-del-cliente");
-    expect(sheet).toContain("no crea el pedido en Dropi");
+    for (const text of ["Pedido P-2002", "Total guardado", "no crea el pedido en Dropi"]) expect(sheet).toContain(text);
+    for (const text of ["P-2001", "secreto-del-cliente"]) expect(sheet).not.toContain(text);
   });
 });

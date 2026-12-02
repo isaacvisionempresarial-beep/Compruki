@@ -13,6 +13,4 @@ export function PendingApprovalRow({ item, canApproveCatalog }: PendingApprovalR
       </div>
       <p className="mt-0.5 text-muted">{item.detail}</p>
       <PendingApprovalRowBody item={item} canApproveCatalog={canApproveCatalog} />
-    </li>
-  );
-}
+    </li> ); }

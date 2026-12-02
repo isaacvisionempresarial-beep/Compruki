@@ -8,11 +8,6 @@ export function parseOpenAISaasGuide(raw: string, progress: OnboardingProgress):
     const nextFocus = typeof data.nextFocus === "string" ? scrub(data.nextFocus).slice(0, 200) : "";
     const supportNote = typeof data.supportNote === "string" ? scrub(data.supportNote).slice(0, 400) : "";
     if (steps.length < 2 || nextFocus.length < 12) return null;
-    return {
-      steps, nextFocus,
-      supportNote: supportNote.length >= 20 ? supportNote : `Tienda ${progress.tenantLabel}: necesito ayuda con la configuración del piloto. Nadie cobra en la tienda web.`,
-    };
-  } catch {
-    return null;
-  }
+    return { steps, nextFocus, supportNote: supportNote.length >= 20 ? supportNote : `Tienda ${progress.tenantLabel}: necesito ayuda con la configuración del piloto. Nadie cobra en la tienda web.` };
+  } catch { return null; }
 }

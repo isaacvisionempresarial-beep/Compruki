@@ -12,5 +12,4 @@ export function DashboardAttentionRowIdentity({
       <span className="block text-sm font-bold">{number}</span>
       <span className="block text-xs text-muted">{formatDay(createdAt.slice(0, 10))}</span>
     </span>
-  );
-}
+  ); }

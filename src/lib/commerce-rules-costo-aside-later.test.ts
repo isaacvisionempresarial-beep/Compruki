@@ -1,20 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, it } from "vitest";
 import { attentionSheetText } from "@/lib/store-order";
 import { order } from "@/lib/commerce-rules-fixtures";
-
+import { expectText } from "@/lib/commerce-rules-expect-text";
+import * as fx from "@/lib/commerce-rules-costo-aside-later-fixtures";
 describe("precio de la ficha", () => {
   it("costo en También con guía incompleta o pendiente", () => {
-    const todayCost = [{ sku: "SKU-1", cost: 50_000, shipping: 8_000, commissions: 2_000 }];
-    const halfGuide = [{ sku: "SKU-1", cost: 50_000, shipping: 9_000, commissions: 2_000 }];
-    const lines = [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1, unitShipping: 8_000, unitCommissions: 2_000 }];
-    const laterSheet = attentionSheetText([order({ status: "confirmado", number: "P-2110", providerRef: "DP-2110", customerNotifiedAt: "2026-11-20T16:00:00.000Z", id: "99999999-9999-4999-8999-999999999999", lines })], [], true, [], halfGuide);
-    for (const text of ["Siguiente paso: Preparar paquete.", "También: costo y cifras, costo de hoy.", "Ese costo no es el siguiente paso", "anotas lo que falta y reemplazas lo que ya no coincide", "hoy no cierra y quedaría en $19.000"]) expect(laterSheet).toContain(text);
-    for (const text of ["3001234567", "Calle 10"]) expect(laterSheet).not.toContain(text);
-    const waitSheet = attentionSheetText([order({ status: "pendiente_confirmacion", number: "P-2111", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }] })], [], true, [], todayCost);
-    for (const text of ["También: costo.", "Ese costo no es el siguiente paso", "Si las anotas, este pedido sigue fuera"]) expect(waitSheet).toContain(text);
-    for (const text of ["ya cuenta", "3001234567", "Calle 10"]) expect(waitSheet).not.toContain(text);
-    const operatorLater = attentionSheetText([order({ status: "confirmado", number: "P-2036", providerRef: "DP-36", customerNotifiedAt: "2026-11-20T16:00:00.000Z" })], [], false, [], todayCost);
-    for (const text of ["Ese costo no es el siguiente paso", "Lo copia el propietario. Esta lista no lo guarda."]) expect(operatorLater).toContain(text);
-    expect(operatorLater).not.toContain("El botón del pedido lo copia");
+    const later = order({ status: "confirmado", number: "P-2110", providerRef: "DP-2110", customerNotifiedAt: "2026-11-20T16:00:00.000Z", id: "99999999-9999-4999-8999-999999999999", lines: fx.GUIDE_LINES });
+    expectText(attentionSheetText([later], [], true, [], fx.HALF_GUIDE), fx.LATER_HAS, fx.LATER_LACKS);
+    expectText(attentionSheetText([order({ status: "pendiente_confirmacion", number: "P-2111", lines: [{ sku: "SKU-1", title: "Faja", unitPrice: 80_000, quantity: 1 }] })], [], true, [], fx.TODAY_COST), fx.WAIT_HAS, fx.WAIT_LACKS);
+    expectText(attentionSheetText([order({ status: "confirmado", number: "P-2036", providerRef: "DP-36", customerNotifiedAt: "2026-11-20T16:00:00.000Z" })], [], false, [], fx.TODAY_COST), fx.OPERATOR_HAS, ["El botón del pedido lo copia"]);
   });
 });

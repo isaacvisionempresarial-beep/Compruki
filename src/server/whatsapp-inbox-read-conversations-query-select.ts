@@ -6,19 +6,14 @@ const MISSING_TABLE = /whatsapp_conversations|schema cache|does not exist/i;
 type ConversationRow = Record<string, unknown>; type RunSelect = (select: string) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
 
 const failedSelect = (message: string): ConversationRow[] => { if (MISSING_TABLE.test(message)) return []; throw new Error(message); };
+const selectWithFallback = async (run: RunSelect) => { const first = await run(CONVERSATION_SELECT); return first.error && BOT_COL_ERROR.test(first.error.message) ? run(CONVERSATION_SELECT_BASIC) : first; }; // reintenta sin columnas del bot
 
 export async function selectConversationRows(run: RunSelect): Promise<ConversationRow[] | null> {
-  const first = await run(CONVERSATION_SELECT);
-  if (!first.error) return ((first.data ?? []) as ConversationRow[]);
-  if (!BOT_COL_ERROR.test(first.error.message)) return failedSelect(first.error.message);
-  const retry = await run(CONVERSATION_SELECT_BASIC);
-  return retry.error ? failedSelect(retry.error.message) : ((retry.data ?? []) as ConversationRow[]);
+  const result = await selectWithFallback(run);
+  return result.error ? failedSelect(result.error.message) : ((result.data ?? []) as ConversationRow[]);
 }
 
 export async function selectConversationOne(run: RunSelect): Promise<InboxConversation | null> {
-  const first = await run(CONVERSATION_SELECT);
-  if (!first.error && first.data) return mapConversation(first.data as ConversationRow);
-  if (!first.error || !BOT_COL_ERROR.test(first.error.message)) return null;
-  const retry = await run(CONVERSATION_SELECT_BASIC);
-  return retry.error || !retry.data ? null : mapConversation(retry.data as ConversationRow);
+  const result = await selectWithFallback(run);
+  return result.error || !result.data ? null : mapConversation(result.data as ConversationRow);
 }

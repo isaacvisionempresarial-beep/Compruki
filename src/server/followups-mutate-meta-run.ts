@@ -1,20 +1,12 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
 import { getPilotTenantId } from "@/server/tenant";
-import type { FollowupPriority } from "@/server/followups-core";
-import { followupMetaDbError } from "@/server/followups-mutate-meta-errors";
-import { loadFollowupAssigneeContext, syncFollowupAssignee } from "@/server/followups-mutate-meta-sync";
+import { applyFollowupMetaPatch } from "@/server/followups-mutate-meta-apply";
+import { loadFollowupAssigneeContext } from "@/server/followups-mutate-meta-sync";
+import type { FollowupMetaUpdateInput } from "@/server/followups-mutate-meta-types";
 
-export async function runFollowupMetaUpdate(input: {
-  id: string; assignedTo?: string; dueAt?: string | null; priority?: FollowupPriority; note?: string; patch: Record<string, unknown>;
-}): Promise<{ error: string | null; syncWarning?: string | null }> {
+export async function runFollowupMetaUpdate(input: FollowupMetaUpdateInput): Promise<{ error: string | null; syncWarning?: string | null }> {
   try {
     const tenantId = await getPilotTenantId(), ctx = input.assignedTo !== undefined ? await loadFollowupAssigneeContext(tenantId, input.id) : null;
     if (ctx?.error) return { error: ctx.error };
-    const { data, error } = await createAdminSupabase().from("followup_tasks").update(input.patch)
-      .eq("tenant_id", tenantId).eq("id", input.id).eq("status", "open").select("phone").maybeSingle();
-    if (error) return { error: followupMetaDbError(error.message) };
-    const phone = ctx?.phoneForSync || String(data?.phone ?? "");
-    const syncWarning = phone && input.assignedTo !== undefined ? await syncFollowupAssignee(tenantId, phone, input.assignedTo, ctx?.previousAssignee ?? "") : null;
-    return { error: null, syncWarning };
+    return await applyFollowupMetaPatch(tenantId, input, ctx);
   } catch (error) { return { error: error instanceof Error ? error.message : "No se pudo actualizar el seguimiento." }; }
 }

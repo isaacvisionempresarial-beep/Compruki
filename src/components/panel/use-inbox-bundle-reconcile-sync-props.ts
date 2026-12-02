@@ -5,12 +5,8 @@ import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 
 export type UseInboxBundleReconcileSyncProps = {
   setBundle: Dispatch<SetStateAction<InboxBundle>>;
-  initialConversations: InboxConversation[];
-  initialMessages: InboxMessage[];
-  initialActiveId: string | null;
-  initialActiveOrders: PhoneOrderChip[];
-  initialActiveOrderExtra: number;
-  initialActiveFollowup: PhoneFollowupChip | null;
-  initialActiveFollowups: PhoneFollowupChip[];
+  initialConversations: InboxConversation[]; initialMessages: InboxMessage[]; initialActiveId: string | null;
+  initialActiveOrders: PhoneOrderChip[]; initialActiveOrderExtra: number;
+  initialActiveFollowup: PhoneFollowupChip | null; initialActiveFollowups: PhoneFollowupChip[];
   initialCrmById: Record<string, PhoneFollowupChip>;
 };

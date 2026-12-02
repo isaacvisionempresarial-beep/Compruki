@@ -12,7 +12,5 @@ export function DashboardAgentPendingPanelList({ preview }: { preview: AgentPend
           <Link href={item.href} className="font-semibold text-accent-strong">{item.label}</Link>
           <span className="text-muted"> · {item.detail}</span>
         </li>
-      ))}
-    </ul>
-  );
-}
+      ))}</ul>
+  ); }

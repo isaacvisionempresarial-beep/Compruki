@@ -12,8 +12,4 @@ export function DashboardStorePanelControlsHeader({ storePeriod, basis }: Pick<D
         <p className="mt-0.5 max-w-2xl text-xs leading-5 text-muted">
           {closePhrase(storePeriod, basis)}.
           {basis === "movidos" ? " El total guardado es el del pedido, no lo cobrado ese día." : ""}
-        </p>
-      </div>
-    </div>
-  );
-}
+        </p></div></div> ); }

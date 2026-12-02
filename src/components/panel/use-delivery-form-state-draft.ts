@@ -1,10 +1,8 @@
-import { isDeliveryDraftUnchanged } from "@/components/panel/use-delivery-form-state-draft-unchanged";
-import { dropiHandoffText, validateDelivery, type StoreOrder } from "@/lib/store-order";
+import { isDeliveryDraftUnchanged } from "@/components/panel/use-delivery-form-state-draft-unchanged"; import { dropiHandoffText, validateDelivery, type StoreOrder } from "@/lib/store-order";
 
 export function buildDeliveryFormDraft(order: StoreOrder, fields: { name: string; phone: string; documentId: string; city: string; department: string; address: string; reference: string }) {
   const checked = validateDelivery({
-    customerName: fields.name, phone: fields.phone, city: fields.city, department: fields.department,
-    address: fields.address, reference: fields.reference, document: fields.documentId,
+    customerName: fields.name, phone: fields.phone, city: fields.city, department: fields.department, address: fields.address, reference: fields.reference, document: fields.documentId,
   });
   const draft = checked.value;
   const unchanged = isDeliveryDraftUnchanged(draft, order);

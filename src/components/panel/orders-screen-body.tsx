@@ -12,5 +12,4 @@ export function OrdersScreenBody({ orders, sizeGuides, priceGuides, costGuides, 
       <OrdersAttentionSection orders={orders} {...guides} />
       {orders.length === 0 ? <OrdersScreenEmpty /> : <OrdersScreenBodyList screen={screen} guides={guides} />}
     </>
-  );
-}
+  ); }

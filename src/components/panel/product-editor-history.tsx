@@ -1,5 +1,4 @@
-import { cx } from "@/lib/cx";
-import { formatCop, formatDay } from "@/lib/format";
+import { cx } from "@/lib/cx"; import { formatCop, formatDay } from "@/lib/format";
 import type { CatalogProduct } from "@/lib/catalog";
 
 export function ProductEditorHistory({ product }: { product: CatalogProduct }) {
@@ -12,10 +11,6 @@ export function ProductEditorHistory({ product }: { product: CatalogProduct }) {
           return (
             <li key={entry.id} className="grid gap-0.5 border-t border-line py-1.5 text-[12px] sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:gap-3"><span className="text-muted">{formatDay(entry.changedAt.slice(0, 10))}</span><span><span className="font-medium">{entry.summary}</span><span className="text-muted"> · {entry.actorName}</span></span>
               <span className={cx("tabular-nums", entryMargin < 0 ? "text-warning" : "text-accent-strong")}>{formatCop(entry.price)} · {formatCop(entryMargin)}</span>
-            </li>
-          );
-        })}
+            </li> ); })}
       </ol>
-    </details>
-  );
-}
+    </details> ); }

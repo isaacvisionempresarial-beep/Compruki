@@ -6,12 +6,9 @@ import type { OrderEditorToolsActionsProps } from "@/components/panel/order-edit
 
 export function OrderEditorToolsActions({ order, sizeGuides, canManageOrderMoney, action, pending, error }: OrderEditorToolsActionsProps) {
   const actions = actionsFor(order, sizeGuides);
-
   return (
-    <>
-      <OrderEditorToolsActionsReason order={order} actions={actions} action={action} pending={pending} error={error} />
+    <><OrderEditorToolsActionsReason order={order} actions={actions} action={action} pending={pending} error={error} />
       <OrderEditorToolsActionsSimple order={order} actions={actions} canManageOrderMoney={canManageOrderMoney} action={action} pending={pending} />
-      <OrderEditorToolsActionsFootnotes actions={actions} canManageOrderMoney={canManageOrderMoney} />
-    </>
+      <OrderEditorToolsActionsFootnotes actions={actions} canManageOrderMoney={canManageOrderMoney} /></>
   );
 }

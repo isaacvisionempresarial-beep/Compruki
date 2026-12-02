@@ -12,5 +12,4 @@ export function PipelineCardStageSelect({ task, boardFilterField }: Pick<Pipelin
         {FOLLOWUP_OPEN_STAGES.map((stage) => <option key={stage.id} value={stage.id}>{stage.label}</option>)}
       </select>
     </form>
-  );
-}
+  ); }

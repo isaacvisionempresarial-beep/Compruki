@@ -1,6 +1,4 @@
-export function CustomerBuyerNoteFields({ orderId, token, value, setValue }: {
-  orderId: string; token: string; value: string; setValue: (value: string) => void;
-}) {
+export function CustomerBuyerNoteFields({ orderId, token, value, setValue }: { orderId: string; token: string; value: string; setValue: (value: string) => void }) {
   return (
     <>
       <input type="hidden" name="orderId" value={orderId} /><input type="hidden" name="token" value={token} />

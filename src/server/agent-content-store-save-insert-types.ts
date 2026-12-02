@@ -13,8 +13,4 @@ export type ContentDraftInsertRow = {
   author_name?: string;
 };
 
-export type ContentDraftInsertResult = {
-  data: Record<string, unknown> | null;
-  error: string | null;
-  storedAuthor: string | null;
-};
+export type ContentDraftInsertResult = { data: Record<string, unknown> | null; error: string | null; storedAuthor: string | null; };

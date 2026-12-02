@@ -7,15 +7,7 @@ export function InboxAsideToolbarOpen({ openAction, opening }: { openAction: (pa
   return (
     <form action={openAction} className="flex items-center gap-1"><input name="phone" required placeholder="Celular" aria-label="Celular" className={cx(ctrl, "min-w-0 flex-1")} />
       <input type="hidden" name="contactName" value="" />
-      <button
-        type="submit"
-        disabled={opening}
-        className={btnIconDark}
-        title="Abrir chat"
-        aria-label="Abrir chat"
-      >
-        {opening ? "…" : "+"}
-      </button>
+      <button type="submit" disabled={opening} className={btnIconDark} title="Abrir chat" aria-label="Abrir chat">{opening ? "…" : "+"}</button>
     </form>
   );
 }

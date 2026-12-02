@@ -12,6 +12,4 @@ export function AgentsAnalystPanelForm({ marginSku, explorerQuery, explorerCateg
           className="h-10 w-full rounded-[10px] border border-line bg-card px-3 text-sm focus:border-accent focus:outline-none disabled:opacity-55" />
       </label>
       <PanelFormSubmit enabled={enabled}>Calcular</PanelFormSubmit>
-    </form>
-  );
-}
+    </form> ); }

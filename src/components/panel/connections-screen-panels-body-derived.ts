@@ -12,5 +12,4 @@ export function splitConnectionsScreenPanelsProps({
   return {
     stack,
     probes: { advertisement, inspect, inspecting, probe, action, pending },
-  };
-}
+  }; }

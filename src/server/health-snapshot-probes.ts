@@ -7,12 +7,9 @@ export async function fillHealthProbes(checks: HealthChecks): Promise<void> {
   if (!(checks.supabaseUrl && checks.serviceRole)) return;
 
   try {
-    const supabase = createAdminSupabase();
-    const { data, error } = await supabase.from("tenants").select("id").eq("slug", "tienda-piloto").maybeSingle();
+    const { data, error } = await createAdminSupabase().from("tenants").select("id").eq("slug", "tienda-piloto").maybeSingle();
     checks.tenantPilot = !error && Boolean(data?.id);
-  } catch {
-    checks.tenantPilot = false;
-  }
+  } catch { checks.tenantPilot = false; }
 
   await assignTableHealthProbes(checks);
 }

@@ -2,17 +2,9 @@ import type { FollowupChipSource, PhoneFollowupChip } from "@/lib/crm-contacts-t
 import { chipFromFollowupTask, rankOpenFollowupsForPhone } from "@/lib/crm-contacts-chips-urgency";
 
 /** Seguimientos abiertos del celular, urgentes primero (tope opcional). */
-export function openFollowupChipsForPhone(
-  tasks: FollowupChipSource[],
-  phone: string,
-  today = new Date().toISOString().slice(0, 10),
-  limit = 8,
-): PhoneFollowupChip[] {
+export function openFollowupChipsForPhone(tasks: FollowupChipSource[], phone: string, today = new Date().toISOString().slice(0, 10), limit = 8): PhoneFollowupChip[] {
   const ranked = rankOpenFollowupsForPhone(tasks, phone, today);
-  if (!ranked.length) return [];
-  const openCount = ranked.length;
-  const max = Math.max(1, limit);
-  return ranked.slice(0, max).map((task) => chipFromFollowupTask(task, openCount, today));
+  return ranked.slice(0, Math.max(1, limit)).map((task) => chipFromFollowupTask(task, ranked.length, today));
 }
 
 /** Seguimiento abierto más urgente del celular (vencido → alta → fecha). */

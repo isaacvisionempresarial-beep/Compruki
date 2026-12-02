@@ -1,8 +1,6 @@
-export function nameList(numbers: string[]) {
-  if (numbers.length <= 1) return numbers[0] ?? "";
-  if (numbers.length === 2) return `${numbers[0]} y ${numbers[1]}`;
-  return `${numbers.slice(0, -1).join(", ")} y ${numbers[numbers.length - 1]}`;
-}
+import { nameList } from "@/lib/order-sku-cost-name-list";
+
+export { nameList };
 
 function groupPart(numbers: string[], one: string, many: string) {
   if (numbers.length === 1) return [`${numbers[0]} ${one}`];

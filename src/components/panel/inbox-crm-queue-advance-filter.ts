@@ -11,6 +11,5 @@ export function filterCrmAdvanceQueue(state: InboxActionState, prefer: FilterId,
     queue = queue.filter((row) => state.crmById[row.id]?.assignedTo === actorUserId);
   } else if (prefer === "crmtoday") {
     queue = queue.filter((row) => Boolean(state.crmById[row.id]?.dueToday));
-  }
-  return queue;
+  } return queue;
 }

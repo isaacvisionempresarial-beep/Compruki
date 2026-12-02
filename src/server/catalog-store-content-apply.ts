@@ -9,11 +9,8 @@ export { appendProductAnswerLine } from "@/server/catalog-store-content-apply-an
 
 /** Aplica un borrador aprobado al catálogo local (escritura supervisada). */
 export async function applyApprovedContentDraft(input: ContentDraftApplyInput, actorName: string): Promise<{ error: string | null; applied: boolean }> {
-  const product = await getProductBySku(input.sku);
-  if (!product) return { error: `No encontré ${input.sku} en el catálogo local.`, applied: false };
-  const proposed = proposeDraftFields(product, input);
-  if ((["title", "description", "highlights", "answers"] as const).every((key) => proposed[key].trim() === product[key].trim())) return { error: null, applied: false };
+  const product = await getProductBySku(input.sku); if (!product) return { error: `No encontré ${input.sku} en el catálogo local.`, applied: false };
+  const proposed = proposeDraftFields(product, input); if ((["title", "description", "highlights", "answers"] as const).every((key) => proposed[key].trim() === product[key].trim())) return { error: null, applied: false };
   const result = await saveProduct(productToContentDraft(product, proposed), actorName, emptyMedia(), contentDraftLead(input.channel));
-  if (result.error || !result.product) return { error: result.error ?? "No se pudo aplicar el borrador al catálogo.", applied: false };
-  return { error: null, applied: true };
+  return result.error || !result.product ? { error: result.error ?? "No se pudo aplicar el borrador al catálogo.", applied: false } : { error: null, applied: true };
 }

@@ -5,10 +5,8 @@ export type AuthUser = {
 };
 
 export function authProvider(user: AuthUser): "Google" | "Correo" {
-  const identities = Array.isArray(user.identities) ? user.identities : [];
-  const providersMeta = Array.isArray(user.app_metadata?.providers) ? user.app_metadata.providers : [];
-  const isGoogle = user.app_metadata?.provider === "google" || providersMeta.includes("google") ||
-    identities.some((item) => item.provider === "google");
+  const identities = Array.isArray(user.identities) ? user.identities : []; const providersMeta = Array.isArray(user.app_metadata?.providers) ? user.app_metadata.providers : [];
+  const isGoogle = user.app_metadata?.provider === "google" || providersMeta.includes("google") || identities.some((item) => item.provider === "google");
   return isGoogle ? "Google" : "Correo";
 }
 

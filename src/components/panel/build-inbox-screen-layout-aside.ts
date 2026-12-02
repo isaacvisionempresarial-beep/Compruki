@@ -8,17 +8,11 @@ type Session = ReturnType<typeof useInboxScreenSession>; type Navigation = Retur
 
 export type BuildInboxScreenLayoutAsideInput = { session: Session; navigation: Navigation };
 
-export function buildInboxScreenLayoutAside({ session, navigation }: BuildInboxScreenLayoutAsideInput): Pick<InboxScreenLayoutProps, "aside"> {
-  const { actions } = session;
-
+export function buildInboxScreenLayoutAside({ session: s, navigation: n }: BuildInboxScreenLayoutAsideInput): Pick<InboxScreenLayoutProps, "aside"> {
   return { aside: {
-      activeId: session.activeId, mobilePane: session.mobilePane, openAction: actions.openAction, opening: actions.opening,
-      query: session.query, setQuery: session.setQuery, panelQuery: session.panelQuery, filter: session.filter,
-      navigateInboxFilter: navigation.navigateInboxFilter, filterCounts: navigation.filterCounts,
-      stageFilter: session.stageFilter, setStageFilter: session.setStageFilter,
-      unreadTotal: navigation.unreadTotal, readAction: actions.readAction, markingRead: actions.markingRead,
-      visible: navigation.visible, conversations: session.conversations, crmById: session.crmById,
-      nowTick: navigation.nowTick, openConversation: navigation.openConversation, assigneeName: navigation.assigneeName,
-    },
-  };
+    activeId: s.activeId, mobilePane: s.mobilePane, openAction: s.actions.openAction, opening: s.actions.opening, query: s.query, setQuery: s.setQuery, panelQuery: s.panelQuery, filter: s.filter,
+    navigateInboxFilter: n.navigateInboxFilter, filterCounts: n.filterCounts, stageFilter: s.stageFilter, setStageFilter: s.setStageFilter, unreadTotal: n.unreadTotal,
+    readAction: s.actions.readAction, markingRead: s.actions.markingRead, visible: n.visible, conversations: s.conversations, crmById: s.crmById,
+    nowTick: n.nowTick, openConversation: n.openConversation, assigneeName: n.assigneeName,
+  } };
 }

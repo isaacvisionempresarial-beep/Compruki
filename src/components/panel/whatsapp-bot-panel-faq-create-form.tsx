@@ -13,5 +13,4 @@ export function WhatsAppBotPanelFaqCreateForm({ faqReady, faqAction, savingFaq }
         {savingFaq ? "Guardando…" : "Agregar FAQ"}
       </button>
     </form>
-  );
-}
+  ); }

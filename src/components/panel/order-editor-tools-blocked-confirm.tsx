@@ -1,12 +1,6 @@
 import { customerMessage, type StoreOrder } from "@/lib/store-order";
 
-export function OrderEditorToolsBlockedConfirm({
-  order,
-  confirmBlocked,
-}: {
-  order: StoreOrder;
-  confirmBlocked: string | null;
-}) {
+export function OrderEditorToolsBlockedConfirm({ order, confirmBlocked }: { order: StoreOrder; confirmBlocked: string | null }) {
   if (!confirmBlocked) return null;
   return (
     <p className="mt-3 max-w-xl text-sm leading-5 text-ink">

@@ -8,10 +8,7 @@ export async function customerSaveProfileAction(_state: CustomerAuthState, formD
   const user = await getAuthUser();
   if (!user || (await userHasPanelMembership(user.id))) return { error: "Entra con tu cuenta de comprador.", message: null };
   await ensureCustomerProfile(user);
-  const displayName = String(formData.get("name") ?? "");
-  const phone = String(formData.get("phone") ?? "");
-  const emailOrderUpdates = formData.get("emailOrderUpdates") === "on";
-  const result = await updateCustomerProfile(user.id, { displayName, phone, emailOrderUpdates });
+  const result = await updateCustomerProfile(user.id, { displayName: String(formData.get("name") ?? ""), phone: String(formData.get("phone") ?? ""), emailOrderUpdates: formData.get("emailOrderUpdates") === "on" });
   if (result.error) return { error: "No se pudo guardar el perfil.", message: null };
   revalidatePath("/tienda/cuenta");
   return { error: null, message: "Perfil guardado. No cambia pedidos ni cobra." };

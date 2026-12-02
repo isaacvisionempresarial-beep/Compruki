@@ -6,8 +6,7 @@ export async function getOrder(id: string) {
 }
 
 export async function findOrderForCustomer(number: string, phone: string) {
-  const normalizedNumber = normalizeOrderNumber(number);
-  const normalizedPhone = normalizePhone(phone);
+  const normalizedNumber = normalizeOrderNumber(number); const normalizedPhone = normalizePhone(phone);
   if (!/^P-\d{4,6}$/.test(normalizedNumber) || !/^3\d{9}$/.test(normalizedPhone)) return null;
   return (
     (await readOrders()).find(

@@ -7,15 +7,10 @@ type CatalogRowDriftEntry = NonNullable<CatalogRowDrift extends Map<string, infe
 
 export function catalogScreenDerivedRowDriftProduct(orders: StoreOrder[], product: CatalogProduct): CatalogRowDriftEntry | undefined {
   const { drift, numbers, pending, cancel, incidence, returned } = catalogScreenDerivedRowDriftProductNumbers(orders, product);
-  const note = fichaDriftNote(drift, product.price);
-  if (!note) return undefined;
-  const skuLines = storedSkuLines(orders, product.sku);
-  const costShape = { cost: product.cost, shipping: product.shipping, commissions: product.commissions };
+  const note = fichaDriftNote(drift, product.price); if (!note) return undefined;
+  const skuLines = storedSkuLines(orders, product.sku); const costShape = { cost: product.cost, shipping: product.shipping, commissions: product.commissions };
   return {
-    note,
-    plan: skuCostGroupNote(skuCostGroups(skuLines, costShape)),
-    preview: skuCostPreviewNote(orders, product.sku, { sku: product.sku, ...costShape }),
-    outside: outsideCostCopyNote(skuLines, costShape),
-    numbers, pending, cancel, incidence, returned,
+    note, plan: skuCostGroupNote(skuCostGroups(skuLines, costShape)), preview: skuCostPreviewNote(orders, product.sku, { sku: product.sku, ...costShape }),
+    outside: outsideCostCopyNote(skuLines, costShape), numbers, pending, cancel, incidence, returned,
   };
 }

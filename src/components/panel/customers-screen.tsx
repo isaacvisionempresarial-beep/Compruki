@@ -7,12 +7,6 @@ import { useCustomersScreenState } from "@/components/panel/customers-screen-sta
 export type { CrmAssignee } from "@/components/panel/customers-screen-shared";
 
 export function CustomersScreen(props: CustomersScreenProps) {
-  const state = useCustomersScreenState({
-    openTasks: props.openTasks,
-    contacts: props.contacts,
-    actorUserId: props.actorUserId ?? "",
-    initialBoardFilter: props.initialBoardFilter ?? "all",
-    boardBadges: props.boardBadges ?? null,
-  });
+  const state = useCustomersScreenState({ openTasks: props.openTasks, contacts: props.contacts, actorUserId: props.actorUserId ?? "", initialBoardFilter: props.initialBoardFilter ?? "all", boardBadges: props.boardBadges ?? null });
   return <CustomersScreenView props={props} state={state} />;
 }

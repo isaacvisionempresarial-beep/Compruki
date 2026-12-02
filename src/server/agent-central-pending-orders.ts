@@ -5,12 +5,5 @@ import { pendingCollectApprovals, pendingDeliverApprovals, pendingDispatchApprov
 
 /** Pedidos que AG-01 muestra en la bandeja (atención + colas de operación). */
 export function pendingOrderApprovals(orders: StoreOrder[]): PendingApproval[] {
-  return [
-    ...pendingBuyerNoteApprovals(orders),
-    ...pendingAttentionApprovals(orders),
-    ...pendingPrepareApprovals(orders),
-    ...pendingDispatchApprovals(orders),
-    ...pendingDeliverApprovals(orders),
-    ...pendingCollectApprovals(orders),
-  ];
+  return [...pendingBuyerNoteApprovals(orders), ...pendingAttentionApprovals(orders), ...pendingPrepareApprovals(orders), ...pendingDispatchApprovals(orders), ...pendingDeliverApprovals(orders), ...pendingCollectApprovals(orders)];
 }

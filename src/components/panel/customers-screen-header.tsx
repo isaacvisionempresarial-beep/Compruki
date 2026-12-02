@@ -13,6 +13,4 @@ export function CustomersScreenHeader({ filterCounts, boardFilter, setBoardFilte
         <CustomersScreenHeaderFilters filterCounts={filterCounts} boardFilter={boardFilter} setBoardFilter={setBoardFilter} />
       </div>
       <CustomersScreenHeaderStatus tableReady={tableReady} pipelineReady={pipelineReady} crmProReady={crmProReady} flash={flash} error={error} policyError={policyError} />
-    </>
-  );
-}
+    </> ); }

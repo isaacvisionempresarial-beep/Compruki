@@ -1,7 +1,6 @@
 "use client";
-import { StoreHomeCatalogCard } from "@/components/store/store-home-catalog-card";
 import { StoreHomeCatalogToolbar } from "@/components/store/store-home-catalog-toolbar";
-import { StoreHomeCatalogSectionEmpty } from "@/components/store/store-home-catalog-section-empty";
+import { StoreHomeCatalogResults } from "@/components/store/store-home-catalog-results";
 import { StoreHomeCatalogSectionHeader } from "@/components/store/store-home-catalog-section-header";
 import type { StoreHomeCatalogSectionProps } from "@/components/store/store-home-catalog-section-props";
 export function StoreHomeCatalogSection({ products, visible, query, setQuery, category, setCategory, categories, hasUncategorized }: StoreHomeCatalogSectionProps) {
@@ -9,11 +8,7 @@ export function StoreHomeCatalogSection({ products, visible, query, setQuery, ca
     <section className="min-w-0" aria-labelledby="catalogo-publicado">
       <StoreHomeCatalogSectionHeader products={products} visible={visible} />
       <StoreHomeCatalogToolbar products={products} query={query} setQuery={setQuery} category={category} setCategory={setCategory} categories={categories} hasUncategorized={hasUncategorized} />
-      {visible.length === 0 ? <StoreHomeCatalogSectionEmpty productsLength={products.length} category={category} query={query} setCategory={setCategory} setQuery={setQuery} /> : (
-        <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-2 xl:grid-cols-3">
-          {visible.map((product, index) => <StoreHomeCatalogCard key={product.id} product={product} index={index} />)}
-        </ul>
-      )}
+      <StoreHomeCatalogResults products={products} visible={visible} category={category} query={query} setCategory={setCategory} setQuery={setQuery} />
     </section>
   );
 }

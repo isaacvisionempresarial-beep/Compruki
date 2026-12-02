@@ -11,11 +11,8 @@ export function useDispatchSheetCopy() {
       await navigator.clipboard.writeText(value);
       setCopiedId(id);
       setFailedId(null);
-    } catch {
-      setCopiedId(null);
-      setFailedId(id);
-    }
-  }
+    } catch { setCopiedId(null);
+      setFailedId(id); } }
 
   return { copiedId, failedId, copy };
 }

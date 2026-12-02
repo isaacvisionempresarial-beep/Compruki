@@ -1,9 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
-import { buildInitialInboxBundle, initialInboxCrmFocusId } from "@/components/panel/use-inbox-screen-session-bundle-state-derived";
-import type { UseInboxScreenSessionBundleStateInput } from "@/components/panel/use-inbox-screen-session-bundle-state-props";
+import { useRef, useState } from "react"; import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
+import { buildInitialInboxBundle, initialInboxCrmFocusId } from "@/components/panel/use-inbox-screen-session-bundle-state-derived"; import type { UseInboxScreenSessionBundleStateInput } from "@/components/panel/use-inbox-screen-session-bundle-state-props";
 
 export type { UseInboxScreenSessionBundleStateInput } from "@/components/panel/use-inbox-screen-session-bundle-state-props";
 

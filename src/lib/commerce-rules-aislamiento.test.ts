@@ -2,22 +2,12 @@ import { describe, expect, it } from "vitest";
 import { catalogToBackupCsv, ordersToBackupCsv } from "@/lib/commerce-backup";
 import { foreignIds } from "@/lib/tenant-scope";
 import { order } from "@/lib/commerce-rules-fixtures";
-import { CATALOG_BACKUP_ROW } from "@/lib/commerce-rules-aislamiento-fixtures";
-
+import { expectText } from "@/lib/commerce-rules-expect-text";
+import { CATALOG_BACKUP_ROW, CATALOG_CSV_HAS, ORDER_CSV_HAS, ORDER_CSV_LACKS } from "@/lib/commerce-rules-aislamiento-fixtures";
 describe("aislamiento y respaldo", () => {
   it("rechaza un id de otra tienda y acepta los de la misma", () => { expect(foreignIds([{ id: "a", tenant_id: "piloto" }, { id: "b", tenant_id: "otra" }, { id: "c", tenant_id: null }], "piloto")).toEqual(["b", "c"]); expect(foreignIds([{ id: "a", tenant_id: "piloto" }], "piloto")).toEqual([]); });
-
   it("la copia de pedidos omite el enlace secreto y no trata el total como utilidad", () => {
-    const csv = ordersToBackupCsv([order({ status: "entregado", collected: true, customerName: "=Ana", internalNote: "nota interna" })]);
-
-    for (const text of ["P-2001", "80000", "30000", "'=Ana", "nota interna"]) expect(csv).toContain(text);
-    for (const text of ["secreto-del-cliente", "22222222-2222-4222-8222-222222222222"]) expect(csv).not.toContain(text);
+    expectText(ordersToBackupCsv([order({ status: "entregado", collected: true, customerName: "=Ana", internalNote: "nota interna" })]), ORDER_CSV_HAS, ORDER_CSV_LACKS);
   });
-
-  it("la copia de fichas guarda el precio publicado y el margen estimado aparte", () => {
-    const csv = catalogToBackupCsv([CATALOG_BACKUP_ROW]);
-    expect(csv).toContain("precio_publicado,costo,envio_estimado,comisiones,margen_estimado");
-    expect(csv).toContain("80000,40000,8000,2000,30000");
-    expect(csv).toContain("Publicado");
-  });
+  it("la copia de fichas guarda el precio publicado y el margen estimado aparte", () => { expectText(catalogToBackupCsv([CATALOG_BACKUP_ROW]), CATALOG_CSV_HAS); });
 });

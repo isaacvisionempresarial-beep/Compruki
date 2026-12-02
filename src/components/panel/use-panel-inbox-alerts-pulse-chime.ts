@@ -13,5 +13,4 @@ export function usePanelInboxAlertsPulseChime(enabled: boolean) {
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
     };
-  }, [enabled]);
-}
+  }, [enabled]); }

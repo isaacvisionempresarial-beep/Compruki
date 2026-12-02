@@ -1,5 +1,5 @@
 import { officialDropiHost } from "@/lib/dropi-provider";
-
+export { authorizationHosts } from "@/server/dropi-read-auth-hosts";
 export async function fetchOfficialJson(target: string): Promise<unknown | "timeout" | "redirect" | "offhost" | null> {
   if (!officialDropiHost(target)) return "offhost";
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 8000);
@@ -9,13 +9,5 @@ export async function fetchOfficialJson(target: string): Promise<unknown | "time
     if (!officialDropiHost(`https://${new URL(response.url).host}`)) return "offhost";
     if (!response.ok) return null;
     return JSON.parse((await response.text()).slice(0, 8000)) as unknown;
-  } catch (error) {
-    return error instanceof Error && error.name === "AbortError" ? "timeout" : null;
-  } finally { clearTimeout(timer); }
-}
-
-export function authorizationHosts(body: unknown) {
-  const record = body && typeof body === "object" ? (body as Record<string, unknown>) : null;
-  const values = [record?.authorization_servers, record?.authorization_server, record?.issuer].flat();
-  return [...new Set(values.map((value) => (typeof value === "string" ? officialDropiHost(value) : null)).filter((host): host is string => Boolean(host)))];
+  } catch (error) { return error instanceof Error && error.name === "AbortError" ? "timeout" : null; } finally { clearTimeout(timer); }
 }

@@ -1,12 +1,10 @@
 import { ProductEditorFormBodyFields } from "@/components/panel/product-editor-form-body-fields";
 import type { ProductEditorFormBodyProps } from "@/components/panel/product-editor-form-body-props";
 import { ProductEditorHistory } from "@/components/panel/product-editor-history";
-import { ProductEditorMediaSection } from "@/components/panel/product-editor-media";
-import { ProductEditorSubmit } from "@/components/panel/product-editor-submit";
+import { ProductEditorMediaSection } from "@/components/panel/product-editor-media"; import { ProductEditorSubmit } from "@/components/panel/product-editor-submit";
 
 export function ProductEditorFormBody({ product, form, media, canManageCommerce, storedLines, costPreview, error, pending }: ProductEditorFormBodyProps) {
-  return (
-    <>
+  return ( <>
       {product ? <input type="hidden" name="id" value={product.id} /> : null}
       {product ? <input type="hidden" name="previousSku" value={product.sku} /> : null}
 
@@ -19,6 +17,4 @@ export function ProductEditorFormBody({ product, form, media, canManageCommerce,
       {product ? <ProductEditorHistory product={product} /> : null}
 
       <ProductEditorSubmit pending={pending} canSave={form.canSave} fieldsReady={form.fieldsReady} />
-    </>
-  );
-}
+    </> ); }

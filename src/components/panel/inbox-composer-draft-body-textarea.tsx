@@ -13,5 +13,4 @@ export function InboxComposerDraftBodyTextarea({ activeId, composerKey, composer
       onKeyDown={(event) => { if (!withinCustomerWindow) return; if (event.key !== "Enter" || event.shiftKey) return; event.preventDefault(); event.currentTarget.form?.requestSubmit() }}
       className="min-h-[5.5rem] max-h-48 flex-1 resize-y rounded-[8px] border border-line bg-canvas px-2.5 py-2 text-sm leading-snug outline-none focus:border-ink disabled:opacity-60"
     />
-  );
-}
+  ); }

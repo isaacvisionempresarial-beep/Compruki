@@ -3,13 +3,8 @@
 import { followupStageLabel } from "@/lib/crm-pipeline";
 import { inboxBtn as btn } from "@/lib/inbox-shared";
 
-export function InboxComposerSendSuccessCrmActiveNext({
-  nextStage,
-  movingCrmStage,
-  advanceActiveCrmStage,
-}: {
-  nextStage: Parameters<typeof followupStageLabel>[0];
-  movingCrmStage: boolean;
+export function InboxComposerSendSuccessCrmActiveNext({ nextStage, movingCrmStage, advanceActiveCrmStage }: {
+  nextStage: Parameters<typeof followupStageLabel>[0]; movingCrmStage: boolean;
   advanceActiveCrmStage: (stage: Parameters<typeof followupStageLabel>[0]) => void;
 }) {
   return (

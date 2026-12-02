@@ -1,7 +1,4 @@
-export function driftLinkTitle(
-  number: string,
-  hold: { pending: string[]; cancel: string[]; incidence: string[]; returned: string[] },
-) {
+export function driftLinkTitle( number: string, hold: { pending: string[]; cancel: string[]; incidence: string[]; returned: string[] }, ) {
   if (hold.pending.includes(number) || hold.cancel.includes(number)) {
     return "No entra al margen ni a la utilidad.";
   }

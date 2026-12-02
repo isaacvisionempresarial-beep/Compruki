@@ -13,5 +13,4 @@ export function DispatchSheetBulkActions({ text, copiedId, onCopy, showAll, setS
         {showAll ? "Ocultar texto" : "Ver texto completo"}
       </button>
     </nav>
-  );
-}
+  ); }

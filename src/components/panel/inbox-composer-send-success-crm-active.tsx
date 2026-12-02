@@ -14,6 +14,4 @@ export function InboxComposerSendSuccessCrmActive(p: InboxComposerSendSuccessCrm
       <InboxComposerSendSuccessCrmDone active={p.active} activeFollowup={p.activeFollowup} resolvingFollow={p.resolvingFollow} resolveFollowAction={p.resolveFollowAction} />
       {nextStage ? <InboxComposerSendSuccessCrmActiveNext nextStage={nextStage} movingCrmStage={p.movingCrmStage} advanceActiveCrmStage={p.advanceActiveCrmStage} /> : null}
       <InboxComposerSendSuccessCrmSnooze activeFollowup={p.activeFollowup} snoozeActiveCrm={p.snoozeActiveCrm} markActiveCrmHigh={p.markActiveCrmHigh} savingCrmMeta={p.savingCrmMeta} />
-    </>
-  );
-}
+    </> ); }

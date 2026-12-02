@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getContentDraftPreview, rememberContentPreview } from "@/server/agent-content";
-import {
-  openaiPreviewTestFacts as facts,
-  openaiPreviewTestPack,
-} from "@/server/agent-content-openai-test-facts";
+import { openaiPreviewTestFacts as facts, openaiPreviewTestPack } from "@/server/agent-content-openai-test-facts";
 
 describe("preview de borradores OpenAI", () => {
   it("recuerda la generación openai sin volver a llamar al modelo", async () => {

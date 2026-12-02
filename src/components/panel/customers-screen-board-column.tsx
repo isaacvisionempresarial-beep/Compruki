@@ -13,8 +13,4 @@ export function CustomersScreenBoardColumn({ stage, byStage, pipelineReady, crmP
       <ul className="max-h-[min(64vh,36rem)] space-y-1 overflow-y-auto p-1.5">
         {byStage[stage.id].length === 0 ? <li className="px-1 py-2 text-[11px] text-muted">Vacío</li> : (
           byStage[stage.id].map((task) => (<PipelineCard key={task.id} task={task} pipelineReady={pipelineReady} crmProReady={crmProReady} assignees={assignees} assigneeLabel={assigneeLabel(task.assignedTo)} canOpenInbox={canOpenInbox} boardFilter={boardFilter} />))
-        )}
-      </ul>
-    </div>
-  );
-}
+        )}</ul></div> ); }

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { validateCustomerReason, type StoreOrder } from "@/lib/store-order";
+import { useState } from "react"; import { validateCustomerReason, type StoreOrder } from "@/lib/store-order";
 
 export function useOrderPanelNotesReasonState(order: StoreOrder) {
   const [reason, setReason] = useState(order.customerReason ?? "");
