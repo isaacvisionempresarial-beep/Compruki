@@ -1,1 +1,1 @@
-"use server"; export { saveIncidenceReasonAction, saveReturnReasonAction } from "@/server/store-actions-order-notes-reasons"; export { markBuyerNoteSeenAction, markCustomerNoticeAction, saveInternalNoteAction } from "@/server/store-actions-order-notes-notices";
+export { saveIncidenceReasonAction, saveReturnReasonAction } from "@/server/store-actions-order-notes-reasons"; export { saveInternalNoteAction } from "@/server/store-actions-order-notes-notices"; export { markBuyerNoteSeenAction, markCustomerNoticeAction } from "@/server/store-actions-order-notes-notices-mark";

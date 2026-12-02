@@ -1,1 +1,1 @@
-"use server"; export { seedDropiFaqAction } from "@/server/whatsapp-bot-actions-faq-seed"; export { deleteTenantFaqAction, toggleTenantFaqAction, upsertTenantFaqAction, } from "@/server/whatsapp-bot-actions-faq-crud";
+export { seedDropiFaqAction } from "@/server/whatsapp-bot-actions-faq-seed"; export { toggleTenantFaqAction } from "@/server/whatsapp-bot-actions-faq-crud"; export { deleteTenantFaqAction, upsertTenantFaqAction } from "@/server/whatsapp-bot-actions-faq-crud-write";

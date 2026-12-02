@@ -1,1 +1,1 @@
-export { inviteTeamMemberAction, updateMemberRoleAction, } from "@/server/team-actions-members-invite"; export { resendInviteAction, removeMemberAction, } from "@/server/team-actions-members-access";
+export { inviteTeamMemberAction } from "@/server/team-actions-members-invite"; export { updateMemberRoleAction } from "@/server/team-actions-members-role"; export { resendInviteAction } from "@/server/team-actions-members-access"; export { removeMemberAction } from "@/server/team-actions-members-access-remove";

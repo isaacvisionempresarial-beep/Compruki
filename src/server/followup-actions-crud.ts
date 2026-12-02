@@ -1,1 +1,1 @@
-"use server"; export { createFollowupAction, resolveFollowupAction } from "@/server/followup-actions-crud-create"; export { moveFollowupStageAction, updateFollowupMetaAction } from "@/server/followup-actions-crud-meta";
+export { createFollowupAction } from "@/server/followup-actions-crud-create"; export { resolveFollowupAction } from "@/server/followup-actions-crud-resolve"; export { moveFollowupStageAction } from "@/server/followup-actions-crud-meta"; export { updateFollowupMetaAction } from "@/server/followup-actions-crud-meta-update";
