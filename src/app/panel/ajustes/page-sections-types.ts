@@ -1,4 +1,3 @@
-import type { getHealthSnapshot } from "@/server/health"; import type { requirePanelAccess } from "@/server/panel-auth";
-import type { getStoreIdentity } from "@/server/store-identity"; export type SettingsSectionsProps = {
+import type { getHealthSnapshot } from "@/server/health"; import type { requirePanelAccess } from "@/server/panel-auth"; import type { getStoreIdentity } from "@/server/store-identity"; export type SettingsSectionsProps = {
   access: Awaited<ReturnType<typeof requirePanelAccess>>; health: Awaited<ReturnType<typeof getHealthSnapshot>>;
   identity: Awaited<ReturnType<typeof getStoreIdentity>>; };

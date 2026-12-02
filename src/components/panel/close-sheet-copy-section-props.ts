@@ -1,4 +1,3 @@
-export type CloseSheetCopySectionProps = {
-  fieldId: string;
+export type CloseSheetCopySectionProps = { fieldId: string;
   text: string;
 };

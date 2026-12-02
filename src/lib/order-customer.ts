@@ -1,7 +1,6 @@
 
-export type { CustomerOrder, CustomerOrderLine, CustomerStep } from "@/lib/order-customer-types";
+export type { CustomerOrder, CustomerOrderLine, CustomerStep } from "@/lib/order-customer-types"; export { customerPayLine, customerSizeHoldNote, customerSteps, payableTotalLabel, validateBuyerNote, validateCustomerReason, } from "@/lib/order-customer-pay";
 
-export { customerPayLine, customerSizeHoldNote, customerSteps, payableTotalLabel, validateBuyerNote, validateCustomerReason, } from "@/lib/order-customer-pay";
 
 export { customerMessage, customerProgressNote, customerStatusNote } from "@/lib/order-customer-status";
 

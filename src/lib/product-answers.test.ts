@@ -1,5 +1,4 @@
-import { describe, expect, it } from "vitest"; import { answerProductQuestion, PRODUCT_QUESTION_HANDOFF_REPLY, productQuestionNeedsHandoff } from "@/lib/product-answers";
-import { productAnswersTestBase as base } from "@/lib/product-answers-test-base";
+import { describe, expect, it } from "vitest"; import { answerProductQuestion, PRODUCT_QUESTION_HANDOFF_REPLY, productQuestionNeedsHandoff } from "@/lib/product-answers"; import { productAnswersTestBase as base } from "@/lib/product-answers-test-base";
 
 const ask = (question: string) => answerProductQuestion(base, question);
 

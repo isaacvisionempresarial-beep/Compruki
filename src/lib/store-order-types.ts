@@ -1,4 +1,3 @@
-import type { OrderStatus } from "@/lib/demo-data";
-import type { OrderEvent, OrderLine } from "@/lib/store-order-types-line";
+import type { OrderStatus } from "@/lib/demo-data"; import type { OrderEvent, OrderLine } from "@/lib/store-order-types-line";
 export type { OrderEvent, OrderLine } from "@/lib/store-order-types-line";
 export type StoreOrder = { id: string; number: string; idempotencyKey: string; viewToken: string; status: OrderStatus; collected: boolean; createdAt: string; customerName: string; phone: string; document?: string; city: string; department?: string; address: string; reference: string; lines: OrderLine[]; total: number; payment: "contra_entrega"; campaignEntry?: boolean; providerRef?: string; internalNote?: string; customerReason?: string; buyerNote?: string; buyerNoteSeenAt?: string; customerNotifiedAt?: string; customerUserId?: string; customerEmail?: string; actualShipping?: number; returnFreight?: number; collectionCost?: number; history: OrderEvent[]; };
