@@ -1,7 +1,2 @@
-.store-hero {
-  background: radial-gradient(720px 280px at 0% 0%, rgb(37 199 165 / 0.16), transparent 55%), radial-gradient(520px 240px at 100% 100%, rgb(34 38 56 / 0.06), transparent 50%), linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%);
-}
-
-.store-hero-bleed {
-  background: radial-gradient(980px 420px at 8% -10%, rgb(37 199 165 / 0.22), transparent 56%), radial-gradient(720px 360px at 96% 8%, rgb(255 138 101 / 0.14), transparent 50%), linear-gradient(168deg, #fbfdff 0%, #eef4fb 42%, #e7f6f1 100%);
-}
+.store-hero { background: radial-gradient(720px 280px at 0% 0%, rgb(37 199 165 / 0.16), transparent 55%), radial-gradient(520px 240px at 100% 100%, rgb(34 38 56 / 0.06), transparent 50%), linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%); }
+.store-hero-bleed { background: radial-gradient(980px 420px at 8% -10%, rgb(37 199 165 / 0.22), transparent 56%), radial-gradient(720px 360px at 96% 8%, rgb(255 138 101 / 0.14), transparent 50%), linear-gradient(168deg, #fbfdff 0%, #eef4fb 42%, #e7f6f1 100%); }

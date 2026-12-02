@@ -1,6 +1,4 @@
-"use server";
-
-import { revalidatePath } from "next/cache";
+"use server"; import { revalidatePath } from "next/cache";
 import { emptyInboxAction, pack, requireWhatsAppAccess, type InboxActionState } from "@/server/whatsapp-inbox-pack";
 import { deliverInboxOutbound } from "@/server/whatsapp-inbox-message-actions-send-body";
 

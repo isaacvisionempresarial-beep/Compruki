@@ -1,7 +1,4 @@
-@import "./globals-chrome-panel.css";
-@import "./globals-chrome-skeleton.css";
+@import "./globals-chrome-panel.css"; @import "./globals-chrome-skeleton.css";
 .store-card { animation: store-card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .store-nav-active { color: var(--brand-accent-strong); box-shadow: inset 0 2px 0 0 var(--brand-accent); }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

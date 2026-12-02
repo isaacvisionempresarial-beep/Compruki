@@ -1,5 +1,4 @@
-import type { CatalogProduct } from "@/lib/catalog";
-import type { MediaContentType } from "@/server/product-media";
+import type { CatalogProduct } from "@/lib/catalog"; import type { MediaContentType } from "@/server/product-media";
 import type { MediaUpdate } from "@/server/catalog-store-io-types";
 
 export type MediaRemove = { assetId: string; contentType: MediaContentType };

@@ -1,6 +1,2 @@
-import type { StoreOrder } from "@/lib/store-order";
-import type { FollowupPriority } from "@/server/agent-followup-priority-types";
-import { rememberFollowupPriority } from "@/server/agent-followup-priority-cache";
-import { parseOpenAIFollowupPriority } from "@/server/agent-followup-priority-template";
-import { FOLLOWUP_PRIORITY_SYSTEM, followupPrioritySample } from "@/server/agent-followup-priority-run-openai-sample";
+import type { StoreOrder } from "@/lib/store-order"; import type { FollowupPriority } from "@/server/agent-followup-priority-types"; import { rememberFollowupPriority } from "@/server/agent-followup-priority-cache"; import { parseOpenAIFollowupPriority } from "@/server/agent-followup-priority-template"; import { FOLLOWUP_PRIORITY_SYSTEM, followupPrioritySample } from "@/server/agent-followup-priority-run-openai-sample";
 export async function generateFollowupPriorityOpenAI(orders: StoreOrder[], template: FollowupPriority): Promise<FollowupPriority> { let pack: FollowupPriority = template; try { const completion = await (await import("@/server/openai-client")).chatJsonCompletion({ system: FOLLOWUP_PRIORITY_SYSTEM, user: JSON.stringify({ orders: followupPrioritySample(orders) }), maxTokens: 700 }); const parsed = completion.ok ? parseOpenAIFollowupPriority(completion.text, orders) : null; if (completion.ok && parsed) pack = { suggestions: parsed, via: "openai", costEstimateCop: completion.costEstimateCop }; } catch { pack = template; } rememberFollowupPriority(pack); return pack; }

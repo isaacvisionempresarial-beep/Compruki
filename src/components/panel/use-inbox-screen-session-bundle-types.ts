@@ -1,5 +1,4 @@
-import { type PhoneFollowupChip, type PhoneOrderChip } from "@/lib/crm-contacts";
-import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
+import { type PhoneFollowupChip, type PhoneOrderChip } from "@/lib/crm-contacts"; import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
 import type { InboxScreenSessionActions } from "@/components/panel/use-inbox-screen-session-actions";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 

@@ -1,5 +1,4 @@
-export type QuickRepliesPanelNewFormProps = {
-  saveAction: (payload: FormData) => void;
+export type QuickRepliesPanelNewFormProps = { saveAction: (payload: FormData) => void;
   saving: boolean;
   ready: boolean;
 };

@@ -1,14 +1,1 @@
-"use client";
-
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import type { MouseEvent, ReactNode } from "react";
-
-type Props = { href: string; title?: string; className?: string; children: ReactNode; onCloseMenu?: () => void; "aria-current"?: "page" | undefined; "aria-label"?: string };
-
-/** Enlaces del menú del panel: siempre misma pestaña (salvo Ctrl/Cmd+clic). */
-export function PanelMenuLink({ href, title, className, children, onCloseMenu, "aria-current": ariaCurrent, "aria-label": ariaLabel }: Props) { const router = useRouter();
-
-  function go(event: MouseEvent<HTMLAnchorElement>) { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onCloseMenu?.(); router.push(href); }
-
-  return <Link href={href} target="_self" title={title} aria-current={ariaCurrent} aria-label={ariaLabel} className={className} onClick={go}>{children}</Link>; }
+"use client"; import Link from "next/link"; import { useRouter } from "next/navigation"; import type { MouseEvent, ReactNode } from "react"; type Props = { href: string; title?: string; className?: string; children: ReactNode; onCloseMenu?: () => void; "aria-current"?: "page" | undefined; "aria-label"?: string }; /** Enlaces del menú del panel: siempre misma pestaña (salvo Ctrl/Cmd+clic). */ export function PanelMenuLink({ href, title, className, children, onCloseMenu, "aria-current": ariaCurrent, "aria-label": ariaLabel }: Props) { const router = useRouter(); function go(event: MouseEvent<HTMLAnchorElement>) { if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onCloseMenu?.(); router.push(href); } return <Link href={href} target="_self" title={title} aria-current={ariaCurrent} aria-label={ariaLabel} className={className} onClick={go}>{children}</Link>; }

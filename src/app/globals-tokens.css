@@ -1,8 +1,2 @@
-@import "./globals-tokens-theme.css";
-@import "./globals-tokens-surface.css";
-
-:root {
-  --brand-primary: #222638; --brand-primary-dark: #171a28; --brand-primary-soft: #39415c; --brand-slate: #59657a;
-  --brand-accent: #25c7a5; --brand-accent-strong: #087d70; --brand-accent-tint: #eaf9f5;
-  --brand-coral: #ff8a65; --brand-coral-strong: #b74f35; --brand-coral-tint: #fff1ec;
-}
+@import "./globals-tokens-theme.css"; @import "./globals-tokens-surface.css";
+:root { --brand-primary: #222638; --brand-primary-dark: #171a28; --brand-primary-soft: #39415c; --brand-slate: #59657a; --brand-accent: #25c7a5; --brand-accent-strong: #087d70; --brand-accent-tint: #eaf9f5; --brand-coral: #ff8a65; --brand-coral-strong: #b74f35; --brand-coral-tint: #fff1ec; }

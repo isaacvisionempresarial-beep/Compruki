@@ -1,7 +1,1 @@
-@theme inline {
-  --color-warning: var(--status-warning); --color-warning-tint: var(--status-warning-tint);
-  --color-danger: var(--status-danger); --color-danger-tint: var(--status-danger-tint);
-  --color-success: var(--status-success); --color-success-tint: var(--status-success-tint);
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-outfit), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-}
+@theme inline { --color-warning: var(--status-warning); --color-warning-tint: var(--status-warning-tint); --color-danger: var(--status-danger); --color-danger-tint: var(--status-danger-tint); --color-success: var(--status-success); --color-success-tint: var(--status-success-tint); --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif; --font-display: var(--font-outfit), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif; }

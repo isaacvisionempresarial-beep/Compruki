@@ -1,11 +1,4 @@
-"use client"; import { useSyncExternalStore } from "react";
-import { getServerSnapshot, getSnapshot, subscribe } from "@/components/offline-notice-store";
-
-/** Aviso corto cuando el navegador pierde red. */
-export function OfflineNotice() { const offline = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  if (!offline) return null; return (
+"use client"; import { useSyncExternalStore } from "react"; import { getServerSnapshot, getSnapshot, subscribe } from "@/components/offline-notice-store"; /** Aviso corto cuando el navegador pierde red. */
+export function OfflineNotice() { const offline = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot); if (!offline) return null; return (
     <div role="status" className="border-b border-line bg-warning-tint px-4 py-1.5 text-center text-xs leading-5 text-warning">
-      Sin conexión. No cobra. El carrito de este navegador puede seguir aquí; no se confirma ni se envía un pedido.
-    </div>
-  ); }
+      Sin conexión. No cobra. El carrito de este navegador puede seguir aquí; no se confirma ni se envía un pedido.</div> ); }

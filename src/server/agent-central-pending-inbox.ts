@@ -1,10 +1,2 @@
-import { listOrders } from "@/server/order-store";
-import type { PendingApproval } from "@/server/agent-central-types";
-import { pendingOrderApprovals } from "@/server/agent-central-pending-orders";
-import { listPendingDraftApprovals } from "@/server/agent-central-pending-inbox-drafts";
-import { listPendingFollowupApprovals, listPendingQuestionApprovals } from "@/server/agent-central-pending-inbox-items";
-
-export async function listPendingApprovals(): Promise<PendingApproval[]> { // AG-01 · list_pending_approvals (pedidos + borradores + preguntas + seguimientos).
-  const [orders, draftItems, questionItems, followupItems] = await Promise.all([listOrders(), listPendingDraftApprovals(), listPendingQuestionApprovals(), listPendingFollowupApprovals()]);
-  return [...pendingOrderApprovals(orders), ...draftItems, ...questionItems, ...followupItems];
-}
+import { listOrders } from "@/server/order-store"; import type { PendingApproval } from "@/server/agent-central-types"; import { pendingOrderApprovals } from "@/server/agent-central-pending-orders"; import { listPendingDraftApprovals } from "@/server/agent-central-pending-inbox-drafts"; import { listPendingFollowupApprovals, listPendingQuestionApprovals } from "@/server/agent-central-pending-inbox-items";
+export async function listPendingApprovals(): Promise<PendingApproval[]> {  const [orders, draftItems, questionItems, followupItems] = await Promise.all([listOrders(), listPendingDraftApprovals(), listPendingQuestionApprovals(), listPendingFollowupApprovals()]); return [...pendingOrderApprovals(orders), ...draftItems, ...questionItems, ...followupItems]; }

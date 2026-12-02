@@ -1,6 +1,4 @@
-"use server";
-
-export type { TeamActionState } from "@/server/team-actions-types";
+"use server"; export type { TeamActionState } from "@/server/team-actions-types";
 
 export { loadTeamPanelData } from "@/server/team-actions-load";
 

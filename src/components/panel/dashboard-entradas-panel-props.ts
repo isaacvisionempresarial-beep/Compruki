@@ -1,6 +1,4 @@
 export type DashboardEntradasPanelProps = {
-  orderWorkYours: number;
-  orderWorkOwnerMoney: number;
-  syncWorkCount: number;
-  canManageOrderMoney: boolean;
-};
+orderWorkYours: number;
+orderWorkOwnerMoney: number; syncWorkCount: number;
+canManageOrderMoney: boolean; };

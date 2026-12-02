@@ -1,5 +1,4 @@
 /** VAPID para Web Push del panel. Solo servidor (salvo la clave pública). */
-export function pushVapidPublicKey() { return process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY?.trim() || process.env.VAPID_PUBLIC_KEY?.trim() || ""; }
-export function pushVapidPrivateKey() { return process.env.VAPID_PRIVATE_KEY?.trim() || ""; }
+export function pushVapidPublicKey() { return process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY?.trim() || process.env.VAPID_PUBLIC_KEY?.trim() || ""; } export function pushVapidPrivateKey() { return process.env.VAPID_PRIVATE_KEY?.trim() || ""; }
 export function pushVapidSubject() { return process.env.VAPID_SUBJECT?.trim() || "mailto:ops@compruki.com"; }
 export function pushVapidConfigured() { return Boolean(pushVapidPublicKey() && pushVapidPrivateKey()); }

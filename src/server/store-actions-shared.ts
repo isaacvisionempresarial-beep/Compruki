@@ -1,5 +1,4 @@
-import { revalidatePath } from "next/cache"; import { parsePesos } from "@/lib/catalog"; import type { OrderAction } from "@/lib/store-order";
-export { campaignSkusFrom, lineEditsFrom } from "@/server/store-actions-shared-parse";
+import { revalidatePath } from "next/cache"; import { parsePesos } from "@/lib/catalog"; import type { OrderAction } from "@/lib/store-order"; export { campaignSkusFrom, lineEditsFrom } from "@/server/store-actions-shared-parse";
 export const ORDER_ACTIONS: OrderAction[] = ["confirmar", "preparar", "despachar", "entregar", "cobrar", "quitar_cobro", "incidencia", "cancelar", "resolver", "devolver"];
 export function refreshOrderScreens() { for (const path of ["/panel/pedidos", "/panel/sincronizacion"]) { revalidatePath(path); revalidatePath(`${path}/[number]`, "page"); } }
 export function readPesos(raw: string, label: string) { const trimmed = raw.trim(), value = trimmed ? parsePesos(trimmed) : null; if (!trimmed) return { value: null as number | null, error: null as string | null }; if (value === null || value > 5000000) return { value: null, error: `Escribe ${label} en pesos, sin centavos, hasta $5.000.000.` }; return { value, error: null }; }

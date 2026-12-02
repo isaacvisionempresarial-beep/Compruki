@@ -1,10 +1,3 @@
 import { describe, expect, it } from "vitest";
 import { clearCentralRoutePreviewCache, getRememberedCentralRoute, rememberCentralRoute, type CentralRouteResult } from "@/server/agent-central";
-
-describe("cache de ruta Central", () => {
-  it("recuerda el resultado para no re-enrutar al recargar", () => { clearCentralRoutePreviewCache();
-    const result: CentralRouteResult = { intent: "margen LAM-MES-01", openaiUsed: true, via: "openai", costEstimateCop: 8, agents: ["AG-01", "AG-04"], summary: ["ok"], pending: [], explorerCount: 0, marginNote: null, draftChannels: [], suggestedLinks: [] };
-    rememberCentralRoute(result);
-    expect(getRememberedCentralRoute("margen LAM-MES-01")).toMatchObject({ via: "openai", costEstimateCop: 8 });
-    clearCentralRoutePreviewCache(); expect(getRememberedCentralRoute("margen LAM-MES-01")).toBeNull(); });
-});
+describe("cache de ruta Central", () => { it("recuerda el resultado para no re-enrutar al recargar", () => { clearCentralRoutePreviewCache(); const result: CentralRouteResult = { intent: "margen LAM-MES-01", openaiUsed: true, via: "openai", costEstimateCop: 8, agents: ["AG-01", "AG-04"], summary: ["ok"], pending: [], explorerCount: 0, marginNote: null, draftChannels: [], suggestedLinks: [] }; rememberCentralRoute(result); expect(getRememberedCentralRoute("margen LAM-MES-01")).toMatchObject({ via: "openai", costEstimateCop: 8 }); clearCentralRoutePreviewCache(); expect(getRememberedCentralRoute("margen LAM-MES-01")).toBeNull(); }); });

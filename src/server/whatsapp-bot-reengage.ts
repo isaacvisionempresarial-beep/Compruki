@@ -1,9 +1,4 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { readWhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
-import { runReengageScan } from "@/server/whatsapp-bot-reengage-run";
-/** Retoma chats con ventana por cerrar sin humano (texto libre si aún cabe). */ export async function reengageWhatsAppBotWindows(tenantId: string, limit = 12) { const settings = await readWhatsAppBotSettings(tenantId);
-  if (!settings.enabled || !settings.reengageEnabled || !settings.tableReady) return { scanned: 0, sent: 0 };
-  const supabase = createAdminSupabase(), now = Date.now(), windowMs = 24 * 60 * 60 * 1000, urgentMs = settings.reengageHoursBeforeClose * 60 * 60 * 1000;
-  const { data, error } = await supabase.from("whatsapp_conversations").select("id, phone, contact_name, last_message_at, last_direction, bot_mode, human_took_over_at") .eq("tenant_id", tenantId).eq("last_direction", "inbound").neq("status", "closed").order("last_message_at", { ascending: true }).limit(80);
-  if (error || !data) return { scanned: 0, sent: 0 };
-  return runReengageScan(tenantId, data, limit, urgentMs, windowMs, now); }
+import { createAdminSupabase } from "@/lib/supabase/admin"; import { readWhatsAppBotSettings } from "@/server/whatsapp-bot-settings"; import { runReengageScan } from "@/server/whatsapp-bot-reengage-run"; /** Retoma chats con ventana por cerrar sin humano (texto libre si aún cabe). */ export async function reengageWhatsAppBotWindows(tenantId: string, limit = 12) { const settings = await readWhatsAppBotSettings(tenantId);
+if (!settings.enabled || !settings.reengageEnabled || !settings.tableReady) return { scanned: 0, sent: 0 }; const supabase = createAdminSupabase(), now = Date.now(), windowMs = 24 * 60 * 60 * 1000, urgentMs = settings.reengageHoursBeforeClose * 60 * 60 * 1000;
+const { data, error } = await supabase.from("whatsapp_conversations").select("id, phone, contact_name, last_message_at, last_direction, bot_mode, human_took_over_at") .eq("tenant_id", tenantId).eq("last_direction", "inbound").neq("status", "closed").order("last_message_at", { ascending: true }).limit(80);
+if (error || !data) return { scanned: 0, sent: 0 }; return runReengageScan(tenantId, data, limit, urgentMs, windowMs, now); }

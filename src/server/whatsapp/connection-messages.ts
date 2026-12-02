@@ -1,6 +1,4 @@
-export type { RecentWaMessage } from "@/server/whatsapp/connection-messages-types";
-
-export { listRecentWhatsAppMessages } from "@/server/whatsapp/connection-messages-list";
+export type { RecentWaMessage } from "@/server/whatsapp/connection-messages-types"; export { listRecentWhatsAppMessages } from "@/server/whatsapp/connection-messages-list";
 
 export { upsertWhatsAppConversation } from "@/server/whatsapp/connection-messages-conversation";
 

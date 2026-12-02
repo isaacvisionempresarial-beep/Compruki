@@ -1,8 +1,2 @@
-@keyframes route-skeleton-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
-}
-
-.route-skeleton {
-  animation: route-skeleton-pulse 1.4s ease-in-out infinite;
-}
+@keyframes route-skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.route-skeleton { animation: route-skeleton-pulse 1.4s ease-in-out infinite; }

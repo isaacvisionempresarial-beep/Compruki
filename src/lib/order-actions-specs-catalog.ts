@@ -1,5 +1,4 @@
-import type { ActionSpec } from "@/lib/order-actions-specs-types";
-import { ORDER_ACTION_SPECS_FLOW } from "@/lib/order-actions-specs-catalog-flow";
+import type { ActionSpec } from "@/lib/order-actions-specs-types"; import { ORDER_ACTION_SPECS_FLOW } from "@/lib/order-actions-specs-catalog-flow";
 import { ORDER_ACTION_SPECS_COLLECT } from "@/lib/order-actions-specs-catalog-collect";
 import { ORDER_ACTION_SPECS_REST } from "@/lib/order-actions-specs-catalog-rest";
 
