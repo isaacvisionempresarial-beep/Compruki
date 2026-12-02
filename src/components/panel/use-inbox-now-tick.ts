@@ -10,5 +10,4 @@ export function useInboxNowTick() {
     return () => window.clearInterval(id);
   }, []);
 
-  return nowTick;
-}
+  return nowTick; }

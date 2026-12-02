@@ -7,5 +7,4 @@ export function CloseSheetProductsEmpty({ period }: { period: OrderSpan }) {
         ? "No hay pedidos confirmados ni devueltos."
         : "En este período no hay pedidos confirmados ni devueltos."}
     </p>
-  );
-}
+  ); }

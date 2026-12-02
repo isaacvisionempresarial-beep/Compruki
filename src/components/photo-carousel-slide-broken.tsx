@@ -4,8 +4,6 @@ export function PhotoCarouselBroken({ multiple, brokenNote }: { multiple: boolea
       <span>
         <span className="block text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</span>
         <span className="mt-0.5 block text-xs font-semibold text-muted">Sin foto</span>
-        <span className="mt-1 block text-[11px] leading-4 text-muted">{brokenNote}</span>
-      </span>
-    </div>
+        <span className="mt-1 block text-[11px] leading-4 text-muted">{brokenNote}</span></span></div>
   );
 }

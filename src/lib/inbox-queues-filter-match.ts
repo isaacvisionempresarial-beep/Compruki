@@ -1,7 +1,4 @@
-import type { InboxFilterMatchArgs } from "@/lib/inbox-queues-filter-match-types";
-import { conversationPassesWindowFilters } from "@/lib/inbox-queues-filter-match-window";
-import { conversationPassesQuery } from "@/lib/inbox-queues-filter-match-query";
-import type { InboxConversation } from "@/server/whatsapp-inbox";
+import type { InboxFilterMatchArgs } from "@/lib/inbox-queues-filter-match-types"; import { conversationPassesWindowFilters } from "@/lib/inbox-queues-filter-match-window"; import { conversationPassesQuery } from "@/lib/inbox-queues-filter-match-query"; import type { InboxConversation } from "@/server/whatsapp-inbox";
 export function conversationPassesFilters(item: InboxConversation, { filter, stageFilter, actorUserId, q, qRaw, qDigits, now, crmById }: InboxFilterMatchArgs) {
   const crm = crmById[item.id];
   const blocked = (filter === "mine" && item.assignedTo !== actorUserId) || (filter === "unassigned" && Boolean(item.assignedTo)) || (filter === "unread" && item.unreadCount <= 0)

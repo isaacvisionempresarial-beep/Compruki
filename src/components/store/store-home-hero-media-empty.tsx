@@ -6,5 +6,4 @@ export function StoreHomeHeroMediaEmpty() {
         <p className="mt-1 text-sm leading-5 text-muted">Cuando publiques productos, esta portada cobra vida.</p>
       </div>
     </div>
-  );
-}
+  ); }

@@ -8,5 +8,4 @@ export function LoginFormPanelFieldsEmail({ hasError }: { hasError: boolean }) {
       <input id="email" name="email" type="email" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false}
         required defaultValue="" aria-invalid={hasError ? true : undefined} aria-describedby={hasError ? "login-error" : undefined} className={inputClass} />
     </LoginField>
-  );
-}
+  ); }

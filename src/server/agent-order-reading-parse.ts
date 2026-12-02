@@ -1,6 +1,5 @@
 import { scrubOrderReadingText } from "@/server/agent-order-reading-local";
-/** Interpreta JSON de lectura AG-06. */
-export function parseOpenAIOrderReading(raw: string): string[] | null {
+export function parseOpenAIOrderReading(raw: string): string[] | null { // Interpreta JSON de lectura AG-06.
   try {
     const data = JSON.parse(raw) as { bullets?: unknown };
     if (!Array.isArray(data.bullets)) return null;

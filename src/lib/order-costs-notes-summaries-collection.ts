@@ -1,11 +1,7 @@
 import type { CostLine } from "@/lib/order-costs-types";
 import { needsCatalogCost } from "@/lib/order-costs-adopt";
 export { collectionAmountSummary } from "@/lib/order-costs-notes-summaries-collection-amount";
-export function collectionMarkSummary(order: { lines: CostLine[] }, collected: boolean) {
-  const needsCost = needsCatalogCost(order);
-  if (collected) return needsCost ? "Marcó el recaudo contra entrega. Sin el costo del producto no entra en la utilidad realizada. El total guardado no cambió. No es dinero cobrado." : "Marcó el recaudo contra entrega. Entra en la utilidad realizada. El total guardado no cambió. No es dinero cobrado.";
-  return needsCost ? "Quitó el recaudo contra entrega. El pedido sigue fuera de la utilidad realizada. El total guardado no cambió. No es dinero cobrado." : "Quitó el recaudo. Deja de contar como utilidad realizada. El total guardado no cambió. No es dinero cobrado.";
-}
+export function collectionMarkSummary(order: { lines: CostLine[] }, collected: boolean) { const needsCost = needsCatalogCost(order); if (collected) return needsCost ? "Marcó el recaudo contra entrega. Sin el costo del producto no entra en la utilidad realizada. El total guardado no cambió. No es dinero cobrado." : "Marcó el recaudo contra entrega. Entra en la utilidad realizada. El total guardado no cambió. No es dinero cobrado."; return needsCost ? "Quitó el recaudo contra entrega. El pedido sigue fuera de la utilidad realizada. El total guardado no cambió. No es dinero cobrado." : "Quitó el recaudo. Deja de contar como utilidad realizada. El total guardado no cambió. No es dinero cobrado."; }
 export function shippingClearedSummary(order: { lines: CostLine[] }) {
   return needsCatalogCost(order)
     ? "Quitó el flete real. Sin el costo del producto no entra en la utilidad realizada. No es dinero cobrado."

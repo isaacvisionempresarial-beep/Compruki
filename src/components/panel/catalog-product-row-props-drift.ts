@@ -1,5 +1,4 @@
-export type CatalogProductRowDrift = {
-  note: string;
+export type CatalogProductRowDrift = { note: string;
   plan: string;
   preview: string;
   outside: string;
@@ -7,5 +6,4 @@ export type CatalogProductRowDrift = {
   pending: string[];
   cancel: string[];
   incidence: string[];
-  returned: string[];
-};
+  returned: string[]; };

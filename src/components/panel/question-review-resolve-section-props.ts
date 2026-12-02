@@ -7,5 +7,4 @@ export type QuestionReviewResolveSectionProps = {
   state: ResolveApprovalState;
   answer: string;
   setAnswer: (value: string) => void;
-  canApproveCatalog: boolean;
-};
+  canApproveCatalog: boolean; };

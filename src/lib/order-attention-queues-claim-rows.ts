@@ -5,7 +5,5 @@ export function claimDefRows<T extends AttentionOrder>(def: AttentionQueueDef<T>
   const rows: AttentionRow<T>[] = [];
   for (const order of orders) {
     if (!def.match(order) || claimed.has(order.id)) continue;
-    claimed.add(order.id); rows.push(build(order));
-  }
-  return rows;
-}
+    claimed.add(order.id); rows.push(build(order)); }
+  return rows; }

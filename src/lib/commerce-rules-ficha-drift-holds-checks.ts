@@ -6,6 +6,4 @@ export function fichaDriftHoldChecks(notes: ReturnType<typeof fichaDriftCaseNote
     [notes.cancelNote, ["P-2048 está cancelado y no entra al margen ni a la utilidad."]],
     [notes.incidenceNote, ["P-2049 está en incidencia y no suma como venta confirmada mientras dure."]],
     [notes.returnedNote, ["P-2050 está devuelto y el total guardado no entra a la utilidad."]],
-    [notes.holdCancelado, ["Está cancelado"]], [notes.holdIncidencia, ["no suma como venta confirmada"]], [notes.holdDevuelto, ["no entra a la utilidad"]],
-  ];
-}
+    [notes.holdCancelado, ["Está cancelado"]], [notes.holdIncidencia, ["no suma como venta confirmada"]], [notes.holdDevuelto, ["no entra a la utilidad"]],]; }

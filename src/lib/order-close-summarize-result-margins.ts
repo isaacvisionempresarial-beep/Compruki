@@ -5,8 +5,5 @@ export function summarizeCloseMargins(confirmed: CloseOrder[], collected: CloseO
   const realized = marginOf(collected, orderRealizedMargin);
   const estimatedGroups = marginGroups(confirmed, orderMargin);
   const realizedGroups = marginGroups(collected, orderRealizedMargin);
-  return {
-    estimatedMargin: { ...marginOf(confirmed, orderMargin), numbers: estimatedGroups.counted, missingNumbers: estimatedGroups.missing },
-    realized: { amount: realized.amount - returnFreight, missing: realized.missing, numbers: realizedGroups.counted, missingNumbers: realizedGroups.missing },
-  };
+  return { estimatedMargin: { ...marginOf(confirmed, orderMargin), numbers: estimatedGroups.counted, missingNumbers: estimatedGroups.missing }, realized: { amount: realized.amount - returnFreight, missing: realized.missing, numbers: realizedGroups.counted, missingNumbers: realizedGroups.missing }, };
 }

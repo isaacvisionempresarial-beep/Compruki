@@ -4,8 +4,7 @@ import type { CatalogRowDrift } from "@/components/panel/catalog-screen-derived-
 export type CatalogSizeHolds = Map<string, { orders: number; kind: SizeKind }>;
 
 export type CatalogProductMatchesQueryArgs = {
-  product: CatalogProduct;
-  query: string;
+  product: CatalogProduct; query: string;
   holds: CatalogSizeHolds;
   rowDrift: CatalogRowDrift;
   openQuestionCounts: Record<string, number>;

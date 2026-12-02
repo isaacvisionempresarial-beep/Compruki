@@ -7,5 +7,4 @@ export function QuestionReviewPreviewBox({ preview, seed }: { preview: QuestionR
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Pregunta</p><p className="mt-0.5 text-ink">{preview.question}</p><p className="mt-1 text-[10px] text-muted">SKU {preview.sku}</p>
       <QuestionReviewPreviewBoxAuto seed={seed} autoReply={preview.autoReply} />
     </div>
-  );
-}
+  ); }

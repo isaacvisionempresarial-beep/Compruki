@@ -1,9 +1,4 @@
-"use client";
-
-import { Field, inputClass } from "@/components/panel/product-editor-shared";
-import { ProductEditorFieldsIdentityCoreSku } from "@/components/panel/product-editor-fields-identity-core-sku";
-import type { ProductEditorFieldsIdentityCoreProps } from "@/components/panel/product-editor-fields-identity-core-props";
-
+"use client"; import { Field, inputClass } from "@/components/panel/product-editor-shared"; import { ProductEditorFieldsIdentityCoreSku } from "@/components/panel/product-editor-fields-identity-core-sku"; import type { ProductEditorFieldsIdentityCoreProps } from "@/components/panel/product-editor-fields-identity-core-props";
 export function ProductEditorFieldsIdentityCore({ title, setTitle, sku, setSku, externalRef, setExternalRef, category, setCategory, canManageCommerce }: ProductEditorFieldsIdentityCoreProps) {
   return (
     <>

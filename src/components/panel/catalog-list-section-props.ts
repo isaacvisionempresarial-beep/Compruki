@@ -8,5 +8,4 @@ export type CatalogListSectionProps = {
   filter: CatalogFilterId; setFilter: (next: CatalogFilterId) => void;
   rowDrift: Map<string, CatalogListRowDrift>; openQuestionCounts: Record<string, number>;
   query: string; canManageCommerce: boolean; driftText: string; skusInOrders: Set<string>;
-  holds: Map<string, { orders: number; kind: "talla" | "tamano" }>;
-};
+  holds: Map<string, { orders: number; kind: "talla" | "tamano" }>; };

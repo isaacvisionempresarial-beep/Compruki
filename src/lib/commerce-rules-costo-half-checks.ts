@@ -6,6 +6,4 @@ export function costoHalfChecks({ halfNote, halfSheet, outsideMix }: ReturnType<
   return [
     [halfNote, HALF_NOTE_TEXTS, ["Si las usas", "3001234567"]],
     [halfSheet, SHEET_HAS, ["Ese costo no es el siguiente paso", "3001234567", "Calle 10"]],
-    [outsideMix, OUTSIDE_MIX_TEXTS, ["ya cuenta"]],
-  ];
-}
+    [outsideMix, OUTSIDE_MIX_TEXTS, ["ya cuenta"]],]; }

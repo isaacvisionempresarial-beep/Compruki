@@ -5,7 +5,5 @@ export function CartSummarySectionNote({ rowCount, buyerName }: { rowCount: numb
         ? "Ver productos no registra pedido ni cobra."
         : buyerName
           ? `Entraste como ${buyerName}. Continuar no confirma ni cobra.`
-          : "Para pagar necesitas entrar con tu cuenta. Continuar no confirma ni cobra."}
-    </p>
-  );
+          : "Para pagar necesitas entrar con tu cuenta. Continuar no confirma ni cobra."}</p> );
 }

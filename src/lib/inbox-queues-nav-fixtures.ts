@@ -8,5 +8,4 @@ export function navQueuesFixture(awaitingQueue: InboxConversation[]) {
   return {
     awaitingQueue, urgentQueue: empty, templateQueue: empty, crmQueue: empty,
     overdueQueue: empty, crmHighQueue: empty, crmMineQueue: empty, crmTodayQueue: empty,
-  };
-}
+  }; }

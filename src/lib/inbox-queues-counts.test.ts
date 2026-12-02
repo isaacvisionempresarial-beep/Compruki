@@ -1,7 +1,4 @@
-import { describe, expect, it } from "vitest";
-import { buildAwaitingQueue, computeInboxFilterCounts } from "@/lib/inbox-queues";
-import { SERVER_BADGES } from "@/lib/inbox-queues-counts-helpers";
-import { AWAITING_ROWS, COUNT_CONVERSATIONS } from "@/lib/inbox-queues-counts-fixtures";
+import { describe, expect, it } from "vitest"; import { buildAwaitingQueue, computeInboxFilterCounts } from "@/lib/inbox-queues"; import { SERVER_BADGES } from "@/lib/inbox-queues-counts-helpers"; import { AWAITING_ROWS, COUNT_CONVERSATIONS } from "@/lib/inbox-queues-counts-fixtures";
 describe("inbox-queues", () => {
   it("counts awaiting and merges server badges", () => {
     const local = computeInboxFilterCounts(COUNT_CONVERSATIONS, "u1", {}, null);

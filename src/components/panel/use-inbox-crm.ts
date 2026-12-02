@@ -10,5 +10,4 @@ export function useInboxCrm(props: UseInboxCrmProps) {
 
   crmQueueAdvanceRef.current = createInboxCrmQueueAdvance({ filter, actorUserId, setCrmFocusId: (id) => setCrmFocusId(id), setQueueNotice, openCrmQueue, });
 
-  return mutations;
-}
+  return mutations; }

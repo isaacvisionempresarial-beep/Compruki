@@ -4,8 +4,7 @@ import type { CostGuide, StoreOrder } from "@/lib/store-order";
 export type CatalogCostFormCopyNotesProps = {
   order: StoreOrder;
   guides: CostGuide[];
-  ready: boolean;
-  replacing: boolean;
+  ready: boolean; replacing: boolean;
   mixed: boolean;
   preview: CatalogCostPreview | null;
 };

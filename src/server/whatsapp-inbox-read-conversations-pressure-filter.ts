@@ -6,12 +6,8 @@ export { applyPressurePredicates } from "@/server/whatsapp-inbox-read-conversati
 const URGENT_WINDOW_LEFT_MS = 2 * 60 * 60 * 1000;
 
 export function pressureWindowBounds(now: number) {
-  return {
-    windowClosedAt: new Date(now - CUSTOMER_WINDOW_MS).toISOString(),
-    urgentBefore: new Date(now - (CUSTOMER_WINDOW_MS - URGENT_WINDOW_LEFT_MS)).toISOString(),
-  };
+  return { windowClosedAt: new Date(now - CUSTOMER_WINDOW_MS).toISOString(), urgentBefore: new Date(now - (CUSTOMER_WINDOW_MS - URGENT_WINDOW_LEFT_MS)).toISOString(), };
 }
 
-export function pressureAscending(filter: InboxPressureFilter) {
-  return filter === "awaiting" || filter === "urgent" || filter === "template" || filter === "bot";
+export function pressureAscending(filter: InboxPressureFilter) { return filter === "awaiting" || filter === "urgent" || filter === "template" || filter === "bot";
 }

@@ -1,12 +1,6 @@
-"use client";
-
-import { useMemo } from "react";
-import { matchesCatalogProduct } from "@/components/panel/catalog-screen-shared";
-import { catalogProductMatchesQuery } from "@/components/panel/catalog-screen-derived-search";
-import { useCatalogScreenDerivedBase } from "@/components/panel/use-catalog-screen-derived-base";
-import type { UseCatalogScreenDerivedProps } from "@/components/panel/catalog-screen-derived-props";
-
-export type { CatalogRowDrift } from "@/components/panel/catalog-screen-derived-types";
+"use client"; import { useMemo } from "react"; import { matchesCatalogProduct } from "@/components/panel/catalog-screen-shared";
+import { catalogProductMatchesQuery } from "@/components/panel/catalog-screen-derived-search"; import { useCatalogScreenDerivedBase } from "@/components/panel/use-catalog-screen-derived-base";
+import type { UseCatalogScreenDerivedProps } from "@/components/panel/catalog-screen-derived-props"; export type { CatalogRowDrift } from "@/components/panel/catalog-screen-derived-types";
 
 export function useCatalogScreenDerived({ products, orders, query, filter, openQuestionCounts }: UseCatalogScreenDerivedProps) {
   const { skusInOrders, holds, rowDrift, driftText } = useCatalogScreenDerivedBase({ products, orders });

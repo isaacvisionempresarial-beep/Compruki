@@ -11,5 +11,4 @@ export function useInboxScreenActiveTemplatesCrm(input: UseInboxScreenActiveTemp
 
   const crmActions = useInboxScreenActiveCrmActions(input);
 
-  return { ...templates, ...crmActions };
-}
+  return { ...templates, ...crmActions }; }

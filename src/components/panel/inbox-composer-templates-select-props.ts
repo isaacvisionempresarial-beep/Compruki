@@ -7,5 +7,4 @@ export type InboxComposerTemplatesSelectProps = {
   setTemplateKey: Dispatch<SetStateAction<string>>;
   selectedTemplate: InboxTemplateOption | null;
   templateValuesJoined: string;
-  sending: boolean;
-};
+  sending: boolean; };

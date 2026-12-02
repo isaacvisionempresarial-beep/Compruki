@@ -5,11 +5,6 @@ import { OrdersSummarySection } from "@/components/panel/orders-summary-section"
 import type { OrdersScreenBodyProps } from "@/components/panel/orders-screen-body-props";
 
 export function OrdersScreenBody({ orders, sizeGuides, priceGuides, costGuides, canManageOrderMoney, screen }: OrdersScreenBodyProps) {
-  const guides = { sizeGuides, priceGuides, costGuides, canManageOrderMoney };
-  return (
-    <>
+  const guides = { sizeGuides, priceGuides, costGuides, canManageOrderMoney }; return ( <>
       <OrdersSummarySection spanOrders={screen.spanOrders} orders={orders} span={screen.span} basis={screen.basis} sizeGuides={sizeGuides} priceGuides={priceGuides} costGuides={costGuides} periodShift={screen.periodShift} />
-      <OrdersAttentionSection orders={orders} {...guides} />
-      {orders.length === 0 ? <OrdersScreenEmpty /> : <OrdersScreenBodyList screen={screen} guides={guides} />}
-    </>
-  ); }
+      <OrdersAttentionSection orders={orders} {...guides} /> {orders.length === 0 ? <OrdersScreenEmpty /> : <OrdersScreenBodyList screen={screen} guides={guides} />} </> ); }

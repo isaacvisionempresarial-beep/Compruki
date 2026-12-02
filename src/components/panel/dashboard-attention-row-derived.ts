@@ -2,14 +2,9 @@ import { accountHoldNote, attentionCostAside, costDrift, costDriftNote, lineName
 import type { DashboardAttentionWaitingRow } from "@/components/panel/dashboard-attention-shared";
 
 export function dashboardAttentionRowMeta(row: DashboardAttentionWaitingRow, storeOrders: StoreOrder[], priceGuides: PriceGuide[], costGuides: CostGuide[], canManageOrderMoney: boolean) {
-  const order = row.order, phoneCount = samePhoneMatches(order, storeOrders).length;
-  const place = [order.city, order.department].filter(Boolean).join(" · ");
+  const order = row.order, phoneCount = samePhoneMatches(order, storeOrders).length; const place = [order.city, order.department].filter(Boolean).join(" · ");
   const products = order.lines.map((line) => `${line.quantity} × ${lineName(line)}`).join(", ");
   const driftNote = orderPriceStayNote(order, priceGuides), costNote = costDriftNote(costDrift(order, costGuides)), copyNote = orderCostCopyNote(order, costGuides);
-  const costAside = attentionCostAside(row.note, order, costGuides, canManageOrderMoney);
-  const hold = driftNote || costNote ? accountHoldNote(order.status) : "";
+  const costAside = attentionCostAside(row.note, order, costGuides, canManageOrderMoney); const hold = driftNote || costNote ? accountHoldNote(order.status) : "";
   const phoneNote = phoneCount === 1 ? "mismo celular en otro" : phoneCount > 1 ? `mismo celular en ${phoneCount} más` : "";
-  const meta = [place, products, order.campaignEntry ? "Campaña" : "", phoneNote, row.also.length > 0 ? `También: ${row.also.join(", ")}` : ""].filter(Boolean).join(" · ");
-
-  return { order, meta, driftNote, costNote, copyNote, costAside, hold };
-}
+  const meta = [place, products, order.campaignEntry ? "Campaña" : "", phoneNote, row.also.length > 0 ? `También: ${row.also.join(", ")}` : ""].filter(Boolean).join(" · "); return { order, meta, driftNote, costNote, copyNote, costAside, hold }; }

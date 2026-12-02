@@ -7,5 +7,4 @@ export function WhatsAppSendTestPanel(props: WhatsAppSendTestPanelProps) {
     <section className={card} aria-labelledby="wa-envio">
       <WhatsAppSendTestPanelContent {...props} />
     </section>
-  );
-}
+  ); }

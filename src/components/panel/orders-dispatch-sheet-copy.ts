@@ -7,12 +7,7 @@ export function useDispatchSheetCopy() {
   const [failedId, setFailedId] = useState<string | null>(null);
 
   async function copy(id: string, value: string) {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedId(id);
-      setFailedId(null);
-    } catch { setCopiedId(null);
-      setFailedId(id); } }
+    try { await navigator.clipboard.writeText(value); setCopiedId(id); setFailedId(null);
+    } catch { setCopiedId(null); setFailedId(id); } }
 
-  return { copiedId, failedId, copy };
-}
+  return { copiedId, failedId, copy }; }

@@ -4,12 +4,8 @@ import { loadCachedInboxMedia, saveCachedInboxMedia } from "@/server/whatsapp-in
 
 export { WHATSAPP_INBOX_MEDIA_BUCKET, loadCachedInboxMedia, saveCachedInboxMedia } from "@/server/whatsapp-inbox-media-cache";
 
-/** Baja de Meta y guarda en cache (webhook / primer acceso). No lanza. */
-export async function prefetchInboxMediaFromMeta(tenantId: string, messageId: string, mediaId: string) {
-  if (!tenantId || !messageId || !mediaId.trim() || !metaWaConfigured()) return;
+/** Baja de Meta y guarda en cache (webhook / primer acceso). No lanza. */ export async function prefetchInboxMediaFromMeta(tenantId: string, messageId: string, mediaId: string) { if (!tenantId || !messageId || !mediaId.trim() || !metaWaConfigured()) return;
   if (await loadCachedInboxMedia(tenantId, messageId)) return;
-  try {
-    const file = await downloadWhatsAppMedia(requireMetaWaEnv(), mediaId);
+  try { const file = await downloadWhatsAppMedia(requireMetaWaEnv(), mediaId);
     await saveCachedInboxMedia(tenantId, messageId, file.bytes, file.mimeType);
-  } catch { /* El proxy reintentará al abrir; no bloquea el webhook. */ }
-}
+  } catch { /* El proxy reintentará al abrir; no bloquea el webhook. */ } }

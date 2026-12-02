@@ -5,7 +5,5 @@ export function InboxThreadMessagesListEmpty({ threadQuery, messageCount }: { th
         ? "Nada coincide en este hilo."
         : messageCount > 0
           ? "Solo hay fallidos ocultos. Muestra fallidos o envía una plantilla."
-          : "Sin mensajes. Escribe abajo o manda una plantilla."}
-    </p>
-  );
+          : "Sin mensajes. Escribe abajo o manda una plantilla."}</p> );
 }

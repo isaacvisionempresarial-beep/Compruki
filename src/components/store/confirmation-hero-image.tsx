@@ -6,6 +6,4 @@ export function ConfirmationHeroImage() {
         src="/store/order-hero.jpg?v=1" alt="" width={640} height={360} decoding="async"
         className="h-24 w-full rounded-[14px] object-cover object-center ring-1 ring-line/80 sm:h-28"
       />
-    </div>
-  );
-}
+    </div>); }

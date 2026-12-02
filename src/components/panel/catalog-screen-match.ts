@@ -7,5 +7,4 @@ export function matchesCatalogProduct(product: CatalogProduct, filter: CatalogFi
   if (filter === "tienda") return product.published && product.available;
   if (filter === "ocultos") return !product.published;
   if (filter === "agotados") return product.published && !product.available;
-  return true;
-}
+  return true; }

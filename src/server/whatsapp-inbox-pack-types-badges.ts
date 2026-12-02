@@ -1,8 +1,4 @@
-/** Badges de filtros Inbox con verdad de servidor (home / deep-link). */
-export type InboxFilterBadgeCounts = {
-  mine: number; unassigned: number; unread: number; awaiting: number; urgent: number; template: number;
-  bot: number; crm: number; overdue: number; crmhigh: number; crmmine: number; crmtoday: number;
-};
+export type InboxFilterBadgeCounts = { mine: number; unassigned: number; unread: number; awaiting: number; urgent: number; template: number; bot: number; crm: number; overdue: number; crmhigh: number; crmmine: number; crmtoday: number; };
 
 export const PRESSURE_FILTERS = new Set<string>(["mine", "unassigned", "unread", "awaiting", "urgent", "template", "bot"]);
 

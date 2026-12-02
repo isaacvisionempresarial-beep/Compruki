@@ -7,5 +7,4 @@ export function useLoginNewPasswordState() {
   const [email, setEmail] = useState("isaacvisionempresarial@gmail.com"), [currentPassword, setCurrentPassword] = useState("");
   const [password, setPassword] = useState(""), [confirm, setConfirm] = useState(""), [visible, setVisible] = useState(false);
   const fields = { email, setEmail, currentPassword, setCurrentPassword, password, setPassword, confirm, setConfirm, visible, setVisible };
-  return { state, formAction, pending, fields, canSave: password.length >= 8 && password === confirm };
-}
+  return { state, formAction, pending, fields, canSave: password.length >= 8 && password === confirm }; }

@@ -3,13 +3,9 @@ import type { WhatsAppActionState } from "@/server/whatsapp-actions-types";
 
 export { persistTestOutbound } from "@/server/whatsapp-actions-send-dispatch-outbound-persist";
 
-export async function sendTestOutbound(input: {
-  tenantId: string; actorName: string; phone: string; mode: string; body: string;
+export async function sendTestOutbound(input: { tenantId: string; actorName: string; phone: string; mode: string; body: string;
   templateName: string; language: string; templateValues: string[];
-}): Promise<{ error: WhatsAppActionState } | { messageId: string; storedBody: string; messageType: string }> {
-  const { tenantId, phone } = input;
-  if (input.mode === "template") {
-    return sendTestOutboundTemplate({ tenantId, phone, templateName: input.templateName, language: input.language, templateValues: input.templateValues });
+}): Promise<{ error: WhatsAppActionState } | { messageId: string; storedBody: string; messageType: string }> { const { tenantId, phone } = input;
+  if (input.mode === "template") { return sendTestOutboundTemplate({ tenantId, phone, templateName: input.templateName, language: input.language, templateValues: input.templateValues });
   }
-  return sendTestOutboundText({ tenantId, phone, body: input.body });
-}
+  return sendTestOutboundText({ tenantId, phone, body: input.body }); }

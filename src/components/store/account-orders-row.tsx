@@ -7,5 +7,4 @@ export function AccountOrdersRow({ order }: { order: CustomerOrderSummary }) {
         <div className="min-w-0"><p className="text-sm font-semibold">{order.number}</p><p className="mt-0.5 text-xs text-muted"><span className="font-semibold text-accent-strong">{order.statusLabel}</span>{" · "}{order.totalLabel} </p></div>
         <span className="shrink-0 text-sm font-semibold text-accent-strong">Ver</span>
       </Link></li>
-  );
-}
+  ); }

@@ -7,5 +7,4 @@ export function Field({ label, htmlFor, hint, children }: { label: string; htmlF
       {children}
       {hint ? <p className="mt-1 text-[11px] leading-4 text-muted">{hint}</p> : null}
     </div>
-  );
-}
+  ); }

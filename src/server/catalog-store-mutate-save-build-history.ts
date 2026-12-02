@@ -8,9 +8,5 @@ const cashNote = "No es dinero cobrado. Los pedidos ya anotados siguen con sus c
 export function appendProductHistory(next: CatalogProduct, current: CatalogProduct | undefined, note: string, actorName: string): CatalogProduct {
   if (current && !note) return next;
   const summary = note ? `${note} ${cashNote}` : `Alta del producto. ${cashNote}`;
-  const entry = {
-    id: `his_${randomUUID().slice(0, 8)}`, changedAt: bogotaNow(), actorName, price: next.price, cost: next.cost, shipping: next.shipping,
-    commissions: next.commissions, published: next.published, available: next.available, summary,
-  };
-  return { ...next, history: [...next.history, entry] };
-}
+  const entry = { id: `his_${randomUUID().slice(0, 8)}`, changedAt: bogotaNow(), actorName, price: next.price, cost: next.cost, shipping: next.shipping, commissions: next.commissions, published: next.published, available: next.available, summary, };
+  return { ...next, history: [...next.history, entry] }; }

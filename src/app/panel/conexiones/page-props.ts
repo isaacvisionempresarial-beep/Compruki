@@ -5,8 +5,5 @@ export function buildConnectionsScreenProps(access: Awaited<ReturnType<typeof re
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/$/, "") || null;
   return {
     healthOk: health.ok, tenantPilotOk: health.checks.tenantPilot,
-    openaiConnected: health.openaiConnected, openaiKeyConfigured: health.checks.openaiKey,
-    connection: queue.connection, jobs: queue.jobs, canProbeOpenAI: hasPermission(access, "agents_manage"),
-    siteUrl, plannedDomain: "compruki.com",
-  };
+    openaiConnected: health.openaiConnected, openaiKeyConfigured: health.checks.openaiKey, connection: queue.connection, jobs: queue.jobs, canProbeOpenAI: hasPermission(access, "agents_manage"), siteUrl, plannedDomain: "compruki.com", };
 }

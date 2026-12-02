@@ -7,5 +7,4 @@ export function buildInboxScreenToolbar({ roleLabel, session, navigation }: Pick
     openPrevReply: navigation.openPrevReply, openNextReply: navigation.openNextReply, openNextCrm: navigation.openNextCrm,
     chimeMuted: navigation.chimeMuted, setChimeMuted: navigation.setChimeMuted,
     notifyOffer: navigation.notifyOffer, setNotifyOffer: navigation.setNotifyOffer,
-  };
-}
+  }; }

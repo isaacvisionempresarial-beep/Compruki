@@ -7,5 +7,4 @@ export function ProductEditorPageNotices({ product, canManageCommerce = false, o
     <>
       <ProductEditorPageAlerts canManageCommerce={canManageCommerce} message={message} />{product ? <OpenProductQuestions items={openQuestions} canApproveCatalog={canManageCommerce} /> : null}
     </>
-  );
-}
+  ); }

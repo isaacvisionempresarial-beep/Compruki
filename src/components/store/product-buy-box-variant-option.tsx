@@ -7,5 +7,4 @@ export function ProductBuyBoxVariantOption({ name, selected, sizeKind, onSelect 
         title={`Elegir${sizeKind === "tamano" ? "lo" : "la"} no cambia el precio publicado ni crea un pedido.`} />
       {sizeKind === "tamano" ? `Tamaño ${name}` : `Talla ${name}`}
     </label>
-  );
-}
+  ); }

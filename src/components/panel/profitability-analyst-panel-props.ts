@@ -5,10 +5,6 @@ export type ProfitabilityAnalystPanelProps = {
   reading?: AnalystReading | null;
   marginSku?: string;
   agentError?: string | null;
-  ordersSummary: {
-    revenue: number;
-    estimatedMargin: number;
-    orderCount: number;
-    missingCostLines: number;
-  };
-};
+  ordersSummary: { revenue: number;
+    estimatedMargin: number; orderCount: number;
+    missingCostLines: number;}; };

@@ -5,11 +5,7 @@ import { mapProductQuestionRow, PRODUCT_QUESTION_SELECT, type ProductQuestionRow
 export { getOpenProductQuestion } from "@/server/product-questions-read-get-open";
 
 export async function listOpenProductQuestions(limit = 8): Promise<ProductQuestionRow[]> {
-  try {
-    const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
+  try { const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
     const { data, error } = await supabase.from("product_questions").select(PRODUCT_QUESTION_SELECT).eq("tenant_id", tenantId).eq("status", "open")
-      .order("created_at", { ascending: false }).limit(Math.min(20, Math.max(1, limit)));
-    if (error) return [];
-    return (data ?? []).map((row) => mapProductQuestionRow(row as Record<string, unknown>));
-  } catch { return []; }
+      .order("created_at", { ascending: false }).limit(Math.min(20, Math.max(1, limit))); if (error) return []; return (data ?? []).map((row) => mapProductQuestionRow(row as Record<string, unknown>)); } catch { return []; }
 }

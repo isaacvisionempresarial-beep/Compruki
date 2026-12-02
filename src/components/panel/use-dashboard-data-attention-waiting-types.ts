@@ -7,5 +7,4 @@ export type AttentionWaitingQueue = {
     cta: string;
     also: string[];
     order: StoreOrder;
-  }>;
-};
+  }>; };

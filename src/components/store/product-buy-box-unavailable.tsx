@@ -6,5 +6,4 @@ export function ProductBuyBoxUnavailable() {
         Este producto está publicado, pero ahora no se puede pedir. El precio publicado no cambia.
       </p>
     </div>
-  );
-}
+  ); }

@@ -7,5 +7,4 @@ export type FilterCustomersBoardTasksArgs = {
   actorUserId: string;
   today: string;
   panelQuery: string;
-  panelDigits: string;
-};
+  panelDigits: string; };

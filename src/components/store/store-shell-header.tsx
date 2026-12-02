@@ -6,5 +6,4 @@ export function StoreShellHeader(props: StoreShellHeaderProps) {
     <header className="store-chrome-in sticky top-0 z-20 border-b border-line/80 bg-card/80 backdrop-blur-md">
       <StoreShellHeaderRow {...props} />
     </header>
-  );
-}
+  ); }

@@ -6,8 +6,5 @@ export function inboxThreadComposerSessionFields({ session }: Pick<BuildInboxScr
     messages: session.messages,
     sendAction: actions.sendAction,
     sending: actions.sending,
-    sendState: actions.sendState,
-    draftAction: actions.draftAction,
-    drafting: actions.drafting,
-  };
+    sendState: actions.sendState, draftAction: actions.draftAction, drafting: actions.drafting, };
 }

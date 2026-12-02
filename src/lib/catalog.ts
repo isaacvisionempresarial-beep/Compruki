@@ -1,10 +1,6 @@
 export type { CatalogAsset, CatalogProduct, PriceHistoryEntry, ProductDraft, ProductImageType, SizeKind } from "@/lib/catalog-types";
 
-export {
-  MAX_PRODUCT_IMAGES,
-  MAX_PRODUCT_VIDEO_BYTES,
-  PRODUCT_IMAGE_TYPES,
-} from "@/lib/catalog-types";
+export { MAX_PRODUCT_IMAGES, MAX_PRODUCT_VIDEO_BYTES, PRODUCT_IMAGE_TYPES, } from "@/lib/catalog-types";
 
 export { normalizeAssets, sniffImage, sniffVideo } from "@/lib/catalog-assets";
 

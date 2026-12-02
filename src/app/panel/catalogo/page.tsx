@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { renderCatalogPage } from "@/app/panel/catalogo/page-body";
 
-export const metadata: Metadata = {
-  title: "Catálogo",
+export const metadata: Metadata = { title: "Catálogo",
   description: "Fichas, precios, costos y publicación de lo que se vende. Importar desde Dropi sigue pendiente.",
 };
 

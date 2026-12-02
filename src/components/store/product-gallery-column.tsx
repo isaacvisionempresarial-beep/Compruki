@@ -6,6 +6,4 @@ export function ProductGalleryColumn({ product, slides, photo, onPhotoChange, on
     <div className="store-rise min-w-0" style={{ animationDelay: "140ms" }}>
       <ProductGalleryColumnGrid product={product} slides={slides} photo={photo} onPhotoChange={onPhotoChange} onOpenLightbox={onOpenLightbox} />
       <ProductGalleryNote count={slides.length} />
-    </div>
-  );
-}
+    </div>); }

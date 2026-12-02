@@ -5,10 +5,6 @@ import type { InboxConversation } from "@/server/whatsapp-inbox";
 export type UseInboxQueuesBuildNavProps = {
   conversations: InboxConversation[];
   crmById: Record<string, PhoneFollowupChip>;
-  actorUserId: string;
-  filter: FilterId;
-  activeId: string | null;
-  awaitingQueue: InboxConversation[];
-  urgentQueue: InboxConversation[];
-  templateQueue: InboxConversation[];
-};
+  actorUserId: string; filter: FilterId;
+  activeId: string | null; awaitingQueue: InboxConversation[];
+  urgentQueue: InboxConversation[]; templateQueue: InboxConversation[];};

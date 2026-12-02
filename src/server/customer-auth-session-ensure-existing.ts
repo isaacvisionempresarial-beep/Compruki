@@ -7,6 +7,4 @@ export async function findCustomerProfile(user: User, displayName: string): Prom
   if (!existing?.user_id) return null;
   return {
     userId: user.id, tenantId: String(existing.tenant_id), displayName: String(existing.display_name ?? displayName),
-    phone: String(existing.phone ?? ""), emailOrderUpdates: existing.email_order_updates !== false, email: user.email ?? "",
-  };
-}
+    phone: String(existing.phone ?? ""), emailOrderUpdates: existing.email_order_updates !== false, email: user.email ?? "", }; }

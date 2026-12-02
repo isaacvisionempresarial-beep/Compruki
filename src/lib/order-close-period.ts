@@ -9,10 +9,6 @@ export function periodPhrase(period: Period) { if (period === "hoy") return "hoy
 
 export function spanPhrase(span: OrderSpan) { if (span === "todo") return "todos los pedidos"; return periodPhrase(span); }
 
-export function closePhrase(period: Period, basis: CloseBasis = "creados") {
-  const when = periodPhrase(period);
-  if (basis === "movidos") return `movimientos de ${when}`;
-  return when === "hoy" ? "pedidos creados hoy" : `pedidos creados en ${when}`;
-}
+export function closePhrase(period: Period, basis: CloseBasis = "creados") { const when = periodPhrase(period); if (basis === "movidos") return `movimientos de ${when}`; return when === "hoy" ? "pedidos creados hoy" : `pedidos creados en ${when}`; }
 
 export function closeSpanPhrase(span: OrderSpan, basis: CloseBasis = "creados") { return span === "todo" ? "todos los pedidos" : closePhrase(span, basis); }

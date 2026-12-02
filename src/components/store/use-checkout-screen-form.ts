@@ -6,6 +6,4 @@ export function useCheckoutScreenForm(defaults?: { customerName?: string; phone?
   const [address, setAddress] = useState(""), [reference, setReference] = useState(""), [accepted, setAccepted] = useState(false);
   return {
     customerName, setCustomerName, phone, setPhone, documentId, setDocumentId, city, setCity,
-    department, setDepartment, address, setAddress, reference, setReference, accepted, setAccepted,
-  };
-}
+    department, setDepartment, address, setAddress, reference, setReference, accepted, setAccepted, }; }

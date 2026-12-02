@@ -1,11 +1,9 @@
 export type { BrowserPushSubscription, PushSubscriptionRecord } from "@/server/push/subscriptions-types";
-export {
-  deletePushSubscription,
+export { deletePushSubscription,
   deletePushSubscriptionByEndpoint,
   upsertPushSubscription,
 } from "@/server/push/subscriptions-mutate";
-export {
-  listTenantPushSubscriptions,
+export { listTenantPushSubscriptions,
   probePushSubscriptionsTable,
   userHasPushSubscription,
 } from "@/server/push/subscriptions-list";

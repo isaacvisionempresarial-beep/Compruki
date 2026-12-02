@@ -6,5 +6,4 @@ export function DropiRefFormPreview({ previewText, wouldUnlockPrepare }: { previ
       {wouldUnlockPrepare ? " Con ese número el pedido queda listo para Pasar a preparación. Anotarlo no lo envía." : ""}
       <span className="mt-1 block whitespace-pre-line font-normal text-muted">{previewText}</span>
     </p>
-  );
-}
+  ); }

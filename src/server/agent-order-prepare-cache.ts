@@ -10,7 +10,4 @@ export function getOrderPreparePreview(orderNumber: string): OrderPreparePack | 
   return prepareCache.get(orderNumber.trim().toUpperCase()) ?? null;
 }
 
-/** Solo tests. */
-export function clearOrderPrepareCache() {
-  prepareCache.clear();
-}
+export function clearOrderPrepareCache() { prepareCache.clear(); }

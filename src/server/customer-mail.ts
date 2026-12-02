@@ -4,10 +4,6 @@ import { sendCustomerOrderStatusEmail } from "@/server/customer-mail-send";
 import { wantsEmailUpdates } from "@/server/customer-mail-opt-in";
 /** Aviso de cambio de estado. Best-effort: sin RESEND_API_KEY no falla el pedido. */
 export async function notifyCustomerOrderStatus(order: StoreOrder, previousStatus: OrderStatus) {
-  if (!order.customerEmail?.includes("@")) return { sent: false, reason: "sin-correo" as const };
-  if (order.status === previousStatus) return { sent: false, reason: "sin-cambio" as const };
-  if (!(await wantsEmailUpdates(order.customerUserId))) return { sent: false, reason: "opt-out" as const };
-  const apiKey = process.env.RESEND_API_KEY?.trim(), from = process.env.EMAIL_FROM?.trim() || "COMPRUKI <onboarding@resend.dev>";
-  if (!apiKey) { console.info("[customer-mail] RESEND_API_KEY ausente; no se envió aviso de", order.number); return { sent: false, reason: "sin-proveedor" as const }; }
-  return sendCustomerOrderStatusEmail(order, apiKey, from);
-}
+  if (!order.customerEmail?.includes("@")) return { sent: false, reason: "sin-correo" as const }; if (order.status === previousStatus) return { sent: false, reason: "sin-cambio" as const };
+  if (!(await wantsEmailUpdates(order.customerUserId))) return { sent: false, reason: "opt-out" as const }; const apiKey = process.env.RESEND_API_KEY?.trim(), from = process.env.EMAIL_FROM?.trim() || "COMPRUKI <onboarding@resend.dev>";
+  if (!apiKey) { console.info("[customer-mail] RESEND_API_KEY ausente; no se envió aviso de", order.number); return { sent: false, reason: "sin-proveedor" as const }; } return sendCustomerOrderStatusEmail(order, apiKey, from); }

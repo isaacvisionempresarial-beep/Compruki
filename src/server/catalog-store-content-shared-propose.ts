@@ -5,6 +5,5 @@ export function proposeDraftFields(product: CatalogProduct, input: ContentDraftA
   const next = { title: product.title, description: product.description, highlights: product.highlights, answers: product.answers };
   if (input.channel === "ficha") { next.title = title; next.description = [body, cta ? `CTA: ${cta}` : ""].filter(Boolean).join("\n\n"); }
   else if (input.channel === "anuncio") next.highlights = [title, body, cta ? `CTA: ${cta}` : ""].filter(Boolean).join("\n");
-  else next.answers = [title, body, cta ? `CTA: ${cta}` : ""].filter(Boolean).join("\n\n");
-  return next;
+  else next.answers = [title, body, cta ? `CTA: ${cta}` : ""].filter(Boolean).join("\n\n"); return next;
 }

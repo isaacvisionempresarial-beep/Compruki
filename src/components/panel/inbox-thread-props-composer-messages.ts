@@ -1,6 +1,4 @@
-import type { Dispatch, RefObject, SetStateAction } from "react";
-import type { InboxMessage } from "@/server/whatsapp-inbox";
-
+import type { Dispatch, RefObject, SetStateAction } from "react"; import type { InboxMessage } from "@/server/whatsapp-inbox";
 export type InboxThreadComposerMessagesProps = {
   threadQuery: string; setThreadQuery: (value: string) => void; messages: InboxMessage[];
   failedCount: number; showFailed: boolean; setShowFailed: Dispatch<SetStateAction<boolean>>;
@@ -8,5 +6,4 @@ export type InboxThreadComposerMessagesProps = {
   brokenMediaIds: Record<string, true>; setBrokenMediaIds: Dispatch<SetStateAction<Record<string, true>>>;
   copyMessageBody: (messageId: string, body: string) => void | Promise<void>; copiedMsgId: string | null;
   deliveryMark: (status: string, outbound: boolean, detail?: string) => { text: string; title: string; className: string } | null;
-  withinCustomerWindow: boolean; customerWindow: { open: boolean; leftLabel: string; urgent: boolean };
-};
+  withinCustomerWindow: boolean; customerWindow: { open: boolean; leftLabel: string; urgent: boolean }; };

@@ -6,5 +6,4 @@ export function OrderEditorToolsEmpty() {
         No hay una herramienta disponible en este estado. No cobra. El total guardado no cambia.
       </p>
     </div>
-  );
-}
+  ); }

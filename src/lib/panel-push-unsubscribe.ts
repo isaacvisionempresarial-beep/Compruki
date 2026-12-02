@@ -1,8 +1,7 @@
 import { panelPushSupported } from "@/lib/panel-push-support";
 export async function unsubscribePanelPush(): Promise<void> {
   if (!panelPushSupported()) return;
-  const registration = await navigator.serviceWorker.ready;
-  const subscription = await registration.pushManager.getSubscription();
+  const subscription = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
   if (!subscription) return;
   const endpoint = subscription.endpoint;
   await subscription.unsubscribe().catch(() => undefined);

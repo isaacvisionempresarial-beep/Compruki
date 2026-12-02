@@ -1,9 +1,6 @@
 import type { StoreOrder } from "@/lib/store-order";
 
-type DeliveryValue = Pick<StoreOrder, "customerName" | "phone" | "city" | "address" | "reference"> & {
-  department: string;
-  document: string;
-};
+type DeliveryValue = Pick<StoreOrder, "customerName" | "phone" | "city" | "address" | "reference"> & { department: string; document: string; };
 
 export function sameDelivery(current: StoreOrder, next: DeliveryValue) {
   return (

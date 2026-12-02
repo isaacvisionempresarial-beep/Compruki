@@ -6,12 +6,8 @@ export function orderTotal(lines: Array<Pick<CopyLine, "unitPrice" | "quantity">
 
 const DISPATCH_SHEET: OrderStatus[] = ["confirmado", "en_preparacion", "en_transporte"];
 
-export function dispatchSheetOrders<T extends { status: OrderStatus; number: string }>(orders: T[]) {
-  return orders.filter((order) => DISPATCH_SHEET.includes(order.status))
-    .sort((left, right) => right.number.localeCompare(left.number, "es"));
-}
+export function dispatchSheetOrders<T extends { status: OrderStatus; number: string }>(orders: T[]) { return orders.filter((order) => DISPATCH_SHEET.includes(order.status)) .sort((left, right) => right.number.localeCompare(left.number, "es")); }
 
-export function dispatchSheetText(orders: Array<CopyOrder & { status: OrderStatus }>) {
-  const rows = dispatchSheetOrders(orders);
+export function dispatchSheetText(orders: Array<CopyOrder & { status: OrderStatus }>) { const rows = dispatchSheetOrders(orders);
   return rows.length === 0 ? "" : rows.map((order) => dropiHandoffText(order)).join("\n\n---\n\n");
 }

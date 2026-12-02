@@ -6,6 +6,4 @@ export async function sendTeamInviteEmail(admin: ReturnType<typeof createAdminSu
   if (inviteError) {
     const { error: linkError } = await admin.auth.admin.generateLink({ type: "magiclink", email, options: { redirectTo } });
     const exists = inviteError.message.includes("already") || inviteError.message.includes("registered");
-    if (linkError) throw new Error(exists ? `La cuenta ya existe. Pídele que entre en ${siteUrl("/ingresar")}. (${linkError.message})` : inviteError.message);
-  }
-}
+    if (linkError) throw new Error(exists ? `La cuenta ya existe. Pídele que entre en ${siteUrl("/ingresar")}. (${linkError.message})` : inviteError.message); } }

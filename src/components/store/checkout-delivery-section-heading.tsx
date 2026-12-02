@@ -6,5 +6,4 @@ export function CheckoutDeliverySectionHeading() {
         Quién recibe
       </h2>
     </>
-  );
-}
+  ); }

@@ -1,12 +1,5 @@
-"use client";
-
-import { cx } from "@/lib/cx";
-import { BOT_FAQ_CATEGORIES, botPanelArea, botPanelCtrl, botPanelLabelCap } from "@/components/panel/whatsapp-bot-panel-styles";
-
-export function WhatsAppBotPanelFaqCreateFormFields() {
-  return (
-    <>
-      <div className="grid gap-1.5 sm:grid-cols-2">
+"use client"; import { cx } from "@/lib/cx"; import { BOT_FAQ_CATEGORIES, botPanelArea, botPanelCtrl, botPanelLabelCap } from "@/components/panel/whatsapp-bot-panel-styles";
+export function WhatsAppBotPanelFaqCreateFormFields() { return ( <><div className="grid gap-1.5 sm:grid-cols-2">
         <label className="block"><span className={botPanelLabelCap}>Categoría</span><select name="category" defaultValue="general" className={cx(botPanelCtrl, "mt-0.5")}>{BOT_FAQ_CATEGORIES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
         <label className="block"><span className={botPanelLabelCap}>Orden</span><input name="sortOrder" type="number" defaultValue={100} className={cx(botPanelCtrl, "mt-0.5")} /></label>
       </div>

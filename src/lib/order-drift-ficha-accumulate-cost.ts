@@ -5,7 +5,5 @@ export function createCostRemember() {
     const field = costBuckets.get(key) ?? { label, current: currentValue, stored: [] };
     if (!field.stored.includes(stored)) field.stored.push(stored);
     costBuckets.set(key, field);
-    return true;
-  };
-  return { costBuckets, remember };
-}
+    return true; };
+  return { costBuckets, remember }; }

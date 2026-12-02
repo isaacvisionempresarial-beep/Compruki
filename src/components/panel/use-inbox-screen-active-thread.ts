@@ -9,5 +9,4 @@ export type { UseInboxScreenActiveThreadInput } from "@/components/panel/use-inb
 
 export function useInboxScreenActiveThread(input: UseInboxScreenActiveThreadInput) {
   const context = useInboxScreenActiveContext({ conversations: input.conversations, activeId: input.activeId, bundle: input.bundle, crmFocusId: input.crmFocusId, setCrmFocusId: input.setCrmFocusId });
-  return { ...context, ...useInboxScreenActiveThreadRest(input, context), ...pickInboxActiveThreadPassthrough(input) };
-}
+  return { ...context, ...useInboxScreenActiveThreadRest(input, context), ...pickInboxActiveThreadPassthrough(input) }; }

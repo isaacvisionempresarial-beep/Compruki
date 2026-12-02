@@ -6,5 +6,4 @@ export function AgentBudgetConfigFormHeaderBar({ cost, budget }: { cost: number;
         <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, Math.round((cost / budget) * 100))}%` }} />
       </div>
     </div>
-  );
-}
+  ); }

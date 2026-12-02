@@ -5,9 +5,5 @@ import type { CartLine } from "@/components/store/cart-state";
 import { CartItemsEmpty } from "@/components/store/cart-items-empty";
 import { CartItemRow } from "@/components/store/cart-item-row";
 export type CartRow = { line: CartLine; product: PublicProduct | null };
-export function CartItemsSection({ rows, onRemove, onSetVariant, onSetQuantity }: { rows: CartRow[] } & Pick<ComponentProps<typeof CartItemRow>, "onRemove" | "onSetVariant" | "onSetQuantity">) {
-  if (rows.length === 0) return <CartItemsEmpty />;
-  return (
-    <ul className="space-y-2.5">{rows.map(({ line, product }, index) => <CartItemRow key={`${line.sku}:${line.variant}`} line={line} product={product} index={index} onRemove={onRemove} onSetVariant={onSetVariant} onSetQuantity={onSetQuantity} />)}</ul>
-  );
+export function CartItemsSection({ rows, onRemove, onSetVariant, onSetQuantity }: { rows: CartRow[] } & Pick<ComponentProps<typeof CartItemRow>, "onRemove" | "onSetVariant" | "onSetQuantity">) { if (rows.length === 0) return <CartItemsEmpty />; return ( <ul className="space-y-2.5">{rows.map(({ line, product }, index) => <CartItemRow key={`${line.sku}:${line.variant}`} line={line} product={product} index={index} onRemove={onRemove} onSetVariant={onSetVariant} onSetQuantity={onSetQuantity} />)}</ul> );
 }

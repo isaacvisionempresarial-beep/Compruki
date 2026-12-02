@@ -8,9 +8,5 @@ export const emptyInboxPressure = {
 export const emptyCrmPressure = { open: 0, overdue: 0, today: 0, high: 0, mine: 0 };
 
 export function buildOpsSnapshot(inboxReady: boolean, wa: typeof emptyInboxPressure, crm: typeof emptyCrmPressure): OpsSnapshot {
-  return {
-    inboxReady, unread: wa.unread, openChats: wa.openChats, freeChats: wa.freeChats, myChats: wa.myChats,
-    awaitingReply: wa.awaitingReply, urgentWindow: wa.urgentWindow, needsTemplate: wa.needsTemplate, botQueue: wa.botQueue,
-    openFollowups: crm.open, overdueFollowups: crm.overdue, todayFollowups: crm.today, highFollowups: crm.high, myFollowups: crm.mine,
-  };
+  return { inboxReady, unread: wa.unread, openChats: wa.openChats, freeChats: wa.freeChats, myChats: wa.myChats, awaitingReply: wa.awaitingReply, urgentWindow: wa.urgentWindow, needsTemplate: wa.needsTemplate, botQueue: wa.botQueue, openFollowups: crm.open, overdueFollowups: crm.overdue, todayFollowups: crm.today, highFollowups: crm.high, myFollowups: crm.mine, };
 }

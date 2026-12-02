@@ -6,9 +6,7 @@ export type MediaUpdate = {
   addImages: { bytes: Buffer; type: ProductImageType }[];
   video: Buffer | null;
   clearVideo: boolean;
-  removeIds: string[];
-};
+  removeIds: string[]; };
 
 export function emptyMedia(): MediaUpdate {
-  return { addImages: [], video: null, clearVideo: false, removeIds: [] };
-}
+  return { addImages: [], video: null, clearVideo: false, removeIds: [] }; }

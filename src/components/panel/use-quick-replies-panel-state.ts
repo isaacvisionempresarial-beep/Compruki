@@ -5,8 +5,7 @@ import { deleteTenantQuickReplyAction, upsertTenantQuickReplyAction, type BotPan
 
 const empty: BotPanelState = { error: null, ok: null };
 
-export function useQuickRepliesPanelState() {
-  const [saveState, saveAction, saving] = useActionState(upsertTenantQuickReplyAction, empty);
+export function useQuickRepliesPanelState() { const [saveState, saveAction, saving] = useActionState(upsertTenantQuickReplyAction, empty);
   const [deleteState, deleteAction, deleting] = useActionState(deleteTenantQuickReplyAction, empty);
   const [editingId, setEditingId] = useState<string | null>(null);
   return { saveAction, saving, deleteAction, deleting, editingId, setEditingId, flash: saveState.ok || deleteState.ok, error: saveState.error || deleteState.error };

@@ -1,5 +1,4 @@
-export function slugifyRoleKey(label: string) {
-  const base = label
+export function slugifyRoleKey(label: string) { const base = label
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
@@ -7,5 +6,4 @@ export function slugifyRoleKey(label: string) {
     .replace(/^_+|_+$/g, "")
     .slice(0, 40);
   if (base.length >= 2 && /^[a-z]/.test(base)) return base;
-  return `rol_${Date.now().toString(36)}`;
-}
+  return `rol_${Date.now().toString(36)}`; }

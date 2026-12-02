@@ -4,12 +4,8 @@ import { type InboxAssignee, type InboxTemplateOption } from "@/server/whatsapp-
 
 type Session = ReturnType<typeof useInboxScreenSession>; type Navigation = ReturnType<typeof useInboxScreenNavigation>; type ActiveThread = ReturnType<typeof useInboxScreenActiveThread>;
 
-export type BuildInboxScreenLayoutThreadInput = {
-  actorUserId: string; assignees: InboxAssignee[];
-  businessPhoneLabel?: string;
-  templates?: InboxTemplateOption[];
+export type BuildInboxScreenLayoutThreadInput = { actorUserId: string; assignees: InboxAssignee[];
+  businessPhoneLabel?: string; templates?: InboxTemplateOption[];
   quickReplies?: InboxQuickReply[];
-  session: Session;
-  navigation: Navigation;
-  activeThread: ActiveThread;
+  session: Session; navigation: Navigation; activeThread: ActiveThread;
 };

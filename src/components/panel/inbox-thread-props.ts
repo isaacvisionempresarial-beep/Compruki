@@ -5,12 +5,8 @@ import type { InboxThreadCrmProps } from "@/components/panel/inbox-thread-props-
 /** Props del hilo activo (sin envoltorio de panel ni `active` obligatorio). */
 export type InboxThreadBodyProps = InboxThreadCrmProps & InboxThreadComposerProps;
 
-export type InboxThreadActiveProps = InboxThreadBodyProps & {
-  active: InboxConversation;
-};
+export type InboxThreadActiveProps = InboxThreadBodyProps & { active: InboxConversation; };
 
 export type InboxThreadPanelProps = InboxThreadBodyProps & {
-  activeId: string | null;
-  mobilePane: "list" | "thread";
-  active: InboxConversation | null;
-};
+  activeId: string | null; mobilePane: "list" | "thread";
+  active: InboxConversation | null; };

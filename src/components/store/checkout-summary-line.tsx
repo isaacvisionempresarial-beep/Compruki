@@ -7,6 +7,4 @@ export function CheckoutSummaryLine({ line, product }: CheckoutPayableRow) {
     <li className="text-xs">
       <LinePhotos sku={line.sku} title={product?.title ?? line.sku} images={product?.images ?? []} />
       <CheckoutSummaryLineRow line={line} product={product} />
-    </li>
-  );
-}
+    </li>); }

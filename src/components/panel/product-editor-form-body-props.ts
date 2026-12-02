@@ -6,11 +6,6 @@ type ProductEditorForm = ReturnType<typeof useProductEditorForm>;
 
 export type ProductEditorFormBodyProps = {
   product: ProductEditorProps["product"];
-  form: ProductEditorForm;
-  media: ProductEditorMediaBindings;
-  canManageCommerce: boolean;
-  storedLines: ProductEditorProps["storedLines"];
-  costPreview: string;
-  error: string | null | undefined;
-  pending: boolean;
-};
+  form: ProductEditorForm; media: ProductEditorMediaBindings;
+  canManageCommerce: boolean; storedLines: ProductEditorProps["storedLines"];
+  costPreview: string; error: string | null | undefined; pending: boolean; };

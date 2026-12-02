@@ -1,7 +1,4 @@
-import { describe, expect, it } from "vitest";
-import { attentionSheetText } from "@/lib/store-order";
-import { order } from "@/lib/commerce-rules-fixtures";
-import { expectText } from "@/lib/commerce-rules-expect-text";
+import { describe, expect, it } from "vitest"; import { attentionSheetText } from "@/lib/store-order"; import { order } from "@/lib/commerce-rules-fixtures"; import { expectText } from "@/lib/commerce-rules-expect-text";
 describe("cierre de pedidos", () => {
   it("el aviso para copiar trae el mensaje y no el celular", () => {
     const delivered = order({ status: "entregado", number: "P-2020", id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd", collected: true, providerRef: "DP-20" });

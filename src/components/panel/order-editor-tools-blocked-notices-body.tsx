@@ -4,11 +4,7 @@ import { OrderEditorToolsBlockedResolve } from "@/components/panel/order-editor-
 import type { StoreOrder } from "@/lib/store-order";
 
 export function OrderEditorToolsBlockedNoticesBody({ order, confirmBlocked, resolveBlocked }: { order: StoreOrder; confirmBlocked: string | null; resolveBlocked: string | null }) {
-  return (
-    <>
-      <OrderEditorToolsBlockedConfirm order={order} confirmBlocked={confirmBlocked} />
+  return ( <> <OrderEditorToolsBlockedConfirm order={order} confirmBlocked={confirmBlocked} />
       <OrderEditorToolsBlockedPrepare order={order} />
       <OrderEditorToolsBlockedResolve order={order} resolveBlocked={resolveBlocked} />
-    </>
-  );
-}
+    </> ); }

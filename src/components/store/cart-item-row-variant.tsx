@@ -6,5 +6,4 @@ export function CartItemRowVariant({ line, product, onSetVariant }: Props) {
     <label className="block text-xs font-semibold">{product.sizeKind === "tamano" ? "Tamaño" : "Talla"}
       <CartItemRowVariantSelect line={line} product={product} onSetVariant={onSetVariant} />
     </label>
-  );
-}
+  ); }

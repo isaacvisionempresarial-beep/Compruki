@@ -6,5 +6,4 @@ export function ProductGalleryNote({ count }: { count: number }) {
         : count === 1 ? "Foto del catálogo, completa. Amplía para verla mejor. Verla no cambia el precio publicado ni crea un pedido."
           : "Cuando haya foto revisada, aparece aquí."}
     </p>
-  );
-}
+  ); }

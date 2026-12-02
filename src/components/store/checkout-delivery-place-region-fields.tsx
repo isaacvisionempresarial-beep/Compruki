@@ -6,5 +6,4 @@ export function CheckoutDeliveryPlaceRegionFields({ department, setDepartment, c
       <CheckoutDeliveryPlaceDepartment department={department} setDepartment={setDepartment} setCity={setCity} />
       <CheckoutDeliveryPlaceCityField department={department} city={city} setCity={setCity} cities={cities} />
     </>
-  );
-}
+  ); }

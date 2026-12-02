@@ -4,11 +4,6 @@ export const COLOMBIA_DEPARTMENTS = [
   "Casanare", "Cauca", "Cesar", "Chocó", "Córdoba", "Cundinamarca", "Guainía", "Guaviare",
   "Huila", "La Guajira", "Magdalena", "Meta", "Nariño", "Norte de Santander", "Putumayo",
   "Quindío", "Risaralda", "San Andrés y Providencia", "Santander", "Sucre", "Tolima",
-  "Valle del Cauca", "Vaupés", "Vichada",
-] as const;
-
+  "Valle del Cauca", "Vaupés", "Vichada", ] as const;
 export type ColombiaDepartment = (typeof COLOMBIA_DEPARTMENTS)[number];
-
-export const EXTRA_DEPARTMENTS: Record<string, readonly string[]> = {
-  "Bogotá D.C.": ["Bogotá"],
-};
+export const EXTRA_DEPARTMENTS: Record<string, readonly string[]> = { "Bogotá D.C.": ["Bogotá"], };

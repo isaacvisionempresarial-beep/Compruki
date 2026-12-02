@@ -1,14 +1,4 @@
 import { fichaDrift, fichaDriftNote, storedSkuLines } from "@/lib/order-drift";
 import { catalogDriftExtras } from "@/lib/order-sku-cost-catalog-block-extras";
 import type { Order, Product } from "@/lib/order-sku-cost-catalog-block-types";
-export function catalogDriftBlock(product: Product, orders: Order[]) {
-  const figures = { cost: product.cost, shipping: product.shipping, commissions: product.commissions };
-  const drift = fichaDrift(storedSkuLines(orders, product.sku), { price: product.price, ...figures });
-  const note = fichaDriftNote(drift, product.price);
-  if (!note) return [];
-  const numbers = [...new Set([...drift.priceNumbers, ...drift.costNumbers])];
-  return [
-    product.title + " (" + product.sku + ")", note, ...catalogDriftExtras(product, orders, figures),
-    numbers.length > 0 ? "Pedidos: " + numbers.join(", ") + "." : "",
-  ];
-}
+export function catalogDriftBlock(product: Product, orders: Order[]) { const figures = { cost: product.cost, shipping: product.shipping, commissions: product.commissions }; const drift = fichaDrift(storedSkuLines(orders, product.sku), { price: product.price, ...figures }); const note = fichaDriftNote(drift, product.price); if (!note) return []; const numbers = [...new Set([...drift.priceNumbers, ...drift.costNumbers])]; return [ product.title + " (" + product.sku + ")", note, ...catalogDriftExtras(product, orders, figures), numbers.length > 0 ? "Pedidos: " + numbers.join(", ") + "." : "", ]; }

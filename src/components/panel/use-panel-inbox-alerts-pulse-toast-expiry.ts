@@ -8,5 +8,4 @@ export function usePanelInboxAlertsPulseToastExpiry(toast: PanelInboxPulseLatest
     if (!toast) return;
     const id = window.setTimeout(() => setToast(null), 10_000);
     return () => window.clearTimeout(id);
-  }, [toast, setToast]);
-}
+  }, [toast, setToast]); }

@@ -7,5 +7,4 @@ export function ordersListRowDerived(order: StoreOrder, sizeGuides: SizeGuide[],
   const costNote = costDriftNote(costDrift(order, costGuides));
   const copyNote = orderCostCopyNote(order, costGuides);
   const hold = drift || costNote ? accountHoldNote(order.status) : "";
-  return { notes, drift, costNote, copyNote, hold };
-}
+  return { notes, drift, costNote, copyNote, hold }; }

@@ -6,5 +6,4 @@ export async function loadAgentsSideParts(parsed: ReturnType<typeof parseAgentsP
     listDraftableProducts(), parsed.selectedSku ? getContentDraftPreview(parsed.selectedSku) : Promise.resolve(null),
     listContentDrafts(parsed.selectedSku || undefined), parsed.intent ? routeTask(parsed.intent) : Promise.resolve(null),
   ]);
-  return { products, packed, saved, central };
-}
+  return { products, packed, saved, central }; }

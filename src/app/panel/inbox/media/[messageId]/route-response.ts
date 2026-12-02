@@ -6,5 +6,4 @@ export function mediaResponse(bytes: ArrayBuffer, mimeType: string, cached: bool
       "X-Content-Type-Options": "nosniff",
       "X-Compruki-Media-Cache": cached ? "hit" : "miss",
     },
-  });
-}
+  }); }

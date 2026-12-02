@@ -7,11 +7,6 @@ export function useInboxScreenSessionTransientState(initialActiveId: UseInboxScr
   const [phoneCopied, setPhoneCopied] = useState(false); const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const [mobilePane, setMobilePane] = useState<"list" | "thread">(initialActiveId ? "thread" : "list");
   const [queueNotice, setQueueNotice] = useState<string | null>(null); const [brokenMediaIds, setBrokenMediaIds] = useState<Record<string, true>>({});
-  const activeStampRef = useRef(""); const prevActiveForStampRef = useRef<string | null>(null);
-  const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
+  const activeStampRef = useRef(""); const prevActiveForStampRef = useRef<string | null>(null); const openFromNoticeRef = useRef<(conversationId: string) => void>(() => undefined);
 
-  return {
-    phoneCopied, setPhoneCopied, copiedMsgId, setCopiedMsgId, mobilePane, setMobilePane, queueNotice, setQueueNotice,
-    brokenMediaIds, setBrokenMediaIds, activeStampRef, prevActiveForStampRef, openFromNoticeRef,
-  };
-}
+  return { phoneCopied, setPhoneCopied, copiedMsgId, setCopiedMsgId, mobilePane, setMobilePane, queueNotice, setQueueNotice, brokenMediaIds, setBrokenMediaIds, activeStampRef, prevActiveForStampRef, openFromNoticeRef, }; }

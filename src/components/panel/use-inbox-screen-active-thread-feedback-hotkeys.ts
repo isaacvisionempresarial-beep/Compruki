@@ -9,5 +9,4 @@ export type { UseInboxScreenActiveThreadFeedbackHotkeysInput } from "@/component
 export function useInboxScreenActiveThreadFeedbackHotkeys(input: UseInboxScreenActiveThreadFeedbackHotkeysInput) {
   const { feedbackError, feedbackOk, feedbackOkIsWarn } = inboxFeedback(input);
   useInboxHotkeys(input);
-  return { feedbackError, feedbackOk, feedbackOkIsWarn };
-}
+  return { feedbackError, feedbackOk, feedbackOkIsWarn }; }

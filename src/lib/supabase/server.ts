@@ -4,10 +4,5 @@ import { supabaseAnonKey, supabaseUrl } from "@/lib/supabase/env";
 
 export async function createServerSupabase() {
   const cookieStore = await cookies();
-  return createServerClient(supabaseUrl(), supabaseAnonKey(), {
-    cookies: {
-      getAll() { return cookieStore.getAll(); },
-      setAll(cookiesToSet) { try { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); } catch { /* Server Component: el proxy refresca la sesión. */ } },
-    },
-  });
+  return createServerClient(supabaseUrl(), supabaseAnonKey(), { cookies: { getAll() { return cookieStore.getAll(); }, setAll(cookiesToSet) { try { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); } catch { /* Server Component: el proxy refresca la sesión. */ } }, }, });
 }

@@ -6,5 +6,4 @@ export function DispatchSheetEmpty() {
         En este período no hay pedidos en curso para copiar. Los pendientes siguen en Por atender.
       </p>
     </div>
-  );
-}
+  ); }

@@ -7,5 +7,4 @@ export function resolvePhotoCarouselProps(raw: PhotoCarouselProps) {
     openLabel: raw.openLabel ?? D.openLabel, openTitle: raw.openTitle ?? D.openTitle,
     photoTitle: raw.photoTitle ?? D.photoTitle, moveTitle: raw.moveTitle ?? D.moveTitle, brokenNote: raw.brokenNote ?? D.brokenNote,
     priority: raw.priority ?? false, compact: raw.compact ?? false, dense: raw.dense ?? false,
-  };
-}
+  }; }

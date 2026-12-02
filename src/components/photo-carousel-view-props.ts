@@ -8,5 +8,4 @@ export type PhotoCarouselViewProps = {
   nav: PhotoCarouselViewNav;
   count: number;
   failed: Record<string, true>;
-  onError: (key: string) => void;
-};
+  onError: (key: string) => void; };

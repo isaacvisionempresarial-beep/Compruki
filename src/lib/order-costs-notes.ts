@@ -1,5 +1,4 @@
-export {
-  accountHoldNote,
+export { accountHoldNote,
   catalogCostQueueNote,
   collectionAmountSummary,
   collectionMarkSummary,

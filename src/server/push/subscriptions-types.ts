@@ -7,7 +7,4 @@ export type PushSubscriptionRecord = {
   auth: string;
 };
 
-export type BrowserPushSubscription = {
-  endpoint: string;
-  keys?: { p256dh?: string; auth?: string };
-};
+export type BrowserPushSubscription = { endpoint: string; keys?: { p256dh?: string; auth?: string }; };

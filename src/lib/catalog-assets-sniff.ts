@@ -6,5 +6,4 @@ export function sniffImage(bytes: Uint8Array): ProductImageType | null {
   if (has(0, 0xff, 0xd8, 0xff)) return "image/jpeg";
   if (has(0, 0x89, 0x50, 0x4e, 0x47)) return "image/png";
   if (has(0, 0x52, 0x49, 0x46, 0x46) && has(8, 0x57, 0x45, 0x42, 0x50)) return "image/webp";
-  return null;
-}
+  return null; }

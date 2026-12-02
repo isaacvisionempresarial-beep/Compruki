@@ -6,5 +6,4 @@ export function StoreShellHeaderProductNav({ showBenefits }: { showBenefits: boo
       <a href="#detalles" title="Ir ahí no cambia el precio publicado ni crea un pedido." className="text-muted hover:text-accent-strong">Detalles</a>
       <a href="#preguntas" title="Ir ahí no cambia el precio publicado ni crea un pedido." className="text-muted hover:text-accent-strong">Preguntas</a>
     </nav>
-  );
-}
+  ); }

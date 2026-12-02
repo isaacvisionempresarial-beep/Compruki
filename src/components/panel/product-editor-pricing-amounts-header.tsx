@@ -7,5 +7,4 @@ export function ProductEditorPricingAmountsHeader({ margin }: { margin: number |
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Precio y estado</p>
       <p className={cx("text-sm font-bold tabular-nums", margin !== null && margin < 0 ? "text-warning" : "text-accent-strong")}>Margen {margin === null ? "—" : formatCop(margin)}</p>
     </div>
-  );
-}
+  ); }

@@ -1,5 +1,4 @@
-import type { PublicProduct } from "@/server/catalog-store";
-import { highlightPieces } from "@/components/store/product-screen-shared";
+import type { PublicProduct } from "@/server/catalog-store"; import { highlightPieces } from "@/components/store/product-screen-shared";
 import { productScreenDescription, productScreenSlides } from "@/components/store/use-product-screen-derived-parts";
 
 export function productScreenDerived(product: PublicProduct, variant: string, cartQty: number, quantity: number) {

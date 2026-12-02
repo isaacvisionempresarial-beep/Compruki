@@ -3,14 +3,10 @@ import type { WhatsAppTemplateInfo } from "@/server/whatsapp/meta-client";
 
 export type WhatsAppTemplateRow = WhatsAppTemplateInfo;
 
-export type WhatsAppActionState = {
-  error: string | null;
+export type WhatsAppActionState = { error: string | null;
   ok: string | null;
   connection: WhatsAppConnectionState | null;
   templates: WhatsAppTemplateRow[];
-  recent: RecentWaMessage[];
-};
+  recent: RecentWaMessage[]; };
 
-export function emptyWhatsAppActionState(): WhatsAppActionState {
-  return { error: null, ok: null, connection: null, templates: [], recent: [] };
-}
+export function emptyWhatsAppActionState(): WhatsAppActionState { return { error: null, ok: null, connection: null, templates: [], recent: [] }; }

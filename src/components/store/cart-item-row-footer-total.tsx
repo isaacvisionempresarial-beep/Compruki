@@ -7,5 +7,4 @@ export function CartItemRowFooterTotal({ quantity, unit, lineTotal }: { quantity
       <span className="store-display text-lg font-extrabold tabular-nums">{lineTotal === null ? "—" : formatCop(lineTotal)}</span>
       {unit !== null && quantity > 1 ? <span className="mt-0.5 block text-[11px] text-muted">{quantity} × {formatCop(unit)}</span> : null}
     </p>
-  );
-}
+  ); }

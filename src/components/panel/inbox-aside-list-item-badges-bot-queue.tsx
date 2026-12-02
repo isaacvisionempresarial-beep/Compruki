@@ -4,10 +4,7 @@ export function InboxAsideListItemBadgesBotQueue({ item }: { item: InboxConversa
   if (!item.botQueue) return null;
   return (
     <span
-      className="rounded-[4px] bg-warning-tint px-1 text-[9px] font-bold text-warning"
-      title={item.botQueue === "escalated" ? "Bot escaló a CRM — tomar chat" : "Bot en handoff — tomar chat"}
-    >
+      className="rounded-[4px] bg-warning-tint px-1 text-[9px] font-bold text-warning" title={item.botQueue === "escalated" ? "Bot escaló a CRM — tomar chat" : "Bot en handoff — tomar chat"} >
       {item.botQueue === "escalated" ? "Escalado" : "Handoff"}
-    </span>
-  );
+    </span> );
 }

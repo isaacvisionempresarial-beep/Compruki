@@ -8,5 +8,4 @@ export function useCustomersScreenStateFilterCounts(openTasks: UseCustomersScree
   return useMemo(
     () => computeCrmBoardCounts(openTasks, actorUserId, today, boardBadges),
     [openTasks, actorUserId, today, boardBadges],
-  );
-}
+  ); }

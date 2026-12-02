@@ -6,5 +6,4 @@ export function useAccountProfileState(displayName: string, phone: string, email
   const [state, action, pending] = useActionState(customerSaveProfileAction, initial);
   const [nameValue, setNameValue] = useState(displayName), [phoneValue, setPhoneValue] = useState(phone), [notifyMail, setNotifyMail] = useState(emailOrderUpdates);
   useEffect(() => { setNameValue(displayName); setPhoneValue(phone); setNotifyMail(emailOrderUpdates); }, [displayName, phone, emailOrderUpdates]);
-  return { state, action, pending, nameValue, setNameValue, phoneValue, setPhoneValue, notifyMail, setNotifyMail };
-}
+  return { state, action, pending, nameValue, setNameValue, phoneValue, setPhoneValue, notifyMail, setNotifyMail }; }

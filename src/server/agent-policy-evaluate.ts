@@ -7,6 +7,4 @@ export async function evaluateAgentPolicy(agentId: string): Promise<AgentPolicy>
   try {
     return await runEvaluateAgentPolicy(agentId);
   } catch {
-    return agentPolicyVerifyError(agentId, "config");
-  }
-}
+    return agentPolicyVerifyError(agentId, "config"); } }

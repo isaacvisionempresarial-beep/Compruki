@@ -8,5 +8,4 @@ import type { CatalogCostFormProps } from "@/components/panel/order-panel-money-
 
 export function useCatalogCostForm({ order, guides }: Pick<CatalogCostFormProps, "order" | "guides">) {
   const [costState, costAction, costPending] = useActionState(applyCatalogCostAction, initialState);
-  return { costState, costAction, costPending, derived: catalogCostFormDerived(order, guides) };
-}
+  return { costState, costAction, costPending, derived: catalogCostFormDerived(order, guides) }; }

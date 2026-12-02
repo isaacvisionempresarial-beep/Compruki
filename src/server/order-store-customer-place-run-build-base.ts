@@ -6,6 +6,4 @@ export function placedOrderBase(checkout: CheckoutInput, orderId: string, number
     id: orderId, number, idempotencyKey: checkout.idempotencyKey, viewToken: randomUUID(),
     status: "pendiente_confirmacion" as const, collected: false, createdAt, customerName, phone: normalizePhone(checkout.phone),
     ...(document ? { document } : {}),
-    city: checkout.city.trim(), department: checkout.department.trim().replace(/\s+/g, " "), address: checkout.address.trim(), reference: checkout.reference.trim(),
-  };
-}
+    city: checkout.city.trim(), department: checkout.department.trim().replace(/\s+/g, " "), address: checkout.address.trim(), reference: checkout.reference.trim(), }; }

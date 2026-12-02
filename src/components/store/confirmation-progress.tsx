@@ -9,5 +9,4 @@ export { deliveryFollowUp, nextStepCopy } from "@/components/store/confirmation-
 
 export function OrderProgress({ order, sizes }: { order: CustomerOrder; sizes: CustomerSizeChoice[] }) {
   if (!customerSteps(order.status)) return <OrderProgressNote order={order} />;
-  return <OrderProgressSteps order={order} sizes={sizes} />;
-}
+  return <OrderProgressSteps order={order} sizes={sizes} />; }

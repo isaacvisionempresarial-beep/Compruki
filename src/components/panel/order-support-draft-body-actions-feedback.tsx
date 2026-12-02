@@ -7,5 +7,4 @@ export function OrderSupportDraftBodyActionsFeedback({ copied, waHref }: { copie
       {copied === "ok" ? <p role="status" className="text-xs text-accent-strong">Listo para pegarlo. Desde aquí no se envía ni se resuelve.</p> : null}
       {copied === "fail" ? <p role="alert" className="text-xs text-danger">No se pudo copiar.</p> : null}
     </>
-  );
-}
+  ); }

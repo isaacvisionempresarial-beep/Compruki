@@ -6,8 +6,5 @@ export async function insertFollowupWithProColumns(input: {
   tenantId: string; phone: string; stage: FollowupStageId; base: Record<string, unknown>; assignedTo: string; dueAt: string | null; priority: FollowupPriority;
 }) {
   const withPro = { ...input.base, assigned_to: input.assignedTo, due_at: input.dueAt, priority: input.priority };
-  const proInsert = await createAdminSupabase().from("followup_tasks").insert(withPro).select("id").single();
-  if (proInsert.error) return { error: proInsert.error };
-  const sync = await syncInboxStageByPhone(input.tenantId, input.phone, input.stage);
-  return { error: null as null, id: proInsert.data?.id ? String(proInsert.data.id) : null, syncWarning: sync.error ? "Seguimiento creado; no se pudo espejar la etapa al Inbox." : null };
+  const proInsert = await createAdminSupabase().from("followup_tasks").insert(withPro).select("id").single(); if (proInsert.error) return { error: proInsert.error }; const sync = await syncInboxStageByPhone(input.tenantId, input.phone, input.stage); return { error: null as null, id: proInsert.data?.id ? String(proInsert.data.id) : null, syncWarning: sync.error ? "Seguimiento creado; no se pudo espejar la etapa al Inbox." : null };
 }

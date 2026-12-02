@@ -5,11 +5,7 @@ import { DashboardProductRowSources } from "@/components/panel/dashboard-product
 type Props = Pick<DashboardProductRowProps, "row" | "storeInPeriod" | "storeOrders" | "priceGuides" | "costGuides">;
 
 export function DashboardProductRowMain({ row, storeInPeriod, storeOrders, priceGuides, costGuides }: Props) {
-  return (
-    <div className="min-w-0">
-      <p className="text-base font-bold">{row.title}</p><p className="mt-1 text-xs text-muted">{row.sku}</p>
+  return ( <div className="min-w-0"><p className="text-base font-bold">{row.title}</p><p className="mt-1 text-xs text-muted">{row.sku}</p>
       <DashboardProductRowNotes row={row} storeInPeriod={storeInPeriod} storeOrders={storeOrders} priceGuides={priceGuides} costGuides={costGuides} />
       <DashboardProductRowSources sources={row.sources} />
-    </div>
-  );
-}
+    </div> ); }

@@ -7,5 +7,4 @@ import type { InboxComposerActionFn } from "@/components/panel/inbox-composer-pr
 export type InboxComposerQuickRepliesProps = {
   active: InboxConversation; drafting: boolean; draftAction: InboxComposerActionFn; maybeSignalTyping: () => void; shownOrders: PhoneOrderChip[];
   setDraft: Dispatch<SetStateAction<string>>; quickCategory: QuickReplyCategory | ""; setQuickCategory: Dispatch<SetStateAction<QuickReplyCategory | "">>;
-  quickReplyId: string; setQuickReplyId: Dispatch<SetStateAction<string>>; quickReplies: InboxQuickReply[];
-};
+  quickReplyId: string; setQuickReplyId: Dispatch<SetStateAction<string>>; quickReplies: InboxQuickReply[]; };

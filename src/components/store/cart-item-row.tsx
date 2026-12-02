@@ -6,5 +6,4 @@ export function CartItemRow({ line, product, index, onRemove, onSetVariant, onSe
     <li className="store-rise elevate-1 overflow-hidden rounded-[18px] border border-line bg-card" style={{ animationDelay: `${Math.min(index, 6) * 45}ms` }}>
       <CartItemRowBody line={line} product={product} onRemove={onRemove} onSetVariant={onSetVariant} onSetQuantity={onSetQuantity} />
     </li>
-  );
-}
+  ); }

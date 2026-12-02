@@ -7,5 +7,4 @@ export function AgentsScreenHistory({ recentRuns }: { recentRuns: AgentCenterVie
       <p className="mt-6 text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Historial</p>
       <AgentsRunsPanel recentRuns={recentRuns} />
     </>
-  );
-}
+  ); }

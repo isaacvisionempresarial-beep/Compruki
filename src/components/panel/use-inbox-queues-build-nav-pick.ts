@@ -6,12 +6,7 @@ import { useInboxQueuesNavQueue } from "@/components/panel/use-inbox-queues-buil
 import type { UseInboxQueuesBuildNavPickProps } from "@/components/panel/use-inbox-queues-build-nav-pick-props";
 
 export function useInboxQueuesBuildNavPick(props: UseInboxQueuesBuildNavPickProps) {
-  const { activeId } = props;
-  const { navIsCrm, replyFilter, navQueue } = useInboxQueuesNavQueue(props);
-  const { next: nextReply, prev: prevReply } = useMemo(
-    () => pickAdjacentInQueue(navQueue, activeId),
-    [navQueue, activeId],
-  );
+  const { activeId } = props; const { navIsCrm, replyFilter, navQueue } = useInboxQueuesNavQueue(props);
+  const { next: nextReply, prev: prevReply } = useMemo( () => pickAdjacentInQueue(navQueue, activeId), [navQueue, activeId], );
 
-  return { navIsCrm, replyFilter, navQueue, nextReply, prevReply };
-}
+  return { navIsCrm, replyFilter, navQueue, nextReply, prevReply }; }

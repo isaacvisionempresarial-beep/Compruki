@@ -4,8 +4,5 @@ export function clipDraftField(value: FormDataEntryValue | null, fallback: unkno
 }
 
 export function draftReviewSchemaHint(message: string): string | null {
-  if (message.includes("review_status") || message.includes("schema cache")) {
-    return "Falta review_status. Ejecuta supabase/migrations/007_content_draft_review.sql.";
-  }
-  return null;
+  return message.includes("review_status") || message.includes("schema cache") ? "Falta review_status. Ejecuta supabase/migrations/007_content_draft_review.sql." : null;
 }

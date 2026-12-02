@@ -1,9 +1,4 @@
-"use client";
-
-import { dropiHandoffText, type StoreOrder } from "@/lib/store-order";
-import { DispatchSheetRowActions } from "@/components/panel/orders-dispatch-sheet-row-actions";
-import { OrdersDispatchSheetRowInfo } from "@/components/panel/orders-dispatch-sheet-row-info";
-
+"use client"; import { dropiHandoffText, type StoreOrder } from "@/lib/store-order"; import { DispatchSheetRowActions } from "@/components/panel/orders-dispatch-sheet-row-actions"; import { OrdersDispatchSheetRowInfo } from "@/components/panel/orders-dispatch-sheet-row-info";
 export function DispatchSheetRow({ order, copiedId, failedId, onCopy }: { order: StoreOrder; copiedId: string | null; failedId: string | null; onCopy: (id: string, value: string) => void }) {
   return (
     <li className="elevate-1 rounded-[14px] border border-line bg-card px-3 py-2.5">

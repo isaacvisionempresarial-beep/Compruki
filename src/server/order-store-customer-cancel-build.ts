@@ -5,6 +5,5 @@ const SUMMARY = "Canceló su pedido antes de la confirmación. Deja de sumar en 
 export function buildCancelledByCustomer(current: StoreOrder, cancelled: StoreOrder, customerReason: string): StoreOrder {
   const event = { id: newHistoryEventId(), at: bogotaNow(), actorName: current.customerName, summary: SUMMARY };
   const order: StoreOrder = { ...cancelled, customerReason, history: [event, ...current.history] };
-  delete order.customerNotifiedAt;
-  return order;
+  delete order.customerNotifiedAt; return order;
 }

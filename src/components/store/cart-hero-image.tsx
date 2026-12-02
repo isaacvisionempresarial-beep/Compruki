@@ -5,7 +5,5 @@ export function CartHeroImage() {
       <img
         src="/store/cart-hero.jpg?v=2" alt="" width={640} height={360} decoding="async"
         className="h-28 w-full rounded-[16px] object-cover object-center ring-1 ring-line/80 sm:h-32"
-      />
-    </div>
-  );
+      /></div> );
 }

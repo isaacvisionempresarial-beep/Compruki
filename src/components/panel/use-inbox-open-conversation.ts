@@ -9,5 +9,4 @@ export type { UseInboxOpenConversationInput } from "@/components/panel/use-inbox
 /** Apertura de chats, colas CRM/presión y atajo desde aviso de llegada. */
 export function useInboxOpenConversation(input: UseInboxOpenConversationInput) {
   const openConversation = buildOpenConversation(input);
-  return { openConversation, ...createInboxOpenConversationNav(input, openConversation) };
-}
+  return { openConversation, ...createInboxOpenConversationNav(input, openConversation) }; }

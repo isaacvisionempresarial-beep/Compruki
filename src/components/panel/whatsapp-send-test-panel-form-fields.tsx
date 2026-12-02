@@ -1,8 +1,4 @@
-import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions";
-import { area, ctrl, labelCap } from "@/components/panel/whatsapp-screen-shared";
-
-export function WhatsAppSendTestFormFields({ templates }: { templates: WhatsAppTemplateRow[] }) {
-  return (<>
+import type { WhatsAppTemplateRow } from "@/server/whatsapp-actions"; import { area, ctrl, labelCap } from "@/components/panel/whatsapp-screen-shared"; export function WhatsAppSendTestFormFields({ templates }: { templates: WhatsAppTemplateRow[] }) { return (<>
       <label className="grid gap-0.5"><span className={labelCap}>Texto</span><textarea name="body" rows={2} placeholder="Hola, te escribimos desde Compruki…" className={area} /></label>
 
       <div className="grid gap-1.5 sm:grid-cols-3">
@@ -11,5 +7,4 @@ export function WhatsAppSendTestFormFields({ templates }: { templates: WhatsAppT
         <label className="grid gap-0.5"><span className={labelCap}>Idioma</span><input name="language" defaultValue="es" placeholder="es" className={ctrl} /></label>
         <label className="grid gap-0.5"><span className={labelCap}>Vars |</span><input name="templateValues" placeholder="Juan|Pedido 1234" className={ctrl} /></label>
       </div>
-    </>);
-}
+    </>); }

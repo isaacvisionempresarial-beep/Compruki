@@ -8,5 +8,4 @@ export function useCartAccountPersist(ready: boolean, lines: CartLine[], account
   useEffect(() => {
     if (!ready) return; if (skipPersist.current) { skipPersist.current = false; return; }
     writeStoredLines(lines); if (accountLinked) void persistCustomerCartAction(JSON.stringify(lines));
-  }, [lines, ready, accountLinked, skipPersist]);
-}
+  }, [lines, ready, accountLinked, skipPersist]); }

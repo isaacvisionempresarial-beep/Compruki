@@ -1,8 +1,7 @@
 import { countOrdersByStatusColumn } from "@/server/pg-persistence";
 import { readOrders } from "@/server/order-store-io";
 
-/** Conteos por estado vía columnas 028; si falta migración, cuenta en memoria. */
-export async function countOrdersByStatus() {
+export async function countOrdersByStatus() { // Conteos por estado vía columnas 028; si falta migración, cuenta en memoria.
   const fromColumns = await countOrdersByStatusColumn();
   if (fromColumns) return fromColumns;
   const map = new Map<string, number>();

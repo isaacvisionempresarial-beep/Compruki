@@ -7,8 +7,5 @@ export function buildInboxScreenProps({ data, initialFilter }: PageLoad, accessR
     tableReady: data.tableReady, initialConversations: data.conversations, initialActiveId: data.activeId,
     initialMessages: data.messages, initialActiveOrders: data.activeOrders, initialActiveOrderExtra: data.activeOrderExtra,
     initialActiveFollowup: data.activeFollowup, initialActiveFollowups: data.activeFollowups,
-    initialCrmById: data.crmById, assignees: data.assignees, templates: data.templates, actorUserId: data.actorUserId,
-    roleLabel: data.roleLabel || accessRoleLabel, bootError: data.bootError, businessPhoneLabel: data.businessPhoneLabel,
-    initialFilter, filterBadges: data.filterBadges, quickReplies: data.quickReplies,
-  };
+    initialCrmById: data.crmById, assignees: data.assignees, templates: data.templates, actorUserId: data.actorUserId, roleLabel: data.roleLabel || accessRoleLabel, bootError: data.bootError, businessPhoneLabel: data.businessPhoneLabel, initialFilter, filterBadges: data.filterBadges, quickReplies: data.quickReplies, };
 }

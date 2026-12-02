@@ -1,6 +1,5 @@
 export { orderGrid, queueGrid, ORDER_SPANS } from "@/components/panel/orders-screen-shared-constants";
-export {
-  matchesOrder,
+export { matchesOrder,
   emptyListMessage,
   workQueues,
   rowWarnings,

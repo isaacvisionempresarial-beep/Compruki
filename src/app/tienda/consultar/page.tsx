@@ -6,10 +6,7 @@ const lookupDescription =
 
 export const metadata: Metadata = {
   title: "Consultar pedido", description: lookupDescription, robots: { index: false, follow: false },
-  openGraph: { title: "Consultar pedido · COMPRUKI", description: lookupDescription, url: "/tienda/consultar" },
-  twitter: { card: "summary_large_image", title: "Consultar pedido · COMPRUKI", description: lookupDescription },
-};
+  openGraph: { title: "Consultar pedido · COMPRUKI", description: lookupDescription, url: "/tienda/consultar" }, twitter: { card: "summary_large_image", title: "Consultar pedido · COMPRUKI", description: lookupDescription }, };
 
-export default function LookupPage() {
-  return <LookupScreen />;
+export default function LookupPage() { return <LookupScreen />;
 }

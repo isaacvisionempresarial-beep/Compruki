@@ -4,11 +4,7 @@ export function MoneyField({ label, name, value, onValue, readOnly = false, titl
   return (
     <Field label={label} htmlFor={name}>
       <input id={name} name={name} title={title} inputMode="numeric" required
-        readOnly={readOnly}
-        value={value}
+        readOnly={readOnly} value={value}
         onChange={(event) => onValue(event.target.value)}
         className={readOnly ? `${inputClass} bg-subtle` : inputClass}
-      />
-    </Field>
-  );
-}
+      /> </Field>); }

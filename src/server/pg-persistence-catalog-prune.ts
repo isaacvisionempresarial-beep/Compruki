@@ -7,6 +7,4 @@ export async function pruneRemovedProducts(supabase: ReturnType<typeof createAdm
   const removeIds = (existing ?? []).map((row) => row.id as string).filter((id) => !keepIds.has(id));
   if (removeIds.length > 0) {
     const { error: deleteError } = await supabase.from("products").delete().in("id", removeIds).eq("tenant_id", tenantId);
-    if (deleteError) throw new Error(`No se pudieron quitar productos: ${deleteError.message}`);
-  }
-}
+    if (deleteError) throw new Error(`No se pudieron quitar productos: ${deleteError.message}`); } }

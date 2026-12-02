@@ -5,11 +5,7 @@ import type { useProfitabilityScreenData } from "@/components/panel/use-profitab
 export type ProfitabilityData = ReturnType<typeof useProfitabilityScreenData>;
 
 export type ProfitabilityScreenResultsProps = {
-  storePeriod: Period;
-  basis: CloseBasis;
+  storePeriod: Period; basis: CloseBasis;
   onBasisChange: (basis: CloseBasis) => void;
   onPeriodChange: (period: Period) => void;
-  data: ProfitabilityData;
-  orders: StoreOrder[];
-  canManageOrderMoney: boolean;
-};
+  data: ProfitabilityData; orders: StoreOrder[]; canManageOrderMoney: boolean; };

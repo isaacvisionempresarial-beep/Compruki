@@ -10,5 +10,4 @@ export function useOrderPreparePanelCopy(pack: OrderPreparePack | null | undefin
     try { await navigator.clipboard.writeText(pack.handoffText); setCopied("ok"); } catch { setCopied("fail"); }
   }
 
-  return { copied, copyHandoff };
-}
+  return { copied, copyHandoff }; }

@@ -5,8 +5,5 @@ import { inboxDraftUserPayload, type InboxDraftOpenAIInput } from "@/server/agen
 export async function generateInboxReplyWithOpenAI(input: InboxDraftOpenAIInput): Promise<InboxReplyDraft> {
   const { chatJsonCompletion } = await import("@/server/openai-client");
   const completion = await chatJsonCompletion({ system: INBOX_DRAFT_OPENAI_SYSTEM, user: inboxDraftUserPayload(input), maxTokens: 400 });
-  if (!completion.ok) return input.template;
-  const data = JSON.parse(completion.text) as { message?: unknown };
-  const message = typeof data.message === "string" ? scrub(data.message).slice(0, 500) : "";
-  return message.length < 12 ? input.template : { text: message, via: "openai", costEstimateCop: completion.costEstimateCop };
+  if (!completion.ok) return input.template; const data = JSON.parse(completion.text) as { message?: unknown }; const message = typeof data.message === "string" ? scrub(data.message).slice(0, 500) : ""; return message.length < 12 ? input.template : { text: message, via: "openai", costEstimateCop: completion.costEstimateCop };
 }

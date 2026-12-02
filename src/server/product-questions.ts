@@ -1,8 +1,6 @@
 export { normalizeProductQuestionKey } from "@/server/product-questions-types";
 export type { ProductQuestionRow, ProductQuestionStatus } from "@/server/product-questions-types";
-export {
-  findOpenDuplicateProductQuestion,
-  getOpenProductQuestion,
+export { findOpenDuplicateProductQuestion, getOpenProductQuestion,
   listOpenProductQuestionCountBySku,
   listOpenProductQuestions,
   listOpenProductQuestionsForSku,

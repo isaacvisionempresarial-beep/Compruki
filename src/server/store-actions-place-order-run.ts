@@ -6,10 +6,6 @@ import { placeOrderCheckoutInput } from "@/server/store-actions-place-order-inpu
 
 type CustomerSession = NonNullable<Awaited<ReturnType<typeof assertCustomerSession>>>;
 
-export async function runPlaceOrder(formData: FormData, session: CustomerSession) {
-  const parsed = parsePlaceOrderLines(formData);
-  if ("error" in parsed) return { error: parsed.error as string | null, order: null, repeated: false };
+export async function runPlaceOrder(formData: FormData, session: CustomerSession) { const parsed = parsePlaceOrderLines(formData); if ("error" in parsed) return { error: parsed.error as string | null, order: null, repeated: false };
   const result = await placeOrder(placeOrderCheckoutInput(formData, parsed.lines), { userId: session.user.id, email: session.profile.email || session.user.email || "" });
-  if (!result.error && result.order) await saveCustomerCart(session.user.id, []);
-  return result;
-}
+  if (!result.error && result.order) await saveCustomerCart(session.user.id, []); return result; }

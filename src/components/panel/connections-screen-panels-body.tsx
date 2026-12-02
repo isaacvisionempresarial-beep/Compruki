@@ -5,10 +5,6 @@ import type { ConnectionsScreenPanelsProps } from "@/components/panel/connection
 
 export function ConnectionsScreenPanelsBody(props: ConnectionsScreenPanelsProps) {
   const { stack, probes } = splitConnectionsScreenPanelsProps(props);
-  return (
-    <>
-      <ConnectionsScreenStack {...stack} />
-      <ConnectionsScreenProbes {...probes} />
+  return ( <><ConnectionsScreenStack {...stack} /><ConnectionsScreenProbes {...probes} />
     </>
-  );
-}
+  ); }

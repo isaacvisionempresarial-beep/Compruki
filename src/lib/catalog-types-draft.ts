@@ -8,5 +8,4 @@ export type ProductDraft = ProductDraftMoney & {
   sku: string; externalRef: string; category: string;
   published: boolean; available: boolean;
   variants: string[];
-  sizeKind: SizeKind | "";
-};
+  sizeKind: SizeKind | ""; };

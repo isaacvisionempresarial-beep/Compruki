@@ -6,11 +6,6 @@ import { QuickRepliesPanelHeader, card } from "@/components/panel/quick-replies-
 import { type QuickReplyRow } from "@/components/panel/quick-replies-panel-shared";
 
 export function QuickRepliesPanel({ replies, ready }: { replies: QuickReplyRow[]; ready: boolean }) {
-  const state = useQuickRepliesPanelState();
-  return (
-    <section className={card} aria-labelledby="quick-replies">
+  const state = useQuickRepliesPanelState(); return ( <section className={card} aria-labelledby="quick-replies">
       <QuickRepliesPanelHeader replyCount={replies.length} ready={ready} error={state.error} flash={state.flash} />
-      <QuickRepliesPanelBody replies={replies} ready={ready} state={state} />
-    </section>
-  );
-}
+      <QuickRepliesPanelBody replies={replies} ready={ready} state={state} /></section> ); }

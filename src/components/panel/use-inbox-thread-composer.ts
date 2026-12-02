@@ -8,5 +8,4 @@ export function useInboxThreadComposer({ activeId, messages, nowTick, sendState,
   const { setComposerKey, ...state } = useInboxThreadComposerState(messages, nowTick);
   const maybeSignalTyping = useInboxThreadComposerRuntime({ activeId, sendState, draftState, typingAction, setComposerKey, composerKey: state.composerKey,
     setDraft: state.setDraft, composerRef: state.composerRef, withinCustomerWindow: state.withinCustomerWindow });
-  return { ...state, maybeSignalTyping };
-}
+  return { ...state, maybeSignalTyping }; }

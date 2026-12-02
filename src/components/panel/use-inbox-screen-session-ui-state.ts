@@ -9,10 +9,4 @@ import { useInboxScreenSessionTransientState } from "@/components/panel/use-inbo
 
 export type { UseInboxScreenSessionUiStateInput } from "@/components/panel/use-inbox-screen-session-ui-state-props";
 
-export function useInboxScreenSessionUiState({ initialActiveId, initialFilter = "all" }: UseInboxScreenSessionUiStateInput) {
-  const [filter, setFilter] = useState<FilterId>(initialFilter); const [stageFilter, setStageFilter] = useState<StageFilter>("all");
-  const panelQuery = usePanelQuery(); const [query, setQuery] = useState("");
-  useInboxScreenSessionUiStateQueryEffects(panelQuery, setQuery, initialFilter, setFilter); const transient = useInboxScreenSessionTransientState(initialActiveId);
-
-  return { filter, setFilter, stageFilter, setStageFilter, panelQuery, query, setQuery, ...transient };
-}
+export function useInboxScreenSessionUiState({ initialActiveId, initialFilter = "all" }: UseInboxScreenSessionUiStateInput) { const [filter, setFilter] = useState<FilterId>(initialFilter); const [stageFilter, setStageFilter] = useState<StageFilter>("all"); const panelQuery = usePanelQuery(); const [query, setQuery] = useState(""); useInboxScreenSessionUiStateQueryEffects(panelQuery, setQuery, initialFilter, setFilter); const transient = useInboxScreenSessionTransientState(initialActiveId); return { filter, setFilter, stageFilter, setStageFilter, panelQuery, query, setQuery, ...transient }; }

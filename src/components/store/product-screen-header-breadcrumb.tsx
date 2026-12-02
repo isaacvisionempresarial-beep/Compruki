@@ -6,5 +6,4 @@ export function ProductScreenHeaderBreadcrumb({ product }: { product: PublicProd
       {product.category ? <><span>{product.category}</span><span aria-hidden="true">/</span></> : null}
       <strong className="truncate font-bold text-ink">{product.title}</strong>
     </nav>
-  );
-}
+  ); }

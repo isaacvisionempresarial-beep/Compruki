@@ -1,11 +1,7 @@
 "use client";
-
-export {
-  FormTools,
-  freightInput,
-  initialState,
-  buttonTone,
-  moneyInput,
+export { FormTools,
+  freightInput, initialState,
+  buttonTone, moneyInput,
   moneyStatusAction,
 } from "@/components/panel/order-panel-shared-primitives";
 export { MotivoMessagePreview } from "@/components/panel/order-panel-shared-motivo-preview";

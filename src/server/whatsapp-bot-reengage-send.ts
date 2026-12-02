@@ -5,10 +5,6 @@ export async function sendBotReengage(tenantId: string, conversationId: string, 
   try {
     await sendInboxText({ tenantId, conversationId, actorName: BOT_ACTOR, body: `Hola. Quedan unas ${hoursLeft} h de ventana de WhatsApp para seguir en este chat. ¿Te ayudamos con tu pedido o producto antes de que se cierre?` });
     return true;
-  } catch {
-    try {
-      await sendInboxTemplate({ tenantId, conversationId, templateName: "saludo_compruki", language: "es_CO", values: [contactName.split(/\s+/)[0] || "cliente"], actorName: BOT_ACTOR });
+  } catch { try { await sendInboxTemplate({ tenantId, conversationId, templateName: "saludo_compruki", language: "es_CO", values: [contactName.split(/\s+/)[0] || "cliente"], actorName: BOT_ACTOR });
       return true;
-    } catch { return false; }
-  }
-}
+    } catch { return false; } } }

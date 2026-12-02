@@ -5,7 +5,5 @@ export function mergeCartLines(server: CustomerCartLine[], local: CustomerCartLi
   for (const line of [...server, ...local]) {
     const key = `${line.sku}\n${line.variant}`, prev = map.get(key);
     if (!prev) { map.set(key, { ...line, quantity: Math.min(5, line.quantity) }); continue; }
-    map.set(key, { ...prev, quantity: Math.min(5, prev.quantity + line.quantity), ...(line.sizeKind ? { sizeKind: line.sizeKind } : prev.sizeKind ? { sizeKind: prev.sizeKind } : {}) });
-  }
-  return [...map.values()];
-}
+    map.set(key, { ...prev, quantity: Math.min(5, prev.quantity + line.quantity), ...(line.sizeKind ? { sizeKind: line.sizeKind } : prev.sizeKind ? { sizeKind: prev.sizeKind } : {}) }); }
+  return [...map.values()]; }

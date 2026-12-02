@@ -7,6 +7,4 @@ export type PublicProduct = {
   variants: string[]; sizeKind: SizeKind | null;
 };
 
-export type OrderableProduct = {
-  sku: string; title: string; price: number; variants: string[]; sizeKind: SizeKind | null;
-};
+export type OrderableProduct = { sku: string; title: string; price: number; variants: string[]; sizeKind: SizeKind | null };

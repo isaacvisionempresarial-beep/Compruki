@@ -6,5 +6,4 @@ export function CartHeroCopy({ buyerName }: { buyerName?: string | null }) {
       <p className="mt-1.5 text-sm leading-5 text-muted">Precios publicados · Pagas al recibir · Envío aparte. Todavía no es un pedido.</p>
       {buyerName ? <p className="mt-2 text-sm font-semibold text-accent-strong">Sesión: {buyerName}</p> : null}
     </div>
-  );
-}
+  ); }

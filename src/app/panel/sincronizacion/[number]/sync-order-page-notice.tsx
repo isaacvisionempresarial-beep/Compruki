@@ -6,5 +6,4 @@ export function SyncOrderPageNotice() {
         Este pedido sigue pendiente. El número de Dropi se anota después de confirmarlo. Confírmalo en Pedidos.
       </p>
     </div>
-  );
-}
+  ); }

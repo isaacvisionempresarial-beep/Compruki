@@ -7,5 +7,4 @@ export type ProductEditorFieldsIdentityCoreSkuProps = {
   setExternalRef: Dispatch<SetStateAction<string>>;
   category: string;
   setCategory: Dispatch<SetStateAction<string>>;
-  canManageCommerce: boolean;
-};
+  canManageCommerce: boolean; };

@@ -7,5 +7,4 @@ export function OrdersListSectionTableEmpty({ query, status, span }: Pick<Props,
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Vacío</p>
       <p className="mt-0.5 text-sm text-muted">{emptyListMessage(query, status, span)}</p>
     </div>
-  );
-}
+  ); }

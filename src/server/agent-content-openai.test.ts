@@ -4,12 +4,7 @@ import { openaiPreviewTestFacts as facts, openaiPreviewTestPack } from "@/server
 
 describe("preview de borradores OpenAI", () => {
   it("recuerda la generación openai sin volver a llamar al modelo", async () => {
-    rememberContentPreview(facts.sku, openaiPreviewTestPack(facts));
-
-    const preview = await getContentDraftPreview(facts.sku);
-    expect(preview?.via).toBe("openai");
-    expect(preview?.drafts).toHaveLength(3);
-    expect(preview?.costEstimateCop).toBe(12);
-    expect(preview?.drafts.every((draft) => draft.source === "openai")).toBe(true);
-  });
+    rememberContentPreview(facts.sku, openaiPreviewTestPack(facts)); const preview = await getContentDraftPreview(facts.sku);
+    expect(preview?.via).toBe("openai"); expect(preview?.drafts).toHaveLength(3); expect(preview?.costEstimateCop).toBe(12);
+    expect(preview?.drafts.every((draft) => draft.source === "openai")).toBe(true); });
 });

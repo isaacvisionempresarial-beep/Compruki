@@ -8,5 +8,4 @@ export function DashboardHeaderNavAttend({ orderWorkYours }: { orderWorkYours: n
       Atender
       {orderWorkYours > 0 ? <span className="ml-2 rounded-[8px] bg-on-dark/15 px-1.5 py-0.5 text-xs font-bold tabular-nums">{orderWorkYours}</span> : null}
     </Link>
-  );
-}
+  ); }

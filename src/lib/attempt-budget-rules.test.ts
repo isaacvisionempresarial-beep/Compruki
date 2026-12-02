@@ -1,8 +1,4 @@
-import { describe, expect, it } from "vitest";
-import { recordAttempt } from "@/lib/attempt-budget";
-import { fill } from "@/lib/attempt-budget-fixtures";
-import { CHECKOUT_CREATE_RULE, LOOKUP_PHONE_RULE } from "@/lib/public-limits";
-
+import { describe, expect, it } from "vitest"; import { recordAttempt } from "@/lib/attempt-budget"; import { fill } from "@/lib/attempt-budget-fixtures"; import { CHECKOUT_CREATE_RULE, LOOKUP_PHONE_RULE } from "@/lib/public-limits";
 describe("intentos seguidos de la tienda", () => {
   it("cuenta aparte la creación de pedidos y no arrastra intentos de otra regla", () => {
     const start = 9_000_000;

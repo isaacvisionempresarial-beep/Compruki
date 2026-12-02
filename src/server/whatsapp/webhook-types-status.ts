@@ -1,5 +1,4 @@
-export type WebhookStatus = {
-  id?: string;
+export type WebhookStatus = { id?: string;
   status?: string;
   recipient_id?: string;
   errors?: Array<{
@@ -7,5 +6,4 @@ export type WebhookStatus = {
     title?: string;
     message?: string;
     error_data?: { details?: string };
-  }>;
-};
+  }>; };

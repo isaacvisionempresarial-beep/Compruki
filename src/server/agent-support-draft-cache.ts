@@ -10,7 +10,4 @@ export function getSupportDraftPreview(orderNumber: string): SupportResolutionDr
   return draftCache.get(orderNumber.trim().toUpperCase()) ?? null;
 }
 
-/** Solo tests. */
-export function clearSupportDraftCache() {
-  draftCache.clear();
-}
+export function clearSupportDraftCache() { draftCache.clear(); }

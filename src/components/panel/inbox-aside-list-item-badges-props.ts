@@ -5,7 +5,6 @@ export type InboxAsideListItemBadgesProps = {
   item: InboxConversation;
   activeId: string | null;
   crmChip: PhoneFollowupChip | undefined;
-  nowTick: number;
-  awaiting: boolean;
+  nowTick: number; awaiting: boolean;
   windowLeft: { label: string; urgent: boolean } | null;
 };

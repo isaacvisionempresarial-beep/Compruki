@@ -6,5 +6,4 @@ export function pickAdjacentInQueue(navQueue: InboxConversation[], activeId: str
   return {
     next: navQueue[(currentIndex + 1) % navQueue.length] ?? null,
     prev: navQueue[(currentIndex - 1 + navQueue.length) % navQueue.length] ?? null,
-  };
-}
+  }; }

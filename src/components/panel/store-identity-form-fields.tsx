@@ -6,11 +6,6 @@ import { StoreIdentityFormFieldsContact } from "@/components/panel/store-identit
 import type { StoreIdentityFormFieldsProps } from "@/components/panel/store-identity-form-fields-props";
 
 export function StoreIdentityFormFields({ identity, state, pending }: StoreIdentityFormFieldsProps) {
-  return (
-    <>
-      <StoreIdentityFormFieldsName identity={identity} />
+  return ( <><StoreIdentityFormFieldsName identity={identity} />
       <StoreIdentityFormFieldsContact identity={identity} />
-      <StoreIdentityFormFieldsStatus identity={identity} state={state} pending={pending} />
-    </>
-  );
-}
+      <StoreIdentityFormFieldsStatus identity={identity} state={state} pending={pending} /></> ); }

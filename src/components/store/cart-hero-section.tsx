@@ -6,9 +6,4 @@ export function CartHeroSection({ buyerName }: { buyerName?: string | null }) {
       <div className="absolute inset-0 bg-gradient-to-r from-card via-card to-[#e8eef5]" aria-hidden="true" />
       <div className="store-hero-glow pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="relative z-10 grid items-center gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(9rem,14rem)] sm:gap-4 sm:p-5">
-        <CartHeroCopy buyerName={buyerName} />
-        <CartHeroImage />
-      </div>
-    </section>
-  );
-}
+        <CartHeroCopy buyerName={buyerName} /><CartHeroImage /></div></section> ); }

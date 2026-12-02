@@ -1,8 +1,5 @@
 import type { CatalogProduct } from "@/lib/catalog";
-import type { CatalogFieldDiff, ContentDraftApplyInput, ContentDraftComparison } from "@/server/catalog-store-content-types";
-import { proposeDraftFields } from "@/server/catalog-store-content-shared-propose";
-import { applyTargetLabel, fieldDiff } from "@/server/catalog-store-content-shared-compare-fields";
-export function compareDraftToProduct(product: CatalogProduct | null, input: ContentDraftApplyInput): ContentDraftComparison {
+import type { CatalogFieldDiff, ContentDraftApplyInput, ContentDraftComparison } from "@/server/catalog-store-content-types"; import { proposeDraftFields } from "@/server/catalog-store-content-shared-propose"; import { applyTargetLabel, fieldDiff } from "@/server/catalog-store-content-shared-compare-fields"; export function compareDraftToProduct(product: CatalogProduct | null, input: ContentDraftApplyInput): ContentDraftComparison {
   if (!product) return { error: `No encontré ${input.sku} en el catálogo local.`, diffs: [], applyTarget: applyTargetLabel(input.channel), fallbackTitle: "" };
   const proposed = proposeDraftFields(product, input);
   const diffs: CatalogFieldDiff[] = input.channel === "ficha"

@@ -6,5 +6,4 @@ export function ProductGalleryEmptyState() {
         <p className="mt-1 text-xs text-muted">El precio publicado no cambia. La ficha muestra solo lo revisado en el catálogo.</p>
       </div>
     </div>
-  );
-}
+  ); }

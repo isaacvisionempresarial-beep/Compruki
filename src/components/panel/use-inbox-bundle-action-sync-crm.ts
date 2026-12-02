@@ -8,5 +8,4 @@ import type { UseInboxBundleActionSyncCrmProps } from "@/components/panel/use-in
 export function useInboxBundleActionSyncCrm(props: UseInboxBundleActionSyncCrmProps) {
   useInboxBundleActionSyncCrmResolve(props);
   useInboxBundleActionSyncCrmStage(props);
-  useInboxBundleActionSyncCrmMeta(props);
-}
+  useInboxBundleActionSyncCrmMeta(props); }

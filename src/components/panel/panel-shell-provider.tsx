@@ -6,10 +6,6 @@ import { PanelQueryProvider } from "@/components/panel/use-panel-query";
 import type { usePanelShellState } from "@/components/panel/panel-shell-state";
 
 export function PanelShellProvider({ shell, canOpenInbox, children }: { shell: ReturnType<typeof usePanelShellState>; canOpenInbox: boolean; children: ReactNode }) {
-  return (
-    <PanelQueryProvider value={shell.query}>
+  return ( <PanelQueryProvider value={shell.query}>
       <PanelInboxAlerts enabled={canOpenInbox} />
-      {children}
-    </PanelQueryProvider>
-  );
-}
+      {children} </PanelQueryProvider> ); }

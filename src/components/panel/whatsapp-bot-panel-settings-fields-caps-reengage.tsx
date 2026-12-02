@@ -1,9 +1,4 @@
-"use client";
-
-import { cx } from "@/lib/cx";
-import type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings";
-import { botPanelCtrl, botPanelLabelCap } from "@/components/panel/whatsapp-bot-panel-styles";
-
+"use client"; import { cx } from "@/lib/cx"; import type { WhatsAppBotSettings } from "@/server/whatsapp-bot-settings"; import { botPanelCtrl, botPanelLabelCap } from "@/components/panel/whatsapp-bot-panel-styles";
 export function WhatsAppBotPanelSettingsFieldsCapsReengage({ settings }: { settings: WhatsAppBotSettings }) {
   return (
     <label className="block">

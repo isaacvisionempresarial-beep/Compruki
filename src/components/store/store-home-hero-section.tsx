@@ -6,6 +6,4 @@ export function StoreHomeHeroSection({ identity, tagline, contactHref, heroProdu
     <section className="store-hero elevate-1 store-rise relative overflow-hidden rounded-[20px] border border-line" aria-labelledby="tienda-marca" style={{ animationDelay: "40ms" }}>
       <div className="store-hero-glow" aria-hidden="true" />
       <StoreHomeHeroSectionGrid identity={identity} tagline={tagline} contactHref={contactHref} heroProduct={heroProduct} />
-    </section>
-  );
-}
+    </section>); }

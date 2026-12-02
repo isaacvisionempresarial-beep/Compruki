@@ -11,5 +11,4 @@ export function useInboxScreenNavigationOpenArrival(input: UseInboxScreenNavigat
 
   const open = useInboxScreenNavigationOpen({ ...input, setArrivalNotice: arrival.setArrivalNotice });
 
-  return { ...arrival, ...open };
-}
+  return { ...arrival, ...open }; }

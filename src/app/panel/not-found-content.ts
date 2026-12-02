@@ -8,7 +8,4 @@ export const notFoundActions = [
 ];
 
 export const notFoundAside = [
-  { label: "Pedidos", text: "Confirmar, anotar datos y seguir el estado. Dropi no está conectado." },
-  { label: "Catálogo", text: "Fichas, precios y publicación de lo que se vende en la tienda." },
-  { label: "Sincronización", text: "Dropi no está conectado. El número se anota a mano; anotarlo no crea el pedido ahí." },
-];
+  { label: "Pedidos", text: "Confirmar, anotar datos y seguir el estado. Dropi no está conectado." }, { label: "Catálogo", text: "Fichas, precios y publicación de lo que se vende en la tienda." }, { label: "Sincronización", text: "Dropi no está conectado. El número se anota a mano; anotarlo no crea el pedido ahí." }, ];

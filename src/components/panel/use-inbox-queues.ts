@@ -10,9 +10,4 @@ export function useInboxQueues({ conversations, actorUserId, crmById, filterBadg
 
   const visible = useMemo(() => filterVisibleConversations({ conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById }), [conversations, filter, stageFilter, actorUserId, query, panelQuery, nowTick, crmById]);
 
-  return {
-    ...built,
-    replyQueueForUi: built.navQueue,
-    visible,
-  };
-}
+  return { ...built, replyQueueForUi: built.navQueue, visible, }; }

@@ -3,12 +3,8 @@ import type { InboxQuickReply, QuickReplyCategory } from "@/lib/inbox-quick-repl
 import type { InboxConversation } from "@/server/whatsapp-inbox";
 
 export type InboxComposerQuickRepliesPicksProps = {
-  active: InboxConversation;
-  maybeSignalTyping: () => void;
-  setDraft: Dispatch<SetStateAction<string>>;
-  quickCategory: QuickReplyCategory | "";
+  active: InboxConversation; maybeSignalTyping: () => void;
+  setDraft: Dispatch<SetStateAction<string>>; quickCategory: QuickReplyCategory | "";
   setQuickCategory: Dispatch<SetStateAction<QuickReplyCategory | "">>;
-  quickReplyId: string;
-  setQuickReplyId: Dispatch<SetStateAction<string>>;
-  quickReplies: InboxQuickReply[];
-};
+  quickReplyId: string; setQuickReplyId: Dispatch<SetStateAction<string>>;
+  quickReplies: InboxQuickReply[]; };

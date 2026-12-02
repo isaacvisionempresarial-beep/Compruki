@@ -6,7 +6,4 @@ describe("whatsAppHref", () => {
     expect(["2001234567", "300123456", ""].map((phone) => whatsAppHref(phone, "Hola"))).toEqual([null, null, null]);
   });
 });
-describe("orderWhatsAppText", () => {
-  it("incluye número de pedido y nombre de tienda", () => { expect(orderWhatsAppText("P-1042", "Tienda Piloto")).toBe("Hola. Escribo por mi pedido P-1042 en Tienda Piloto."); });
-  it("usa respaldo si el nombre viene vacío", () => { expect(orderWhatsAppText("P-9", "   ")).toBe("Hola. Escribo por mi pedido P-9 en la tienda."); });
-});
+describe("orderWhatsAppText", () => { it("incluye número de pedido y nombre de tienda", () => { expect(orderWhatsAppText("P-1042", "Tienda Piloto")).toBe("Hola. Escribo por mi pedido P-1042 en Tienda Piloto."); }); it("usa respaldo si el nombre viene vacío", () => { expect(orderWhatsAppText("P-9", "   ")).toBe("Hola. Escribo por mi pedido P-9 en la tienda."); }); });

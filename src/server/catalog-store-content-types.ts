@@ -3,13 +3,9 @@ export type ContentDraftApplyInput = {
 };
 
 export type CatalogFieldDiff = {
-  field: string; before: string; after: string; changed: boolean;
-};
+  field: string; before: string; after: string; changed: boolean; };
 
-export type ContentDraftComparison = {
-  error: string | null;
-  diffs: CatalogFieldDiff[];
-  applyTarget: string;
+export type ContentDraftComparison = { error: string | null;
+  diffs: CatalogFieldDiff[]; applyTarget: string;
   /** Título actual del producto. Si el borrador deja el título vacío, se conserva este. */
-  fallbackTitle: string;
-};
+  fallbackTitle: string; };

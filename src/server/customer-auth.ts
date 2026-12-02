@@ -1,8 +1,6 @@
 export type { CustomerProfile, CustomerSession, RegisteredStoreAccount } from "@/server/customer-auth-types";
 
-export {
-  assertCustomerSession,
-  ensureCustomerProfile,
+export { assertCustomerSession, ensureCustomerProfile,
   getAuthUser,
   getCustomerSession,
   requireCustomerSession,

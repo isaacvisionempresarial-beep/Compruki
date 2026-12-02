@@ -5,7 +5,4 @@ export type OpsSnapshot = {
   openFollowups: number; overdueFollowups: number; todayFollowups: number; highFollowups: number; myFollowups: number;
 };
 
-export type NavInboxAttention = {
-  badge: number;
-  href: string;
-};
+export type NavInboxAttention = { badge: number; href: string };

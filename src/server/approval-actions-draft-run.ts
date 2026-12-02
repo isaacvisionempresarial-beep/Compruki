@@ -5,6 +5,5 @@ import { draftOwnerAnswerForOpenQuestion } from "@/server/approval-actions-draft
 type Access = { user: { id: string }; actorName: string };
 export async function runDraftOwnerQuestionAnswer(access: Access, id: string): Promise<DraftQuestionAnswerState> {
   const open = await getOpenProductQuestion(id);
-  if (!open) return { ...draftQuestionInitial, error: "Esa pregunta ya no está abierta." };
-  return draftOwnerAnswerForOpenQuestion({ access, productSku: open.productSku, question: open.question });
+  return open ? draftOwnerAnswerForOpenQuestion({ access, productSku: open.productSku, question: open.question }) : { ...draftQuestionInitial, error: "Esa pregunta ya no está abierta." };
 }

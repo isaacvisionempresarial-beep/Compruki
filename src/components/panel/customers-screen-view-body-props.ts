@@ -8,8 +8,5 @@ export function customersScreenBodyProps(props: CustomersScreenProps, state: Sta
   const { accounts = [], contacts, openTasks, assignees = [], tableReady, pipelineReady = true, crmProReady = false, priority = null, ag07Enabled = true, canOpenInbox = true } = props;
 
   return {
-    accounts, openTasks, filteredTasks: state.filteredTasks, visibleContacts: state.visibleContacts, contacts, byStage: state.byStage,
-    pipelineReady, crmProReady, assignees, assigneeLabel: (id: string) => customersAssigneeLabel(assignees, id), canOpenInbox,
-    boardFilter: state.boardFilter, tableReady, priority, ag07Enabled,
-  };
+    accounts, openTasks, filteredTasks: state.filteredTasks, visibleContacts: state.visibleContacts, contacts, byStage: state.byStage, pipelineReady, crmProReady, assignees, assigneeLabel: (id: string) => customersAssigneeLabel(assignees, id), canOpenInbox, boardFilter: state.boardFilter, tableReady, priority, ag07Enabled, };
 }

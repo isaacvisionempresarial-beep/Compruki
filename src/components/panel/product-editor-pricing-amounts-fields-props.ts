@@ -1,14 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
-
-export type ProductEditorPricingAmounts = {
-  price: string;
+export type ProductEditorPricingAmounts = { price: string;
   cost: string;
   shipping: string;
-  commissions: string;
-};
-
-export type ProductEditorPricingAmountsFieldsProps = {
-  amounts: ProductEditorPricingAmounts;
+  commissions: string; };
+export type ProductEditorPricingAmountsFieldsProps = { amounts: ProductEditorPricingAmounts;
   setAmounts: Dispatch<SetStateAction<ProductEditorPricingAmounts>>;
-  canManageCommerce: boolean;
-};
+  canManageCommerce: boolean; };

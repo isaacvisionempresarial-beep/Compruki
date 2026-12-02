@@ -1,7 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
-import { lifecycleInitial } from "@/components/panel/product-editor-shared";
+import { useActionState, useState } from "react"; import { lifecycleInitial } from "@/components/panel/product-editor-shared";
 import { deactivateProductAction, deleteProductAction } from "@/server/catalog-actions";
 
 export function useProductDangerZoneState(relatedOrderCount: number) {

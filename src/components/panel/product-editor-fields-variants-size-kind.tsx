@@ -8,5 +8,4 @@ export function ProductEditorFieldsVariantsSizeKind({ sizeKind, setSizeKind }: {
       <label className="inline-flex items-center gap-1.5"><input type="radio" name="sizeKind" value="talla" checked={sizeKind === "talla"} onChange={() => setSizeKind("talla")} />Tallas</label>
       <label className="inline-flex items-center gap-1.5"><input type="radio" name="sizeKind" value="tamano" checked={sizeKind === "tamano"} onChange={() => setSizeKind("tamano")} />Tamaños</label>
     </div>
-  );
-}
+  ); }

@@ -8,5 +8,4 @@ export type CreateInboxCrmMutationsInput = {
   messages: InboxMessage[];
   following: boolean; savingCrmMeta: boolean; movingCrmStage: boolean;
   followAction: FormAction; crmMetaAction: FormAction; crmStageAction: FormAction;
-  crmTriageAdvanceIntentRef: { current: boolean };
-};
+  crmTriageAdvanceIntentRef: { current: boolean }; };

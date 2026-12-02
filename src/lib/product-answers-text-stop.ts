@@ -6,9 +6,7 @@ export const PRODUCT_ANSWER_STOP = new Set((
 ).split(" "));
 
 export function fold(value: string) {
-  return value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es");
-}
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es"); }
 
 export function words(value: string) {
-  return value.split(/[^a-z0-9]+/).filter(Boolean);
-}
+  return value.split(/[^a-z0-9]+/).filter(Boolean); }

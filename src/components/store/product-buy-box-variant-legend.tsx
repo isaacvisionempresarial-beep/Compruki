@@ -6,5 +6,4 @@ export function ProductBuyBoxVariantLegend({ sizeLabelCap, variant }: { sizeLabe
         <span className="text-[11px] font-normal text-muted">El precio no cambia.</span>
       </span>
     </legend>
-  );
-}
+  ); }

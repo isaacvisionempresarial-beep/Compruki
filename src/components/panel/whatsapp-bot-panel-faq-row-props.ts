@@ -7,5 +7,4 @@ export type WhatsAppBotPanelFaqRowProps = {
   deleting: boolean;
   toggleAction: (payload: FormData) => void;
   toggling: boolean;
-  onEdit: () => void;
-};
+  onEdit: () => void; };

@@ -3,12 +3,8 @@ import type { CloseBasis, CostGuide, PriceGuide, SizeGuide, StoreOrder } from "@
 
 export type UseDashboardDataProps = {
   storeOrders: StoreOrder[];
-  sizeGuides: SizeGuide[];
-  priceGuides: PriceGuide[];
+  sizeGuides: SizeGuide[];priceGuides: PriceGuide[];
   costGuides: CostGuide[];
-  today: string;
-  storePeriod: Period;
-  basis: CloseBasis;
-  query: string;
-  canManageOrderMoney: boolean;
-};
+  today: string; storePeriod: Period;
+  basis: CloseBasis; query: string;
+  canManageOrderMoney: boolean; };

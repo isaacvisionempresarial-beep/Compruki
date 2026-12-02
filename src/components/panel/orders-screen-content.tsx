@@ -1,8 +1,4 @@
-import { OrdersScreenIntro, OrdersScreenPeriod } from "@/components/panel/orders-screen-period";
-import { OrdersScreenTitleBlock } from "@/components/panel/orders-screen-intro";
-import { OrdersScreenBody } from "@/components/panel/orders-screen-body";
-import type { OrdersScreenBodyProps } from "@/components/panel/orders-screen-body-props";
-
+import { OrdersScreenIntro, OrdersScreenPeriod } from "@/components/panel/orders-screen-period"; import { OrdersScreenTitleBlock } from "@/components/panel/orders-screen-intro"; import { OrdersScreenBody } from "@/components/panel/orders-screen-body"; import type { OrdersScreenBodyProps } from "@/components/panel/orders-screen-body-props";
 export function OrdersScreenContent({ today, ...body }: OrdersScreenBodyProps & { today: string }) {
   const { orders, screen } = body;
   return (

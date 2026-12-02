@@ -5,10 +5,5 @@ import { ConfirmationDeliveryAddressPlace } from "@/components/store/confirmatio
 import type { ConfirmationDeliveryAddressProps } from "@/components/store/confirmation-delivery-address-props";
 export function ConfirmationDeliveryAddress(props: ConfirmationDeliveryAddressProps) {
   const { departments, cities } = useConfirmationDeliveryAddressLists(props.department, props.city);
-  return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      <ConfirmationDeliveryAddressContact {...props} />
-      <ConfirmationDeliveryAddressPlace {...props} departments={departments} cities={cities} />
-    </div>
-  );
-}
+  return ( <div className="grid gap-3 sm:grid-cols-2"><ConfirmationDeliveryAddressContact {...props} />
+      <ConfirmationDeliveryAddressPlace {...props} departments={departments} cities={cities} /></div> ); }

@@ -6,5 +6,4 @@ export const points = [
   { label: "Tus datos", text: "Nombre, celular, cédula si la escribes, departamento, ciudad, dirección y referencia. Sirven para preparar este pedido. Sin departamento, la tienda puede confirmar igual. Mientras sigue pendiente, puedes corregirlos. Corregirlos no cobra y el total guardado no cambia." },
   { label: "El estado", text: "Se consulta con el número del pedido y el celular de la entrega. Consultar no cobra ni cambia el total guardado." },
   { label: "Un aviso", text: "Mientras sigue pendiente, puedes dejarle uno a la tienda desde el pedido. No es un chat ni WhatsApp. Dejarlo no cobra y el total guardado no cambia." },
-  { label: "Devolución", text: "Si la tienda la anota, el motivo queda en el pedido. Ya no se paga al recibir. Nadie cobra aquí y el total guardado no cambia. Esta página no fija un plazo de retracto." },
-];
+  { label: "Devolución", text: "Si la tienda la anota, el motivo queda en el pedido. Ya no se paga al recibir. Nadie cobra aquí y el total guardado no cambia. Esta página no fija un plazo de retracto." }, ];

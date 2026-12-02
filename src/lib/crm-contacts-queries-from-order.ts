@@ -7,5 +7,4 @@ export function contactFromOrder(order: StoreOrder, phone: string, openFollowups
     phone, customerName: order.customerName.trim() || "Sin nombre", city: order.city.trim(), orderCount: 1,
     latestOrderNumber: order.number, latestStatus: order.status, latestStatusLabel: STATUS_LABEL[order.status] ?? order.status,
     latestAt: order.createdAt, openFollowups,
-  };
-}
+  }; }

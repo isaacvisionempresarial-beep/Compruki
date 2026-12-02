@@ -6,5 +6,4 @@ export function OrdersAttentionSectionIntro({ canManageOrderMoney }: { canManage
         ? " Ahí se confirma, se anota la entrega, el despacho y el cobro."
         : " Si puedes hacer algo, ese es el paso. El flete, el costo y el cobro quedan después y los guarda el propietario."}
     </p>
-  );
-}
+  ); }

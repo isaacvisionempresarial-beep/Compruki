@@ -6,6 +6,4 @@ export function ProductScreenHeader({ product }: { product: PublicProduct }) {
     <div className="store-rise" style={{ animationDelay: "40ms" }}>
       <ProductScreenHeaderBreadcrumb product={product} />
       <ProductScreenHeaderBack />
-    </div>
-  );
-}
+    </div>); }

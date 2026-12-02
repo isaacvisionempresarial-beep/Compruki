@@ -6,11 +6,6 @@ import type { UseInboxQueuesBuildNavPickProps } from "@/components/panel/use-inb
 
 export function useInboxQueuesNavQueue({
   filter, awaitingQueue, urgentQueue, templateQueue, crmQueue, overdueQueue, crmHighQueue, crmMineQueue,
-  crmTodayQueue,
-}: UseInboxQueuesBuildNavPickProps) {
-  return useMemo(
-    () =>
+  crmTodayQueue, }: UseInboxQueuesBuildNavPickProps) { return useMemo( () =>
       pickNavQueue(filter, { awaitingQueue, urgentQueue, templateQueue, crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue }),
-    [filter, awaitingQueue, urgentQueue, templateQueue, crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue],
-  );
-}
+    [filter, awaitingQueue, urgentQueue, templateQueue, crmQueue, overdueQueue, crmHighQueue, crmMineQueue, crmTodayQueue], ); }

@@ -1,17 +1,4 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { getPilotTenantId } from "@/server/tenant";
-
+import { createAdminSupabase } from "@/lib/supabase/admin"; import { getPilotTenantId } from "@/server/tenant";
 export { probeOrdersIndexedColumns } from "@/server/pg-persistence-orders-probe";
-
-export type OrderStatusCount = { status: string; count: number };
-
-/** Conteos por status usando columnas indexables (028). Fallback a document si falta la migración. */
-export async function countOrdersByStatusColumn(): Promise<OrderStatusCount[] | null> {
-  try {
-    const { data, error } = await createAdminSupabase().from("orders").select("status").eq("tenant_id", await getPilotTenantId());
-    if (error) return null;
-    const map = new Map<string, number>();
-    for (const row of data ?? []) { const status = String(row.status || "pendiente_confirmacion"); map.set(status, (map.get(status) ?? 0) + 1); }
-    return [...map.entries()].map(([status, count]) => ({ status, count })).sort((a, b) => a.status.localeCompare(b.status, "es"));
-  } catch { return null; }
-}
+export type OrderStatusCount = { status: string; count: number; };
+export async function countOrdersByStatusColumn(): Promise<OrderStatusCount[] | null> { try { const { data, error } = await createAdminSupabase().from("orders").select("status").eq("tenant_id", await getPilotTenantId()); if (error) return null; const map = new Map<string, number>(); for (const row of data ?? []) { const status = String(row.status || "pendiente_confirmacion"); map.set(status, (map.get(status) ?? 0) + 1); } return [...map.entries()].map(([status, count]) => ({ status, count })).sort((a, b) => a.status.localeCompare(b.status, "es")); } catch { return null; } }

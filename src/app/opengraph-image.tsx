@@ -6,6 +6,4 @@ export const contentType = "image/png";
 export default function OpenGraphImage() {
   return new ImageResponse(
     <ShareImage eyebrow="Piloto" title="Tu negocio, en modo venta" subtitle="Catálogo, pedidos y margen. Pagas al recibir. El pedido queda pendiente de confirmación." />,
-    { ...size },
-  );
-}
+    { ...size }, ); }

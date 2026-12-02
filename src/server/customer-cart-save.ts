@@ -1,14 +1,3 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { getPilotTenantId } from "@/server/tenant";
-import { missingCartTable, type CustomerCartLine } from "@/server/customer-cart-types";
-import { buildCartRows } from "@/server/customer-cart-save-rows";
+import { createAdminSupabase } from "@/lib/supabase/admin"; import { getPilotTenantId } from "@/server/tenant"; import { missingCartTable, type CustomerCartLine } from "@/server/customer-cart-types"; import { buildCartRows } from "@/server/customer-cart-save-rows";
 export { mergeCartLines } from "@/server/customer-cart-save-merge";
-export async function saveCustomerCart(userId: string, lines: CustomerCartLine[]) {
-  try {
-    const tenantId = await getPilotTenantId(), supabase = createAdminSupabase();
-    const { error: delError } = await supabase.from("customer_cart_items").delete().eq("user_id", userId).eq("tenant_id", tenantId);
-    if (delError) return missingCartTable(delError.message) ? { error: null as string | null, skipped: true } : { error: delError.message, skipped: false };
-    if (lines.length === 0) return { error: null, skipped: false };
-    const { error } = await supabase.from("customer_cart_items").insert(buildCartRows(userId, tenantId, lines)); return { error: error ? error.message : null, skipped: false };
-  } catch (err) { return { error: err instanceof Error ? err.message : "No se pudo guardar el carrito.", skipped: false }; }
-}
+export async function saveCustomerCart(userId: string, lines: CustomerCartLine[]) { try { const tenantId = await getPilotTenantId(), supabase = createAdminSupabase(); const { error: delError } = await supabase.from("customer_cart_items").delete().eq("user_id", userId).eq("tenant_id", tenantId); if (delError) return missingCartTable(delError.message) ? { error: null as string | null, skipped: true } : { error: delError.message, skipped: false }; if (lines.length === 0) return { error: null, skipped: false }; const { error } = await supabase.from("customer_cart_items").insert(buildCartRows(userId, tenantId, lines)); return { error: error ? error.message : null, skipped: false }; } catch (err) { return { error: err instanceof Error ? err.message : "No se pudo guardar el carrito.", skipped: false }; } }

@@ -7,5 +7,4 @@ export function OrdersDispatchSheetRowInfo({ order }: { order: StoreOrder }) {
       <p className="mt-0.5 text-xs text-muted">{order.phone}{" · "}{[order.city, order.department].filter(Boolean).join(" · ")}</p>
       <p className="mt-1 text-xs leading-5 text-muted">{order.address}{order.reference ? ` · ${order.reference}` : ""}</p>
     </div>
-  );
-}
+  ); }

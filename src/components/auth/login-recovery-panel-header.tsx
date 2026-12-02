@@ -6,5 +6,4 @@ export function LoginRecoveryPanelHeader({ linkError }: { linkError?: boolean })
       <p className="mt-1.5 text-sm leading-5 text-muted">Te enviamos un enlace para elegir la nueva contraseña.</p>
       {linkError ? <p role="alert" className="mt-4 rounded-[10px] bg-danger-tint px-3 py-2 text-sm font-medium text-danger">El enlace no se pudo usar. Pide uno nuevo o cambia la contraseña con tu clave actual.</p> : null}
     </>
-  );
-}
+  ); }

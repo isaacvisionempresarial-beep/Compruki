@@ -9,5 +9,4 @@ export function skuCostScope(status: OrderStatus | undefined): SkuCostScope | nu
   if (!status) return null;
   if (COST_COUNTED.includes(status)) return "cuentan";
   if (COST_OUTSIDE.includes(status)) return "fuera";
-  return null;
-}
+  return null; }

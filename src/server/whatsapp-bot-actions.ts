@@ -4,9 +4,7 @@ export type { BotPanelState } from "@/server/whatsapp-bot-actions-shared";
 
 export { loadWhatsAppBotPanelData } from "@/server/whatsapp-bot-actions-load";
 
-export {
-  deleteTenantFaqAction,
-  seedDropiFaqAction,
+export { deleteTenantFaqAction, seedDropiFaqAction,
   toggleTenantFaqAction,
   upsertTenantFaqAction,
 } from "@/server/whatsapp-bot-actions-faq";

@@ -8,9 +8,6 @@ export const metadata = agentsMetadata;
 
 export const dynamic = "force-dynamic";
 
-export default async function AgentsPage({ searchParams }: { searchParams: Promise<AgentsPageSearchParams> }) {
-  const parsed = parseAgentsPageParams(await searchParams);
-  const data = await loadAgentsPageData(parsed);
+export default async function AgentsPage({ searchParams }: { searchParams: Promise<AgentsPageSearchParams> }) { const parsed = parseAgentsPageParams(await searchParams); const data = await loadAgentsPageData(parsed);
 
-  return <AgentsScreen {...buildAgentsScreenProps(parsed, data)} />;
-}
+  return <AgentsScreen {...buildAgentsScreenProps(parsed, data)} />; }

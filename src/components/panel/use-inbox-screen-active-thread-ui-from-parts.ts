@@ -9,5 +9,4 @@ export type { BuildInboxScreenActiveThreadUiFromPartsArgs } from "@/components/p
 export function buildInboxScreenActiveThreadUiFromParts(
   args: BuildInboxScreenActiveThreadUiFromPartsArgs,
 ): UseInboxScreenActiveThreadUiInput {
-  return buildInboxScreenActiveThreadUiFields(args);
-}
+  return buildInboxScreenActiveThreadUiFields(args); }

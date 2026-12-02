@@ -5,7 +5,5 @@ export async function insertWhatsAppConversation(tenantId: string, input: { phon
   if (error) {
     // Tabla 021 aún no aplicada: no bloquea Fase 1.
     if (/whatsapp_conversations|schema cache|does not exist/i.test(error.message)) return null;
-    throw new Error(error.message);
-  }
-  return data?.id ? String(data.id) : null;
-}
+    throw new Error(error.message); }
+  return data?.id ? String(data.id) : null; }

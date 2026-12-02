@@ -1,13 +1,9 @@
-export {
-  fold,
-  words,
-  joinLines,
+export { fold,
+  words, joinLines,
   joinNames,
 } from "@/lib/product-answers-text-stop";
-export {
-  isPrice,
+export { isPrice,
   isBarePrice,
   matchStoredQa,
-  factLines,
-  matchLines,
+  factLines, matchLines,
 } from "@/lib/product-answers-text-match";

@@ -8,5 +8,4 @@ export type OrderEditorToolsProps = {
   canManageOrderMoney: boolean;
   action: ActionFn;
   pending: boolean;
-  error: string | null;
-};
+  error: string | null; };

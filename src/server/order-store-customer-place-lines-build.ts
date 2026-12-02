@@ -7,6 +7,5 @@ export function checkoutOrderLine(product: CatalogProduct, quantity: number, var
   return {
     sku: product.sku, title: product.title, unitPrice: product.price, unitCost: product.cost,
     unitShipping: product.shipping, unitCommissions: product.commissions, quantity,
-    ...(variant ? { variant, ...(product.sizeKind ? { sizeKind: product.sizeKind } : {}) } : {}),
-  };
+    ...(variant ? { variant, ...(product.sizeKind ? { sizeKind: product.sizeKind } : {}) } : {}) };
 }

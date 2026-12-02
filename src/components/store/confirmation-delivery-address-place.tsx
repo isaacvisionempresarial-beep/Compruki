@@ -8,6 +8,4 @@ export function ConfirmationDeliveryAddressPlace({ department, setDepartment, ci
     <>
       <ConfirmationDeliveryAddressRegion department={department} setDepartment={setDepartment} city={city} setCity={setCity} departments={departments} cities={cities} />
       <ConfirmationDeliveryAddressStreet address={address} setAddress={setAddress} reference={reference} setReference={setReference} />
-    </>
-  );
-}
+    </>); }

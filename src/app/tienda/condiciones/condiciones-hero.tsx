@@ -6,5 +6,4 @@ export function ConditionsHero() {
       <h1 className="store-display mt-2 text-[1.75rem] leading-tight font-extrabold tracking-[-0.03em]">Condiciones de la compra</h1>
       <p className="mt-1 max-w-xl text-sm leading-5 text-muted">{conditionsHeroCopy}</p>
     </section>
-  );
-}
+  ); }

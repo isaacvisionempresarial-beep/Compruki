@@ -6,16 +6,10 @@ import { createInboxOpenReplyHelpers } from "@/components/panel/use-inbox-open-c
 
 type OpenConversation = (conversationId: string, opts?: { claimIfFree?: boolean }) => void;
 
-export function createInboxOpenConversationNav(input: UseInboxOpenConversationInput, openConversation: OpenConversation) {
-  const { setFilter, navIsCrm, navQueue, crmQueue, activeId, setArrivalNotice, openFromNoticeRef, filter } = input;
+export function createInboxOpenConversationNav(input: UseInboxOpenConversationInput, openConversation: OpenConversation) { const { setFilter, navIsCrm, navQueue, crmQueue, activeId, setArrivalNotice, openFromNoticeRef, filter } = input;
 
-  const { openReply, openNextReply, openPrevReply } = createInboxOpenReplyHelpers(input, openConversation);
-  const openCrmQueue = createOpenCrmQueue(setFilter, openConversation);
+  const { openReply, openNextReply, openPrevReply } = createInboxOpenReplyHelpers(input, openConversation); const openCrmQueue = createOpenCrmQueue(setFilter, openConversation);
 
-  openFromNoticeRef.current = (conversationId: string) => {
-    setArrivalNotice(null); setFilter("awaiting");
-    openConversation(conversationId, { claimIfFree: true }); };
+  openFromNoticeRef.current = (conversationId: string) => { setArrivalNotice(null); setFilter("awaiting"); openConversation(conversationId, { claimIfFree: true }); };
 
-  const openNextCrm = createOpenNextCrm({ navIsCrm, navQueue, crmQueue, activeId, filter, openCrmQueue });
-
-  return { openReply, openCrmQueue, openNextReply, openPrevReply, openNextCrm }; }
+  const openNextCrm = createOpenNextCrm({ navIsCrm, navQueue, crmQueue, activeId, filter, openCrmQueue }); return { openReply, openCrmQueue, openNextReply, openPrevReply, openNextCrm }; }

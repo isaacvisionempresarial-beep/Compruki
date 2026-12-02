@@ -3,11 +3,7 @@ import { orderRealizedMargin, recordedReturnFreight } from "@/lib/order-costs-ma
 
 type FreightDraft = { actualShipping?: number | null; collectionCost?: number | null; returnFreight?: number | null };
 
-export function previewMarginsWithFreight(order: CostOrder, draft: FreightDraft) {
-  const next: CostOrder = { ...order };
-  for (const key of ["actualShipping", "collectionCost", "returnFreight"] as const) {
-    if (!(key in draft)) continue;
-    const value = draft[key];
+export function previewMarginsWithFreight(order: CostOrder, draft: FreightDraft) { const next: CostOrder = { ...order }; for (const key of ["actualShipping", "collectionCost", "returnFreight"] as const) { if (!(key in draft)) continue; const value = draft[key];
     if (typeof value === "number") next[key] = value;
     else delete next[key];
   }

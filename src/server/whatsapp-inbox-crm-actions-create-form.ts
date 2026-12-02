@@ -6,6 +6,5 @@ export function readInboxFollowupForm(formData: FormData) {
   return {
     note: get("note").trim() || "Seguimiento desde Inbox WhatsApp", duePreset,
     dueAt: dueAtFromInboxPreset(duePreset, get("dueAt").trim()),
-    priority: readInboxFollowupPriority(get("priority", "normal")), assignSelf: get("assignSelf") === "1",
-  };
+    priority: readInboxFollowupPriority(get("priority", "normal")), assignSelf: get("assignSelf") === "1" };
 }

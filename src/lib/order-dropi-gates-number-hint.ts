@@ -7,6 +7,4 @@ export function dropiNumberHint(order: { status: OrderStatus; providerRef?: stri
     case "incidencia": return "El pedido está detenido. Dropi está en pausa: anotar el número no lo resuelve ni lo envía.";
     case "entregado": return "Ya está entregado. Dropi está en pausa: anotar el número no crea otro pedido ni lo envía.";
     case "devuelto": return "Ya está devuelto. Dropi está en pausa: anotar el número no crea otro pedido ni lo envía.";
-    default: return "El que te muestra Dropi cuando lo creas tú. Dropi está en pausa: no es una guía y desde aquí no se envía.";
-  }
-}
+    default: return "El que te muestra Dropi cuando lo creas tú. Dropi está en pausa: no es una guía y desde aquí no se envía."; } }

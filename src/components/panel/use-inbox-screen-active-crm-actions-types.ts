@@ -1,9 +1,4 @@
-import type { InboxActionState } from "@/server/whatsapp-inbox-actions";
-import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox";
-import { type PhoneFollowupChip } from "@/lib/crm-contacts";
-import { type InboxFilterId as FilterId } from "@/lib/inbox-shared";
-import type { Dispatch, MutableRefObject, SetStateAction } from "react";
-
+import type { InboxActionState } from "@/server/whatsapp-inbox-actions"; import type { InboxConversation, InboxMessage } from "@/server/whatsapp-inbox"; import { type PhoneFollowupChip } from "@/lib/crm-contacts"; import { type InboxFilterId as FilterId } from "@/lib/inbox-shared"; import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 export type UseInboxScreenActiveCrmActionsInput = {
   activeId: string | null; active: InboxConversation | null; activeFollowup: PhoneFollowupChip | null; messages: InboxMessage[];
   filter: FilterId; actorUserId: string; following: boolean; savingCrmMeta: boolean; movingCrmStage: boolean;

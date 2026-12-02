@@ -7,5 +7,4 @@ import type { InboxCrmQueueAdvanceDeps } from "@/components/panel/inbox-crm-queu
 export function advanceCrmQueueEmpty(state: InboxActionState, prefer: InboxFilterId, { setQueueNotice, openCrmQueue }: Pick<InboxCrmQueueAdvanceDeps, "setQueueNotice" | "openCrmQueue">) {
   const fallback = prefer !== "crm" ? sortConversationsByCrm(state.conversations, state.crmById).find((row) => row.id !== state.activeId) : undefined;
   if (fallback) { setQueueNotice(crmQueueFallbackNotice(prefer)); openCrmQueue(fallback.id, "crm"); return; }
-  setQueueNotice(crmQueueExhaustedNotice(prefer));
-}
+  setQueueNotice(crmQueueExhaustedNotice(prefer)); }

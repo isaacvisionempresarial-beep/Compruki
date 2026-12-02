@@ -7,5 +7,4 @@ export function catalogCostDiffers(line: CostLine, guide: CostGuide | undefined)
   const costDiffers = typeof line.unitCost === "number" && line.unitCost !== guide.cost;
   const shippingDiffers = typeof line.unitShipping === "number" && line.unitShipping !== guide.shipping;
   const commissionsDiffer = typeof line.unitCommissions === "number" && line.unitCommissions !== guide.commissions;
-  return costDiffers || shippingDiffers || commissionsDiffer;
-}
+  return costDiffers || shippingDiffers || commissionsDiffer; }

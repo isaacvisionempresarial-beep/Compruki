@@ -10,7 +10,4 @@ export function getFollowupPriorityPreview(): FollowupPriority | null {
   return priorityCache;
 }
 
-/** Solo tests. */
-export function clearFollowupPriorityCache() {
-  priorityCache = null;
-}
+export function clearFollowupPriorityCache() { priorityCache = null; }

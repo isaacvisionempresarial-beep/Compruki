@@ -8,8 +8,4 @@ export function UsersRolesPanelCreate({ createAction, creating }: { createAction
       <h3 className="text-sm font-semibold">Crear rol</h3>
       <UsersRolesPanelCreateFields />
       <button type="submit" disabled={creating} className="h-10 rounded-[10px] border border-line px-4 text-sm font-semibold hover:bg-subtle disabled:opacity-50">
-        {creating ? "Creando…" : "Crear rol"}
-      </button>
-    </form>
-  );
-}
+        {creating ? "Creando…" : "Crear rol"} </button> </form> ); }

@@ -1,7 +1,4 @@
-export type MarginBreakdown = {
-  sku: string; title: string; price: number; cost: number; shipping: number; commissions: number;
-  margin: number; marginRate: number | null; published: boolean; available: boolean;
-};
+export type MarginBreakdown = { sku: string; title: string; price: number; cost: number; shipping: number; commissions: number; margin: number; marginRate: number | null; published: boolean; available: boolean };
 
 export type PriceScenario = { label: string; price: number; margin: number; marginRate: number | null };
 

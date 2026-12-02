@@ -7,6 +7,4 @@ export function OrderProgressNote({ order }: { order: CustomerOrder }) {
       <p className="text-[10px] font-bold tracking-[0.08em] text-muted uppercase">Avance</p>
       <p className="mt-1.5 text-sm leading-5 text-muted">{customerStatusNote(order.status, order.customerReason, order.cancelledByCustomer, order.collected)}</p>
       {missing ? <p className="mt-1.5 text-sm leading-5 font-semibold">{missing}</p> : null}
-    </section>
-  );
-}
+    </section>); }

@@ -6,9 +6,7 @@ import { runBotMaintenanceState, saveBotSettingsState } from "@/server/whatsapp-
 
 export async function runBotMaintenanceAction(_prev: BotPanelState, _formData: FormData): Promise<BotPanelState> {
   const access = await requireWaManage();
-  return access ? runBotMaintenanceState(access.tenantId) : quickReplyDenied;
-}
+  return access ? runBotMaintenanceState(access.tenantId) : quickReplyDenied; }
 
 export async function updateWhatsAppBotSettingsAction(_prev: BotPanelState, formData: FormData): Promise<BotPanelState> {
-  return (await requireWaManage()) ? saveBotSettingsState(formData) : quickReplyDenied;
-}
+  return (await requireWaManage()) ? saveBotSettingsState(formData) : quickReplyDenied; }

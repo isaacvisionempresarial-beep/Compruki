@@ -1,7 +1,5 @@
 /** Tipos y helpers del Inbox (sin UI). */
-export {
-  bundleFromAction,
-  contextAfterSwitch,
+export { bundleFromAction, contextAfterSwitch,
   inboxEmptyState,
   type InboxBundle,
   type InboxFilterId,

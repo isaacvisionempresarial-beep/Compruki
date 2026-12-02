@@ -1,7 +1,4 @@
-"use client";
-import type { CustomerOrder } from "@/lib/store-order";
-import { ConfirmationDeliveryBody } from "@/components/store/confirmation-delivery-body";
-import { useConfirmationDelivery } from "@/components/store/use-confirmation-delivery";
+"use client"; import type { CustomerOrder } from "@/lib/store-order"; import { ConfirmationDeliveryBody } from "@/components/store/confirmation-delivery-body"; import { useConfirmationDelivery } from "@/components/store/use-confirmation-delivery";
 export function CustomerDelivery({ order, token }: { order: CustomerOrder; token: string }) {
   const { state, action, pending, fields, canSave, previewText } = useConfirmationDelivery(order);
   return (

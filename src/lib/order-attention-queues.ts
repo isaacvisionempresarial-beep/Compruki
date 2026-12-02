@@ -8,9 +8,4 @@ import { type SizeGuide } from "@/lib/order-size";
 
 export { attentionQueueIsOwnerMoney };
 
-export function attentionQueues<T extends AttentionOrder>(orders: T[], guides: SizeGuide[] = [], canManageOrderMoney = true, costGuides: CostGuide[] = []) {
-  const defs = attentionQueueDefs<T>(guides, canManageOrderMoney, costGuides);
-
-  const ordered = canManageOrderMoney ? defs : [...defs.filter((def) => !attentionQueueIsOwnerMoney(def.id)), ...defs.filter((def) => attentionQueueIsOwnerMoney(def.id))];
-  return claimAttentionRows(ordered, defs, orders, canManageOrderMoney, costGuides);
-}
+export function attentionQueues<T extends AttentionOrder>(orders: T[], guides: SizeGuide[] = [], canManageOrderMoney = true, costGuides: CostGuide[] = []) { const defs = attentionQueueDefs<T>(guides, canManageOrderMoney, costGuides);  const ordered = canManageOrderMoney ? defs : [...defs.filter((def) => !attentionQueueIsOwnerMoney(def.id)), ...defs.filter((def) => attentionQueueIsOwnerMoney(def.id))]; return claimAttentionRows(ordered, defs, orders, canManageOrderMoney, costGuides); }

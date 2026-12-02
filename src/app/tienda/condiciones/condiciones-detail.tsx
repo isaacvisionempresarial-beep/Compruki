@@ -6,5 +6,4 @@ export function ConditionsDetail() {
       <h2 id="condiciones-lista" className="mt-0.5 text-sm font-semibold">Lo que aceptas</h2>
       <ConditionsDetailList />
     </section>
-  );
-}
+  ); }

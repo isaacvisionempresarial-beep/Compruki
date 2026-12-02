@@ -1,14 +1,2 @@
-import { createAdminSupabase } from "@/lib/supabase/admin";
-import { getPilotTenantId } from "@/server/tenant";
-import { mapRow, missingTable } from "@/server/tenant-quick-replies-shared";
-import { defaultQuickRepliesAll, type TenantQuickReplyAll } from "@/server/tenant-quick-replies-read-all-fallback";
-/** Incluye pausadas (panel de gestión). */
-export async function listTenantQuickRepliesAll(tenantId?: string): Promise<TenantQuickReplyAll[]> {
-  try {
-    const id = tenantId ?? (await getPilotTenantId());
-    const { data, error } = await createAdminSupabase().from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order")
-      .eq("tenant_id", id).order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(300);
-    if (error) { if (missingTable(error.message)) return defaultQuickRepliesAll(); throw new Error(error.message); }
-    return (data ?? []).map((row) => ({ ...mapRow(row as Record<string, unknown>), enabled: (row as { enabled?: boolean }).enabled !== false, sortOrder: Number((row as { sort_order?: number }).sort_order ?? 100) }));
-  } catch { return defaultQuickRepliesAll(); }
-}
+import { createAdminSupabase } from "@/lib/supabase/admin"; import { getPilotTenantId } from "@/server/tenant"; import { mapRow, missingTable } from "@/server/tenant-quick-replies-shared"; import { defaultQuickRepliesAll, type TenantQuickReplyAll } from "@/server/tenant-quick-replies-read-all-fallback";
+export async function listTenantQuickRepliesAll(tenantId?: string): Promise<TenantQuickReplyAll[]> { try { const id = tenantId ?? (await getPilotTenantId()); const { data, error } = await createAdminSupabase().from("tenant_quick_replies").select("id, category, label, body, enabled, sort_order") .eq("tenant_id", id).order("sort_order", { ascending: true }).order("created_at", { ascending: true }).limit(300); if (error) { if (missingTable(error.message)) return defaultQuickRepliesAll(); throw new Error(error.message); } return (data ?? []).map((row) => ({ ...mapRow(row as Record<string, unknown>), enabled: (row as { enabled?: boolean; }).enabled !== false, sortOrder: Number((row as { sort_order?: number; }).sort_order ?? 100) })); } catch { return defaultQuickRepliesAll(); } }

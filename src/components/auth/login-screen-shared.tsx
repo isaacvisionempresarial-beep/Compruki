@@ -1,14 +1,9 @@
-import type { ReactNode } from "react";
-import type { SignInState } from "@/server/auth";
+import type { ReactNode } from "react"; import type { SignInState } from "@/server/auth";
 
-export const initialState: SignInState = { error: null };
-
-export type LoginMode = "login" | "recovery" | "nueva-clave";
+export const initialState: SignInState = { error: null }; export type LoginMode = "login" | "recovery" | "nueva-clave";
 
 export function LoginField({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
-  return (
-    <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-ink">{label}</label>
+  return ( <div><label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-ink">{label}</label>
       {children}
     </div>
   );

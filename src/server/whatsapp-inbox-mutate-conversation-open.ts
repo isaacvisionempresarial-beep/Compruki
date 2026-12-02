@@ -4,12 +4,8 @@ import { getInboxConversation } from "@/server/whatsapp-inbox-read";
 
 export { updateConversationContactName } from "@/server/whatsapp-inbox-mutate-conversation-name";
 
-export async function openConversationByPhone(tenantId: string, phoneRaw: string, contactName = ""): Promise<InboxConversation> {
-  const phone = normalizeWaPhone(phoneRaw);
+export async function openConversationByPhone(tenantId: string, phoneRaw: string, contactName = ""): Promise<InboxConversation> { const phone = normalizeWaPhone(phoneRaw);
   if (!phone) throw new Error("Celular inválido.");
   const id = await upsertWhatsAppConversation(tenantId, { phone, contactName, preview: "", direction: "outbound", bumpUnread: false });
   if (!id) throw new Error("Falta la migración 021_whatsapp_inbox_crm.sql.");
-  const conversation = await getInboxConversation(tenantId, id);
-  if (!conversation) throw new Error("No se pudo abrir la conversación.");
-  return conversation;
-}
+  const conversation = await getInboxConversation(tenantId, id); if (!conversation) throw new Error("No se pudo abrir la conversación."); return conversation; }

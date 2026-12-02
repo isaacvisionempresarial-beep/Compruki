@@ -1,6 +1,5 @@
 export { AgentsLiteRoleBlock } from "@/components/panel/agents-lite-role-block-shell";
-export {
-  AgentsLiteRoleAg05,
+export { AgentsLiteRoleAg05,
   AgentsLiteRoleAg06,
   AgentsLiteRoleAg07,
   AgentsLiteRoleAg08,

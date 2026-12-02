@@ -1,5 +1,4 @@
-export type DashboardAttentionRowNotesProps = {
-  customerName: string;
+export type DashboardAttentionRowNotesProps = { customerName: string;
   meta: string;
   queueTitle: string;
   note: string;
@@ -7,5 +6,4 @@ export type DashboardAttentionRowNotesProps = {
   costNote: string;
   costAside: string;
   copyNote: string;
-  hold: string;
-};
+  hold: string; };

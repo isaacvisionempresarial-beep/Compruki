@@ -1,11 +1,6 @@
 import type { generateContentDrafts } from "@/server/agent-content";
-import { recordAgentRun } from "@/server/agent-runs";
-
-type PackedDrafts = Awaited<ReturnType<typeof generateContentDrafts>>;
-
-export async function recordContentDraftsRun(packed: PackedDrafts, sku: string, actor: { userId: string; actorName: string }) {
-  const channels = packed?.drafts.map((draft) => draft.channel) ?? [], via = packed?.via ?? "plantilla";
-  const summary = packed
+import { recordAgentRun } from "@/server/agent-runs"; type PackedDrafts = Awaited<ReturnType<typeof generateContentDrafts>>; export async function recordContentDraftsRun(packed: PackedDrafts, sku: string, actor: { userId: string; actorName: string }) {
+  const channels = packed?.drafts.map((draft) => draft.channel) ?? [], via = packed?.via ?? "plantilla"; const summary = packed
     ? `Creador ${via} · ${sku} · ${channels.join(", ") || "ninguno"} · no se guardaron ni se publicaron. El precio no cambió`
     : `Creador · SKU ${sku} no encontrado en catálogo local`;
   await recordAgentRun({

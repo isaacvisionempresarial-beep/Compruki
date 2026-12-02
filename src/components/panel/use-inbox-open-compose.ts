@@ -8,5 +8,4 @@ export function useInboxOpenCompose(props: UseInboxOpenProps) {
   const { router, ...conversationInput } = props;
   const { navigateInboxFilter } = useInboxOpenNavigate({ filter: props.filter, setFilter: props.setFilter, activeId: props.activeId, router });
   const conversationOpen = useInboxOpenConversation(conversationInput);
-  return { navigateInboxFilter, ...conversationOpen };
-}
+  return { navigateInboxFilter, ...conversationOpen }; }

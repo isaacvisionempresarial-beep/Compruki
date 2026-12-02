@@ -6,6 +6,5 @@ export function readFaqEntryInput(formData: FormData, tenantId: string) {
     tenantId, category: field(formData, "category", "general"),
     question: field(formData, "question"), answer: field(formData, "answer"),
     keywords: field(formData, "keywords"), enabled: formData.getAll("enabled").map(String).includes("1"),
-    sortOrder: Number(formData.get("sortOrder") || 100),
-  };
+    sortOrder: Number(formData.get("sortOrder") || 100) };
 }

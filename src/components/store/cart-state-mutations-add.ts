@@ -7,5 +7,4 @@ export function addCartLine(current: CartLine[], sku: string, quantity: number, 
   const grow = (line: CartLine) => ({ ...line, quantity: Math.min(5, line.quantity + quantity), ...(kind ? { sizeKind: kind } : {}) });
   return !found
     ? [...current, { sku, variant, quantity: Math.min(5, quantity), ...(kind ? { sizeKind: kind } : {}) }]
-    : current.map((line) => (sameLine(line, sku, variant) ? grow(line) : line));
-}
+    : current.map((line) => (sameLine(line, sku, variant) ? grow(line) : line)); }

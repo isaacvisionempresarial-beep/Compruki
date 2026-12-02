@@ -5,7 +5,6 @@ import { costDriftParts, priceDriftParts } from "@/lib/order-drift-cost-result-p
 
 export function resultDriftNote(orders: ResultOrder[], sku: string, priceGuides: PriceGuide[] = [], costGuides: CostGuide[] = []) {
   const entries = resultEntries(orders, sku);
-  const lines = entries.map((entry) => entry.line);
-  if (lines.length === 0) return "";
+  const lines = entries.map((entry) => entry.line); if (lines.length === 0) return "";
   return [...priceDriftParts(entries, lines, sku, priceGuides), ...costDriftParts(entries, lines, sku, costGuides)].join(" ");
 }

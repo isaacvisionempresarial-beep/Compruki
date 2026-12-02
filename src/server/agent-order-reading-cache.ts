@@ -10,7 +10,4 @@ export function getOrderReadingPreview(orderNumber: string): OrderReading | null
   return readingCache.get(orderNumber.trim().toUpperCase()) ?? null;
 }
 
-/** Solo tests. */
-export function clearOrderReadingCache() {
-  readingCache.clear();
-}
+export function clearOrderReadingCache() { readingCache.clear(); }

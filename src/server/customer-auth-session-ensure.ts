@@ -5,8 +5,6 @@ import { createCustomerProfile } from "@/server/customer-auth-session-ensure-cre
 import { customerDisplayName } from "@/server/customer-auth-session-ensure-name";
 import { findCustomerProfile } from "@/server/customer-auth-session-ensure-existing";
 
-export async function ensureCustomerProfile(user: User): Promise<CustomerProfile | null> {
-  if (await userHasPanelMembership(user.id)) return null;
+export async function ensureCustomerProfile(user: User): Promise<CustomerProfile | null> { if (await userHasPanelMembership(user.id)) return null;
   const displayName = customerDisplayName(user);
-  return (await findCustomerProfile(user, displayName)) ?? createCustomerProfile(user, displayName);
-}
+  return (await findCustomerProfile(user, displayName)) ?? createCustomerProfile(user, displayName); }

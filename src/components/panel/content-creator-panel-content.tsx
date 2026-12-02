@@ -4,11 +4,7 @@ import { ContentCreatorSavedList } from "@/components/panel/content-creator-save
 import type { ContentCreatorPanelProps } from "@/components/panel/content-creator-panel-props";
 
 export function ContentCreatorPanelContent({ products, selectedSku, facts, drafts, saved, preserveQuery = "", preserveCategory = "", enabled = true }: ContentCreatorPanelProps) {
-  return (
-    <>
+  return ( <>
       <ContentCreatorGenerateForm products={products} selectedSku={selectedSku} preserveQuery={preserveQuery} preserveCategory={preserveCategory} enabled={enabled} />
-      <ContentCreatorPanelBody selectedSku={selectedSku} facts={facts} drafts={drafts} enabled={enabled} />
-      <ContentCreatorSavedList saved={saved} />
-    </>
-  );
-}
+      <ContentCreatorPanelBody selectedSku={selectedSku} facts={facts} drafts={drafts} enabled={enabled} /><ContentCreatorSavedList saved={saved} />
+    </> ); }

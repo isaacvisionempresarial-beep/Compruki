@@ -1,10 +1,6 @@
 import type { AgentRoleDefinition } from "@/lib/agents/roles-types";
 
-export const AGENT_ROLES_P1_B: AgentRoleDefinition[] = [
-  {
-    id: "AG-07", name: "Gestor de Clientes",
-    job: "Borradores en Inbox WhatsApp y desde el pedido; priorizar y mover seguimientos CRM. Un humano revisa y envía.",
-    tools: ["draft_inbox_reply", "draft_customer_message", "list_order_contacts", "prioritize_followups", "create_followup_task", "move_followup_stage"], priority: "P1",
+export const AGENT_ROLES_P1_B: AgentRoleDefinition[] = [ { id: "AG-07", name: "Gestor de Clientes", job: "Borradores en Inbox WhatsApp y desde el pedido; priorizar y mover seguimientos CRM. Un humano revisa y envía.", tools: ["draft_inbox_reply", "draft_customer_message", "list_order_contacts", "prioritize_followups", "create_followup_task", "move_followup_stage"], priority: "P1",
   },
   {
     id: "AG-11", name: "Bot WhatsApp",

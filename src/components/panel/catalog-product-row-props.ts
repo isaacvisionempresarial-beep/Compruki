@@ -7,5 +7,4 @@ export type CatalogProductRowProps = {
   hold: { orders: number; kind: "talla" | "tamano" } | null;
   drift: CatalogProductRowDrift | null;
   openQuestionCount: number;
-  canManageCommerce: boolean;
-};
+  canManageCommerce: boolean; };

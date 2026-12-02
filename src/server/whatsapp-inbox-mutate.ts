@@ -5,9 +5,5 @@ export {
   signalWhatsAppReadReceipt,
 } from "@/server/whatsapp-inbox-mutate-read";
 export {
-  assignConversation,
-  openConversationByPhone,
-  updateConversationContactName,
-  updateConversationPipeline,
-} from "@/server/whatsapp-inbox-mutate-conversation";
+  assignConversation, openConversationByPhone, updateConversationContactName, updateConversationPipeline, } from "@/server/whatsapp-inbox-mutate-conversation";
 export { sendInboxTemplate, sendInboxText } from "@/server/whatsapp-inbox-mutate-send";

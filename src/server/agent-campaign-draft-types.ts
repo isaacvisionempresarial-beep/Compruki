@@ -6,5 +6,4 @@ export type CampaignDraft = {
 const draftCache = new Map<string, CampaignDraft>();
 export function rememberCampaignDraft(draft: CampaignDraft) { draftCache.set(draft.sku.toUpperCase(), draft); }
 export function getCampaignDraftPreview(sku: string): CampaignDraft | null { return draftCache.get(sku.trim().toUpperCase()) ?? null; }
-/** Solo tests. */
-export function clearCampaignDraftCache() { draftCache.clear(); }
+export function clearCampaignDraftCache() { draftCache.clear(); } // Solo tests.

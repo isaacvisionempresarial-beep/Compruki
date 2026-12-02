@@ -7,11 +7,7 @@ export function useAttentionSheetCopy() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [failedId, setFailedId] = useState<string | null>(null);
 
-  async function copy(id: string, text: string) {
-    const ok = await attentionSheetCopyText(text);
-    setCopiedId(ok ? id : null);
-    setFailedId(ok ? null : id);
-  }
+  async function copy(id: string, text: string) { const ok = await attentionSheetCopyText(text);
+    setCopiedId(ok ? id : null); setFailedId(ok ? null : id); }
 
-  return { copiedId, failedId, copy };
-}
+  return { copiedId, failedId, copy }; }

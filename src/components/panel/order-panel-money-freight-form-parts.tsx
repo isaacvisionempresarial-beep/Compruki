@@ -6,10 +6,6 @@ import { FreightFormPreview } from "@/components/panel/order-panel-money-freight
 import { FreightFormSubmit } from "@/components/panel/order-panel-money-freight-submit";
 
 export function FreightFormBodyParts(props: FreightFormBodyProps) { const { canManageOrderMoney, freightPending, freightError, canSave, showCollection, returnPreview, realizedPreview } = props;
-  return (
-    <>
-      <FreightFormFields {...freightFormBodyFieldProps(props)} />
+  return ( <> <FreightFormFields {...freightFormBodyFieldProps(props)} />
       <FreightFormPreview returnPreview={returnPreview} realizedPreview={realizedPreview} error={freightError} />
-      <FreightFormSubmit canManageOrderMoney={canManageOrderMoney} freightPending={freightPending} canSave={canSave} showCollection={showCollection} />
-    </>);
-}
+      <FreightFormSubmit canManageOrderMoney={canManageOrderMoney} freightPending={freightPending} canSave={canSave} showCollection={showCollection} /> </>); }

@@ -7,5 +7,4 @@ export type QuickRepliesPanelRowViewProps = {
   deleteAction: (payload: FormData) => void;
   saving: boolean;
   deleting: boolean;
-  ready: boolean;
-};
+  ready: boolean; };

@@ -8,10 +8,5 @@ import { PendingApprovalsDraftFormFieldsText } from "@/components/panel/pending-
 export function PendingApprovalsDraftFormFields({ title, setTitle, body, setBody, cta, setCta, canApproveCatalog }: PendingApprovalsDraftFormFieldsProps) {
   const { input: inputClass, area: areaClass } = pendingApprovalsDraftFormFieldClasses(canApproveCatalog);
 
-  return (
-    <>
-      <PendingApprovalsDraftFormFieldsText title={title} setTitle={setTitle} body={body} setBody={setBody} canApproveCatalog={canApproveCatalog} inputClass={inputClass} areaClass={areaClass} />
-      <PendingApprovalsDraftFormFieldsCta cta={cta} setCta={setCta} canApproveCatalog={canApproveCatalog} inputClass={inputClass} />
-    </>
-  );
-}
+  return ( <><PendingApprovalsDraftFormFieldsText title={title} setTitle={setTitle} body={body} setBody={setBody} canApproveCatalog={canApproveCatalog} inputClass={inputClass} areaClass={areaClass} />
+      <PendingApprovalsDraftFormFieldsCta cta={cta} setCta={setCta} canApproveCatalog={canApproveCatalog} inputClass={inputClass} /></> ); }

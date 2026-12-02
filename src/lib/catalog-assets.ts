@@ -8,5 +8,4 @@ export function normalizeAssets(raw: unknown, image: ProductImageType | null): C
   const video = assets.filter((asset) => asset.kind === "video").pop() ?? null;
   const photos = assets.filter((asset) => asset.kind === "image").slice(0, MAX_PRODUCT_IMAGES);
   if (photos.length === 0 && image) photos.push({ id: "portada", kind: "image", type: image });
-  return video ? [...photos, video] : photos;
-}
+  return video ? [...photos, video] : photos; }

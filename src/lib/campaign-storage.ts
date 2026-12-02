@@ -1,10 +1,6 @@
 const STORAGE_KEY = "store_campaign";
 
-export function rememberCampaignSku(sku: string) {
-  const current = readCampaignSkus();
-  if (current.includes(sku)) return;
-  sessionStorage.setItem(STORAGE_KEY, JSON.stringify([...current, sku]));
-}
+export function rememberCampaignSku(sku: string) { const current = readCampaignSkus(); if (current.includes(sku)) return; sessionStorage.setItem(STORAGE_KEY, JSON.stringify([...current, sku])); }
 
 export function readCampaignSkus() {
   try {

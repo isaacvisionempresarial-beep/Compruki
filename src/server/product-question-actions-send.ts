@@ -7,10 +7,5 @@ import { runSendProductQuestion } from "@/server/product-question-actions-send-r
 
 export async function sendProductQuestionAction(_state: SendProductQuestionState, formData: FormData): Promise<SendProductQuestionState> {
   const address = await clientAddress();
-  if (!(await takePublicAttempt("product-question", address, PRODUCT_QUESTION_RULE))) return { error: PRODUCT_QUESTION_BURST_ERROR, message: null };
-
-  const sku = String(formData.get("sku") ?? "").trim().toUpperCase().slice(0, 40);
-  const question = String(formData.get("question") ?? "").trim().replace(/\s+/g, " ").slice(0, 200);
-
-  return runSendProductQuestion(sku, question);
+  if (!(await takePublicAttempt("product-question", address, PRODUCT_QUESTION_RULE))) return { error: PRODUCT_QUESTION_BURST_ERROR, message: null }; const sku = String(formData.get("sku") ?? "").trim().toUpperCase().slice(0, 40); const question = String(formData.get("question") ?? "").trim().replace(/\s+/g, " ").slice(0, 200); return runSendProductQuestion(sku, question);
 }

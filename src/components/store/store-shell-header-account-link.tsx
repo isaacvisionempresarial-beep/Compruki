@@ -7,5 +7,4 @@ export const StoreShellHeaderAccountLink = ({ accountLabel }: { accountLabel?: s
       <span className="hidden text-[10px] font-bold tracking-[0.06em] text-accent-strong uppercase sm:inline">Sesión</span>
       <span className="truncate">{accountLabel}</span>
     </> : "Cuenta"}
-  </Link>
-);
+  </Link> );

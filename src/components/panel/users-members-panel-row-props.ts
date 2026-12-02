@@ -1,13 +1,9 @@
 import type { TeamMember, TeamRole } from "@/server/team";
-
 export type UsersMembersPanelRowProps = {
-  member: TeamMember;
-  activeRoles: TeamRole[];
+  member: TeamMember; activeRoles: TeamRole[];
   actorUserId: string;
   roleUpdateAction: (formData: FormData) => void;
   updatingRole: boolean;
-  resendAction: (formData: FormData) => void;
-  resending: boolean;
+  resendAction: (formData: FormData) => void; resending: boolean;
   removeAction: (formData: FormData) => void;
-  removing: boolean;
-};
+  removing: boolean; };

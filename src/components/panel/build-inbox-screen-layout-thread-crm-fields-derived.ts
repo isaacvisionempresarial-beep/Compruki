@@ -7,5 +7,4 @@ export function buildInboxThreadCrmProps(input: BuildInboxScreenLayoutThreadCrmI
   return {
     ...inboxThreadCrmActionFields(input),
     ...inboxThreadCrmActiveFields({ activeThread: input.activeThread }),
-  };
-}
+  }; }

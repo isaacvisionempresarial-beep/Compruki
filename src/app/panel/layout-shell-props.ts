@@ -5,8 +5,5 @@ export async function loadPanelShellProps() {
   const canWa = hasPermission(access, "whatsapp_manage");
   const { crmOverdue, navInbox } = await loadPanelNav(access.tenantId, access.user.id, canWa);
   return {
-    storeName: access.tenantName, actorName: access.actorName, roleLabel: access.roleLabel, initials: access.initials,
-    canManageUsers: hasPermission(access, "users_manage"), canOpenInbox: canWa,
-    inboxBadge: navInbox.badge, inboxHref: navInbox.href, crmOverdue,
-  };
+    storeName: access.tenantName, actorName: access.actorName, roleLabel: access.roleLabel, initials: access.initials, canManageUsers: hasPermission(access, "users_manage"), canOpenInbox: canWa, inboxBadge: navInbox.badge, inboxHref: navInbox.href, crmOverdue, };
 }

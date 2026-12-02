@@ -1,5 +1,4 @@
-export type AccountProfileSectionFieldsProps = {
-  nameValue: string;
+export type AccountProfileSectionFieldsProps = { nameValue: string;
   setNameValue: (value: string) => void;
   phoneValue: string;
   setPhoneValue: (value: string) => void;
@@ -7,5 +6,4 @@ export type AccountProfileSectionFieldsProps = {
   setNotifyMail: (value: boolean) => void;
   pending: boolean;
   error: string | null;
-  message: string | null;
-};
+  message: string | null; };

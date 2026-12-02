@@ -8,5 +8,4 @@ export function ProductBuyBoxFormPreview({ product, canBuy, cartReady, nextQuant
   if (!canBuy || !cartReady) return null;
   return (
     <p className="text-xs leading-5 text-muted">{`Quedarán ${nextQuantity} ${nextQuantity === 1 ? "unidad" : "unidades"} · ${formatCop(product.price * nextQuantity)} al recibir${already > 0 ? ` (ya había ${already})` : ""}${capped ? " · máx. 5" : ""}. No registra pedido ni es dinero cobrado.`}</p>
-  );
-}
+  ); }

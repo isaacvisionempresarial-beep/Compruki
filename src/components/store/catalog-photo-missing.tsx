@@ -7,6 +7,4 @@ export function CatalogPhotoMissing({ frameClassName, note, title }: { frameClas
         <span className="block text-xs font-semibold text-muted">Sin foto</span>
         {note ? <span className="mt-1 block text-[11px] leading-4 text-muted">{note}</span> : null}
       </span>
-    </div>
-  );
-}
+    </div>); }

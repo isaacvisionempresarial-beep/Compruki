@@ -4,13 +4,8 @@ import type { UseDashboardDataProps } from "@/components/panel/use-dashboard-dat
 
 export function useDashboardData({
   storeOrders, sizeGuides, priceGuides, costGuides, today, storePeriod, basis, query, canManageOrderMoney,
-}: UseDashboardDataProps) {
-  const period = useDashboardDataPeriod({
+}: UseDashboardDataProps) { const period = useDashboardDataPeriod({
     storeOrders, sizeGuides, priceGuides, costGuides, today, storePeriod, basis, query,
-  });
-  const attentionSlice = useDashboardDataAttention({
-    storeOrders, sizeGuides, priceGuides, costGuides, query, canManageOrderMoney,
-  });
+  }); const attentionSlice = useDashboardDataAttention({ storeOrders, sizeGuides, priceGuides, costGuides, query, canManageOrderMoney, });
 
-  return { ...period, ...attentionSlice, storeCards: buildDashboardStoreCards(period.storeSummary) };
-}
+  return { ...period, ...attentionSlice, storeCards: buildDashboardStoreCards(period.storeSummary) }; }

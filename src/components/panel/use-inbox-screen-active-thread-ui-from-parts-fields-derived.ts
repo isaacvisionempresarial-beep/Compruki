@@ -7,5 +7,4 @@ export function buildInboxScreenActiveThreadUiFieldsBody(args: BuildInboxScreenA
   return {
     ...inboxScreenActiveThreadUiFromInput(input),
     active, activeFollowup, createCrmHoy, createCrmTomorrow, advanceActiveCrmStage, markActiveCrmHigh, snoozeActiveCrm,
-  };
-}
+  }; }

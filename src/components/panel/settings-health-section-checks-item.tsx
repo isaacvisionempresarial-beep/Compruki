@@ -7,5 +7,4 @@ export function SettingsHealthSectionChecksItem({ item, ok }: { item: (typeof SE
       <dd className={`mt-0.5 text-sm font-semibold ${settingsCheckStatusClass(item.key, ok)}`}>{ok ? "OK" : "Falta"}</dd>
       {item.hint && !ok ? <p className="mt-0.5 text-xs leading-5 text-muted">{item.hint}</p> : null}
     </div>
-  );
-}
+  ); }

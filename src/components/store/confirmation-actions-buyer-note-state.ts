@@ -8,5 +8,4 @@ import { noteInitial } from "@/components/store/confirmation-shared";
 export function useCustomerBuyerNote(note: string) {
   const [state, action, pending] = useActionState(saveBuyerNoteAction, noteInitial), [value, setValue] = useState(note);
   const checked = validateBuyerNote(value), next = checked.value ?? "", canSave = !checked.error && next !== (validateBuyerNote(note).value ?? "");
-  return { action, pending, error: state.error, value, setValue, next, canSave };
-}
+  return { action, pending, error: state.error, value, setValue, next, canSave }; }

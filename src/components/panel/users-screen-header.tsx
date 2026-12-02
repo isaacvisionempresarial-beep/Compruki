@@ -6,6 +6,4 @@ export function UsersScreenHeader({ feedbackError, feedbackOk }: { feedbackError
       <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">Invita al equipo, asigna roles y parametriza qué puede hacer cada uno en el panel.</p>
       {feedbackError ? <p className="mt-4 text-sm text-danger">{feedbackError}</p> : null}
       {feedbackOk ? <p className="mt-4 text-sm text-success">{feedbackOk}</p> : null}
-    </>
-  );
-}
+    </> ); }

@@ -7,5 +7,4 @@ export function CheckoutPaymentMethod({ accepted, setAccepted }: { accepted: boo
       <CheckoutPaymentMethodOptions />
       <CheckoutPaymentMethodAccept accepted={accepted} setAccepted={setAccepted} />
     </>
-  );
-}
+  ); }

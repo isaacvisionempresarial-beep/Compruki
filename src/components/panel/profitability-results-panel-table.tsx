@@ -6,11 +6,6 @@ import { ProfitabilityResultsPanelTableSheet } from "@/components/panel/profitab
 export function ProfitabilityResultsPanelTable(props: ProfitabilityResultsPanelTableProps) {
   const { results, visible, wider, storePeriod, basis, spanOrders, orders, guides, priceGuides, costGuides, holds } = props;
   if (results.length === 0) return <ProfitabilityResultsPanelEmpty wider={wider} basis={basis} />;
-  if (visible.length === 0) return <ProfitabilityResultsPanelEmpty wider={wider} basis={basis} noMatch />;
-  return (
-    <>
+  if (visible.length === 0) return <ProfitabilityResultsPanelEmpty wider={wider} basis={basis} noMatch />; return ( <>
       <ProfitabilityResultsPanelTableList visible={visible} spanOrders={spanOrders} orders={orders} priceGuides={priceGuides} costGuides={costGuides} holds={holds} />
-      <ProfitabilityResultsPanelTableSheet spanOrders={spanOrders} orders={orders} storePeriod={storePeriod} basis={basis} guides={guides} priceGuides={priceGuides} costGuides={costGuides} />
-    </>
-  );
-}
+      <ProfitabilityResultsPanelTableSheet spanOrders={spanOrders} orders={orders} storePeriod={storePeriod} basis={basis} guides={guides} priceGuides={priceGuides} costGuides={costGuides} /></> ); }

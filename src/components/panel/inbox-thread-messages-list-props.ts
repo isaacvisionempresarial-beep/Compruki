@@ -7,5 +7,4 @@ export type InboxThreadMessagesListProps = Pick<
   | "deliveryMark"
   | "withinCustomerWindow"
   | "setDraft"
-  | "composerRef"
->;
+  | "composerRef" >;

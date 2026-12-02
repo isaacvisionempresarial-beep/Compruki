@@ -7,8 +7,4 @@ export type FollowupSuggestion = {
   reason: string;
 };
 
-export type FollowupPriority = {
-  suggestions: FollowupSuggestion[];
-  via: FollowupPrioritySource;
-  costEstimateCop: number;
-};
+export type FollowupPriority = { suggestions: FollowupSuggestion[]; via: FollowupPrioritySource; costEstimateCop: number; };

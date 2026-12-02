@@ -6,5 +6,4 @@ export function plain(body: string, status: number) {
       "Cache-Control": "no-store",
       "Content-Length": String(Buffer.byteLength(body)),
     },
-  });
-}
+  }); }

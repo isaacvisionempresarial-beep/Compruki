@@ -7,5 +7,4 @@ export function InboxCrmStripActiveMetaFormDuePresetOptions({ activeFollowup }: 
       <option value="today">Hoy</option><option value="tomorrow">Mañana</option><option value="plus2">+2 días</option>
       <option value="plus7">+7 días</option><option value="clear">Sin fecha</option>
     </>
-  );
-}
+  ); }

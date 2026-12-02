@@ -9,5 +9,4 @@ export type { BuildInboxScreenLayoutThreadCrmInput } from "@/components/panel/bu
 export function buildInboxScreenLayoutThreadCrm(
   input: BuildInboxScreenLayoutThreadCrmInput,
 ): InboxThreadCrmProps {
-  return buildInboxScreenLayoutThreadCrmFields(input);
-}
+  return buildInboxScreenLayoutThreadCrmFields(input); }

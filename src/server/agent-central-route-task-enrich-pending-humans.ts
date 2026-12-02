@@ -4,9 +4,6 @@ export async function appendPendingHumansSummary(summary: string[]): Promise<voi
   const pending = await listPendingApprovals();
   if (pending.length === 0) { summary.push("Pendientes humanos: no hay pedidos, borradores, preguntas ni seguimientos en espera."); return; }
   const count = (kind: string) => pending.filter((item) => item.kind === kind).length;
-  const parts = [
-    piece(count("pedido"), "pedido", "pedidos"), piece(count("borrador"), "borrador", "borradores"),
-    piece(count("pregunta"), "pregunta", "preguntas"), piece(count("seguimiento"), "seguimiento", "seguimientos"),
-  ].filter(Boolean);
+  const parts = [ piece(count("pedido"), "pedido", "pedidos"), piece(count("borrador"), "borrador", "borradores"), piece(count("pregunta"), "pregunta", "preguntas"), piece(count("seguimiento"), "seguimiento", "seguimientos"), ].filter(Boolean);
   summary.push(`Pendientes humanos: ${parts.join(", ")}.`);
 }

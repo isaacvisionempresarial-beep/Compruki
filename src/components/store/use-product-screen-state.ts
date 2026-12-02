@@ -9,6 +9,4 @@ export function useProductScreenState() {
 
   return {
     quantity, setQuantity, variant, setVariant, variantError, setVariantError,
-    added, setAdded, lightboxOpen, setLightboxOpen, photo, setPhoto, dialogRef,
-  };
-}
+    added, setAdded, lightboxOpen, setLightboxOpen, photo, setPhoto, dialogRef, }; }

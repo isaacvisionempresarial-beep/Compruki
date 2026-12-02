@@ -1,8 +1,4 @@
-import type { PublicProduct } from "@/server/catalog-store";
-import type { CartLine } from "@/components/store/cart-state";
-import { sizeChoiceLabel } from "@/lib/catalog";
-import { formatCop } from "@/lib/format";
-
+import type { PublicProduct } from "@/server/catalog-store"; import type { CartLine } from "@/components/store/cart-state"; import { sizeChoiceLabel } from "@/lib/catalog"; import { formatCop } from "@/lib/format";
 export function CartItemRowInfoTitleMeta({ line, product, unit }: { line: CartLine; product: PublicProduct | null; unit: number | null; }) {
   return (
     <>

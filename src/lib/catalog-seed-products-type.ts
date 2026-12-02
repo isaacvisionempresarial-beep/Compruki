@@ -1,5 +1,4 @@
-export type CatalogSeedDef = {
-  title: string;
+export type CatalogSeedDef = { title: string;
   description: string;
   sku: string;
   price: number;
@@ -7,5 +6,4 @@ export type CatalogSeedDef = {
   shipping: number;
   commissions: number;
   published: boolean;
-  available: boolean;
-};
+  available: boolean; };

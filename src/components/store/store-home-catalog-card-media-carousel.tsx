@@ -1,7 +1,4 @@
-"use client";
-import { useRouter } from "next/navigation";
-import type { PublicProduct } from "@/server/catalog-store";
-import { PhotoCarousel } from "@/components/photo-carousel";
+"use client"; import { useRouter } from "next/navigation"; import type { PublicProduct } from "@/server/catalog-store"; import { PhotoCarousel } from "@/components/photo-carousel";
 export function StoreHomeCatalogCardMediaCarousel({ product }: { product: PublicProduct }) {
   const router = useRouter();
   return (

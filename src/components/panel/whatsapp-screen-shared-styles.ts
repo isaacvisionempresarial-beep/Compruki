@@ -1,5 +1,4 @@
-export const card = "elevate-1 mt-2 rounded-[12px] border border-line bg-card px-2.5 py-2";
-export const ctrl =
+export const card = "elevate-1 mt-2 rounded-[12px] border border-line bg-card px-2.5 py-2"; export const ctrl =
   "h-7 w-full rounded-[6px] border border-line bg-canvas px-2 text-[11px] text-ink outline-none focus:border-ink";
 export const area =
   "w-full rounded-[6px] border border-line bg-canvas px-2 py-1.5 text-[11px] text-ink outline-none focus:border-ink";

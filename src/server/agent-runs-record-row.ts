@@ -1,8 +1,6 @@
 import type { AgentRunStatus } from "@/server/agent-runs-types";
 
-export type AgentRunInput = {
-  agentId: string; status: AgentRunStatus; summary: string; costEstimateCop?: number; createdBy?: string | null; actorName?: string | null;
-};
+export type AgentRunInput = { agentId: string; status: AgentRunStatus; summary: string; costEstimateCop?: number; createdBy?: string | null; actorName?: string | null };
 
 export function buildAgentRunRow(tenantId: string, input: AgentRunInput, actorName: string | null) {
   return {

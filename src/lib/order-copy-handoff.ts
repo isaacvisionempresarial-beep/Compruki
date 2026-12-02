@@ -1,8 +1,5 @@
 import { formatCop } from "@/lib/format";
-import type { CopyOrder } from "@/lib/order-copy-types";
-import { handoffAddressLines, handoffProductLines } from "@/lib/order-copy-handoff-lines";
-export { customerDeliveryPreviewText } from "@/lib/order-copy-handoff-customer";
-export function dropiHandoffText(order: CopyOrder) {
+import type { CopyOrder } from "@/lib/order-copy-types"; import { handoffAddressLines, handoffProductLines } from "@/lib/order-copy-handoff-lines"; export { customerDeliveryPreviewText } from "@/lib/order-copy-handoff-customer"; export function dropiHandoffText(order: CopyOrder) {
   return [
     ...handoffAddressLines(order), "Pago: contra entrega. Nadie cobra al copiar este texto.", "Productos:", ...handoffProductLines(order),
     `Total guardado: ${formatCop(order.total)}`, "El envío no está incluido y se confirma aparte.",

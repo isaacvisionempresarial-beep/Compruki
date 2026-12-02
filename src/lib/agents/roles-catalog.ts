@@ -7,5 +7,4 @@ import { AGENT_ROLES_P2 } from "@/lib/agents/roles-catalog-p2";
 export const AGENT_ROLES: AgentRoleDefinition[] = [
   ...AGENT_ROLES_P0,
   ...AGENT_ROLES_P1,
-  ...AGENT_ROLES_P2,
-];
+  ...AGENT_ROLES_P2, ];

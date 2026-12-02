@@ -1,14 +1,3 @@
-import { existsSync, unlinkSync } from "node:fs";
-import { readProducts, writeProducts } from "@/server/catalog-store-io";
-import { localAssetPath, removeAllProductMedia } from "@/server/product-media";
+import { existsSync, unlinkSync } from "node:fs"; import { readProducts, writeProducts } from "@/server/catalog-store-io"; import { localAssetPath, removeAllProductMedia } from "@/server/product-media";
 const unlinkLocal = (path: string | null) => { if (path && existsSync(path)) unlinkSync(path); };
-export async function deleteProduct(id: string, relatedOrderCount: number) {
-  const products = await readProducts(), current = products.find((product) => product.id === id);
-  if (!current) return { error: "Ese producto ya no está en el catálogo.", deleted: false as const, orderCount: 0 };
-  const orderCount = Math.max(0, Math.floor(relatedOrderCount));
-  if (orderCount > 0) { const count = orderCount === 1 ? "Hay 1 pedido" : `Hay ${orderCount} pedidos`; return { error: `${count} con este producto. No se puede eliminar; márcalo como no disponible.`, deleted: false as const, orderCount }; }
-  await writeProducts(products.filter((product) => product.id !== current.id));
-  try { await removeAllProductMedia(current.id); } catch { /* Si el bucket aún no existe, al menos limpia disco local. */ }
-  for (const assetId of [...current.assets.map((asset) => asset.id), "portada"]) unlinkLocal(localAssetPath(current.id, assetId));
-  return { error: null, deleted: true as const, orderCount: 0, sku: current.sku };
-}
+export async function deleteProduct(id: string, relatedOrderCount: number) { const products = await readProducts(), current = products.find((product) => product.id === id); if (!current) return { error: "Ese producto ya no está en el catálogo.", deleted: false as const, orderCount: 0 }; const orderCount = Math.max(0, Math.floor(relatedOrderCount)); if (orderCount > 0) { const count = orderCount === 1 ? "Hay 1 pedido" : `Hay ${orderCount} pedidos`; return { error: `${count} con este producto. No se puede eliminar; márcalo como no disponible.`, deleted: false as const, orderCount }; } await writeProducts(products.filter((product) => product.id !== current.id)); try { await removeAllProductMedia(current.id); } catch { } for (const assetId of [...current.assets.map((asset) => asset.id), "portada"]) unlinkLocal(localAssetPath(current.id, assetId)); return { error: null, deleted: true as const, orderCount: 0, sku: current.sku }; }

@@ -1,10 +1,5 @@
 "use client";
-
-import { useEffect } from "react";
-import { bundleFromAction } from "@/lib/inbox-shared";
-import type { UseInboxBundleActionSyncBasicInput } from "@/components/panel/use-inbox-bundle-action-sync-basic-types";
-import { useInboxBundleActionAlwaysEffect, useInboxBundleActionKeepEffect } from "@/components/panel/use-inbox-bundle-action-sync-basic-effects";
-
+import { useEffect } from "react"; import { bundleFromAction } from "@/lib/inbox-shared"; import type { UseInboxBundleActionSyncBasicInput } from "@/components/panel/use-inbox-bundle-action-sync-basic-types"; import { useInboxBundleActionAlwaysEffect, useInboxBundleActionKeepEffect } from "@/components/panel/use-inbox-bundle-action-sync-basic-effects";
 export function useInboxBundleActionSyncBasic({ setBundle, setMobilePane, selectState, sendState, stageState, assignState, takeOverState, renameState, openState, readState }: UseInboxBundleActionSyncBasicInput) {
   useInboxBundleActionAlwaysEffect(selectState, setBundle);
   useInboxBundleActionKeepEffect(sendState, setBundle); useInboxBundleActionKeepEffect(stageState, setBundle);

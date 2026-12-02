@@ -7,5 +7,4 @@ export function storedSkuLine(order: StoredOrderInput, line: StoredOrderInput["l
     ...(typeof line.unitCost === "number" ? { unitCost: line.unitCost } : {}),
     ...(typeof line.unitShipping === "number" ? { unitShipping: line.unitShipping } : {}),
     ...(typeof line.unitCommissions === "number" ? { unitCommissions: line.unitCommissions } : {}),
-  };
-}
+  }; }

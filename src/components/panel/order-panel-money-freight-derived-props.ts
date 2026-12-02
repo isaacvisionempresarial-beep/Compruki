@@ -7,5 +7,4 @@ export type FreightFormDerivedInput = {
   showReturn: boolean;
   shipping: string;
   returning: string;
-  collection: string;
-};
+  collection: string; };

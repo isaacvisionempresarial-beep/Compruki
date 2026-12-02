@@ -8,5 +8,4 @@ export function buildDashboardStoreCards(storeSummary: StoreSummary) {
     { label: "Confirmados", ...storeSummary.confirmed, hint: "Ya confirmados. No es cobro." },
     { label: "Entregados", ...storeSummary.delivered, hint: "Estado entregado. No es cobro." },
     { label: "Cobrados", ...storeSummary.collected, hint: "Marcados cobrados. No es utilidad." },
-  ];
-}
+  ]; }

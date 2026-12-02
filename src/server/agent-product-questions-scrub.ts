@@ -6,10 +6,6 @@ export function scrubDraft(text: string) {
 
 /** Interpreta JSON de borrador AG-05. */
 export function parseOpenAIOwnerAnswerDraft(raw: string): string | null {
-  try {
-    const data = JSON.parse(raw) as { draft?: unknown; handoff?: unknown };
-    if (data.handoff === true) return null;
-    const draft = typeof data.draft === "string" ? scrubDraft(data.draft).slice(0, 400) : "";
-    return draft.length < 12 || draft === PRODUCT_QUESTION_HANDOFF_REPLY ? null : draft;
-  } catch { return null; }
+  try { const data = JSON.parse(raw) as { draft?: unknown; handoff?: unknown }; if (data.handoff === true) return null;
+    const draft = typeof data.draft === "string" ? scrubDraft(data.draft).slice(0, 400) : ""; return draft.length < 12 || draft === PRODUCT_QUESTION_HANDOFF_REPLY ? null : draft; } catch { return null; }
 }

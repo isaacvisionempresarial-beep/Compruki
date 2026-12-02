@@ -7,5 +7,4 @@ export function confirmationHeroCopy(order: CustomerOrder, justPlaced: boolean, 
     heroNote: repeated
       ? "Ya estaba pendiente con estos productos y esta dirección. No se creó otro. El total guardado no cambió."
       : `Lo dejaste el ${formatDay(order.createdAt.slice(0, 10))}. El total guardado no cambia.`,
-  };
-}
+  }; }

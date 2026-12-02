@@ -6,8 +6,5 @@ export function campaignDraftPackText(draft: CampaignDraft) {
     draft.primaryText,
     `CTA: ${draft.cta}`,
     "",
-    `Hipótesis: ${draft.hypothesis}`,
-    `Audiencia (pista): ${draft.audienceHint}`,
-    draft.budgetNote,
-  ].join("\n");
+    `Hipótesis: ${draft.hypothesis}`, `Audiencia (pista): ${draft.audienceHint}`, draft.budgetNote, ].join("\n");
 }

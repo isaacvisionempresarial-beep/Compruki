@@ -7,5 +7,4 @@ export function PendingApprovalsReadinessBanner({ message, children }: { message
       <p className="mt-0.5 text-sm font-medium text-coral">{message}</p>
       {children}
     </div>
-  );
-}
+  ); }

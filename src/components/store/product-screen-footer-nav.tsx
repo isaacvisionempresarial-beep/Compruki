@@ -6,6 +6,4 @@ export function ProductScreenFooterNav() {
         <a href="#contenido" title="Volver al inicio de esta ficha no registra pedido ni cobra." className="inline-flex h-9 items-center rounded-[10px] border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-subtle">Volver al producto</a>
       </nav>
       <p className="mt-2 text-xs leading-5 text-muted">Volver al inicio de esta ficha no registra pedido ni cobra.</p>
-    </>
-  );
-}
+    </>); }

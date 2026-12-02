@@ -6,5 +6,4 @@ export function ConditionsSummaryNav() {
       <ConditionsSummaryLinks />
       <p className="mt-2 text-xs leading-5 text-muted">{conditionsToolsNote}</p>
     </>
-  );
-}
+  ); }

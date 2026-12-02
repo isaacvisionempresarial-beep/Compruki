@@ -2,8 +2,7 @@ import { type CostGuide, type PriceGuide, type ProductResult, type StoreOrder } 
 import type { SizeKind } from "@/lib/catalog";
 
 export type ProfitabilityResultRowMetaProps = {
-  row: ProductResult;
-  spanOrders: StoreOrder[];
+  row: ProductResult; spanOrders: StoreOrder[];
   orders: StoreOrder[];
   priceGuides: PriceGuide[];
   costGuides: CostGuide[];

@@ -7,5 +7,4 @@ export function useProductPhotoLightboxDialog(dialogRef: RefObject<HTMLDialogEle
     if (!dialog) return;
     if (lightboxOpen) { if (typeof dialog.showModal === "function") dialog.showModal(); }
     else if (dialog.open) dialog.close();
-  }, [lightboxOpen, dialogRef]);
-}
+  }, [lightboxOpen, dialogRef]); }

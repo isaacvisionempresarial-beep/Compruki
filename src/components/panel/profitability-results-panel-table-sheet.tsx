@@ -9,5 +9,4 @@ export function ProfitabilityResultsPanelTableSheet({ spanOrders, orders, storeP
   return (
     <CloseSheet orders={spanOrders} rest={orders.filter((order) => !spanOrders.some((shown) => shown.number === order.number))} period={storePeriod} basis={basis}
       guides={guides} priceGuides={priceGuides} costGuides={costGuides} fieldId="cierre-resultados" />
-  );
-}
+  ); }

@@ -8,9 +8,5 @@ import { type UseInboxScreenNavigationQueuesInput } from "@/components/panel/use
 export type { UseInboxScreenNavigationQueuesInput } from "@/components/panel/use-inbox-screen-navigation-queues-types";
 
 export function useInboxScreenNavigationQueues({ conversations, activeId, actorUserId, crmById, filterBadges = null, filter, stageFilter, query, panelQuery, assignees, sendState }: UseInboxScreenNavigationQueuesInput) {
-  const router = useRouter(); const nowTick = useInboxNowTick();
-  const queues = useInboxQueues({ conversations, actorUserId, crmById, filterBadges, filter, stageFilter, query, panelQuery, nowTick, activeId });
-  useInboxPollRefresh({ router, sendState, busyQueue: queues.busyQueue }); useInboxUrlSync(activeId, filter);
-  const assigneeName = useInboxAssigneeName(assignees);
-  return inboxScreenNavigationQueuesResult(router, nowTick, queues, assigneeName);
-}
+  const router = useRouter(); const nowTick = useInboxNowTick(); const queues = useInboxQueues({ conversations, actorUserId, crmById, filterBadges, filter, stageFilter, query, panelQuery, nowTick, activeId });
+  useInboxPollRefresh({ router, sendState, busyQueue: queues.busyQueue }); useInboxUrlSync(activeId, filter); const assigneeName = useInboxAssigneeName(assignees); return inboxScreenNavigationQueuesResult(router, nowTick, queues, assigneeName); }

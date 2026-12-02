@@ -6,6 +6,4 @@ export const contentType = "image/png";
 export default function StoreOpenGraphImage() {
   return new ImageResponse(
     <ShareImage eyebrow="Tienda piloto · Colombia" title="Pagas al recibir" subtitle="Productos publicados. El pedido queda pendiente de confirmación. El envío se acuerda aparte." />,
-    { ...size },
-  );
-}
+    { ...size }, ); }

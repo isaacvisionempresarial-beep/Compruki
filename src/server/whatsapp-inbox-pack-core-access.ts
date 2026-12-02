@@ -8,7 +8,4 @@ export async function contextForActivePhone(phone: string, followups: Parameters
   return { shown: phoneOrders.shown, extra: phoneOrders.extra, followups: chips };
 }
 
-export async function requireWhatsAppAccess() {
-  const access = await assertPanelAccess();
-  return access && hasPermission(access, "whatsapp_manage") ? access : null;
-}
+export async function requireWhatsAppAccess() { const access = await assertPanelAccess(); return access && hasPermission(access, "whatsapp_manage") ? access : null; }

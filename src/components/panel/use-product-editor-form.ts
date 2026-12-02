@@ -6,9 +6,5 @@ import { useProductEditorFormFields } from "@/components/panel/use-product-edito
 export function useProductEditorForm(product: CatalogProduct | null, media: ProductEditorMediaBindings) {
   const fields = useProductEditorFormFields(product);
   const { margin, canSave, fieldsReady } = deriveProductEditorForm({
-    product,
-    media,
-    ...fields,
-  });
-  return { ...fields, margin, canSave, fieldsReady };
-}
+    product, media, ...fields, });
+  return { ...fields, margin, canSave, fieldsReady }; }

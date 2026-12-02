@@ -8,9 +8,5 @@ export function useRouteFocus(contentId = "contenido") {
   const pathname = usePathname();
   const isFirst = useRef(true);
 
-  useEffect(() => {
-    if (isFirst.current) { isFirst.current = false; return; }
-    const node = document.getElementById(contentId);
-    if (node instanceof HTMLElement) node.focus({ preventScroll: true });
-  }, [pathname, contentId]);
+  useEffect(() => { if (isFirst.current) { isFirst.current = false; return; } const node = document.getElementById(contentId); if (node instanceof HTMLElement) node.focus({ preventScroll: true }); }, [pathname, contentId]);
 }

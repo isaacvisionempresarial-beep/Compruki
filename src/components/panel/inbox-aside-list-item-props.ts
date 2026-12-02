@@ -7,5 +7,4 @@ export type InboxAsideListItemProps = {
   crmChip: PhoneFollowupChip | undefined;
   nowTick: number;
   openConversation: (conversationId: string, opts?: { claimIfFree?: boolean }) => void;
-  assigneeName: (userId: string) => string;
-};
+  assigneeName: (userId: string) => string; };

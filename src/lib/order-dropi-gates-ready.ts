@@ -1,9 +1,7 @@
 /** Listo / errores de preparación y despacho (Dropi en pausa). */
-import type { OrderStatus } from "@/lib/demo-data";
-import { normalizeProviderRef } from "@/lib/order-dropi-gates-status";
+import type { OrderStatus } from "@/lib/demo-data"; import { normalizeProviderRef } from "@/lib/order-dropi-gates-status";
 
-export { resolveIncidenceError, readyToResolve } from "@/lib/order-dropi-gates-resolve";
-export { needsLateDropiNumber, prepareDropiError } from "@/lib/order-dropi-gates-prepare-late";
+export { resolveIncidenceError, readyToResolve } from "@/lib/order-dropi-gates-resolve"; export { needsLateDropiNumber, prepareDropiError } from "@/lib/order-dropi-gates-prepare-late";
 
 export function readyToPrepare(order: { status: OrderStatus; providerRef?: string }) { return order.status === "confirmado" && Boolean(normalizeProviderRef(order.providerRef ?? "")); }
 

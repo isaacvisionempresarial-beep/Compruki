@@ -7,5 +7,4 @@ export default function StoreLoading() {
       title="Cargando la tienda"
       hint="Estamos preparando esta pantalla. El carrito de este navegador no cambia. No registra pedido ni cobra."
     />
-  );
-}
+  ); }

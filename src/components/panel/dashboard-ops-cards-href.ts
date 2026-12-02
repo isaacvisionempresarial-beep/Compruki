@@ -1,5 +1,4 @@
-export function crmHref(
-  filter: "all" | "overdue" | "today" | "high" | "mine",
+export function crmHref( filter: "all" | "overdue" | "today" | "high" | "mine",
   inboxFilter: string,
   canOpenInbox: boolean,
 ) {
@@ -7,5 +6,4 @@ export function crmHref(
     ? `/panel/inbox?f=${inboxFilter}`
     : filter === "all"
       ? "/panel/clientes"
-      : `/panel/clientes?f=${filter}`;
-}
+      : `/panel/clientes?f=${filter}`; }

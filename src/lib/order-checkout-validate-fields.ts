@@ -9,7 +9,4 @@ export function validateDocument(raw: string) {
   return { value, error: null };
 }
 
-export function validVariantName(variant: string) {
-  const name = variant.trim();
-  return !name || validSizeName(name);
-}
+export function validVariantName(variant: string) { const name = variant.trim(); return !name || validSizeName(name); }

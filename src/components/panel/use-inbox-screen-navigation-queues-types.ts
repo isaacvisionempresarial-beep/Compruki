@@ -5,10 +5,6 @@ export type UseInboxScreenNavigationQueuesInput = {
   conversations: InboxConversation[]; activeId: string | null;
   actorUserId: string; crmById: Record<string, PhoneFollowupChip>;
   filterBadges?: InboxFilterBadgeCounts | null;
-  filter: FilterId;
-  stageFilter: StageFilter;
-  query: string;
-  panelQuery: string;
-  assignees: InboxAssignee[];
-  sendState: InboxActionState;
-};
+  filter: FilterId; stageFilter: StageFilter;
+  query: string; panelQuery: string;
+  assignees: InboxAssignee[]; sendState: InboxActionState; };

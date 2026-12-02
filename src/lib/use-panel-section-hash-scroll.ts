@@ -5,9 +5,7 @@ export function scrollToSectionHash(allowed: ReadonlySet<string>) {
 
   const run = () => {
     const node = document.getElementById(hash);
-    if (node instanceof HTMLElement) node.scrollIntoView({ block: "start", behavior: "smooth" });
-  };
+    if (node instanceof HTMLElement) node.scrollIntoView({ block: "start", behavior: "smooth" }); };
 
   // Doble rAF: el bloque ya está en el DOM tras el paint de la ruta.
-  requestAnimationFrame(() => requestAnimationFrame(run));
-}
+  requestAnimationFrame(() => requestAnimationFrame(run)); }

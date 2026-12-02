@@ -9,5 +9,4 @@ export function usePanelShellQuery(pathname: string, setQuery: (value: string) =
     if (typeof window === "undefined") return;
     const q = new URLSearchParams(window.location.search).get("q");
     setQuery(q?.trim() || "");
-  }, [pathname, setQuery]);
-}
+  }, [pathname, setQuery]); }

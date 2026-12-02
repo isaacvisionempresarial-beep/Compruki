@@ -9,6 +9,4 @@ export function CustomerBuyerNote({ orderId, token, note }: { orderId: string; t
   return (
     <form action={action} className="rounded-[10px] border border-line bg-canvas px-3 py-2">
       <CustomerBuyerNoteBody orderId={orderId} token={token} {...rest} />
-    </form>
-  );
-}
+    </form>); }

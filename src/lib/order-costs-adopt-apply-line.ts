@@ -1,6 +1,5 @@
 import { lineNeedsCatalogCost, type CostGuide, type CostLine } from "@/lib/order-costs-types";
-import { catalogCostDiffers } from "@/lib/order-costs-adopt-apply-differs";
-import { readyCostGuide } from "@/lib/order-costs-adopt-apply-guide";
+import { catalogCostDiffers } from "@/lib/order-costs-adopt-apply-differs"; import { readyCostGuide } from "@/lib/order-costs-adopt-apply-guide";
 
 /** Línea con las cifras de la ficha: si anotó o reemplazó, o el error si la ficha ya no sirve. */
 export function adoptCatalogLine(line: CostLine, guide: CostGuide | undefined) {

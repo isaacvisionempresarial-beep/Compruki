@@ -7,6 +7,5 @@ export function takeSubmitHandler(args: Omit<ConfirmArgs, "mode">) {
   return (event: FormEvent<HTMLFormElement>) => {
     if (!confirmInboxAssignChange({ mode: "take", ...args })) {
       event.preventDefault();
-    }
-  };
+    } };
 }

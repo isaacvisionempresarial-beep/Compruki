@@ -7,5 +7,4 @@ export type CatalogScreenProps = {
   orders: StoreOrder[];
   canManageCommerce?: boolean;
   openQuestionCounts?: Record<string, number>;
-  initialFilter?: CatalogFilterId;
-};
+  initialFilter?: CatalogFilterId; };
