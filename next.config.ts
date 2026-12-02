@@ -35,6 +35,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   experimental: {
+    proxyClientMaxBodySize: "25mb",
     serverActions: {
       bodySizeLimit: "25mb",
     },
