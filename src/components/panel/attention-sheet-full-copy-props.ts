@@ -1,2 +1,1 @@
-export type AttentionSheetFullCopyProps = { fullText: string;
-};
+export type AttentionSheetFullCopyProps = { fullText: string; };

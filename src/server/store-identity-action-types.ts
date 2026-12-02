@@ -1,2 +1,1 @@
-export type StoreIdentityState = {   error: string | null;   message: string | null;
-};
+export type StoreIdentityState = {   error: string | null;   message: string | null; };

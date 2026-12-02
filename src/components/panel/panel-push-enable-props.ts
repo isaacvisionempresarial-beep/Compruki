@@ -1,2 +1,1 @@
-export type PanelPushEnableProps = { compact?: boolean;
-};
+export type PanelPushEnableProps = { compact?: boolean; };

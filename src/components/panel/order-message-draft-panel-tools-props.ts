@@ -1,2 +1,1 @@
-export type OrderMessageDraftPanelToolsProps = { copied: "ok" | "fail" | null; waHref: string | null; onCopy: () => void;
-};
+export type OrderMessageDraftPanelToolsProps = { copied: "ok" | "fail" | null; waHref: string | null; onCopy: () => void; };
