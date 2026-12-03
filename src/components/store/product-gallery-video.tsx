@@ -1,1 +1,1 @@
-export function ProductGalleryVideo({ sku }: { sku: string }) { return <video controls preload="metadata" className="max-h-[70vh] w-full rounded-[14px] bg-subtle" src={`/tienda/video/${sku}`}>Tu navegador no reproduce este video.</video>; }
+export function ProductGalleryVideo({ sku }: { sku: string }) { return <video controls playsInline preload="metadata" className="mx-auto block max-h-[70vh] w-auto max-w-full rounded-[14px] bg-black object-contain" src={`/tienda/video/${sku}`}>Tu navegador no reproduce este video.</video>; }

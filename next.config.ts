@@ -8,6 +8,7 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   "object-src 'none'",
   "img-src 'self' data: blob: https:",
+  "media-src 'self' blob:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
