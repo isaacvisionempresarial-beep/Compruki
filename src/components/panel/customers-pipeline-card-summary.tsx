@@ -11,7 +11,6 @@ export function PipelineCardSummary({ task, assigneeLabel }: { task: FollowupTas
           {task.customerName || "Sin nombre"}
           {task.orderNumber ? <span className="font-normal text-muted"> · {task.orderNumber}</span> : null}
         </p>
-        <p className="mt-0.5 truncate text-[9px] leading-tight text-muted">{task.note || "—"}</p>
         <p className="mt-0.5 truncate text-[8px] leading-tight text-muted">
           {assigneeLabel}
           {due ? <span className={due.overdue ? " font-semibold text-danger" : ""}>{` · ${due.day}`}</span> : null}
