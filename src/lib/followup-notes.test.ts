@@ -34,4 +34,10 @@ describe("followup notes", () => {
     expect(cleared.next).toBe("");
     expect(parseFollowupNotes(cleared.next)).toHaveLength(0);
   });
+
+  it("borra nota legada aunque el id no coincida si solo hay una", () => {
+    const cleared = removeFollowupNoteEntry("Hola. Escribo por mi pedido P-2006", "otro-id");
+    expect(cleared.error).toBeNull();
+    expect(cleared.next).toBe("");
+  });
 });

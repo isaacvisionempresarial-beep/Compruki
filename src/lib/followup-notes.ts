@@ -78,7 +78,11 @@ export function removeFollowupNoteEntry(
   const id = noteId.trim();
   if (!id) return { error: "Falta la nota.", next: raw ?? "", count: parseFollowupNotes(raw).length };
   const notes = parseFollowupNotes(raw);
-  const nextNotes = notes.filter((entry) => entry.id !== id);
+  let nextNotes = notes.filter((entry) => entry.id !== id);
+  // Texto legado o id desfasado: si solo hay una nota, bórrala igual.
+  if (nextNotes.length === notes.length && notes.length === 1) {
+    nextNotes = [];
+  }
   if (nextNotes.length === notes.length) {
     return { error: "No encontré esa nota.", next: raw ?? "", count: notes.length };
   }

@@ -30,10 +30,13 @@ export async function appendFollowupNote(input: {
     if (built.error) return { error: built.error };
     const updated = await loaded.supabase
       .from("followup_tasks")
-      .update({ note: built.next, updated_at: new Date().toISOString() })
+      .update({ note: built.next })
       .eq("tenant_id", loaded.tenantId)
-      .eq("id", id);
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
     if (updated.error) return { error: updated.error.message };
+    if (!updated.data?.id) return { error: "No se pudo guardar la nota." };
     return { error: null, count: built.count };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "No se pudo guardar la nota." };
@@ -53,10 +56,13 @@ export async function removeFollowupNote(input: {
     if (built.error) return { error: built.error };
     const updated = await loaded.supabase
       .from("followup_tasks")
-      .update({ note: built.next, updated_at: new Date().toISOString() })
+      .update({ note: built.next })
       .eq("tenant_id", loaded.tenantId)
-      .eq("id", id);
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
     if (updated.error) return { error: updated.error.message };
+    if (!updated.data?.id) return { error: "No se pudo eliminar la nota." };
     return { error: null, count: built.count };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "No se pudo eliminar la nota." };
