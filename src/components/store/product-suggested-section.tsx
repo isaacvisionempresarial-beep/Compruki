@@ -5,25 +5,29 @@ import { CatalogPhoto } from "@/components/store/catalog-photo";
 
 export function ProductSuggestedSection({
   products,
-  groupLabel,
+  sameShipDiscountCop = 0,
 }: {
   products: PublicProduct[];
-  groupLabel?: string;
+  /** Descuento COP por unidad adicional del mismo envío (parámetro de compras agrupadas). */
+  sameShipDiscountCop?: number;
 }) {
   if (products.length === 0) return null;
+  const discount = Math.max(0, Math.floor(sameShipDiscountCop));
   return (
     <section
       className="store-rise mt-8 border-t border-line pt-6"
       style={{ animationDelay: "160ms" }}
-      aria-labelledby="sugeridos-dropi"
+      aria-labelledby="sugeridos-mismo-envio"
     >
-      <h2 id="sugeridos-dropi" className="store-display text-lg font-semibold tracking-tight">
+      <h2 id="sugeridos-mismo-envio" className="store-display text-lg font-semibold tracking-tight">
         También del mismo envío
       </h2>
       <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
-        Productos del mismo distribuidor Dropi
-        {groupLabel ? ` (${groupLabel})` : ""}. Si los pides juntos, salen en un solo envío.
-        Toca uno para verlo y agregarlo al carrito.
+        Si los agregas a la misma compra, salen juntos en un solo envío
+        {discount > 0
+          ? ` y obtienes ${formatCop(discount)} de descuento por cada producto adicional`
+          : ""}
+        . Toca uno para verlo y agregarlo al carrito.
       </p>
       <ul className="mt-4 flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {products.map((item) => (

@@ -14,7 +14,8 @@ export async function applyLoyaltyRedeemOnPlace(order: StoreOrder, requestedPoin
     getLoyaltySettings(),
     getLoyaltyBalance(order.customerUserId),
   ]);
-  const quote = loyaltyRedeemQuote(settings, balance, order.total, want);
+  const baseTotal = Math.max(0, order.total - (order.sameShipDiscountCop ?? 0));
+  const quote = loyaltyRedeemQuote(settings, balance, baseTotal, want);
   if (quote.error) return { error: quote.error, order };
   if (quote.points <= 0) return { error: null, order };
   const redeemed = await redeemLoyaltyForOrder({

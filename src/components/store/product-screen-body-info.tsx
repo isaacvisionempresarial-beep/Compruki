@@ -15,11 +15,13 @@ export const ProductScreenBodyInfo = ({
   screen,
   whatsapp,
   suggested = [],
+  sameShipDiscountCop = 0,
 }: {
   product: PublicProduct;
   screen: ReturnType<typeof useProductScreen>;
   whatsapp: string;
   suggested?: PublicProduct[];
+  sameShipDiscountCop?: number;
 }) => (
   <>
     <ProductHighlightsSection pieces={screen.pieces} />
@@ -29,10 +31,7 @@ export const ProductScreenBodyInfo = ({
       descriptionParagraphs={screen.descriptionParagraphs}
     />
     <ProductBeforeOrderSections product={product} whatsapp={whatsapp} />
-    <ProductSuggestedSection
-      products={suggested}
-      groupLabel={product.dropiShipGroupLabel || product.dropiShipGroupId || undefined}
-    />
+    <ProductSuggestedSection products={suggested} sameShipDiscountCop={sameShipDiscountCop} />
     <ProductScreenFooterNav />
     <ProductPhotoLightbox
       product={product}

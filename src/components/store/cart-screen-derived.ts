@@ -3,9 +3,16 @@ import { variantFits } from "@/lib/catalog";
 import type { CartLine } from "@/components/store/cart-state";
 import { orderTotal } from "@/lib/store-order";
 import { cartBlockedHint } from "@/components/store/cart-screen-hint";
-import { countDropiShipments, dropiShipGroupLabelOf } from "@/lib/dropi-ship-group";
+import { countDropiShipments } from "@/lib/dropi-ship-group";
+import { sameShipDiscountCop } from "@/lib/grouped-purchase-math";
+import type { GroupedPurchaseSettings } from "@/lib/grouped-purchase-types";
+import { DEFAULT_GROUPED_PURCHASE_SETTINGS } from "@/lib/grouped-purchase-types";
 
-export function cartScreenDerived(products: PublicProduct[], lines: CartLine[]) {
+export function cartScreenDerived(
+  products: PublicProduct[],
+  lines: CartLine[],
+  grouped: GroupedPurchaseSettings = DEFAULT_GROUPED_PURCHASE_SETTINGS,
+) {
   const rows = lines.map((line) => ({
     line,
     product: products.find((item) => item.sku === line.sku) ?? null,
@@ -23,12 +30,9 @@ export function cartScreenDerived(products: PublicProduct[], lines: CartLine[]) 
   const blockedHint = cartBlockedHint(sizeGaps.length, sizeKinds);
   const shipProducts = payable.map((row) => row.product);
   const shipmentCount = countDropiShipments(shipProducts);
-  const shipmentLabels = [
-    ...new Set(
-      shipProducts
-        .filter(Boolean)
-        .map((product) => dropiShipGroupLabelOf(product!)),
-    ),
-  ];
-  return { rows, payable, total, canContinue, blockedHint, shipmentCount, shipmentLabels };
+  const sameShipDiscount = sameShipDiscountCop(
+    payable.map((row) => ({ quantity: row.line.quantity, product: row.product })),
+    grouped,
+  );
+  return { rows, payable, total, canContinue, blockedHint, shipmentCount, sameShipDiscount };
 }

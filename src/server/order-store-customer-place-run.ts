@@ -4,6 +4,7 @@ import { readOrders, writeOrders } from "@/server/order-store-io";
 import { takePublicAttempt } from "@/server/public-guard";
 import { scheduleNewOrderPush } from "@/server/order-store-customer-place-notify";
 import { prepareCustomerOrder } from "@/server/order-store-customer-place-run-prepare";
+import { applySameShipDiscountOnPlace } from "@/server/grouped-purchase-place-order";
 import { applyLoyaltyRedeemOnPlace } from "@/server/loyalty-place-order";
 
 export async function placeOrder(input: CheckoutInput, customer?: { userId: string; email: string } | null) {
@@ -17,7 +18,8 @@ export async function placeOrder(input: CheckoutInput, customer?: { userId: stri
   if (!(await takePublicAttempt("checkout-create", address, CHECKOUT_CREATE_RULE))) {
     return { error: CHECKOUT_BURST_ERROR, order: null };
   }
-  const loyalty = await applyLoyaltyRedeemOnPlace(drafted, input.pointsToRedeem ?? 0);
+  const withShip = await applySameShipDiscountOnPlace(drafted);
+  const loyalty = await applyLoyaltyRedeemOnPlace(withShip, input.pointsToRedeem ?? 0);
   if (loyalty.error) return { error: loyalty.error, order: null };
   const order = loyalty.order;
   await writeOrders([order, ...orders]);

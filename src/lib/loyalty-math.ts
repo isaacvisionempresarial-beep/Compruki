@@ -27,8 +27,11 @@ export function loyaltyEarnPoints(lines: LoyaltyLine[], settings: LoyaltySetting
   return loyaltyPointsFromBase(loyaltyEarnBase(lines, settings.excludeShipping), settings);
 }
 
-export function orderCustomerPayable(total: number, pointsDiscountCop = 0): number {
-  return Math.max(0, Math.round(total) - Math.max(0, Math.round(pointsDiscountCop)));
+export function orderCustomerPayable(total: number, pointsDiscountCop = 0, sameShipDiscountCop = 0): number {
+  return Math.max(
+    0,
+    Math.round(total) - Math.max(0, Math.round(pointsDiscountCop)) - Math.max(0, Math.round(sameShipDiscountCop)),
+  );
 }
 
 /** Tope y descuento al canjear puntos sobre el total de productos. */

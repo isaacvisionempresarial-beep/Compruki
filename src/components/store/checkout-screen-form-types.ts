@@ -1,4 +1,5 @@
 import type { PlaceOrderState } from "@/server/store-actions";
+import type { GroupedPurchaseSettings } from "@/lib/grouped-purchase-types";
 import type { LoyaltySettings } from "@/lib/loyalty-types";
 import type { useCheckoutScreen } from "@/components/store/use-checkout-screen";
 
@@ -10,4 +11,5 @@ export type CheckoutScreenFormProps = {
   state: PlaceOrderState;
   pending: boolean;
   loyalty?: CheckoutLoyaltyProps;
+  grouped?: GroupedPurchaseSettings;
 };

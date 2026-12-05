@@ -10,12 +10,14 @@ export const ProductScreenBody = ({
   screen,
   whatsapp,
   suggested = [],
+  sameShipDiscountCop = 0,
 }: {
   product: PublicProduct;
   buyFormId: string;
   screen: ReturnType<typeof useProductScreen>;
   whatsapp: string;
   suggested?: PublicProduct[];
+  sameShipDiscountCop?: number;
 }) => (
   <>
     <div className="mt-4 grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
@@ -28,6 +30,12 @@ export const ProductScreenBody = ({
       />
       <ProductScreenBuyBox product={product} buyFormId={buyFormId} screen={screen} />
     </div>
-    <ProductScreenBodyInfo product={product} screen={screen} whatsapp={whatsapp} suggested={suggested} />
+    <ProductScreenBodyInfo
+      product={product}
+      screen={screen}
+      whatsapp={whatsapp}
+      suggested={suggested}
+      sameShipDiscountCop={sameShipDiscountCop}
+    />
   </>
 );

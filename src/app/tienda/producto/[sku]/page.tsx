@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ProductScreen } from "@/components/store/product-screen";
 import { listPublicProductsSameDropiShip } from "@/lib/dropi-ship-group";
 import { getPublicProduct, listPublicProducts } from "@/server/catalog-store";
+import { getGroupedPurchaseSettings } from "@/server/grouped-purchase-settings";
 import { getStoreIdentity } from "@/server/store-identity";
 
 export const dynamic = "force-dynamic";
@@ -16,19 +17,22 @@ export default async function ProductPage({
 }) {
   const { sku } = await params;
   const { origen } = await searchParams;
-  const [product, identity, catalog] = await Promise.all([
+  const [product, identity, catalog, grouped] = await Promise.all([
     getPublicProduct(sku),
     getStoreIdentity(),
     listPublicProducts(),
+    getGroupedPurchaseSettings(),
   ]);
   if (!product) notFound();
   const suggested = listPublicProductsSameDropiShip(catalog, product);
+  const sameShipDiscountCop = grouped.enabled ? grouped.sameShipDiscountCop : 0;
   return (
     <ProductScreen
       product={product}
       fromCampaign={origen === "campana"}
       whatsapp={identity.whatsapp}
       suggested={suggested}
+      sameShipDiscountCop={sameShipDiscountCop}
     />
   );
 }

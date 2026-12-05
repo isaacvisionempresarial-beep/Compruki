@@ -12,6 +12,7 @@ export function CartScreenGrid({
   canContinue,
   blockedHint,
   shipmentCount,
+  sameShipDiscount,
   buyerName,
 }: Props) {
   return (
@@ -25,6 +26,7 @@ export function CartScreenGrid({
         blockedHint={blockedHint}
         buyerName={buyerName}
         shipmentCount={shipmentCount}
+        sameShipDiscount={sameShipDiscount}
       />
     </div>
   );

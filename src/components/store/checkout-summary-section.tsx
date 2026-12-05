@@ -7,11 +7,13 @@ export function CheckoutSummarySection({
   total,
   merchandiseTotal,
   discountCop = 0,
+  sameShipDiscount = 0,
 }: {
   payable: CheckoutPayableRow[];
   total: number;
   merchandiseTotal?: number;
   discountCop?: number;
+  sameShipDiscount?: number;
 }) {
   return (
     <section className="rounded-[24px] border border-line bg-card p-5" aria-labelledby="pago-resumen">
@@ -25,6 +27,7 @@ export function CheckoutSummarySection({
         total={total}
         merchandiseTotal={merchandiseTotal}
         discountCop={discountCop}
+        sameShipDiscount={sameShipDiscount}
       />
     </section>
   );

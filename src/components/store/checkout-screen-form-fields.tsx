@@ -1,4 +1,5 @@
 "use client";
+
 import type { PlaceOrderState } from "@/server/store-actions";
 import { CheckoutLoyaltyRedeem } from "@/components/store/checkout-loyalty-redeem";
 import { CheckoutSummarySection } from "@/components/store/checkout-summary-section";
@@ -15,7 +16,9 @@ export function CheckoutScreenFormFields({
   points,
   setPoints,
   discountCop,
+  sameShipDiscount = 0,
   payableTotal,
+  loyaltyOrderTotal,
 }: {
   checkout: ReturnType<typeof useCheckoutScreen>;
   state: PlaceOrderState;
@@ -24,7 +27,9 @@ export function CheckoutScreenFormFields({
   points: number;
   setPoints: (value: number) => void;
   discountCop: number;
+  sameShipDiscount?: number;
   payableTotal: number;
+  loyaltyOrderTotal: number;
 }) {
   return (
     <>
@@ -35,6 +40,7 @@ export function CheckoutScreenFormFields({
           total={payableTotal}
           merchandiseTotal={checkout.total}
           discountCop={discountCop}
+          sameShipDiscount={sameShipDiscount}
         />
       </div>
       <div className="space-y-6 lg:order-1">
@@ -43,7 +49,7 @@ export function CheckoutScreenFormFields({
           <CheckoutLoyaltyRedeem
             settings={loyalty.settings}
             balance={loyalty.balance}
-            orderTotal={checkout.total}
+            orderTotal={loyaltyOrderTotal}
             points={points}
             setPoints={setPoints}
           />

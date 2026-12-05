@@ -1,5 +1,7 @@
 "use client";
 import type { PublicProduct } from "@/server/catalog-store";
+import type { GroupedPurchaseSettings } from "@/lib/grouped-purchase-types";
+import { DEFAULT_GROUPED_PURCHASE_SETTINGS } from "@/lib/grouped-purchase-types";
 import type { LoyaltySettings } from "@/lib/loyalty-types";
 import { useCart } from "@/components/store/cart-state";
 import { CartScreenBody } from "@/components/store/cart-screen-body";
@@ -10,13 +12,15 @@ export function CartScreen({
   products,
   buyerName = null,
   loyalty = null,
+  grouped = DEFAULT_GROUPED_PURCHASE_SETTINGS,
 }: {
   products: PublicProduct[];
   buyerName?: string | null;
   loyalty?: { balance: number; settings: LoyaltySettings } | null;
+  grouped?: GroupedPurchaseSettings;
 }) {
   const cart = useCart();
-  const derived = cartScreenDerived(products, cart.lines);
+  const derived = cartScreenDerived(products, cart.lines, grouped);
   if (!cart.ready) return <CartLoadingState />;
   return <CartScreenBody derived={derived} buyerName={buyerName} loyalty={loyalty} />;
 }

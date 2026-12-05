@@ -1,20 +1,28 @@
 import { SettingsPageFrame } from "@/app/panel/ajustes/page-frame";
 import { SettingsPageSections } from "@/app/panel/ajustes/page-sections";
+import { getGroupedPurchaseSettings } from "@/server/grouped-purchase-settings";
 import { getHealthSnapshot } from "@/server/health";
 import { getLoyaltySettings } from "@/server/loyalty-settings";
 import { requirePanelAccess } from "@/server/panel-auth";
 import { getStoreIdentity } from "@/server/store-identity";
 
 export async function SettingsPageBody() {
-  const [access, health, identity, loyalty] = await Promise.all([
+  const [access, health, identity, loyalty, grouped] = await Promise.all([
     requirePanelAccess(),
     getHealthSnapshot(),
     getStoreIdentity(),
     getLoyaltySettings(),
+    getGroupedPurchaseSettings(),
   ]);
   return (
     <SettingsPageFrame>
-      <SettingsPageSections access={access} health={health} identity={identity} loyalty={loyalty} />
+      <SettingsPageSections
+        access={access}
+        health={health}
+        identity={identity}
+        loyalty={loyalty}
+        grouped={grouped}
+      />
     </SettingsPageFrame>
   );
 }

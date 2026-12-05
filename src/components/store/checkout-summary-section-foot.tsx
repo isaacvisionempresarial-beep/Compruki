@@ -5,23 +5,35 @@ export function CheckoutSummarySectionFoot({
   total,
   merchandiseTotal,
   discountCop = 0,
+  sameShipDiscount = 0,
 }: {
   total: number;
   merchandiseTotal?: number;
   discountCop?: number;
+  sameShipDiscount?: number;
 }) {
+  const showBreakdown =
+    typeof merchandiseTotal === "number" && (discountCop > 0 || sameShipDiscount > 0);
   return (
     <>
-      {typeof merchandiseTotal === "number" && discountCop > 0 ? (
+      {showBreakdown ? (
         <dl className="mt-3 space-y-1 text-sm">
           <div className="flex justify-between gap-2">
             <dt className="text-muted">Productos</dt>
             <dd className="font-semibold tabular-nums">{formatCop(merchandiseTotal)}</dd>
           </div>
-          <div className="flex justify-between gap-2">
-            <dt className="text-muted">Puntos</dt>
-            <dd className="font-semibold tabular-nums text-accent-strong">−{formatCop(discountCop)}</dd>
-          </div>
+          {sameShipDiscount > 0 ? (
+            <div className="flex justify-between gap-2">
+              <dt className="text-muted">Descuento mismo envío</dt>
+              <dd className="font-semibold tabular-nums text-accent-strong">−{formatCop(sameShipDiscount)}</dd>
+            </div>
+          ) : null}
+          {discountCop > 0 ? (
+            <div className="flex justify-between gap-2">
+              <dt className="text-muted">Puntos</dt>
+              <dd className="font-semibold tabular-nums text-accent-strong">−{formatCop(discountCop)}</dd>
+            </div>
+          ) : null}
         </dl>
       ) : null}
       <p className="mt-3 flex items-baseline justify-between gap-2 border-t border-line pt-3">

@@ -9,6 +9,7 @@ export function CartSummarySection({
   blockedHint,
   buyerName,
   shipmentCount = 1,
+  sameShipDiscount = 0,
 }: {
   rowCount: number;
   payableCount: number;
@@ -17,6 +18,7 @@ export function CartSummarySection({
   blockedHint: string;
   buyerName?: string | null;
   shipmentCount?: number;
+  sameShipDiscount?: number;
 }) {
   return (
     <aside
@@ -28,6 +30,7 @@ export function CartSummarySection({
         payableCount={payableCount}
         total={total}
         shipmentCount={shipmentCount}
+        sameShipDiscount={sameShipDiscount}
       />
       <CartSummarySectionBody
         rowCount={rowCount}

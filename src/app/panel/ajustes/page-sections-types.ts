@@ -1,3 +1,4 @@
+import type { GroupedPurchaseSettings } from "@/lib/grouped-purchase-types";
 import type { LoyaltySettings } from "@/lib/loyalty-types";
 import type { getHealthSnapshot } from "@/server/health";
 import type { requirePanelAccess } from "@/server/panel-auth";
@@ -8,5 +9,6 @@ export type SettingsSectionsProps = {
   health: Awaited<ReturnType<typeof getHealthSnapshot>>;
   identity: Awaited<ReturnType<typeof getStoreIdentity>>;
   loyalty: LoyaltySettings;
+  grouped: GroupedPurchaseSettings;
 };
 
