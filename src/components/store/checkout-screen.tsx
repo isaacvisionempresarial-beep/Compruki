@@ -1,4 +1,5 @@
 "use client";
+
 import { useActionState } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
 import type { GroupedPurchaseSettings } from "@/lib/grouped-purchase-types";
@@ -17,11 +18,13 @@ export function CheckoutScreen({
   defaults,
   loyalty,
   grouped = DEFAULT_GROUPED_PURCHASE_SETTINGS,
+  unitDiscountBySku = {},
 }: {
   products: PublicProduct[];
   defaults?: { customerName?: string; phone?: string };
   loyalty?: { settings: LoyaltySettings; balance: number } | null;
   grouped?: GroupedPurchaseSettings;
+  unitDiscountBySku?: Record<string, number>;
 }) {
   const [state, formAction, pending] = useActionState(placeOrderAction, initialState);
   const checkout = useCheckoutScreen(products, defaults);
@@ -36,6 +39,7 @@ export function CheckoutScreen({
       pending={pending}
       loyalty={loyalty ?? null}
       grouped={grouped}
+      unitDiscountBySku={unitDiscountBySku}
     />
   );
 }

@@ -25,5 +25,13 @@ export const DROPI_FAQ_SEEDS_PAGOS: FaqSeedEntry[] = [
     answer:
       "Ganas puntos cuando tu pedido queda entregado y cobrado. Se calculan sobre el valor del producto. Luego puedes canjearlos en una compra nueva desde la tienda (Tu cuenta / Pagar) y bajan el total al recibir. Si hay devolución, los puntos de esa compra se revierten.",
   },
+  {
+    category: "pagos",
+    question: "¿Hay descuento si pido varios productos juntos?",
+    keywords: "descuento,juntos,mismo envio,compra agrupada,agrupar,varios productos,combo envio",
+    sortOrder: 34,
+    answer:
+      "Sí. Si agregas otro producto que sale en el mismo envío, aplica un descuento por cada unidad adicional (compra agrupada). El valor lo define la tienda: puede ser un monto fijo o un porcentaje entre 5% y 10% sobre el valor del producto. En el carrito y al pagar ves el descuento exacto. Nadie cobra por este chat.",
+  },
 ];
 

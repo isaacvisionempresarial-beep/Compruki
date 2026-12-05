@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CartScreen } from "@/components/store/cart-screen";
-import { listPublicProducts } from "@/server/catalog-store";
+import { groupedPurchaseUnitDiscountBySku } from "@/lib/grouped-purchase-money-map";
+import { listProducts, listPublicProducts } from "@/server/catalog-store";
 import { getCustomerSession } from "@/server/customer-auth";
 import { getGroupedPurchaseSettings } from "@/server/grouped-purchase-settings";
 import { getLoyaltyBalance } from "@/server/loyalty-ledger";
@@ -13,8 +14,9 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function CartPage() {
-  const [products, session, settings, grouped] = await Promise.all([
+  const [products, catalog, session, settings, grouped] = await Promise.all([
     listPublicProducts(),
+    listProducts(),
     getCustomerSession(),
     getLoyaltySettings(),
     getGroupedPurchaseSettings(),
@@ -22,5 +24,13 @@ export default async function CartPage() {
   const buyerName = session?.profile.displayName.trim() || session?.profile.email || null;
   const balance = session ? await getLoyaltyBalance(session.user.id) : 0;
   const loyalty = settings.enabled ? { balance, settings } : null;
-  return <CartScreen products={products} buyerName={buyerName} loyalty={loyalty} grouped={grouped} />;
+  return (
+    <CartScreen
+      products={products}
+      buyerName={buyerName}
+      loyalty={loyalty}
+      grouped={grouped}
+      unitDiscountBySku={groupedPurchaseUnitDiscountBySku(catalog, grouped)}
+    />
+  );
 }

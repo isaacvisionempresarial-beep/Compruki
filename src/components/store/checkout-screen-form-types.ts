@@ -12,4 +12,5 @@ export type CheckoutScreenFormProps = {
   pending: boolean;
   loyalty?: CheckoutLoyaltyProps;
   grouped?: GroupedPurchaseSettings;
+  unitDiscountBySku?: Record<string, number>;
 };

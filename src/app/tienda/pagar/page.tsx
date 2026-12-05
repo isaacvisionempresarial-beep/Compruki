@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckoutScreen } from "@/components/store/checkout-screen";
-import { listPublicProducts } from "@/server/catalog-store";
+import { groupedPurchaseUnitDiscountBySku } from "@/lib/grouped-purchase-money-map";
+import { listProducts, listPublicProducts } from "@/server/catalog-store";
 import { requireCustomerSession } from "@/server/customer-auth";
 import { getGroupedPurchaseSettings } from "@/server/grouped-purchase-settings";
 import { getLoyaltyBalance } from "@/server/loyalty-ledger";
@@ -14,8 +15,9 @@ export const dynamic = "force-dynamic";
 
 export default async function CheckoutPage() {
   const session = await requireCustomerSession("/tienda/pagar");
-  const [products, settings, balance, grouped] = await Promise.all([
+  const [products, catalog, settings, balance, grouped] = await Promise.all([
     listPublicProducts(),
+    listProducts(),
     getLoyaltySettings(),
     getLoyaltyBalance(session.user.id),
     getGroupedPurchaseSettings(),
@@ -26,6 +28,7 @@ export default async function CheckoutPage() {
       defaults={{ customerName: session.profile.displayName, phone: session.profile.phone }}
       loyalty={{ settings, balance }}
       grouped={grouped}
+      unitDiscountBySku={groupedPurchaseUnitDiscountBySku(catalog, grouped)}
     />
   );
 }

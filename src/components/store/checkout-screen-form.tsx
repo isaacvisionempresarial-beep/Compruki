@@ -15,10 +15,20 @@ export function CheckoutScreenForm({
   pending,
   loyalty,
   grouped = DEFAULT_GROUPED_PURCHASE_SETTINGS,
+  unitDiscountBySku = {},
 }: CheckoutScreenFormProps) {
   const [points, setPoints] = useState(0);
   const sameShipDiscount = sameShipDiscountCop(
-    checkout.payable.map((row) => ({ quantity: row.line.quantity, product: row.product })),
+    checkout.payable.map((row) => ({
+      quantity: row.line.quantity,
+      product: row.product
+        ? {
+            sku: row.product.sku,
+            dropiShipGroupId: row.product.dropiShipGroupId,
+            unitDiscountCop: unitDiscountBySku[row.line.sku] ?? 0,
+          }
+        : null,
+    })),
     grouped,
   );
   const baseForLoyalty = Math.max(0, checkout.total - sameShipDiscount);

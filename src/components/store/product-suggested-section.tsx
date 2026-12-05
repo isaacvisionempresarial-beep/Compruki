@@ -5,14 +5,14 @@ import { CatalogPhoto } from "@/components/store/catalog-photo";
 
 export function ProductSuggestedSection({
   products,
-  sameShipDiscountCop = 0,
+  discountLabel = "",
 }: {
   products: PublicProduct[];
-  /** Descuento COP por unidad adicional del mismo envío (parámetro de compras agrupadas). */
-  sameShipDiscountCop?: number;
+  /** Texto del descuento (fijo o %), desde parámetros de compras agrupadas. */
+  discountLabel?: string;
 }) {
   if (products.length === 0) return null;
-  const discount = Math.max(0, Math.floor(sameShipDiscountCop));
+  const label = discountLabel.trim();
   return (
     <section
       className="store-rise mt-8 border-t border-line pt-6"
@@ -24,9 +24,7 @@ export function ProductSuggestedSection({
       </h2>
       <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
         Si los agregas a la misma compra, salen juntos en un solo envío
-        {discount > 0
-          ? ` y obtienes ${formatCop(discount)} de descuento por cada producto adicional`
-          : ""}
+        {label ? ` y obtienes ${label}` : ""}
         . Toca uno para verlo y agregarlo al carrito.
       </p>
       <ul className="mt-4 flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
