@@ -13,4 +13,4 @@ export {
   syncOpenFollowupsFromConversation,
 } from "@/server/followups-pipeline";
 export { createFollowup, moveFollowupStage, resolveFollowup, updateFollowupMeta } from "@/server/followups-mutate";
-export { appendFollowupNote } from "@/server/followups-mutate-notes";
+export { appendFollowupNote, removeFollowupNote } from "@/server/followups-mutate-notes";

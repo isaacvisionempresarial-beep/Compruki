@@ -62,11 +62,26 @@ export function appendFollowupNoteEntry(
   if (greetingOnly) return { error: "La nota necesita más detalle.", next: raw ?? "", count: parseFollowupNotes(raw).length };
   const notes = parseFollowupNotes(raw);
   notes.push({
-    id: `n_${Date.now().toString(36)}`,
+    id: `n_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
     text: cleaned,
     at: new Date().toISOString(),
     by: createdBy.trim().slice(0, 80),
   });
   const next = serializeFollowupNotes(notes);
   return { error: null, next, count: notes.length };
+}
+
+export function removeFollowupNoteEntry(
+  raw: string | null | undefined,
+  noteId: string,
+): { error: string | null; next: string; count: number } {
+  const id = noteId.trim();
+  if (!id) return { error: "Falta la nota.", next: raw ?? "", count: parseFollowupNotes(raw).length };
+  const notes = parseFollowupNotes(raw);
+  const nextNotes = notes.filter((entry) => entry.id !== id);
+  if (nextNotes.length === notes.length) {
+    return { error: "No encontré esa nota.", next: raw ?? "", count: notes.length };
+  }
+  const next = nextNotes.length === 0 ? "" : serializeFollowupNotes(nextNotes);
+  return { error: null, next, count: nextNotes.length };
 }
