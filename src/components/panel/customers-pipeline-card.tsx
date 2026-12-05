@@ -15,7 +15,7 @@ export function PipelineCard({
   boardFilter: BoardFilter;
 }) {
   return (
-    <li className="rounded-[7px] border border-line bg-canvas px-1.5 py-1">
+    <li className="rounded-[6px] border border-line bg-canvas px-1 py-1">
       <PipelineCardSummary task={task} assigneeLabel={assigneeLabel} />
       <PipelineCardForms
         task={task}

@@ -6,23 +6,23 @@ import { updateFollowupMetaAction } from "@/server/followup-actions-crud-meta-up
 export function PipelineCardMetaForm({ task, crmProReady, assignees, boardFilterField }: PipelineCardMetaFormProps) {
   if (!crmProReady) return null;
   return (
-    <form action={updateFollowupMetaAction} className="mt-1 space-y-1">
+    <form action={updateFollowupMetaAction} className="mt-1 space-y-0.5">
       {boardFilterField}
       <input type="hidden" name="id" value={task.id} />
-      <div className="grid grid-cols-3 gap-1">
-        <select
-          name="assignedTo"
-          defaultValue={task.assignedTo}
-          className={ctrl}
-          title="Asignado"
-          aria-label="Asignado"
-          onChange={(event) => event.currentTarget.form?.requestSubmit()}
-        >
-          <option value="">Sin asignar</option>
-          {assignees.map((person) => (
-            <option key={person.userId} value={person.userId}>{person.name}</option>
-          ))}
-        </select>
+      <select
+        name="assignedTo"
+        defaultValue={task.assignedTo}
+        className={ctrl}
+        title="Asignado"
+        aria-label="Asignado"
+        onChange={(event) => event.currentTarget.form?.requestSubmit()}
+      >
+        <option value="">Sin asignar</option>
+        {assignees.map((person) => (
+          <option key={person.userId} value={person.userId}>{person.name}</option>
+        ))}
+      </select>
+      <div className="grid grid-cols-2 gap-0.5">
         <select
           name="priority"
           defaultValue={task.priority}

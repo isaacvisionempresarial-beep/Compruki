@@ -17,8 +17,12 @@ export function PipelineCardActions({
   return (
     <div className="mt-1 flex flex-wrap items-center gap-0.5">
       <PipelineCardActionForms task={task} crmProReady={crmProReady} boardFilterField={boardFilterField} />
-      {task.phone && canOpenInbox ? <Link href={inboxHref} className={btn} title="Abrir Inbox">Inbox</Link> : null}
-      {task.orderNumber ? <Link href={orderFocusHref(task.orderNumber)} className={btn} title="Ver pedido">Pedido</Link> : null}
+      {task.phone && canOpenInbox ? (
+        <Link href={inboxHref} className={btn} title="Abrir Inbox">WA</Link>
+      ) : null}
+      {task.orderNumber ? (
+        <Link href={orderFocusHref(task.orderNumber)} className={btn} title={`Pedido ${task.orderNumber}`}>Ped</Link>
+      ) : null}
     </div>
   );
 }
