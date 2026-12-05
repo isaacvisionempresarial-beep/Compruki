@@ -1,6 +1,7 @@
 import { loyaltyEarnPoints } from "@/lib/loyalty-math";
 import type { StoreOrder } from "@/lib/store-order";
 import { earnLoyaltyForOrder, restoreLoyaltyRedeem, reverseLoyaltyForOrder } from "@/server/loyalty-ledger";
+import { notifyLoyaltyPointsEarned } from "@/server/loyalty-notify";
 import { getLoyaltySettings } from "@/server/loyalty-settings";
 
 function userIdOf(order: StoreOrder) {
@@ -24,15 +25,20 @@ export async function syncLoyaltyAfterOrderAction(
 
   if (becameCollected) {
     const settings = await getLoyaltySettings();
-    const points = loyaltyEarnPoints(next.lines, settings);
-    if (points > 0) {
-      await earnLoyaltyForOrder({
-        userId,
-        orderId: next.id,
-        orderNumber: next.number,
-        points,
-        note: `+${points} pts · ${next.number} entregado y cobrado`,
-      });
+    if (settings.enabled) {
+      const points = loyaltyEarnPoints(next.lines, settings);
+      if (points > 0) {
+        const earned = await earnLoyaltyForOrder({
+          userId,
+          orderId: next.id,
+          orderNumber: next.number,
+          points,
+          note: `+${points} pts · ${next.number} entregado y cobrado`,
+        });
+        if (!earned.error && !earned.skipped) {
+          void notifyLoyaltyPointsEarned({ order: next, points, userId }).catch(() => undefined);
+        }
+      }
     }
   }
 
