@@ -19,7 +19,7 @@ export function ProductSuggestedSection({
       aria-labelledby="sugeridos-mismo-envio"
     >
       <h2 id="sugeridos-mismo-envio" className="store-display text-lg font-semibold tracking-tight">
-        Productos del mismo envío
+        Productos sugeridos para un mismo envío
       </h2>
       <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
         {discountEnabled
