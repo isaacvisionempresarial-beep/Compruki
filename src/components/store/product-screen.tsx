@@ -10,13 +10,13 @@ export function ProductScreen({
   fromCampaign = false,
   whatsapp,
   suggested = [],
-  discountLabel = "",
+  discountEnabled = true,
 }: {
   product: PublicProduct;
   fromCampaign?: boolean;
   whatsapp: string;
   suggested?: PublicProduct[];
-  discountLabel?: string;
+  discountEnabled?: boolean;
 }) {
   const buyFormId = useId();
   const screen = useProductScreen(product, fromCampaign);
@@ -29,7 +29,7 @@ export function ProductScreen({
         screen={screen}
         whatsapp={whatsapp}
         suggested={suggested}
-        discountLabel={discountLabel}
+        discountEnabled={discountEnabled}
       />
     </article>
   );

@@ -5,14 +5,13 @@ import { CatalogPhoto } from "@/components/store/catalog-photo";
 
 export function ProductSuggestedSection({
   products,
-  discountLabel = "",
+  discountEnabled = true,
 }: {
   products: PublicProduct[];
-  /** Texto del descuento (fijo o %), desde parámetros de compras agrupadas. */
-  discountLabel?: string;
+  /** Si hay descuento de compra agrupada activo (sin mostrar el monto). */
+  discountEnabled?: boolean;
 }) {
   if (products.length === 0) return null;
-  const label = discountLabel.trim();
   return (
     <section
       className="store-rise mt-8 border-t border-line pt-6"
@@ -20,12 +19,12 @@ export function ProductSuggestedSection({
       aria-labelledby="sugeridos-mismo-envio"
     >
       <h2 id="sugeridos-mismo-envio" className="store-display text-lg font-semibold tracking-tight">
-        También del mismo envío
+        Productos del mismo envío
       </h2>
       <p className="mt-1 max-w-2xl text-sm leading-5 text-muted">
-        Si los agregas a la misma compra, salen juntos en un solo envío
-        {label ? ` y obtienes ${label}` : ""}
-        . Toca uno para verlo y agregarlo al carrito.
+        {discountEnabled
+          ? "Pídelos juntos: salen en un solo envío y el descuento por compra agrupada se calcula en el carrito. Toca uno para verlo y agregarlo."
+          : "Pídelos juntos y salen en un solo envío. Toca uno para verlo y agregarlo al carrito."}
       </p>
       <ul className="mt-4 flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {products.map((item) => (

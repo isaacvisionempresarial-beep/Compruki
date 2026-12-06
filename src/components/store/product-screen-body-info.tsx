@@ -15,13 +15,13 @@ export const ProductScreenBodyInfo = ({
   screen,
   whatsapp,
   suggested = [],
-  discountLabel = "",
+  discountEnabled = true,
 }: {
   product: PublicProduct;
   screen: ReturnType<typeof useProductScreen>;
   whatsapp: string;
   suggested?: PublicProduct[];
-  discountLabel?: string;
+  discountEnabled?: boolean;
 }) => (
   <>
     <ProductHighlightsSection pieces={screen.pieces} />
@@ -31,7 +31,7 @@ export const ProductScreenBodyInfo = ({
       descriptionParagraphs={screen.descriptionParagraphs}
     />
     <ProductBeforeOrderSections product={product} whatsapp={whatsapp} />
-    <ProductSuggestedSection products={suggested} discountLabel={discountLabel} />
+    <ProductSuggestedSection products={suggested} discountEnabled={discountEnabled} />
     <ProductScreenFooterNav />
     <ProductPhotoLightbox
       product={product}
