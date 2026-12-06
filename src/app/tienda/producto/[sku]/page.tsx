@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProductScreen } from "@/components/store/product-screen";
 import { listPublicProductsSameDropiShip } from "@/lib/dropi-ship-group";
+import { groupedPurchaseDiscountActive } from "@/lib/grouped-purchase-active";
 import { getPublicProduct, listPublicProducts } from "@/server/catalog-store";
 import { getGroupedPurchaseSettings } from "@/server/grouped-purchase-settings";
 import { getStoreIdentity } from "@/server/store-identity";
@@ -31,7 +32,7 @@ export default async function ProductPage({
       fromCampaign={origen === "campana"}
       whatsapp={identity.whatsapp}
       suggested={suggested}
-      discountEnabled={grouped.enabled}
+      discountEnabled={groupedPurchaseDiscountActive(grouped)}
     />
   );
 }
