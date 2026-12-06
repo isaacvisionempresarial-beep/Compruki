@@ -12,7 +12,7 @@ export type ShipMoneyProduct = {
   price?: number;
   cost?: number;
   shipping?: number;
-  /** Descuento COP ya calculado por unidad adicional (opcional). */
+  /** Descuento COP por unidad (precalculado en servidor; opcional). */
   unitDiscountCop?: number;
 };
 
@@ -49,26 +49,7 @@ export function unitSameShipDiscountCop(
   return Math.max(0, Math.floor(settings.sameShipDiscountCop));
 }
 
-/** Unidades extras (después de la primera) por cada grupo de envío real (con código). */
-export function sameShipExtraUnits(lines: ShipLine[]): number {
-  const byGroup = new Map<string, number>();
-  for (const line of lines) {
-    if (!line.product) continue;
-    const group = (line.product.dropiShipGroupId ?? "").trim();
-    if (!group) continue;
-    const key = dropiShipGroupKey({ sku: line.product.sku, dropiShipGroupId: group });
-    byGroup.set(key, (byGroup.get(key) ?? 0) + Math.max(0, Math.floor(line.quantity)));
-  }
-  let extras = 0;
-  for (const qty of byGroup.values()) {
-    if (qty > 1) extras += qty - 1;
-  }
-  return extras;
-}
-
-/** Descuento total: la 1.ª unidad de cada grupo no descuenta; las demás sí (por su propio valor). */
-export function sameShipDiscountCop(lines: ShipLine[], settings: GroupedPurchaseSettings): number {
-  if (!settings.enabled) return 0;
+function groupShipLines(lines: ShipLine[]) {
   const groups = new Map<string, ShipLine[]>();
   for (const line of lines) {
     if (!line.product) continue;
@@ -79,8 +60,42 @@ export function sameShipDiscountCop(lines: ShipLine[], settings: GroupedPurchase
     list.push(line);
     groups.set(key, list);
   }
+  return groups;
+}
+
+function groupTotalQty(groupLines: ShipLine[]) {
+  return groupLines.reduce((sum, line) => sum + Math.max(0, Math.floor(line.quantity)), 0);
+}
+
+/** Unidades extras (después de la primera) por cada grupo de envío real (con código). */
+export function sameShipExtraUnits(lines: ShipLine[]): number {
+  let extras = 0;
+  for (const groupLines of groupShipLines(lines).values()) {
+    const qty = groupTotalQty(groupLines);
+    if (qty > 1) extras += qty - 1;
+  }
+  return extras;
+}
+
+/**
+ * Descuento total por compra agrupada.
+ * - percent: con 2+ unidades del mismo envío, el % aplica al valor de todos esos productos.
+ * - fixed: COP fijo por cada unidad adicional (la primera no descuenta).
+ */
+export function sameShipDiscountCop(lines: ShipLine[], settings: GroupedPurchaseSettings): number {
+  if (!settings.enabled) return 0;
   let discount = 0;
-  for (const groupLines of groups.values()) {
+  for (const groupLines of groupShipLines(lines).values()) {
+    const totalQty = groupTotalQty(groupLines);
+    if (totalQty < 2) continue;
+    if (settings.mode === "percent") {
+      for (const line of groupLines) {
+        const qty = Math.max(0, Math.floor(line.quantity));
+        if (qty <= 0 || !line.product) continue;
+        discount += qty * unitSameShipDiscountCop(line.product, settings);
+      }
+      continue;
+    }
     let firstLeft = 1;
     for (const line of groupLines) {
       const qty = Math.max(0, Math.floor(line.quantity));
@@ -100,7 +115,7 @@ export function groupedPurchaseDiscountLabel(settings: GroupedPurchaseSettings):
   if (!settings.enabled) return "";
   if (settings.mode === "percent") {
     const pct = clampGroupedPercent(settings.sameShipDiscountPercent);
-    return `${pct}% de descuento por cada producto adicional`;
+    return `${pct}% de descuento sobre los productos del mismo envío`;
   }
   if (settings.sameShipDiscountCop <= 0) return "";
   return `${formatCop(settings.sameShipDiscountCop)} de descuento por cada producto adicional`;
@@ -112,7 +127,7 @@ export function groupedPurchaseFaqAnswer(settings: GroupedPurchaseSettings): str
   }
   const label = groupedPurchaseDiscountLabel(settings);
   if (settings.mode === "percent") {
-    return `Sí. Si agregas otro producto que sale en el mismo envío, aplica compra agrupada: ${label} (sobre el valor del producto, sin flete interno ni costo de proveedor). En el carrito y al pagar ves el monto exacto. Nadie cobra por este chat.`;
+    return `Sí. Si pides varios productos del mismo envío, aplica compra agrupada: ${label} (sobre el valor de cada uno, sin flete interno ni costo de proveedor). En el carrito y al pagar ves el monto exacto. Nadie cobra por este chat.`;
   }
   return `Sí. Si agregas otro producto que sale en el mismo envío, aplica compra agrupada: ${label}. En el carrito y al pagar ves el descuento. Nadie cobra por este chat.`;
 }

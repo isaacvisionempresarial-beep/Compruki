@@ -31,7 +31,7 @@ describe("grouped purchase math", () => {
     ).toBe(5000);
   });
 
-  it("porcentaje sobre valor sin flete ni costo", () => {
+  it("porcentaje aplica al valor de todos los productos del mismo envío", () => {
     expect(groupedPurchaseValueBase({ price: 80000, shipping: 10000, cost: 30000 })).toBe(40000);
     expect(
       unitSameShipDiscountCop(
@@ -53,7 +53,7 @@ describe("grouped purchase math", () => {
         ],
         { enabled: true, mode: "percent", sameShipDiscountCop: 0, sameShipDiscountPercent: 10 },
       ),
-    ).toBe(4000);
+    ).toBe(8000);
   });
 
   it("sin descuento si está apagado", () => {
@@ -74,6 +74,6 @@ describe("grouped purchase math", () => {
         sameShipDiscountCop: 0,
         sameShipDiscountPercent: 8,
       }),
-    ).toBe("8% de descuento por cada producto adicional");
+    ).toBe("8% de descuento sobre los productos del mismo envío");
   });
 });

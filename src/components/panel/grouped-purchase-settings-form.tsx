@@ -26,9 +26,9 @@ export function GroupedPurchaseSettingsForm({
     <form action={action} className="elevate-1 rounded-[12px] border border-line bg-card p-4">
       <h2 className="text-sm font-semibold">Compras agrupadas</h2>
       <p className="mt-1 text-xs leading-5 text-muted">
-        Descuento por cada unidad adicional del mismo envío. Puede ser un valor fijo en COP o un
-        porcentaje (5%–10%) sobre el valor del producto sin flete interno ni costo de proveedor. Los
-        agentes y el bot usan este parámetro para recomendar y responder (sin nombrar al proveedor).
+        Si hay 2 o más unidades del mismo envío: el valor fijo descuenta por cada unidad adicional;
+        el porcentaje (5%–10%) aplica al valor de todos esos productos (sin flete interno ni costo de
+        proveedor). Los agentes y el bot usan este parámetro (sin nombrar al proveedor).
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="flex items-center gap-2 text-sm sm:col-span-2">
@@ -84,7 +84,7 @@ export function GroupedPurchaseSettingsForm({
           </label>
         ) : (
           <label className="flex flex-col gap-1 text-sm">
-            <span className="font-semibold">Porcentaje por unidad adicional</span>
+            <span className="font-semibold">Porcentaje sobre los productos del mismo envío</span>
             <input
               name="sameShipDiscountPercent"
               type="number"
