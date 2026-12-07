@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CheckoutScreen } from "@/components/store/checkout-screen";
 import { groupedPurchaseUnitDiscountBySku } from "@/lib/grouped-purchase-money-map";
 import { prepaidUnitDiscountBySku } from "@/lib/prepaid-payment-math";
+import type { CheckoutPaymentMethod } from "@/lib/prepaid-payment-types";
 import { listProducts, listPublicProducts } from "@/server/catalog-store";
 import { requireCustomerSession } from "@/server/customer-auth";
 import { getGroupedPurchaseSettings } from "@/server/grouped-purchase-settings";
@@ -15,8 +16,17 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-export default async function CheckoutPage() {
+function initialPaymentFromQuery(pago?: string): CheckoutPaymentMethod {
+  return pago === "prepago" ? "prepago" : "contra_entrega";
+}
+
+export default async function CheckoutPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ pago?: string }>;
+}) {
   const session = await requireCustomerSession("/tienda/pagar");
+  const { pago } = await searchParams;
   const [products, catalog, settings, balance, grouped, prepaid] = await Promise.all([
     listPublicProducts(),
     listProducts(),
@@ -25,6 +35,9 @@ export default async function CheckoutPage() {
     getGroupedPurchaseSettings(),
     getPrepaidPaymentSettings(),
   ]);
+  const initialPaymentMethod = prepaid.enabled
+    ? initialPaymentFromQuery(pago)
+    : "contra_entrega";
   return (
     <CheckoutScreen
       products={products}
@@ -34,6 +47,7 @@ export default async function CheckoutPage() {
       unitDiscountBySku={groupedPurchaseUnitDiscountBySku(catalog, grouped)}
       prepaid={prepaid}
       prepaidUnitDiscountBySku={prepaidUnitDiscountBySku(catalog, prepaid)}
+      initialPaymentMethod={initialPaymentMethod}
     />
   );
 }

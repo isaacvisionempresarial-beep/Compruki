@@ -23,9 +23,12 @@ export function CheckoutScreenForm({
   unitDiscountBySku = {},
   prepaid = DEFAULT_PREPAID_PAYMENT_SETTINGS,
   prepaidUnitDiscountBySku = {},
+  initialPaymentMethod = "contra_entrega",
 }: CheckoutScreenFormProps) {
   const [points, setPoints] = useState(0);
-  const [paymentMethod, setPaymentMethod] = useState<CheckoutPaymentMethod>("contra_entrega");
+  const [paymentMethod, setPaymentMethod] = useState<CheckoutPaymentMethod>(
+    prepaid.enabled ? initialPaymentMethod : "contra_entrega",
+  );
   const sameShipDiscount = sameShipDiscountCop(
     checkout.payable.map((row) => ({
       quantity: row.line.quantity,

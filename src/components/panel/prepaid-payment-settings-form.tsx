@@ -25,10 +25,10 @@ export function PrepaidPaymentSettingsForm({
     <form action={action} className="elevate-1 rounded-[12px] border border-line bg-card p-4">
       <h2 className="text-sm font-semibold">Pago anticipado</h2>
       <p className="mt-1 text-xs leading-5 text-muted">
-        Si está activo, en el checkout el comprador puede elegir pagar ahora (Wompi o Mercado Pago) con
-        un descuento del {PREPAID_PAYMENT_PERCENT_MIN}%–{PREPAID_PAYMENT_PERCENT_MAX}% sobre el precio
-        menos el flete interno, redondeado al mil. Contra entrega sigue disponible. El cobro en línea
-        se conecta en una fase siguiente.
+        Si está activo, en el carrito y en el checkout el comprador puede elegir pagar ahora (Wompi o
+        Mercado Pago) con un descuento del {PREPAID_PAYMENT_PERCENT_MIN}%–
+        {PREPAID_PAYMENT_PERCENT_MAX}% sobre el precio menos el flete interno, redondeado al mil. Contra
+        entrega sigue disponible. El cobro en línea se conecta en una fase siguiente.
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="flex items-center gap-2 text-sm sm:col-span-2">

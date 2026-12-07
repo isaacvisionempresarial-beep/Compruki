@@ -5,7 +5,7 @@ import type { PublicProduct } from "@/server/catalog-store";
 import type { GroupedPurchaseSettings } from "@/lib/grouped-purchase-types";
 import { DEFAULT_GROUPED_PURCHASE_SETTINGS } from "@/lib/grouped-purchase-types";
 import type { LoyaltySettings } from "@/lib/loyalty-types";
-import type { PrepaidPaymentSettings } from "@/lib/prepaid-payment-types";
+import type { CheckoutPaymentMethod, PrepaidPaymentSettings } from "@/lib/prepaid-payment-types";
 import { DEFAULT_PREPAID_PAYMENT_SETTINGS } from "@/lib/prepaid-payment-types";
 import { type PlaceOrderState } from "@/server/store-actions";
 import { placeOrderAction } from "@/server/store-actions-place-order";
@@ -23,6 +23,7 @@ export function CheckoutScreen({
   unitDiscountBySku = {},
   prepaid = DEFAULT_PREPAID_PAYMENT_SETTINGS,
   prepaidUnitDiscountBySku = {},
+  initialPaymentMethod = "contra_entrega",
 }: {
   products: PublicProduct[];
   defaults?: { customerName?: string; phone?: string };
@@ -31,6 +32,7 @@ export function CheckoutScreen({
   unitDiscountBySku?: Record<string, number>;
   prepaid?: PrepaidPaymentSettings;
   prepaidUnitDiscountBySku?: Record<string, number>;
+  initialPaymentMethod?: CheckoutPaymentMethod;
 }) {
   const [state, formAction, pending] = useActionState(placeOrderAction, initialState);
   const checkout = useCheckoutScreen(products, defaults);
@@ -48,6 +50,7 @@ export function CheckoutScreen({
       unitDiscountBySku={unitDiscountBySku}
       prepaid={prepaid}
       prepaidUnitDiscountBySku={prepaidUnitDiscountBySku}
+      initialPaymentMethod={initialPaymentMethod}
     />
   );
 }
