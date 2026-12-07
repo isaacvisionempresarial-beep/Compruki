@@ -14,7 +14,8 @@ function commerceOpsReady(checks: HealthChecks) {
     checks.customerPushSubscriptions &&
     checks.shippingIncludedFaq &&
     checks.loyaltyTables &&
-    checks.groupedPurchaseSettings
+    checks.groupedPurchaseSettings &&
+    checks.prepaidPaymentSettings
   );
 }
 

@@ -20,5 +20,6 @@ export type HealthChecks = {
   shippingIncludedFaq: boolean;
   loyaltyTables: boolean;
   groupedPurchaseSettings: boolean;
+  prepaidPaymentSettings: boolean;
   openaiKey: boolean;
 };

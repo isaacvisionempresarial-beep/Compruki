@@ -7,6 +7,9 @@ import { CheckoutScreenFormHidden } from "@/components/store/checkout-screen-for
 import { CheckoutScreenFormMain } from "@/components/store/checkout-screen-form-main";
 import type { CheckoutLoyaltyProps } from "@/components/store/checkout-screen-form-types";
 import type { useCheckoutScreen } from "@/components/store/use-checkout-screen";
+import type { CheckoutPaymentMethod } from "@/lib/prepaid-payment-types";
+import type { PrepaidPaymentSettings } from "@/lib/prepaid-payment-types";
+import { DEFAULT_PREPAID_PAYMENT_SETTINGS } from "@/lib/prepaid-payment-types";
 
 export function CheckoutScreenFormFields({
   checkout,
@@ -17,8 +20,12 @@ export function CheckoutScreenFormFields({
   setPoints,
   discountCop,
   sameShipDiscount = 0,
+  prepaidDiscount = 0,
   payableTotal,
   loyaltyOrderTotal,
+  prepaid = DEFAULT_PREPAID_PAYMENT_SETTINGS,
+  paymentMethod,
+  setPaymentMethod,
 }: {
   checkout: ReturnType<typeof useCheckoutScreen>;
   state: PlaceOrderState;
@@ -28,8 +35,12 @@ export function CheckoutScreenFormFields({
   setPoints: (value: number) => void;
   discountCop: number;
   sameShipDiscount?: number;
+  prepaidDiscount?: number;
   payableTotal: number;
   loyaltyOrderTotal: number;
+  prepaid?: PrepaidPaymentSettings;
+  paymentMethod: CheckoutPaymentMethod;
+  setPaymentMethod: (value: CheckoutPaymentMethod) => void;
 }) {
   return (
     <>
@@ -41,10 +52,20 @@ export function CheckoutScreenFormFields({
           merchandiseTotal={checkout.total}
           discountCop={discountCop}
           sameShipDiscount={sameShipDiscount}
+          prepaidDiscount={prepaidDiscount}
+          paymentMethod={paymentMethod}
         />
       </div>
       <div className="space-y-6 lg:order-1">
-        <CheckoutScreenFormMain checkout={checkout} state={state} pending={pending} total={payableTotal} />
+        <CheckoutScreenFormMain
+          checkout={checkout}
+          state={state}
+          pending={pending}
+          total={payableTotal}
+          prepaid={prepaid}
+          paymentMethod={paymentMethod}
+          setPaymentMethod={setPaymentMethod}
+        />
         {loyalty ? (
           <CheckoutLoyaltyRedeem
             settings={loyalty.settings}

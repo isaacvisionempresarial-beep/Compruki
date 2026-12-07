@@ -4,15 +4,17 @@ import { getGroupedPurchaseSettings } from "@/server/grouped-purchase-settings";
 import { getHealthSnapshot } from "@/server/health";
 import { getLoyaltySettings } from "@/server/loyalty-settings";
 import { requirePanelAccess } from "@/server/panel-auth";
+import { getPrepaidPaymentSettings } from "@/server/prepaid-payment-settings";
 import { getStoreIdentity } from "@/server/store-identity";
 
 export async function SettingsPageBody() {
-  const [access, health, identity, loyalty, grouped] = await Promise.all([
+  const [access, health, identity, loyalty, grouped, prepaid] = await Promise.all([
     requirePanelAccess(),
     getHealthSnapshot(),
     getStoreIdentity(),
     getLoyaltySettings(),
     getGroupedPurchaseSettings(),
+    getPrepaidPaymentSettings(),
   ]);
   return (
     <SettingsPageFrame>
@@ -22,6 +24,7 @@ export async function SettingsPageBody() {
         identity={identity}
         loyalty={loyalty}
         grouped={grouped}
+        prepaid={prepaid}
       />
     </SettingsPageFrame>
   );

@@ -35,6 +35,7 @@ export function buildEnvHealthChecks(): HealthChecks {
     shippingIncludedFaq: false,
     loyaltyTables: false,
     groupedPurchaseSettings: false,
+    prepaidPaymentSettings: false,
     openaiKey: openAIKeyConfigured(),
   };
 }

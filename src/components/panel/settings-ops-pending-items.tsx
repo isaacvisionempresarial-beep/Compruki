@@ -62,6 +62,12 @@ export function SettingsOpsPendingItems({ checks }: { checks: HealthChecks }) {
           <span className="font-semibold text-ink">033_grouped_purchase_discount_mode.sql</span>.
         </li>
       ) : null}
+      {!checks.prepaidPaymentSettings ? (
+        <li>
+          Supabase SQL Editor → ejecuta{" "}
+          <span className="font-semibold text-ink">034_prepaid_payment_settings.sql</span>.
+        </li>
+      ) : null}
     </ol>
   );
 }

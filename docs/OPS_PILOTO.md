@@ -31,6 +31,7 @@ Ejecutar si el check correspondiente en `/panel/ajustes` está en rojo:
 | 031 | customer_loyalty_points | Puntos (`loyalty_settings` + `loyalty_ledger`) |
 | 032 | grouped_purchase_settings | Descuento compra agrupada (fijo) |
 | 033 | grouped_purchase_discount_mode | Modo % 5–10 + columnas de descuento |
+| 034 | prepaid_payment_settings | Pago anticipado (Wompi/MP) + % 5–10 |
 
 Auth → URL Configuration:
 
@@ -81,7 +82,7 @@ Correo pedidos (opcional):
 ## 4. Verificación rápida
 
 1. `/api/health` → `{ ok: true }`
-2. `/panel/ajustes` → checks verdes (WA, FAQ, quick replies, cron, VAPID, 027–033, puntos, agrupadas)
+2. `/panel/ajustes` → checks verdes (WA, FAQ, quick replies, cron, VAPID, 027–034, puntos, agrupadas, prepago)
 3. Inbox: un mensaje de prueba → toast/sonido en panel + push si Avisos on
 4. Cron: una corrida manual con Bearer → `ok: true` y contadores
 5. Tienda: dos productos mismo envío → descuento agrupado en carrito; cuenta → puntos si 031 ok

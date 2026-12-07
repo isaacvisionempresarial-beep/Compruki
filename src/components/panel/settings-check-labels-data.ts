@@ -44,6 +44,11 @@ export const SETTINGS_CHECK_LABELS: SettingsCheckLabel[] = [
     label: "grouped_purchase_settings (032–033)",
     hint: "032_grouped_purchase_settings.sql + 033_grouped_purchase_discount_mode.sql. Descuento fijo o %.",
   },
+  {
+    key: "prepaidPaymentSettings",
+    label: "prepaid_payment_settings (034)",
+    hint: "Migración supabase/migrations/034_prepaid_payment_settings.sql. Pago anticipado y % de descuento.",
+  },
 ];
 
 export const SETTINGS_CRM_MIGRATION_KEYS = new Set<keyof HealthChecks>([
@@ -60,4 +65,5 @@ export const SETTINGS_CRM_MIGRATION_KEYS = new Set<keyof HealthChecks>([
   "shippingIncludedFaq",
   "loyaltyTables",
   "groupedPurchaseSettings",
+  "prepaidPaymentSettings",
 ]);

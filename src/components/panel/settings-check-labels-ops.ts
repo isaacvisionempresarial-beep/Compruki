@@ -51,4 +51,9 @@ export const SETTINGS_CHECK_LABELS_OPS: SettingsCheckLabel[] = [
     label: "grouped_purchase_settings (032–033)",
     hint: "032 + 033. Descuento fijo o % en compras agrupadas.",
   },
+  {
+    key: "prepaidPaymentSettings",
+    label: "prepaid_payment_settings (034)",
+    hint: "Migración 034_prepaid_payment_settings.sql. Pago anticipado y % de descuento.",
+  },
 ];

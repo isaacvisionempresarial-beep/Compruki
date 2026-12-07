@@ -10,6 +10,7 @@ import {
   probeLoyaltyTables,
   probeShippingIncludedFaq,
 } from "@/server/health-snapshot-probes-commerce";
+import { probePrepaidPaymentSettings } from "@/server/prepaid-payment-settings";
 
 export async function assignTableHealthProbes(checks: HealthChecks): Promise<void> {
   const [
@@ -22,6 +23,7 @@ export async function assignTableHealthProbes(checks: HealthChecks): Promise<voi
     shippingIncludedFaq,
     loyaltyTables,
     groupedPurchaseSettings,
+    prepaidPaymentSettings,
   ] = await Promise.all([
     probeCoreTables(),
     probeTenantFaqTable(),
@@ -32,6 +34,7 @@ export async function assignTableHealthProbes(checks: HealthChecks): Promise<voi
     probeShippingIncludedFaq(),
     probeLoyaltyTables(),
     probeGroupedPurchaseSettings(),
+    probePrepaidPaymentSettings(),
   ]);
   Object.assign(checks, core, {
     whatsappBotFaq,
@@ -42,5 +45,6 @@ export async function assignTableHealthProbes(checks: HealthChecks): Promise<voi
     shippingIncludedFaq,
     loyaltyTables,
     groupedPurchaseSettings,
+    prepaidPaymentSettings,
   });
 }
