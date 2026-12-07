@@ -1,4 +1,5 @@
 "use client";
+
 import { useId } from "react";
 import type { PublicProduct } from "@/server/catalog-store";
 import { ProductScreenBody } from "@/components/store/product-screen-body";
@@ -10,13 +11,13 @@ export function ProductScreen({
   fromCampaign = false,
   whatsapp,
   suggested = [],
-  discountEnabled = true,
+  discountLabel = "",
 }: {
   product: PublicProduct;
   fromCampaign?: boolean;
   whatsapp: string;
   suggested?: PublicProduct[];
-  discountEnabled?: boolean;
+  discountLabel?: string;
 }) {
   const buyFormId = useId();
   const screen = useProductScreen(product, fromCampaign);
@@ -29,7 +30,7 @@ export function ProductScreen({
         screen={screen}
         whatsapp={whatsapp}
         suggested={suggested}
-        discountEnabled={discountEnabled}
+        discountLabel={discountLabel}
       />
     </article>
   );
