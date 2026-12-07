@@ -26,12 +26,17 @@ export function clampGroupedPercent(value: number): number {
   return Math.max(GROUPED_PURCHASE_PERCENT_MIN, Math.min(GROUPED_PURCHASE_PERCENT_MAX, n));
 }
 
-/** Valor del producto antes de flete interno y costo proveedor. */
-export function groupedPurchaseValueBase(product: Pick<ShipMoneyProduct, "price" | "cost" | "shipping">): number {
+/** Valor del producto para % de compra agrupada: precio publicado menos flete interno. */
+export function groupedPurchaseValueBase(product: Pick<ShipMoneyProduct, "price" | "shipping">): number {
   const price = Math.max(0, Math.round(product.price ?? 0));
-  const cost = Math.max(0, Math.round(product.cost ?? 0));
   const shipping = Math.max(0, Math.round(product.shipping ?? 0));
-  return Math.max(0, price - shipping - cost);
+  return Math.max(0, price - shipping);
+}
+
+/** Redondea al mil más cercano (múltiplo de 1000). */
+export function roundGroupedDiscountToThousand(value: number): number {
+  if (!Number.isFinite(value) || value <= 0) return 0;
+  return Math.round(value / 1000) * 1000;
 }
 
 export function unitSameShipDiscountCop(
@@ -44,7 +49,8 @@ export function unitSameShipDiscountCop(
   }
   if (settings.mode === "percent") {
     const pct = clampGroupedPercent(settings.sameShipDiscountPercent);
-    return Math.floor((groupedPurchaseValueBase(product) * pct) / 100);
+    const raw = (groupedPurchaseValueBase(product) * pct) / 100;
+    return roundGroupedDiscountToThousand(raw);
   }
   return Math.max(0, Math.floor(settings.sameShipDiscountCop));
 }
@@ -127,7 +133,7 @@ export function groupedPurchaseFaqAnswer(settings: GroupedPurchaseSettings): str
   }
   const label = groupedPurchaseDiscountLabel(settings);
   if (settings.mode === "percent") {
-    return `Sí. Si pides varios productos del mismo envío, aplica compra agrupada: ${label} (sobre el valor de cada uno, sin flete interno ni costo de proveedor). En el carrito y al pagar ves el monto exacto. Nadie cobra por este chat.`;
+    return `Sí. Si pides varios productos del mismo envío, aplica compra agrupada: ${label} (sobre el precio menos el flete interno, redondeado al mil más cercano). En el carrito y al pagar ves el monto exacto. Nadie cobra por este chat.`;
   }
   return `Sí. Si agregas otro producto que sale en el mismo envío, aplica compra agrupada: ${label}. En el carrito y al pagar ves el descuento. Nadie cobra por este chat.`;
 }

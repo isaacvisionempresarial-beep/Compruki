@@ -27,8 +27,9 @@ export function GroupedPurchaseSettingsForm({
       <h2 className="text-sm font-semibold">Compras agrupadas</h2>
       <p className="mt-1 text-xs leading-5 text-muted">
         Si hay 2 o más unidades del mismo envío: el valor fijo descuenta por cada unidad adicional;
-        el porcentaje (5%–10%) aplica al valor de todos esos productos (sin flete interno ni costo de
-        proveedor). Los agentes y el bot usan este parámetro (sin nombrar al proveedor).
+        el porcentaje (5%–10%) aplica al precio menos el flete interno de todos esos productos y se
+        redondea al mil más cercano. Los agentes y el bot usan este parámetro (sin nombrar al
+        proveedor).
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="flex items-center gap-2 text-sm sm:col-span-2">

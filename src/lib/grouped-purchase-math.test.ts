@@ -31,29 +31,35 @@ describe("grouped purchase math", () => {
     ).toBe(5000);
   });
 
-  it("porcentaje aplica al valor de todos los productos del mismo envío", () => {
-    expect(groupedPurchaseValueBase({ price: 80000, shipping: 10000, cost: 30000 })).toBe(40000);
+  it("porcentaje usa precio menos flete y redondea al mil en todos los del mismo envío", () => {
+    expect(groupedPurchaseValueBase({ price: 80000, shipping: 10000 })).toBe(70000);
     expect(
       unitSameShipDiscountCop(
         { price: 80000, shipping: 10000, cost: 30000 },
         { enabled: true, mode: "percent", sameShipDiscountCop: 0, sameShipDiscountPercent: 10 },
       ),
-    ).toBe(4000);
+    ).toBe(7000);
+    expect(
+      unitSameShipDiscountCop(
+        { price: 49900, shipping: 14000 },
+        { enabled: true, mode: "percent", sameShipDiscountCop: 0, sameShipDiscountPercent: 5 },
+      ),
+    ).toBe(2000);
     expect(
       sameShipDiscountCop(
         [
           {
             quantity: 1,
-            product: { sku: "A", dropiShipGroupId: "G1", price: 80000, shipping: 10000, cost: 30000 },
+            product: { sku: "A", dropiShipGroupId: "G1", price: 80000, shipping: 14000 },
           },
           {
             quantity: 1,
-            product: { sku: "B", dropiShipGroupId: "G1", price: 80000, shipping: 10000, cost: 30000 },
+            product: { sku: "B", dropiShipGroupId: "G1", price: 49900, shipping: 14000 },
           },
         ],
-        { enabled: true, mode: "percent", sameShipDiscountCop: 0, sameShipDiscountPercent: 10 },
+        { enabled: true, mode: "percent", sameShipDiscountCop: 0, sameShipDiscountPercent: 5 },
       ),
-    ).toBe(8000);
+    ).toBe(5000);
   });
 
   it("sin descuento si está apagado", () => {

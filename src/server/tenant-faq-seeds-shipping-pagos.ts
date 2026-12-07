@@ -31,7 +31,7 @@ export const DROPI_FAQ_SEEDS_PAGOS: FaqSeedEntry[] = [
     keywords: "descuento,juntos,mismo envio,compra agrupada,agrupar,varios productos,combo envio",
     sortOrder: 34,
     answer:
-      "Sí. Si pides varios productos del mismo envío, aplica compra agrupada. La tienda define el descuento: monto fijo por unidad adicional, o un porcentaje entre 5% y 10% sobre el valor de esos productos. En el carrito y al pagar ves el monto exacto. Nadie cobra por este chat.",
+      "Sí. Si pides varios productos del mismo envío, aplica compra agrupada. La tienda define el descuento: monto fijo por unidad adicional, o un porcentaje entre 5% y 10% sobre el precio menos el flete interno (redondeado al mil más cercano). En el carrito y al pagar ves el monto exacto. Nadie cobra por este chat.",
   },
 ];
 
