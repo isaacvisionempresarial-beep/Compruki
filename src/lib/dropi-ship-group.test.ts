@@ -14,6 +14,7 @@ const base = {
   dropiShipGroupLabel: "",
   price: 1000,
   available: true,
+  maxOrderQty: 5,
   hasImage: false,
   images: [],
   hasVideo: false,

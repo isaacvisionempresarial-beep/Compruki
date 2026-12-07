@@ -51,7 +51,11 @@ export function ProductEditorSupplierFields({
             onChange={(event) => setSupplierContact(event.target.value)}
           />
         </Field>
-        <Field label="Stock producto" htmlFor="stock" hint="Unidades disponibles.">
+        <Field
+          label="Stock producto"
+          htmlFor="stock"
+          hint="0 = sin tope en tienda. Si pones 1 o más, limita la compra (máx. 5)."
+        >
           <input
             id="stock"
             name="stock"
