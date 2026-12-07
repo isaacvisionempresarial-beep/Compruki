@@ -1,1 +1,24 @@
-export type HealthChecks = { siteUrl: boolean; supabaseUrl: boolean; supabaseAnon: boolean; serviceRole: boolean; tenantPilot: boolean; productQuestions: boolean; followupTasks: boolean; customerProfiles: boolean; whatsappTables: boolean; whatsappInbox: boolean; whatsappBotFaq: boolean; quickReplies: boolean; whatsappMetaEnv: boolean; cronSecret: boolean; pushVapid: boolean; pushSubscriptions: boolean; ordersIndexed: boolean; openaiKey: boolean; };
+export type HealthChecks = {
+  siteUrl: boolean;
+  supabaseUrl: boolean;
+  supabaseAnon: boolean;
+  serviceRole: boolean;
+  tenantPilot: boolean;
+  productQuestions: boolean;
+  followupTasks: boolean;
+  customerProfiles: boolean;
+  whatsappTables: boolean;
+  whatsappInbox: boolean;
+  whatsappBotFaq: boolean;
+  quickReplies: boolean;
+  whatsappMetaEnv: boolean;
+  cronSecret: boolean;
+  pushVapid: boolean;
+  pushSubscriptions: boolean;
+  ordersIndexed: boolean;
+  customerPushSubscriptions: boolean;
+  shippingIncludedFaq: boolean;
+  loyaltyTables: boolean;
+  groupedPurchaseSettings: boolean;
+  openaiKey: boolean;
+};

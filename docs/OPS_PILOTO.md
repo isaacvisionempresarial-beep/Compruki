@@ -26,6 +26,11 @@ Ejecutar si el check correspondiente en `/panel/ajustes` está en rojo:
 | 026 | tenant_quick_replies | Respuestas rápidas Inbox |
 | 027 | panel_push_subscriptions | Web Push equipo |
 | 028 | orders indexed columns | status, customer_name, total, collected |
+| 029 | customer_push_subscriptions | Web Push comprador (estado de pedido) |
+| 030 | shipping_included_copy | FAQ/tagline: envío incluido en el precio |
+| 031 | customer_loyalty_points | Puntos (`loyalty_settings` + `loyalty_ledger`) |
+| 032 | grouped_purchase_settings | Descuento compra agrupada (fijo) |
+| 033 | grouped_purchase_discount_mode | Modo % 5–10 + columnas de descuento |
 
 Auth → URL Configuration:
 
@@ -76,9 +81,10 @@ Correo pedidos (opcional):
 ## 4. Verificación rápida
 
 1. `/api/health` → `{ ok: true }`
-2. `/panel/ajustes` → checks verdes (WA, FAQ, quick replies, cron, VAPID, 027)
+2. `/panel/ajustes` → checks verdes (WA, FAQ, quick replies, cron, VAPID, 027–033, puntos, agrupadas)
 3. Inbox: un mensaje de prueba → toast/sonido en panel + push si Avisos on
 4. Cron: una corrida manual con Bearer → `ok: true` y contadores
+5. Tienda: dos productos mismo envío → descuento agrupado en carrito; cuenta → puntos si 031 ok
 
 ## 5. Fuera de P0
 
